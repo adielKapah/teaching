@@ -25,7 +25,7 @@ AREA_RULES=[
  ("foundations",r"מערכ|תבניות למערכים|תנאי|switch|לולא|for|while|מחרוזות|string|String|מערך|פעולות|משתנים|899371|כיתה י|יחידה \d+ –|מבחן|Visual Studio|C#|מבוא|Math|מחלקות|תרגול"),
 ]
 TOPICS={
- "foundations":[("intro","מבוא",r"מבוא|משתנים|Visual Studio|פקודות"),("conditions","תנאים",r"תנאי|switch"),("loops","לולאות",r"לולא|for|while"),("math-random-char","Math, Random ו־char",r"Math|Random"),("strings","מחרוזות",r"מחרוז|string|String"),("arrays-methods","מערכים עם פעולות",r"מערכים עם פעולות"),("methods","פעולות",r"פעולות|פעולה|Top-Down"),("arrays-2d","מערך דו־ממדי",r"דו־ממדי|דו-ממדי"),("arrays","מערכים",r"מערך|מערכ"),("classes","מחלקות",r"מחלקות|מחלקה"),("exams","מבחנים, חזרה ובגרות",r"סימולציה|תחנות|בגרויות|מבחן|בוחן|חזרה|בגרות|תבניות|899371|סדנ|מעקב|שאלות"),("planning","תכנון הוראה",r"תוכנית|לוח|תכנון")],
+ "foundations":[("intro","מבוא",r"מבוא|משתנים|Visual Studio|פקודות"),("conditions","תנאים",r"תנאי|switch"),("loops-for","לולאת for",r"for"),("loops-while","לולאת while",r"while"),("loops-for","לולאת for",r"לולא"),("math-random-char","Math, Random ו־char",r"Math|Random"),("strings","מחרוזות",r"מחרוז|string|String"),("arrays-methods","מערכים עם פעולות",r"מערכים עם פעולות"),("methods","פעולות",r"פעולות|פעולה|Top-Down"),("arrays-2d","מערך דו־ממדי",r"דו־ממדי|דו-ממדי"),("arrays","מערכים",r"מערך|מערכ"),("classes","מחלקות",r"מחלקות|מחלקה"),("exams","מבחנים, חזרה ובגרות",r"סימולציה|תחנות|בגרויות|מבחן|בוחן|חזרה|בגרות|תבניות|899371|סדנ|מעקב|שאלות"),("planning","תכנון הוראה",r"תוכנית|לוח|תכנון")],
  "cs12":[("oop-a","OOP א'",r"OOP א"),("oop-b","OOP ב'",r"OOP ב"),("oop-c","OOP ג'",r"OOP ג"),("classes-review","חזרה על מחלקות",r"חזרה על מחלקות"),("bagrut-period","תקופת בגרויות",r"תקופת בגרויות|בדיקה עצמית"),("trees2","עצים בינאריים",r"מסלולים וחיפוש|פרמטר שיורד|קיים ולכל|רקורסיביות|סריקות|צבירה|גובה, מקסימום|בניית עץ"),("recursion","רקורסיה",r"^רקורסיה|רקורסיה,|רקורסיה –|רקורסיה \(|לרקורסיה"),("efficiency","יעילות",r"יעילות"),("short-chain","שרשרת מקוצרת",r"שרשרת מקוצרת|לשרשרת המקוצרת"),("queue","תור",r"תור|Queue"),("linked-list","שרשרת חוליות",r"שרשראות|מצביעים|סיכום ובוחן|שרשרת|חוליה|חוליות|גנריות"),("binary-trees","עצים בינאריים",r"עצים|עץ"),("bagrut","בגרות, סימולציות ומבחנים",r"בגרות|סימולציה|מבחן|בוחן|תחנות|חזרה|חצי בחינה|תבניות|משבצות"),("labs","מעבדות וקוד חי",r"מעבדת|קוד חי"),("planning","תכנון הוראה",r"תוכנית|לוח|מפת")],
  "web":[("unit1-client","יחידה 1: צד לקוח",r"צד לקוח"),("unit2-server","יחידה 2: צד שרת",r"צד שרת"),("unit3-database","יחידה 3: מסד נתונים",r"מסד נתונים"),("unit4-project","יחידה 4: פרויקט",r"פרויקט"),("planning","תכנון הוראה",r"תוכנית")],
  "data-science":[],"math-371":[],
@@ -75,6 +75,40 @@ for x in m:
   r=role_of(t,x["type"])
   x.update(area=area,topic=topic[0],topic_name=topic[1],lesson=lesson_of(t),role=r,sub=SUB.get(r,""))
   out.append(x)
+ORDERMAP={
+ "foundations":[("intro","מבוא"),("math-random-char","Math, Random ו־char"),("conditions","תנאים ו־bool"),("loops-for","לולאת for"),("loops-while","לולאת while"),("methods","פעולות ותבניות עם פעולות"),("strings","מחרוזות"),("arrays","מערך חד־ממדי"),("arrays-methods","מערכים עם פעולות"),("arrays-2d","מערך דו־ממדי"),("classes","מחלקות"),("exams","מבחנים, חזרה ובגרות"),("planning","תכנון הוראה"),("general","כללי")],
+ "cs12":[("classes-review","חזרה על מחלקות"),("recursion","רקורסיה"),("efficiency","יעילות"),("queue","תור"),("linked-list","שרשרת חוליות"),("short-chain","שרשרת מקוצרת"),("binary-trees","עצים בינאריים"),("oop-a","OOP א': ירושה, בנאים ותכנון"),("oop-b","OOP ב': פולימורפיזם והסבות"),("oop-c","OOP ג': static, מופשטות ושאלות"),("bagrut","בגרות, סימולציות ותקופת בגרויות"),("labs","מעבדות וקוד חי"),("planning","תכנון הוראה"),("general","כללי")]}
+GROUP={"cs12":{"oop-a":"oop","oop-b":"oop","oop-c":"oop","bagrut":"rest","labs":"rest","planning":"rest","general":"rest"},"foundations":{"exams":"rest","planning":"rest","general":"rest"}}
+for x in out:
+  om=ORDERMAP.get(x["area"])
+  if om:
+    keys=[k for k,_ in om]
+    i=keys.index(x["topic"]) if x["topic"] in keys else len(keys)-1
+    x["topic_name"]=om[i][1]; x["topic"]=f"{i+1:02d}-{om[i][0]}"; x["order"]=i+1
+    x["group"]=GROUP.get(x["area"],{}).get(om[i][0],"main")
+ROLEWORDS=re.compile(r"^(דף עבודה|דף תרגול|פתרונות|מדריך למורה|חוברת עבודה|מצגת|הסבר|שיעורי בית|דף פתיחה|פתרונות דף העבודה|מחוון|בוחן|מבחן)$")
+def series_of(t):
+  m=re.match(r"^(יחידה \d+ – [^:]+)",t)
+  if m: return m.group(1).strip()
+  m=re.match(r"^(.*?)[,]?\s*שיעור(?:ים)?\s+\d",t)
+  if m:
+    s=m.group(1).strip(" ,–-:")
+    if not s or ROLEWORDS.match(s) or s.startswith("תקופת בגרויות"): return "" if not s.startswith("תקופת") else "תקופת בגרויות"
+    return s
+  return None
+def norm_series(s,t,x):
+  if s is None: return None
+  if re.search(r"תקופת ה?בגרויות",t) or x["topic"].endswith("bagrut"): return "תקופת בגרויות"
+  s=re.sub(r"^(דף עבודה|דף חזרה ובוחן|פתרונות ומחוון|פתרון ומחוון – בוחן|פתרון ומחוון|פתרונות|בוחן|דף חזרה)\s*[–-]\s*","",s)
+  s=re.sub(r"^קוד חי ל־?","",s); s=re.sub(r"^בוחן\s+","",s)
+  s={"שרשרת המקוצרת":"שרשרת מקוצרת"}.get(s,s)
+  if s=="" : return x["topic_name"]
+  return s
+for x in out:
+  x["series"]=norm_series(series_of(x["title"]),x["title"],x) if x["lesson"] else None
+for x in out:
+  mm=re.match(r"(?:block|unit)(\d+)",x["topic"])
+  x["sort"]=x.get("order") or (int(mm.group(1)) if mm else (900 if x["topic"] in("general","planning") else 500))
 json.dump(out,open(f"{S}/classified.json","w"),ensure_ascii=False,indent=0)
 json.dump(m,open(f"{S}/manifest.json","w"),ensure_ascii=False,indent=0)
 import collections

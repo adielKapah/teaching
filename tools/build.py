@@ -12,15 +12,30 @@ ROLE_HE={"explain":"הסבר","worksheet":"דף עבודה","homework":"שיעו
 ROLE_ORDER=["index","plan","explain","slides","live-code","worksheet","booklet","homework","review","exam","solutions","guide","doc"]
 def esc(s): return html.escape(s,quote=True)
 # ---------- assign paths ----------
+import collections as _c
+_sc=_c.defaultdict(_c.Counter)
+for x in items:
+  if x.get("series"): _sc[(x["area"],x["topic"])][x["series"]]+=1
+SERDIR={}
+for k,cnt in _sc.items():
+  if len(cnt)<2: continue
+  main=cnt.most_common(1)[0][0]; j=1
+  for ser in sorted(cnt):
+    if ser==main: continue
+    m=re.match(r"יחידה (\d+)",ser)
+    if m: SERDIR[(k,ser)]=f"unit-{int(m.group(1)):02d}"
+    else: j+=1; SERDIR[(k,ser)]=f"part-{j}"
 used=set()
 def lesson_key(l): return "" if not l else ("lesson-"+"-".join(f"{n:02d}" for n in l))
 for x in items:
   if x["area"]=="home":
-    x["dir"]=""; x["name"]="home-original"; continue
+    x["dir"]="archive"; x["name"]=x.get("archive_name","home-page"); continue
   ad=AREAS[x["area"]][0]
   d=f"{ad}/{x['topic']}" if x["area"]!="training" else f"{ad}/{x['topic']}"
+  sd=SERDIR.get(((x["area"],x["topic"]),x.get("series")))
+  if sd: d+=f"/{sd}"
   if x["sub"]: d+=f"/{x['sub']}"
-  base="-".join(p for p in [lesson_key(x["lesson"]),x["role"]] if p) or "doc"
+  base="-".join(p for p in [lesson_key(x["lesson"]),("course-index" if x["role"]=="index" else x["role"])] if p) or "doc"
   n=base;i=2
   while f"{d}/{n}" in used: n=f"{base}-{i}";i+=1
   used.add(f"{d}/{n}"); x["dir"]=d; x["name"]=n

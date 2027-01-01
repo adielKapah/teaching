@@ -36,23 +36,90 @@ for x in items:
   if x["area"] in AREAS: by[x["area"]][x["topic"]].append(x)
 tnames={}
 for x in items: tnames[(x["area"],x["topic"])]=x["topic_name"]
+import re as _re
+ISEC=json.load(open(f"{S}/index_sections.json"))
+byid_all={x["id"]:x for x in items}
+_L=_re.compile(r'<a href="https://claude\.ai/(?:code/)?artifact/(?:[^"]*-)?([A-Za-z0-9]{22})"([^>]*)>(.*?)</a>',_re.S)
+def rew(htmlfrag,frm):
+  def f(mm):
+    t=byid_all.get(mm.group(1))
+    if t: return f'<a href="{E(os.path.relpath(t["page"],os.path.dirname(frm)))}">{mm.group(3)}</a>'
+    return mm.group(3)
+  h=_L.sub(f,htmlfrag)
+  return _re.sub(r'https://claude\.ai/(?:code/)?artifact/[^\s"<]*','',h)
+for a in ISEC:
+  for q in ISEC[a]["sections"]:
+    by[a].setdefault(q["slug"],[])
+    tnames[(a,q["slug"])]=q["title"]
 # topic pages
 for a,topics in by.items():
   ad,an,ades=AREAS[a]
   for t,xs in topics.items():
     frm=f"{ad}/{t}/index.html"
+    if a in ISEC:
+      mt=[q for q in ISEC[a]["sections"] if q["slug"]==t][0]
+      body=f"<h1>{E(mt['title'])}</h1>"
+      if mt["group"]=="oop": body+="<p><b>יחידה חמישית בחירה – OOP</b></p>"
+      if mt["body"]: body+=f"<div class='idx'>{rew(mt['body'],frm)}</div>"
+      ex=[x for x in xs if x.get("extra") or not mt["body"]]
+      if ex: body+="<h2>חומרים נוספים</h2><ul class='files'>"+"".join(li(x,frm) for x in sorted(ex,key=lambda x:x["title"]))+"</ul>"
+      os.makedirs(f"{OUT}/{ad}/{t}",exist_ok=True)
+      open(f"{OUT}/{frm}","w").write(pg(mt["title"],body,"../../",f'<a href="../../index.html">דף הבית</a> › <a href="../index.html">{E(an)}</a>'))
+      continue
     groups=collections.defaultdict(list)
-    for x in xs: groups[tuple(x["lesson"]) if x["lesson"] else ()].append(x)
-    body=f"<h1>{E(tnames[(a,t)])}</h1><p>{len(xs)} חומרים. פתרונות ומדריכים למורה נמצאים בתיקיות solutions ו־teacher ליד השיעורים.</p>"
-    for k in sorted(groups,key=lambda k:(len(k)==0,k)):
+    for x in xs: groups[(x.get("series") or "", tuple(x["lesson"]) if x["lesson"] else ())].append(x)
+    smin={}
+    for (ser,les) in groups:
+      if les: smin[ser]=min(smin.get(ser,999),les[0])
+    nser=len({k[0] for k in groups if k[1]})
+    o=xs[0].get("order"); ttl=(f"{o}. " if o else "")+tnames[(a,t)]
+    if xs[0].get("group")=="oop": ttl+=" (יחידה חמישית בחירה – OOP)"
+    body=f"<h1>{E(ttl)}</h1><p>{len(xs)} חומרים. פתרונות ומדריכים למורה נמצאים בתיקיות solutions ו־teacher ליד השיעורים.</p>"
+    cur=None
+    for k in sorted(groups,key=lambda k:(len(k[1])==0, smin.get(k[0],999), k[0], k[1])):
+      ser,les=k
       g=sorted(groups[k],key=lambda x:(ORDER.index(x["role"]) if x["role"] in ORDER else 99,x["title"]))
-      label=("חומרים כלליים" if not k else ("שיעורים "+"–".join(map(str,k)) if len(k)>1 else f"שיעור / יחידה {k[0]}"))
-      body+=f"<h2>{E(label)}</h2><ul class='files'>"+"".join(li(x,frm) for x in g)+"</ul>"
+      if les and nser>1 and ser!=cur:
+        body+=f"<h2>{E(ser or 'שיעורים')}</h2>"; cur=ser
+      if not les:
+        body+=f"<h2>חומרים נוספים</h2>"; hl="h2"; lab=None
+      else:
+        lab=("שיעורים "+"–".join(map(str,les)) if len(les)>1 else f"שיעור {les[0]}")
+        if ser and ser.startswith("יחידה") and len(les)==1: lab="חומרי היחידה"
+      if lab: body+=(f"<h3>{E(lab)}</h3>" if nser>1 else f"<h2>{E(lab)}</h2>")
+      body+="<ul class='files'>"+"".join(li(x,frm) for x in g)+"</ul>"
     os.makedirs(f"{OUT}/{ad}/{t}",exist_ok=True)
     open(f"{OUT}/{frm}","w").write(pg(tnames[(a,t)],body,"../../",f'<a href="../../index.html">דף הבית</a> › <a href="../index.html">{E(an)}</a>'))
   # area page
-  cards="".join(f'<a class="card" href="{t}/index.html"><b>{E(tnames[(a,t)])}</b><span>{len(xs)} חומרים</span></a>' for t,xs in sorted(topics.items(),key=lambda kv:(kv[0]=="general",tnames[(a,kv[0])])))
-  body=f"<h1>{E(an)}</h1><p>{E(ades)}</p>{EXTRA.get(a,'')}<div class='grid'>{cards}</div>"
+  def card(t,xs):
+    o=xs[0].get("order"); lab=(f"{o}. " if o else "")+tnames[(a,t)]
+    return f'<a class="card" href="{t}/index.html"><b>{E(lab)}</b><span>{len(xs)} חומרים</span></a>'
+  items_sorted=sorted(topics.items(),key=lambda kv:((kv[1][0].get("sort",500) if kv[1] else int(kv[0][:2]) if kv[0][:2].isdigit() else 500), kv[0]=="general", tnames[(a,kv[0])]))
+  GH={"cs12":[("main","מבני נתונים"),("oop","יחידה חמישית בחירה – OOP"),("rest","בגרות, חזרה ותכנון")],"foundations":[("main","יחידות הלימוד לפי הסדר"),("rest","מבחנים, חזרה ותכנון")]}
+  if a in ISEC:
+    HEAD={"cs12":{"main":"מבני נתונים","oop":"יחידה חמישית בחירה – OOP","rest":"תכנון, בגרות וחזרה"},"foundations":{"main":"יחידות הלימוד","rest":"תכנון, חזרה ומבחנים"}}[a]
+    secs="";prev=None;opened=False;k=0
+    for t,xs in items_sorted:
+      mt=[q for q in ISEC[a]["sections"] if q["slug"]==t][0]; g=mt["group"]
+      if g!=prev:
+        if opened: secs+="</div>"
+        secs+=f"<h2>{E(HEAD[g])}</h2><div class='grid'>"; opened=True; prev=g
+      lab=mt["title"]
+      if a=="cs12" and g in("main","oop"): k+=1; lab=f"{k}. {lab}"
+      secs+=f'<a class="card" href="{t}/index.html"><b>{E(lab)}</b><span>{str(len(xs))+" חומרים" if xs else "סקירה"}</span></a>'
+    if opened: secs+="</div>"
+  elif a in GH:
+    secs=""
+    for g,gl in GH[a]:
+      cs="".join(card(t,xs) for t,xs in items_sorted if xs[0].get("group")==g)
+      if cs: secs+=f"<h2>{E(gl)}</h2><div class='grid'>{cs}</div>"
+  else:
+    secs="<div class='grid'>"+"".join(card(t,xs) for t,xs in items_sorted)+"</div>"
+  intro=""
+  if a in ISEC:
+    intro=rew(ISEC[a]["intro"],f"{ad}/index.html")
+    intro=_re.sub(r"<p>[^<]*(?:האינדקס מתעדכן|מבקשים \"עדכן)[^<]*</p>","",intro)
+  body=f"<h1>{E(an)}</h1><p>{E(ades)}</p>{EXTRA.get(a,'')}{secs}"+(f"<h2>על האינדקס</h2><div class='idx'>{intro}</div>" if intro.strip() else "")
   open(f"{OUT}/{ad}/index.html","w").write(pg(an,body,"../",'<a href="../index.html">דף הבית</a>'))
 # home
 order=["foundations","cs12","web","data-science","math-371","training","misc"]
