@@ -108,9 +108,9 @@ Titanic-Adv. כדאי שהתלמידים יריצו את התא ויראו את 
 512 במחלקה ראשונה) לא מוחקים.</p>
 <pre class="csharp"><code>d = t.drop(columns=[&quot;Cabin&quot;])
 d[&quot;Embarked&quot;] = d[&quot;Embarked&quot;].fillna(d[&quot;Embarked&quot;].mode()[0])
-d[&quot;Age&quot;] = d[&quot;Age&quot;].fillna(d[&quot;Age&quot;].median()) # חציון 28, ממוצע 29.7
+d[&quot;Age&quot;] = d[&quot;Age&quot;].fillna(d[&quot;Age&quot;].median())     # חציון 28, ממוצע 29.7
 q1, q3 = d[&quot;Fare&quot;].quantile(0.25), d[&quot;Fare&quot;].quantile(0.75)
-upper = q3 + 1.5 * (q3 - q1) # 65.63, יש 116 חריגים</code></pre>
+upper = q3 + 1.5 * (q3 - q1)                        # 65.63, יש 116 חריגים</code></pre>
 <p><strong>שינוי במקום (פתרון):</strong> השלמה בממוצע מעלה את חציון
 העמודה מ־28 ל־29.7.</p>
 <h2 id="שיעור-6.2-קידוד">שיעור 6.2 – קידוד</h2>
@@ -136,7 +136,7 @@ C?"</p></li>
 d = pd.get_dummies(d, columns=[&quot;Embarked&quot;], dtype=int)
 cut_order = {&quot;Fair&quot;: 0, &quot;Good&quot;: 1, &quot;Very Good&quot;: 2, &quot;Premium&quot;: 3, &quot;Ideal&quot;: 4}
 dia[&quot;cut_num&quot;] = dia[&quot;cut&quot;].map(cut_order)
-print(dia[&quot;cut_num&quot;].isnull().sum()) # 0</code></pre>
+print(dia[&quot;cut_num&quot;].isnull().sum())   # 0</code></pre>
 <p><strong>שינוי במקום (פתרון):</strong> male = 1 ו־female = 0 – ממוצע
 השרידות מתהפך בתוויות, והמודל לא משתנה.</p>
 <h2 id="שיעור-6.3-נרמול">שיעור 6.3 – נרמול</h2>
@@ -161,11 +161,11 @@ fit על האימון בלבד, ומסביר למה KNN צריך נרמול.</p>
 בסדר כאן?". דליפת נרמול כמעט לא משנה את הדיוק בטיטאניק (0.816 עם ובלי) –
 להדגיש שזו עדיין טעות עקרונית, ושבבחינה ישאלו עליה.</p>
 <pre class="csharp"><code>scaler = MinMaxScaler()
-scaler.fit(X_train) # רק האימון
+scaler.fit(X_train)                 # רק האימון
 X_train_s = scaler.transform(X_train)
 X_test_s = scaler.transform(X_test)
 model = KNeighborsClassifier(n_neighbors=5).fit(X_train_s, y_train)
-print(model.score(X_test_s, y_test)) # 1.0 (בלי נרמול 0.731)</code></pre>
+print(model.score(X_test_s, y_test))   # 1.0 (בלי נרמול 0.731)</code></pre>
 <p><strong>שינוי במקום (פתרון):</strong> עם שני מאפייני מקור, MinMax
 ו־Standard נותנים שניהם 0.97.</p>
 <h2 id="שיעור-6.4-מאפיינים-חדשים">שיעור 6.4 – מאפיינים חדשים</h2>
@@ -190,7 +190,7 @@ print(model.score(X_test_s, y_test)) # 1.0 (בלי נרמול 0.731)</code></pre
 הוספתי, ובדיקה אם עזר. אזהרה: מאפיין שמחושב מהתווית (למשל אחוז שרידות
 לפי משפחה, על כל הנתונים) הוא דליפה.</p>
 <pre class="csharp"><code>t[&quot;FamilySize&quot;] = t[&quot;SibSp&quot;] + t[&quot;Parch&quot;] + 1
-t[&quot;IsAlone&quot;] = (t[&quot;FamilySize&quot;] == 1).astype(int) # לבד 0.304, עם משפחה 0.506
+t[&quot;IsAlone&quot;] = (t[&quot;FamilySize&quot;] == 1).astype(int)      # לבד 0.304, עם משפחה 0.506
 t[&quot;Title&quot;] = t[&quot;Name&quot;].str.split(&quot;, &quot;).str[1].str.split(&quot;.&quot;).str[0]
 talks[&quot;date&quot;] = pd.to_datetime(talks[&quot;film_date&quot;], unit=&quot;s&quot;)
 talks[&quot;year&quot;] = talks[&quot;date&quot;].dt.year</code></pre>

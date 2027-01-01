@@ -89,25 +89,25 @@
 </tr>
 </tbody>
 </table>
-<pre class="csharp"><code>1 public static int CountPeaks(Queue&lt;int&gt; q)
-2 {
-3 Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
-4 int count = 0, place = 0;
-5 int before = 0, mid = 0;
-6 while (!q.IsEmpty())
-7 {
-8 int x = q.Remove();
-9 place++;
-10 if (place &gt;= 3 &amp;&amp; mid &gt; before &amp;&amp; mid &gt; x)
-11 count++;
-12 before = mid;
-13 mid = x;
-14 tmp.Insert(x);
-15 }
-16 while (!tmp.IsEmpty())
-17 q.Insert(tmp.Remove());
-18 return count;
-19 }</code></pre>
+<pre class="csharp"><code>1   public static int CountPeaks(Queue&lt;int&gt; q)
+2   {
+3       Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+4       int count = 0, place = 0;
+5       int before = 0, mid = 0;
+6       while (!q.IsEmpty())
+7       {
+8           int x = q.Remove();
+9           place++;
+10          if (place &gt;= 3 &amp;&amp; mid &gt; before &amp;&amp; mid &gt; x)
+11              count++;
+12          before = mid;
+13          mid = x;
+14          tmp.Insert(x);
+15      }
+16      while (!tmp.IsEmpty())
+17          q.Insert(tmp.Remove());
+18      return count;
+19  }</code></pre>
 <p>בדיקה: עבור 1,5,2,7,3 מוחזר 2 (5 ו-7). עבור 2,9,1,9,1,9 מוחזר 2 (ה-9
 האחרון בסוף התור ולא נספר). סיבוכיות: שתי לולאות, כל אחת n פעמים × O(1),
 ולכן O(n).</p>
@@ -152,29 +152,29 @@
 </tr>
 </tbody>
 </table>
-<pre class="csharp"><code>1 public int RemoveOld(int year)
-2 {
-3 int removed = 0;
-4 while (first != null &amp;&amp; first.GetValue().GetYear() &lt; year)
-5 {
-6 first = first.GetNext();
-7 removed++;
-8 }
-9 if (first == null)
-10 return removed;
-11 Node&lt;Book&gt; prev = first;
-12 while (prev.HasNext())
-13 {
-14 if (prev.GetNext().GetValue().GetYear() &lt; year)
-15 {
-16 prev.SetNext(prev.GetNext().GetNext());
-17 removed++;
-18 }
-19 else
-20 prev = prev.GetNext();
-21 }
-22 return removed;
-23 }</code></pre>
+<pre class="csharp"><code>1   public int RemoveOld(int year)
+2   {
+3       int removed = 0;
+4       while (first != null &amp;&amp; first.GetValue().GetYear() &lt; year)
+5       {
+6           first = first.GetNext();
+7           removed++;
+8       }
+9       if (first == null)
+10          return removed;
+11      Node&lt;Book&gt; prev = first;
+12      while (prev.HasNext())
+13      {
+14          if (prev.GetNext().GetValue().GetYear() &lt; year)
+15          {
+16              prev.SetNext(prev.GetNext().GetNext());
+17              removed++;
+18          }
+19          else
+20              prev = prev.GetNext();
+21      }
+22      return removed;
+23  }</code></pre>
 <p>בדיקה עם year = 2000 על השנים 1990 → 1980 → 2005 → 1970 → 1960 → 2010
 → 1999 → null: נשארת first → 2005 → 2010 → null, ומוחזר 5. סיבוכיות: כל
 חוליה נבדקת פעם אחת, n × O(1) = O(n).</p>
@@ -219,19 +219,19 @@ HasLeft/HasRight לפני GetValue</td>
 </tr>
 </tbody>
 </table>
-<pre class="csharp"><code>1 public static bool IsSumTree(BinNode&lt;int&gt; t)
-2 {
-3 if (t == null)
-4 return true;
-5 if (!t.HasLeft() &amp;&amp; !t.HasRight())
-6 return true;
-7 int sum = 0;
-8 if (t.HasLeft())
-9 sum += t.GetLeft().GetValue();
-10 if (t.HasRight())
-11 sum += t.GetRight().GetValue();
-12 return t.GetValue() == sum &amp;&amp; IsSumTree(t.GetLeft()) &amp;&amp; IsSumTree(t.GetRight());
-13 }</code></pre>
+<pre class="csharp"><code>1   public static bool IsSumTree(BinNode&lt;int&gt; t)
+2   {
+3       if (t == null)
+4           return true;
+5       if (!t.HasLeft() &amp;&amp; !t.HasRight())
+6           return true;
+7       int sum = 0;
+8       if (t.HasLeft())
+9           sum += t.GetLeft().GetValue();
+10      if (t.HasRight())
+11          sum += t.GetRight().GetValue();
+12      return t.GetValue() == sum &amp;&amp; IsSumTree(t.GetLeft()) &amp;&amp; IsSumTree(t.GetRight());
+13  }</code></pre>
 <p>סיבוכיות: קריאה אחת לכל צומת, ובכל קריאה עבודה קבועה: n × O(1) =
 O(n).</p>
 <h3 id="שאלה-4-בונוסים-בחברה">שאלה 4 – בונוסים בחברה</h3>
@@ -275,20 +275,20 @@ staff.Length; נהג שנסע פחות מ-10 ק"מ</td>
 </tr>
 </tbody>
 </table>
-<pre class="csharp"><code>1 // Employee
-2 public virtual int Bonus() { return 500; }
-3 // Manager
-4 public override int Bonus() { return 100 * teamSize; }
-5 // Driver
-6 public override int Bonus() { return base.Bonus() + km / 10; }
-7 // Company
-8 public int TotalBonus()
-9 {
-10 int sum = 0;
-11 for (int i = 0; i &lt; count; i++)
-12 sum += staff[i].Bonus();
-13 return sum;
-14 }</code></pre>
+<pre class="csharp"><code>1   // Employee
+2   public virtual int Bonus() { return 500; }
+3   // Manager
+4   public override int Bonus() { return 100 * teamSize; }
+5   // Driver
+6   public override int Bonus() { return base.Bonus() + km / 10; }
+7   // Company
+8   public int TotalBonus()
+9   {
+10      int sum = 0;
+11      for (int i = 0; i &lt; count; i++)
+12          sum += staff[i].Bonus();
+13      return sum;
+14  }</code></pre>
 <p>בזמן ריצה רצה הגרסה של העצם, ולכן אין צורך לבדוק את הסוג. סיבוכיות: n
 איטרציות × O(1) = O(n).</p>
 <h3 id="שאלה-5-מיזוג-תורים-ממוינים">שאלה 5 – מיזוג תורים ממוינים</h3>
@@ -332,22 +332,22 @@ q2</td>
 </tr>
 </tbody>
 </table>
-<pre class="csharp"><code>1 public static Queue&lt;int&gt; Merge(Queue&lt;int&gt; q1, Queue&lt;int&gt; q2)
-2 {
-3 Queue&lt;int&gt; res = new Queue&lt;int&gt;();
-4 while (!q1.IsEmpty() &amp;&amp; !q2.IsEmpty())
-5 {
-6 if (q1.Head() &lt;= q2.Head())
-7 res.Insert(q1.Remove());
-8 else
-9 res.Insert(q2.Remove());
-10 }
-11 while (!q1.IsEmpty())
-12 res.Insert(q1.Remove());
-13 while (!q2.IsEmpty())
-14 res.Insert(q2.Remove());
-15 return res;
-16 }</code></pre>
+<pre class="csharp"><code>1   public static Queue&lt;int&gt; Merge(Queue&lt;int&gt; q1, Queue&lt;int&gt; q2)
+2   {
+3       Queue&lt;int&gt; res = new Queue&lt;int&gt;();
+4       while (!q1.IsEmpty() &amp;&amp; !q2.IsEmpty())
+5       {
+6           if (q1.Head() &lt;= q2.Head())
+7               res.Insert(q1.Remove());
+8           else
+9               res.Insert(q2.Remove());
+10      }
+11      while (!q1.IsEmpty())
+12          res.Insert(q1.Remove());
+13      while (!q2.IsEmpty())
+14          res.Insert(q2.Remove());
+15      return res;
+16  }</code></pre>
 <p>סיבוכיות: כל איבר עובר פעם אחת לתור החדש, (n + m) × O(1) = O(n +
 m).</p>
 <h3 id="השאלה-המסכמת">השאלה המסכמת</h3>
@@ -363,34 +363,34 @@ is/as/GetType), שאלה 5 (אסור מבנה מלבד תורים). הגבלה �
 החתימות, את הלולאה על השרשרת עם תנאי העצירה, את return, ובסעיף ב' – את
 שורות 3–4 (הקריאה לסעיף א'). שלד כזה מקבל במחוון של סעיף ב' 5 מתוך
 9.</p>
-<pre class="csharp"><code>1 public int FreeSeats()
-2 {
-3 int free = 0;
-4 Node&lt;Wagon&gt; p = first;
-5 while (p != null)
-6 {
-7 Wagon w = p.GetValue();
-8 free += w.GetCapacity() - w.GetPassengers();
-9 p = p.GetNext();
-10 }
-11 return free;
-12 }</code></pre>
-<pre class="csharp"><code>1 public bool Board(int count)
-2 {
-3 if (count &gt; FreeSeats())
-4 return false;
-5 Node&lt;Wagon&gt; p = first;
-6 while (count &gt; 0)
-7 {
-8 Wagon w = p.GetValue();
-9 int free = w.GetCapacity() - w.GetPassengers();
-10 int k = Math.Min(free, count);
-11 w.SetPassengers(w.GetPassengers() + k);
-12 count -= k;
-13 p = p.GetNext();
-14 }
-15 return true;
-16 }</code></pre>
+<pre class="csharp"><code>1   public int FreeSeats()
+2   {
+3       int free = 0;
+4       Node&lt;Wagon&gt; p = first;
+5       while (p != null)
+6       {
+7           Wagon w = p.GetValue();
+8           free += w.GetCapacity() - w.GetPassengers();
+9           p = p.GetNext();
+10      }
+11      return free;
+12  }</code></pre>
+<pre class="csharp"><code>1   public bool Board(int count)
+2   {
+3       if (count &gt; FreeSeats())
+4           return false;
+5       Node&lt;Wagon&gt; p = first;
+6       while (count &gt; 0)
+7       {
+8           Wagon w = p.GetValue();
+9           int free = w.GetCapacity() - w.GetPassengers();
+10          int k = Math.Min(free, count);
+11          w.SetPassengers(w.GetPassengers() + k);
+12          count -= k;
+13          p = p.GetNext();
+14      }
+15      return true;
+16  }</code></pre>
 <p>בשורה 6 אין צורך בבדיקה p != null: שורה 3 מבטיחה שיש מספיק מקומות,
 ולכן הלולאה נעצרת לפני סוף השרשרת. מי שהוסיף אותה – לא טעות.</p>
 <p>סיבוכיות (m – מספר הקרונות): FreeSeats – m × O(1) = O(m). Board –
@@ -410,8 +410,8 @@ O(m). שימו לב: הסיבוכיות לא תלויה ב-count.</p>
 <li><p>התיקון: מוסיפים לפני שורה 3 את שתי השורות הבאות. עכשיו הלולאה רצה
 רק כשיש מספיק מקומות, והשורה האחרונה מחזירה תמיד true.</p></li>
 </ol>
-<pre class="csharp"><code>1 if (count &gt; FreeSeats())
-2 return false;</code></pre>
+<pre class="csharp"><code>1   if (count &gt; FreeSeats())
+2       return false;</code></pre>
 <h3 id="שאלה-7-what">שאלה 7 – What</h3>
 <p>א. עבור QueueHead[4,6,3,8,2] מוחזר 2: הזוגות (4,6) ו-(8,2). עבור
 QueueHead[2,4,6] מוחזר 2: הזוגות (2,4) ו-(4,6). ה-4 שייך לשני זוגות.
@@ -539,22 +539,22 @@ QueueHead[2,4,6] מוחזר 2: הזוגות (2,4) ו-(4,6). ה-4 שייך לשנ
 <h3 id="סעיף-ד-isheavy-7-נק">סעיף ד – IsHeavy (7 נק')</h3>
 <p>זה דפוס "פרמטר שיורד": לכל צומת מעבירים את סכום המסלול שמעליו. בדיקה
 רק מול האב לא מספיקה.</p>
-<pre class="csharp"><code>1 public static bool IsHeavy(BinNode&lt;int&gt; t)
-2 {
-3 if (t == null)
-4 return true;
-5 return IsHeavy(t.GetLeft(), t.GetValue()) &amp;&amp; IsHeavy(t.GetRight(), t.GetValue());
-6 }
-7
-8 public static bool IsHeavy(BinNode&lt;int&gt; t, int sum)
-9 {
-10 if (t == null)
-11 return true;
-12 if (t.GetValue() &lt;= sum)
-13 return false;
-14 int s = sum + t.GetValue();
-15 return IsHeavy(t.GetLeft(), s) &amp;&amp; IsHeavy(t.GetRight(), s);
-16 }</code></pre>
+<pre class="csharp"><code>1   public static bool IsHeavy(BinNode&lt;int&gt; t)
+2   {
+3       if (t == null)
+4           return true;
+5       return IsHeavy(t.GetLeft(), t.GetValue()) &amp;&amp; IsHeavy(t.GetRight(), t.GetValue());
+6   }
+7   
+8   public static bool IsHeavy(BinNode&lt;int&gt; t, int sum)
+9   {
+10      if (t == null)
+11          return true;
+12      if (t.GetValue() &lt;= sum)
+13          return false;
+14      int s = sum + t.GetValue();
+15      return IsHeavy(t.GetLeft(), s) &amp;&amp; IsHeavy(t.GetRight(), s);
+16  }</code></pre>
 <p>בדיקה: השורש 2, לו ילד שמאלי 3 וילד ימני 5; ל-3 ילד 6, ל-5 ילד 8. העץ
 כבד: 3 &gt; 2, 5 &gt; 2, 6 &gt; 5, 8 &gt; 7. אם מחליפים את 6 ב-5, מוחזר
 false (5 לא גדול מ-5). עץ ריק ועץ עם צומת אחד – true.</p>

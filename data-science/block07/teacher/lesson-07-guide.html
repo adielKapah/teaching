@@ -101,9 +101,9 @@ scaler = StandardScaler().fit(X_train)
 X_train_s, X_val_s, X_test_s = scaler.transform(X_train), scaler.transform(X_val), scaler.transform(X_test)
 ks = list(range(1, 32, 2))
 val_acc = [KNeighborsClassifier(n_neighbors=k).fit(X_train_s, y_train).score(X_val_s, y_val) for k in ks]
-best_k = ks[int(np.argmax(val_acc))] # 9, validation 0.837
+best_k = ks[int(np.argmax(val_acc))]     # 9, validation 0.837
 final = KNeighborsClassifier(n_neighbors=best_k).fit(X_train_s, y_train)
-print(final.score(X_test_s, y_test)) # 0.788</code></pre>
+print(final.score(X_test_s, y_test))     # 0.788</code></pre>
 <p><strong>שינוי במקום (פתרון):</strong> עם K עד 51, עדיין K = 9.</p>
 <h2 id="שיעור-7.2-cross-validation">שיעור 7.2 – Cross-validation</h2>
 <p><strong>מטרה:</strong> התלמיד מריץ CV עם Pipeline, בוחר K לפי ממוצע
@@ -128,7 +128,7 @@ transform ואז score. בלי Pipeline, נרמול של כל X_tv לפני CV �
 קטנה – בטיטאניק היא לא משנה את הממוצע (0.809), אבל זו טעות שבוחנים
 מחפשים.</p>
 <pre class="csharp"><code>pipe = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))
-scores = cross_val_score(pipe, X_tv, y_tv, cv=5) # [0.769 0.804 0.845 0.824 0.803], ממוצע 0.809
+scores = cross_val_score(pipe, X_tv, y_tv, cv=5)   # [0.769 0.804 0.845 0.824 0.803], ממוצע 0.809
 cv_mean = [cross_val_score(make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k)), X_tv, y_tv, cv=5).mean() for k in ks]
 # הטוב: K = 9 עם 0.817; אחרי fit על כל X_tv, test: 0.804</code></pre>
 <p><strong>שינוי במקום (פתרון):</strong> SVC בתוך ה־Pipeline: ממוצע CV
@@ -155,12 +155,12 @@ KNN, רשת SVM בגרף, ומה מדווחים.</p></li>
 best_score_ הוא ציון CV של הצירוף שנבחר, והוא מנופח בדיוק כמו validation
 בשיעור 7.1. הציון הסופי: gs.score(X_test, y_test).</p>
 <pre class="csharp"><code>grid = {&quot;kneighborsclassifier__n_neighbors&quot;: list(range(1, 32, 2)),
-&quot;kneighborsclassifier__weights&quot;: [&quot;uniform&quot;, &quot;distance&quot;],
-&quot;kneighborsclassifier__p&quot;: [1, 2]}
+        &quot;kneighborsclassifier__weights&quot;: [&quot;uniform&quot;, &quot;distance&quot;],
+        &quot;kneighborsclassifier__p&quot;: [1, 2]}
 gs = GridSearchCV(make_pipeline(StandardScaler(), KNeighborsClassifier()), grid, cv=5).fit(X_tv, y_tv)
 # 64 צירופים; הטוב K = 9, uniform, p = 1; CV 0.823; test 0.793
 gs_svm = GridSearchCV(make_pipeline(StandardScaler(), SVC()),
-{&quot;svc__C&quot;: [0.1, 1, 10], &quot;svc__gamma&quot;: [&quot;scale&quot;, 0.01, 0.1, 1]}, cv=5).fit(X_tv, y_tv)
+                      {&quot;svc__C&quot;: [0.1, 1, 10], &quot;svc__gamma&quot;: [&quot;scale&quot;, 0.01, 0.1, 1]}, cv=5).fit(X_tv, y_tv)
 # הטוב C = 10, gamma = 0.1; CV 0.830; test 0.804</code></pre>
 <p><strong>שינוי במקום (פתרון):</strong> עם kernel rbf ו־poly – 24
 צירופים, והטוב נשאר C = 10, gamma = 0.1, rbf.</p>

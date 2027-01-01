@@ -17,20 +17,20 @@
 <p><strong>ד.</strong> שורה 11 קוראת בשקט ל-B(). זה תקין כי ל-B יש בנאי
 בלי פרמטרים (שורה 7).</p>
 <h3 id="תרגיל-2">תרגיל 2</h3>
-<pre class="csharp"><code>1 public Item(string name, int price)
-2 {
-3 this.name = name;
-4 this.price = price;
-5 }
-6
-7 public Book(string name, int price, string author) : base(name, price)
-8 {
-9 this.author = author;
+<pre class="csharp"><code>1  public Item(string name, int price)
+2  {
+3      this.name = name;
+4      this.price = price;
+5  }
+6  
+7  public Book(string name, int price, string author) : base(name, price)
+8  {
+9      this.author = author;
 10 }
 11
 12 public Book(Book other) : base(other.GetName(), other.GetPrice())
 13 {
-14 this.author = other.author;
+14     this.author = other.author;
 15 }
 16
 17 Book b = new Book(&quot;Dune&quot;, 60, &quot;Herbert&quot;);</code></pre>
@@ -121,12 +121,12 @@ other.author.</p>
 </tr>
 </tbody>
 </table>
-<pre class="csharp"><code>1 public class Place
-2 {
-3 protected int capacity;
-4 public Place(int capacity) { this.capacity = capacity; }
-5 public virtual int Size() { return this.capacity; }
-6 }</code></pre>
+<pre class="csharp"><code>1  public class Place
+2  {
+3      protected int capacity;
+4      public Place(int capacity) { this.capacity = capacity; }
+5      public virtual int Size() { return this.capacity; }
+6  }</code></pre>
 <p>עם המחלקה הזו, new Gym(90, 20).Size() מחזיר 110.</p>
 <h2 id="תחנה-ד-דריסה-מול-הסתרה">תחנה ד – דריסה מול הסתרה</h2>
 <h3 id="תרגיל-1-2">תרגיל 1</h3>
@@ -258,10 +258,10 @@ Animal: שורה 3 ב-Main על x, והקריאה בתוך Describe, שכתוב�
 היא נדרסת ב-Y. בשורה 5 ההפניה מטיפוס Y, ושם P(Y) מתאימה בדיוק.</p>
 <p><strong>ב.</strong> שני שינויים: מוסיפים ל-X פעולה P(Y) שמסומנת
 virtual, וב-Y מסמנים את P(Y) כ-override.</p>
-<pre class="csharp"><code>1 // ב-X:
-2 public virtual void P(Y o) { Console.WriteLine(&quot;X.P(Y)&quot;); }
-3 // ב-Y, במקום שורה 9:
-4 public override void P(Y o) { Console.WriteLine(&quot;Y.P(Y)&quot;); }</code></pre>
+<pre class="csharp"><code>1  // ב-X:
+2  public virtual void P(Y o) { Console.WriteLine(&quot;X.P(Y)&quot;); }
+3  // ב-Y, במקום שורה 9:
+4  public override void P(Y o) { Console.WriteLine(&quot;Y.P(Y)&quot;); }</code></pre>
 <p>עכשיו ב-X יש P(X) ו-P(Y), ונבחרת P(Y), המתאימה יותר. היא virtual,
 ולכן רצה הגרסה של Y. בלי override ב-Y, הפעולה של Y רק מסתירה, ושורה 4
 הייתה מדפיסה X.P(Y).</p>
@@ -391,29 +391,29 @@ virtual, וב-Y מסמנים את P(Y) כ-override.</p>
 <p><strong>ב.</strong> t2.GetId() מחזיר 1. בלי static לכל עצם יש count
 משלו, שמתחיל מ-0 ועולה פעם אחת בבנאי שלו. לכן לכל העצמים id = 1.</p>
 <h3 id="תרגיל-2-4">תרגיל 2</h3>
-<pre class="csharp"><code>1 public class Ticket
-2 {
-3 private static int next = 1001; // המספר שיקבל הכרטיס הבא
-4 private static int count = 0; // כמה כרטיסים נוצרו
-5 private int serial; // של כל כרטיס בנפרד
-6 public Ticket()
-7 {
-8 this.serial = next;
-9 next++;
-10 count++;
-11 }
-12 public int GetSerial() { return this.serial; }
-13 public static int HowMany() { return count; }
+<pre class="csharp"><code>1  public class Ticket
+2  {
+3      private static int next = 1001;    // המספר שיקבל הכרטיס הבא
+4      private static int count = 0;      // כמה כרטיסים נוצרו
+5      private int serial;                // של כל כרטיס בנפרד
+6      public Ticket()
+7      {
+8          this.serial = next;
+9          next++;
+10         count++;
+11     }
+12     public int GetSerial() { return this.serial; }
+13     public static int HowMany() { return count; }
 14 }
 15
 16 public class VipTicket : Ticket
 17 {
-18 private static int vipCount = 0;
-19 public VipTicket() : base()
-20 {
-21 vipCount++;
-22 }
-23 public static int VipCount() { return vipCount; }
+18     private static int vipCount = 0;
+19     public VipTicket() : base()
+20     {
+21         vipCount++;
+22     }
+23     public static int VipCount() { return vipCount; }
 24 }</code></pre>
 <p><strong>ג.</strong> HowMany() מחזירה 5, כי כל new VipTicket() מפעיל
 גם את Ticket(). VipCount() מחזירה 3. המספר הסידורי של כרטיס ה-VIP האחרון

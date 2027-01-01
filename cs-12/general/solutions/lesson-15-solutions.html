@@ -17,7 +17,7 @@
 q.Head() על תור ריק, והתוכנית קורסת עם NullReferenceException. הבדיקה
 !q.IsEmpty() מגיעה מאוחר מדי.</p>
 <p>ג. שורה 4 המתוקנת: מחליפים את סדר התנאים, ו-&gt; הופך ל-&gt;=.</p>
-<pre class="csharp"><code>4 while (!q.IsEmpty() &amp;&amp; q.Head().GetUrgency() &gt;= p.GetUrgency())</code></pre>
+<pre class="csharp"><code>4       while (!q.IsEmpty() &amp;&amp; q.Head().GetUrgency() &gt;= p.GetUrgency())</code></pre>
 <h3 id="שאלה-2-removeruns-שמתקדמת-אחרי-מחיקה">שאלה 2 – RemoveRuns
 שמתקדמת אחרי מחיקה</h3>
 <p>א. מעקב, סיבוב אחר סיבוב (5a ו-5b הן שתי החוליות עם 5, וכך גם 1a
@@ -73,29 +73,29 @@ q.Head() על תור ריק, והתוכנית קורסת עם NullReferenceExcep
 שנשאר, prev שוב נכון. לדוגמה 5 → 5 → 1 → 2 → 2 עם k = 2 נותן 1 → null,
 כמו שצריך. לכן הטעות נעלמת בבדיקה על דוגמה אחת.</p>
 <p>ג. מוסיפים else לפני שורה 19:</p>
-<pre class="csharp"><code>17 if (c &gt;= k)
-18 prev.SetNext(p);
-19 else
-20 prev = last;</code></pre>
+<pre class="csharp"><code>17          if (c &gt;= k)
+18              prev.SetNext(p);
+19          else
+20              prev = last;</code></pre>
 <p>הדגש שהיה מונע את הטעות: "אחרי מחיקה לא מתקדמים". בדיקה עצמית על מקרה
 קצה של "מופעים ברצף" (שני רצפים שנמחקים זה אחרי זה) הייתה מגלה אותה.</p>
 <h2 id="רמה-ב-אותו-רעיון-מצב-אחר">רמה ב' – אותו רעיון, מצב אחר</h2>
 <h3 id="שאלה-3-removelevel">שאלה 3 – RemoveLevel</h3>
-<pre class="csharp"><code>1 public static int RemoveLevel(Queue&lt;Patient&gt; q, int u)
-2 {
-3 q.Insert(null); // זקיף
-4 int count = 0;
-5 while (q.Head() != null)
-6 {
-7 Patient p = q.Remove();
-8 if (p.GetUrgency() == u)
-9 count++; // לא מחזירים לתור
-10 else
-11 q.Insert(p);
-12 }
-13 q.Remove(); // מוציאים את הזקיף
-14 return count;
-15 }</code></pre>
+<pre class="csharp"><code>1   public static int RemoveLevel(Queue&lt;Patient&gt; q, int u)
+2   {
+3       q.Insert(null);                  // זקיף
+4       int count = 0;
+5       while (q.Head() != null)
+6       {
+7           Patient p = q.Remove();
+8           if (p.GetUrgency() == u)
+9               count++;                 // לא מחזירים לתור
+10          else
+11              q.Insert(p);
+12      }
+13      q.Remove();                      // מוציאים את הזקיף
+14      return count;
+15  }</code></pre>
 <p>הזקיף עובד כי הוא מסמן מקום, לא מספר: מסיימים כשהוא מגיע לראש, ולא
 משנה כמה מטופלים נשארו בדרך. סיבוב לפי מספר עובד רק אם סופרים את הגודל
 המקורי לפני הלולאה ומשתמשים בו כמו שהוא: מי שמחשב מחדש את הגודל באמצע,
@@ -103,30 +103,30 @@ q.Head() על תור ריק, והתוכנית קורסת עם NullReferenceExcep
 עזר צריך זקיף. תור ריק: הזקיף מיד בראש, ומוחזר 0.</p>
 <p>סיבוכיות: O(n). כל מטופל יוצא פעם אחת, ונכנס פעם אחת לכל היותר.</p>
 <h3 id="שאלה-4-pathcount">שאלה 4 – PathCount</h3>
-<pre class="csharp"><code>1 public static int PathCount(BinNode&lt;int&gt; t, int k)
-2 {
-3 if (t == null)
-4 return 0;
-5 int rest = k - t.GetValue();
-6 if (!t.HasLeft() &amp;&amp; !t.HasRight()) // עלה: סוף מסלול
-7 {
-8 if (rest == 0)
-9 return 1;
-10 return 0;
-11 }
-12 return PathCount(t.GetLeft(), rest) + PathCount(t.GetRight(), rest);
-13 }</code></pre>
+<pre class="csharp"><code>1   public static int PathCount(BinNode&lt;int&gt; t, int k)
+2   {
+3       if (t == null)
+4           return 0;
+5       int rest = k - t.GetValue();
+6       if (!t.HasLeft() &amp;&amp; !t.HasRight())   // עלה: סוף מסלול
+7       {
+8           if (rest == 0)
+9               return 1;
+10          return 0;
+11      }
+12      return PathCount(t.GetLeft(), rest) + PathCount(t.GetRight(), rest);
+13  }</code></pre>
 <p>הבדיקה נעשית רק בעלה. מי שבודק rest == 0 בכל צומת סופר גם את הצומת 2
 הימני (סכום 8, לא עלה). ומי שמחזיר 1 על t == null סופר פעמיים כל עלה,
 וסופר גם את הצד הריק של צומת עם בן אחד.</p>
 <p>א. המסלולים בעץ: 1-3-2 = 6, 1-3-4 = 8, 1-5-2 = 8, 1-5-2-1 = 9. לכן
 עבור k = 7 מוחזר 0, ועבור k = 9 מוחזר 1.</p>
 <p>ב. לדוגמה:</p>
-<pre class="csharp"><code> 1
-/ \
-4 2
-\
-2</code></pre>
+<pre class="csharp"><code>       1
+      / \
+     4   2
+          \
+           2</code></pre>
 <p>שני מסלולים: 1 + 4 = 5 ו-1 + 2 + 2 = 5.</p>
 <p>ג. <strong>4</strong>. כל מסלול נגמר בעלה אחר, ולכן התשובה לכל היותר
 מספר העלים. בעץ עם 7 צמתים יש לכל היותר 4 עלים (עץ מלא בשלוש רמות).
@@ -134,50 +134,50 @@ q.Head() על תור ריק, והתוכנית קורסת עם NullReferenceExcep
 <p>ד. O(n): זימון אחד לכל צומת, עבודה קבועה בכל זימון.</p>
 <h2 id="רמה-ג-שאלה-5">רמה ג' – שאלה 5</h2>
 <p><strong>סעיף א – Merge</strong></p>
-<pre class="csharp"><code>1 public static Node&lt;Run&gt; Merge(Node&lt;Run&gt; a, Node&lt;Run&gt; b)
-2 {
-3 Node&lt;Run&gt; dummy = new Node&lt;Run&gt;(null);
-4 Node&lt;Run&gt; tail = dummy;
-5 for (Node&lt;Run&gt; p = a; p != null; p = p.GetNext())
-6 {
-7 Run r = p.GetValue();
-8 tail.SetNext(new Node&lt;Run&gt;(new Run(r.GetVal(), r.GetCount())));
-9 tail = tail.GetNext();
-10 }
-11 Node&lt;Run&gt; q = b;
-12 if (q != null &amp;&amp; tail != dummy &amp;&amp; tail.GetValue().GetVal() == q.GetValue().GetVal())
-13 {
-14 Run last = tail.GetValue();
-15 tail.SetValue(new Run(last.GetVal(), last.GetCount() + q.GetValue().GetCount()));
-16 q = q.GetNext();
-17 }
-18 for (; q != null; q = q.GetNext())
-19 {
-20 Run r = q.GetValue();
-21 tail.SetNext(new Node&lt;Run&gt;(new Run(r.GetVal(), r.GetCount())));
-22 tail = tail.GetNext();
-23 }
-24 return dummy.GetNext();
-25 }</code></pre>
+<pre class="csharp"><code>1   public static Node&lt;Run&gt; Merge(Node&lt;Run&gt; a, Node&lt;Run&gt; b)
+2   {
+3       Node&lt;Run&gt; dummy = new Node&lt;Run&gt;(null);
+4       Node&lt;Run&gt; tail = dummy;
+5       for (Node&lt;Run&gt; p = a; p != null; p = p.GetNext())
+6       {
+7           Run r = p.GetValue();
+8           tail.SetNext(new Node&lt;Run&gt;(new Run(r.GetVal(), r.GetCount())));
+9           tail = tail.GetNext();
+10      }
+11      Node&lt;Run&gt; q = b;
+12      if (q != null &amp;&amp; tail != dummy &amp;&amp; tail.GetValue().GetVal() == q.GetValue().GetVal())
+13      {
+14          Run last = tail.GetValue();
+15          tail.SetValue(new Run(last.GetVal(), last.GetCount() + q.GetValue().GetCount()));
+16          q = q.GetNext();
+17      }
+18      for (; q != null; q = q.GetNext())
+19      {
+20          Run r = q.GetValue();
+21          tail.SetNext(new Node&lt;Run&gt;(new Run(r.GetVal(), r.GetCount())));
+22          tail = tail.GetNext();
+23      }
+24      return dummy.GetNext();
+25  }</code></pre>
 <p>איחוד יכול לקרות רק בתפר: הרצף האחרון של a עם הראשון של b. בתוך כל
 שרשרת אין רצפים סמוכים עם אותו ערך, כי הן דחוסות. יוצרים Run חדש בכל
 חוליה, כדי לא לשתף עצמים עם a ו-b. באיחוד אי אפשר לשנות את ה-Run הקיים,
 כי אין לו Set: מחליפים את הערך של החוליה ב-SetValue. בדיקה: a ריקה (tail
 == dummy), b ריקה.</p>
 <p><strong>סעיף ב – AddValue</strong></p>
-<pre class="csharp"><code>1 public static Node&lt;Run&gt; AddValue(Node&lt;Run&gt; runs, int x)
-2 {
-3 if (runs == null)
-4 return new Node&lt;Run&gt;(new Run(x, 1));
-5 Node&lt;Run&gt; p = runs;
-6 while (p.HasNext())
-7 p = p.GetNext();
-8 if (p.GetValue().GetVal() == x)
-9 p.SetValue(new Run(x, p.GetValue().GetCount() + 1));
-10 else
-11 p.SetNext(new Node&lt;Run&gt;(new Run(x, 1)));
-12 return runs;
-13 }</code></pre>
+<pre class="csharp"><code>1   public static Node&lt;Run&gt; AddValue(Node&lt;Run&gt; runs, int x)
+2   {
+3       if (runs == null)
+4           return new Node&lt;Run&gt;(new Run(x, 1));
+5       Node&lt;Run&gt; p = runs;
+6       while (p.HasNext())
+7           p = p.GetNext();
+8       if (p.GetValue().GetVal() == x)
+9           p.SetValue(new Run(x, p.GetValue().GetCount() + 1));
+10      else
+11          p.SetNext(new Node&lt;Run&gt;(new Run(x, 1)));
+12      return runs;
+13  }</code></pre>
 <p><strong>סעיף ג.</strong> O(n + m): עוברים פעם אחת על a ופעם אחת על b,
 וכל חוליה חדשה נוספת ב-O(1) בזכות tail.</p>
 <p><strong>סעיף ד.</strong> התוצאה נכונה: כל ערך מצטרף לרצף האחרון או

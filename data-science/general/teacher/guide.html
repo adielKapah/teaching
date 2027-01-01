@@ -318,22 +318,22 @@ href="../../block01/lesson-01-slides.html">בלוק 1: מבוא
 בהרצה)</h3>
 <pre class="csharp"><code>nums = [4, 7, 1, 9]
 total = 0
-for x in nums: # צובר
-total += x
-print(total) # 21
-print(nums[1:3], nums[-1]) # [7, 1] 9 – החיתוך לא כולל את 3
+for x in nums:          # צובר
+    total += x
+print(total)            # 21
+print(nums[1:3], nums[-1])   # [7, 1] 9  – החיתוך לא כולל את 3
 
 def avg(lst):
-return sum(lst) / len(lst)
-print(avg(nums)) # 5.25
+    return sum(lst) / len(lst)
+print(avg(nums))        # 5.25
 
 for name, age in zip([&quot;dan&quot;, &quot;noa&quot;], [16, 17]):
-print(name, age) # dan 16 / noa 17</code></pre>
+    print(name, age)    # dan 16 / noa 17</code></pre>
 <pre class="csharp"><code>import numpy as np
 a = np.array([4, 7, 1, 9])
-print(a * 2) # [ 8 14 2 18] – פעולה על כל המערך בלי לולאה
-print(a.mean()) # 5.25
-print(a[a &gt; 3]) # [4 7 9] – אינדקס בוליאני
+print(a * 2)            # [ 8 14  2 18]  – פעולה על כל המערך בלי לולאה
+print(a.mean())         # 5.25
+print(a[a &gt; 3])         # [4 7 9]  – אינדקס בוליאני
 print(a.std().round(2)) # 3.03</code></pre>
 <p>האינדקס הבוליאני a[a &gt; 3] הוא הרעיון החשוב ביותר בבלוק: בבלוק 2
 הוא הופך ל־df[df['Age'] &gt; 30].</p>
@@ -461,21 +461,21 @@ print(x) – [1, 2, 3, 4]. ההשמה לא מעתיקה את הרשימה; x ו�
 </ul>
 <pre class="csharp"><code>import pandas as pd
 df = pd.read_csv(&quot;titanic_data.csv&quot;)
-print(len(df.loc[0:5])) # 6 – שורות 0 עד 5 כולל
-print(len(df.iloc[0:5])) # 5 – שורות 0 עד 4
-df.loc[0:2, [&#39;Name&#39;, &#39;Age&#39;]] # 3 שורות, 2 עמודות לפי שם
-df.iloc[1:3, 2:] # שורות 1–2, מהעמודה השלישית עד הסוף</code></pre>
+print(len(df.loc[0:5]))    # 6  – שורות 0 עד 5 כולל
+print(len(df.iloc[0:5]))   # 5  – שורות 0 עד 4
+df.loc[0:2, [&#39;Name&#39;, &#39;Age&#39;]]   # 3 שורות, 2 עמודות לפי שם
+df.iloc[1:3, 2:]               # שורות 1–2, מהעמודה השלישית עד הסוף</code></pre>
 <h3 id="הידע-סינון-שינוי-ומיון">הידע: סינון, שינוי ומיון</h3>
 <pre class="csharp"><code># סינון: בנות מתחת לגיל 18
 mask = (df[&#39;Sex&#39;] == &#39;female&#39;) &amp; (df[&#39;Age&#39;] &lt; 18)
-print(df[mask].shape[0]) # 55
+print(df[mask].shape[0])        # 55
 
 # עמודה מחושבת
 df[&#39;family&#39;] = df[&#39;SibSp&#39;] + df[&#39;Parch&#39;] + 1
 
 # מחיקה – לא משנה את df אם לא מציבים חזרה
 d = df.drop(columns=[&#39;Cabin&#39;])
-print(&#39;Cabin&#39; in df.columns, &#39;Cabin&#39; in d.columns) # True False
+print(&#39;Cabin&#39; in df.columns, &#39;Cabin&#39; in d.columns)   # True False
 
 df.sort_values(&#39;Fare&#39;, ascending=False).head(3)</code></pre>
 <ul>
@@ -638,7 +638,7 @@ s.std() נותן 2.14 ולא 2. numpy (np.std) מחלק ב־n ונותן 2. אם
 <pre class="csharp"><code>q1 = dm[&#39;price&#39;].quantile(0.25)
 q3 = dm[&#39;price&#39;].quantile(0.75)
 iqr = q3 - q1
-print((dm[&#39;price&#39;] &gt; q3 + 1.5 * iqr).sum()) # 3540</code></pre>
+print((dm[&#39;price&#39;] &gt; q3 + 1.5 * iqr).sum())   # 3540</code></pre>
 <h3 id="הידע-איזה-גרף-לאיזה-משתנה">הידע: איזה גרף לאיזה משתנה</h3>
 <p>קודם שואלים: המשתנה <strong>בדיד</strong> (קטגוריות: Sex, cut) או
 <strong>רציף</strong> (מספר: Age, price)?</p>
@@ -873,31 +873,31 @@ from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
 
 class MyKNN:
-def __init__(self, k):
-self.k = k
-def fit(self, X, y): # KNN &quot;לומד&quot; רק בזה שהוא שומר את הנתונים
-self.X = X
-self.y = y
-def predict_one(self, x):
-d = [np.linalg.norm(x - p) for p in self.X]
-idx = np.argsort(d)[:self.k] # האינדקסים של K הקרובים
-votes = list(self.y[idx])
-return max(votes, key=votes.count) # הצבעת רוב
-def predict(self, X):
-return np.array([self.predict_one(x) for x in X])
-def score(self, X, y):
-return (self.predict(X) == y).mean()
+    def __init__(self, k):
+        self.k = k
+    def fit(self, X, y):          # KNN &quot;לומד&quot; רק בזה שהוא שומר את הנתונים
+        self.X = X
+        self.y = y
+    def predict_one(self, x):
+        d = [np.linalg.norm(x - p) for p in self.X]
+        idx = np.argsort(d)[:self.k]      # האינדקסים של K הקרובים
+        votes = list(self.y[idx])
+        return max(votes, key=votes.count)  # הצבעת רוב
+    def predict(self, X):
+        return np.array([self.predict_one(x) for x in X])
+    def score(self, X, y):
+        return (self.predict(X) == y).mean()
 
 X, y = load_iris(return_X_y=True)
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
 mine = MyKNN(5)
 mine.fit(X_train, y_train)
-print(mine.score(X_test, y_test)) # 1.0
+print(mine.score(X_test, y_test))      # 1.0
 
 sk = KNeighborsClassifier(n_neighbors=5)
 sk.fit(X_train, y_train)
-print(sk.score(X_test, y_test)) # 1.0 – אותן תחזיות בדיוק</code></pre>
+print(sk.score(X_test, y_test))        # 1.0 – אותן תחזיות בדיוק</code></pre>
 <p><strong>המסר לכיתה:</strong> המחלקה שכתבנו והמחלקה של sklearn נותנות
 אותה תוצאה. sklearn היא לא קסם; היא קוד שמישהו כתב. והממשק זהה בכל
 המודלים: fit, predict, score.</p>
@@ -1133,9 +1133,9 @@ sklearn: confusion_matrix(y_true, y_pred). מי שהופך את הסדר מקב�
 <h3 id="קוד">קוד</h3>
 <pre class="csharp"><code>from sklearn.metrics import confusion_matrix, classification_report, ConfusionMatrixDisplay
 
-print(confusion_matrix(y_test, y_pred)) # קודם האמת, אחר כך החיזוי
-print(classification_report(y_test, y_pred)) # precision, recall, f1 לכל מחלקה
-ConfusionMatrixDisplay.from_predictions(y_test, y_pred) # ציור</code></pre>
+print(confusion_matrix(y_test, y_pred))        # קודם האמת, אחר כך החיזוי
+print(classification_report(y_test, y_pred))   # precision, recall, f1 לכל מחלקה
+ConfusionMatrixDisplay.from_predictions(y_test, y_pred)   # ציור</code></pre>
 <p>במחברות MNIST הישנות מופיע plot_confusion_matrix. הפונקציה הזו הוסרה
 מ־sklearn, וצריך להחליף אותה ב־ConfusionMatrixDisplay.</p>
 <h3 id="בדוק-את-עצמך-4">בדוק את עצמך</h3>
@@ -1293,24 +1293,24 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.svm import SVC
 
 df = pd.read_csv(&quot;titanic_data.csv&quot;)
-df = df.drop(columns=[&#39;PassengerId&#39;, &#39;Name&#39;, &#39;Ticket&#39;, &#39;Cabin&#39;]) # מזהים, וטור כמעט ריק
-df[&#39;Age&#39;] = df[&#39;Age&#39;].fillna(df[&#39;Age&#39;].median()) # השלמה בחציון
-df = df.dropna(subset=[&#39;Embarked&#39;]) # רק 2 שורות
+df = df.drop(columns=[&#39;PassengerId&#39;, &#39;Name&#39;, &#39;Ticket&#39;, &#39;Cabin&#39;])   # מזהים, וטור כמעט ריק
+df[&#39;Age&#39;] = df[&#39;Age&#39;].fillna(df[&#39;Age&#39;].median())                     # השלמה בחציון
+df = df.dropna(subset=[&#39;Embarked&#39;])                                   # רק 2 שורות
 df[&#39;Sex&#39;] = df[&#39;Sex&#39;].map({&#39;male&#39;: 0, &#39;female&#39;: 1})
-df = pd.get_dummies(df, columns=[&#39;Embarked&#39;], dtype=int) # 889 שורות, 10 עמודות
+df = pd.get_dummies(df, columns=[&#39;Embarked&#39;], dtype=int)              # 889 שורות, 10 עמודות
 
 X = df.drop(columns=[&#39;Survived&#39;])
 y = df[&#39;Survived&#39;]
 X_train, X_test, y_train, y_test = train_test_split(
-X, y, test_size=0.2, random_state=42, stratify=y)
+    X, y, test_size=0.2, random_state=42, stratify=y)
 
 scaler = StandardScaler()
-X_train_s = scaler.fit_transform(X_train) # לומד ממוצע וסטיית תקן מ־train בלבד
-X_test_s = scaler.transform(X_test) # משתמש באותם מספרים
+X_train_s = scaler.fit_transform(X_train)   # לומד ממוצע וסטיית תקן מ־train בלבד
+X_test_s = scaler.transform(X_test)         # משתמש באותם מספרים
 
 knn = KNeighborsClassifier(n_neighbors=7).fit(X_train_s, y_train)
 svm = SVC().fit(X_train_s, y_train)
-print(knn.score(X_test_s, y_test), svm.score(X_test_s, y_test)) # 0.787 0.809</code></pre>
+print(knn.score(X_test_s, y_test), svm.score(X_test_s, y_test))   # 0.787  0.809</code></pre>
 <p><strong>ההשפעה של הנרמול, באותה חלוקה בדיוק:</strong></p>
 <table>
 <colgroup>
@@ -1451,7 +1451,7 @@ test, ומזהה דליפת מידע בקוד של אחרים. המחוון דו
 <pre class="csharp"><code># שתי חלוקות: קודם מפרידים test, ואז מהשאר מפרידים validation
 X_temp, X_test, y_temp, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
 X_train, X_val, y_train, y_val = train_test_split(X_temp, y_temp, test_size=0.25, random_state=42, stratify=y_temp)
-print(len(X_train), len(X_val), len(X_test)) # 533 178 178
+print(len(X_train), len(X_val), len(X_test))    # 533 178 178
 
 scaler = StandardScaler().fit(X_train)
 X_train_s = scaler.transform(X_train)
@@ -1460,14 +1460,14 @@ X_test_s = scaler.transform(X_test)
 
 best_k, best_score = None, 0
 for k in range(1, 31, 2):
-model = KNeighborsClassifier(n_neighbors=k).fit(X_train_s, y_train)
-score = model.score(X_val_s, y_val) # בוחרים לפי validation
-if score &gt; best_score:
-best_k, best_score = k, score
-print(best_k, best_score) # 11 0.803
+    model = KNeighborsClassifier(n_neighbors=k).fit(X_train_s, y_train)
+    score = model.score(X_val_s, y_val)          # בוחרים לפי validation
+    if score &gt; best_score:
+        best_k, best_score = k, score
+print(best_k, best_score)                         # 11  0.803
 
 final = KNeighborsClassifier(n_neighbors=best_k).fit(X_train_s, y_train)
-print(final.score(X_test_s, y_test)) # 0.820 – פעם אחת</code></pre>
+print(final.score(X_test_s, y_test))              # 0.820 – פעם אחת</code></pre>
 <p>למה test_size=0.25 בחלוקה השנייה? כי 25% מתוך ה־80% שנשארו הם 20%
 מהכול. זו שאלת בעל פה טובה.</p>
 <h3 id="הידע-cross-validation">הידע: cross-validation</h3>
@@ -1483,12 +1483,12 @@ from sklearn.model_selection import GridSearchCV
 
 pipe = Pipeline([(&#39;scaler&#39;, StandardScaler()), (&#39;knn&#39;, KNeighborsClassifier())])
 params = {&#39;knn__n_neighbors&#39;: [3, 5, 7, 9, 11, 15],
-&#39;knn__weights&#39;: [&#39;uniform&#39;, &#39;distance&#39;]}
+          &#39;knn__weights&#39;: [&#39;uniform&#39;, &#39;distance&#39;]}
 grid = GridSearchCV(pipe, params, cv=5)
-grid.fit(X_temp, y_temp) # בלי test!
-print(grid.best_params_) # {&#39;knn__n_neighbors&#39;: 11, &#39;knn__weights&#39;: &#39;uniform&#39;}
-print(grid.best_score_) # 0.81 – ממוצע cross-validation
-print(grid.score(X_test, y_test)) # 0.826 – בדיקה אחת על test</code></pre>
+grid.fit(X_temp, y_temp)              # בלי test!
+print(grid.best_params_)              # {&#39;knn__n_neighbors&#39;: 11, &#39;knn__weights&#39;: &#39;uniform&#39;}
+print(grid.best_score_)               # 0.81 – ממוצע cross-validation
+print(grid.score(X_test, y_test))     # 0.826 – בדיקה אחת על test</code></pre>
 <ul>
 <li><p>GridSearch מנסה כל צירוף: 6 × 2 = 12 צירופים, כל אחד עם 5 folds,
 כלומר 60 אימונים.</p></li>
@@ -1743,11 +1743,11 @@ underfit).</p></li>
 from sklearn.neighbors import KNeighborsClassifier
 
 models = {&#39;KNN (K=5)&#39;: KNeighborsClassifier(n_neighbors=5),
-&#39;SVM linear&#39;: SVC(kernel=&#39;linear&#39;),
-&#39;SVM rbf&#39;: SVC(kernel=&#39;rbf&#39;)}
+          &#39;SVM linear&#39;: SVC(kernel=&#39;linear&#39;),
+          &#39;SVM rbf&#39;: SVC(kernel=&#39;rbf&#39;)}
 for name, model in models.items():
-model.fit(X_train_s, y_train)
-print(name, model.score(X_test_s, y_test))
+    model.fit(X_train_s, y_train)
+    print(name, model.score(X_test_s, y_test))
 # Iris (30% מבחן): KNN 0.911, linear 0.911, rbf 0.933</code></pre>
 <p>כל המודלים משתמשים באותו ממשק, ולכן השוואה היא לולאה קצרה. בפרויקט
 מסכמים בטבלה: מודל, היפר־פרמטרים שנבחרו, accuracy, recall של המחלקה
@@ -1829,15 +1829,15 @@ from sklearn.svm import SVC
 import matplotlib.pyplot as plt
 
 digits = load_digits()
-X, y = digits.data, digits.target # X: 1797 שורות × 64 עמודות
-plt.imshow(X[0].reshape(8, 8), cmap=&#39;gray&#39;) # הספרה 0
+X, y = digits.data, digits.target      # X: 1797 שורות × 64 עמודות
+plt.imshow(X[0].reshape(8, 8), cmap=&#39;gray&#39;)   # הספרה 0
 
 X_train, X_test, y_train, y_test = train_test_split(
-X, y, test_size=0.25, random_state=42, stratify=y)
-X_train, X_test = X_train / 16, X_test / 16 # נרמול פשוט: כל הפיקסלים באותה סקאלה
+    X, y, test_size=0.25, random_state=42, stratify=y)
+X_train, X_test = X_train / 16, X_test / 16    # נרמול פשוט: כל הפיקסלים באותה סקאלה
 
-print(KNeighborsClassifier(n_neighbors=3).fit(X_train, y_train).score(X_test, y_test)) # 0.984
-print(SVC().fit(X_train, y_train).score(X_test, y_test)) # 0.991</code></pre>
+print(KNeighborsClassifier(n_neighbors=3).fit(X_train, y_train).score(X_test, y_test))  # 0.984
+print(SVC().fit(X_train, y_train).score(X_test, y_test))                                # 0.991</code></pre>
 <p>כאן הנרמול פשוט: מחלקים במקסימום (16, ב־MNIST 255). כל העמודות כבר
 באותה סקאלה, ולכן אין צורך ב־fit על train.</p>
 <p><strong>התוצאות ב־MNIST המלא (מהמחברות של אריאל):</strong> SVM 0.986,

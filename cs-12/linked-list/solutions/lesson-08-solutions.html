@@ -31,12 +31,12 @@
 
 public void Add(Book b)
 {
-Node&lt;Book&gt; nn = new Node&lt;Book&gt;(b);
-if (books == null)
-books = nn;
-else
-last.SetNext(nn);
-last = nn;
+    Node&lt;Book&gt; nn = new Node&lt;Book&gt;(b);
+    if (books == null)
+        books = nn;
+    else
+        last.SetNext(nn);
+    last = nn;
 }</code></pre>
 <p>בגישת הדרך השנייה צריך לאתחל בבנאי גם את last = null, ולשים לב שכל
 פעולת מחיקה עלולה לשנות את החוליה האחרונה.</p>
@@ -46,15 +46,15 @@ CountBefore(2000) מחזירה 2, ו-CountBefore(1985) מחזירה 0.</p>
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public int CountBefore(int year)
 {
-int count = 0;
-Node&lt;Book&gt; p = books;
-while (p != null)
-{
-if (p.GetValue().GetYear() &lt; year)
-count++;
-p = p.GetNext();
-}
-return count;
+    int count = 0;
+    Node&lt;Book&gt; p = books;
+    while (p != null)
+    {
+        if (p.GetValue().GetYear() &lt; year)
+            count++;
+        p = p.GetNext();
+    }
+    return count;
 }</code></pre>
 <p>סורקים עם p, כדי לא לשנות את התכונה. עבור 1985 מוחזר 0 כי ההשוואה היא
 &lt; ולא &lt;=. סיבוכיות: O(n), מעבר אחד על השרשרת.</p>
@@ -64,17 +64,17 @@ return count;
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public Book Oldest()
 {
-if (books == null)
-return null;
-Book oldest = books.GetValue();
-Node&lt;Book&gt; p = books.GetNext();
-while (p != null)
-{
-if (p.GetValue().GetYear() &lt; oldest.GetYear())
-oldest = p.GetValue();
-p = p.GetNext();
-}
-return oldest;
+    if (books == null)
+        return null;
+    Book oldest = books.GetValue();
+    Node&lt;Book&gt; p = books.GetNext();
+    while (p != null)
+    {
+        if (p.GetValue().GetYear() &lt; oldest.GetYear())
+            oldest = p.GetValue();
+        p = p.GetNext();
+    }
+    return oldest;
 }</code></pre>
 <p>ב. המשתנה הוא מטיפוס Book, ומחזיק את הספר עצמו ולא רק את השנה. משווים
 בין ספרים לפי GetYear(). ההשוואה &lt; מבטיחה שכשיש שווים נשאר הראשון.
@@ -89,26 +89,26 @@ return oldest;
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public int RemoveBefore(int year)
 {
-int count = 0;
-while (books != null &amp;&amp; books.GetValue().GetYear() &lt; year)
-{
-books = books.GetNext();
-count++;
-}
-if (books == null)
-return count;
-Node&lt;Book&gt; prev = books;
-while (prev.HasNext())
-{
-if (prev.GetNext().GetValue().GetYear() &lt; year)
-{
-prev.SetNext(prev.GetNext().GetNext());
-count++;
-}
-else
-prev = prev.GetNext();
-}
-return count;
+    int count = 0;
+    while (books != null &amp;&amp; books.GetValue().GetYear() &lt; year)
+    {
+        books = books.GetNext();
+        count++;
+    }
+    if (books == null)
+        return count;
+    Node&lt;Book&gt; prev = books;
+    while (prev.HasNext())
+    {
+        if (prev.GetNext().GetValue().GetYear() &lt; year)
+        {
+            prev.SetNext(prev.GetNext().GetNext());
+            count++;
+        }
+        else
+            prev = prev.GetNext();
+    }
+    return count;
 }</code></pre>
 <p>ב. כאן רוצים למחוק את הראש, ולכן משנים את התכונה בכוונה: הספר שבראש
 באמת יוצא מהספרייה. בשאלה 2 רק סופרים, ושינוי של books היה מוחק ספרים
@@ -121,15 +121,15 @@ return count;
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public void AddSorted(Book b)
 {
-if (books == null || b.GetYear() &lt; books.GetValue().GetYear())
-{
-books = new Node&lt;Book&gt;(b, books);
-return;
-}
-Node&lt;Book&gt; p = books;
-while (p.HasNext() &amp;&amp; p.GetNext().GetValue().GetYear() &lt;= b.GetYear())
-p = p.GetNext();
-p.SetNext(new Node&lt;Book&gt;(b, p.GetNext()));
+    if (books == null || b.GetYear() &lt; books.GetValue().GetYear())
+    {
+        books = new Node&lt;Book&gt;(b, books);
+        return;
+    }
+    Node&lt;Book&gt; p = books;
+    while (p.HasNext() &amp;&amp; p.GetNext().GetValue().GetYear() &lt;= b.GetYear())
+        p = p.GetNext();
+    p.SetNext(new Node&lt;Book&gt;(b, p.GetNext()));
 }</code></pre>
 <p>שני פרטים שקובעים את הסדר בין שנים שוות:</p>
 <ul>
@@ -160,15 +160,15 @@ O(n²).</p>
 <p>ד. סורקים עם משתנה עזר:</p>
 <pre class="csharp"><code>public int CountByAuthor(string author)
 {
-int count = 0;
-Node&lt;Book&gt; p = books;
-while (p != null)
-{
-if (p.GetValue().GetAuthor() == author)
-count++;
-p = p.GetNext();
-}
-return count;
+    int count = 0;
+    Node&lt;Book&gt; p = books;
+    while (p != null)
+    {
+        if (p.GetValue().GetAuthor() == author)
+            count++;
+        p = p.GetNext();
+    }
+    return count;
 }</code></pre>
 <h2 id="רמה-ג-בנוסח-בגרות">רמה ג' – בנוסח בגרות</h2>
 <h3 id="שאלה-7">שאלה 7</h3>
@@ -180,15 +180,15 @@ return count;
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public int TotalTime(string artist)
 {
-int sum = 0;
-Node&lt;Song&gt; p = songs;
-while (p != null)
-{
-if (p.GetValue().GetArtist() == artist)
-sum += p.GetValue().GetSeconds();
-p = p.GetNext();
-}
-return sum;
+    int sum = 0;
+    Node&lt;Song&gt; p = songs;
+    while (p != null)
+    {
+        if (p.GetValue().GetArtist() == artist)
+            sum += p.GetValue().GetSeconds();
+        p = p.GetNext();
+    }
+    return sum;
 }</code></pre>
 <p><strong>ב.</strong> string TopArtist(): הזמר עם סכום הזמן הגדול ביותר
 (בשוויון: הראשון ברשימה; רשימה ריקה: null). חובה להשתמש בסעיף א'. בדוגמה
@@ -196,22 +196,22 @@ return sum;
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public string TopArtist()
 {
-if (songs == null)
-return null;
-string best = songs.GetValue().GetArtist();
-int bestTime = TotalTime(best);
-Node&lt;Song&gt; p = songs.GetNext();
-while (p != null)
-{
-int t = TotalTime(p.GetValue().GetArtist());
-if (t &gt; bestTime)
-{
-best = p.GetValue().GetArtist();
-bestTime = t;
-}
-p = p.GetNext();
-}
-return best;
+    if (songs == null)
+        return null;
+    string best = songs.GetValue().GetArtist();
+    int bestTime = TotalTime(best);
+    Node&lt;Song&gt; p = songs.GetNext();
+    while (p != null)
+    {
+        int t = TotalTime(p.GetValue().GetArtist());
+        if (t &gt; bestTime)
+        {
+            best = p.GetValue().GetArtist();
+            bestTime = t;
+        }
+        p = p.GetNext();
+    }
+    return best;
 }</code></pre>
 <p>זו תבנית מקסימום, רק שהערך שמשווים הוא TotalTime של הזמר בחוליה, ולא
 ערך ששמור בחוליה. ההשוואה &gt; ולא &gt;= שומרת על הזמר הראשון בשוויון.

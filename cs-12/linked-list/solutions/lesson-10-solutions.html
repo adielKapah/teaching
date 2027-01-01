@@ -24,15 +24,15 @@ first → 4 → -2 → 7 → 1 → 5 → null.</p>
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static int CountSmallerAfter(Node&lt;int&gt; p)
 {
-int count = 0;
-Node&lt;int&gt; q = p.GetNext();
-while (q != null)
-{
-if (q.GetValue() &lt; p.GetValue())
-count++;
-q = q.GetNext();
-}
-return count;
+    int count = 0;
+    Node&lt;int&gt; q = p.GetNext();
+    while (q != null)
+    {
+        if (q.GetValue() &lt; p.GetValue())
+            count++;
+        q = q.GetNext();
+    }
+    return count;
 }</code></pre>
 <p>הסריקה מתחילה ב-p.GetNext(), כי משווים רק לחוליות שאחרי p. הפעולה לא
 יודעת אם p הוא הראש או חוליה באמצע.</p>
@@ -44,14 +44,14 @@ return count;
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static int Pairs(Node&lt;int&gt; first)
 {
-int count = 0;
-Node&lt;int&gt; p = first;
-while (p != null)
-{
-count = count + CountSmallerAfter(p);
-p = p.GetNext();
-}
-return count;
+    int count = 0;
+    Node&lt;int&gt; p = first;
+    while (p != null)
+    {
+        count = count + CountSmallerAfter(p);
+        p = p.GetNext();
+    }
+    return count;
 }</code></pre>
 <p>בדוגמה: 2 (מ-5) + 3 (מ-8) + 1 (מ-2) + 1 (מ-6) + 0 (מ-1) = 7.</p>
 <p>ב. O(n²). לכל אחת מ-n החוליות קוראים ל-CountSmallerAfter, שעוברת על
@@ -67,25 +67,25 @@ return count;
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static bool Contains(Node&lt;int&gt; p, int x)
 {
-while (p != null)
-{
-if (p.GetValue() == x)
-return true;
-p = p.GetNext();
-}
-return false;
+    while (p != null)
+    {
+        if (p.GetValue() == x)
+            return true;
+        p = p.GetNext();
+    }
+    return false;
 }
 
 public static bool HasRepeat(Node&lt;int&gt; first)
 {
-Node&lt;int&gt; p = first;
-while (p != null)
-{
-if (Contains(p.GetNext(), p.GetValue()))
-return true;
-p = p.GetNext();
-}
-return false;
+    Node&lt;int&gt; p = first;
+    while (p != null)
+    {
+        if (Contains(p.GetNext(), p.GetValue()))
+            return true;
+        p = p.GetNext();
+    }
+    return false;
 }</code></pre>
 <p>Contains מקבלת את p.GetNext(), ולכן מחפשת רק בהמשך השרשרת. אילו הייתה
 מקבלת את p, היא הייתה מוצאת את החוליה עצמה ומחזירה true תמיד.</p>
@@ -101,18 +101,18 @@ return false;
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static int Between(Node&lt;int&gt; first, int x)
 {
-Node&lt;int&gt; p = first;
-while (p.GetValue() != x &amp;&amp; p.GetValue() != -x)
-p = p.GetNext();
-int target = -p.GetValue();
-int count = 0;
-p = p.GetNext();
-while (p.GetValue() != target)
-{
-count++;
-p = p.GetNext();
-}
-return count;
+    Node&lt;int&gt; p = first;
+    while (p.GetValue() != x &amp;&amp; p.GetValue() != -x)
+        p = p.GetNext();
+    int target = -p.GetValue();
+    int count = 0;
+    p = p.GetNext();
+    while (p.GetValue() != target)
+    {
+        count++;
+        p = p.GetNext();
+    }
+    return count;
 }</code></pre>
 <p>הלולאה הראשונה עוצרת בחוליה הראשונה שיש בה x או ‎-x. מה שמחפשים אחריה
 הוא הנגדי של מה שנמצא, ולכן target = -p.GetValue(). הלולאה השנייה ממשיכה
@@ -140,15 +140,15 @@ Node&lt;int&gt; pat): האם השרשרת מ-p מתחילה בכל הערכים 
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static bool StartsWith(Node&lt;int&gt; p, Node&lt;int&gt; pat)
 {
-Node&lt;int&gt; q = pat;
-while (p != null &amp;&amp; q != null)
-{
-if (p.GetValue() != q.GetValue())
-return false;
-p = p.GetNext();
-q = q.GetNext();
-}
-return q == null;
+    Node&lt;int&gt; q = pat;
+    while (p != null &amp;&amp; q != null)
+    {
+        if (p.GetValue() != q.GetValue())
+            return false;
+        p = p.GetNext();
+        q = q.GetNext();
+    }
+    return q == null;
 }</code></pre>
 <p>שני מצביעים שזזים יחד, כמו Equal בשיעור 9. ההבדל הוא בבדיקה אחרי
 הלולאה: מספיק ש-pat נגמרה (q == null). אם p נגמר קודם, השרשרת קצרה מדי
@@ -162,15 +162,15 @@ Node&lt;int&gt; pat): מכמה חוליות מתחילה הופעה של pat. ח
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static int CountMatches(Node&lt;int&gt; first, Node&lt;int&gt; pat)
 {
-int count = 0;
-Node&lt;int&gt; p = first;
-while (p != null)
-{
-if (StartsWith(p, pat))
-count++;
-p = p.GetNext();
-}
-return count;
+    int count = 0;
+    Node&lt;int&gt; p = first;
+    while (p != null)
+    {
+        if (StartsWith(p, pat))
+            count++;
+        p = p.GetNext();
+    }
+    return count;
 }</code></pre>
 <p>הלולאה החיצונית עוברת על כל נקודת התחלה, ומעבירה לסעיף א' את p, לא את
 first. כך כל חוליה היא ראש של השרשרת שבודקים.</p>

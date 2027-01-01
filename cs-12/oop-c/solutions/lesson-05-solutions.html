@@ -109,7 +109,7 @@ Puppy.</td>
 </table>
 <p>ב. שורה 4 לא תתקמפל: הקריאה האוטומטית ל-base() לא מוצאת בנאי בלי
 פרמטרים. התיקון:</p>
-<pre class="csharp"><code> 4 public Car(int speed, int seats) : base(speed)</code></pre>
+<pre class="csharp"><code> 4  public Car(int speed, int seats) : base(speed)</code></pre>
 <p>אחרי התיקון שורה 6 מיותרת, כי הבנאי של האב כבר מאתחל את speed.</p>
 <p>ג. כן. אין ב-Car קריאה ל-base.Describe(), ולכן מותר שהפעולה תהיה
 abstract. אז גם Vehicle חייבת להיות abstract class.</p>
@@ -164,27 +164,27 @@ static) תתאים, כך שאי אפשר להסיק מהקוד איזו מהשת
 <p><strong>א.</strong> שורות 3–4: אותו סוג עצם, טיפוסי הפניה שונים,
 תוצאות שונות. לכן Name לא virtual, ו-Derived מסתירה אותה. שורות 5–6:
 אותה תוצאה בשני טיפוסי ההפניה.</p>
-<pre class="csharp"><code> 1 public class Base
-2 {
-3 public string Name() { return &quot;Base&quot;; }
-4 public virtual int Code() { return 10; }
-5 }
-6 public class Derived : Base
-7 {
-8 public new string Name() { return &quot;Derived&quot;; }
-9 public override int Code() { return 20; }
-10 }</code></pre>
+<pre class="csharp"><code> 1  public class Base
+2  {
+3      public string Name() { return &quot;Base&quot;; }
+4      public virtual int Code() { return 10; }
+5  }
+6  public class Derived : Base
+7  {
+8      public new string Name() { return &quot;Derived&quot;; }
+9      public override int Code() { return 20; }
+10  }</code></pre>
 <p><strong>ב.</strong> פתרון שני: Code רק ב-Base, והיא מחזירה 20. שתי
 הקריאות מגיעות לאותה פעולה.</p>
-<pre class="csharp"><code> 1 public class Base
-2 {
-3 public string Name() { return &quot;Base&quot;; }
-4 public int Code() { return 20; }
-5 }
-6 public class Derived : Base
-7 {
-8 public new string Name() { return &quot;Derived&quot;; }
-9 }</code></pre>
+<pre class="csharp"><code> 1  public class Base
+2  {
+3      public string Name() { return &quot;Base&quot;; }
+4      public int Code() { return 20; }
+5  }
+6  public class Derived : Base
+7  {
+8      public new string Name() { return &quot;Derived&quot;; }
+9  }</code></pre>
 <p>כדאי להראות לתלמידים: מהפלט לבד אי אפשר לדעת איזה פתרון כתוב בפועל.
 פלט שווה לא מוכיח דריסה.</p>
 <p><strong>ג.</strong> ב-Base כותבים public virtual string Name(),
@@ -231,25 +231,25 @@ static) תתאים, כך שאי אפשר להסיק מהקוד איזו מהשת
 </tr>
 </tbody>
 </table>
-<pre class="csharp"><code> 1 public class Person
-2 {
-3 private string name;
-4 protected int id;
-5 protected static int total = 0;
-6 public Person(string name, int id)
-7 {
-8 this.name = name;
-9 this.id = id;
-10 }
-11 public string GetName()
-12 {
-13 return name;
-14 }
-15 public virtual double Pay(int hours)
-16 {
-17 return 30 * hours;
-18 }
-19 }</code></pre>
+<pre class="csharp"><code> 1  public class Person
+2  {
+3      private string name;
+4      protected int id;
+5      protected static int total = 0;
+6      public Person(string name, int id)
+7      {
+8          this.name = name;
+9          this.id = id;
+10      }
+11      public string GetName()
+12      {
+13          return name;
+14      }
+15      public virtual double Pay(int hours)
+16      {
+17          return 30 * hours;
+18      }
+19  }</code></pre>
 <p>מחוון: בנאי (2), id מוגנת (1), total מוגנת וסטטית (2), GetName (1),
 Pay וירטואלית עם הערך הנכון (2). name יכולה להיות private, כי Worker
 ניגשת אליה רק דרך GetName.</p>
@@ -269,16 +269,16 @@ Dana 5
 30 × 2 + 40 × 2 = 140. שורה 30: ToString של Worker. שורה 31: כל אחד משני
 הבנאים של Worker מגדיל את total פעם אחת, ונוצרו שני עצמי Worker.</p>
 <p><strong>ד.</strong> (6 נק')</p>
-<pre class="csharp"><code> 1 public static int CountRich(Person[] arr, int hours, double limit)
-2 {
-3 int count = 0;
-4 for (int i = 0; i &lt; arr.Length; i++)
-5 {
-6 if (arr[i] is Worker &amp;&amp; arr[i].Pay(hours) &gt; limit)
-7 count++;
-8 }
-9 return count;
-10 }</code></pre>
+<pre class="csharp"><code> 1  public static int CountRich(Person[] arr, int hours, double limit)
+2  {
+3      int count = 0;
+4      for (int i = 0; i &lt; arr.Length; i++)
+5      {
+6          if (arr[i] is Worker &amp;&amp; arr[i].Pay(hours) &gt; limit)
+7              count++;
+8      }
+9      return count;
+10  }</code></pre>
 <p>אין צורך בהסבה: Pay וירטואלית, ולכן arr[i].Pay(hours) מפעילה את הגרסה
 של Worker.</p>
 <p>סיבוכיות: O(n), כש-n אורך המערך. לולאה אחת של n איטרציות, ובכל

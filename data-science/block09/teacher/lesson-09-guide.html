@@ -86,19 +86,19 @@ print(digits.images[0]) (חוברת, תרגיל 2, בגרסה קטנה). למת�
 שונות עם אותה בהירות). התמונה הצבעונית china.jpg היא תמונת דוגמה שמגיעה
 עם sklearn – לא צריך להוריד כלום.</p>
 <pre class="csharp"><code>digits = load_digits()
-print(digits.images.shape, digits.data.shape) # (1797, 8, 8) (1797, 64)
+print(digits.images.shape, digits.data.shape)    # (1797, 8, 8) (1797, 64)
 first = digits.images[0]
 flat = first.reshape(64)
-print(np.array_equal(flat, digits.data[0])) # True
+print(np.array_equal(flat, digits.data[0]))      # True
 mean3 = digits.images[digits.target == 3].mean(axis=0)
 img = load_sample_image(&quot;china.jpg&quot;)
-print(img.shape, img[0, 0]) # (427, 640, 3) [174 201 231]
-print(img[:, :, 0].mean().round(1)) # 144.7
-gray = img.mean(axis=2) # (427, 640)
+print(img.shape, img[0, 0])                      # (427, 640, 3) [174 201 231]
+print(img[:, :, 0].mean().round(1))              # 144.7
+gray = img.mean(axis=2)                           # (427, 640)
 X, y = digits.data, digits.target
 mean_px = X.mean(axis=1).reshape(-1, 1)
-print(cross_val_score(KNeighborsClassifier(5), mean_px, y, cv=5).mean()) # 0.12
-print(cross_val_score(KNeighborsClassifier(5), X, y, cv=5).mean()) # 0.963</code></pre>
+print(cross_val_score(KNeighborsClassifier(5), mean_px, y, cv=5).mean())   # 0.12
+print(cross_val_score(KNeighborsClassifier(5), X, y, cv=5).mean())         # 0.963</code></pre>
 <p><strong>פתרונות למחברת:</strong> פיקסל בשורה 2, עמודה 5: 11. הפיקסל
 הבהיר ביותר ב־3 הממוצע: (7, 3). צבע ממוצע של flower.jpg: [55.1, 73.6,
 57.0] – ירוק. חצי עליון וחצי תחתון: 0.26.</p>
@@ -131,12 +131,12 @@ CV אם לנרמל, ומפרש טעויות.</p>
 הכיתה: רשת KNN פחות משנייה, רשת SVM כ־5 שניות.</p>
 <pre class="csharp"><code>X_tv, X_test, y_tv, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
 for name, model in [(&quot;KNN&quot;, KNeighborsClassifier(5)), (&quot;SVM&quot;, SVC())]:
-raw = cross_val_score(model, X_tv, y_tv, cv=5).mean()
-std = cross_val_score(make_pipeline(StandardScaler(), model), X_tv, y_tv, cv=5).mean()
-print(name, round(raw, 3), round(std, 3))
-# KNN 0.987 0.975 SVM 0.988 0.983
+    raw = cross_val_score(model, X_tv, y_tv, cv=5).mean()
+    std = cross_val_score(make_pipeline(StandardScaler(), model), X_tv, y_tv, cv=5).mean()
+    print(name, round(raw, 3), round(std, 3))
+# KNN 0.987 0.975   SVM 0.988 0.983
 gk = GridSearchCV(KNeighborsClassifier(),
-{&quot;n_neighbors&quot;: [1, 3, 5, 7, 9], &quot;weights&quot;: [&quot;uniform&quot;, &quot;distance&quot;]}, cv=5).fit(X_tv, y_tv)
+                  {&quot;n_neighbors&quot;: [1, 3, 5, 7, 9], &quot;weights&quot;: [&quot;uniform&quot;, &quot;distance&quot;]}, cv=5).fit(X_tv, y_tv)
 gs = GridSearchCV(SVC(), {&quot;C&quot;: [0.1, 1, 10, 100], &quot;gamma&quot;: [&quot;scale&quot;, 0.0001, 0.001, 0.01]}, cv=5).fit(X_tv, y_tv)
 # KNN: K = 1, CV 0.99, test 0.986 (5 טעויות, שלוש מהן 8 שנחזה כ־1)
 # SVM: C = 10, gamma = 0.001, CV 0.99, test 0.992 (3 טעויות)

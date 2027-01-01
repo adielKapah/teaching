@@ -10,19 +10,19 @@
 <p>נתונות הפעולות AddFirst ו-AddLast מהשיעור:</p>
 <pre class="csharp"><code>public static Node&lt;int&gt; AddFirst(Node&lt;int&gt; first, int x)
 {
-return new Node&lt;int&gt;(x, first);
+    return new Node&lt;int&gt;(x, first);
 }
 
 public static Node&lt;int&gt; AddLast(Node&lt;int&gt; first, int x)
 {
-Node&lt;int&gt; nn = new Node&lt;int&gt;(x);
-if (first == null)
-return nn;
-Node&lt;int&gt; p = first;
-while (p.HasNext())
-p = p.GetNext();
-p.SetNext(nn);
-return first;
+    Node&lt;int&gt; nn = new Node&lt;int&gt;(x);
+    if (first == null)
+        return nn;
+    Node&lt;int&gt; p = first;
+    while (p.HasNext())
+        p = p.GetNext();
+    p.SetNext(nn);
+    return first;
 }</code></pre>
 <p>וקטע הקוד ב-Main:</p>
 <pre class="csharp"><code>Node&lt;int&gt; chain = null;
@@ -94,10 +94,10 @@ x תהיה החוליה היחידה.</p>
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static Node&lt;int&gt; AddSecond(Node&lt;int&gt; first, int x)
 {
-if (first == null)
-return new Node&lt;int&gt;(x);
-first.SetNext(new Node&lt;int&gt;(x, first.GetNext()));
-return first;
+    if (first == null)
+        return new Node&lt;int&gt;(x);
+    first.SetNext(new Node&lt;int&gt;(x, first.GetNext()));
+    return first;
 }</code></pre>
 <p>בדיקה: על שרשרת עם חוליה אחת (4) מתקבל 4,0,, ועל שרשרת ריקה מתקבל 0,.
 סיבוכיות: O(1). אין לולאה, ומספר הפעולות קבוע בלי קשר לאורך השרשרת.</p>
@@ -110,11 +110,11 @@ return first;
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static void InsertAfterValue(Node&lt;int&gt; first, int v, int x)
 {
-Node&lt;int&gt; p = first;
-while (p != null &amp;&amp; p.GetValue() != v)
-p = p.GetNext();
-if (p != null)
-p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));
+    Node&lt;int&gt; p = first;
+    while (p != null &amp;&amp; p.GetValue() != v)
+        p = p.GetNext();
+    if (p != null)
+        p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));
 }</code></pre>
 <p>סדר התנאים ב-while חשוב: קודם p != null, ורק אחר כך הערך.</p>
 <p>א. למה הפעולה יכולה להיות void?</p>
@@ -133,13 +133,13 @@ int x) שמכניסה את x לפני המופע הראשון של v, ומחזי
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static Node&lt;int&gt; InsertBefore(Node&lt;int&gt; first, int v, int x)
 {
-if (first == null || first.GetValue() == v)
-return new Node&lt;int&gt;(x, first);
-Node&lt;int&gt; p = first;
-while (p.HasNext() &amp;&amp; p.GetNext().GetValue() != v)
-p = p.GetNext();
-p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));
-return first;
+    if (first == null || first.GetValue() == v)
+        return new Node&lt;int&gt;(x, first);
+    Node&lt;int&gt; p = first;
+    while (p.HasNext() &amp;&amp; p.GetNext().GetValue() != v)
+        p = p.GetNext();
+    p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));
+    return first;
 }</code></pre>
 <p>הרעיון: כדי להכניס <strong>לפני</strong> חוליה, עוצרים על החוליה
 שלפניה ובודקים את הערך של החוליה הבאה. כש-v לא מופיע, הלולאה עוצרת על
@@ -155,12 +155,12 @@ return first;
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static void DuplicateEach(Node&lt;int&gt; first)
 {
-Node&lt;int&gt; p = first;
-while (p != null)
-{
-p.SetNext(new Node&lt;int&gt;(p.GetValue(), p.GetNext()));
-p = p.GetNext().GetNext();
-}
+    Node&lt;int&gt; p = first;
+    while (p != null)
+    {
+        p.SetNext(new Node&lt;int&gt;(p.GetValue(), p.GetNext()));
+        p = p.GetNext().GetNext();
+    }
 }</code></pre>
 <p>ב. תלמיד כתב בסוף הלולאה p = p.GetNext();. מה יקרה בהרצה? הסבירו.</p>
 <p><strong>תשובה:</strong> לולאה אינסופית. אחרי ההכנסה החוליה הבאה היא
@@ -241,17 +241,17 @@ first, int x). הפעולה מקבלת שרשרת מסודרת ומכניסה א
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static Node&lt;int&gt; InsertSortedUnique(Node&lt;int&gt; first, int x)
 {
-if (first == null || x &lt; first.GetValue())
-return new Node&lt;int&gt;(x, first);
-if (x == first.GetValue())
-return first;
-Node&lt;int&gt; p = first;
-while (p.HasNext() &amp;&amp; p.GetNext().GetValue() &lt; x)
-p = p.GetNext();
-if (p.HasNext() &amp;&amp; p.GetNext().GetValue() == x)
-return first;
-p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));
-return first;
+    if (first == null || x &lt; first.GetValue())
+        return new Node&lt;int&gt;(x, first);
+    if (x == first.GetValue())
+        return first;
+    Node&lt;int&gt; p = first;
+    while (p.HasNext() &amp;&amp; p.GetNext().GetValue() &lt; x)
+        p = p.GetNext();
+    if (p.HasNext() &amp;&amp; p.GetNext().GetValue() == x)
+        return first;
+    p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));
+    return first;
 }</code></pre>
 <p>שתי הבדיקות של "כבר קיים" נחוצות: אחת לראש, ואחת לחוליה שהלולאה עצרה
 לפניה. הלולאה עוצרת על החוליה האחרונה שערכה קטן מ-x. לכן אם x קיים, הוא
@@ -263,14 +263,14 @@ source → 7 → 3 → 7 → 1 → 3 → null מוחזר 1 → 3 → 7 → null.
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static Node&lt;int&gt; BuildSorted(Node&lt;int&gt; source)
 {
-Node&lt;int&gt; result = null;
-Node&lt;int&gt; p = source;
-while (p != null)
-{
-result = InsertSortedUnique(result, p.GetValue());
-p = p.GetNext();
-}
-return result;
+    Node&lt;int&gt; result = null;
+    Node&lt;int&gt; p = source;
+    while (p != null)
+    {
+        result = InsertSortedUnique(result, p.GetValue());
+        p = p.GetNext();
+    }
+    return result;
 }</code></pre>
 <p>השרשרת source לא משתנה, כי רק קוראים ממנה ערכים, ו-InsertSortedUnique
 יוצרת חוליות חדשות. ההשמה result = ... חובה, כי בזימון הראשון השרשרת

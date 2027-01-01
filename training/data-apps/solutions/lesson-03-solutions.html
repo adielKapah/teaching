@@ -15,7 +15,7 @@ const string sql = &quot;SELECT Id, Title, Year FROM Books WHERE Author = @a&quo
 cmd.Parameters.AddWithValue(&quot;@a&quot;, author);
 await using SqlDataReader r = await cmd.ExecuteReaderAsync();
 while (await r.ReadAsync())
-list.Add(new Book { Id = r.GetInt32(0), Title = r.GetString(1), Year = r.GetInt32(2), Author = author });</code></pre>
+    list.Add(new Book { Id = r.GetInt32(0), Title = r.GetString(1), Year = r.GetInt32(2), Author = author });</code></pre>
 <p><strong>3.</strong> א. SELECT Id FROM Users WHERE UserName='admin'
 --' AND PasswordHash='...'. ב. כל מה שאחרי -- הוא הערה, לכן בדיקת הסיסמה
 נעלמת, והמשתמש נכנס כמנהל בלי סיסמה. ג.</p>
@@ -28,21 +28,21 @@ cmd.Parameters.AddWithValue(&quot;@n&quot;, name);</code></pre>
 <p><strong>5.</strong> ExecuteScalar, כי התוצאה היא ערך אחד:</p>
 <pre class="csharp"><code>public async Task&lt;int&gt; CountLateAsync()
 {
-await using var conn = new SqlConnection(cs);
-await conn.OpenAsync();
-const string sql = &quot;SELECT COUNT(*) FROM Loans WHERE ReturnDate IS NULL AND DueDate &lt; CAST(GETDATE() AS DATE)&quot;;
-await using var cmd = new SqlCommand(sql, conn);
-return (int)(await cmd.ExecuteScalarAsync())!;
+    await using var conn = new SqlConnection(cs);
+    await conn.OpenAsync();
+    const string sql = &quot;SELECT COUNT(*) FROM Loans WHERE ReturnDate IS NULL AND DueDate &lt; CAST(GETDATE() AS DATE)&quot;;
+    await using var cmd = new SqlCommand(sql, conn);
+    return (int)(await cmd.ExecuteScalarAsync())!;
 }</code></pre>
 <p><strong>6.</strong></p>
 <pre class="csharp"><code>public async Task&lt;bool&gt; RenameCategoryAsync(int id, string newName)
 {
-await using var conn = new SqlConnection(cs);
-await conn.OpenAsync();
-await using var cmd = new SqlCommand(&quot;UPDATE Categories SET Name=@n WHERE Id=@id&quot;, conn);
-cmd.Parameters.AddWithValue(&quot;@n&quot;, newName);
-cmd.Parameters.AddWithValue(&quot;@id&quot;, id);
-return await cmd.ExecuteNonQueryAsync() == 1;
+    await using var conn = new SqlConnection(cs);
+    await conn.OpenAsync();
+    await using var cmd = new SqlCommand(&quot;UPDATE Categories SET Name=@n WHERE Id=@id&quot;, conn);
+    cmd.Parameters.AddWithValue(&quot;@n&quot;, newName);
+    cmd.Parameters.AddWithValue(&quot;@id&quot;, id);
+    return await cmd.ExecuteNonQueryAsync() == 1;
 }</code></pre>
 <p>אם השם כבר קיים, אילוץ UNIQUE יזרוק SqlException. הלוגיקה יכולה לתפוס
 ולהחזיר הודעה מתאימה.</p>
@@ -57,16 +57,16 @@ return await cmd.ExecuteNonQueryAsync() == 1;
 <p><strong>9.</strong></p>
 <pre class="csharp"><code>// א
 var sf = await db.Books
-.Where(b =&gt; b.Category!.Name == &quot;מדע בדיוני&quot;)
-.OrderBy(b =&gt; b.Year)
-.ToListAsync();
+    .Where(b =&gt; b.Category!.Name == &quot;מדע בדיוני&quot;)
+    .OrderBy(b =&gt; b.Year)
+    .ToListAsync();
 
 // ב
 var perStudent = await db.Loans
-.Where(l =&gt; l.ReturnDate == null)
-.GroupBy(l =&gt; l.User!.FullName)
-.Select(g =&gt; new { Name = g.Key, Count = g.Count() })
-.ToListAsync();</code></pre>
+    .Where(l =&gt; l.ReturnDate == null)
+    .GroupBy(l =&gt; l.User!.FullName)
+    .Select(g =&gt; new { Name = g.Key, Count = g.Count() })
+    .ToListAsync();</code></pre>
 <p><strong>10.</strong> בלי Include, EF לא טוען את הקטגוריה ו-b.Category
 הוא null. תיקון: db.Books.Include(b =&gt; b.Category).ToListAsync().
 פתרון עדיף: Select ל-DTO שכולל CategoryName = b.Category!.Name, ואז EF

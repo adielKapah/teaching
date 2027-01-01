@@ -4,35 +4,35 @@
 <body><main>
 <nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/binary-trees/index.html">עצים בינאריים</a></nav>
 <p class="dl">⬇ <a href="lesson-05-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="עצים-בינאריים-שיעור-5-הסבר">עצים בינאריים, שיעור 5 – הסבר</h1>
-<p>שם: ______________ כיתה: ________</p>
+<p>שם: ______________   כיתה: ________</p>
 <p>היום הפעולות מחזירות bool. יש שתי תבניות: "קיים", שמחפשת צומת אחד
 שמתאים, ו"לכל", שבודקת שכל הצמתים מתאימים.</p>
 <h2 id="קיים">קיים</h2>
 <p>בעץ ריק אין שום צומת, ולכן מחזירים false. אחרת: הצומת מתאים, או שיש
 מתאים משמאל, או שיש מתאים מימין.</p>
-<pre class="csharp"><code>1 static bool Exists(BinNode&lt;int&gt; t, int x)
-2 {
-3 if (t == null)
-4 return false;
-5 return t.GetValue() == x || Exists(t.GetLeft(), x) || Exists(t.GetRight(), x);
-6 }</code></pre>
+<pre class="csharp"><code>1  static bool Exists(BinNode&lt;int&gt; t, int x)
+2  {
+3      if (t == null)
+4          return false;
+5      return t.GetValue() == x || Exists(t.GetLeft(), x) || Exists(t.GetRight(), x);
+6  }</code></pre>
 <p>האופרטור || עוצר בתשובה הראשונה שהיא true. לכן Exists(t1, 9) עוצרת
 אחרי שתי קריאות, ולא עוברת על כל העץ.</p>
 <h2 id="לכל">לכל</h2>
 <p>בעץ ריק אין צומת שמפר את התנאי, ולכן מחזירים true. אחרת: הצומת מתאים,
 וגם כל הצמתים משמאל, וגם כל הצמתים מימין.</p>
-<pre class="csharp"><code>1 static bool AllLess(BinNode&lt;int&gt; t, int x)
-2 {
-3 if (t == null)
-4 return true;
-5 return t.GetValue() &lt; x &amp;&amp; AllLess(t.GetLeft(), x) &amp;&amp; AllLess(t.GetRight(), x);
-6 }</code></pre>
+<pre class="csharp"><code>1  static bool AllLess(BinNode&lt;int&gt; t, int x)
+2  {
+3      if (t == null)
+4          return true;
+5      return t.GetValue() &lt; x &amp;&amp; AllLess(t.GetLeft(), x) &amp;&amp; AllLess(t.GetRight(), x);
+6  }</code></pre>
 <h2 id="תנאי-על-הבנים">תנאי על הבנים</h2>
 <p>כשהתנאי הוא על הבנים של הצומת, בודקים אותו לפני הקריאות, ומחזירים
 false מיד כשהוא מופר. דוגמה: עץ שבו לכל צומת יש אפס או שני בנים.</p>
-<pre class="csharp"><code>1 if (t.HasLeft() != t.HasRight())
-2 return false;
-3 return IsFull(t.GetLeft()) &amp;&amp; IsFull(t.GetRight());</code></pre>
+<pre class="csharp"><code>1  if (t.HasLeft() != t.HasRight())
+2      return false;
+3  return IsFull(t.GetLeft()) &amp;&amp; IsFull(t.GetRight());</code></pre>
 <h2 id="שימו-לב">שימו לב</h2>
 <ul>
 <li><p><strong>מקרה הבסיס</strong> הפוך בשתי התבניות: false בקיים, true

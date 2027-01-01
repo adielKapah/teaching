@@ -5,7 +5,7 @@
 <nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-foundations/index.html">מדמ&quot;ח יסודות (י–י&quot;א)</a> › <a href="../../cs-foundations/arrays/index.html">מערכים</a></nav>
 <p class="dl">⬇ <a href="lesson-06-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="מערכים-שיעור-6-הסבר-מערך-חדש-בגודל-מדויק">מערכים, שיעור 6 –
 הסבר: מערך חדש בגודל מדויק</h1>
-<p>שם: ____________________ כיתה: ______</p>
+<p>שם: ____________________  כיתה: ______</p>
 <h2 id="הבעיה">הבעיה</h2>
 <p>יש מערך של מספרים, ורוצים מערך חדש רק עם חלק מהם, למשל רק הזוגיים.
 הבעיה היא שכשיוצרים מערך עם new צריך לתת לו גודל מיד, ועוד לא יודעים כמה
@@ -18,19 +18,19 @@
 <li><p><strong>מעבר שני:</strong> עוברים שוב ומעתיקים את המתאימים, עם
 אינדקס נפרד j למערך החדש.</p></li>
 </ol>
-<pre class="csharp"><code>1 int[] arr = { 4, 7, 10, 3, 8 };
-2 int count = 0;
-3 for (int i = 0; i &lt; arr.Length; i++)
-4 if (arr[i] % 2 == 0)
-5 count++;
-6 int[] evens = new int[count];
-7 int j = 0;
-8 for (int i = 0; i &lt; arr.Length; i++)
-9 if (arr[i] % 2 == 0)
-10 {
-11 evens[j] = arr[i];
-12 j++;
-13 }</code></pre>
+<pre class="csharp"><code>1  int[] arr = { 4, 7, 10, 3, 8 };
+2  int count = 0;
+3  for (int i = 0; i &lt; arr.Length; i++)
+4      if (arr[i] % 2 == 0)
+5          count++;
+6  int[] evens = new int[count];
+7  int j = 0;
+8  for (int i = 0; i &lt; arr.Length; i++)
+9      if (arr[i] % 2 == 0)
+10     {
+11         evens[j] = arr[i];
+12         j++;
+13     }</code></pre>
 <p>בסוף evens מכיל 4 10 8, והאורך שלו 3.</p>
 <h2 id="למה-צריך-שני-אינדקסים">למה צריך שני אינדקסים</h2>
 <p>האינדקס i רץ על המערך המקורי, והאינדקס j מצביע על התא הפנוי הבא במערך
@@ -93,27 +93,27 @@
 <h2 id="שתי-טעויות-שכדאי-להכיר">שתי טעויות שכדאי להכיר</h2>
 <p><strong>גודל גדול מדי.</strong> אם יוצרים את המערך החדש בגודל של
 המערך המקורי, בסוף יש בו אפסים מיותרים:</p>
-<pre class="csharp"><code>1 int[] evens = new int[arr.Length]; // prints 4 10 8 0 0</code></pre>
+<pre class="csharp"><code>1  int[] evens = new int[arr.Length];   // prints 4 10 8 0 0</code></pre>
 <p><strong>אינדקס לא נכון.</strong> אם כותבים evens[i] במקום evens[j],
 מנסים לכתוב לתא שלא קיים, והתוכנית קורסת עם
 IndexOutOfRangeException.</p>
 <h2 id="פעולה-שמחזירה-מערך">פעולה שמחזירה מערך</h2>
 <p>את כל זה נוח לשים בפעולה שמחזירה את המערך החדש:</p>
-<pre class="csharp"><code>1 public static int[] Above(int[] arr, int limit)
-2 {
-3 int count = 0;
-4 for (int i = 0; i &lt; arr.Length; i++)
-5 if (arr[i] &gt; limit)
-6 count++;
-7 int[] result = new int[count];
-8 int j = 0;
-9 for (int i = 0; i &lt; arr.Length; i++)
-10 if (arr[i] &gt; limit)
-11 {
-12 result[j] = arr[i];
-13 j++;
-14 }
-15 return result;
+<pre class="csharp"><code>1  public static int[] Above(int[] arr, int limit)
+2  {
+3      int count = 0;
+4      for (int i = 0; i &lt; arr.Length; i++)
+5          if (arr[i] &gt; limit)
+6              count++;
+7      int[] result = new int[count];
+8      int j = 0;
+9      for (int i = 0; i &lt; arr.Length; i++)
+10         if (arr[i] &gt; limit)
+11         {
+12             result[j] = arr[i];
+13             j++;
+14         }
+15     return result;
 16 }</code></pre>
 <p>אם אף איבר לא מתאים, הפעולה מחזירה מערך באורך 0. זה תקין, והלולאה
 שמדפיסה אותו פשוט לא מתבצעת.</p>

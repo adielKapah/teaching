@@ -14,17 +14,17 @@
 <h2 id="העמסה-באותה-מחלקה">העמסה באותה מחלקה</h2>
 <p>במחלקה Animal יש עכשיו שתי פעולות בשם Speak. הראשונה בלי פרמטרים,
 והשנייה מקבלת כמה פעמים לחזור על הקול.</p>
-<pre class="csharp"><code>1 public virtual string Speak()
-2 {
-3 return &quot;...&quot;;
-4 }
+<pre class="csharp"><code>1  public virtual string Speak()
+2  {
+3      return &quot;...&quot;;
+4  }
 5
-6 public string Speak(int times)
-7 {
-8 string s = Speak();
-9 for (int i = 1; i &lt; times; i++)
-10 s = s + &quot; &quot; + Speak();
-11 return s;
+6  public string Speak(int times)
+7  {
+8      string s = Speak();
+9      for (int i = 1; i &lt; times; i++)
+10         s = s + &quot; &quot; + Speak();
+11     return s;
 12 }</code></pre>
 <p>הקריאה Speak() בשורות 8 ו־10 היא קריאה לפעולה הווירטואלית. לכן על כלב
 מקבלים Woof Woof Woof, ועל גור מקבלים Woof Yip Woof Yip, אף שהפעולה
@@ -32,27 +32,27 @@ Speak(int) כתובה רק בחיה.</p>
 <h2 id="העמסה-שיש-רק-בבן">העמסה שיש רק בבן</h2>
 <p>במחלקה Dog נוספה פעולה Speak שמקבלת מחרוזת. זו לא דריסה, כי הפרמטרים
 שונים. זו העמסה חדשה שקיימת רק בכלב.</p>
-<pre class="csharp"><code>1 public string Speak(string word)
-2 {
-3 return word + &quot;!&quot;;
-4 }</code></pre>
+<pre class="csharp"><code>1  public string Speak(string word)
+2  {
+3      return word + &quot;!&quot;;
+4  }</code></pre>
 <p>דרך משתנה מטיפוס כלב אפשר לקרוא לה. דרך משתנה מטיפוס חיה זו שגיאת
 קומפילציה, כי בחיה אין פעולה Speak שמקבלת מחרוזת. כדי לקרוא לה ממירים
 קודם לכלב.</p>
-<pre class="csharp"><code>1 Animal a = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
-2 // a.Speak(&quot;Grr&quot;); // compile error
-3 Console.WriteLine(((Dog)a).Speak(&quot;Grr&quot;)); // Grr!</code></pre>
+<pre class="csharp"><code>1  Animal a = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+2  // a.Speak(&quot;Grr&quot;);           // compile error
+3  Console.WriteLine(((Dog)a).Speak(&quot;Grr&quot;));   // Grr!</code></pre>
 <h2 id="המהדר-בוחר-העמסה-לפי-סוג-המשתנה">המהדר בוחר העמסה לפי סוג
 המשתנה</h2>
 <p>זו הנקודה החשובה בשיעור. נניח שיש שתי פעולות סטטיות:</p>
-<pre class="csharp"><code>1 static string Greet(Animal a) { return &quot;hello animal&quot;; }
-2 static string Greet(Dog d) { return &quot;hello dog&quot;; }
+<pre class="csharp"><code>1  static string Greet(Animal a) { return &quot;hello animal&quot;; }
+2  static string Greet(Dog d) { return &quot;hello dog&quot;; }
 3
-4 Dog d = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
-5 Animal a = d;
-6 Console.WriteLine(Greet(d)); // hello dog
-7 Console.WriteLine(Greet(a)); // hello animal
-8 Console.WriteLine(Greet((Dog)a)); // hello dog</code></pre>
+4  Dog d = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+5  Animal a = d;
+6  Console.WriteLine(Greet(d));         // hello dog
+7  Console.WriteLine(Greet(a));         // hello animal
+8  Console.WriteLine(Greet((Dog)a));    // hello dog</code></pre>
 <p>בשורה 7 העצם הוא כלב, ובכל זאת נבחרה הפעולה של החיה. המהדר בוחר העמסה
 לפני שהתוכנית רצה, והוא מכיר רק את סוג המשתנה a. לכן גם בלולאה על מערך
 של חיות, הקריאה Greet(zoo[i]) תמיד מחזירה hello animal, בזמן שהקריאה
@@ -62,14 +62,14 @@ zoo[i].Speak() מחזירה קול אחר לכל עצם.</p>
 <h2 id="העמסת-בנאים">העמסת בנאים</h2>
 <p>גם לבנאים אפשר לכתוב העמסה. בנאי אחד יכול לקרוא לבנאי אחר של אותה
 מחלקה עם this.</p>
-<pre class="csharp"><code>1 public Dog(string name, string breed) : base(name, 4)
-2 {
-3 this.breed = breed;
-4 }
+<pre class="csharp"><code>1  public Dog(string name, string breed) : base(name, 4)
+2  {
+3      this.breed = breed;
+4  }
 5
-6 public Dog(string name) : this(name, &quot;mixed&quot;)
-7 {
-8 }</code></pre>
+6  public Dog(string name) : this(name, &quot;mixed&quot;)
+7  {
+8  }</code></pre>
 <p>העצם new Dog("Max") מודפס Max (4 legs), mixed.</p>
 <h2 id="השוואה">השוואה</h2>
 <table>

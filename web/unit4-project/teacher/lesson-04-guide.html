@@ -730,286 +730,286 @@ OnGet של List קורא מחדש</td>
 והורצו מול שכבת מסד מדומה. Program.cs, Db.cs, Models/User.cs
 ו-appsettings.json לא משתנים מיחידה 3.</p>
 <p><strong>שתי שורות ב-Pages/Shared/_Layout.cshtml</strong></p>
-<pre class="csharp"><code>1 &lt;!-- before &lt;/head&gt; --&gt;
-2 &lt;link rel=&quot;stylesheet&quot; href=&quot;~/css/polish.css&quot; /&gt;
-3 &lt;!-- right after &lt;body&gt; --&gt;
-4 &lt;partial name=&quot;_Menu&quot; /&gt;</code></pre>
+<pre class="csharp"><code>1  &lt;!-- before &lt;/head&gt; --&gt;
+2  &lt;link rel=&quot;stylesheet&quot; href=&quot;~/css/polish.css&quot; /&gt;
+3  &lt;!-- right after &lt;body&gt; --&gt;
+4  &lt;partial name=&quot;_Menu&quot; /&gt;</code></pre>
 <p><strong>Pages/List.cshtml.cs</strong></p>
-<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
-2 using Microsoft.AspNetCore.Mvc.RazorPages;
-3 using Microsoft.Data.SqlClient;
-4 using MySite.Models;
+<pre class="csharp"><code>1   using Microsoft.AspNetCore.Mvc;
+2   using Microsoft.AspNetCore.Mvc.RazorPages;
+3   using Microsoft.Data.SqlClient;
+4   using MySite.Models;
 5
-6 namespace MySite.Pages;
+6   namespace MySite.Pages;
 7
-8 public class ListModel : PageModel
-9 {
-10 public List&lt;User&gt; Users { get; set; } = new List&lt;User&gt;();
-11 public string FullName { get; set; } = &quot;&quot;;
-12 public bool IsAdmin { get; set; }
+8   public class ListModel : PageModel
+9   {
+10      public List&lt;User&gt; Users { get; set; } = new List&lt;User&gt;();
+11      public string FullName { get; set; } = &quot;&quot;;
+12      public bool IsAdmin { get; set; }
 13
-14 public IActionResult OnGet()
-15 {
-16 // Only logged-in users may see the list
-17 if (HttpContext.Session.GetString(&quot;user&quot;) == null)
-18 {
-19 return RedirectToPage(&quot;/Login&quot;);
-20 }
-21 FullName = HttpContext.Session.GetString(&quot;fullName&quot;) ?? &quot;&quot;;
-22 IsAdmin = HttpContext.Session.GetString(&quot;isAdmin&quot;) == &quot;1&quot;;
+14      public IActionResult OnGet()
+15      {
+16          // Only logged-in users may see the list
+17          if (HttpContext.Session.GetString(&quot;user&quot;) == null)
+18          {
+19              return RedirectToPage(&quot;/Login&quot;);
+20          }
+21          FullName = HttpContext.Session.GetString(&quot;fullName&quot;) ?? &quot;&quot;;
+22          IsAdmin = HttpContext.Session.GetString(&quot;isAdmin&quot;) == &quot;1&quot;;
 23
-24 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
-25 conn.Open();
-26 string sql = &quot;SELECT Id, UserName, FullName, City, Age FROM Users ORDER BY FullName&quot;;
-27 using SqlCommand cmd = new SqlCommand(sql, conn);
-28 using SqlDataReader reader = cmd.ExecuteReader();
-29 while (reader.Read())
-30 {
-31 User u = new User();
-32 u.Id = (int)reader[&quot;Id&quot;];
-33 u.UserName = reader[&quot;UserName&quot;].ToString()!;
-34 u.FullName = reader[&quot;FullName&quot;].ToString()!;
-35 u.City = reader[&quot;City&quot;].ToString()!;
-36 u.Age = (int)reader[&quot;Age&quot;];
-37 Users.Add(u);
-38 }
-39 return Page();
-40 }
-41 }</code></pre>
+24          using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+25          conn.Open();
+26          string sql = &quot;SELECT Id, UserName, FullName, City, Age FROM Users ORDER BY FullName&quot;;
+27          using SqlCommand cmd = new SqlCommand(sql, conn);
+28          using SqlDataReader reader = cmd.ExecuteReader();
+29          while (reader.Read())
+30          {
+31              User u = new User();
+32              u.Id = (int)reader[&quot;Id&quot;];
+33              u.UserName = reader[&quot;UserName&quot;].ToString()!;
+34              u.FullName = reader[&quot;FullName&quot;].ToString()!;
+35              u.City = reader[&quot;City&quot;].ToString()!;
+36              u.Age = (int)reader[&quot;Age&quot;];
+37              Users.Add(u);
+38          }
+39          return Page();
+40      }
+41  }</code></pre>
 <p><strong>Pages/List.cshtml</strong></p>
-<pre class="csharp"><code>1 @page
-2 @model MySite.Pages.ListModel
-3 &lt;h1&gt;רשימת המשתמשים&lt;/h1&gt;
-4 &lt;p&gt;שלום @Model.FullName&lt;/p&gt;
+<pre class="csharp"><code>1   @page
+2   @model MySite.Pages.ListModel
+3   &lt;h1&gt;רשימת המשתמשים&lt;/h1&gt;
+4   &lt;p&gt;שלום @Model.FullName&lt;/p&gt;
 5
-6 @if (Model.Users.Count == 0)
-7 {
-8 &lt;p&gt;עדיין אין משתמשים רשומים.&lt;/p&gt;
-9 }
-10 else
-11 {
-12 &lt;table border=&quot;1&quot;&gt;
-13 &lt;tr&gt;
-14 &lt;th&gt;שם משתמש&lt;/th&gt;
-15 &lt;th&gt;שם מלא&lt;/th&gt;
-16 &lt;th&gt;עיר&lt;/th&gt;
-17 &lt;th&gt;גיל&lt;/th&gt;
-18 @if (Model.IsAdmin)
-19 {
-20 &lt;th&gt;ניהול&lt;/th&gt;
-21 }
-22 &lt;/tr&gt;
-23 @foreach (var u in Model.Users)
-24 {
-25 &lt;tr&gt;
-26 &lt;td&gt;@u.UserName&lt;/td&gt;
-27 &lt;td&gt;@u.FullName&lt;/td&gt;
-28 &lt;td&gt;@u.City&lt;/td&gt;
-29 &lt;td&gt;@u.Age&lt;/td&gt;
-30 @if (Model.IsAdmin)
-31 {
-32 &lt;td&gt;
-33 &lt;a href=&quot;/Edit?id=@u.Id&quot;&gt;עריכה&lt;/a&gt;
-34 &lt;form method=&quot;post&quot; asp-page=&quot;/Delete&quot; onsubmit=&quot;return confirm(&#39;למחוק את המשתמש?&#39;);&quot;&gt;
-35 &lt;input type=&quot;hidden&quot; name=&quot;id&quot; value=&quot;@u.Id&quot; /&gt;
-36 &lt;button type=&quot;submit&quot;&gt;מחיקה&lt;/button&gt;
-37 &lt;/form&gt;
-38 &lt;/td&gt;
-39 }
-40 &lt;/tr&gt;
-41 }
-42 &lt;/table&gt;
-43 }
-44 &lt;p&gt;סך הכול: @Model.Users.Count משתמשים&lt;/p&gt;</code></pre>
+6   @if (Model.Users.Count == 0)
+7   {
+8       &lt;p&gt;עדיין אין משתמשים רשומים.&lt;/p&gt;
+9   }
+10  else
+11  {
+12      &lt;table border=&quot;1&quot;&gt;
+13          &lt;tr&gt;
+14              &lt;th&gt;שם משתמש&lt;/th&gt;
+15              &lt;th&gt;שם מלא&lt;/th&gt;
+16              &lt;th&gt;עיר&lt;/th&gt;
+17              &lt;th&gt;גיל&lt;/th&gt;
+18              @if (Model.IsAdmin)
+19              {
+20                  &lt;th&gt;ניהול&lt;/th&gt;
+21              }
+22          &lt;/tr&gt;
+23          @foreach (var u in Model.Users)
+24          {
+25              &lt;tr&gt;
+26                  &lt;td&gt;@u.UserName&lt;/td&gt;
+27                  &lt;td&gt;@u.FullName&lt;/td&gt;
+28                  &lt;td&gt;@u.City&lt;/td&gt;
+29                  &lt;td&gt;@u.Age&lt;/td&gt;
+30                  @if (Model.IsAdmin)
+31                  {
+32                      &lt;td&gt;
+33                          &lt;a href=&quot;/Edit?id=@u.Id&quot;&gt;עריכה&lt;/a&gt;
+34                          &lt;form method=&quot;post&quot; asp-page=&quot;/Delete&quot; onsubmit=&quot;return confirm(&#39;למחוק את המשתמש?&#39;);&quot;&gt;
+35                              &lt;input type=&quot;hidden&quot; name=&quot;id&quot; value=&quot;@u.Id&quot; /&gt;
+36                              &lt;button type=&quot;submit&quot;&gt;מחיקה&lt;/button&gt;
+37                          &lt;/form&gt;
+38                      &lt;/td&gt;
+39                  }
+40              &lt;/tr&gt;
+41          }
+42      &lt;/table&gt;
+43  }
+44  &lt;p&gt;סך הכול: @Model.Users.Count משתמשים&lt;/p&gt;</code></pre>
 <p><strong>Pages/Delete.cshtml.cs</strong></p>
-<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
-2 using Microsoft.AspNetCore.Mvc.RazorPages;
-3 using Microsoft.Data.SqlClient;
+<pre class="csharp"><code>1   using Microsoft.AspNetCore.Mvc;
+2   using Microsoft.AspNetCore.Mvc.RazorPages;
+3   using Microsoft.Data.SqlClient;
 4
-5 namespace MySite.Pages;
+5   namespace MySite.Pages;
 6
-7 public class DeleteModel : PageModel
-8 {
-9 // Nobody should open this page directly
-10 public IActionResult OnGet()
-11 {
-12 return RedirectToPage(&quot;/List&quot;);
-13 }
+7   public class DeleteModel : PageModel
+8   {
+9       // Nobody should open this page directly
+10      public IActionResult OnGet()
+11      {
+12          return RedirectToPage(&quot;/List&quot;);
+13      }
 14
-15 public IActionResult OnPost(int id)
-16 {
-17 // Check on the server: hiding the button is not enough
-18 if (HttpContext.Session.GetString(&quot;isAdmin&quot;) != &quot;1&quot;)
-19 {
-20 return RedirectToPage(&quot;/Login&quot;);
-21 }
+15      public IActionResult OnPost(int id)
+16      {
+17          // Check on the server: hiding the button is not enough
+18          if (HttpContext.Session.GetString(&quot;isAdmin&quot;) != &quot;1&quot;)
+19          {
+20              return RedirectToPage(&quot;/Login&quot;);
+21          }
 22
-23 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
-24 conn.Open();
-25 string sql = &quot;DELETE FROM Users WHERE Id = @id&quot;;
-26 using SqlCommand cmd = new SqlCommand(sql, conn);
-27 cmd.Parameters.AddWithValue(&quot;@id&quot;, id);
-28 cmd.ExecuteNonQuery();
+23          using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+24          conn.Open();
+25          string sql = &quot;DELETE FROM Users WHERE Id = @id&quot;;
+26          using SqlCommand cmd = new SqlCommand(sql, conn);
+27          cmd.Parameters.AddWithValue(&quot;@id&quot;, id);
+28          cmd.ExecuteNonQuery();
 29
-30 return RedirectToPage(&quot;/List&quot;);
-31 }
-32 }</code></pre>
+30          return RedirectToPage(&quot;/List&quot;);
+31      }
+32  }</code></pre>
 <p><strong>Pages/Delete.cshtml</strong></p>
-<pre class="csharp"><code>1 @page
-2 @model MySite.Pages.DeleteModel
-3 @* This page has no view of its own: OnGet and OnPost always redirect *@</code></pre>
+<pre class="csharp"><code>1  @page
+2  @model MySite.Pages.DeleteModel
+3  @* This page has no view of its own: OnGet and OnPost always redirect *@</code></pre>
 <p><strong>Pages/Edit.cshtml.cs</strong></p>
-<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
-2 using Microsoft.AspNetCore.Mvc.RazorPages;
-3 using Microsoft.Data.SqlClient;
+<pre class="csharp"><code>1   using Microsoft.AspNetCore.Mvc;
+2   using Microsoft.AspNetCore.Mvc.RazorPages;
+3   using Microsoft.Data.SqlClient;
 4
-5 namespace MySite.Pages;
+5   namespace MySite.Pages;
 6
-7 public class EditModel : PageModel
-8 {
-9 [BindProperty] public int Id { get; set; }
-10 [BindProperty] public string FullName { get; set; } = &quot;&quot;;
-11 [BindProperty] public string City { get; set; } = &quot;&quot;;
-12 [BindProperty] public int Age { get; set; }
+7   public class EditModel : PageModel
+8   {
+9       [BindProperty] public int Id { get; set; }
+10      [BindProperty] public string FullName { get; set; } = &quot;&quot;;
+11      [BindProperty] public string City { get; set; } = &quot;&quot;;
+12      [BindProperty] public int Age { get; set; }
 13
-14 public string UserName { get; set; } = &quot;&quot;;
-15 public string Message { get; set; } = &quot;&quot;;
+14      public string UserName { get; set; } = &quot;&quot;;
+15      public string Message { get; set; } = &quot;&quot;;
 16
-17 // Step 1: load the row into the form
-18 public IActionResult OnGet(int id)
-19 {
-20 if (HttpContext.Session.GetString(&quot;isAdmin&quot;) != &quot;1&quot;)
-21 {
-22 return RedirectToPage(&quot;/Login&quot;);
-23 }
+17      // Step 1: load the row into the form
+18      public IActionResult OnGet(int id)
+19      {
+20          if (HttpContext.Session.GetString(&quot;isAdmin&quot;) != &quot;1&quot;)
+21          {
+22              return RedirectToPage(&quot;/Login&quot;);
+23          }
 24
-25 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
-26 conn.Open();
-27 string sql = &quot;SELECT Id, UserName, FullName, City, Age FROM Users WHERE Id = @id&quot;;
-28 using SqlCommand cmd = new SqlCommand(sql, conn);
-29 cmd.Parameters.AddWithValue(&quot;@id&quot;, id);
-30 using SqlDataReader reader = cmd.ExecuteReader();
+25          using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+26          conn.Open();
+27          string sql = &quot;SELECT Id, UserName, FullName, City, Age FROM Users WHERE Id = @id&quot;;
+28          using SqlCommand cmd = new SqlCommand(sql, conn);
+29          cmd.Parameters.AddWithValue(&quot;@id&quot;, id);
+30          using SqlDataReader reader = cmd.ExecuteReader();
 31
-32 if (!reader.Read())
-33 {
-34 // No such user: back to the list
-35 return RedirectToPage(&quot;/List&quot;);
-36 }
-37 Id = (int)reader[&quot;Id&quot;];
-38 UserName = reader[&quot;UserName&quot;].ToString()!;
-39 FullName = reader[&quot;FullName&quot;].ToString()!;
-40 City = reader[&quot;City&quot;].ToString()!;
-41 Age = (int)reader[&quot;Age&quot;];
-42 return Page();
-43 }
+32          if (!reader.Read())
+33          {
+34              // No such user: back to the list
+35              return RedirectToPage(&quot;/List&quot;);
+36          }
+37          Id = (int)reader[&quot;Id&quot;];
+38          UserName = reader[&quot;UserName&quot;].ToString()!;
+39          FullName = reader[&quot;FullName&quot;].ToString()!;
+40          City = reader[&quot;City&quot;].ToString()!;
+41          Age = (int)reader[&quot;Age&quot;];
+42          return Page();
+43      }
 44
-45 // Step 2: save the changes
-46 public IActionResult OnPost()
-47 {
-48 if (HttpContext.Session.GetString(&quot;isAdmin&quot;) != &quot;1&quot;)
-49 {
-50 return RedirectToPage(&quot;/Login&quot;);
-51 }
-52 if (string.IsNullOrWhiteSpace(FullName) || string.IsNullOrWhiteSpace(City) || Age &lt; 1 || Age &gt; 120)
-53 {
-54 Message = &quot;יש למלא שם ועיר, וגיל בין 1 ל-120&quot;;
-55 return Page();
-56 }
+45      // Step 2: save the changes
+46      public IActionResult OnPost()
+47      {
+48          if (HttpContext.Session.GetString(&quot;isAdmin&quot;) != &quot;1&quot;)
+49          {
+50              return RedirectToPage(&quot;/Login&quot;);
+51          }
+52          if (string.IsNullOrWhiteSpace(FullName) || string.IsNullOrWhiteSpace(City) || Age &lt; 1 || Age &gt; 120)
+53          {
+54              Message = &quot;יש למלא שם ועיר, וגיל בין 1 ל-120&quot;;
+55              return Page();
+56          }
 57
-58 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
-59 conn.Open();
-60 string sql = &quot;UPDATE Users SET FullName = @f, City = @c, Age = @a WHERE Id = @id&quot;;
-61 using SqlCommand cmd = new SqlCommand(sql, conn);
-62 cmd.Parameters.AddWithValue(&quot;@f&quot;, FullName);
-63 cmd.Parameters.AddWithValue(&quot;@c&quot;, City);
-64 cmd.Parameters.AddWithValue(&quot;@a&quot;, Age);
-65 cmd.Parameters.AddWithValue(&quot;@id&quot;, Id);
-66 cmd.ExecuteNonQuery();
+58          using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+59          conn.Open();
+60          string sql = &quot;UPDATE Users SET FullName = @f, City = @c, Age = @a WHERE Id = @id&quot;;
+61          using SqlCommand cmd = new SqlCommand(sql, conn);
+62          cmd.Parameters.AddWithValue(&quot;@f&quot;, FullName);
+63          cmd.Parameters.AddWithValue(&quot;@c&quot;, City);
+64          cmd.Parameters.AddWithValue(&quot;@a&quot;, Age);
+65          cmd.Parameters.AddWithValue(&quot;@id&quot;, Id);
+66          cmd.ExecuteNonQuery();
 67
-68 return RedirectToPage(&quot;/List&quot;);
-69 }
-70 }</code></pre>
+68          return RedirectToPage(&quot;/List&quot;);
+69      }
+70  }</code></pre>
 <p><strong>Pages/Edit.cshtml</strong></p>
-<pre class="csharp"><code>1 @page
-2 @model MySite.Pages.EditModel
-3 &lt;h1&gt;עריכת משתמש @Model.UserName&lt;/h1&gt;
+<pre class="csharp"><code>1   @page
+2   @model MySite.Pages.EditModel
+3   &lt;h1&gt;עריכת משתמש @Model.UserName&lt;/h1&gt;
 4
-5 &lt;form method=&quot;post&quot; onsubmit=&quot;return checkEdit();&quot;&gt;
-6 &lt;input type=&quot;hidden&quot; name=&quot;Id&quot; value=&quot;@Model.Id&quot; /&gt;
-7 &lt;p&gt;שם מלא: &lt;input type=&quot;text&quot; id=&quot;fullName&quot; name=&quot;FullName&quot; value=&quot;@Model.FullName&quot; /&gt;&lt;/p&gt;
-8 &lt;p&gt;עיר: &lt;input type=&quot;text&quot; id=&quot;city&quot; name=&quot;City&quot; value=&quot;@Model.City&quot; /&gt;&lt;/p&gt;
-9 &lt;p&gt;גיל: &lt;input type=&quot;number&quot; id=&quot;age&quot; name=&quot;Age&quot; value=&quot;@Model.Age&quot; /&gt;&lt;/p&gt;
-10 &lt;button type=&quot;submit&quot;&gt;שמירה&lt;/button&gt;
-11 &lt;a href=&quot;/List&quot;&gt;ביטול&lt;/a&gt;
-12 &lt;/form&gt;
-13 &lt;p id=&quot;msg&quot;&gt;@Model.Message&lt;/p&gt;
+5   &lt;form method=&quot;post&quot; onsubmit=&quot;return checkEdit();&quot;&gt;
+6       &lt;input type=&quot;hidden&quot; name=&quot;Id&quot; value=&quot;@Model.Id&quot; /&gt;
+7       &lt;p&gt;שם מלא: &lt;input type=&quot;text&quot; id=&quot;fullName&quot; name=&quot;FullName&quot; value=&quot;@Model.FullName&quot; /&gt;&lt;/p&gt;
+8       &lt;p&gt;עיר: &lt;input type=&quot;text&quot; id=&quot;city&quot; name=&quot;City&quot; value=&quot;@Model.City&quot; /&gt;&lt;/p&gt;
+9       &lt;p&gt;גיל: &lt;input type=&quot;number&quot; id=&quot;age&quot; name=&quot;Age&quot; value=&quot;@Model.Age&quot; /&gt;&lt;/p&gt;
+10      &lt;button type=&quot;submit&quot;&gt;שמירה&lt;/button&gt;
+11      &lt;a href=&quot;/List&quot;&gt;ביטול&lt;/a&gt;
+12  &lt;/form&gt;
+13  &lt;p id=&quot;msg&quot;&gt;@Model.Message&lt;/p&gt;
 14
-15 &lt;script&gt;
-16 function checkEdit() {
-17 let name = document.getElementById(&quot;fullName&quot;).value;
-18 let city = document.getElementById(&quot;city&quot;).value;
-19 let age = document.getElementById(&quot;age&quot;).value;
-20 if (name.length == 0 || city.length == 0) {
-21 document.getElementById(&quot;msg&quot;).innerHTML = &quot;יש למלא שם ועיר&quot;;
-22 return false;
-23 }
-24 if (isNaN(age) || age &lt; 1 || age &gt; 120) {
-25 document.getElementById(&quot;msg&quot;).innerHTML = &quot;גיל בין 1 ל-120&quot;;
-26 return false;
-27 }
-28 return true;
-29 }
-30 &lt;/script&gt;</code></pre>
+15  &lt;script&gt;
+16      function checkEdit() {
+17          let name = document.getElementById(&quot;fullName&quot;).value;
+18          let city = document.getElementById(&quot;city&quot;).value;
+19          let age = document.getElementById(&quot;age&quot;).value;
+20          if (name.length == 0 || city.length == 0) {
+21              document.getElementById(&quot;msg&quot;).innerHTML = &quot;יש למלא שם ועיר&quot;;
+22              return false;
+23          }
+24          if (isNaN(age) || age &lt; 1 || age &gt; 120) {
+25              document.getElementById(&quot;msg&quot;).innerHTML = &quot;גיל בין 1 ל-120&quot;;
+26              return false;
+27          }
+28          return true;
+29      }
+30  &lt;/script&gt;</code></pre>
 <p><strong>Pages/Logout.cshtml.cs</strong> (ו-Logout.cshtml שבו רק @page
 ו-@model)</p>
-<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
-2 using Microsoft.AspNetCore.Mvc.RazorPages;
+<pre class="csharp"><code>1   using Microsoft.AspNetCore.Mvc;
+2   using Microsoft.AspNetCore.Mvc.RazorPages;
 3
-4 namespace MySite.Pages;
+4   namespace MySite.Pages;
 5
-6 public class LogoutModel : PageModel
-7 {
-8 public IActionResult OnGet()
-9 {
-10 HttpContext.Session.Clear();
-11 return RedirectToPage(&quot;/Index&quot;);
-12 }
-13 }</code></pre>
+6   public class LogoutModel : PageModel
+7   {
+8       public IActionResult OnGet()
+9       {
+10          HttpContext.Session.Clear();
+11          return RedirectToPage(&quot;/Index&quot;);
+12      }
+13  }</code></pre>
 <p><strong>Pages/Shared/_Menu.cshtml</strong></p>
-<pre class="csharp"><code>1 @* Shared menu: put &lt;partial name=&quot;_Menu&quot; /&gt; inside the body of _Layout.cshtml *@
-2 @{
-3 string? user = Context.Session.GetString(&quot;user&quot;);
-4 bool isAdmin = Context.Session.GetString(&quot;isAdmin&quot;) == &quot;1&quot;;
-5 }
-6 &lt;nav class=&quot;menu&quot;&gt;
-7 &lt;a href=&quot;/&quot;&gt;דף הבית&lt;/a&gt;
-8 @if (user == null)
-9 {
-10 &lt;a href=&quot;/Register&quot;&gt;הרשמה&lt;/a&gt;
-11 &lt;a href=&quot;/Login&quot;&gt;כניסה&lt;/a&gt;
-12 }
-13 else
-14 {
-15 &lt;a href=&quot;/List&quot;&gt;רשימת משתמשים&lt;/a&gt;
-16 @if (isAdmin)
-17 {
-18 &lt;span class=&quot;badge&quot;&gt;מנהל&lt;/span&gt;
-19 }
-20 &lt;span&gt;שלום @user&lt;/span&gt;
-21 &lt;a href=&quot;/Logout&quot;&gt;יציאה&lt;/a&gt;
-22 }
-23 &lt;/nav&gt;</code></pre>
+<pre class="csharp"><code>1   @* Shared menu: put &lt;partial name=&quot;_Menu&quot; /&gt; inside the body of _Layout.cshtml *@
+2   @{
+3       string? user = Context.Session.GetString(&quot;user&quot;);
+4       bool isAdmin = Context.Session.GetString(&quot;isAdmin&quot;) == &quot;1&quot;;
+5   }
+6   &lt;nav class=&quot;menu&quot;&gt;
+7       &lt;a href=&quot;/&quot;&gt;דף הבית&lt;/a&gt;
+8       @if (user == null)
+9       {
+10          &lt;a href=&quot;/Register&quot;&gt;הרשמה&lt;/a&gt;
+11          &lt;a href=&quot;/Login&quot;&gt;כניסה&lt;/a&gt;
+12      }
+13      else
+14      {
+15          &lt;a href=&quot;/List&quot;&gt;רשימת משתמשים&lt;/a&gt;
+16          @if (isAdmin)
+17          {
+18              &lt;span class=&quot;badge&quot;&gt;מנהל&lt;/span&gt;
+19          }
+20          &lt;span&gt;שלום @user&lt;/span&gt;
+21          &lt;a href=&quot;/Logout&quot;&gt;יציאה&lt;/a&gt;
+22      }
+23  &lt;/nav&gt;</code></pre>
 <p><strong>wwwroot/css/polish.css</strong></p>
-<pre class="csharp"><code>1 /* Session 14: small polish, add &lt;link rel=&quot;stylesheet&quot; href=&quot;~/css/polish.css&quot; /&gt; to _Layout */
-2 body { direction: rtl; font-family: Arial, sans-serif; }
-3 .menu { display: flex; gap: 16px; padding: 10px 16px; background: #14213D; }
-4 .menu a, .menu span { color: #F7F5EF; text-decoration: none; }
-5 .menu a:hover { text-decoration: underline; }
-6 .badge { background: #E07A1F; padding: 0 8px; border-radius: 6px; }
-7 table { border-collapse: collapse; }
-8 th, td { padding: 6px 12px; }
-9 th { background: #EFEBE1; }
-10 td form { display: inline; }
-11 #msg { color: #B00020; }</code></pre>
+<pre class="csharp"><code>1   /* Session 14: small polish, add &lt;link rel=&quot;stylesheet&quot; href=&quot;~/css/polish.css&quot; /&gt; to _Layout */
+2   body { direction: rtl; font-family: Arial, sans-serif; }
+3   .menu { display: flex; gap: 16px; padding: 10px 16px; background: #14213D; }
+4   .menu a, .menu span { color: #F7F5EF; text-decoration: none; }
+5   .menu a:hover { text-decoration: underline; }
+6   .badge { background: #E07A1F; padding: 0 8px; border-radius: 6px; }
+7   table { border-collapse: collapse; }
+8   th, td { padding: 6px 12px; }
+9   th { background: #EFEBE1; }
+10  td form { display: inline; }
+11  #msg { color: #B00020; }</code></pre>
 
 </main></body></html>

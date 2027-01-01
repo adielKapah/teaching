@@ -20,19 +20,19 @@ Insert, Remove, Head, IsEmpty.</p>
 <p>המחלקה Patient (מטופל במרפאה):</p>
 <pre class="csharp"><code>public class Patient
 {
-private string name; // שם
-private int age; // גיל
-private int urgency; // דחיפות: 1 (נמוכה) עד 5 (גבוהה)
+    private string name;   // שם
+    private int age;       // גיל
+    private int urgency;   // דחיפות: 1 (נמוכה) עד 5 (גבוהה)
 
-public Patient(string name, int age, int urgency) { ... }
-public string GetName() { ... }
-public int GetAge() { ... }
-public int GetUrgency() { ... }
-public void SetUrgency(int urgency) { ... }
-public override string ToString() // לדוגמה: Dana(2)
-{
-return name + &quot;(&quot; + urgency + &quot;)&quot;;
-}
+    public Patient(string name, int age, int urgency) { ... }
+    public string GetName() { ... }
+    public int GetAge() { ... }
+    public int GetUrgency() { ... }
+    public void SetUrgency(int urgency) { ... }
+    public override string ToString()   // לדוגמה: Dana(2)
+    {
+        return name + &quot;(&quot; + urgency + &quot;)&quot;;
+    }
 }</code></pre>
 <p><strong>התור לדוגמה</strong> (בשאלות 2–9), מהראש לסוף:</p>
 <table>
@@ -182,18 +182,18 @@ Console.WriteLine(p.GetName());</code></pre>
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static int CountUrgent(Queue&lt;Patient&gt; q, int level)
 {
-Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
-int count = 0;
-while (!q.IsEmpty())
-{
-Patient p = q.Remove();
-if (p.GetUrgency() &gt;= level)
-count++;
-tmp.Insert(p);
-}
-while (!tmp.IsEmpty()) // החזרת התור
-q.Insert(tmp.Remove());
-return count;
+    Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+    int count = 0;
+    while (!q.IsEmpty())
+    {
+        Patient p = q.Remove();
+        if (p.GetUrgency() &gt;= level)
+            count++;
+        tmp.Insert(p);
+    }
+    while (!tmp.IsEmpty())        // החזרת התור
+        q.Insert(tmp.Remove());
+    return count;
 }</code></pre>
 <p>על התור לדוגמה עם 3 מוחזר 3 (Omer, Noa, Eli).</p>
 <p><strong>סיבוכיות O(n):</strong> שתי לולאות זו אחרי זו, כל אחת רצה n
@@ -205,20 +205,20 @@ return count;
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static double AvgAge(Queue&lt;Patient&gt; q)
 {
-Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
-int sum = 0, count = 0;
-while (!q.IsEmpty())
-{
-Patient p = q.Remove();
-sum += p.GetAge();
-count++;
-tmp.Insert(p);
-}
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
-if (count == 0)
-return 0;
-return (double)sum / count;
+    Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+    int sum = 0, count = 0;
+    while (!q.IsEmpty())
+    {
+        Patient p = q.Remove();
+        sum += p.GetAge();
+        count++;
+        tmp.Insert(p);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    if (count == 0)
+        return 0;
+    return (double)sum / count;
 }</code></pre>
 <p>על התור לדוגמה מוחזר 227 / 5 = 45.4.</p>
 <p><strong>סיבוכיות O(n):</strong> מעבר אחד על התור ומעבר אחד להחזרה,
@@ -241,17 +241,17 @@ Console.WriteLine(q.Head().GetUrgency());</code></pre>
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static Queue&lt;Patient&gt; DeepCopy(Queue&lt;Patient&gt; q)
 {
-Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
-Queue&lt;Patient&gt; copy = new Queue&lt;Patient&gt;();
-while (!q.IsEmpty())
-{
-Patient p = q.Remove();
-tmp.Insert(p);
-copy.Insert(new Patient(p.GetName(), p.GetAge(), p.GetUrgency()));
-}
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
-return copy;
+    Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+    Queue&lt;Patient&gt; copy = new Queue&lt;Patient&gt;();
+    while (!q.IsEmpty())
+    {
+        Patient p = q.Remove();
+        tmp.Insert(p);
+        copy.Insert(new Patient(p.GetName(), p.GetAge(), p.GetUrgency()));
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return copy;
 }</code></pre>
 <p>ההבדל היחיד מ־Copy הוא new Patient(...): נוצר עצם חדש עם אותם ערכים.
 סיבוכיות O(n).</p>
@@ -263,18 +263,18 @@ return copy;
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static Patient Oldest(Queue&lt;Patient&gt; q)
 {
-Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
-Patient oldest = null;
-while (!q.IsEmpty())
-{
-Patient p = q.Remove();
-if (oldest == null || p.GetAge() &gt; oldest.GetAge())
-oldest = p;
-tmp.Insert(p);
-}
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
-return oldest;
+    Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+    Patient oldest = null;
+    while (!q.IsEmpty())
+    {
+        Patient p = q.Remove();
+        if (oldest == null || p.GetAge() &gt; oldest.GetAge())
+            oldest = p;
+        tmp.Insert(p);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return oldest;
 }</code></pre>
 <ul>
 <li><p>הסימן &gt; (ולא &gt;=) מבטיח שבשוויון נשאר הראשון. לכן מוחזר Omer
@@ -292,15 +292,15 @@ O(1).</p>
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static void RemoveByName(Queue&lt;Patient&gt; q, string name)
 {
-Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
-while (!q.IsEmpty())
-{
-Patient p = q.Remove();
-if (p.GetName() != name) // רק מי שלא נמחק עובר לתור העזר
-tmp.Insert(p);
-}
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
+    Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+    while (!q.IsEmpty())
+    {
+        Patient p = q.Remove();
+        if (p.GetName() != name)   // רק מי שלא נמחק עובר לתור העזר
+            tmp.Insert(p);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
 }</code></pre>
 <p>ב־C# השוואת מחרוזות עם == או != משווה תוכן, ולכן זה נכון. גם Equals
 תקין. הפתרון עובד גם כשהמופעים רצופים, בראש או בסוף.</p>
@@ -314,18 +314,18 @@ InsertByUrgency(Queue&lt;Patient&gt; q, Patient p) שמכניסה את p אחר�
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static void InsertByUrgency(Queue&lt;Patient&gt; q, Patient p)
 {
-Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
-// שלב 1: מעבירים את כל מי שדחיפותו גבוהה או שווה
-while (!q.IsEmpty() &amp;&amp; q.Head().GetUrgency() &gt;= p.GetUrgency())
-tmp.Insert(q.Remove());
-// שלב 2: המטופל החדש
-tmp.Insert(p);
-// שלב 3: שאר המטופלים
-while (!q.IsEmpty())
-tmp.Insert(q.Remove());
-// החזרה לתור q
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
+    Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+    // שלב 1: מעבירים את כל מי שדחיפותו גבוהה או שווה
+    while (!q.IsEmpty() &amp;&amp; q.Head().GetUrgency() &gt;= p.GetUrgency())
+        tmp.Insert(q.Remove());
+    // שלב 2: המטופל החדש
+    tmp.Insert(p);
+    // שלב 3: שאר המטופלים
+    while (!q.IsEmpty())
+        tmp.Insert(q.Remove());
+    // החזרה לתור q
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
 }</code></pre>
 <ul>
 <li><p>סדר התנאים חשוב: קודם !q.IsEmpty() ורק אחר כך q.Head(). אחרת Head
@@ -344,17 +344,17 @@ SortByUrgency(Queue&lt;Patient&gt; q) שמחזירה תור חדש מסודר ל
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static Queue&lt;Patient&gt; SortByUrgency(Queue&lt;Patient&gt; q)
 {
-Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
-Queue&lt;Patient&gt; sorted = new Queue&lt;Patient&gt;();
-while (!q.IsEmpty())
-{
-Patient p = q.Remove();
-tmp.Insert(p);
-InsertByUrgency(sorted, p);
-}
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
-return sorted;
+    Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+    Queue&lt;Patient&gt; sorted = new Queue&lt;Patient&gt;();
+    while (!q.IsEmpty())
+    {
+        Patient p = q.Remove();
+        tmp.Insert(p);
+        InsertByUrgency(sorted, p);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return sorted;
 }</code></pre>
 <p>על התור לדוגמה מוחזר
 QueueHead[Omer(5),Noa(3),Eli(3),Dana(2),Dana(1)]. Noa לפני Eli כי היא
@@ -368,17 +368,17 @@ InsertByUrgency על תור עם i מטופלים, ועולה O(i). סך הכל 
 <h3 id="שאלה-9-מה-הפעולה-עושה">שאלה 9 – מה הפעולה עושה?</h3>
 <pre class="csharp"><code>public static Patient Mystery(Queue&lt;Patient&gt; q)
 {
-q.Insert(null);
-Patient res = null;
-while (q.Head() != null)
-{
-Patient p = q.Remove();
-if (res == null || p.GetAge() &lt; res.GetAge())
-res = p;
-q.Insert(p);
-}
-q.Remove();
-return res;
+    q.Insert(null);
+    Patient res = null;
+    while (q.Head() != null)
+    {
+        Patient p = q.Remove();
+        if (res == null || p.GetAge() &lt; res.GetAge())
+            res = p;
+        q.Insert(p);
+    }
+    q.Remove();
+    return res;
 }</code></pre>
 <p>א. מעקב על התור לדוגמה. מה תחזיר הפעולה, ומה מצב התור בסוף?</p>
 <p><strong>תשובה</strong> (בסוגריים: גיל):</p>
@@ -462,17 +462,17 @@ return res;
 <h3 id="שאלה-10-חברת-משלוחים">שאלה 10 – חברת משלוחים</h3>
 <pre class="csharp"><code>public class Delivery
 {
-private string city; // עיר היעד
-private int packages; // מספר החבילות
+    private string city;    // עיר היעד
+    private int packages;   // מספר החבילות
 
-public Delivery(string city, int packages) { ... }
-public string GetCity() { ... }
-public int GetPackages() { ... }
-public void SetPackages(int packages) { ... }
-public override string ToString() // לדוגמה: Haifa:3
-{
-return city + &quot;:&quot; + packages;
-}
+    public Delivery(string city, int packages) { ... }
+    public string GetCity() { ... }
+    public int GetPackages() { ... }
+    public void SetPackages(int packages) { ... }
+    public override string ToString()   // לדוגמה: Haifa:3
+    {
+        return city + &quot;:&quot; + packages;
+    }
 }</code></pre>
 <p>א. כתבו פעולה TakeCity(Queue&lt;Delivery&gt; q, string city) שמוציאה
 מהתור את כל המשלוחים לעיר city ומחזירה את סך החבילות שלהם. סדר שאר
@@ -480,19 +480,19 @@ return city + &quot;:&quot; + packages;
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static int TakeCity(Queue&lt;Delivery&gt; q, string city)
 {
-Queue&lt;Delivery&gt; tmp = new Queue&lt;Delivery&gt;();
-int sum = 0;
-while (!q.IsEmpty())
-{
-Delivery d = q.Remove();
-if (d.GetCity() == city)
-sum += d.GetPackages(); // משלוח לעיר – סופרים ולא מחזירים
-else
-tmp.Insert(d);
-}
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
-return sum;
+    Queue&lt;Delivery&gt; tmp = new Queue&lt;Delivery&gt;();
+    int sum = 0;
+    while (!q.IsEmpty())
+    {
+        Delivery d = q.Remove();
+        if (d.GetCity() == city)
+            sum += d.GetPackages();   // משלוח לעיר – סופרים ולא מחזירים
+        else
+            tmp.Insert(d);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return sum;
 }</code></pre>
 <p>סיבוכיות O(n).</p>
 <p>ב. כתבו פעולה Unite(Queue&lt;Delivery&gt; q) שמחזירה תור חדש שבו כל
@@ -503,14 +503,14 @@ QueueHead[Haifa:7,Eilat:7,Ashdod:1].</p>
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static Queue&lt;Delivery&gt; Unite(Queue&lt;Delivery&gt; q)
 {
-Queue&lt;Delivery&gt; res = new Queue&lt;Delivery&gt;();
-while (!q.IsEmpty())
-{
-Delivery d = q.Remove();
-int total = d.GetPackages() + TakeCity(q, d.GetCity());
-res.Insert(new Delivery(d.GetCity(), total));
-}
-return res;
+    Queue&lt;Delivery&gt; res = new Queue&lt;Delivery&gt;();
+    while (!q.IsEmpty())
+    {
+        Delivery d = q.Remove();
+        int total = d.GetPackages() + TakeCity(q, d.GetCity());
+        res.Insert(new Delivery(d.GetCity(), total));
+    }
+    return res;
 }</code></pre>
 <p>הרעיון: המשלוח שבראש הוא תמיד ההופעה הראשונה של העיר שלו. TakeCity
 מוציאה את שאר המשלוחים לאותה עיר, ולכן כל עיר נכנסת ל־res פעם אחת בלבד.
@@ -527,31 +527,31 @@ return res;
 <h3 id="שאלה-11-משאית-המשלוחים">שאלה 11 – משאית המשלוחים</h3>
 <pre class="csharp"><code>public class Truck
 {
-private int capacity; // מספר החבילות המרבי שהמשאית יכולה לשאת
-private Queue&lt;Delivery&gt; load; // המשלוחים שכבר נטענו על המשאית
+    private int capacity;           // מספר החבילות המרבי שהמשאית יכולה לשאת
+    private Queue&lt;Delivery&gt; load;   // המשלוחים שכבר נטענו על המשאית
 
-public Truck(int capacity)
-{
-this.capacity = capacity;
-this.load = new Queue&lt;Delivery&gt;();
-}
+    public Truck(int capacity)
+    {
+        this.capacity = capacity;
+        this.load = new Queue&lt;Delivery&gt;();
+    }
 }</code></pre>
 <p>א. כתבו פעולה public int Used() שמחזירה את מספר החבילות שעל המשאית.
 <strong>יש לשמור על התור load.</strong></p>
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public int Used()
 {
-Queue&lt;Delivery&gt; tmp = new Queue&lt;Delivery&gt;();
-int sum = 0;
-while (!load.IsEmpty())
-{
-Delivery d = load.Remove();
-sum += d.GetPackages();
-tmp.Insert(d);
-}
-while (!tmp.IsEmpty())
-load.Insert(tmp.Remove());
-return sum;
+    Queue&lt;Delivery&gt; tmp = new Queue&lt;Delivery&gt;();
+    int sum = 0;
+    while (!load.IsEmpty())
+    {
+        Delivery d = load.Remove();
+        sum += d.GetPackages();
+        tmp.Insert(d);
+    }
+    while (!tmp.IsEmpty())
+        load.Insert(tmp.Remove());
+    return sum;
 }</code></pre>
 <p>זו פעולה של המחלקה, ולכן היא לא static ועובדת ישירות על התכונה load.
 השמירה על התור חשובה כאן במיוחד, כי בלי ההחזרה המשאית הייתה מתרוקנת.</p>
@@ -565,13 +565,13 @@ QueueHead[Ashdod:3,Lod:1].</p>
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public void Load(Queue&lt;Delivery&gt; waiting)
 {
-int used = Used(); // קריאה אחת בלבד, לפני הלולאה
-while (!waiting.IsEmpty() &amp;&amp; used + waiting.Head().GetPackages() &lt;= capacity)
-{
-Delivery d = waiting.Remove();
-used += d.GetPackages();
-load.Insert(d);
-}
+    int used = Used();   // קריאה אחת בלבד, לפני הלולאה
+    while (!waiting.IsEmpty() &amp;&amp; used + waiting.Head().GetPackages() &lt;= capacity)
+    {
+        Delivery d = waiting.Remove();
+        used += d.GetPackages();
+        load.Insert(d);
+    }
 }</code></pre>
 <ul>
 <li><p>קודם בודקים את Head() ורק אחרי שהמשלוח נכנס מוציאים אותו. כך

@@ -101,10 +101,10 @@ lr = 1. שלוש דוגמאות, בסדר הזה: (1, 1) עם תווית 1, (2, 
 <p><strong>תרגיל 4 ▂▄ מצאו את הבאג.</strong> הפרספטרון הזה רץ בלי שגיאה,
 אבל לא מתכנס אף פעם, גם על setosa מול versicolor.</p>
 <pre class="csharp"><code>for xi, yi in zip(X, y):
-p = 1 if w @ xi + b &gt; 0 else 0
-if p != yi:
-w = w + lr * (p - yi) * xi
-b = b + lr * (p - yi)</code></pre>
+    p = 1 if w @ xi + b &gt; 0 else 0
+    if p != yi:
+        w = w + lr * (p - yi) * xi
+        b = b + lr * (p - yi)</code></pre>
 <p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> במחברת 8.1, אמנו את הפרספטרון
 על Xs עם lr = 0.01, 0.1 ו־1. הדפיסו כמה מעברים נדרשו בכל אחד.</p>
 <table>
@@ -163,7 +163,7 @@ test_size=0.2, random_state=42, stratify. הדפיסו דיוק ומטריצת �
 רק כש־x0 = 1 ו־x1 = 0 (כלומר x0 וגם לא x1). בדקו בטבלת אמת.</p>
 <p><strong>תרגיל 4 ▂▄ מה ידפיס?</strong></p>
 <pre class="csharp"><code>def neuron(x, w, b):
-return 1 if np.dot(x, w) + b &gt; 0 else 0
+    return 1 if np.dot(x, w) + b &gt; 0 else 0
 
 inputs = [(0, 0), (0, 1), (1, 0), (1, 1)]
 print([neuron(x, [1, 1], -0.5) for x in inputs])
@@ -511,8 +511,8 @@ SVC(kernel="poly") למילון והריצו. איפה הוא בדירוג?</p>
 רק גדלה.</p>
 <p><strong>תרגיל 5.</strong></p>
 <pre class="csharp"><code>for lr in [0.01, 0.1, 1]:
-p = MyPerceptron(lr=lr).fit(Xs, y)
-print(lr, len(p.errors))</code></pre>
+    p = MyPerceptron(lr=lr).fit(Xs, y)
+    print(lr, len(p.errors))</code></pre>
 <p>4, 4, 4. כשמתחילים מאפס, כל עדכון מוסיף lr כפול אותו וקטור, ולכן w
 ו־b הם תמיד lr כפול אותם מספרים. החיזוי תלוי רק בסימן של הסכום, והסימן
 לא משתנה כשמכפילים במספר חיובי.</p>
@@ -520,7 +520,7 @@ print(lr, len(p.errors))</code></pre>
 <pre class="csharp"><code>from sklearn.metrics import confusion_matrix
 f4 = [&quot;sepal_length&quot;, &quot;sepal_width&quot;, &quot;petal_length&quot;, &quot;petal_width&quot;]
 X_tr, X_te, y_tr, y_te = train_test_split(iris[f4], iris[&quot;species&quot;], test_size=0.2,
-random_state=42, stratify=iris[&quot;species&quot;])
+                                          random_state=42, stratify=iris[&quot;species&quot;])
 p = make_pipeline(StandardScaler(), Perceptron(random_state=0)).fit(X_tr, y_tr)
 print(round(p.score(X_te, y_te), 3))
 print(confusion_matrix(y_te, p.predict(X_te)))</code></pre>
@@ -544,9 +544,9 @@ print(confusion_matrix(y_te, p.predict(X_te)))</code></pre>
 <p>השורה השנייה מחזירה את x1 בלבד: המשקל של x0 הוא 0.</p>
 <p><strong>תרגיל 5.</strong></p>
 <pre class="csharp"><code>def xnor(x):
-h1 = neuron(x, [1, 1], -1.5) # AND
-h2 = neuron(x, [-1, -1], 0.5) # NOR
-return neuron((h1, h2), [1, 1], -0.5) # OR
+    h1 = neuron(x, [1, 1], -1.5)      # AND
+    h2 = neuron(x, [-1, -1], 0.5)     # NOR
+    return neuron((h1, h2), [1, 1], -0.5)   # OR
 print([xnor(x) for x in inputs])</code></pre>
 <p>פלט: [1, 0, 0, 1].</p>
 <p><strong>תרגיל 6.</strong> א. הסכום הוא מספר האחדות פחות 1.5, ולכן 1
@@ -570,8 +570,8 @@ gamma = 100: האימון 0.996 והבדיקה יורדת ל־0.958. ג. ל־K �
 הגבול עוקב אחרי כל נקודה.</p>
 <p><strong>תרגיל 5.</strong></p>
 <pre class="csharp"><code>for C in [0.1, 1, 10, 100]:
-m = SVC(kernel=&quot;rbf&quot;, C=C).fit(Xm_tr, ym_tr)
-print(C, round(m.score(Xm_tr, ym_tr), 3), round(m.score(Xm_te, ym_te), 3))</code></pre>
+    m = SVC(kernel=&quot;rbf&quot;, C=C).fit(Xm_tr, ym_tr)
+    print(C, round(m.score(Xm_tr, ym_tr), 3), round(m.score(Xm_te, ym_te), 3))</code></pre>
 <p>0.1: 0.914, 0.925. 1: 0.968, 0.95. 10: 0.971, 0.967. 100: 0.975,
 0.967.</p>
 <p><strong>תרגיל 6.</strong> חסר נרמול. מתקנים עם
@@ -598,8 +598,8 @@ cross_val_score(make_pipeline(StandardScaler(), SVC()), X, y, cv=5). גם
 <pre class="csharp"><code>pen = pd.read_csv(&quot;data/penguins.csv&quot;).dropna()
 fp = [&quot;bill_length_mm&quot;, &quot;bill_depth_mm&quot;, &quot;flipper_length_mm&quot;, &quot;body_mass_g&quot;]
 for name, model in models.items():
-s = cross_val_score(make_pipeline(StandardScaler(), model), pen[fp], pen[&quot;species&quot;], cv=5)
-print(name, round(s.mean(), 3), round(s.std(), 3))</code></pre>
+    s = cross_val_score(make_pipeline(StandardScaler(), model), pen[fp], pen[&quot;species&quot;], cv=5)
+    print(name, round(s.mean(), 3), round(s.std(), 3))</code></pre>
 <p>KNN 0.988, SVM linear 0.982, SVM rbf 0.982, Perceptron 0.976. כל
 המודלים מעל 0.97, וההבדלים קטנים מסטיות התקן. הנתונים קלים, ולכן ההשוואה
 לא מבדילה בין האלגוריתמים.</p>

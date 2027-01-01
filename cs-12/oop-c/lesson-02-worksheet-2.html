@@ -8,23 +8,23 @@
 <h2 id="רמה-א-מה-מתקמפל-ומעקב">רמה א' – מה מתקמפל ומעקב</h2>
 <h3 id="שאלה-1">שאלה 1</h3>
 <p>נתונות המחלקות:</p>
-<pre class="csharp"><code> 1 public abstract class Shape
-2 {
-3 private string color;
-4 public Shape(string color) { this.color = color; }
-5 public abstract double Area();
-6 public string GetColor() { return color; }
-7 }
-8 public class Rect : Shape
-9 {
-10 protected double w, h;
-11 public Rect(string color, double w, double h) : base(color)
-12 {
-13 this.w = w;
-14 this.h = h;
-15 }
-16 public override double Area() { return w * h; }
-17 }</code></pre>
+<pre class="csharp"><code> 1  public abstract class Shape
+2  {
+3      private string color;
+4      public Shape(string color) { this.color = color; }
+5      public abstract double Area();
+6      public string GetColor() { return color; }
+7  }
+8  public class Rect : Shape
+9  {
+10      protected double w, h;
+11      public Rect(string color, double w, double h) : base(color)
+12      {
+13          this.w = w;
+14          this.h = h;
+15      }
+16      public override double Area() { return w * h; }
+17  }</code></pre>
 <p>כל שורה בטבלה נבדקת לבד. השורות "בתוכנית" נכתבות ב-Main, והשורות
 "מחלקה חדשה" נוספות לקובץ. כתבו אם השורה מתקמפלת או שיש בה שגיאת הידור,
 ונמקו במשפט אחד. בשורה 5 משתמשים ב-s משורה 2.</p>
@@ -117,39 +117,39 @@ base(c) { } }</td>
 </table>
 <p>בשורה 5, אם היא מתקמפלת: מה יודפס?</p>
 <h3 id="שאלה-2">שאלה 2</h3>
-<pre class="csharp"><code> 1 public abstract class Item
-2 {
-3 private static int count = 0;
-4 protected int price;
-5 public Item(int price) { count++; this.price = price; }
-6 public abstract int Tax();
-7 public int Total() { return price + Tax(); }
-8 public static int GetCount() { return count; }
-9 }
-10 public class Food : Item
-11 {
-12 public Food(int price) : base(price) { }
-13 public override int Tax() { return 0; }
-14 }
-15 public class Gadget : Item
-16 {
-17 public Gadget(int price) : base(price) { }
-18 public override int Tax() { return price / 5; }
-19 }
-20 public class Phone : Gadget
-21 {
-22 public Phone(int price) : base(price + 100) { }
-23 public override int Tax() { return base.Tax() * 2; }
-24 }</code></pre>
-<pre class="csharp"><code>25 Item[] cart = { new Food(30), new Gadget(200), new Phone(400), new Food(12) };
-26 int sum = 0;
-27 for (int i = 0; i &lt; cart.Length; i++)
-28 {
-29 Console.Write(cart[i].Total() + &quot; &quot;);
-30 sum += cart[i].Total();
-31 }
-32 Console.WriteLine();
-33 Console.WriteLine(sum + &quot; &quot; + Item.GetCount());</code></pre>
+<pre class="csharp"><code> 1  public abstract class Item
+2  {
+3      private static int count = 0;
+4      protected int price;
+5      public Item(int price) { count++; this.price = price; }
+6      public abstract int Tax();
+7      public int Total() { return price + Tax(); }
+8      public static int GetCount() { return count; }
+9  }
+10  public class Food : Item
+11  {
+12      public Food(int price) : base(price) { }
+13      public override int Tax() { return 0; }
+14  }
+15  public class Gadget : Item
+16  {
+17      public Gadget(int price) : base(price) { }
+18      public override int Tax() { return price / 5; }
+19  }
+20  public class Phone : Gadget
+21  {
+22      public Phone(int price) : base(price + 100) { }
+23      public override int Tax() { return base.Tax() * 2; }
+24  }</code></pre>
+<pre class="csharp"><code>25  Item[] cart = { new Food(30), new Gadget(200), new Phone(400), new Food(12) };
+26  int sum = 0;
+27  for (int i = 0; i &lt; cart.Length; i++)
+28  {
+29      Console.Write(cart[i].Total() + &quot; &quot;);
+30      sum += cart[i].Total();
+31  }
+32  Console.WriteLine();
+33  Console.WriteLine(sum + &quot; &quot; + Item.GetCount());</code></pre>
 <p>א. מה יודפס? בטבלה: לכל איבר בעגלה, price ו-Tax.</p>
 <p>ב. הפעולה Total כתובה רק ב-Item. איך היא יודעת איזה מס לחשב?</p>
 <p>ג. (שאלה הפוכה) מוסיפים לעגלה איבר חמישי, בלי לשנות את המחלקות, כך
@@ -173,38 +173,38 @@ Square שיורשת מ-Rect (צבע ואורך צלע). ב-Square אל תכתב�
 מה יחזירו CountBig(8) ו-ColorOfMax()?</p>
 <h3 id="שאלה-4-מ-is-לפולימורפיזם">שאלה 4 – מ-is לפולימורפיזם</h3>
 <p>בקולנוע יש כרטיס רגיל ושלושה סוגי הנחות:</p>
-<pre class="csharp"><code> 1 public class Ticket
-2 {
-3 protected int basePrice;
-4 public Ticket(int basePrice) { this.basePrice = basePrice; }
-5 public int GetBasePrice() { return basePrice; }
-6 }
-7 public class Student : Ticket { public Student(int b) : base(b) { } }
-8 public class Senior : Ticket { public Senior(int b) : base(b) { } }
-9 public class Vip : Ticket
-10 {
-11 private int extras;
-12 public Vip(int b, int extras) : base(b) { this.extras = extras; }
-13 public int GetExtras() { return extras; }
-14 }</code></pre>
+<pre class="csharp"><code> 1  public class Ticket
+2  {
+3      protected int basePrice;
+4      public Ticket(int basePrice) { this.basePrice = basePrice; }
+5      public int GetBasePrice() { return basePrice; }
+6  }
+7  public class Student : Ticket { public Student(int b) : base(b) { } }
+8  public class Senior : Ticket { public Senior(int b) : base(b) { } }
+9  public class Vip : Ticket
+10  {
+11      private int extras;
+12      public Vip(int b, int extras) : base(b) { this.extras = extras; }
+13      public int GetExtras() { return extras; }
+14  }</code></pre>
 <p>ובמחלקה Cinema (עם Ticket[] tickets ו-int n):</p>
-<pre class="csharp"><code>15 public int Income()
-16 {
-17 int sum = 0;
-18 for (int i = 0; i &lt; n; i++)
-19 {
-20 Ticket t = tickets[i];
-21 if (t is Student)
-22 sum += t.GetBasePrice() / 2;
-23 else if (t is Senior)
-24 sum += t.GetBasePrice() * 7 / 10;
-25 else if (t is Vip)
-26 sum += t.GetBasePrice() * 2 + ((Vip)t).GetExtras();
-27 else
-28 sum += t.GetBasePrice();
-29 }
-30 return sum;
-31 }</code></pre>
+<pre class="csharp"><code>15  public int Income()
+16  {
+17      int sum = 0;
+18      for (int i = 0; i &lt; n; i++)
+19      {
+20          Ticket t = tickets[i];
+21          if (t is Student)
+22              sum += t.GetBasePrice() / 2;
+23          else if (t is Senior)
+24              sum += t.GetBasePrice() * 7 / 10;
+25          else if (t is Vip)
+26              sum += t.GetBasePrice() * 2 + ((Vip)t).GetExtras();
+27          else
+28              sum += t.GetBasePrice();
+29      }
+30      return sum;
+31  }</code></pre>
 <p>א. כתבו את הקוד מחדש בלי is: הוסיפו פעולה int Price() במחלקות
 המתאימות, וכתבו את Income מחדש.</p>
 <p>ב. האם Ticket צריכה להיות מחלקה מופשטת, ו-Price פעולה מופשטת? נמקו
@@ -215,25 +215,25 @@ Square שיורשת מ-Rect (צבע ואורך צלע). ב-Square אל תכתב�
 עם 15 תוספות. מה מחזירה Income()?</p>
 <h3 id="שאלה-5-מצאו-את-השגיאות">שאלה 5 – מצאו את השגיאות</h3>
 <p>בקוד יש 4 שגיאות הידור. מצאו אותן, הסבירו כל אחת במשפט, ותקנו.</p>
-<pre class="csharp"><code> 1 public abstract class Account
-2 {
-3 protected double balance;
-4 public Account(double b) { balance = b; }
-5 public abstract double Fee();
-6 public abstract void Show() { Console.WriteLine(balance); }
-7 }
-8 public class Basic : Account
-9 {
-10 public Basic(double b) { balance = b; }
-11 public double Fee() { return 5; }
-12 }
-13 public class Premium : Account
-14 {
-15 public Premium(double b) : base(b) { }
-16 public override double Fee() { if (balance &gt; 10000) return 0; return 2; }
-17 public override void Show() { Console.WriteLine(&quot;Premium &quot; + balance); }
-18 }</code></pre>
-<pre class="csharp"><code>19 Account a = new Account(100);</code></pre>
+<pre class="csharp"><code> 1  public abstract class Account
+2  {
+3      protected double balance;
+4      public Account(double b) { balance = b; }
+5      public abstract double Fee();
+6      public abstract void Show() { Console.WriteLine(balance); }
+7  }
+8  public class Basic : Account
+9  {
+10      public Basic(double b) { balance = b; }
+11      public double Fee() { return 5; }
+12  }
+13  public class Premium : Account
+14  {
+15      public Premium(double b) : base(b) { }
+16      public override double Fee() { if (balance &gt; 10000) return 0; return 2; }
+17      public override void Show() { Console.WriteLine(&quot;Premium &quot; + balance); }
+18  }</code></pre>
+<pre class="csharp"><code>19  Account a = new Account(100);</code></pre>
 <h2 id="רמה-ג-שאלת-בגרות-מלאה-25-נק-40-דקות">רמה ג' – שאלת בגרות מלאה
 (25 נק', 40 דקות)</h2>
 <h3 id="שאלה-6-חניון">שאלה 6 – חניון</h3>

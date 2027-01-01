@@ -60,26 +60,26 @@ Animal, Dog ו-Cat, ו-K, L ו-Q.</p>
 </tbody>
 </table>
 <h3 id="שאלה-2-מתקמפל-ומה-יודפס">שאלה 2 ▂ – מתקמפל, ומה יודפס?</h3>
-<pre class="csharp"><code> 1 public class Person
-2 {
-3 protected string name;
-4 public Person(string name) { this.name = name; }
-5 public virtual string Role() { return &quot;person&quot;; }
-6 public string Hello() { return &quot;Hi &quot; + name; }
-7 public override string ToString() { return name; }
-8 }
-9 public class Student : Person
-10 {
-11 private int grade;
-12 public Student(string name, int grade) : base(name) { this.grade = grade; }
-13 public override string Role() { return &quot;student&quot;; }
-14 public string Study() { return name + &quot; studies&quot;; }
-15 }
-16 public class Teacher : Person
-17 {
-18 public Teacher(string name) : base(name) { }
-19 public override string Role() { return &quot;teacher&quot;; }
-20 }</code></pre>
+<pre class="csharp"><code> 1  public class Person
+2  {
+3      protected string name;
+4      public Person(string name) { this.name = name; }
+5      public virtual string Role() { return &quot;person&quot;; }
+6      public string Hello() { return &quot;Hi &quot; + name; }
+7      public override string ToString() { return name; }
+8  }
+9  public class Student : Person
+10  {
+11      private int grade;
+12      public Student(string name, int grade) : base(name) { this.grade = grade; }
+13      public override string Role() { return &quot;student&quot;; }
+14      public string Study() { return name + &quot; studies&quot;; }
+15  }
+16  public class Teacher : Person
+17  {
+18      public Teacher(string name) : base(name) { }
+19      public override string Role() { return &quot;teacher&quot;; }
+20  }</code></pre>
 <p>בכל שורה כתבו "שגיאת הידור" ולמה, או מה יודפס. כל שורה נבדקת לבד.</p>
 <table>
 <colgroup>
@@ -142,62 +142,62 @@ p2.Hello());</td>
 </tbody>
 </table>
 <h3 id="שאלה-3-ארבע-רמות">שאלה 3 ▂ – ארבע רמות</h3>
-<pre class="csharp"><code>1 public class R { public virtual string F() { return &quot;R&quot;; } public virtual string G() { return &quot;r&quot;; } }
-2 public class S : R { public override string F() { return &quot;S&quot;; } }
-3 public class T : S { public override string G() { return &quot;t&quot; + base.G(); } }
-4 public class U : T { public override string F() { return base.F() + &quot;U&quot;; } }</code></pre>
+<pre class="csharp"><code>1  public class R { public virtual string F() { return &quot;R&quot;; } public virtual string G() { return &quot;r&quot;; } }
+2  public class S : R { public override string F() { return &quot;S&quot;; } }
+3  public class T : S { public override string G() { return &quot;t&quot; + base.G(); } }
+4  public class U : T { public override string F() { return base.F() + &quot;U&quot;; } }</code></pre>
 <p>מה תדפיס כל שורה?</p>
-<pre class="csharp"><code>1 R r1 = new S();
-2 R r2 = new T();
-3 R r3 = new U();
-4 S s3 = new U();
-5 Console.WriteLine(r1.F() + r1.G());
-6 Console.WriteLine(r2.F() + r2.G());
-7 Console.WriteLine(r3.F() + r3.G());
-8 Console.WriteLine(s3.F() + s3.G());</code></pre>
+<pre class="csharp"><code>1  R r1 = new S();
+2  R r2 = new T();
+3  R r3 = new U();
+4  S s3 = new U();
+5  Console.WriteLine(r1.F() + r1.G());
+6  Console.WriteLine(r2.F() + r2.G());
+7  Console.WriteLine(r3.F() + r3.G());
+8  Console.WriteLine(s3.F() + s3.G());</code></pre>
 <h2 id="רמה-ב-פעולה-של-האב-והנדסה-הפוכה">רמה ב' – פעולה של האב, והנדסה
 הפוכה</h2>
 <h3 id="שאלה-4-חשבון-בנק">שאלה 4 ▂▄ – חשבון בנק</h3>
-<pre class="csharp"><code> 1 public class Account
-2 {
-3 protected double balance;
-4 public Account(double balance) { this.balance = balance; }
-5 public virtual double Fee() { return 5; }
-6 public double Withdraw(double x)
-7 {
-8 balance = balance - x - Fee();
-9 return balance;
-10 }
-11 }
-12 public class StudentAccount : Account
-13 {
-14 public StudentAccount(double balance) : base(balance) { }
-15 public override double Fee() { return 0; }
-16 }
-17 public class GoldAccount : Account
-18 {
-19 public GoldAccount(double balance) : base(balance) { }
-20 public override double Fee() { return base.Fee() * 3; }
-21 }</code></pre>
+<pre class="csharp"><code> 1  public class Account
+2  {
+3      protected double balance;
+4      public Account(double balance) { this.balance = balance; }
+5      public virtual double Fee() { return 5; }
+6      public double Withdraw(double x)
+7      {
+8          balance = balance - x - Fee();
+9          return balance;
+10      }
+11  }
+12  public class StudentAccount : Account
+13  {
+14      public StudentAccount(double balance) : base(balance) { }
+15      public override double Fee() { return 0; }
+16  }
+17  public class GoldAccount : Account
+18  {
+19      public GoldAccount(double balance) : base(balance) { }
+20      public override double Fee() { return base.Fee() * 3; }
+21  }</code></pre>
 <p>א. מה יודפס?</p>
-<pre class="csharp"><code>1 Account a1 = new Account(100);
-2 Account a2 = new StudentAccount(100);
-3 Account a3 = new GoldAccount(100);
-4 Console.WriteLine(a1.Withdraw(20));
-5 Console.WriteLine(a2.Withdraw(20));
-6 Console.WriteLine(a3.Withdraw(20));
-7 Console.WriteLine(a3.Withdraw(20));</code></pre>
+<pre class="csharp"><code>1  Account a1 = new Account(100);
+2  Account a2 = new StudentAccount(100);
+3  Account a3 = new GoldAccount(100);
+4  Console.WriteLine(a1.Withdraw(20));
+5  Console.WriteLine(a2.Withdraw(20));
+6  Console.WriteLine(a3.Withdraw(20));
+7  Console.WriteLine(a3.Withdraw(20));</code></pre>
 <p>ב. Withdraw כתובה רק ב-Account. הסבירו במשפט אחד למה בשורה 6 העמלה
 היא 15 ולא 5.</p>
 <p>רמז: מה טיפוס העצם ש-Withdraw פועלת עליו?</p>
 <h3 id="שאלה-5-השלימו-את-העצמים">שאלה 5 ▂▄ – השלימו את העצמים</h3>
 <p>בשאלה הזו משתמשים במחלקות של שאלה 2.</p>
-<pre class="csharp"><code>1 Person[] ps = new Person[3];
-2 ps[0] = __________;
-3 ps[1] = __________;
-4 ps[2] = __________;
-5 for (int i = 0; i &lt; ps.Length; i++)
-6 Console.Write(ps[i].Role() + &quot; &quot;);</code></pre>
+<pre class="csharp"><code>1  Person[] ps = new Person[3];
+2  ps[0] = __________;
+3  ps[1] = __________;
+4  ps[2] = __________;
+5  for (int i = 0; i &lt; ps.Length; i++)
+6      Console.Write(ps[i].Role() + &quot; &quot;);</code></pre>
 <p>א. השלימו את שורות 2–4 כך שיודפס teacher person student.</p>
 <p>ב. תלמיד רוצה להוסיף אחרי הלולאה את השורה
 Console.WriteLine(ps[2].Study());, כי "ב-ps[2] יש תלמיד". האם השורה
@@ -205,27 +205,27 @@ Console.WriteLine(ps[2].Study());, כי "ב-ps[2] יש תלמיד". האם הש�
 <h2 id="רמה-ג-בסגנון-בגרות">רמה ג' – בסגנון בגרות</h2>
 <p>לכל שאלה 40 דקות, בלי רמזים.</p>
 <h3 id="שאלה-6-מעקב-25-נק">שאלה 6 ▂▄▆ – מעקב (25 נק')</h3>
-<pre class="csharp"><code> 1 public class A
-2 {
-3 protected int n;
-4 public A(int n) { this.n = n; }
-5 public virtual int Get() { return n; }
-6 public int Twice() { return Get() * 2; }
-7 public virtual string Name() { return &quot;A&quot;; }
-8 public override string ToString() { return Name() + n; }
-9 }
-10 public class B : A
-11 {
-12 public B(int n) : base(n + 1) { }
-13 public override int Get() { return n * 10; }
-14 public string OnlyB() { return &quot;onlyB&quot;; }
-15 }
-16 public class C : B
-17 {
-18 public C(int n) : base(n) { }
-19 public override string Name() { return &quot;C&quot;; }
-20 public override int Get() { return base.Get() + 1; }
-21 }</code></pre>
+<pre class="csharp"><code> 1  public class A
+2  {
+3      protected int n;
+4      public A(int n) { this.n = n; }
+5      public virtual int Get() { return n; }
+6      public int Twice() { return Get() * 2; }
+7      public virtual string Name() { return &quot;A&quot;; }
+8      public override string ToString() { return Name() + n; }
+9  }
+10  public class B : A
+11  {
+12      public B(int n) : base(n + 1) { }
+13      public override int Get() { return n * 10; }
+14      public string OnlyB() { return &quot;onlyB&quot;; }
+15  }
+16  public class C : B
+17  {
+18      public C(int n) : base(n) { }
+19      public override string Name() { return &quot;C&quot;; }
+20      public override int Get() { return base.Get() + 1; }
+21  }</code></pre>
 <p>בתוכנית הראשית נכתבו השורות:</p>
 <pre class="csharp"><code>A x = new A(3);
 A y = new B(3);
@@ -314,39 +314,39 @@ B w = new C(1);</code></pre>
 ש-Twice כתובה רק ב-A.</p>
 <h3 id="שאלה-7-מועדון-25-נק">שאלה 7 ▂▄▆ – מועדון (25 נק')</h3>
 <p>תלמידה כתבה את המחלקות הבאות:</p>
-<pre class="csharp"><code> 1 public class Member
-2 {
-3 protected string name;
-4 protected double fee;
-5 public Member(string name, double fee) { this.name = name; this.fee = fee; }
-6 public double GetFee() { return fee; }
-7 }
-8 public class Vip : Member
-9 {
-10 private int years;
-11 public Vip(string name, double fee, int years) : base(name, fee) { this.years = years; }
-12 public double Discount() { return years * 10; }
-13 }
-14 public class Club
-15 {
-16 private Member[] members;
-17 private int count;
-18 public Club(int max) { members = new Member[max]; count = 0; }
-19 public bool Add(Member m)
-20 {
-21 if (count == members.Length) return false;
-22 members[count] = m;
-23 count++;
-24 return true;
-25 }
-26 public double Total()
-27 {
-28 double sum = 0;
-29 for (int i = 0; i &lt; count; i++)
-30 sum += members[i].GetFee() - members[i].Discount();
-31 return sum;
-32 }
-33 }</code></pre>
+<pre class="csharp"><code> 1  public class Member
+2  {
+3      protected string name;
+4      protected double fee;
+5      public Member(string name, double fee) { this.name = name; this.fee = fee; }
+6      public double GetFee() { return fee; }
+7  }
+8  public class Vip : Member
+9  {
+10      private int years;
+11      public Vip(string name, double fee, int years) : base(name, fee) { this.years = years; }
+12      public double Discount() { return years * 10; }
+13  }
+14  public class Club
+15  {
+16      private Member[] members;
+17      private int count;
+18      public Club(int max) { members = new Member[max]; count = 0; }
+19      public bool Add(Member m)
+20      {
+21          if (count == members.Length) return false;
+22          members[count] = m;
+23          count++;
+24          return true;
+25      }
+26      public double Total()
+27      {
+28          double sum = 0;
+29          for (int i = 0; i &lt; count; i++)
+30              sum += members[i].GetFee() - members[i].Discount();
+31          return sum;
+32      }
+33  }</code></pre>
 <p>א. (4 נק') המחלקה Club לא מתקמפלת. באיזו שורה השגיאה? הסבירו לפי
 הכלל, באיזה משני השלבים היא נעצרת.</p>
 <p>ב. (6 נק') תקנו את Member ואת Vip כך שהקוד יתקמפל ויחשב נכון. אסור

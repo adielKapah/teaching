@@ -18,28 +18,28 @@
 ו-n / 10 הוא המספר בלעדיה.</p>
 <pre class="csharp"><code>public static int CountDigits(int n)
 {
-if (n &lt; 10)
-return 1;
-return 1 + CountDigits(n / 10);
+    if (n &lt; 10)
+        return 1;
+    return 1 + CountDigits(n / 10);
 }</code></pre>
 <p><strong>רקורסיה על מערך:</strong> המקום i מתקדם בכל קריאה, והמערך לא
 משתנה. הזימון הראשון הוא Sum(arr, 0).</p>
 <pre class="csharp"><code>public static int Sum(int[] arr, int i)
 {
-if (i == arr.Length)
-return 0;
-return arr[i] + Sum(arr, i + 1);
+    if (i == arr.Length)
+        return 0;
+    return arr[i] + Sum(arr, i + 1);
 }</code></pre>
 <p><strong>מה שלפני הקריאה ומה שאחריה:</strong> שורה שכתובה לפני הקריאה
 מתבצעת בדרך למטה. שורה שכתובה אחריה מתבצעת בדרך חזרה, בסדר הפוך.</p>
 <pre class="csharp"><code>public static void Print(int n)
 {
-if (n &gt; 0)
-{
-Console.Write(n + &quot; &quot;);
-Print(n - 1);
-Console.Write(n + &quot; &quot;);
-}
+    if (n &gt; 0)
+    {
+        Console.Write(n + &quot; &quot;);
+        Print(n - 1);
+        Console.Write(n + &quot; &quot;);
+    }
 }</code></pre>
 <p>הזימון Print(3) מדפיס 3 2 1 1 2 3.</p>
 <p><strong>טעויות נפוצות:</strong></p>
@@ -108,39 +108,39 @@ O(n)."</p>
 לשמור על התור".</p>
 <pre class="csharp"><code>public static int Size(Queue&lt;int&gt; q)
 {
-Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
-int count = 0;
-while (!q.IsEmpty())
-{
-tmp.Insert(q.Remove());
-count++;
-}
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
-return count;
+    Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+    int count = 0;
+    while (!q.IsEmpty())
+    {
+        tmp.Insert(q.Remove());
+        count++;
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return count;
 }</code></pre>
 <p><strong>תבנית ב': סיבוב עם זקיף.</strong> משתמשים בה כשאסור תור עזר.
 מכניסים לסוף ערך שלא יכול להופיע בתור, ומסובבים עד שהוא מגיע לראש.
 בדוגמה הערכים בתור חיוביים.</p>
 <pre class="csharp"><code>public static void AddOneToAll(Queue&lt;int&gt; q)
 {
-q.Insert(-1);
-while (q.Head() != -1)
-q.Insert(q.Remove() + 1);
-q.Remove();
+    q.Insert(-1);
+    while (q.Head() != -1)
+        q.Insert(q.Remove() + 1);
+    q.Remove();
 }</code></pre>
 <p><strong>תבנית ג': הכנסה לתור ממוין.</strong> מעבירים לתור עזר את מי
 שלפני, מכניסים את החדש, מעבירים את השאר ומחזירים הכול.</p>
 <pre class="csharp"><code>public static void InsertSorted(Queue&lt;int&gt; q, int x)
 {
-Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
-while (!q.IsEmpty() &amp;&amp; q.Head() &lt;= x)
-tmp.Insert(q.Remove());
-tmp.Insert(x);
-while (!q.IsEmpty())
-tmp.Insert(q.Remove());
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
+    Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+    while (!q.IsEmpty() &amp;&amp; q.Head() &lt;= x)
+        tmp.Insert(q.Remove());
+    tmp.Insert(x);
+    while (!q.IsEmpty())
+        tmp.Insert(q.Remove());
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
 }</code></pre>
 <p><strong>טעויות נפוצות:</strong></p>
 <ul>
@@ -171,15 +171,15 @@ p משנה את השרשרת.</p></li>
 <p>סורקים עם משתנה עזר p, ולא מזיזים את first.</p>
 <pre class="csharp"><code>public static int Max(Node&lt;int&gt; first)
 {
-int max = first.GetValue();
-Node&lt;int&gt; p = first.GetNext();
-while (p != null)
-{
-if (p.GetValue() &gt; max)
-max = p.GetValue();
-p = p.GetNext();
-}
-return max;
+    int max = first.GetValue();
+    Node&lt;int&gt; p = first.GetNext();
+    while (p != null)
+    {
+        if (p.GetValue() &gt; max)
+            max = p.GetValue();
+        p = p.GetNext();
+    }
+    return max;
 }</code></pre>
 <p>הפעולה מניחה שהשרשרת לא ריקה.</p>
 <table>
@@ -251,32 +251,32 @@ return max;
 לאיבוד.</p>
 <pre class="csharp"><code>public static Node&lt;int&gt; InsertSorted(Node&lt;int&gt; first, int x)
 {
-if (first == null || x &lt;= first.GetValue())
-return new Node&lt;int&gt;(x, first);
-Node&lt;int&gt; p = first;
-while (p.HasNext() &amp;&amp; p.GetNext().GetValue() &lt; x)
-p = p.GetNext();
-p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));
-return first;
+    if (first == null || x &lt;= first.GetValue())
+        return new Node&lt;int&gt;(x, first);
+    Node&lt;int&gt; p = first;
+    while (p.HasNext() &amp;&amp; p.GetNext().GetValue() &lt; x)
+        p = p.GetNext();
+    p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));
+    return first;
 }</code></pre>
 <h2 id="מחיקת-חוליה">7. מחיקת חוליה</h2>
 <p>כדי למחוק חוליה עומדים על החוליה <strong>שלפניה</strong>. לראש אין
 חוליה לפניו, ולכן מטפלים בו בנפרד.</p>
 <pre class="csharp"><code>public static Node&lt;int&gt; RemoveAll(Node&lt;int&gt; first, int x)
 {
-while (first != null &amp;&amp; first.GetValue() == x)
-first = first.GetNext();
-if (first == null)
-return null;
-Node&lt;int&gt; prev = first;
-while (prev.HasNext())
-{
-if (prev.GetNext().GetValue() == x)
-prev.SetNext(prev.GetNext().GetNext());
-else
-prev = prev.GetNext();
-}
-return first;
+    while (first != null &amp;&amp; first.GetValue() == x)
+        first = first.GetNext();
+    if (first == null)
+        return null;
+    Node&lt;int&gt; prev = first;
+    while (prev.HasNext())
+    {
+        if (prev.GetNext().GetValue() == x)
+            prev.SetNext(prev.GetNext().GetNext());
+        else
+            prev = prev.GetNext();
+    }
+    return first;
 }</code></pre>
 <p><strong>שלושה דברים לבדוק:</strong></p>
 <ul>
@@ -290,19 +290,19 @@ return first;
 האחרונה, ולכן כל הוספה בסוף היא O(1).</p>
 <pre class="csharp"><code>public static Node&lt;int&gt; Evens(Node&lt;int&gt; first)
 {
-Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
-Node&lt;int&gt; tail = dummy;
-Node&lt;int&gt; p = first;
-while (p != null)
-{
-if (p.GetValue() % 2 == 0)
-{
-tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
-tail = tail.GetNext();
-}
-p = p.GetNext();
-}
-return dummy.GetNext();
+    Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+    Node&lt;int&gt; tail = dummy;
+    Node&lt;int&gt; p = first;
+    while (p != null)
+    {
+        if (p.GetValue() % 2 == 0)
+        {
+            tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+            tail = tail.GetNext();
+        }
+        p = p.GetNext();
+    }
+    return dummy.GetNext();
 }</code></pre>
 <ul>
 <li><p>מחזירים dummy.GetNext(), כי הדמה עצמה לא שייכת לתוצאה.</p></li>
@@ -316,28 +316,28 @@ return dummy.GetNext();
 כפרמטר.</p>
 <pre class="csharp"><code>public class Library
 {
-private Node&lt;Book&gt; books;
+    private Node&lt;Book&gt; books;
 
-public Library()
-{
-books = null;
-}
-public void Add(Book b)
-{
-books = new Node&lt;Book&gt;(b, books);
-}
-public int CountBefore(int year)
-{
-int count = 0;
-Node&lt;Book&gt; p = books;
-while (p != null)
-{
-if (p.GetValue().GetYear() &lt; year)
-count++;
-p = p.GetNext();
-}
-return count;
-}
+    public Library()
+    {
+        books = null;
+    }
+    public void Add(Book b)
+    {
+        books = new Node&lt;Book&gt;(b, books);
+    }
+    public int CountBefore(int year)
+    {
+        int count = 0;
+        Node&lt;Book&gt; p = books;
+        while (p != null)
+        {
+            if (p.GetValue().GetYear() &lt; year)
+                count++;
+            p = p.GetNext();
+        }
+        return count;
+    }
 }</code></pre>
 <ul>
 <li><p>Add יכולה להיות void, כי היא משנה תכונה של העצם והשינוי

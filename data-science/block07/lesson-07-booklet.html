@@ -66,10 +66,10 @@ test: א. fit של הסקיילר. ב. בחירת K. ג. הציון שמדווח
 <p><strong>תרגיל 4 ▂▄ מצאו את הדליפה.</strong></p>
 <pre class="csharp"><code>best_k, best_acc = None, 0
 for k in range(1, 32, 2):
-m = KNeighborsClassifier(n_neighbors=k).fit(X_train_s, y_train)
-acc = m.score(X_test_s, y_test)
-if acc &gt; best_acc:
-best_k, best_acc = k, acc
+    m = KNeighborsClassifier(n_neighbors=k).fit(X_train_s, y_train)
+    acc = m.score(X_test_s, y_test)
+    if acc &gt; best_acc:
+        best_k, best_acc = k, acc
 print(&quot;הדיוק של המודל:&quot;, best_acc)</code></pre>
 <p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> בחרו לפי validation גם סקיילר
 (Standard או MinMax) וגם K (1 עד 31, אי־זוגי), בשתי לולאות. הדפיסו את
@@ -255,11 +255,11 @@ X_val_s ו־y_val, ורק אחרי הלולאה לבדוק את K הנבחר ע�
 <pre class="csharp"><code>from sklearn.preprocessing import MinMaxScaler
 best = None
 for name, S in [(&quot;standard&quot;, StandardScaler), (&quot;minmax&quot;, MinMaxScaler)]:
-s = S().fit(X_train)
-for k in range(1, 32, 2):
-acc = KNeighborsClassifier(n_neighbors=k).fit(s.transform(X_train), y_train).score(s.transform(X_val), y_val)
-if best is None or acc &gt; best[0]:
-best = (acc, name, k)
+    s = S().fit(X_train)
+    for k in range(1, 32, 2):
+        acc = KNeighborsClassifier(n_neighbors=k).fit(s.transform(X_train), y_train).score(s.transform(X_val), y_val)
+        if best is None or acc &gt; best[0]:
+            best = (acc, name, k)
 print(best)</code></pre>
 <p>שני צירופים מגיעים ל־0.837: Standard עם K = 9, ו־MinMax עם K = 31.
 שתי התשובות נכונות. בשוויון כזה כדאי לכתוב את זה במחברת, ולבחור לפי עוד
@@ -285,8 +285,8 @@ scores = cross_val_score(pipe, X_tv, y_tv, cv=5)</code></pre>
 <p><strong>תרגיל 5.</strong></p>
 <pre class="csharp"><code>from sklearn.svm import SVC
 for model in [KNeighborsClassifier(n_neighbors=5), SVC()]:
-p = make_pipeline(StandardScaler(), model)
-print(model, round(cross_val_score(p, X_tv, y_tv, cv=5).mean(), 3))</code></pre>
+    p = make_pipeline(StandardScaler(), model)
+    print(model, round(cross_val_score(p, X_tv, y_tv, cv=5).mean(), 3))</code></pre>
 <p><strong>תרגיל 6.</strong> מודל A: ההפרש בממוצע (0.01) קטן מאוד לעומת
 סטיית התקן של B (0.06). B תלוי מאוד בחלוקה ופחות צפוי. בפרויקט עדיף A,
 ומנמקים: "ההבדל בממוצע קטן מהפיזור".</p>
@@ -306,7 +306,7 @@ CV.</p>
 תיקון: fit על X_tv, ובסוף gs.score(X_test, y_test).</p>
 <p><strong>תרגיל 5.</strong></p>
 <pre class="csharp"><code>grid = {&quot;kneighborsclassifier__n_neighbors&quot;: list(range(1, 32, 2)),
-&quot;kneighborsclassifier__weights&quot;: [&quot;uniform&quot;, &quot;distance&quot;]}
+        &quot;kneighborsclassifier__weights&quot;: [&quot;uniform&quot;, &quot;distance&quot;]}
 gs = GridSearchCV(make_pipeline(StandardScaler(), KNeighborsClassifier()), grid, cv=5).fit(X_tv, y_tv)
 print(gs.best_params_, round(gs.best_score_, 3), round(gs.score(X_test, y_test), 3))</code></pre>
 <p><strong>תרגיל 6 – דוגמה.</strong> "חיפשנו את ההיפר־פרמטרים של KNN (K

@@ -150,52 +150,52 @@
 <h2 id="רמה-ב">רמה ב'</h2>
 <h3 id="שאלה-3-ספרייה">שאלה 3 – ספרייה</h3>
 <p>א–ב. הממשק, המחלקה המופשטת ושלוש המחלקות:</p>
-<pre class="csharp"><code> 1 public interface IRentable
-2 {
-3 int LateFee(int days);
-4 }
-5 public abstract class LibItem
-6 {
-7 private string title;
-8 public LibItem(string title) { this.title = title; }
-9 public string GetTitle() { return title; }
-10 }
-11 public class Book : LibItem, IRentable
-12 {
-13 public Book(string title) : base(title) { }
-14 public int LateFee(int days) { return days; }
-15 }
-16 public class Dvd : LibItem, IRentable
-17 {
-18 public Dvd(string title) : base(title) { }
-19 public int LateFee(int days)
-20 {
-21 if (days * 5 &gt; 50)
-22 return 50;
-23 return days * 5;
-24 }
-25 }
-26 public class Encyclopedia : LibItem
-27 {
-28 public Encyclopedia(string title) : base(title) { }
-29 }</code></pre>
+<pre class="csharp"><code> 1  public interface IRentable
+2  {
+3      int LateFee(int days);
+4  }
+5  public abstract class LibItem
+6  {
+7      private string title;
+8      public LibItem(string title) { this.title = title; }
+9      public string GetTitle() { return title; }
+10  }
+11  public class Book : LibItem, IRentable
+12  {
+13      public Book(string title) : base(title) { }
+14      public int LateFee(int days) { return days; }
+15  }
+16  public class Dvd : LibItem, IRentable
+17  {
+18      public Dvd(string title) : base(title) { }
+19      public int LateFee(int days)
+20      {
+21          if (days * 5 &gt; 50)
+22              return 50;
+23          return days * 5;
+24      }
+25  }
+26  public class Encyclopedia : LibItem
+27  {
+28      public Encyclopedia(string title) : base(title) { }
+29  }</code></pre>
 <p>ג. בתוך Library:</p>
-<pre class="csharp"><code> 1 public int TotalFees(int days)
-2 {
-3 int sum = 0;
-4 for (int i = 0; i &lt; count; i++)
-5 if (items[i] is IRentable)
-6 sum += ((IRentable)items[i]).LateFee(days);
-7 return sum;
-8 }
-9 public int CountRentable()
-10 {
-11 int c = 0;
-12 for (int i = 0; i &lt; count; i++)
-13 if (items[i] is IRentable)
-14 c++;
-15 return c;
-16 }</code></pre>
+<pre class="csharp"><code> 1  public int TotalFees(int days)
+2  {
+3      int sum = 0;
+4      for (int i = 0; i &lt; count; i++)
+5          if (items[i] is IRentable)
+6              sum += ((IRentable)items[i]).LateFee(days);
+7      return sum;
+8  }
+9  public int CountRentable()
+10  {
+11      int c = 0;
+12      for (int i = 0; i &lt; count; i++)
+13          if (items[i] is IRentable)
+14              c++;
+15      return c;
+16  }</code></pre>
 <p>סיבוכיות: בשתי הפעולות לולאה אחת שעוברת על count הפריטים, ובכל
 איטרציה עבודה קבועה (בדיקת is ו-LateFee שהיא O(1)). לכן O(n), כאשר n =
 count.</p>
@@ -226,56 +226,56 @@ count.</p>
 Add() { n++; }.</p>
 <h2 id="רמה-ג-שאלה-5-חנות-מקוונת">רמה ג' – שאלה 5: חנות מקוונת</h2>
 <p><strong>א.</strong> (6 נק')</p>
-<pre class="csharp"><code> 1 public interface IShippable
-2 {
-3 int Weight();
-4 }
-5 public abstract class Product
-6 {
-7 private string name;
-8 private int price;
-9 public Product(string name, int price) { this.name = name; this.price = price; }
-10 public string GetName() { return name; }
-11 public int GetPrice() { return price; }
-12 }
-13 public class PBook : Product, IShippable
-14 {
-15 private int pages;
-16 public PBook(string name, int price, int pages) : base(name, price) { this.pages = pages; }
-17 public int Weight() { return pages * 2; }
-18 }
-19 public class Laptop : Product, IShippable
-20 {
-21 private int grams;
-22 public Laptop(string name, int price, int grams) : base(name, price) { this.grams = grams; }
-23 public int Weight() { return grams; }
-24 }
-25 public class EBook : Product
-26 {
-27 private string format;
-28 public EBook(string name, int price, string format) : base(name, price) { this.format = format; }
-29 }
-30 public class Voucher : IShippable
-31 {
-32 private int amount;
-33 public Voucher(int amount) { this.amount = amount; }
-34 public int Weight() { return 10; }
-35 }</code></pre>
+<pre class="csharp"><code> 1  public interface IShippable
+2  {
+3      int Weight();
+4  }
+5  public abstract class Product
+6  {
+7      private string name;
+8      private int price;
+9      public Product(string name, int price) { this.name = name; this.price = price; }
+10      public string GetName() { return name; }
+11      public int GetPrice() { return price; }
+12  }
+13  public class PBook : Product, IShippable
+14  {
+15      private int pages;
+16      public PBook(string name, int price, int pages) : base(name, price) { this.pages = pages; }
+17      public int Weight() { return pages * 2; }
+18  }
+19  public class Laptop : Product, IShippable
+20  {
+21      private int grams;
+22      public Laptop(string name, int price, int grams) : base(name, price) { this.grams = grams; }
+23      public int Weight() { return grams; }
+24  }
+25  public class EBook : Product
+26  {
+27      private string format;
+28      public EBook(string name, int price, string format) : base(name, price) { this.format = format; }
+29  }
+30  public class Voucher : IShippable
+31  {
+32      private int amount;
+33      public Voucher(int amount) { this.amount = amount; }
+34      public int Weight() { return 10; }
+35  }</code></pre>
 <p>ניקוד: ממשק תקין – 1. Product מופשטת עם שם ומחיר – 1. כותרות נכונות
 (אב קודם, אחר כך ממשק; EBook בלי ממשק; Voucher בלי אב) – 2. בנאים עם
 base – 1. Weight עם public ובלי override – 1.</p>
 <p><strong>ב.</strong> (8 נק') בתוך Cart:</p>
-<pre class="csharp"><code> 1 public int ShippingCost()
-2 {
-3 int grams = 0;
-4 for (int i = 0; i &lt; count; i++)
-5 if (items[i] is IShippable)
-6 grams += ((IShippable)items[i]).Weight();
-7 int kg = grams / 1000;
-8 if (grams % 1000 != 0)
-9 kg++;
-10 return kg * 10;
-11 }</code></pre>
+<pre class="csharp"><code> 1  public int ShippingCost()
+2  {
+3      int grams = 0;
+4      for (int i = 0; i &lt; count; i++)
+5          if (items[i] is IShippable)
+6              grams += ((IShippable)items[i]).Weight();
+7      int kg = grams / 1000;
+8      if (grams % 1000 != 0)
+9          kg++;
+10      return kg * 10;
+11  }</code></pre>
 <p>בדיקה: ספר של 300 עמודים (600 גרם) עולה 10 ₪. עם מחשב של 1,800 גרם
 (2,400 גרם) – 30 ₪. עם עוד מחשב של 600 גרם (3,000 גרם בדיוק) – 30 ₪.
 עגלה ריקה, או עגלה עם EBook בלבד – 0.</p>
@@ -288,21 +288,21 @@ base – 1. Weight עם public ובלי override – 1.</p>
 (תשובה בלי נימוק – 1 נק'.)</p>
 <p><strong>ד.</strong> (4 נק') מעבירים את השאלה "כמה אתה שוקל?" לתוך
 ההיררכייה: כל מוצר עונה, ומוצר שלא נשלח עונה 0.</p>
-<pre class="csharp"><code> 1 // ב-Product:
-2 public virtual int Weight() { return 0; }
-3 // ב-PBook וב-Laptop:
-4 public override int Weight() { return pages * 2; } // ב-Laptop: return grams;
-5 // ב-Cart:
-6 public int ShippingCost()
-7 {
-8 int grams = 0;
-9 for (int i = 0; i &lt; count; i++)
-10 grams += items[i].Weight();
-11 int kg = grams / 1000;
-12 if (grams % 1000 != 0)
-13 kg++;
-14 return kg * 10;
-15 }</code></pre>
+<pre class="csharp"><code> 1  // ב-Product:
+2  public virtual int Weight() { return 0; }
+3  // ב-PBook וב-Laptop:
+4  public override int Weight() { return pages * 2; }   // ב-Laptop: return grams;
+5  // ב-Cart:
+6  public int ShippingCost()
+7  {
+8      int grams = 0;
+9      for (int i = 0; i &lt; count; i++)
+10          grams += items[i].Weight();
+11      int kg = grams / 1000;
+12      if (grams % 1000 != 0)
+13          kg++;
+14      return kg * 10;
+15  }</code></pre>
 <p>EBook לא משתנה ומקבלת 0 מ-Product. אפשר להשאיר את IShippable בכותרות
 של PBook ו-Laptop: פעולת override ציבורית מממשת את הממשק. ניקוד: virtual
 באב שמחזירה 0 – 2. override בבנים – 1. לולאה בלי is – 1.</p>

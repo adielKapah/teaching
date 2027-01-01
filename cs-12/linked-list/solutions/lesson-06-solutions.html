@@ -106,13 +106,13 @@ q.SetNext(null);</code></pre>
 <p>א.</p>
 <pre class="csharp"><code>public static Node&lt;int&gt; RemoveLast(Node&lt;int&gt; first)
 {
-if (first == null || !first.HasNext())
-return null;
-Node&lt;int&gt; p = first;
-while (p.GetNext().HasNext())
-p = p.GetNext();
-p.SetNext(null);
-return first;
+    if (first == null || !first.HasNext())
+        return null;
+    Node&lt;int&gt; p = first;
+    while (p.GetNext().HasNext())
+        p = p.GetNext();
+    p.SetNext(null);
+    return first;
 }</code></pre>
 <p>ב. על החוליה <strong>הלפני אחרונה</strong>, כי היא זו שצריכה לקבל
 SetNext(null). התנאי p.GetNext().HasNext() נכון כל עוד יש לפחות שתי
@@ -168,11 +168,11 @@ SetNext(null). התנאי p.GetNext().HasNext() נכון כל עוד יש לפח
 <p>א.</p>
 <pre class="csharp"><code>public static void RemoveAfter(Node&lt;int&gt; first, int v)
 {
-Node&lt;int&gt; p = first;
-while (p != null &amp;&amp; p.GetValue() != v)
-p = p.GetNext();
-if (p != null &amp;&amp; p.HasNext())
-p.SetNext(p.GetNext().GetNext());
+    Node&lt;int&gt; p = first;
+    while (p != null &amp;&amp; p.GetValue() != v)
+        p = p.GetNext();
+    if (p != null &amp;&amp; p.HasNext())
+        p.SetNext(p.GetNext().GetNext());
 }</code></pre>
 <p>סדר התנאים חשוב: קודם p != null, ורק אחר כך הערך. בשורה האחרונה צריך
 גם p.HasNext(): אם v בחוליה האחרונה, אין מה למחוק,
@@ -225,20 +225,20 @@ p.SetNext(p.GetNext().GetNext());
 <p>א.</p>
 <pre class="csharp"><code>public static Node&lt;int&gt; RemoveAt(Node&lt;int&gt; first, int k)
 {
-if (first == null)
-return null;
-if (k == 1)
-return first.GetNext();
-Node&lt;int&gt; prev = first;
-int i = 1;
-while (prev.HasNext() &amp;&amp; i &lt; k - 1)
-{
-prev = prev.GetNext();
-i++;
-}
-if (prev.HasNext())
-prev.SetNext(prev.GetNext().GetNext());
-return first;
+    if (first == null)
+        return null;
+    if (k == 1)
+        return first.GetNext();
+    Node&lt;int&gt; prev = first;
+    int i = 1;
+    while (prev.HasNext() &amp;&amp; i &lt; k - 1)
+    {
+        prev = prev.GetNext();
+        i++;
+    }
+    if (prev.HasNext())
+        prev.SetNext(prev.GetNext().GetNext());
+    return first;
 }</code></pre>
 <p>הרעיון: כדי למחוק את החוליה במקום k, עוצרים על החוליה שבמקום k-1.
 המשתנה i שומר באיזה מקום נמצא prev. מחיקת הראש (k == 1) היא המקרה שבו
@@ -265,19 +265,19 @@ Console.WriteLine(chain);</code></pre>
 <p>א.</p>
 <pre class="csharp"><code>public static Node&lt;Student&gt; RemoveFailing(Node&lt;Student&gt; first)
 {
-while (first != null &amp;&amp; first.GetValue().GetGrade() &lt; 55)
-first = first.GetNext();
-if (first == null)
-return null;
-Node&lt;Student&gt; prev = first;
-while (prev.HasNext())
-{
-if (prev.GetNext().GetValue().GetGrade() &lt; 55)
-prev.SetNext(prev.GetNext().GetNext());
-else
-prev = prev.GetNext();
-}
-return first;
+    while (first != null &amp;&amp; first.GetValue().GetGrade() &lt; 55)
+        first = first.GetNext();
+    if (first == null)
+        return null;
+    Node&lt;Student&gt; prev = first;
+    while (prev.HasNext())
+    {
+        if (prev.GetNext().GetValue().GetGrade() &lt; 55)
+            prev.SetNext(prev.GetNext().GetNext());
+        else
+            prev = prev.GetNext();
+    }
+    return first;
 }</code></pre>
 <p>זו התבנית של RemoveAll מהשיעור, עם תנאי על הציון במקום השוואה לערך:
 GetValue().GetGrade() &lt; 55.</p>
@@ -291,18 +291,18 @@ Avi מדלג על Ron. כך Ron נמחק ו-Dana לא. זו בדיוק הסיב�
 <p>תלמיד כתב פעולה שאמורה למחוק את כל המופעים של x:</p>
 <pre class="csharp"><code>public static Node&lt;int&gt; RemoveAllBug(Node&lt;int&gt; first, int x)
 {
-while (first != null &amp;&amp; first.GetValue() == x)
-first = first.GetNext();
-if (first == null)
-return null;
-Node&lt;int&gt; prev = first;
-while (prev.GetNext() != null)
-{
-if (prev.GetNext().GetValue() == x)
-prev.SetNext(prev.GetNext().GetNext());
-prev = prev.GetNext();
-}
-return first;
+    while (first != null &amp;&amp; first.GetValue() == x)
+        first = first.GetNext();
+    if (first == null)
+        return null;
+    Node&lt;int&gt; prev = first;
+    while (prev.GetNext() != null)
+    {
+        if (prev.GetNext().GetValue() == x)
+            prev.SetNext(prev.GetNext().GetNext());
+        prev = prev.GetNext();
+    }
+    return first;
 }</code></pre>
 <p>א. עקבו אחרי RemoveAllBug(first, 3) עבור first → 5 → 3 → 3 → 1 →
 null. מה מוחזר? מה היה צריך להיות מוחזר?</p>
@@ -401,25 +401,25 @@ RemoveN(Node&lt;int&gt; first, int x, int n) שמוחקת מהשרשרת את n 
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static Node&lt;int&gt; RemoveN(Node&lt;int&gt; first, int x, int n)
 {
-while (first != null &amp;&amp; n &gt; 0 &amp;&amp; first.GetValue() == x)
-{
-first = first.GetNext();
-n--;
-}
-if (first == null)
-return null;
-Node&lt;int&gt; prev = first;
-while (n &gt; 0 &amp;&amp; prev.HasNext())
-{
-if (prev.GetNext().GetValue() == x)
-{
-prev.SetNext(prev.GetNext().GetNext());
-n--;
-}
-else
-prev = prev.GetNext();
-}
-return first;
+    while (first != null &amp;&amp; n &gt; 0 &amp;&amp; first.GetValue() == x)
+    {
+        first = first.GetNext();
+        n--;
+    }
+    if (first == null)
+        return null;
+    Node&lt;int&gt; prev = first;
+    while (n &gt; 0 &amp;&amp; prev.HasNext())
+    {
+        if (prev.GetNext().GetValue() == x)
+        {
+            prev.SetNext(prev.GetNext().GetNext());
+            n--;
+        }
+        else
+            prev = prev.GetNext();
+    }
+    return first;
 }</code></pre>
 <p>שתי הלולאות עוצרות כש-n מגיע ל-0. המונה יורד רק כשבאמת נמחקה חוליה.
 בלולאה השנייה, אחרי מחיקה לא מתקדמים, בדיוק כמו ב-RemoveAll.</p>
@@ -435,22 +435,22 @@ RemoveMin(Node&lt;int&gt; first, int n) שמוחקת את n המופעים הר�
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static int Min(Node&lt;int&gt; first)
 {
-int min = first.GetValue();
-Node&lt;int&gt; p = first.GetNext();
-while (p != null)
-{
-if (p.GetValue() &lt; min)
-min = p.GetValue();
-p = p.GetNext();
-}
-return min;
+    int min = first.GetValue();
+    Node&lt;int&gt; p = first.GetNext();
+    while (p != null)
+    {
+        if (p.GetValue() &lt; min)
+            min = p.GetValue();
+        p = p.GetNext();
+    }
+    return min;
 }
 
 public static Node&lt;int&gt; RemoveMin(Node&lt;int&gt; first, int n)
 {
-if (first == null)
-return null;
-return RemoveN(first, Min(first), n);
+    if (first == null)
+        return null;
+    return RemoveN(first, Min(first), n);
 }</code></pre>
 <p>פעולת העזר Min מניחה שהשרשרת לא ריקה, ולכן RemoveMin בודקת את זה לפני
 שהיא קוראת לה. את הערך הקטן ביותר מוצאים פעם אחת, ושומרים אותו לפני

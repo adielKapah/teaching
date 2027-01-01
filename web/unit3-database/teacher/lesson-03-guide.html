@@ -555,412 +555,412 @@ TODO.</p>
 <p>במפגש 11 ה-OnGet של ספר האורחים עדיין ריק, ומוודאים שהשורות נוספו
 ב-View Data. הקריאה מהמסד נוספת במפגש 12.</p>
 <h3 id="sqlcreatetables.sql">Sql/CreateTables.sql</h3>
-<pre class="csharp"><code>1 -- Run once in a query window on the SiteDb database
-2 CREATE TABLE Users (
-3 Id INT IDENTITY(1,1) PRIMARY KEY,
-4 UserName NVARCHAR(50) NOT NULL UNIQUE,
-5 Password NVARCHAR(50) NOT NULL,
-6 FullName NVARCHAR(50) NOT NULL,
-7 City NVARCHAR(50) NOT NULL,
-8 Age INT NOT NULL,
-9 IsAdmin INT NOT NULL DEFAULT 0
-10 );
+<pre class="csharp"><code>1   -- Run once in a query window on the SiteDb database
+2   CREATE TABLE Users (
+3       Id       INT IDENTITY(1,1) PRIMARY KEY,
+4       UserName NVARCHAR(50)  NOT NULL UNIQUE,
+5       Password NVARCHAR(50)  NOT NULL,
+6       FullName NVARCHAR(50)  NOT NULL,
+7       City     NVARCHAR(50)  NOT NULL,
+8       Age      INT           NOT NULL,
+9       IsAdmin  INT           NOT NULL DEFAULT 0
+10  );
 11
-12 CREATE TABLE Messages (
-13 Id INT IDENTITY(1,1) PRIMARY KEY,
-14 Name NVARCHAR(50) NOT NULL,
-15 Body NVARCHAR(300) NOT NULL
-16 );
+12  CREATE TABLE Messages (
+13      Id   INT IDENTITY(1,1) PRIMARY KEY,
+14      Name NVARCHAR(50)  NOT NULL,
+15      Body NVARCHAR(300) NOT NULL
+16  );
 17
-18 INSERT INTO Users (UserName, Password, FullName, City, Age, IsAdmin)
-19 VALUES (N&#39;admin&#39;, N&#39;admin123&#39;, N&#39;מנהל האתר&#39;, N&#39;ירושלים&#39;, 40, 1);</code></pre>
+18  INSERT INTO Users (UserName, Password, FullName, City, Age, IsAdmin)
+19  VALUES (N&#39;admin&#39;, N&#39;admin123&#39;, N&#39;מנהל האתר&#39;, N&#39;ירושלים&#39;, 40, 1);</code></pre>
 <h3 id="sqlpractice.sql">Sql/Practice.sql</h3>
-<pre class="csharp"><code>1 -- Session 10: the four commands
-2 INSERT INTO Users (UserName, Password, FullName, City, Age)
-3 VALUES (N&#39;dana&#39;, N&#39;1234&#39;, N&#39;דנה כהן&#39;, N&#39;חיפה&#39;, 16);
+<pre class="csharp"><code>1   -- Session 10: the four commands
+2   INSERT INTO Users (UserName, Password, FullName, City, Age)
+3   VALUES (N&#39;dana&#39;, N&#39;1234&#39;, N&#39;דנה כהן&#39;, N&#39;חיפה&#39;, 16);
 4
-5 SELECT * FROM Users;
-6 SELECT FullName, City FROM Users WHERE Age &gt;= 16 ORDER BY FullName;
+5   SELECT * FROM Users;
+6   SELECT FullName, City FROM Users WHERE Age &gt;= 16 ORDER BY FullName;
 7
-8 UPDATE Users SET City = N&#39;עכו&#39; WHERE UserName = N&#39;dana&#39;;
+8   UPDATE Users SET City = N&#39;עכו&#39; WHERE UserName = N&#39;dana&#39;;
 9
-10 DELETE FROM Users WHERE Id = 5;</code></pre>
+10  DELETE FROM Users WHERE Id = 5;</code></pre>
 <h3 id="appsettings.json">appsettings.json</h3>
-<pre class="csharp"><code>1 {
-2 &quot;ConnectionStrings&quot;: {
-3 &quot;SiteDb&quot;: &quot;Server=(localdb)\\MSSQLLocalDB;Database=SiteDb;Trusted_Connection=True;&quot;
-4 },
-5 &quot;Logging&quot;: {
-6 &quot;LogLevel&quot;: {
-7 &quot;Default&quot;: &quot;Information&quot;,
-8 &quot;Microsoft.AspNetCore&quot;: &quot;Warning&quot;
-9 }
-10 },
-11 &quot;AllowedHosts&quot;: &quot;*&quot;
-12 }</code></pre>
+<pre class="csharp"><code>1   {
+2     &quot;ConnectionStrings&quot;: {
+3       &quot;SiteDb&quot;: &quot;Server=(localdb)\\MSSQLLocalDB;Database=SiteDb;Trusted_Connection=True;&quot;
+4     },
+5     &quot;Logging&quot;: {
+6       &quot;LogLevel&quot;: {
+7         &quot;Default&quot;: &quot;Information&quot;,
+8         &quot;Microsoft.AspNetCore&quot;: &quot;Warning&quot;
+9       }
+10    },
+11    &quot;AllowedHosts&quot;: &quot;*&quot;
+12  }</code></pre>
 <h3 id="db.cs">Db.cs</h3>
-<pre class="csharp"><code>1 namespace MySite;
+<pre class="csharp"><code>1  namespace MySite;
 2
-3 // One place for the connection string. Program.cs fills it at startup.
-4 public static class Db
-5 {
-6 public static string ConnectionString = &quot;&quot;;
-7 }</code></pre>
+3  // One place for the connection string. Program.cs fills it at startup.
+4  public static class Db
+5  {
+6      public static string ConnectionString = &quot;&quot;;
+7  }</code></pre>
 <h3 id="program.cs">Program.cs</h3>
-<pre class="csharp"><code>1 var builder = WebApplication.CreateBuilder(args);
+<pre class="csharp"><code>1   var builder = WebApplication.CreateBuilder(args);
 2
-3 builder.Services.AddRazorPages();
-4 builder.Services.AddSession();
+3   builder.Services.AddRazorPages();
+4   builder.Services.AddSession();
 5
-6 // Read the connection string from appsettings.json once
-7 MySite.Db.ConnectionString = builder.Configuration.GetConnectionString(&quot;SiteDb&quot;) ?? &quot;&quot;;
+6   // Read the connection string from appsettings.json once
+7   MySite.Db.ConnectionString = builder.Configuration.GetConnectionString(&quot;SiteDb&quot;) ?? &quot;&quot;;
 8
-9 var app = builder.Build();
+9   var app = builder.Build();
 10
-11 if (!app.Environment.IsDevelopment())
-12 {
-13 app.UseExceptionHandler(&quot;/Error&quot;);
-14 app.UseHsts();
-15 }
+11  if (!app.Environment.IsDevelopment())
+12  {
+13      app.UseExceptionHandler(&quot;/Error&quot;);
+14      app.UseHsts();
+15  }
 16
-17 app.UseHttpsRedirection();
-18 app.UseStaticFiles();
-19 app.UseRouting();
-20 app.UseSession();
-21 app.UseAuthorization();
-22 app.MapRazorPages();
+17  app.UseHttpsRedirection();
+18  app.UseStaticFiles();
+19  app.UseRouting();
+20  app.UseSession();
+21  app.UseAuthorization();
+22  app.MapRazorPages();
 23
-24 app.Run();</code></pre>
+24  app.Run();</code></pre>
 <h3 id="modelsuser.cs">Models/User.cs</h3>
-<pre class="csharp"><code>1 namespace MySite.Models;
+<pre class="csharp"><code>1   namespace MySite.Models;
 2
-3 // One row of the Users table
-4 public class User
-5 {
-6 public int Id { get; set; }
-7 public string UserName { get; set; } = &quot;&quot;;
-8 public string FullName { get; set; } = &quot;&quot;;
-9 public string City { get; set; } = &quot;&quot;;
-10 public int Age { get; set; }
-11 }</code></pre>
+3   // One row of the Users table
+4   public class User
+5   {
+6       public int Id { get; set; }
+7       public string UserName { get; set; } = &quot;&quot;;
+8       public string FullName { get; set; } = &quot;&quot;;
+9       public string City { get; set; } = &quot;&quot;;
+10      public int Age { get; set; }
+11  }</code></pre>
 <h3 id="modelsmessage.cs">Models/Message.cs</h3>
-<pre class="csharp"><code>1 namespace MySite.Models;
+<pre class="csharp"><code>1  namespace MySite.Models;
 2
-3 // One row of the Messages table
-4 public class Message
-5 {
-6 public string Name { get; set; } = &quot;&quot;;
-7 public string Body { get; set; } = &quot;&quot;;
-8 }</code></pre>
+3  // One row of the Messages table
+4  public class Message
+5  {
+6      public string Name { get; set; } = &quot;&quot;;
+7      public string Body { get; set; } = &quot;&quot;;
+8  }</code></pre>
 <h3 id="pagesguestbook.cshtml">Pages/Guestbook.cshtml</h3>
-<pre class="csharp"><code>1 @page
-2 @model MySite.Pages.GuestbookModel
-3 &lt;h1&gt;ספר אורחים&lt;/h1&gt;
+<pre class="csharp"><code>1   @page
+2   @model MySite.Pages.GuestbookModel
+3   &lt;h1&gt;ספר אורחים&lt;/h1&gt;
 4
-5 &lt;form method=&quot;post&quot;&gt;
-6 &lt;p&gt;שם: &lt;input type=&quot;text&quot; name=&quot;Name&quot; /&gt;&lt;/p&gt;
-7 &lt;p&gt;הודעה: &lt;input type=&quot;text&quot; name=&quot;Body&quot; /&gt;&lt;/p&gt;
-8 &lt;input type=&quot;submit&quot; value=&quot;שליחה&quot; /&gt;
-9 &lt;/form&gt;
+5   &lt;form method=&quot;post&quot;&gt;
+6       &lt;p&gt;שם: &lt;input type=&quot;text&quot; name=&quot;Name&quot; /&gt;&lt;/p&gt;
+7       &lt;p&gt;הודעה: &lt;input type=&quot;text&quot; name=&quot;Body&quot; /&gt;&lt;/p&gt;
+8       &lt;input type=&quot;submit&quot; value=&quot;שליחה&quot; /&gt;
+9   &lt;/form&gt;
 10
-11 &lt;h2&gt;הודעות&lt;/h2&gt;
-12 @foreach (var m in Model.Messages)
-13 {
-14 &lt;p&gt;&lt;b&gt;@m.Name:&lt;/b&gt; @m.Body&lt;/p&gt;
-15 }</code></pre>
+11  &lt;h2&gt;הודעות&lt;/h2&gt;
+12  @foreach (var m in Model.Messages)
+13  {
+14      &lt;p&gt;&lt;b&gt;@m.Name:&lt;/b&gt; @m.Body&lt;/p&gt;
+15  }</code></pre>
 <h3 id="pagesguestbook.cshtml.cs">Pages/Guestbook.cshtml.cs</h3>
-<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
-2 using Microsoft.AspNetCore.Mvc.RazorPages;
-3 using Microsoft.Data.SqlClient;
-4 using MySite.Models;
+<pre class="csharp"><code>1   using Microsoft.AspNetCore.Mvc;
+2   using Microsoft.AspNetCore.Mvc.RazorPages;
+3   using Microsoft.Data.SqlClient;
+4   using MySite.Models;
 5
-6 namespace MySite.Pages;
+6   namespace MySite.Pages;
 7
-8 public class GuestbookModel : PageModel
-9 {
-10 [BindProperty] public string Name { get; set; } = &quot;&quot;;
-11 [BindProperty] public string Body { get; set; } = &quot;&quot;;
+8   public class GuestbookModel : PageModel
+9   {
+10      [BindProperty] public string Name { get; set; } = &quot;&quot;;
+11      [BindProperty] public string Body { get; set; } = &quot;&quot;;
 12
-13 public List&lt;Message&gt; Messages { get; set; } = new List&lt;Message&gt;();
+13      public List&lt;Message&gt; Messages { get; set; } = new List&lt;Message&gt;();
 14
-15 // Session 12: read all messages
-16 public void OnGet()
-17 {
-18 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
-19 conn.Open();
-20 using SqlCommand cmd = new SqlCommand(&quot;SELECT Name, Body FROM Messages ORDER BY Id DESC&quot;, conn);
-21 using SqlDataReader reader = cmd.ExecuteReader();
-22 while (reader.Read())
-23 {
-24 Message m = new Message();
-25 m.Name = reader[&quot;Name&quot;].ToString()!;
-26 m.Body = reader[&quot;Body&quot;].ToString()!;
-27 Messages.Add(m);
-28 }
-29 }
+15      // Session 12: read all messages
+16      public void OnGet()
+17      {
+18          using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+19          conn.Open();
+20          using SqlCommand cmd = new SqlCommand(&quot;SELECT Name, Body FROM Messages ORDER BY Id DESC&quot;, conn);
+21          using SqlDataReader reader = cmd.ExecuteReader();
+22          while (reader.Read())
+23          {
+24              Message m = new Message();
+25              m.Name = reader[&quot;Name&quot;].ToString()!;
+26              m.Body = reader[&quot;Body&quot;].ToString()!;
+27              Messages.Add(m);
+28          }
+29      }
 30
-31 // Session 11: save one message
-32 public IActionResult OnPost()
-33 {
-34 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
-35 conn.Open();
-36 string sql = &quot;INSERT INTO Messages (Name, Body) VALUES (@n, @b)&quot;;
-37 using SqlCommand cmd = new SqlCommand(sql, conn);
-38 cmd.Parameters.AddWithValue(&quot;@n&quot;, Name);
-39 cmd.Parameters.AddWithValue(&quot;@b&quot;, Body);
-40 cmd.ExecuteNonQuery();
-41 return RedirectToPage();
-42 }
-43 }</code></pre>
+31      // Session 11: save one message
+32      public IActionResult OnPost()
+33      {
+34          using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+35          conn.Open();
+36          string sql = &quot;INSERT INTO Messages (Name, Body) VALUES (@n, @b)&quot;;
+37          using SqlCommand cmd = new SqlCommand(sql, conn);
+38          cmd.Parameters.AddWithValue(&quot;@n&quot;, Name);
+39          cmd.Parameters.AddWithValue(&quot;@b&quot;, Body);
+40          cmd.ExecuteNonQuery();
+41          return RedirectToPage();
+42      }
+43  }</code></pre>
 <h3 id="pagesregister.cshtml">Pages/Register.cshtml</h3>
-<pre class="csharp"><code>1 @page
-2 @model MySite.Pages.RegisterModel
-3 &lt;h1&gt;הרשמה&lt;/h1&gt;
+<pre class="csharp"><code>1   @page
+2   @model MySite.Pages.RegisterModel
+3   &lt;h1&gt;הרשמה&lt;/h1&gt;
 4
-5 &lt;form method=&quot;post&quot; onsubmit=&quot;return checkForm()&quot;&gt;
-6 &lt;p&gt;שם משתמש: &lt;input type=&quot;text&quot; name=&quot;UserName&quot; id=&quot;userName&quot; /&gt;&lt;/p&gt;
-7 &lt;p&gt;סיסמה: &lt;input type=&quot;password&quot; name=&quot;Password&quot; id=&quot;password&quot; /&gt;&lt;/p&gt;
-8 &lt;p&gt;שם מלא: &lt;input type=&quot;text&quot; name=&quot;FullName&quot; /&gt;&lt;/p&gt;
-9 &lt;p&gt;עיר: &lt;input type=&quot;text&quot; name=&quot;City&quot; /&gt;&lt;/p&gt;
-10 &lt;p&gt;גיל: &lt;input type=&quot;text&quot; name=&quot;Age&quot; id=&quot;age&quot; /&gt;&lt;/p&gt;
-11 &lt;input type=&quot;submit&quot; value=&quot;הרשמה&quot; /&gt;
-12 &lt;/form&gt;
-13 &lt;p id=&quot;err&quot; style=&quot;color:red&quot;&gt;&lt;/p&gt;
-14 &lt;p&gt;@Model.Message&lt;/p&gt;
+5   &lt;form method=&quot;post&quot; onsubmit=&quot;return checkForm()&quot;&gt;
+6       &lt;p&gt;שם משתמש: &lt;input type=&quot;text&quot; name=&quot;UserName&quot; id=&quot;userName&quot; /&gt;&lt;/p&gt;
+7       &lt;p&gt;סיסמה: &lt;input type=&quot;password&quot; name=&quot;Password&quot; id=&quot;password&quot; /&gt;&lt;/p&gt;
+8       &lt;p&gt;שם מלא: &lt;input type=&quot;text&quot; name=&quot;FullName&quot; /&gt;&lt;/p&gt;
+9       &lt;p&gt;עיר: &lt;input type=&quot;text&quot; name=&quot;City&quot; /&gt;&lt;/p&gt;
+10      &lt;p&gt;גיל: &lt;input type=&quot;text&quot; name=&quot;Age&quot; id=&quot;age&quot; /&gt;&lt;/p&gt;
+11      &lt;input type=&quot;submit&quot; value=&quot;הרשמה&quot; /&gt;
+12  &lt;/form&gt;
+13  &lt;p id=&quot;err&quot; style=&quot;color:red&quot;&gt;&lt;/p&gt;
+14  &lt;p&gt;@Model.Message&lt;/p&gt;
 15
-16 &lt;script&gt;
-17 function checkForm() {
-18 let u = document.getElementById(&quot;userName&quot;).value;
-19 let p = document.getElementById(&quot;password&quot;).value;
-20 let a = document.getElementById(&quot;age&quot;).value;
-21 if (u.length &lt; 3) { document.getElementById(&quot;err&quot;).innerHTML = &quot;שם משתמש קצר מדי&quot;; return false; }
-22 if (p.length &lt; 4) { document.getElementById(&quot;err&quot;).innerHTML = &quot;סיסמה קצרה מדי&quot;; return false; }
-23 if (isNaN(a) || a == &quot;&quot;) { document.getElementById(&quot;err&quot;).innerHTML = &quot;גיל חייב להיות מספר&quot;; return false; }
-24 return true;
-25 }
-26 &lt;/script&gt;</code></pre>
+16  &lt;script&gt;
+17      function checkForm() {
+18          let u = document.getElementById(&quot;userName&quot;).value;
+19          let p = document.getElementById(&quot;password&quot;).value;
+20          let a = document.getElementById(&quot;age&quot;).value;
+21          if (u.length &lt; 3) { document.getElementById(&quot;err&quot;).innerHTML = &quot;שם משתמש קצר מדי&quot;; return false; }
+22          if (p.length &lt; 4) { document.getElementById(&quot;err&quot;).innerHTML = &quot;סיסמה קצרה מדי&quot;; return false; }
+23          if (isNaN(a) || a == &quot;&quot;) { document.getElementById(&quot;err&quot;).innerHTML = &quot;גיל חייב להיות מספר&quot;; return false; }
+24          return true;
+25      }
+26  &lt;/script&gt;</code></pre>
 <h3 id="pagesregister.cshtml.cs">Pages/Register.cshtml.cs</h3>
-<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
-2 using Microsoft.AspNetCore.Mvc.RazorPages;
-3 using Microsoft.Data.SqlClient;
+<pre class="csharp"><code>1   using Microsoft.AspNetCore.Mvc;
+2   using Microsoft.AspNetCore.Mvc.RazorPages;
+3   using Microsoft.Data.SqlClient;
 4
-5 namespace MySite.Pages;
+5   namespace MySite.Pages;
 6
-7 public class RegisterModel : PageModel
-8 {
-9 [BindProperty] public string UserName { get; set; } = &quot;&quot;;
-10 [BindProperty] public string Password { get; set; } = &quot;&quot;;
-11 [BindProperty] public string FullName { get; set; } = &quot;&quot;;
-12 [BindProperty] public string City { get; set; } = &quot;&quot;;
-13 [BindProperty] public int Age { get; set; }
+7   public class RegisterModel : PageModel
+8   {
+9       [BindProperty] public string UserName { get; set; } = &quot;&quot;;
+10      [BindProperty] public string Password { get; set; } = &quot;&quot;;
+11      [BindProperty] public string FullName { get; set; } = &quot;&quot;;
+12      [BindProperty] public string City { get; set; } = &quot;&quot;;
+13      [BindProperty] public int Age { get; set; }
 14
-15 public string Message { get; set; } = &quot;&quot;;
+15      public string Message { get; set; } = &quot;&quot;;
 16
-17 public void OnGet()
-18 {
-19 }
+17      public void OnGet()
+18      {
+19      }
 20
-21 public IActionResult OnPost()
-22 {
-23 // Never trust the browser: check again on the server
-24 if (string.IsNullOrEmpty(UserName) || string.IsNullOrEmpty(Password))
-25 {
-26 Message = &quot;חסרים פרטים&quot;;
-27 return Page();
-28 }
+21      public IActionResult OnPost()
+22      {
+23          // Never trust the browser: check again on the server
+24          if (string.IsNullOrEmpty(UserName) || string.IsNullOrEmpty(Password))
+25          {
+26              Message = &quot;חסרים פרטים&quot;;
+27              return Page();
+28          }
 29
-30 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
-31 conn.Open();
+30          using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+31          conn.Open();
 32
-33 // Is the user name taken?
-34 string checkSql = &quot;SELECT COUNT(*) FROM Users WHERE UserName = @u&quot;;
-35 using SqlCommand check = new SqlCommand(checkSql, conn);
-36 check.Parameters.AddWithValue(&quot;@u&quot;, UserName);
-37 int count = (int)check.ExecuteScalar()!;
-38 if (count &gt; 0)
-39 {
-40 Message = &quot;שם המשתמש תפוס&quot;;
-41 return Page();
-42 }
+33          // Is the user name taken?
+34          string checkSql = &quot;SELECT COUNT(*) FROM Users WHERE UserName = @u&quot;;
+35          using SqlCommand check = new SqlCommand(checkSql, conn);
+36          check.Parameters.AddWithValue(&quot;@u&quot;, UserName);
+37          int count = (int)check.ExecuteScalar()!;
+38          if (count &gt; 0)
+39          {
+40              Message = &quot;שם המשתמש תפוס&quot;;
+41              return Page();
+42          }
 43
-44 string sql = &quot;INSERT INTO Users (UserName, Password, FullName, City, Age) &quot; +
-45 &quot;VALUES (@u, @p, @f, @c, @a)&quot;;
-46 using SqlCommand cmd = new SqlCommand(sql, conn);
-47 cmd.Parameters.AddWithValue(&quot;@u&quot;, UserName);
-48 cmd.Parameters.AddWithValue(&quot;@p&quot;, Password);
-49 cmd.Parameters.AddWithValue(&quot;@f&quot;, FullName);
-50 cmd.Parameters.AddWithValue(&quot;@c&quot;, City);
-51 cmd.Parameters.AddWithValue(&quot;@a&quot;, Age);
-52 cmd.ExecuteNonQuery();
+44          string sql = &quot;INSERT INTO Users (UserName, Password, FullName, City, Age) &quot; +
+45                       &quot;VALUES (@u, @p, @f, @c, @a)&quot;;
+46          using SqlCommand cmd = new SqlCommand(sql, conn);
+47          cmd.Parameters.AddWithValue(&quot;@u&quot;, UserName);
+48          cmd.Parameters.AddWithValue(&quot;@p&quot;, Password);
+49          cmd.Parameters.AddWithValue(&quot;@f&quot;, FullName);
+50          cmd.Parameters.AddWithValue(&quot;@c&quot;, City);
+51          cmd.Parameters.AddWithValue(&quot;@a&quot;, Age);
+52          cmd.ExecuteNonQuery();
 53
-54 return RedirectToPage(&quot;/Login&quot;);
-55 }
-56 }</code></pre>
+54          return RedirectToPage(&quot;/Login&quot;);
+55      }
+56  }</code></pre>
 <h3 id="pageslogin.cshtml">Pages/Login.cshtml</h3>
-<pre class="csharp"><code>1 @page
-2 @model MySite.Pages.LoginModel
-3 &lt;h1&gt;התחברות&lt;/h1&gt;
+<pre class="csharp"><code>1   @page
+2   @model MySite.Pages.LoginModel
+3   &lt;h1&gt;התחברות&lt;/h1&gt;
 4
-5 &lt;form method=&quot;post&quot;&gt;
-6 &lt;p&gt;שם משתמש: &lt;input type=&quot;text&quot; name=&quot;UserName&quot; /&gt;&lt;/p&gt;
-7 &lt;p&gt;סיסמה: &lt;input type=&quot;password&quot; name=&quot;Password&quot; /&gt;&lt;/p&gt;
-8 &lt;input type=&quot;submit&quot; value=&quot;כניסה&quot; /&gt;
-9 &lt;/form&gt;
-10 &lt;p&gt;@Model.Message&lt;/p&gt;</code></pre>
+5   &lt;form method=&quot;post&quot;&gt;
+6       &lt;p&gt;שם משתמש: &lt;input type=&quot;text&quot; name=&quot;UserName&quot; /&gt;&lt;/p&gt;
+7       &lt;p&gt;סיסמה: &lt;input type=&quot;password&quot; name=&quot;Password&quot; /&gt;&lt;/p&gt;
+8       &lt;input type=&quot;submit&quot; value=&quot;כניסה&quot; /&gt;
+9   &lt;/form&gt;
+10  &lt;p&gt;@Model.Message&lt;/p&gt;</code></pre>
 <h3 id="pageslogin.cshtml.cs">Pages/Login.cshtml.cs</h3>
-<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
-2 using Microsoft.AspNetCore.Mvc.RazorPages;
-3 using Microsoft.Data.SqlClient;
+<pre class="csharp"><code>1   using Microsoft.AspNetCore.Mvc;
+2   using Microsoft.AspNetCore.Mvc.RazorPages;
+3   using Microsoft.Data.SqlClient;
 4
-5 namespace MySite.Pages;
+5   namespace MySite.Pages;
 6
-7 public class LoginModel : PageModel
-8 {
-9 [BindProperty] public string UserName { get; set; } = &quot;&quot;;
-10 [BindProperty] public string Password { get; set; } = &quot;&quot;;
+7   public class LoginModel : PageModel
+8   {
+9       [BindProperty] public string UserName { get; set; } = &quot;&quot;;
+10      [BindProperty] public string Password { get; set; } = &quot;&quot;;
 11
-12 public string Message { get; set; } = &quot;&quot;;
+12      public string Message { get; set; } = &quot;&quot;;
 13
-14 public void OnGet()
-15 {
-16 }
+14      public void OnGet()
+15      {
+16      }
 17
-18 public IActionResult OnPost()
-19 {
-20 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
-21 conn.Open();
-22 string sql = &quot;SELECT FullName, IsAdmin FROM Users WHERE UserName = @u AND Password = @p&quot;;
-23 using SqlCommand cmd = new SqlCommand(sql, conn);
-24 cmd.Parameters.AddWithValue(&quot;@u&quot;, UserName);
-25 cmd.Parameters.AddWithValue(&quot;@p&quot;, Password);
-26 using SqlDataReader reader = cmd.ExecuteReader();
+18      public IActionResult OnPost()
+19      {
+20          using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+21          conn.Open();
+22          string sql = &quot;SELECT FullName, IsAdmin FROM Users WHERE UserName = @u AND Password = @p&quot;;
+23          using SqlCommand cmd = new SqlCommand(sql, conn);
+24          cmd.Parameters.AddWithValue(&quot;@u&quot;, UserName);
+25          cmd.Parameters.AddWithValue(&quot;@p&quot;, Password);
+26          using SqlDataReader reader = cmd.ExecuteReader();
 27
-28 if (reader.Read())
-29 {
-30 // Found a matching row: remember the user
-31 HttpContext.Session.SetString(&quot;user&quot;, UserName);
-32 HttpContext.Session.SetString(&quot;fullName&quot;, reader[&quot;FullName&quot;].ToString()!);
-33 HttpContext.Session.SetString(&quot;isAdmin&quot;, reader[&quot;IsAdmin&quot;].ToString()!);
-34 return RedirectToPage(&quot;/List&quot;);
-35 }
+28          if (reader.Read())
+29          {
+30              // Found a matching row: remember the user
+31              HttpContext.Session.SetString(&quot;user&quot;, UserName);
+32              HttpContext.Session.SetString(&quot;fullName&quot;, reader[&quot;FullName&quot;].ToString()!);
+33              HttpContext.Session.SetString(&quot;isAdmin&quot;, reader[&quot;IsAdmin&quot;].ToString()!);
+34              return RedirectToPage(&quot;/List&quot;);
+35          }
 36
-37 Message = &quot;שם משתמש או סיסמה שגויים&quot;;
-38 return Page();
-39 }
-40 }</code></pre>
+37          Message = &quot;שם משתמש או סיסמה שגויים&quot;;
+38          return Page();
+39      }
+40  }</code></pre>
 <h3 id="pageslist.cshtml">Pages/List.cshtml</h3>
-<pre class="csharp"><code>1 @page
-2 @model MySite.Pages.ListModel
-3 &lt;h1&gt;רשימת המשתמשים&lt;/h1&gt;
-4 &lt;p&gt;שלום @Model.FullName&lt;/p&gt;
+<pre class="csharp"><code>1   @page
+2   @model MySite.Pages.ListModel
+3   &lt;h1&gt;רשימת המשתמשים&lt;/h1&gt;
+4   &lt;p&gt;שלום @Model.FullName&lt;/p&gt;
 5
-6 &lt;table border=&quot;1&quot;&gt;
-7 &lt;tr&gt;
-8 &lt;th&gt;שם משתמש&lt;/th&gt;
-9 &lt;th&gt;שם מלא&lt;/th&gt;
-10 &lt;th&gt;עיר&lt;/th&gt;
-11 &lt;th&gt;גיל&lt;/th&gt;
-12 &lt;/tr&gt;
-13 @foreach (var u in Model.Users)
-14 {
-15 &lt;tr&gt;
-16 &lt;td&gt;@u.UserName&lt;/td&gt;
-17 &lt;td&gt;@u.FullName&lt;/td&gt;
-18 &lt;td&gt;@u.City&lt;/td&gt;
-19 &lt;td&gt;@u.Age&lt;/td&gt;
-20 &lt;/tr&gt;
-21 }
-22 &lt;/table&gt;
-23 &lt;p&gt;סך הכול: @Model.Users.Count משתמשים&lt;/p&gt;</code></pre>
+6   &lt;table border=&quot;1&quot;&gt;
+7       &lt;tr&gt;
+8           &lt;th&gt;שם משתמש&lt;/th&gt;
+9           &lt;th&gt;שם מלא&lt;/th&gt;
+10          &lt;th&gt;עיר&lt;/th&gt;
+11          &lt;th&gt;גיל&lt;/th&gt;
+12      &lt;/tr&gt;
+13      @foreach (var u in Model.Users)
+14      {
+15          &lt;tr&gt;
+16              &lt;td&gt;@u.UserName&lt;/td&gt;
+17              &lt;td&gt;@u.FullName&lt;/td&gt;
+18              &lt;td&gt;@u.City&lt;/td&gt;
+19              &lt;td&gt;@u.Age&lt;/td&gt;
+20          &lt;/tr&gt;
+21      }
+22  &lt;/table&gt;
+23  &lt;p&gt;סך הכול: @Model.Users.Count משתמשים&lt;/p&gt;</code></pre>
 <h3 id="pageslist.cshtml.cs">Pages/List.cshtml.cs</h3>
-<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
-2 using Microsoft.AspNetCore.Mvc.RazorPages;
-3 using Microsoft.Data.SqlClient;
-4 using MySite.Models;
+<pre class="csharp"><code>1   using Microsoft.AspNetCore.Mvc;
+2   using Microsoft.AspNetCore.Mvc.RazorPages;
+3   using Microsoft.Data.SqlClient;
+4   using MySite.Models;
 5
-6 namespace MySite.Pages;
+6   namespace MySite.Pages;
 7
-8 public class ListModel : PageModel
-9 {
-10 public List&lt;User&gt; Users { get; set; } = new List&lt;User&gt;();
-11 public string FullName { get; set; } = &quot;&quot;;
+8   public class ListModel : PageModel
+9   {
+10      public List&lt;User&gt; Users { get; set; } = new List&lt;User&gt;();
+11      public string FullName { get; set; } = &quot;&quot;;
 12
-13 public IActionResult OnGet()
-14 {
-15 // Only logged-in users may see the list
-16 if (HttpContext.Session.GetString(&quot;user&quot;) == null)
-17 {
-18 return RedirectToPage(&quot;/Login&quot;);
-19 }
-20 FullName = HttpContext.Session.GetString(&quot;fullName&quot;) ?? &quot;&quot;;
+13      public IActionResult OnGet()
+14      {
+15          // Only logged-in users may see the list
+16          if (HttpContext.Session.GetString(&quot;user&quot;) == null)
+17          {
+18              return RedirectToPage(&quot;/Login&quot;);
+19          }
+20          FullName = HttpContext.Session.GetString(&quot;fullName&quot;) ?? &quot;&quot;;
 21
-22 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
-23 conn.Open();
-24 string sql = &quot;SELECT Id, UserName, FullName, City, Age FROM Users ORDER BY FullName&quot;;
-25 using SqlCommand cmd = new SqlCommand(sql, conn);
-26 using SqlDataReader reader = cmd.ExecuteReader();
-27 while (reader.Read())
-28 {
-29 User u = new User();
-30 u.Id = (int)reader[&quot;Id&quot;];
-31 u.UserName = reader[&quot;UserName&quot;].ToString()!;
-32 u.FullName = reader[&quot;FullName&quot;].ToString()!;
-33 u.City = reader[&quot;City&quot;].ToString()!;
-34 u.Age = (int)reader[&quot;Age&quot;];
-35 Users.Add(u);
-36 }
-37 return Page();
-38 }
-39 }</code></pre>
+22          using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+23          conn.Open();
+24          string sql = &quot;SELECT Id, UserName, FullName, City, Age FROM Users ORDER BY FullName&quot;;
+25          using SqlCommand cmd = new SqlCommand(sql, conn);
+26          using SqlDataReader reader = cmd.ExecuteReader();
+27          while (reader.Read())
+28          {
+29              User u = new User();
+30              u.Id = (int)reader[&quot;Id&quot;];
+31              u.UserName = reader[&quot;UserName&quot;].ToString()!;
+32              u.FullName = reader[&quot;FullName&quot;].ToString()!;
+33              u.City = reader[&quot;City&quot;].ToString()!;
+34              u.Age = (int)reader[&quot;Age&quot;];
+35              Users.Add(u);
+36          }
+37          return Page();
+38      }
+39  }</code></pre>
 <h3 id="pagesloginunsafe.cshtml-להדגמה-בלבד">Pages/LoginUnsafe.cshtml
 (להדגמה בלבד)</h3>
-<pre class="csharp"><code>1 @page
-2 @model MySite.Pages.LoginUnsafeModel
-3 &lt;h1&gt;התחברות לא בטוחה (להדגמה בלבד)&lt;/h1&gt;
+<pre class="csharp"><code>1   @page
+2   @model MySite.Pages.LoginUnsafeModel
+3   &lt;h1&gt;התחברות לא בטוחה (להדגמה בלבד)&lt;/h1&gt;
 4
-5 &lt;form method=&quot;post&quot;&gt;
-6 &lt;p&gt;שם משתמש: &lt;input type=&quot;text&quot; name=&quot;UserName&quot; /&gt;&lt;/p&gt;
-7 &lt;p&gt;סיסמה: &lt;input type=&quot;text&quot; name=&quot;Password&quot; /&gt;&lt;/p&gt;
-8 &lt;input type=&quot;submit&quot; value=&quot;כניסה&quot; /&gt;
-9 &lt;/form&gt;
-10 &lt;p&gt;השאילתה שנשלחה: &lt;code&gt;@Model.Sql&lt;/code&gt;&lt;/p&gt;
-11 &lt;p&gt;@Model.Message&lt;/p&gt;</code></pre>
+5   &lt;form method=&quot;post&quot;&gt;
+6       &lt;p&gt;שם משתמש: &lt;input type=&quot;text&quot; name=&quot;UserName&quot; /&gt;&lt;/p&gt;
+7       &lt;p&gt;סיסמה: &lt;input type=&quot;text&quot; name=&quot;Password&quot; /&gt;&lt;/p&gt;
+8       &lt;input type=&quot;submit&quot; value=&quot;כניסה&quot; /&gt;
+9   &lt;/form&gt;
+10  &lt;p&gt;השאילתה שנשלחה: &lt;code&gt;@Model.Sql&lt;/code&gt;&lt;/p&gt;
+11  &lt;p&gt;@Model.Message&lt;/p&gt;</code></pre>
 <h3
 id="pagesloginunsafe.cshtml.cs-להדגמה-בלבד">Pages/LoginUnsafe.cshtml.cs
 (להדגמה בלבד)</h3>
-<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
-2 using Microsoft.AspNetCore.Mvc.RazorPages;
-3 using Microsoft.Data.SqlClient;
+<pre class="csharp"><code>1   using Microsoft.AspNetCore.Mvc;
+2   using Microsoft.AspNetCore.Mvc.RazorPages;
+3   using Microsoft.Data.SqlClient;
 4
-5 namespace MySite.Pages;
+5   namespace MySite.Pages;
 6
-7 // DEMO ONLY: shows why we never glue user input into SQL
-8 public class LoginUnsafeModel : PageModel
-9 {
-10 [BindProperty] public string UserName { get; set; } = &quot;&quot;;
-11 [BindProperty] public string Password { get; set; } = &quot;&quot;;
+7   // DEMO ONLY: shows why we never glue user input into SQL
+8   public class LoginUnsafeModel : PageModel
+9   {
+10      [BindProperty] public string UserName { get; set; } = &quot;&quot;;
+11      [BindProperty] public string Password { get; set; } = &quot;&quot;;
 12
-13 public string Sql { get; set; } = &quot;&quot;;
-14 public string Message { get; set; } = &quot;&quot;;
+13      public string Sql { get; set; } = &quot;&quot;;
+14      public string Message { get; set; } = &quot;&quot;;
 15
-16 public void OnPost()
-17 {
-18 Sql = &quot;SELECT FullName FROM Users WHERE UserName = &#39;&quot; + UserName +
-19 &quot;&#39; AND Password = &#39;&quot; + Password + &quot;&#39;&quot;;
+16      public void OnPost()
+17      {
+18          Sql = &quot;SELECT FullName FROM Users WHERE UserName = &#39;&quot; + UserName +
+19                &quot;&#39; AND Password = &#39;&quot; + Password + &quot;&#39;&quot;;
 20
-21 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
-22 conn.Open();
-23 using SqlCommand cmd = new SqlCommand(Sql, conn);
-24 using SqlDataReader reader = cmd.ExecuteReader();
-25 if (reader.Read())
-26 {
-27 Message = &quot;נכנסת בתור &quot; + reader[&quot;FullName&quot;];
-28 }
-29 else
-30 {
-31 Message = &quot;שם משתמש או סיסמה שגויים&quot;;
-32 }
-33 }
-34 }</code></pre>
+21          using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+22          conn.Open();
+23          using SqlCommand cmd = new SqlCommand(Sql, conn);
+24          using SqlDataReader reader = cmd.ExecuteReader();
+25          if (reader.Read())
+26          {
+27              Message = &quot;נכנסת בתור &quot; + reader[&quot;FullName&quot;];
+28          }
+29          else
+30          {
+31              Message = &quot;שם משתמש או סיסמה שגויים&quot;;
+32          }
+33      }
+34  }</code></pre>
 
 </main></body></html>

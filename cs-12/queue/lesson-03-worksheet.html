@@ -4,21 +4,21 @@
 <body><main>
 <nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/queue/index.html">תור</a></nav>
 <p class="dl">⬇ <a href="lesson-03-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-תור-שיעור-3">דף עבודה: תור, שיעור 3</h1>
-<p>שם: ______________ תאריך: ______________</p>
+<p>שם: ______________  תאריך: ______________</p>
 <p><strong>הנחיות:</strong> כותבים על נייר, בלי מחשב. הקוד בשפת C#. אסור
 להשתמש במערך או ברשימה מקושרת. מותר להשתמש רק בפעולות Insert, Remove,
 Head, IsEmpty ובתורי עזר.</p>
 <p>המחלקות של השאלות (עדיפות גדולה משמעה דחוף יותר):</p>
 <pre class="csharp"><code>class Patient
 {
-public int Id { get; set; }
-public int Priority { get; set; }
+    public int Id { get; set; }
+    public int Priority { get; set; }
 }
 
 class WaitingLine
 {
-private Queue&lt;Patient&gt; q;
-public WaitingLine() { q = new Queue&lt;Patient&gt;(); }
+    private Queue&lt;Patient&gt; q;
+    public WaitingLine() { q = new Queue&lt;Patient&gt;(); }
 }</code></pre>
 <p>כל הפעולות הבאות נכתבות בתוך המחלקה WaitingLine, ופונות ישירות ל-q.
 הופעולות PriorityInsert ו-Update כבר נוסדו בשיעור.</p>
@@ -53,42 +53,42 @@ SplitUrgent(int minPri) שמוציאה מהתור את כל המטופלים ש�
 <p><strong>שאלה 1:</strong></p>
 <pre class="csharp"><code>public int MaxPriority()
 {
-Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
-int max = q.Head().Priority;
-while (!q.IsEmpty())
-{
-Patient p = q.Remove();
-if (p.Priority &gt; max)
-max = p.Priority;
-tmp.Insert(p);
-}
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
-return max;
+    Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+    int max = q.Head().Priority;
+    while (!q.IsEmpty())
+    {
+        Patient p = q.Remove();
+        if (p.Priority &gt; max)
+            max = p.Priority;
+        tmp.Insert(p);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return max;
 }</code></pre>
 <p><strong>שאלה 2:</strong></p>
 <pre class="csharp"><code>public bool Contains(int id)
 {
-Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
-bool found = false;
-while (!q.IsEmpty())
-{
-Patient p = q.Remove();
-if (p.Id == id)
-found = true;
-tmp.Insert(p);
-}
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
-return found;
+    Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+    bool found = false;
+    while (!q.IsEmpty())
+    {
+        Patient p = q.Remove();
+        if (p.Id == id)
+            found = true;
+        tmp.Insert(p);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return found;
 }</code></pre>
 <p>שגיאה נפוצה: return true באמצע הלולאה, שמשאיר את התור חצי ריק.</p>
 <p><strong>שאלה 3:</strong></p>
 <pre class="csharp"><code>public Patient Serve()
 {
-if (q.IsEmpty())
-return null;
-return q.Remove();
+    if (q.IsEmpty())
+        return null;
+    return q.Remove();
 }</code></pre>
 <p><strong>שאלה 4:</strong> המעקב: Head=1:5, לא מוכנס (5 לא קטן מ-3),
 tmp=1:5. Head=2:3, לא מוכנס, tmp=1:5, 2:3. Head=3:3, לא מוכנס, tmp=1:5,
@@ -106,36 +106,36 @@ tmp=1:5. Head=2:3, לא מוכנס, tmp=1:5, 2:3. Head=3:3, לא מוכנס, tmp
 <p><strong>שאלה 7:</strong></p>
 <pre class="csharp"><code>public bool RemoveById(int id)
 {
-Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
-bool found = false;
-while (!q.IsEmpty())
-{
-Patient p = q.Remove();
-if (!found &amp;&amp; p.Id == id)
-found = true;
-else
-tmp.Insert(p);
-}
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
-return found;
+    Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+    bool found = false;
+    while (!q.IsEmpty())
+    {
+        Patient p = q.Remove();
+        if (!found &amp;&amp; p.Id == id)
+            found = true;
+        else
+            tmp.Insert(p);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return found;
 }</code></pre>
 <p><strong>שאלה 8:</strong></p>
 <pre class="csharp"><code>public Queue&lt;Patient&gt; SplitUrgent(int minPri)
 {
-Queue&lt;Patient&gt; res = new Queue&lt;Patient&gt;();
-Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
-while (!q.IsEmpty())
-{
-Patient p = q.Remove();
-if (p.Priority &gt;= minPri)
-res.Insert(p);
-else
-tmp.Insert(p);
-}
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
-return res;
+    Queue&lt;Patient&gt; res = new Queue&lt;Patient&gt;();
+    Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+    while (!q.IsEmpty())
+    {
+        Patient p = q.Remove();
+        if (p.Priority &gt;= minPri)
+            res.Insert(p);
+        else
+            tmp.Insert(p);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return res;
 }</code></pre>
 
 </main></body></html>

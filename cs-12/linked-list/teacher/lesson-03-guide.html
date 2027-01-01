@@ -169,14 +169,14 @@ null. בשורה 3 מוסיפים 5 אחרי 4. הפלט 1 4 5 7.</p>
 את n, ולכן בשורה 5 החוליה n מצביעה על עצמה. החוליות 8 ו־1 אבדו, וההדפסה
 מדפיסה 3 ואחריו 5 בלי סוף. התיקון: מחליפים את סדר השורות 4 ו־5.</p>
 <p><strong>תרגיל 3:</strong></p>
-<pre class="csharp"><code>1 static void InsertAfterValue(Node&lt;int&gt; first, int v, int x)
-2 {
-3 Node&lt;int&gt; p = first;
-4 while (p != null &amp;&amp; p.GetValue() != v)
-5 p = p.GetNext();
-6 if (p != null)
-7 p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));
-8 }</code></pre>
+<pre class="csharp"><code>1  static void InsertAfterValue(Node&lt;int&gt; first, int v, int x)
+2  {
+3      Node&lt;int&gt; p = first;
+4      while (p != null &amp;&amp; p.GetValue() != v)
+5          p = p.GetNext();
+6      if (p != null)
+7          p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));
+8  }</code></pre>
 <p><strong>אתגר:</strong> זו הפעולה InsertSorted מהדגמה 4. מי שכתב אותה
 לבד בודק אותה על ארבע השורות של הטבלה, וגם על x שכבר נמצא בשרשרת, למשל
 5. התוצאה 2 5 5 9.</p>
@@ -201,16 +201,16 @@ null. בשורה 3 מוסיפים 5 אחרי 4. הפלט 1 4 5 7.</p>
 <p><strong>שאלה 1:</strong> אחרי שורה 3 השרשרת היא first → 5 → 2 → 4 → 9
 → null. אחרי שורה 4 נוסף 0 בהתחלה. הפלט 0 5 2 4 9.</p>
 <p><strong>שאלה 2:</strong></p>
-<pre class="csharp"><code>1 static Node&lt;int&gt; AddSum(Node&lt;int&gt; first)
-2 {
-3 int s = 0;
-4 Node&lt;int&gt; p = first;
-5 while (p != null)
-6 {
-7 s += p.GetValue();
-8 p = p.GetNext();
-9 }
-10 return AddLast(first, s);
+<pre class="csharp"><code>1  static Node&lt;int&gt; AddSum(Node&lt;int&gt; first)
+2  {
+3      int s = 0;
+4      Node&lt;int&gt; p = first;
+5      while (p != null)
+6      {
+7          s += p.GetValue();
+8          p = p.GetNext();
+9      }
+10     return AddLast(first, s);
 11 }</code></pre>
 <p><strong>שאלה 3:</strong> עם AddLast בכל ערך, ההוספה ה־k עוברת על k
 חוליות, ולכן הכול יחד הוא O(n²). עם last כל הוספה היא צעד אחד, ולכן
@@ -218,56 +218,56 @@ O(n).</p>
 <h2 id="פתרון-התרגול-הנוסף">פתרון התרגול הנוסף</h2>
 <p><strong>תרגיל 4:</strong> זו AddLast מהדגמה 3.</p>
 <p><strong>תרגיל 5:</strong></p>
-<pre class="csharp"><code>1 static void DuplicateEach(Node&lt;int&gt; first)
-2 {
-3 Node&lt;int&gt; p = first;
-4 while (p != null)
-5 {
-6 p.SetNext(new Node&lt;int&gt;(p.GetValue(), p.GetNext()));
-7 p = p.GetNext().GetNext();
-8 }
-9 }</code></pre>
+<pre class="csharp"><code>1  static void DuplicateEach(Node&lt;int&gt; first)
+2  {
+3      Node&lt;int&gt; p = first;
+4      while (p != null)
+5      {
+6          p.SetNext(new Node&lt;int&gt;(p.GetValue(), p.GetNext()));
+7          p = p.GetNext().GetNext();
+8      }
+9  }</code></pre>
 <p>בשורה 7 קופצים שתי חוליות, כדי לא להכפיל שוב את החוליה החדשה.</p>
 <p><strong>תרגיל 6:</strong></p>
-<pre class="csharp"><code>1 static void InsertAfterEven(Node&lt;int&gt; first)
-2 {
-3 Node&lt;int&gt; p = first;
-4 while (p != null)
-5 {
-6 if (p.GetValue() % 2 == 0)
-7 {
-8 p.SetNext(new Node&lt;int&gt;(0, p.GetNext()));
-9 p = p.GetNext();
-10 }
-11 p = p.GetNext();
-12 }
+<pre class="csharp"><code>1  static void InsertAfterEven(Node&lt;int&gt; first)
+2  {
+3      Node&lt;int&gt; p = first;
+4      while (p != null)
+5      {
+6          if (p.GetValue() % 2 == 0)
+7          {
+8              p.SetNext(new Node&lt;int&gt;(0, p.GetNext()));
+9              p = p.GetNext();
+10         }
+11         p = p.GetNext();
+12     }
 13 }</code></pre>
 <p>בלי שורה 9 המצביע מגיע ל־0 שנוסף, שגם הוא זוגי, והלולאה לא נגמרת.</p>
 <p><strong>תרגיל 7:</strong></p>
-<pre class="csharp"><code>1 static Node&lt;int&gt; Merge(Node&lt;int&gt; a, Node&lt;int&gt; b)
-2 {
-3 Node&lt;int&gt; first = null, last = null;
-4 while (a != null || b != null)
-5 {
-6 int v;
-7 if (b == null || (a != null &amp;&amp; a.GetValue() &lt;= b.GetValue()))
-8 {
-9 v = a.GetValue();
-10 a = a.GetNext();
-11 }
-12 else
-13 {
-14 v = b.GetValue();
-15 b = b.GetNext();
-16 }
-17 Node&lt;int&gt; n = new Node&lt;int&gt;(v);
-18 if (first == null)
-19 first = n;
-20 else
-21 last.SetNext(n);
-22 last = n;
-23 }
-24 return first;
+<pre class="csharp"><code>1  static Node&lt;int&gt; Merge(Node&lt;int&gt; a, Node&lt;int&gt; b)
+2  {
+3      Node&lt;int&gt; first = null, last = null;
+4      while (a != null || b != null)
+5      {
+6          int v;
+7          if (b == null || (a != null &amp;&amp; a.GetValue() &lt;= b.GetValue()))
+8          {
+9              v = a.GetValue();
+10             a = a.GetNext();
+11         }
+12         else
+13         {
+14             v = b.GetValue();
+15             b = b.GetNext();
+16         }
+17         Node&lt;int&gt; n = new Node&lt;int&gt;(v);
+18         if (first == null)
+19             first = n;
+20         else
+21             last.SetNext(n);
+22         last = n;
+23     }
+24     return first;
 25 }</code></pre>
 <p>הפרמטרים a ו־b זזים, אבל השרשראות עצמן לא משתנות, כמו בהדגמה 3 בשיעור
 2.</p>

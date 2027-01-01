@@ -9,25 +9,25 @@
 <p>בשיעור הקודם ראינו מחלקה מופשטת: יש בה תכונות וקוד משותף, ופעולות
 מופשטות שהבנים חייבים לכתוב. ממשק הולך צעד אחד הלאה. יש בו רק כותרות של
 פעולות, בלי תכונות ובלי גוף. הוא אומר מה העצם יודע לעשות, ולא איך.</p>
-<pre class="csharp"><code>1 interface IPayable
-2 {
-3 int Pay();
-4 }</code></pre>
+<pre class="csharp"><code>1  interface IPayable
+2  {
+3      int Pay();
+4  }</code></pre>
 <p>נהוג לתת לממשק שם שמתחיל באות I. הפעולות בממשק לא מקבלות public ולא
 abstract, כי כולן כאלה מעצמן.</p>
 <h2 id="מחלקה-שמממשת-ממשק">מחלקה שמממשת ממשק</h2>
 <p>מחלקה שמממשת ממשק כותבת אותו אחרי נקודתיים, כמו ירושה, וחייבת לכתוב
 גוף לכל פעולה שבו. בפעולה המממשת כותבים public, ולא כותבים override.</p>
-<pre class="csharp"><code>1 class Invoice : IPayable
-2 {
-3 private int number;
-4 private int amount;
-5 public Invoice(int number, int amount)
-6 {
-7 this.number = number;
-8 this.amount = amount;
-9 }
-10 public int Pay() { return amount; }
+<pre class="csharp"><code>1  class Invoice : IPayable
+2  {
+3      private int number;
+4      private int amount;
+5      public Invoice(int number, int amount)
+6      {
+7          this.number = number;
+8          this.amount = amount;
+9      }
+10     public int Pay() { return amount; }
 11 }</code></pre>
 <p>מחלקה שלא כותבת את Pay לא עוברת הידור (שגיאה CS0535). גם עצם של ממשק
 אי אפשר ליצור: השורה new IPayable() נותנת שגיאה CS0144, בדיוק כמו במחלקה
@@ -35,37 +35,37 @@ abstract, כי כולן כאלה מעצמן.</p>
 <h2 id="כמה-ממשקים-לאותה-מחלקה">כמה ממשקים לאותה מחלקה</h2>
 <p>מחלקה יכולה לרשת ממחלקה אחת בלבד, אבל לממש כמה ממשקים שרוצים. אם יש
 גם ירושה, המחלקה של האב כתובה ראשונה, והממשקים אחריה.</p>
-<pre class="csharp"><code>1 class Worker : IPayable, IPrintable
-2 {
-3 private string name;
-4 private int hours;
-5 private int rate;
-6 public Worker(string name, int hours, int rate) { ... }
-7 public int Pay() { return hours * rate; }
-8 public string Label() { return &quot;Worker &quot; + name; }
-9 }
+<pre class="csharp"><code>1  class Worker : IPayable, IPrintable
+2  {
+3      private string name;
+4      private int hours;
+5      private int rate;
+6      public Worker(string name, int hours, int rate) { ... }
+7      public int Pay() { return hours * rate; }
+8      public string Label() { return &quot;Worker &quot; + name; }
+9  }
 10
 11 class Duck : Animal, ISwimmer, IFlyer { ... }</code></pre>
 <h2 id="משתנה-ומערך-מהטיפוס-של-ממשק">משתנה ומערך מהטיפוס של ממשק</h2>
 <p>משתנה מטיפוס של ממשק יכול להצביע על כל עצם שמממש אותו. מערך של
 IPayable יכול להכיל עובדים וחשבוניות יחד, ובכל תא הקריאה ל־Pay מגיעה
 לגרסה של העצם.</p>
-<pre class="csharp"><code>1 IPayable[] bills = { new Worker(&quot;Dana&quot;, 10, 50), new Invoice(7, 320),
-2 new Worker(&quot;Avi&quot;, 5, 60) };
-3 int total = 0;
-4 for (int i = 0; i &lt; bills.Length; i++)
-5 total = total + bills[i].Pay();
-6 Console.WriteLine(total); // 500 + 320 + 300 = 1120</code></pre>
+<pre class="csharp"><code>1  IPayable[] bills = { new Worker(&quot;Dana&quot;, 10, 50), new Invoice(7, 320),
+2                      new Worker(&quot;Avi&quot;, 5, 60) };
+3  int total = 0;
+4  for (int i = 0; i &lt; bills.Length; i++)
+5      total = total + bills[i].Pay();
+6  Console.WriteLine(total);   // 500 + 320 + 300 = 1120</code></pre>
 <p>המשתנה קובע אילו פעולות מותר לקרוא. משתנה מטיפוס IPrintable שמצביע על
 עובד יכול לקרוא ל־Label, אבל לא ל־Pay (שגיאה CS1061), אף שלעובד יש את
 שתיהן.</p>
 <h2 id="בדיקה-עם-is-והמרה">בדיקה עם is והמרה</h2>
 <p>כשמשתנה לא יודע שהעצם מממש ממשק נוסף, בודקים עם is ואז ממירים:</p>
-<pre class="csharp"><code>1 for (int i = 0; i &lt; bills.Length; i++)
-2 {
-3 if (bills[i] is IPrintable)
-4 Console.WriteLine(((IPrintable)bills[i]).Label());
-5 }</code></pre>
+<pre class="csharp"><code>1  for (int i = 0; i &lt; bills.Length; i++)
+2  {
+3      if (bills[i] is IPrintable)
+4          Console.WriteLine(((IPrintable)bills[i]).Label());
+5  }</code></pre>
 <p>הלולאה מדפיסה רק את שני העובדים, כי החשבונית לא מממשת את
 IPrintable.</p>
 <h2 id="ממשק-או-מחלקה-מופשטת">ממשק או מחלקה מופשטת?</h2>

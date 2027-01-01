@@ -19,12 +19,12 @@
 </ol>
 <p>שורות 4–8 מתקמפלות, כי התכונות של Course הן protected. הן מיותרות
 אחרי התיקון:</p>
-<pre class="csharp"><code>1 public ArtCourse(int code, string title, int meetings, double pricePerMeeting,
-2 Teacher teacher, int room, double materialFee)
-3 : base(code, title, meetings, pricePerMeeting, teacher, room)
-4 {
-5 this.materialFee = materialFee;
-6 }</code></pre>
+<pre class="csharp"><code>1   public ArtCourse(int code, string title, int meetings, double pricePerMeeting,
+2                    Teacher teacher, int room, double materialFee)
+3       : base(code, title, meetings, pricePerMeeting, teacher, room)
+4   {
+5       this.materialFee = materialFee;
+6   }</code></pre>
 <p>כלל: אם לאב אין בנאי בלי פרמטרים, base(...) חובה. מה שהאב יודע לאתחל,
 הוא מאתחל.</p>
 <p><strong>באג 2 – Price.</strong> מודפס 105: Python, 400, וצריך להיות
@@ -207,7 +207,7 @@ Y</td>
 </tbody>
 </table>
 <h3 id="ב3.-פלט-נתון">ב3. פלט נתון</h3>
-<pre class="csharp"><code>1 X[] arr = { new X(), new Y(), new Z() };</code></pre>
+<pre class="csharp"><code>1   X[] arr = { new X(), new Y(), new Z() };</code></pre>
 <ol type="1">
 <li><p>בתא השלישי מתאימים גם new Z() וגם new Y(1). בשניהם v שווה 3, ודרך
 Run רצה ה-Say של Y (ב-Z בגלל ה-new).</p></li>
@@ -216,97 +216,97 @@ Run רצה ה-Say של Y (ב-Z בגלל ה-new).</p></li>
 </ol>
 <h2 id="רמה-ג-משלוחים">רמה ג' – משלוחים</h2>
 <h3 id="סעיף-א-7-נקודות">סעיף א (7 נקודות)</h3>
-<pre class="csharp"><code> Delivery
-/ \
-ExpressDelivery FragileDelivery
-|
-ColdDelivery</code></pre>
-<pre class="csharp"><code>1 public class Delivery
-2 {
-3 protected int id;
-4 protected double km;
-5 protected double weight;
-6 }
+<pre class="csharp"><code>               Delivery
+             /          \
+   ExpressDelivery    FragileDelivery
+                             |
+                        ColdDelivery</code></pre>
+<pre class="csharp"><code>1   public class Delivery
+2   {
+3       protected int id;
+4       protected double km;
+5       protected double weight;
+6   }
 7
-8 public class ExpressDelivery : Delivery
-9 {
-10 private int hours;
-11 }
+8   public class ExpressDelivery : Delivery
+9   {
+10      private int hours;
+11  }
 12
-13 public class FragileDelivery : Delivery
-14 {
-15 protected double insurance;
-16 }
+13  public class FragileDelivery : Delivery
+14  {
+15      protected double insurance;
+16  }
 17
-18 public class ColdDelivery : FragileDelivery
-19 {
-20 private int temp;
+18  public class ColdDelivery : FragileDelivery
+19  {
+20      private int temp;
 21
-22 public ColdDelivery(int id, double km, double weight, double insurance, int temp)
-23 : base(id, km, weight, insurance)
-24 {
-25 this.temp = temp;
-26 }
-27 }</code></pre>
+22      public ColdDelivery(int id, double km, double weight, double insurance, int temp)
+23          : base(id, km, weight, insurance)
+24      {
+25          this.temp = temp;
+26      }
+27  }</code></pre>
 <p>מחוון: תרשים 2 (ColdDelivery מתחת ל-FragileDelivery), כותרות ותכונות
 בלי כפילויות 3, בנאי עם base אל FragileDelivery 2.</p>
 <h3 id="סעיף-ב-8-נקודות">סעיף ב (8 נקודות)</h3>
-<pre class="csharp"><code>1 // במחלקה Delivery
-2 public virtual double Price() { return 10 + 2 * this.km; }
+<pre class="csharp"><code>1   // במחלקה Delivery
+2   public virtual double Price() { return 10 + 2 * this.km; }
 3
-4 // במחלקה ExpressDelivery
-5 public override double Price()
-6 {
-7 double p = base.Price();
-8 if (this.hours &lt;= 2)
-9 p += 30;
-10 return p;
-11 }
+4   // במחלקה ExpressDelivery
+5   public override double Price()
+6   {
+7       double p = base.Price();
+8       if (this.hours &lt;= 2)
+9           p += 30;
+10      return p;
+11  }
 12
-13 // במחלקה FragileDelivery
-14 public override double Price() { return base.Price() + this.insurance; }
+13  // במחלקה FragileDelivery
+14  public override double Price() { return base.Price() + this.insurance; }
 15
-16 // במחלקה ColdDelivery
-17 public override double Price() { return base.Price() + 15; }</code></pre>
+16  // במחלקה ColdDelivery
+17  public override double Price() { return base.Price() + 15; }</code></pre>
 <p>בדיקה שהורצה: אקספרס של 10 ק"מ ושעתיים: 10 + 20 + 30 = 60. קרור של 10
 ק"מ עם ביטוח 40: 10 + 20 + 40 + 15 = 85.</p>
 <p>מחוון: 2 נקודות לכל מחלקה. ב-ColdDelivery, חישוב מחדש של 10 + 2 · km
 + insurance במקום base.Price() מקבל 1.</p>
 <h3 id="סעיף-ג-6-נקודות">סעיף ג (6 נקודות)</h3>
-<pre class="csharp"><code>1 // בכל מחלקה: Delivery מחזירה 1, Express 2, Fragile 3, Cold 4
-2 public virtual int Kind() { return 1; } // Delivery
-3 public override int Kind() { return 2; } // ExpressDelivery
-4 public override int Kind() { return 3; } // FragileDelivery
-5 public override int Kind() { return 4; } // ColdDelivery
+<pre class="csharp"><code>1   // בכל מחלקה: Delivery מחזירה 1, Express 2, Fragile 3, Cold 4
+2   public virtual int Kind() { return 1; }        // Delivery
+3   public override int Kind() { return 2; }       // ExpressDelivery
+4   public override int Kind() { return 3; }       // FragileDelivery
+5   public override int Kind() { return 4; }       // ColdDelivery
 6
-7 // במחלקה Courier
-8 public double AvgPrice(int kind)
-9 {
-10 double sum = 0;
-11 int c = 0;
-12 for (int i = 0; i &lt; this.count; i++)
-13 {
-14 if (this.list[i].Kind() == kind)
-15 {
-16 sum += this.list[i].Price();
-17 c++;
-18 }
-19 }
-20 if (c == 0)
-21 return 0;
-22 return sum / c;
-23 }</code></pre>
+7   // במחלקה Courier
+8   public double AvgPrice(int kind)
+9   {
+10      double sum = 0;
+11      int c = 0;
+12      for (int i = 0; i &lt; this.count; i++)
+13      {
+14          if (this.list[i].Kind() == kind)
+15          {
+16              sum += this.list[i].Price();
+17              c++;
+18          }
+19      }
+20      if (c == 0)
+21          return 0;
+22      return sum / c;
+23  }</code></pre>
 <p>בדיקה שהורצה על הדוגמה: עבור הקודים 1 עד 5 מוחזרים 20, 39, 66, 85, 0.
 בקוד 3 המשלוח הקרור לא נספר, כי Kind שלו מחזירה 4.</p>
 <p>מחוון: Kind פולימורפית 2, לולאה עד count עם התנאי 2, ממוצע ומקרה של
 אפס 1 + 1. חלוקה ב-0 כשאין משלוחים: מורידים 1. לולאה עד list.Length:
 מורידים 1 (קריסה על null).</p>
 <h3 id="סעיף-ד-4-נקודות">סעיף ד (4 נקודות)</h3>
-<pre class="csharp"><code>1 public FragileDelivery(FragileDelivery other)
-2 : base(other.id, other.km, other.weight)
-3 {
-4 this.insurance = other.insurance;
-5 }</code></pre>
+<pre class="csharp"><code>1   public FragileDelivery(FragileDelivery other)
+2       : base(other.id, other.km, other.weight)
+3   {
+4       this.insurance = other.insurance;
+5   }</code></pre>
 <p>בתוך FragileDelivery מותר לגשת לתכונות protected של עצם אחר מטיפוס
 FragileDelivery (הורץ ונבדק). העותק מחזיר את אותו מחיר כמו המקור,
 66.</p>

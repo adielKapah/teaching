@@ -100,31 +100,31 @@ p = q.Remove() מחזירה null, ו-p.GetValue() זורקת NullReferenceExcept
 <p><strong>א.</strong> הפעולה המלאה:</p>
 <pre class="csharp"><code>public static void PrintLevelSums(BinNode&lt;int&gt; t)
 {
-Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
-q.Insert(t);
-int count = 1;
-while (!q.IsEmpty())
-{
-int sum = 0;
-int next = 0;
-for (int i = 0; i &lt; count; i++)
-{
-BinNode&lt;int&gt; p = q.Remove();
-sum += p.GetValue();
-if (p.HasLeft())
-{
-q.Insert(p.GetLeft());
-next++;
-}
-if (p.HasRight())
-{
-q.Insert(p.GetRight());
-next++;
-}
-}
-Console.WriteLine(sum);
-count = next;
-}
+    Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+    q.Insert(t);
+    int count = 1;
+    while (!q.IsEmpty())
+    {
+        int sum = 0;
+        int next = 0;
+        for (int i = 0; i &lt; count; i++)
+        {
+            BinNode&lt;int&gt; p = q.Remove();
+            sum += p.GetValue();
+            if (p.HasLeft())
+            {
+                q.Insert(p.GetLeft());
+                next++;
+            }
+            if (p.HasRight())
+            {
+                q.Insert(p.GetRight());
+                next++;
+            }
+        }
+        Console.WriteLine(sum);
+        count = next;
+    }
 }</code></pre>
 <p>נבדק בהרצה: t1 מדפיס 5, 11, 17, 1; t2 מדפיס 3, 13, 7; t3 מדפיס 1, 2,
 3, 4.</p>
@@ -140,38 +140,38 @@ count = next;
 <p><strong>א.</strong></p>
 <pre class="csharp"><code>public static int WidestLevel(BinNode&lt;int&gt; t)
 {
-Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
-q.Insert(t);
-int count = 1;
-int level = 0;
-int maxCount = 0;
-int maxLevel = 0;
-while (!q.IsEmpty())
-{
-if (count &gt; maxCount)
-{
-maxCount = count;
-maxLevel = level;
-}
-int next = 0;
-for (int i = 0; i &lt; count; i++)
-{
-BinNode&lt;int&gt; p = q.Remove();
-if (p.HasLeft())
-{
-q.Insert(p.GetLeft());
-next++;
-}
-if (p.HasRight())
-{
-q.Insert(p.GetRight());
-next++;
-}
-}
-count = next;
-level++;
-}
-return maxLevel;
+    Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+    q.Insert(t);
+    int count = 1;
+    int level = 0;
+    int maxCount = 0;
+    int maxLevel = 0;
+    while (!q.IsEmpty())
+    {
+        if (count &gt; maxCount)
+        {
+            maxCount = count;
+            maxLevel = level;
+        }
+        int next = 0;
+        for (int i = 0; i &lt; count; i++)
+        {
+            BinNode&lt;int&gt; p = q.Remove();
+            if (p.HasLeft())
+            {
+                q.Insert(p.GetLeft());
+                next++;
+            }
+            if (p.HasRight())
+            {
+                q.Insert(p.GetRight());
+                next++;
+            }
+        }
+        count = next;
+        level++;
+    }
+    return maxLevel;
 }</code></pre>
 <p>ההשוואה היא &gt; ולא &gt;=, ולכן בשוויון נשארת הרמה הקטנה. נבדק
 בהרצה: t1 מחזיר 2 (בה 3 צמתים), t2 מחזיר 2, t3 מחזיר 0, ועץ עם צומת אחד
@@ -188,16 +188,16 @@ Console.Write(p.GetValue() + " "). כש-2 יצא מהתור הוכנס null במ
 null, והקריאה p.GetValue() זורקת NullReferenceException.</p>
 <p><strong>ב.</strong> תיקון (1): בודקים לפני ההכנסה.</p>
 <pre class="csharp"><code>if (p.HasLeft())
-q.Insert(p.GetLeft());
+    q.Insert(p.GetLeft());
 if (p.HasRight())
-q.Insert(p.GetRight());</code></pre>
+    q.Insert(p.GetRight());</code></pre>
 <p>תיקון (2): מכניסים גם null, ומדלגים עליו כשהוא יוצא.</p>
 <pre class="csharp"><code>BinNode&lt;int&gt; p = q.Remove();
 if (p != null)
 {
-Console.Write(p.GetValue() + &quot; &quot;);
-q.Insert(p.GetLeft());
-q.Insert(p.GetRight());
+    Console.Write(p.GetValue() + &quot; &quot;);
+    q.Insert(p.GetLeft());
+    q.Insert(p.GetRight());
 }</code></pre>
 <p><strong>ג.</strong> על t1 הלולאה רצה 15 פעמים (נבדק בהרצה): 7 פעמים
 על צמתים ו-8 פעמים על null. בעץ עם n צמתים יש n+1 הפניות null, ולכן
@@ -208,31 +208,31 @@ q.Insert(p.GetRight());
 הפנימית, כלומר כש-i == count - 1.</p>
 <pre class="csharp"><code>public static void LastInLevel(BinNode&lt;int&gt; t)
 {
-Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
-q.Insert(t);
-int count = 1;
-while (!q.IsEmpty())
-{
-int next = 0;
-for (int i = 0; i &lt; count; i++)
-{
-BinNode&lt;int&gt; p = q.Remove();
-if (i == count - 1)
-Console.Write(p.GetValue() + &quot; &quot;);
-if (p.HasLeft())
-{
-q.Insert(p.GetLeft());
-next++;
-}
-if (p.HasRight())
-{
-q.Insert(p.GetRight());
-next++;
-}
-}
-count = next;
-}
-Console.WriteLine();
+    Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+    q.Insert(t);
+    int count = 1;
+    while (!q.IsEmpty())
+    {
+        int next = 0;
+        for (int i = 0; i &lt; count; i++)
+        {
+            BinNode&lt;int&gt; p = q.Remove();
+            if (i == count - 1)
+                Console.Write(p.GetValue() + &quot; &quot;);
+            if (p.HasLeft())
+            {
+                q.Insert(p.GetLeft());
+                next++;
+            }
+            if (p.HasRight())
+            {
+                q.Insert(p.GetRight());
+                next++;
+            }
+        }
+        count = next;
+    }
+    Console.WriteLine();
 }</code></pre>
 <p>נבדק בהרצה: t1 מדפיס 5 2 6 1, t2 מדפיס 3 5 4, t3 מדפיס 1 2 3 4. שימו
 לב ל-1 ב-t1: הוא הצומת היחיד ברמה 3, ולכן הוא גם האחרון בה, אף שהוא
@@ -271,37 +271,37 @@ alt="עצים לשאלה 7" /></p>
 סיבוב בלולאה משווה רמה לרמה שמעליה.</p>
 <pre class="csharp"><code>public static bool IsIncreasing(BinNode&lt;int&gt; t)
 {
-Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
-q.Insert(t);
-int count = 1;
-int prevSum = 0;
-bool first = true;
-while (!q.IsEmpty())
-{
-int sum = 0;
-int next = 0;
-for (int i = 0; i &lt; count; i++)
-{
-BinNode&lt;int&gt; p = q.Remove();
-sum += p.GetValue();
-if (p.HasLeft())
-{
-q.Insert(p.GetLeft());
-next++;
-}
-if (p.HasRight())
-{
-q.Insert(p.GetRight());
-next++;
-}
-}
-if (!first &amp;&amp; sum &lt;= prevSum)
-return false;
-first = false;
-prevSum = sum;
-count = next;
-}
-return true;
+    Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+    q.Insert(t);
+    int count = 1;
+    int prevSum = 0;
+    bool first = true;
+    while (!q.IsEmpty())
+    {
+        int sum = 0;
+        int next = 0;
+        for (int i = 0; i &lt; count; i++)
+        {
+            BinNode&lt;int&gt; p = q.Remove();
+            sum += p.GetValue();
+            if (p.HasLeft())
+            {
+                q.Insert(p.GetLeft());
+                next++;
+            }
+            if (p.HasRight())
+            {
+                q.Insert(p.GetRight());
+                next++;
+            }
+        }
+        if (!first &amp;&amp; sum &lt;= prevSum)
+            return false;
+        first = false;
+        prevSum = sum;
+        count = next;
+    }
+    return true;
 }</code></pre>
 <p>כל הערכים חיוביים, ולכן אפשר גם בלי הדגל first: מאתחלים prevSum = 0,
 וסכום השורש תמיד גדול מ-0. נבדק בהרצה: t1 ו-t2 מחזירים false, t3, העץ

@@ -16,7 +16,7 @@ q.Insert(x * 2);
 int y = q.Remove() + q.Head();
 q.Insert(y);
 while (q.Head() % 2 == 0)
-q.Insert(q.Remove() + 1);</code></pre>
+    q.Insert(q.Remove() + 1);</code></pre>
 <p><strong>פתרון:</strong></p>
 <table>
 <colgroup>
@@ -91,16 +91,16 @@ q.Insert(q.Remove() + 1);</code></pre>
 <p><strong>פתרון:</strong></p>
 <pre class="csharp"><code>public static int Size(Queue&lt;int&gt; q)
 {
-Queue&lt;int&gt; temp = new Queue&lt;int&gt;();
-int count = 0;
-while (!q.IsEmpty())
-{
-temp.Insert(q.Remove());
-count++;
-}
-while (!temp.IsEmpty())
-q.Insert(temp.Remove());
-return count;
+    Queue&lt;int&gt; temp = new Queue&lt;int&gt;();
+    int count = 0;
+    while (!q.IsEmpty())
+    {
+        temp.Insert(q.Remove());
+        count++;
+    }
+    while (!temp.IsEmpty())
+        q.Insert(temp.Remove());
+    return count;
 }</code></pre>
 <p>סיבוכיות O(n): כל איבר עובר פעמיים (ל־temp וחזרה).</p>
 <p><strong>שאלה 3 – Copy.</strong> החזירו תור חדש זהה, תוך שמירה על
@@ -108,17 +108,17 @@ q.</p>
 <p><strong>פתרון:</strong></p>
 <pre class="csharp"><code>public static Queue&lt;int&gt; Copy(Queue&lt;int&gt; q)
 {
-Queue&lt;int&gt; temp = new Queue&lt;int&gt;();
-Queue&lt;int&gt; copy = new Queue&lt;int&gt;();
-while (!q.IsEmpty())
-{
-int x = q.Remove();
-temp.Insert(x);
-copy.Insert(x);
-}
-while (!temp.IsEmpty())
-q.Insert(temp.Remove());
-return copy;
+    Queue&lt;int&gt; temp = new Queue&lt;int&gt;();
+    Queue&lt;int&gt; copy = new Queue&lt;int&gt;();
+    while (!q.IsEmpty())
+    {
+        int x = q.Remove();
+        temp.Insert(x);
+        copy.Insert(x);
+    }
+    while (!temp.IsEmpty())
+        q.Insert(temp.Remove());
+    return copy;
 }</code></pre>
 <p>סיבוכיות O(n). <strong>טעות נפוצה:</strong> Queue&lt;int&gt; copy =
 q; – זו לא העתקה, אלא הפניה נוספת לאותו תור.</p>
@@ -127,14 +127,14 @@ q; – זו לא העתקה, אלא הפניה נוספת לאותו תור.</p>
 <p><strong>פתרון:</strong> עובדים על עותק, ואז אין צורך לשחזר.</p>
 <pre class="csharp"><code>public static int CountGreater(Queue&lt;int&gt; q, int x)
 {
-Queue&lt;int&gt; c = Copy(q);
-int count = 0;
-while (!c.IsEmpty())
-{
-if (c.Remove() &gt; x)
-count++;
-}
-return count;
+    Queue&lt;int&gt; c = Copy(q);
+    int count = 0;
+    while (!c.IsEmpty())
+    {
+        if (c.Remove() &gt; x)
+            count++;
+    }
+    return count;
 }</code></pre>
 <p>סיבוכיות O(n): העתקה O(n) ועוד מעבר אחד O(n).</p>
 <h2 id="רמה-ב-ביניים">רמה ב' – ביניים</h2>
@@ -143,20 +143,20 @@ return count;
 <p><strong>פתרון:</strong></p>
 <pre class="csharp"><code>public static int GetAt(Queue&lt;int&gt; q, int m)
 {
-Queue&lt;int&gt; temp = new Queue&lt;int&gt;();
-int pos = 1;
-int result = 0;
-while (!q.IsEmpty())
-{
-int x = q.Remove();
-if (pos == m)
-result = x;
-temp.Insert(x);
-pos++;
-}
-while (!temp.IsEmpty())
-q.Insert(temp.Remove());
-return result;
+    Queue&lt;int&gt; temp = new Queue&lt;int&gt;();
+    int pos = 1;
+    int result = 0;
+    while (!q.IsEmpty())
+    {
+        int x = q.Remove();
+        if (pos == m)
+            result = x;
+        temp.Insert(x);
+        pos++;
+    }
+    while (!temp.IsEmpty())
+        q.Insert(temp.Remove());
+    return result;
 }</code></pre>
 <p>לא עוצרים כשמגיעים למקום m – חייבים להעביר את כל התור כדי לשחזר אותו
 בסדר הנכון. סיבוכיות O(n).</p>
@@ -165,15 +165,15 @@ return result;
 <p><strong>פתרון:</strong></p>
 <pre class="csharp"><code>public static void RemoveAll(Queue&lt;int&gt; q, int x)
 {
-Queue&lt;int&gt; temp = new Queue&lt;int&gt;();
-while (!q.IsEmpty())
-{
-int y = q.Remove();
-if (y != x)
-temp.Insert(y);
-}
-while (!temp.IsEmpty())
-q.Insert(temp.Remove());
+    Queue&lt;int&gt; temp = new Queue&lt;int&gt;();
+    while (!q.IsEmpty())
+    {
+        int y = q.Remove();
+        if (y != x)
+            temp.Insert(y);
+    }
+    while (!temp.IsEmpty())
+        q.Insert(temp.Remove());
 }</code></pre>
 <p>סיבוכיות O(n).</p>
 <p><strong>שאלה 7 – Mystery.</strong> מעקב בעבור [4, 7, 2, 9, 6], הסבר,
@@ -254,14 +254,14 @@ q.Insert(temp.Remove());
 <p><strong>פתרון:</strong></p>
 <pre class="csharp"><code>public static void SortedInsert(Queue&lt;int&gt; q, int x)
 {
-Queue&lt;int&gt; temp = new Queue&lt;int&gt;();
-while (!q.IsEmpty() &amp;&amp; q.Head() &lt; x)
-temp.Insert(q.Remove());
-temp.Insert(x);
-while (!q.IsEmpty())
-temp.Insert(q.Remove());
-while (!temp.IsEmpty())
-q.Insert(temp.Remove());
+    Queue&lt;int&gt; temp = new Queue&lt;int&gt;();
+    while (!q.IsEmpty() &amp;&amp; q.Head() &lt; x)
+        temp.Insert(q.Remove());
+    temp.Insert(x);
+    while (!q.IsEmpty())
+        temp.Insert(q.Remove());
+    while (!temp.IsEmpty())
+        q.Insert(temp.Remove());
 }</code></pre>
 <p>סיבוכיות O(n). <strong>שימו לב לסדר התנאים:</strong> קודם
 !q.IsEmpty() ורק אחר כך q.Head(), אחרת Head על תור ריק תגרום לשגיאה. כדי
@@ -275,18 +275,18 @@ q.Insert(temp.Remove());
 התור.</strong></p>
 <pre class="csharp"><code>public static int TotalMinutes(Queue&lt;Visit&gt; q, int id)
 {
-Queue&lt;Visit&gt; temp = new Queue&lt;Visit&gt;();
-int sum = 0;
-while (!q.IsEmpty())
-{
-Visit v = q.Remove();
-if (v.GetId() == id)
-sum += v.GetMinutes();
-temp.Insert(v);
-}
-while (!temp.IsEmpty())
-q.Insert(temp.Remove());
-return sum;
+    Queue&lt;Visit&gt; temp = new Queue&lt;Visit&gt;();
+    int sum = 0;
+    while (!q.IsEmpty())
+    {
+        Visit v = q.Remove();
+        if (v.GetId() == id)
+            sum += v.GetMinutes();
+        temp.Insert(v);
+    }
+    while (!temp.IsEmpty())
+        q.Insert(temp.Remove());
+    return sum;
 }</code></pre>
 <p><strong>ב. Unite – תור חדש, כל מבקר פעם אחת עם סך הדקות. רק
 תורים.</strong></p>
@@ -295,26 +295,26 @@ return sum;
 ריק.</p>
 <pre class="csharp"><code>public static Queue&lt;Visit&gt; Unite(Queue&lt;Visit&gt; q)
 {
-Queue&lt;Visit&gt; result = new Queue&lt;Visit&gt;();
-while (!q.IsEmpty())
-{
-Visit first = q.Remove();
-int id = first.GetId();
-int total = first.GetMinutes();
-Queue&lt;Visit&gt; rest = new Queue&lt;Visit&gt;();
-while (!q.IsEmpty())
-{
-Visit v = q.Remove();
-if (v.GetId() == id)
-total += v.GetMinutes();
-else
-rest.Insert(v);
-}
-while (!rest.IsEmpty())
-q.Insert(rest.Remove());
-result.Insert(new Visit(id, total));
-}
-return result;
+    Queue&lt;Visit&gt; result = new Queue&lt;Visit&gt;();
+    while (!q.IsEmpty())
+    {
+        Visit first = q.Remove();
+        int id = first.GetId();
+        int total = first.GetMinutes();
+        Queue&lt;Visit&gt; rest = new Queue&lt;Visit&gt;();
+        while (!q.IsEmpty())
+        {
+            Visit v = q.Remove();
+            if (v.GetId() == id)
+                total += v.GetMinutes();
+            else
+                rest.Insert(v);
+        }
+        while (!rest.IsEmpty())
+            q.Insert(rest.Remove());
+        result.Insert(new Visit(id, total));
+    }
+    return result;
 }</code></pre>
 <p><strong>סיבוכיות O(n²):</strong> במקרה הגרוע כל המבקרים שונים. בכל
 סיבוב יוצא מבקר אחד בלבד, ועוברים על כל השאר: (n−1) + (n−2) + … + 1,
@@ -323,20 +323,20 @@ return result;
 השאר.</strong></p>
 <pre class="csharp"><code>public static Queue&lt;int&gt; RegularsFirst(Queue&lt;Visit&gt; q)
 {
-Queue&lt;Visit&gt; united = Unite(q);
-Queue&lt;int&gt; regulars = new Queue&lt;int&gt;();
-Queue&lt;int&gt; others = new Queue&lt;int&gt;();
-while (!united.IsEmpty())
-{
-Visit v = united.Remove();
-if (v.GetMinutes() &gt;= 60)
-regulars.Insert(v.GetId());
-else
-others.Insert(v.GetId());
-}
-while (!others.IsEmpty())
-regulars.Insert(others.Remove());
-return regulars;
+    Queue&lt;Visit&gt; united = Unite(q);
+    Queue&lt;int&gt; regulars = new Queue&lt;int&gt;();
+    Queue&lt;int&gt; others = new Queue&lt;int&gt;();
+    while (!united.IsEmpty())
+    {
+        Visit v = united.Remove();
+        if (v.GetMinutes() &gt;= 60)
+            regulars.Insert(v.GetId());
+        else
+            others.Insert(v.GetId());
+    }
+    while (!others.IsEmpty())
+        regulars.Insert(others.Remove());
+    return regulars;
 }</code></pre>
 <p>קודם מאחדים – אחרת מבקר עם שני ביקורים של 40 דקות ייחשב בטעות ל"לא
 קבוע". סיבוכיות O(n²) בגלל Unite.</p>
@@ -344,17 +344,17 @@ return regulars;
 ביותר בראש, בלי שום מבנה עזר.</p>
 <pre class="csharp"><code>public static void RotateToMin(Queue&lt;int&gt; q)
 {
-int n = Size(q);
-int min = q.Head();
-for (int i = 0; i &lt; n; i++)
-{
-int x = q.Remove();
-if (x &lt; min)
-min = x;
-q.Insert(x);
-}
-while (q.Head() != min)
-q.Insert(q.Remove());
+    int n = Size(q);
+    int min = q.Head();
+    for (int i = 0; i &lt; n; i++)
+    {
+        int x = q.Remove();
+        if (x &lt; min)
+            min = x;
+        q.Insert(x);
+    }
+    while (q.Head() != min)
+        q.Insert(q.Remove());
 }</code></pre>
 <p>סיבוב שלם של n צעדים מחזיר את התור למצבו המקורי, ולכן אפשר למצוא את
 המינימום בלי תור עזר. אחר כך מסובבים עד שהמינימום בראש. <strong>סיבוכיות

@@ -18,27 +18,27 @@
 האב.</p></li>
 </ol>
 <p>המחלקות שבהמשך:</p>
-<pre class="csharp"><code>1 abstract class A
-2 {
-3 public virtual string F() { return &quot;A.F&quot;; }
-4 public string G() { return &quot;A.G &quot; + F(); }
-5 public abstract int H();
-6 }
-7 class B : A
-8 {
-9 public override string F() { return &quot;B.F&quot;; }
-10 public override int H() { return 1; }
-11 public string K() { return &quot;B.K&quot;; }
+<pre class="csharp"><code>1  abstract class A
+2  {
+3      public virtual string F() { return &quot;A.F&quot;; }
+4      public string G() { return &quot;A.G &quot; + F(); }
+5      public abstract int H();
+6  }
+7  class B : A
+8  {
+9      public override string F() { return &quot;B.F&quot;; }
+10     public override int H() { return 1; }
+11     public string K() { return &quot;B.K&quot;; }
 12 }
 13 class C : B
 14 {
-15 public override string F() { return &quot;C.F&quot;; }
-16 public override int H() { return base.H() + 1; }
+15     public override string F() { return &quot;C.F&quot;; }
+16     public override int H() { return base.H() + 1; }
 17 }</code></pre>
-<pre class="csharp"><code>1 A a = new C();
-2 Console.WriteLine(a.F()); // C.F
-3 Console.WriteLine(a.G()); // A.G C.F
-4 // a.K(); // error CS1061: A has no K</code></pre>
+<pre class="csharp"><code>1  A a = new C();
+2  Console.WriteLine(a.F());   // C.F
+3  Console.WriteLine(a.G());   // A.G C.F
+4  // a.K();                   // error CS1061: A has no K</code></pre>
 <p>בשורה 3 הפעולה G כתובה רק ב־A, אבל היא קוראת ל־F, והקריאה מגיעה לגרסה
 של העצם.</p>
 <h2 id="המרות-מתי-מותר-ומתי-נופל">המרות: מתי מותר ומתי נופל</h2>
@@ -75,8 +75,8 @@
 <p>המרה למטה עוברת הידור אם הטיפוסים קשורים בירושה. בזמן ריצה היא מצליחה
 רק אם העצם באמת מהטיפוס שאליו ממירים, או מבן שלו. לכן בודקים קודם עם
 is:</p>
-<pre class="csharp"><code>1 A a2 = new B();
-2 Console.WriteLine((a2 is C) + &quot; &quot; + (a2 is B)); // False True</code></pre>
+<pre class="csharp"><code>1  A a2 = new B();
+2  Console.WriteLine((a2 is C) + &quot; &quot; + (a2 is B));   // False True</code></pre>
 <h2 id="base-בשרשרת">base בשרשרת</h2>
 <p>הקריאה base.H() רצה בגרסה של האב הישיר, גם כשהעצם מבן נכד. ב־C הפעולה
 H מחזירה את H של B ועוד 1, ולכן גם c.H() וגם a.H() מחזירות 2.</p>

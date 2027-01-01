@@ -127,7 +127,7 @@ map, ואת day עם get_dummies.</p>
 <p><strong>תרגיל 4 ▂▄ מצאו את הבאג.</strong> בפינגווינים, אחרי
 dropna:</p>
 <pre class="csharp"><code>p[&quot;sex&quot;] = p[&quot;sex&quot;].map({&quot;Male&quot;: 0, &quot;Female&quot;: 1})
-print(p[&quot;sex&quot;].isnull().sum()) # 333</code></pre>
+print(p[&quot;sex&quot;].isnull().sum())   # 333</code></pre>
 <p>למה כל העמודה הפכה ל־NaN? איך מגלים את זה לפני שכותבים את המילון?</p>
 <p><strong>תרגיל 5 ▂▄▆ למה זה מזיק?</strong> קודדו את Embarked כ־S = 0,
 C = 1, Q = 2. חשבו את "המרחק" בין S ל־C ובין S ל־Q בעמודה הזו בלבד. מה
@@ -339,8 +339,8 @@ Standard, ואמנו KNN (K = 5) ו־SVM (rbf).</p>
 df["Age"].fillna(df["Age"].median()).</p>
 <p><strong>תרגיל 5.</strong></p>
 <pre class="csharp"><code>def missing_report(df):
-m = df.isnull().sum()
-return m[m &gt; 0].to_dict()
+    m = df.isnull().sum()
+    return m[m &gt; 0].to_dict()
 
 print(missing_report(t))</code></pre>
 <p><strong>תרגיל 6.</strong> מידה 0 היא טעות במאגר (אין יהלום ברוחב
@@ -348,7 +348,7 @@ print(missing_report(t))</code></pre>
 במחברת כותבים: "מחקנו 20 יהלומים עם מידה 0, כי זו טעות מדידה, והם פחות
 מ־0.04% מהנתונים".</p>
 <pre class="csharp"><code>dia = dia[(dia[&quot;x&quot;] &gt; 0) &amp; (dia[&quot;y&quot;] &gt; 0) &amp; (dia[&quot;z&quot;] &gt; 0)]
-print(len(dia)) # 53920</code></pre>
+print(len(dia))   # 53920</code></pre>
 <p><strong>שינוי במקום.</strong> החציון עולה מ־28 ל־29.7: 177 הערכים
 שהושלמו כולם 29.7, והם מזיזים את האמצע.</p>
 <p><strong>טעויות נפוצות:</strong> inplace על עמודה; השלמה בממוצע כשיש
@@ -364,7 +364,7 @@ tt[&quot;time&quot;] = tt[&quot;time&quot;].map({&quot;Lunch&quot;: 0, &quot;Din
 tt[&quot;smoker&quot;] = tt[&quot;smoker&quot;].map({&quot;No&quot;: 0, &quot;Yes&quot;: 1})
 tt[&quot;sex&quot;] = tt[&quot;sex&quot;].map({&quot;Male&quot;: 0, &quot;Female&quot;: 1})
 tt = pd.get_dummies(tt, columns=[&quot;day&quot;], dtype=int)
-print(tt.shape, tt.isnull().sum().sum()) # (244, 10) 0</code></pre>
+print(tt.shape, tt.isnull().sum().sum())   # (244, 10) 0</code></pre>
 <p><strong>תרגיל 4.</strong> בפינגווינים הערכים כתובים באותיות גדולות:
 MALE ו־FEMALE. אף ערך לא נמצא במילון, ולכן הכול NaN. לפני שכותבים מילון
 בודקים p["sex"].unique().</p>
@@ -389,7 +389,7 @@ scaler.transform(X_test).</p>
 <p><strong>תרגיל 5.</strong></p>
 <pre class="csharp"><code>ss = StandardScaler().fit(X_train)
 m = KNeighborsClassifier(n_neighbors=5).fit(ss.transform(X_train), y_train)
-print(m.score(ss.transform(X_test), y_test)) # 1.0</code></pre>
+print(m.score(ss.transform(X_test), y_test))   # 1.0</code></pre>
 <p><strong>תרגיל 6.</strong> א. הפרשים 10 ו־50: המרחק 50.99 – המשקל קובע
 כמעט הכול. ב. הפרש המקור 10/28 = 0.357, הפרש המשקל 50/3,450 = 0.0145;
 המרחק 0.357. ג. לפני הנרמול המשקל קבע את המרחק; אחריו המקור קובע, וזה
@@ -432,7 +432,7 @@ y = q[&quot;species&quot;]
 X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
 ss = StandardScaler().fit(X_tr)
 for m in [KNeighborsClassifier(n_neighbors=5), SVC(kernel=&quot;rbf&quot;)]:
-print(round(m.fit(ss.transform(X_tr), y_tr).score(ss.transform(X_te), y_te), 3))</code></pre>
+    print(round(m.fit(ss.transform(X_tr), y_tr).score(ss.transform(X_te), y_te), 3))</code></pre>
 <p><strong>תרגיל 4.</strong> א. דיוק הוא מדד אחד; ייתכן שאחד מוצא יותר
 שורדים. ב. recall של השורדים (KNN 0.696, SVM 0.623) או F1 macro. ג. אם
 בוחרים לפי test, test כבר לא מייצג נתונים חדשים. בוחרים לפי validation

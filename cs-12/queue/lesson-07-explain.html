@@ -4,7 +4,7 @@
 <body><main>
 <nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/queue/index.html">תור</a></nav>
 <p class="dl">⬇ <a href="lesson-07-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="תור-שיעור-7-הסבר">תור, שיעור 7 – הסבר</h1>
-<p>שם: ______________ כיתה: ________</p>
+<p>שם: ______________   כיתה: ________</p>
 <p>בבגרות התור כמעט אף פעם לא של מספרים: הוא <strong>תור של
 עצמים</strong> (לקוחות, מטופלים, הזמנות), ולרוב הוא תכונה של מחלקה. כל
 מה שלמדנו עובד אותו דבר, עם שני הבדלים: את העצם שומרים במשתנה מהטיפוס
@@ -43,40 +43,40 @@
 <h2 id="זקיף-null">זקיף null</h2>
 <p>בתור של עצמים אין ערך מספרי שאי אפשר לקבל. לכן הזקיף הוא null: אף
 לקוח אמיתי בתור הוא לא null.</p>
-<pre class="csharp"><code>1 public static int TotalItems(Queue&lt;Customer&gt; q)
-2 {
-3 int sum = 0;
-4 q.Insert(null);
-5 while (q.Head() != null)
-6 {
-7 Customer c = q.Remove();
-8 sum += c.GetItems();
-9 q.Insert(c);
-10 }
-11 q.Remove();
-12 return sum;
+<pre class="csharp"><code>1  public static int TotalItems(Queue&lt;Customer&gt; q)
+2  {
+3      int sum = 0;
+4      q.Insert(null);
+5      while (q.Head() != null)
+6      {
+7          Customer c = q.Remove();
+8          sum += c.GetItems();
+9          q.Insert(c);
+10     }
+11     q.Remove();
+12     return sum;
 13 }</code></pre>
 <p>על התור Dana(3), Omer(12), Noa(1), Yoav(7) מוחזר 23, והתור נשאר כפי
 שהיה.</p>
 <h2 id="תור-בתוך-מחלקה">תור בתוך מחלקה</h2>
-<pre class="csharp"><code>1 public class Shop
-2 {
-3 private Queue&lt;Customer&gt; line;
+<pre class="csharp"><code>1  public class Shop
+2  {
+3      private Queue&lt;Customer&gt; line;
 4
-5 public Shop()
-6 {
-7 line = new Queue&lt;Customer&gt;();
-8 }
+5      public Shop()
+6      {
+7          line = new Queue&lt;Customer&gt;();
+8      }
 9
-10 public void Arrive(Customer c)
-11 {
-12 line.Insert(c);
-13 }
+10     public void Arrive(Customer c)
+11     {
+12         line.Insert(c);
+13     }
 14
-15 public Customer Serve() // returns null when nobody is waiting
-16 {
-17 return line.Remove();
-18 }
+15     public Customer Serve()   // returns null when nobody is waiting
+16     {
+17         return line.Remove();
+18     }
 19 }</code></pre>
 <p>בתוך המחלקה עובדים על התכונה line ישירות. מחוץ למחלקה אי אפשר לגשת
 אליה, ולכן כל פעולה על התור נכתבת כפעולה של Shop.</p>

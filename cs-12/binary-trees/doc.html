@@ -24,112 +24,112 @@
 O(n).</p>
 <pre class="csharp"><code>public static void PreOrder(BinNode&lt;int&gt; t)
 {
-if (t == null)
-return;
-Console.Write(t.GetValue() + &quot; &quot;);
-PreOrder(t.GetLeft());
-PreOrder(t.GetRight());
+    if (t == null)
+        return;
+    Console.Write(t.GetValue() + &quot; &quot;);
+    PreOrder(t.GetLeft());
+    PreOrder(t.GetRight());
 }
 
 public static void InOrder(BinNode&lt;int&gt; t)
 {
-if (t == null)
-return;
-InOrder(t.GetLeft());
-Console.Write(t.GetValue() + &quot; &quot;);
-InOrder(t.GetRight());
+    if (t == null)
+        return;
+    InOrder(t.GetLeft());
+    Console.Write(t.GetValue() + &quot; &quot;);
+    InOrder(t.GetRight());
 }
 
 public static void PostOrder(BinNode&lt;int&gt; t)
 {
-if (t == null)
-return;
-PostOrder(t.GetLeft());
-PostOrder(t.GetRight());
-Console.Write(t.GetValue() + &quot; &quot;);
+    if (t == null)
+        return;
+    PostOrder(t.GetLeft());
+    PostOrder(t.GetRight());
+    Console.Write(t.GetValue() + &quot; &quot;);
 }</code></pre>
 <h2 id="תבנית-1-צבירה-ספירה-וסכום">תבנית 1: צבירה (ספירה וסכום)</h2>
 <p>מקרה בסיס: עץ ריק מחזיר 0. בכל צומת: התרומה של הצומת + שמאל + ימין.
 סיבוכיות O(n).</p>
 <pre class="csharp"><code>public static int Count(BinNode&lt;int&gt; t)
 {
-if (t == null)
-return 0;
-return 1 + Count(t.GetLeft()) + Count(t.GetRight());
+    if (t == null)
+        return 0;
+    return 1 + Count(t.GetLeft()) + Count(t.GetRight());
 }
 
 public static int Sum(BinNode&lt;int&gt; t)
 {
-if (t == null)
-return 0;
-return t.GetValue() + Sum(t.GetLeft()) + Sum(t.GetRight());
+    if (t == null)
+        return 0;
+    return t.GetValue() + Sum(t.GetLeft()) + Sum(t.GetRight());
 }
 
 public static int CountLeaves(BinNode&lt;int&gt; t)
 {
-if (t == null)
-return 0;
-if (!t.HasLeft() &amp;&amp; !t.HasRight())
-return 1;
-return CountLeaves(t.GetLeft()) + CountLeaves(t.GetRight());
+    if (t == null)
+        return 0;
+    if (!t.HasLeft() &amp;&amp; !t.HasRight())
+        return 1;
+    return CountLeaves(t.GetLeft()) + CountLeaves(t.GetRight());
 }</code></pre>
 <p>ספירה לפי תנאי: מחברים את שני הצדדים, ומוסיפים 1 רק אם הצומת עונה
 לתנאי.</p>
 <pre class="csharp"><code>public static int CountEven(BinNode&lt;int&gt; t)
 {
-if (t == null)
-return 0;
-int c = CountEven(t.GetLeft()) + CountEven(t.GetRight());
-if (t.GetValue() % 2 == 0)
-c++;
-return c;
+    if (t == null)
+        return 0;
+    int c = CountEven(t.GetLeft()) + CountEven(t.GetRight());
+    if (t.GetValue() % 2 == 0)
+        c++;
+    return c;
 }</code></pre>
 <h2 id="תבנית-2-גובה-ומקסימום">תבנית 2: גובה ומקסימום</h2>
 <p>בוחרים בין שתי תשובות (Math.Max) במקום לחבר אותן. סיבוכיות O(n).</p>
 <pre class="csharp"><code>public static int Height(BinNode&lt;int&gt; t)
 {
-if (t == null)
-return -1;
-return 1 + Math.Max(Height(t.GetLeft()), Height(t.GetRight()));
+    if (t == null)
+        return -1;
+    return 1 + Math.Max(Height(t.GetLeft()), Height(t.GetRight()));
 }</code></pre>
 <p>מקסימום, כשהעץ אינו ריק: אין קריאה על null, ולכן בודקים HasLeft
 ו-HasRight.</p>
 <pre class="csharp"><code>public static int Max(BinNode&lt;int&gt; t)
 {
-int m = t.GetValue();
-if (t.HasLeft())
-m = Math.Max(m, Max(t.GetLeft()));
-if (t.HasRight())
-m = Math.Max(m, Max(t.GetRight()));
-return m;
+    int m = t.GetValue();
+    if (t.HasLeft())
+        m = Math.Max(m, Max(t.GetLeft()));
+    if (t.HasRight())
+        m = Math.Max(m, Max(t.GetRight()));
+    return m;
 }</code></pre>
 <p>מקסימום עם ערך זקיף, כשהערכים בין ‎-100 ל-100: לעץ ריק מחזירים ערך
 שקטן מכל ערך אפשרי.</p>
 <pre class="csharp"><code>public static int MaxS(BinNode&lt;int&gt; t)
 {
-if (t == null)
-return -101;
-return Math.Max(t.GetValue(), Math.Max(MaxS(t.GetLeft()), MaxS(t.GetRight())));
+    if (t == null)
+        return -101;
+    return Math.Max(t.GetValue(), Math.Max(MaxS(t.GetLeft()), MaxS(t.GetRight())));
 }</code></pre>
 <h2 id="תבנית-3-קיים-ולכל">תבנית 3: קיים ולכל</h2>
 <p>"קיים": עץ ריק מחזיר false, ומחברים ב-||. "לכל": עץ ריק מחזיר true,
 ומחברים ב-&amp;&amp;. סיבוכיות O(n) במקרה הגרוע.</p>
 <pre class="csharp"><code>public static bool Exists(BinNode&lt;int&gt; t, int x)
 {
-if (t == null)
-return false;
-if (t.GetValue() == x)
-return true;
-return Exists(t.GetLeft(), x) || Exists(t.GetRight(), x);
+    if (t == null)
+        return false;
+    if (t.GetValue() == x)
+        return true;
+    return Exists(t.GetLeft(), x) || Exists(t.GetRight(), x);
 }
 
 public static bool AllPositive(BinNode&lt;int&gt; t)
 {
-if (t == null)
-return true;
-if (t.GetValue() &lt;= 0)
-return false;
-return AllPositive(t.GetLeft()) &amp;&amp; AllPositive(t.GetRight());
+    if (t == null)
+        return true;
+    if (t.GetValue() &lt;= 0)
+        return false;
+    return AllPositive(t.GetLeft()) &amp;&amp; AllPositive(t.GetRight());
 }</code></pre>
 <p>זהירות: return על הצד השמאלי בלבד (למשל if (t.HasLeft()) return ...)
 מדלג על הצד הימני.</p>
@@ -138,37 +138,37 @@ return AllPositive(t.GetLeft()) &amp;&amp; AllPositive(t.GetRight());
 סיבוכיות O(n).</p>
 <pre class="csharp"><code>public static int CountAtLevel(BinNode&lt;int&gt; t, int k)
 {
-if (t == null)
-return 0;
-if (k == 0)
-return 1;
-return CountAtLevel(t.GetLeft(), k - 1) + CountAtLevel(t.GetRight(), k - 1);
+    if (t == null)
+        return 0;
+    if (k == 0)
+        return 1;
+    return CountAtLevel(t.GetLeft(), k - 1) + CountAtLevel(t.GetRight(), k - 1);
 }</code></pre>
 <p>מסלול משורש לעלה: הסכום קטן בדרך, והבדיקה נעשית רק בעלה.</p>
 <pre class="csharp"><code>public static bool HasPathSum(BinNode&lt;int&gt; t, int s)
 {
-if (t == null)
-return false;
-s = s - t.GetValue();
-if (!t.HasLeft() &amp;&amp; !t.HasRight())
-return s == 0;
-return HasPathSum(t.GetLeft(), s) || HasPathSum(t.GetRight(), s);
+    if (t == null)
+        return false;
+    s = s - t.GetValue();
+    if (!t.HasLeft() &amp;&amp; !t.HasRight())
+        return s == 0;
+    return HasPathSum(t.GetLeft(), s) || HasPathSum(t.GetRight(), s);
 }</code></pre>
 <h2 id="פעולה-שמחזירה-צומת">פעולה שמחזירה צומת</h2>
 <p>מחזירה את ההורה של x, או null אם x בשורש או לא בעץ. משתמשים בתוצאה
 מהצד השמאלי לפני שעוברים לימני. סיבוכיות O(n).</p>
 <pre class="csharp"><code>public static BinNode&lt;int&gt; FindParent(BinNode&lt;int&gt; t, int x)
 {
-if (t == null)
-return null;
-if (t.HasLeft() &amp;&amp; t.GetLeft().GetValue() == x)
-return t;
-if (t.HasRight() &amp;&amp; t.GetRight().GetValue() == x)
-return t;
-BinNode&lt;int&gt; p = FindParent(t.GetLeft(), x);
-if (p != null)
-return p;
-return FindParent(t.GetRight(), x);
+    if (t == null)
+        return null;
+    if (t.HasLeft() &amp;&amp; t.GetLeft().GetValue() == x)
+        return t;
+    if (t.HasRight() &amp;&amp; t.GetRight().GetValue() == x)
+        return t;
+    BinNode&lt;int&gt; p = FindParent(t.GetLeft(), x);
+    if (p != null)
+        return p;
+    return FindParent(t.GetRight(), x);
 }</code></pre>
 <h2 id="תבנית-5-סריקה-לפי-רמות-עם-תור">תבנית 5: סריקה לפי רמות עם
 תור</h2>
@@ -176,53 +176,53 @@ return FindParent(t.GetRight(), x);
 ויוצא ממנו פעם אחת: O(n).</p>
 <pre class="csharp"><code>public static void LevelOrder(BinNode&lt;int&gt; t)
 {
-if (t == null)
-return;
-Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
-q.Insert(t);
-while (!q.IsEmpty())
-{
-BinNode&lt;int&gt; p = q.Remove();
-Console.Write(p.GetValue() + &quot; &quot;);
-if (p.HasLeft())
-q.Insert(p.GetLeft());
-if (p.HasRight())
-q.Insert(p.GetRight());
-}
+    if (t == null)
+        return;
+    Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+    q.Insert(t);
+    while (!q.IsEmpty())
+    {
+        BinNode&lt;int&gt; p = q.Remove();
+        Console.Write(p.GetValue() + &quot; &quot;);
+        if (p.HasLeft())
+            q.Insert(p.GetLeft());
+        if (p.HasRight())
+            q.Insert(p.GetRight());
+    }
 }</code></pre>
 <p>עבודה רמה אחרי רמה: סופרים כמה צמתים יש ברמה הנוכחית (count), ובזמן
 הטיפול בה סופרים כמה נכנסו לרמה הבאה (next).</p>
 <pre class="csharp"><code>public static void LevelSums(BinNode&lt;int&gt; t)
 {
-if (t == null)
-return;
-Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
-q.Insert(t);
-int count = 1;
-int level = 0;
-while (!q.IsEmpty())
-{
-int sum = 0;
-int next = 0;
-for (int i = 0; i &lt; count; i++)
-{
-BinNode&lt;int&gt; p = q.Remove();
-sum += p.GetValue();
-if (p.HasLeft())
-{
-q.Insert(p.GetLeft());
-next++;
-}
-if (p.HasRight())
-{
-q.Insert(p.GetRight());
-next++;
-}
-}
-Console.WriteLine(&quot;רמה &quot; + level + &quot;: &quot; + sum);
-count = next;
-level++;
-}
+    if (t == null)
+        return;
+    Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+    q.Insert(t);
+    int count = 1;
+    int level = 0;
+    while (!q.IsEmpty())
+    {
+        int sum = 0;
+        int next = 0;
+        for (int i = 0; i &lt; count; i++)
+        {
+            BinNode&lt;int&gt; p = q.Remove();
+            sum += p.GetValue();
+            if (p.HasLeft())
+            {
+                q.Insert(p.GetLeft());
+                next++;
+            }
+            if (p.HasRight())
+            {
+                q.Insert(p.GetRight());
+                next++;
+            }
+        }
+        Console.WriteLine(&quot;רמה &quot; + level + &quot;: &quot; + sum);
+        count = next;
+        level++;
+    }
 }</code></pre>
 <h2 id="תבנית-6-פעולה-שקוראת-לפעולה-בכל-צומת">תבנית 6: פעולה שקוראת
 לפעולה בכל צומת</h2>

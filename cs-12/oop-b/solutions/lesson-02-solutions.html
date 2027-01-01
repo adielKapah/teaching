@@ -124,62 +124,62 @@ ToString, ולכן מודפס רק הבעלים. בלולאה השנייה עו�
 <h2 id="רמה-ב">רמה ב'</h2>
 <h3 id="שאלה-4-גינה">שאלה 4 – גינה</h3>
 <p>א.</p>
-<pre class="csharp"><code> 1 public class Plant
-2 {
-3 protected string name;
-4 protected double size;
-5 public Plant(string name, double size) { this.name = name; this.size = size; }
-6 public virtual double Water() { return size; }
-7 public string GetName() { return name; }
-8 }
-9 public class Cactus : Plant
-10 {
-11 public Cactus(string name, double size) : base(name, size) { }
-12 public override double Water() { return size * 0.1; }
-13 }
-14 public class Flower : Plant
-15 {
-16 private bool blooming;
-17 public Flower(string name, double size, bool blooming) : base(name, size)
-18 {
-19 this.blooming = blooming;
-20 }
-21 public override double Water()
-22 {
-23 if (blooming) return base.Water() * 2;
-24 return base.Water();
-25 }
-26 }</code></pre>
+<pre class="csharp"><code> 1  public class Plant
+2  {
+3      protected string name;
+4      protected double size;
+5      public Plant(string name, double size) { this.name = name; this.size = size; }
+6      public virtual double Water() { return size; }
+7      public string GetName() { return name; }
+8  }
+9  public class Cactus : Plant
+10  {
+11      public Cactus(string name, double size) : base(name, size) { }
+12      public override double Water() { return size * 0.1; }
+13  }
+14  public class Flower : Plant
+15  {
+16      private bool blooming;
+17      public Flower(string name, double size, bool blooming) : base(name, size)
+18      {
+19          this.blooming = blooming;
+20      }
+21      public override double Water()
+22      {
+23          if (blooming) return base.Water() * 2;
+24          return base.Water();
+25      }
+26  }</code></pre>
 <p>ב.</p>
-<pre class="csharp"><code> 1 public class Garden
-2 {
-3 private Plant[] plants;
-4 private int count;
-5 public Garden(int max) { plants = new Plant[max]; count = 0; }
-6 public bool Add(Plant p)
-7 {
-8 if (count == plants.Length) return false;
-9 plants[count] = p;
-10 count++;
-11 return true;
-12 }</code></pre>
+<pre class="csharp"><code> 1  public class Garden
+2  {
+3      private Plant[] plants;
+4      private int count;
+5      public Garden(int max) { plants = new Plant[max]; count = 0; }
+6      public bool Add(Plant p)
+7      {
+8          if (count == plants.Length) return false;
+9          plants[count] = p;
+10          count++;
+11          return true;
+12      }</code></pre>
 <p>ג. ו-ד. ממשיכים את Garden:</p>
-<pre class="csharp"><code>13 public double TotalWater()
-14 {
-15 double sum = 0;
-16 for (int i = 0; i &lt; count; i++)
-17 sum += plants[i].Water();
-18 return sum;
-19 }
-20 public string Thirstiest()
-21 {
-22 int best = 0;
-23 for (int i = 1; i &lt; count; i++)
-24 if (plants[i].Water() &gt; plants[best].Water())
-25 best = i;
-26 return plants[best].GetName();
-27 }
-28 }</code></pre>
+<pre class="csharp"><code>13      public double TotalWater()
+14      {
+15          double sum = 0;
+16          for (int i = 0; i &lt; count; i++)
+17              sum += plants[i].Water();
+18          return sum;
+19      }
+20      public string Thirstiest()
+21      {
+22          int best = 0;
+23          for (int i = 1; i &lt; count; i++)
+24              if (plants[i].Water() &gt; plants[best].Water())
+25                  best = i;
+26          return plants[best].GetName();
+27      }
+28  }</code></pre>
 <p>בדוגמה (הרצנו): Mint צריך 3, Spike צריך 2, Rose צריך 8 ו-Lily צריך 6.
 TotalWater מחזירה 19, ו-Thirstiest מחזירה Rose.</p>
 <p>ניקוד (15 נק'): Plant עם virtual ו-GetName – 3. Cactus – 2. Flower עם
@@ -223,94 +223,94 @@ Thirstiest ששומרת מקום ומחזירה שם – 2.</p>
 </tbody>
 </table>
 <p>גרסה נכונה (הרצנו, מחזירה 21):</p>
-<pre class="csharp"><code>1 public double Average()
-2 {
-3 double sum = 0;
-4 for (int i = 0; i &lt; count; i++)
-5 sum += items[i].FinalPrice();
-6 return sum / count;
-7 }</code></pre>
+<pre class="csharp"><code>1  public double Average()
+2  {
+3      double sum = 0;
+4      for (int i = 0; i &lt; count; i++)
+5          sum += items[i].FinalPrice();
+6      return sum / count;
+7  }</code></pre>
 <h2 id="רמה-ג">רמה ג'</h2>
 <h3 id="שאלה-6-חברת-משלוחים-25-נק">שאלה 6 – חברת משלוחים (25 נק')</h3>
 <p>א. (3 נק') Express ו-Fragile יורשות מ-Package. ל-Truck יש הכלה של
 מערך Package.</p>
 <p>ניקוד: שתי ירושות – 2. ההכלה, עם מערך מטיפוס האב – 1.</p>
 <p>ב. (10 נק')</p>
-<pre class="csharp"><code> 1 public class Package
-2 {
-3 protected int id;
-4 protected double weight;
-5 public Package(int id, double weight) { this.id = id; this.weight = weight; }
-6 public virtual double Cost() { return 20 + 5 * weight; }
-7 public int GetId() { return id; }
-8 }
-9 public class Express : Package
-10 {
-11 private int hours;
-12 public Express(int id, double weight, int hours) : base(id, weight)
-13 {
-14 this.hours = hours;
-15 }
-16 public override double Cost()
-17 {
-18 if (hours &lt;= 6) return base.Cost() * 2;
-19 return base.Cost() + 30;
-20 }
-21 }
-22 public class Fragile : Package
-23 {
-24 private bool insured;
-25 public Fragile(int id, double weight, bool insured) : base(id, weight)
-26 {
-27 this.insured = insured;
-28 }
-29 public override double Cost()
-30 {
-31 double c = base.Cost() + 25;
-32 if (insured) c = c + 40;
-33 return c;
-34 }
-35 }</code></pre>
+<pre class="csharp"><code> 1  public class Package
+2  {
+3      protected int id;
+4      protected double weight;
+5      public Package(int id, double weight) { this.id = id; this.weight = weight; }
+6      public virtual double Cost() { return 20 + 5 * weight; }
+7      public int GetId() { return id; }
+8  }
+9  public class Express : Package
+10  {
+11      private int hours;
+12      public Express(int id, double weight, int hours) : base(id, weight)
+13      {
+14          this.hours = hours;
+15      }
+16      public override double Cost()
+17      {
+18          if (hours &lt;= 6) return base.Cost() * 2;
+19          return base.Cost() + 30;
+20      }
+21  }
+22  public class Fragile : Package
+23  {
+24      private bool insured;
+25      public Fragile(int id, double weight, bool insured) : base(id, weight)
+26      {
+27          this.insured = insured;
+28      }
+29      public override double Cost()
+30      {
+31          double c = base.Cost() + 25;
+32          if (insured) c = c + 40;
+33          return c;
+34      }
+35  }</code></pre>
 <p>ניקוד: Package עם Cost שהיא virtual ו-GetId – 3. Express: בנאי עם
 base – 1, Cost עם שני המקרים דרך base.Cost() – 3. Fragile: בנאי עם base
 – 1, Cost – 2.</p>
 <p>ג. (4 נק')</p>
-<pre class="csharp"><code> 1 public class Truck
-2 {
-3 private string driver;
-4 private Package[] packages;
-5 private int count;
-6 public Truck(string driver, int max)
-7 {
-8 this.driver = driver;
-9 packages = new Package[max];
-10 count = 0;
-11 }
-12 public bool Add(Package p)
-13 {
-14 if (count == packages.Length) return false;
-15 packages[count] = p;
-16 count++;
-17 return true;
-18 }</code></pre>
+<pre class="csharp"><code> 1  public class Truck
+2  {
+3      private string driver;
+4      private Package[] packages;
+5      private int count;
+6      public Truck(string driver, int max)
+7      {
+8          this.driver = driver;
+9          packages = new Package[max];
+10          count = 0;
+11      }
+12      public bool Add(Package p)
+13      {
+14          if (count == packages.Length) return false;
+15          packages[count] = p;
+16          count++;
+17          return true;
+18      }</code></pre>
 <p>ניקוד: מערך מטיפוס Package, מונה ובנאי – 2. Add – 2.</p>
 <p>ד. ו-ה. (8 נק') ממשיכים את Truck:</p>
-<pre class="csharp"><code>19 public double TotalCost()
-20 {
-21 double sum = 0;
-22 for (int i = 0; i &lt; count; i++)
-23 sum += packages[i].Cost();
-24 return sum;
-25 }
-26 public int MostExpensiveId()
-27 {
-28 int best = 0;
-29 for (int i = 1; i &lt; count; i++)
-30 if (packages[i].Cost() &gt; packages[best].Cost())
-31 best = i;
-32 return packages[best].GetId();
-33 }
-34 }</code></pre>
+<pre class="csharp"><code>19      public double TotalCost()
+20      {
+21          double sum = 0;
+22          for (int i = 0; i &lt; count; i++)
+23              sum += packages[i].Cost();
+24          return sum;
+25      }
+26      public int MostExpensiveId()
+27      {
+28          int best = 0;
+29          for (int i = 1; i &lt; count; i++)
+30              if (packages[i].Cost() &gt; packages[best].Cost())
+31                  best = i;
+32          return packages[best].GetId();
+33      }
+34  }</code></pre>
 <p>בדוגמה (הרצנו): המחירים הם 30, 50, 100 ו-70. TotalCost מחזירה 250,
 ו-MostExpensiveId מחזירה 3. ניסיון להוסיף חבילה חמישית למשאית עם max
 שווה 4 מחזיר false.</p>
@@ -324,41 +324,41 @@ base – 1, Cost עם שני המקרים דרך base.Cost() – 3. Fragile: ב�
 <p>א. (3 נק') Runner ו-Jumper יורשות מ-Athlete. ל-Team יש הכלה של מערך
 Athlete.</p>
 <p>ב. (9 נק')</p>
-<pre class="csharp"><code> 1 public class Athlete
-2 {
-3 protected string name;
-4 public Athlete(string name) { this.name = name; }
-5 public virtual bool Qualified() { return false; }
-6 }
-7 public class Runner : Athlete
-8 {
-9 private double time;
-10 public Runner(string name, double time) : base(name) { this.time = time; }
-11 public override bool Qualified() { return time &lt;= 12.5; }
-12 }
-13 public class Jumper : Athlete
-14 {
-15 private double height;
-16 public Jumper(string name, double height) : base(name) { this.height = height; }
-17 public override bool Qualified() { return height &gt;= 1.9; }
-18 }</code></pre>
+<pre class="csharp"><code> 1  public class Athlete
+2  {
+3      protected string name;
+4      public Athlete(string name) { this.name = name; }
+5      public virtual bool Qualified() { return false; }
+6  }
+7  public class Runner : Athlete
+8  {
+9      private double time;
+10      public Runner(string name, double time) : base(name) { this.time = time; }
+11      public override bool Qualified() { return time &lt;= 12.5; }
+12  }
+13  public class Jumper : Athlete
+14  {
+15      private double height;
+16      public Jumper(string name, double height) : base(name) { this.height = height; }
+17      public override bool Qualified() { return height &gt;= 1.9; }
+18  }</code></pre>
 <p>ניקוד: Athlete עם Qualified שהיא virtual ומחזירה false – 3. Runner –
 3. Jumper – 3.</p>
 <p>ג. (4 נק') כמו Add במשאית: מערך מטיפוס Athlete, מונה, בנאי ו-Add.</p>
 <p>ד. ו-ה. (9 נק'):</p>
-<pre class="csharp"><code> 1 public int CountQualified()
-2 {
-3 int c = 0;
-4 for (int i = 0; i &lt; count; i++)
-5 if (athletes[i].Qualified()) c++;
-6 return c;
-7 }
-8 public bool AllQualified()
-9 {
-10 for (int i = 0; i &lt; count; i++)
-11 if (!athletes[i].Qualified()) return false;
-12 return true;
-13 }</code></pre>
+<pre class="csharp"><code> 1  public int CountQualified()
+2  {
+3      int c = 0;
+4      for (int i = 0; i &lt; count; i++)
+5          if (athletes[i].Qualified()) c++;
+6      return c;
+7  }
+8  public bool AllQualified()
+9  {
+10      for (int i = 0; i &lt; count; i++)
+11          if (!athletes[i].Qualified()) return false;
+12      return true;
+13  }</code></pre>
 <p>בדוגמה (הרצנו): CountQualified מחזירה 2 (Dan ו-Shir), ו-AllQualified
 מחזירה false. בנבחרת של רץ עם 11.9 וקופץ עם 2.0 מתקבלים 2 ו-true.</p>
 <p>סיבוכיות של AllQualified: במקרה הגרוע O(n), כאשר n הוא מספר

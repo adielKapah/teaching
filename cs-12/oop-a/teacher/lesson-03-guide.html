@@ -174,32 +174,32 @@ seats 2.</p>
 למכונית יש גלגל. ריבוע יורש את צורה. מורה ובית ספר: אין ירושה. משאית
 ומכונית: אין ירושה, שתיהן יורשות את רכב.</p>
 <p><strong>תרגיל 3:</strong></p>
-<pre class="csharp"><code>1 class Product
-2 {
-3 private string name;
-4 protected int price;
-5 public Product(string name, int price) { this.name = name; this.price = price; }
-6 public string Info() { return name + &quot; &quot; + price; }
-7 }
-8 class Book : Product
-9 {
-10 private int pages;
-11 public Book(string name, int price, int pages) : base(name, price) { this.pages = pages; }
-12 public bool IsLong() { return pages &gt; 300; }
+<pre class="csharp"><code>1  class Product
+2  {
+3      private string name;
+4      protected int price;
+5      public Product(string name, int price) { this.name = name; this.price = price; }
+6      public string Info() { return name + &quot; &quot; + price; }
+7  }
+8  class Book : Product
+9  {
+10     private int pages;
+11     public Book(string name, int price, int pages) : base(name, price) { this.pages = pages; }
+12     public bool IsLong() { return pages &gt; 300; }
 13 }
 14 class Disk : Product
 15 {
-16 private int minutes;
-17 public Disk(string name, int price, int minutes) : base(name, price) { this.minutes = minutes; }
-18 public bool IsLong() { return minutes &gt; 60; }
+16     private int minutes;
+17     public Disk(string name, int price, int minutes) : base(name, price) { this.minutes = minutes; }
+18     public bool IsLong() { return minutes &gt; 60; }
 19 }</code></pre>
 <p><strong>אתגר:</strong> המחיר צריך להיות protected, כי Discount משנה
 אותו. בספר:</p>
-<pre class="csharp"><code>1 public void SaleIfLong()
-2 {
-3 if (IsLong())
-4 Discount(25);
-5 }</code></pre>
+<pre class="csharp"><code>1  public void SaleIfLong()
+2  {
+3      if (IsLong())
+4          Discount(25);
+5  }</code></pre>
 <h3 id="טעויות-נפוצות">טעויות נפוצות</h3>
 <ul>
 <li><p>מעלים לאב תכונה שיש רק לחלק מהסוגים.</p></li>
@@ -219,73 +219,73 @@ seats 2.</p>
 <p><strong>שאלה 1:</strong> Person עם שם ותעודת זהות. Student יורש את
 Person ומוסיף ציון. Teacher יורש את Person ומוסיף מקצוע.</p>
 <p><strong>שאלה 2:</strong></p>
-<pre class="csharp"><code>1 class Student : Person
-2 {
-3 private int grade;
-4 public Student(string name, string id, int grade) : base(name, id) { this.grade = grade; }
-5 public bool Pass() { return grade &gt;= 55; }
-6 }
-7 class Teacher : Person
-8 {
-9 private string subject;
-10 public Teacher(string name, string id, string subject) : base(name, id) { this.subject = subject; }
-11 public string Info() { return GetName() + &quot; teaches &quot; + subject; }
+<pre class="csharp"><code>1  class Student : Person
+2  {
+3      private int grade;
+4      public Student(string name, string id, int grade) : base(name, id) { this.grade = grade; }
+5      public bool Pass() { return grade &gt;= 55; }
+6  }
+7  class Teacher : Person
+8  {
+9      private string subject;
+10     public Teacher(string name, string id, string subject) : base(name, id) { this.subject = subject; }
+11     public string Info() { return GetName() + &quot; teaches &quot; + subject; }
 12 }</code></pre>
 <p><strong>שאלה 3:</strong> Gxx Hx H. הבנאי H() קורא ל־H("x"), שמעביר xx
 לבנאי של G.</p>
 <h2 id="פתרון-התרגול-הנוסף">פתרון התרגול הנוסף</h2>
 <p><strong>תרגיל 4:</strong></p>
-<pre class="csharp"><code>1 public void Unload(int weight)
-2 {
-3 load = load - weight;
-4 if (load &lt; 0)
-5 load = 0;
-6 }</code></pre>
+<pre class="csharp"><code>1  public void Unload(int weight)
+2  {
+3      load = load - weight;
+4      if (load &lt; 0)
+5          load = 0;
+6  }</code></pre>
 <p><strong>תרגיל 5:</strong></p>
-<pre class="csharp"><code>1 public int Board(int n)
-2 {
-3 int left = 0;
-4 if (passengers + n &gt; max)
-5 {
-6 left = passengers + n - max;
-7 passengers = max;
-8 }
-9 else
-10 passengers = passengers + n;
-11 return left;
+<pre class="csharp"><code>1  public int Board(int n)
+2  {
+3      int left = 0;
+4      if (passengers + n &gt; max)
+5      {
+6          left = passengers + n - max;
+7          passengers = max;
+8      }
+9      else
+10         passengers = passengers + n;
+11     return left;
 12 }</code></pre>
 <p><strong>תרגיל 6:</strong> אם Load נמצאת ברכב, גם למכונית יש מטען
 ופעולת העמסה, וזה לא מתאים לתיאור.</p>
 <p><strong>תרגיל 7:</strong> מספר הימים הוא תכונה של Item, והמחלקות
 היורשות קובעות אותו דרך base:</p>
-<pre class="csharp"><code>1 class Item
-2 {
-3 private string code;
-4 private string title;
-5 private int days;
-6 private bool borrowed;
-7 public Item(string code, string title, int days)
-8 {
-9 this.code = code; this.title = title; this.days = days; this.borrowed = false;
-10 }
-11 public int GetDays() { return days; }
-12 public bool Borrow()
-13 {
-14 if (borrowed)
-15 return false;
-16 borrowed = true;
-17 return true;
-18 }
+<pre class="csharp"><code>1  class Item
+2  {
+3      private string code;
+4      private string title;
+5      private int days;
+6      private bool borrowed;
+7      public Item(string code, string title, int days)
+8      {
+9          this.code = code; this.title = title; this.days = days; this.borrowed = false;
+10     }
+11     public int GetDays() { return days; }
+12     public bool Borrow()
+13     {
+14         if (borrowed)
+15             return false;
+16         borrowed = true;
+17         return true;
+18     }
 19 }
 20 class Book : Item
 21 {
-22 private string author;
-23 public Book(string code, string title, string author) : base(code, title, 21) { this.author = author; }
+22     private string author;
+23     public Book(string code, string title, string author) : base(code, title, 21) { this.author = author; }
 24 }
 25 class Magazine : Item
 26 {
-27 private int issue;
-28 public Magazine(string code, string title, int issue) : base(code, title, 7) { this.issue = issue; }
+27     private int issue;
+28     public Magazine(string code, string title, int issue) : base(code, title, 7) { this.issue = issue; }
 29 }</code></pre>
 <h2 id="שעת-תרגול-אחרי-השיעור">שעת תרגול אחרי השיעור</h2>
 <ul>

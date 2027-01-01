@@ -126,39 +126,39 @@ Food(120) נותן 120 + 0, ו-new Gadget(100) נותן 100 + 20. כל איבר 
 <h2 id="רמה-ב">רמה ב'</h2>
 <h3 id="שאלה-3-ציור-של-צורות">שאלה 3 – ציור של צורות</h3>
 <p><strong>א.</strong></p>
-<pre class="csharp"><code> 1 public class Circle : Shape
-2 {
-3 private double r;
-4 public Circle(string color, double r) : base(color) { this.r = r; }
-5 public override double Area() { return Math.PI * r * r; }
-6 }
-7 public class Square : Rect
-8 {
-9 public Square(string color, double a) : base(color, a, a) { }
-10 }</code></pre>
+<pre class="csharp"><code> 1  public class Circle : Shape
+2  {
+3      private double r;
+4      public Circle(string color, double r) : base(color) { this.r = r; }
+5      public override double Area() { return Math.PI * r * r; }
+6  }
+7  public class Square : Rect
+8  {
+9      public Square(string color, double a) : base(color, a, a) { }
+10  }</code></pre>
 <p>מותר לא לכתוב Area ב-Square, כי היא יורשת מ-Rect פעולה שכבר דרסה את
 Area. הדרישה היא שלכל מחלקה לא מופשטת תהיה גרסה של Area, משלה או
 מהאב.</p>
 <p><strong>ב.</strong></p>
-<pre class="csharp"><code> 1 public int CountBig(double min)
-2 {
-3 int count = 0;
-4 for (int i = 0; i &lt; n; i++)
-5 if (shapes[i].Area() &gt; min)
-6 count++;
-7 return count;
-8 }
-9
-10 public string ColorOfMax()
-11 {
-12 if (n == 0)
-13 return null;
-14 int best = 0;
-15 for (int i = 1; i &lt; n; i++)
-16 if (shapes[i].Area() &gt; shapes[best].Area())
-17 best = i;
-18 return shapes[best].GetColor();
-19 }</code></pre>
+<pre class="csharp"><code> 1  public int CountBig(double min)
+2  {
+3      int count = 0;
+4      for (int i = 0; i &lt; n; i++)
+5          if (shapes[i].Area() &gt; min)
+6              count++;
+7      return count;
+8  }
+9  
+10  public string ColorOfMax()
+11  {
+12      if (n == 0)
+13          return null;
+14      int best = 0;
+15      for (int i = 1; i &lt; n; i++)
+16          if (shapes[i].Area() &gt; shapes[best].Area())
+17              best = i;
+18      return shapes[best].GetColor();
+19  }</code></pre>
 <p>סיבוכיות: שתיהן O(n). מעבר אחד על n הצורות, ו-Area של כל צורה היא
 O(1).</p>
 <p><strong>ג.</strong> השטחים: מלבן 6, עיגול בערך 12.57, ריבוע 9.
@@ -167,23 +167,23 @@ CountBig(8) מחזירה 2, ו-ColorOfMax() מחזירה את הצבע של הע
 <h3 id="שאלה-4-מ-is-לפולימורפיזם">שאלה 4 – מ-is לפולימורפיזם</h3>
 <p><strong>א.</strong> ב-Ticket פעולה virtual עם המחיר הרגיל, ובכל בן
 override:</p>
-<pre class="csharp"><code> 1 // ב-Ticket
-2 public virtual int Price() { return basePrice; }
-3 // ב-Student
-4 public override int Price() { return basePrice / 2; }
-5 // ב-Senior
-6 public override int Price() { return basePrice * 7 / 10; }
-7 // ב-Vip
-8 public override int Price() { return basePrice * 2 + extras; }
-9
-10 // ב-Cinema
-11 public int Income()
-12 {
-13 int sum = 0;
-14 for (int i = 0; i &lt; n; i++)
-15 sum += tickets[i].Price();
-16 return sum;
-17 }</code></pre>
+<pre class="csharp"><code> 1  // ב-Ticket
+2  public virtual int Price() { return basePrice; }
+3  // ב-Student
+4  public override int Price() { return basePrice / 2; }
+5  // ב-Senior
+6  public override int Price() { return basePrice * 7 / 10; }
+7  // ב-Vip
+8  public override int Price() { return basePrice * 2 + extras; }
+9  
+10  // ב-Cinema
+11  public int Income()
+12  {
+13      int sum = 0;
+14      for (int i = 0; i &lt; n; i++)
+15          sum += tickets[i].Price();
+16      return sum;
+17  }</code></pre>
 <p><strong>ב.</strong> לא. שורה 28 מראה שיש כרטיסים רגילים, כלומר עצמים
 מטיפוס Ticket עצמו. מחלקה מופשטת לא הייתה מאפשרת ליצור אותם, ולכרטיס
 רגיל יש מחיר הגיוני. לכן virtual עם גוף.</p>
@@ -248,77 +248,77 @@ Basic לא חייב לדרוס את Show.</p>
 <p>Vehicle מופשטת: אין בחניון רכב שאינו מאחד הסוגים, ואין לו תשלום משלו.
 ColdTruck יורשת מ-Truck, כי יש לה את אותן תכונות ואת אותו חישוב ועוד
 50.</p>
-<pre class="csharp"><code> 1 public abstract class Vehicle
-2 {
-3 private string license;
-4 protected int hours;
-5 public Vehicle(string license, int hours)
-6 {
-7 this.license = license;
-8 this.hours = hours;
-9 }
-10 public string GetLicense() { return license; }
-11 public abstract int Payment();
-12 }
-13 public class Car : Vehicle
-14 {
-15 public Car(string license, int hours) : base(license, hours) { }
-16 }
-17 public class Motorcycle : Vehicle
-18 {
-19 public Motorcycle(string license, int hours) : base(license, hours) { }
-20 }
-21 public class Truck : Vehicle
-22 {
-23 private int axles;
-24 public Truck(string license, int hours, int axles) : base(license, hours)
-25 {
-26 this.axles = axles;
-27 }
-28 }
-29 public class ColdTruck : Truck
-30 {
-31 public ColdTruck(string license, int hours, int axles) : base(license, hours, axles) { }
-32 }</code></pre>
+<pre class="csharp"><code> 1  public abstract class Vehicle
+2  {
+3      private string license;
+4      protected int hours;
+5      public Vehicle(string license, int hours)
+6      {
+7          this.license = license;
+8          this.hours = hours;
+9      }
+10      public string GetLicense() { return license; }
+11      public abstract int Payment();
+12  }
+13  public class Car : Vehicle
+14  {
+15      public Car(string license, int hours) : base(license, hours) { }
+16  }
+17  public class Motorcycle : Vehicle
+18  {
+19      public Motorcycle(string license, int hours) : base(license, hours) { }
+20  }
+21  public class Truck : Vehicle
+22  {
+23      private int axles;
+24      public Truck(string license, int hours, int axles) : base(license, hours)
+25      {
+26          this.axles = axles;
+27      }
+28  }
+29  public class ColdTruck : Truck
+30  {
+31      public ColdTruck(string license, int hours, int axles) : base(license, hours, axles) { }
+32  }</code></pre>
 <p>מחוון: תרשים נכון עם שלוש רמות 2, abstract ונימוק 1, תכונות במקום
 הנכון (בלי שכפול בבנים) 1, בנאים עם base נכון 2. את hours עדיף
 protected, כי הבנים מחשבים לפיה; גם private עם GetHours() מקבל ניקוד
 מלא.</p>
 <p><strong>ב. (6 נק')</strong></p>
-<pre class="csharp"><code>1 // ב-Car
-2 public override int Payment() { return hours * 12; }
-3 // ב-Motorcycle
-4 public override int Payment() { return Math.Min(hours * 6, 40); }
-5 // ב-Truck
-6 public override int Payment() { return hours * 20 + axles * 10; }
-7 // ב-ColdTruck
-8 public override int Payment() { return base.Payment() + 50; }</code></pre>
+<pre class="csharp"><code>1  // ב-Car
+2  public override int Payment() { return hours * 12; }
+3  // ב-Motorcycle
+4  public override int Payment() { return Math.Min(hours * 6, 40); }
+5  // ב-Truck
+6  public override int Payment() { return hours * 20 + axles * 10; }
+7  // ב-ColdTruck
+8  public override int Payment() { return base.Payment() + 50; }</code></pre>
 <p>מחוון: abstract ב-Vehicle (שורה 11 בסעיף א) 1, כל אחת מארבע הדריסות
 1, שימוש ב-base.Payment() ב-ColdTruck 1. אופנוע בלי תקרה של 40: חצי
 נקודה פחות.</p>
 <p><strong>ג1. (2 נק')</strong></p>
-<pre class="csharp"><code>1 public int Income()
-2 {
-3 int sum = 0;
-4 for (int i = 0; i &lt; spots.Length; i++)
-5 if (spots[i] != null)
-6 sum += spots[i].Payment();
-7 return sum;
-8 }</code></pre>
+<pre class="csharp"><code>1  public int Income()
+2  {
+3      int sum = 0;
+4      for (int i = 0; i &lt; spots.Length; i++)
+5          if (spots[i] != null)
+6              sum += spots[i].Payment();
+7      return sum;
+8  }</code></pre>
 <p><strong>ג2. (3 נק')</strong></p>
-<pre class="csharp"><code> 1 public int Leave(string license)
-2 {
-3 for (int i = 0; i &lt; spots.Length; i++)
-4 {
-5 if (spots[i] != null &amp;&amp; spots[i].GetLicense() == license)
-6 {
-7 int pay = spots[i].Payment();
-8 spots[i] = null;
-9 return pay;
-10 }
-11 }
-12 return -1;
-13 }</code></pre>
+<pre class="csharp"><code> 1  public int Leave(string license)
+2  {
+3      for (int i = 0; i &lt; spots.Length; i++)
+4      {
+5          if (spots[i] != null &amp;&amp; spots[i].GetLicense() == license)
+6          {
+7              int pay = spots[i].Payment();
+8              spots[i] = null;
+9              return pay;
+10          }
+11      }
+12      return -1;
+13  }</code></pre>
 <p>מחוון לסעיף ג: בדיקת null לפני הפעלת פעולה (קודם הבדיקה ואז הערך) 1,
 התשלום נשמר <strong>לפני</strong> שמרוקנים את התא 1, החזרת -1 רק אחרי
 הלולאה 1, לולאת סכום נכונה 2.</p>

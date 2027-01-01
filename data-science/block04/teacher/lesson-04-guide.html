@@ -100,8 +100,8 @@ scikit-learn מותקן.</p>
 מחשב מרחק לכל שורה. זה הבסיס לשיעור 4.3.</p>
 <pre class="csharp"><code>import math
 import numpy as np
-print(round(math.dist((2, 3), (4, 5)), 2)) # 2.83
-print(np.linalg.norm(np.array([1, 2, 3]) - np.array([4, 6, 3]))) # 5.0</code></pre>
+print(round(math.dist((2, 3), (4, 5)), 2))                 # 2.83
+print(np.linalg.norm(np.array([1, 2, 3]) - np.array([4, 6, 3])))   # 5.0</code></pre>
 <p><strong>שינוי במקום (פתרון):</strong> בתרגיל 5, השכנים של פרח 100 הם
 5 פרחי virginica.</p>
 <h2 id="שיעור-4.2-knn-ביד">שיעור 4.2 – KNN ביד</h2>
@@ -127,15 +127,15 @@ points = [(1, 1), (2, 1), (1, 3), (4, 4), (5, 4), (4, 5), (3, 2)]
 labels = list(&quot;AAABBBB&quot;)
 
 def knn_predict(points, labels, q, k):
-d = sorted((math.dist(p, q), lab) for p, lab in zip(points, labels))
-k_labels = [lab for _, lab in d[:k]]
-return max(k_labels, key=k_labels.count)
+    d = sorted((math.dist(p, q), lab) for p, lab in zip(points, labels))
+    k_labels = [lab for _, lab in d[:k]]
+    return max(k_labels, key=k_labels.count)
 
-print(knn_predict(points, labels, (3, 1.5), 1), knn_predict(points, labels, (3, 1.5), 3)) # B A</code></pre>
+print(knn_predict(points, labels, (3, 1.5), 1), knn_predict(points, labels, (3, 1.5), 3))   # B A</code></pre>
 <p><strong>שינוי במקום (פתרון):</strong> המרחק הממוצע של 3 השכנים של (3,
 1.5) הוא 1.23.</p>
 <pre class="csharp"><code>d = sorted(math.dist(p, (3, 1.5)) for p in points)
-print(round(sum(d[:3]) / 3, 2)) # 1.23</code></pre>
+print(round(sum(d[:3]) / 3, 2))   # 1.23</code></pre>
 <h2 id="שיעור-4.3-knn-מאפס">שיעור 4.3 – KNN מאפס</h2>
 <p><strong>מטרה:</strong> התלמיד בונה מחלקה עם fit, predict ו־score,
 ומבין שהדיוק נמדד על נתונים שהמודל לא ראה.</p>
@@ -158,19 +158,19 @@ np.random.default_rng(16) ידנית, כדי שהתלמידים יבינו מה 
 עושה בשיעור הבא. הדיוק עם K = 3 הוא 0.933 – שתי טעויות, שתיהן בין
 versicolor ל־virginica.</p>
 <pre class="csharp"><code>class MyKNN:
-def __init__(self, k=3):
-self.k = k
-def fit(self, X, y):
-self.X, self.y = X, y
-def predict_one(self, x):
-dists = np.linalg.norm(self.X - x, axis=1)
-nearest = np.argsort(dists)[:self.k]
-k_labels = list(self.y[nearest])
-return max(k_labels, key=k_labels.count)
-def predict(self, X):
-return np.array([self.predict_one(x) for x in X])
-def score(self, X, y):
-return (self.predict(X) == y).mean()</code></pre>
+    def __init__(self, k=3):
+        self.k = k
+    def fit(self, X, y):
+        self.X, self.y = X, y
+    def predict_one(self, x):
+        dists = np.linalg.norm(self.X - x, axis=1)
+        nearest = np.argsort(dists)[:self.k]
+        k_labels = list(self.y[nearest])
+        return max(k_labels, key=k_labels.count)
+    def predict(self, X):
+        return np.array([self.predict_one(x) for x in X])
+    def score(self, X, y):
+        return (self.predict(X) == y).mean()</code></pre>
 <p><strong>שינוי במקום (פתרון):</strong> פעולה neighbors(x) – הפתרון
 בחוברת, פרק 4.3 תרגיל 4.</p>
 <h2 id="שיעור-4.4-knn-עם-sklearn">שיעור 4.4 – KNN עם sklearn</h2>
@@ -198,7 +198,7 @@ X = p[[&quot;bill_length_mm&quot;, &quot;bill_depth_mm&quot;]]
 y = p[&quot;species&quot;]
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
 model = KNeighborsClassifier(n_neighbors=5).fit(X_train, y_train)
-print(round(model.score(X_test, y_test), 3)) # 0.97</code></pre>
+print(round(model.score(X_test, y_test), 3))   # 0.97</code></pre>
 <p><strong>שינוי במקום (פתרון):</strong> בלי body_mass_g (שלושה
 מאפיינים) הדיוק חוזר ל־0.97.</p>
 <h2 id="שיעור-4.5-איך-k-משפיע">שיעור 4.5 – איך K משפיע</h2>
@@ -225,8 +225,8 @@ print(round(model.score(X_test, y_test), 3)) # 0.97</code></pre>
 X, y = make_moons(n_samples=400, noise=0.35, random_state=42)
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
 for k in [1, 15, 201]:
-m = KNeighborsClassifier(n_neighbors=k).fit(X_train, y_train)
-print(k, round(m.score(X_train, y_train), 3), round(m.score(X_test, y_test), 3))
+    m = KNeighborsClassifier(n_neighbors=k).fit(X_train, y_train)
+    print(k, round(m.score(X_train, y_train), 3), round(m.score(X_test, y_test), 3))
 # 1 1.0 0.833 / 15 0.868 0.892 / 201 0.768 0.75</code></pre>
 <p><strong>שינוי במקום (פתרון):</strong> עם noise=0.1 השגיאה נמוכה מאוד
 לכל K קטן ובינוני, ו־K = 1 כמעט לא נפגע: כשאין רעש, אין מה "לשנן".</p>

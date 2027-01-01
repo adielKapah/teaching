@@ -12,16 +12,16 @@
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static bool Equal(Node&lt;int&gt; a, Node&lt;int&gt; b)
 {
-Node&lt;int&gt; p = a;
-Node&lt;int&gt; q = b;
-while (p != null &amp;&amp; q != null)
-{
-if (p.GetValue() != q.GetValue())
-return false;
-p = p.GetNext();
-q = q.GetNext();
-}
-return p == null &amp;&amp; q == null;
+    Node&lt;int&gt; p = a;
+    Node&lt;int&gt; q = b;
+    while (p != null &amp;&amp; q != null)
+    {
+        if (p.GetValue() != q.GetValue())
+            return false;
+        p = p.GetNext();
+        q = q.GetNext();
+    }
+    return p == null &amp;&amp; q == null;
 }</code></pre>
 <p>ב. ששתי השרשראות נגמרו יחד: p == null &amp;&amp; q == null. עבור
 1,2,3 ו-1,2 הלולאה נעצרת כש-q הוא null ו-p עדיין על 3. כל ההשוואות עד אז
@@ -35,17 +35,17 @@ return p == null &amp;&amp; q == null;
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static int SamePlace(Node&lt;int&gt; a, Node&lt;int&gt; b)
 {
-int count = 0;
-Node&lt;int&gt; p = a;
-Node&lt;int&gt; q = b;
-while (p != null &amp;&amp; q != null)
-{
-if (p.GetValue() == q.GetValue())
-count++;
-p = p.GetNext();
-q = q.GetNext();
-}
-return count;
+    int count = 0;
+    Node&lt;int&gt; p = a;
+    Node&lt;int&gt; q = b;
+    while (p != null &amp;&amp; q != null)
+    {
+        if (p.GetValue() == q.GetValue())
+            count++;
+        p = p.GetNext();
+        q = q.GetNext();
+    }
+    return count;
 }</code></pre>
 <p>ב. O(min(n, m)). סיבוב אחד לכל מקום עד סוף השרשרת הקצרה.</p>
 <h3 id="שאלה-3">שאלה 3</h3>
@@ -113,29 +113,29 @@ return count;
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static Node&lt;int&gt; Union(Node&lt;int&gt; a, Node&lt;int&gt; b)
 {
-Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
-Node&lt;int&gt; tail = dummy;
-Node&lt;int&gt; p = a;
-while (p != null)
-{
-if (!Contains(dummy.GetNext(), p.GetValue()))
-{
-tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
-tail = tail.GetNext();
-}
-p = p.GetNext();
-}
-p = b;
-while (p != null)
-{
-if (!Contains(dummy.GetNext(), p.GetValue()))
-{
-tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
-tail = tail.GetNext();
-}
-p = p.GetNext();
-}
-return dummy.GetNext();
+    Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+    Node&lt;int&gt; tail = dummy;
+    Node&lt;int&gt; p = a;
+    while (p != null)
+    {
+        if (!Contains(dummy.GetNext(), p.GetValue()))
+        {
+            tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+            tail = tail.GetNext();
+        }
+        p = p.GetNext();
+    }
+    p = b;
+    while (p != null)
+    {
+        if (!Contains(dummy.GetNext(), p.GetValue()))
+        {
+            tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+            tail = tail.GetNext();
+        }
+        p = p.GetNext();
+    }
+    return dummy.GetNext();
 }</code></pre>
 <p>שתי לולאות רצופות עם אותו גוף, ואותה דמה ואותו tail. הבדיקה היא תמיד
 על התוצאה, ולכן גם כפילויות בתוך אותה שרשרת (5 ב-a, 8 ב-b) נכנסות פעם
@@ -149,15 +149,15 @@ true, ו-2,4 מחזירה false.</p>
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static bool InOrder(Node&lt;int&gt; a, Node&lt;int&gt; b)
 {
-Node&lt;int&gt; p = a;
-Node&lt;int&gt; q = b;
-while (p != null &amp;&amp; q != null)
-{
-if (p.GetValue() == q.GetValue())
-p = p.GetNext();
-q = q.GetNext();
-}
-return p == null;
+    Node&lt;int&gt; p = a;
+    Node&lt;int&gt; q = b;
+    while (p != null &amp;&amp; q != null)
+    {
+        if (p.GetValue() == q.GetValue())
+            p = p.GetNext();
+        q = q.GetNext();
+    }
+    return p == null;
 }</code></pre>
 <p>הרעיון: q מתקדם תמיד, ו-p מתקדם רק כשנמצא הערך שהוא מחכה לו. אם p
 הגיע ל-null, כל הערכים נמצאו בסדר. עבור 2,4: 2 נמצאת במקום 3, ואחריה אין
@@ -178,15 +178,15 @@ return p == null;
 תרוץ בפועל:</p>
 <pre class="csharp"><code>while (p != null)
 {
-tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
-tail = tail.GetNext();
-p = p.GetNext();
+    tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+    tail = tail.GetNext();
+    p = p.GetNext();
 }
 while (q != null)
 {
-tail.SetNext(new Node&lt;int&gt;(q.GetValue()));
-tail = tail.GetNext();
-q = q.GetNext();
+    tail.SetNext(new Node&lt;int&gt;(q.GetValue()));
+    tail = tail.GetNext();
+    q = q.GetNext();
 }</code></pre>
 <h2 id="רמה-ג-בנוסח-בגרות">רמה ג' – בנוסח בגרות</h2>
 <h3 id="שאלה-7">שאלה 7</h3>
@@ -197,25 +197,25 @@ Node&lt;int&gt; b): הערכים המשותפים, במעבר אחד. עבור a
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static Node&lt;int&gt; CommonSorted(Node&lt;int&gt; a, Node&lt;int&gt; b)
 {
-Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
-Node&lt;int&gt; tail = dummy;
-Node&lt;int&gt; p = a;
-Node&lt;int&gt; q = b;
-while (p != null &amp;&amp; q != null)
-{
-if (p.GetValue() == q.GetValue())
-{
-tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
-tail = tail.GetNext();
-p = p.GetNext();
-q = q.GetNext();
-}
-else if (p.GetValue() &lt; q.GetValue())
-p = p.GetNext();
-else
-q = q.GetNext();
-}
-return dummy.GetNext();
+    Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+    Node&lt;int&gt; tail = dummy;
+    Node&lt;int&gt; p = a;
+    Node&lt;int&gt; q = b;
+    while (p != null &amp;&amp; q != null)
+    {
+        if (p.GetValue() == q.GetValue())
+        {
+            tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+            tail = tail.GetNext();
+            p = p.GetNext();
+            q = q.GetNext();
+        }
+        else if (p.GetValue() &lt; q.GetValue())
+            p = p.GetNext();
+        else
+            q = q.GetNext();
+    }
+    return dummy.GetNext();
 }</code></pre>
 <p>הרעיון של המיזוג מהשיעור: מקדמים את המצביע שהערך שלו קטן יותר, כי
 הערך הזה לא יכול להופיע בהמשך השרשרת השנייה. בשוויון מוסיפים ומקדמים את
@@ -230,14 +230,14 @@ Node&lt;int&gt; b, Node&lt;int&gt; c): כמה ערכים מופיעים בשלו
 <p><strong>תשובה:</strong></p>
 <pre class="csharp"><code>public static int CountCommon3(Node&lt;int&gt; a, Node&lt;int&gt; b, Node&lt;int&gt; c)
 {
-Node&lt;int&gt; common = CommonSorted(CommonSorted(a, b), c);
-int count = 0;
-while (common != null)
-{
-count++;
-common = common.GetNext();
-}
-return count;
+    Node&lt;int&gt; common = CommonSorted(CommonSorted(a, b), c);
+    int count = 0;
+    while (common != null)
+    {
+        count++;
+        common = common.GetNext();
+    }
+    return count;
 }</code></pre>
 <p>התוצאה של CommonSorted(a, b) היא בעצמה שרשרת ממוינת בלי כפילויות,
 ולכן אפשר להעביר אותה שוב לאותה פעולה. סופרים על השרשרת החדשה, ולכן מותר

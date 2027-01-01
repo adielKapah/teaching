@@ -52,29 +52,29 @@
 </table>
 <h3 id="תרגיל-2-countabove">תרגיל 2: CountAbove</h3>
 <p><strong>א. מותר לשנות את התור.</strong></p>
-<pre class="csharp"><code>1 public static int CountAbove(Queue&lt;int&gt; q, int x)
-2 {
-3 int count = 0;
-4 while (!q.IsEmpty())
-5 if (q.Remove() &gt; x)
-6 count++;
-7 return count;
-8 }</code></pre>
+<pre class="csharp"><code>1  public static int CountAbove(Queue&lt;int&gt; q, int x)
+2  {
+3      int count = 0;
+4      while (!q.IsEmpty())
+5          if (q.Remove() &gt; x)
+6              count++;
+7      return count;
+8  }</code></pre>
 <p><strong>ב. יש לשמור על התור, בלי שום מבנה נוסף.</strong> הערכים
 חיוביים, ולכן -1 לא יכול להופיע בתור והוא זקיף בטוח.</p>
-<pre class="csharp"><code>1 public static int CountAbove(Queue&lt;int&gt; q, int x)
-2 {
-3 int count = 0;
-4 q.Insert(-1); // זקיף בסוף התור
-5 while (q.Head() != -1)
-6 {
-7 int v = q.Remove();
-8 if (v &gt; x)
-9 count++;
-10 q.Insert(v); // מחזירים לסוף: סיבוב
-11 }
-12 q.Remove(); // מוציאים את הזקיף
-13 return count;
+<pre class="csharp"><code>1  public static int CountAbove(Queue&lt;int&gt; q, int x)
+2  {
+3      int count = 0;
+4      q.Insert(-1);                 // זקיף בסוף התור
+5      while (q.Head() != -1)
+6      {
+7          int v = q.Remove();
+8          if (v &gt; x)
+9              count++;
+10         q.Insert(v);              // מחזירים לסוף: סיבוב
+11     }
+12     q.Remove();                   // מוציאים את הזקיף
+13     return count;
 14 }</code></pre>
 <p><strong>ג. סיבוכיות:</strong> בשתי הפעולות O(n). הלולאה רצה n פעמים,
 ובכל סיבוב יש מספר קבוע של פעולות תור.</p>
@@ -125,21 +125,21 @@
 </tbody>
 </table>
 <p><strong>ג.</strong> הפעולה המתוקנת:</p>
-<pre class="csharp"><code>1 public static Node&lt;int&gt; RemoveAll(Node&lt;int&gt; first, int x)
-2 {
-3 while (first != null &amp;&amp; first.GetValue() == x) // x בראש, גם כמה ברצף
-4 first = first.GetNext();
-5 if (first == null) // שרשרת ריקה, או שכולה x
-6 return null;
-7 Node&lt;int&gt; p = first;
-8 while (p.HasNext())
-9 {
-10 if (p.GetNext().GetValue() == x)
-11 p.SetNext(p.GetNext().GetNext()); // אחרי מחיקה לא מתקדמים
-12 else
-13 p = p.GetNext();
-14 }
-15 return first;
+<pre class="csharp"><code>1  public static Node&lt;int&gt; RemoveAll(Node&lt;int&gt; first, int x)
+2  {
+3      while (first != null &amp;&amp; first.GetValue() == x)   // x בראש, גם כמה ברצף
+4          first = first.GetNext();
+5      if (first == null)                               // שרשרת ריקה, או שכולה x
+6          return null;
+7      Node&lt;int&gt; p = first;
+8      while (p.HasNext())
+9      {
+10         if (p.GetNext().GetValue() == x)
+11             p.SetNext(p.GetNext().GetNext());       // אחרי מחיקה לא מתקדמים
+12         else
+13             p = p.GetNext();
+14     }
+15     return first;
 16 }</code></pre>
 <p>בשורה 11 לא מתקדמים, ולכן גם מופע שני ברצף נבדק, ו-p אף פעם לא נעשה
 null. סיבוכיות: O(n), כי כל חוליה נבדקת פעם אחת.</p>
@@ -151,15 +151,15 @@ null. סיבוכיות: O(n), כי כל חוליה נבדקת פעם אחת.</p>
 <p><strong>ב.</strong> בצד הימני של 5 אין בן. הקריאה IsPathSum(null, 0)
 מחזירה true, כאילו 5 הוא עלה. צומת עם בן יחיד הוא לא סוף של מסלול.</p>
 <p><strong>ג.</strong> בודקים עלה במפורש, ו-null מחזיר false:</p>
-<pre class="csharp"><code>1 public static bool IsPathSum(BinNode&lt;int&gt; t, int s)
-2 {
-3 if (t == null)
-4 return false;
-5 if (!t.HasLeft() &amp;&amp; !t.HasRight()) // עלה: כאן המסלול נגמר
-6 return s == t.GetValue();
-7 return IsPathSum(t.GetLeft(), s - t.GetValue()) ||
-8 IsPathSum(t.GetRight(), s - t.GetValue());
-9 }</code></pre>
+<pre class="csharp"><code>1  public static bool IsPathSum(BinNode&lt;int&gt; t, int s)
+2  {
+3      if (t == null)
+4          return false;
+5      if (!t.HasLeft() &amp;&amp; !t.HasRight())               // עלה: כאן המסלול נגמר
+6          return s == t.GetValue();
+7      return IsPathSum(t.GetLeft(), s - t.GetValue()) ||
+8             IsPathSum(t.GetRight(), s - t.GetValue());
+9  }</code></pre>
 <p><strong>ד.</strong> O(n): כל צומת מבוקר פעם אחת לכל היותר, ובכל ביקור
 עבודה קבועה.</p>
 <p><strong>בדיקה:</strong> בעץ מסעיף א הפעולה המתוקנת מחזירה false עבור
@@ -216,23 +216,23 @@ s = 5, ו-true עבור s = 8.</p>
 </table>
 <h3 id="תרגיל-2-לכל-מול-קיים">תרגיל 2: לכל מול קיים</h3>
 <p><strong>א.</strong></p>
-<pre class="csharp"><code>1 public static bool AllLeavesEven(BinNode&lt;int&gt; t)
-2 {
-3 if (t == null)
-4 return true;
-5 if (!t.HasLeft() &amp;&amp; !t.HasRight())
-6 return t.GetValue() % 2 == 0;
-7 return AllLeavesEven(t.GetLeft()) &amp;&amp; AllLeavesEven(t.GetRight());
-8 }</code></pre>
+<pre class="csharp"><code>1  public static bool AllLeavesEven(BinNode&lt;int&gt; t)
+2  {
+3      if (t == null)
+4          return true;
+5      if (!t.HasLeft() &amp;&amp; !t.HasRight())
+6          return t.GetValue() % 2 == 0;
+7      return AllLeavesEven(t.GetLeft()) &amp;&amp; AllLeavesEven(t.GetRight());
+8  }</code></pre>
 <p><strong>ב.</strong></p>
-<pre class="csharp"><code>1 public static bool SomeLeafEven(BinNode&lt;int&gt; t)
-2 {
-3 if (t == null)
-4 return false;
-5 if (!t.HasLeft() &amp;&amp; !t.HasRight())
-6 return t.GetValue() % 2 == 0;
-7 return SomeLeafEven(t.GetLeft()) || SomeLeafEven(t.GetRight());
-8 }</code></pre>
+<pre class="csharp"><code>1  public static bool SomeLeafEven(BinNode&lt;int&gt; t)
+2  {
+3      if (t == null)
+4          return false;
+5      if (!t.HasLeft() &amp;&amp; !t.HasRight())
+6          return t.GetValue() % 2 == 0;
+7      return SomeLeafEven(t.GetLeft()) || SomeLeafEven(t.GetRight());
+8  }</code></pre>
 <p><strong>ג.</strong> שתי שורות בלבד: שורה 4 (הבסיס, true מול false)
 ושורה 7 (&amp;&amp; מול ||). שורת העלה זהה בשתי הפעולות.</p>
 <p><strong>ד.</strong> לדוגמה: שורש 1, בן שמאלי 2 (עלה), בן ימני 3, ול-3
@@ -364,36 +364,36 @@ n. אפשר לכתוב גם O(n·m), כאשר m הערך הגדול ביותר. 
 האיברים שאחריהם בתור. התור נשמר.</p>
 <p><strong>ג.</strong> מודדים את הגודל פעם אחת לפני הלולאה, ומורידים אחד
 אחרי כל הוצאה.</p>
-<pre class="csharp"><code>1 public static int Size(Queue&lt;int&gt; q)
-2 {
-3 Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
-4 int n = 0;
-5 while (!q.IsEmpty())
-6 {
-7 tmp.Insert(q.Remove());
-8 n++;
-9 }
-10 while (!tmp.IsEmpty())
-11 q.Insert(tmp.Remove());
-12 return n;
+<pre class="csharp"><code>1  public static int Size(Queue&lt;int&gt; q)
+2  {
+3      Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+4      int n = 0;
+5      while (!q.IsEmpty())
+6      {
+7          tmp.Insert(q.Remove());
+8          n++;
+9      }
+10     while (!tmp.IsEmpty())
+11         q.Insert(tmp.Remove());
+12     return n;
 13 }
 14
 15 public static int CountBig(Queue&lt;int&gt; q)
 16 {
-17 int count = 0;
-18 int n = Size(q); // פעם אחת, לפני הלולאה
-19 Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
-20 while (!q.IsEmpty())
-21 {
-22 int x = q.Remove();
-23 n--; // כמה נשארו אחרי x
-24 if (x &gt; n)
-25 count++;
-26 tmp.Insert(x);
-27 }
-28 while (!tmp.IsEmpty())
-29 q.Insert(tmp.Remove());
-30 return count;
+17     int count = 0;
+18     int n = Size(q);                   // פעם אחת, לפני הלולאה
+19     Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+20     while (!q.IsEmpty())
+21     {
+22         int x = q.Remove();
+23         n--;                           // כמה נשארו אחרי x
+24         if (x &gt; n)
+25             count++;
+26         tmp.Insert(x);
+27     }
+28     while (!tmp.IsEmpty())
+29         q.Insert(tmp.Remove());
+30     return count;
 31 }</code></pre>
 <p>סיבוכיות O(n): Size פעם אחת היא O(n), ושתי הלולאות רצות n פעמים כל
 אחת עם עבודה קבועה בכל סיבוב. על הדוגמה הפעולה מחזירה 3, כמו
@@ -405,46 +405,46 @@ n. אפשר לכתוב גם O(n·m), כאשר m הערך הגדול ביותר. 
 להישמר.</p>
 <h3 id="תרגיל-2-clinic">תרגיל 2: Clinic</h3>
 <p><strong>א.</strong></p>
-<pre class="csharp"><code>1 public int Count(int level)
-2 {
-3 Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
-4 int c = 0;
-5 while (!this.line.IsEmpty())
-6 {
-7 Patient p = this.line.Remove();
-8 if (p.GetLevel() == level)
-9 c++;
-10 tmp.Insert(p);
-11 }
-12 while (!tmp.IsEmpty())
-13 this.line.Insert(tmp.Remove());
-14 return c;
+<pre class="csharp"><code>1  public int Count(int level)
+2  {
+3      Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+4      int c = 0;
+5      while (!this.line.IsEmpty())
+6      {
+7          Patient p = this.line.Remove();
+8          if (p.GetLevel() == level)
+9              c++;
+10         tmp.Insert(p);
+11     }
+12     while (!tmp.IsEmpty())
+13         this.line.Insert(tmp.Remove());
+14     return c;
 15 }</code></pre>
 <p><strong>ב.</strong> מעבר ראשון מוצא את הרמה הגבוהה ביותר. מעבר שני
 מחזיר את כולם לתור, חוץ מהראשון שרמתו היא הרמה הזו.</p>
-<pre class="csharp"><code>1 public Patient Next()
-2 {
-3 if (this.line.IsEmpty())
-4 return null;
-5 Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
-6 int max = 0;
-7 while (!this.line.IsEmpty())
-8 {
-9 Patient p = this.line.Remove();
-10 if (p.GetLevel() &gt; max)
-11 max = p.GetLevel();
-12 tmp.Insert(p);
-13 }
-14 Patient res = null;
-15 while (!tmp.IsEmpty())
-16 {
-17 Patient p = tmp.Remove();
-18 if (res == null &amp;&amp; p.GetLevel() == max)
-19 res = p; // הראשון ברמה הגבוהה: לא חוזר לתור
-20 else
-21 this.line.Insert(p);
-22 }
-23 return res;
+<pre class="csharp"><code>1  public Patient Next()
+2  {
+3      if (this.line.IsEmpty())
+4          return null;
+5      Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+6      int max = 0;
+7      while (!this.line.IsEmpty())
+8      {
+9          Patient p = this.line.Remove();
+10         if (p.GetLevel() &gt; max)
+11             max = p.GetLevel();
+12         tmp.Insert(p);
+13     }
+14     Patient res = null;
+15     while (!tmp.IsEmpty())
+16     {
+17         Patient p = tmp.Remove();
+18         if (res == null &amp;&amp; p.GetLevel() == max)
+19             res = p;                        // הראשון ברמה הגבוהה: לא חוזר לתור
+20         else
+21             this.line.Insert(p);
+22     }
+23     return res;
 24 }</code></pre>
 <p>התנאי res == null בשורה 18 מבטיח שרק הראשון יוצא. בלעדיו, גם נועה
 (רמה 4) הייתה נעלמת מהתור.</p>

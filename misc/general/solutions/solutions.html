@@ -70,9 +70,9 @@
 הזוגיים.</p>
 <pre class="csharp"><code>public static int SumEvenPos(int[] arr, int i)
 {
-if (i &gt;= arr.Length)
-return 0;
-return arr[i] + SumEvenPos(arr, i + 2);
+    if (i &gt;= arr.Length)
+        return 0;
+    return arr[i] + SumEvenPos(arr, i + 2);
 }</code></pre>
 <p>על {4, 1, 6, 2, 5} מוחזר 15 (4 ועוד 6 ועוד 5). התנאי i &gt;=
 arr.Length, ולא i == arr.Length, חשוב, כי בקפיצות של 2 אפשר לעבור את
@@ -167,18 +167,18 @@ Remove מוציאה 6, ואז Head מחזירה 9, שהוא הראש החדש.</
 <p>כתבו את SumEven(Queue&lt;int&gt; q). יש לשמור על התור.</p>
 <pre class="csharp"><code>public static int SumEven(Queue&lt;int&gt; q)
 {
-Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
-int sum = 0;
-while (!q.IsEmpty())
-{
-int v = q.Remove();
-if (v % 2 == 0)
-sum += v;
-tmp.Insert(v);
-}
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
-return sum;
+    Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+    int sum = 0;
+    while (!q.IsEmpty())
+    {
+        int v = q.Remove();
+        if (v % 2 == 0)
+            sum += v;
+        tmp.Insert(v);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return sum;
 }</code></pre>
 <p>עבור QueueHead[3,8,5,2,6] מוחזר 16, והתור נשאר כמו שהיה.</p>
 <h3 id="תרגיל-10">תרגיל 10</h3>
@@ -186,21 +186,21 @@ return sum;
 שכניהם. יש לשמור על התור.</p>
 <pre class="csharp"><code>public static int CountPeaks(Queue&lt;int&gt; q)
 {
-Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
-int count = 0, i = 0, prev = 0, cur = 0;
-while (!q.IsEmpty())
-{
-int next = q.Remove();
-tmp.Insert(next);
-if (i &gt;= 2 &amp;&amp; cur &gt; prev &amp;&amp; cur &gt; next)
-count++;
-prev = cur;
-cur = next;
-i++;
-}
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
-return count;
+    Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+    int count = 0, i = 0, prev = 0, cur = 0;
+    while (!q.IsEmpty())
+    {
+        int next = q.Remove();
+        tmp.Insert(next);
+        if (i &gt;= 2 &amp;&amp; cur &gt; prev &amp;&amp; cur &gt; next)
+            count++;
+        prev = cur;
+        cur = next;
+        i++;
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return count;
 }</code></pre>
 <p>עבור QueueHead[1,5,2,7,3,3] מוחזר 2 (האיברים 5 ו-7). התנאי i &gt;= 2
 מבטיח שכבר יש לנוכחי שכן משני הצדדים, ולכן האיבר הראשון והאחרון לא
@@ -210,15 +210,15 @@ return count;
 חיוביים.</p>
 <pre class="csharp"><code>public static void DuplicateX(Queue&lt;int&gt; q, int x)
 {
-q.Insert(-1);
-while (q.Head() != -1)
-{
-int v = q.Remove();
-q.Insert(v);
-if (v == x)
-q.Insert(v);
-}
-q.Remove();
+    q.Insert(-1);
+    while (q.Head() != -1)
+    {
+        int v = q.Remove();
+        q.Insert(v);
+        if (v == x)
+            q.Insert(v);
+    }
+    q.Remove();
 }</code></pre>
 <p>עבור QueueHead[2,5,2] ו-x שווה 2 מתקבל QueueHead[2,2,5,2,2]. הזקיף 1-
 מסמן היכן נגמר הסיבוב, ולכן העותקים החדשים לא נבדקים שוב. על תור ריק
@@ -228,14 +228,14 @@ q.Remove();
 מהציון הגבוה לנמוך.</p>
 <pre class="csharp"><code>public static void InsertByGrade(Queue&lt;Student&gt; q, Student s)
 {
-Queue&lt;Student&gt; tmp = new Queue&lt;Student&gt;();
-while (!q.IsEmpty() &amp;&amp; q.Head().GetGrade() &gt;= s.GetGrade())
-tmp.Insert(q.Remove());
-tmp.Insert(s);
-while (!q.IsEmpty())
-tmp.Insert(q.Remove());
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
+    Queue&lt;Student&gt; tmp = new Queue&lt;Student&gt;();
+    while (!q.IsEmpty() &amp;&amp; q.Head().GetGrade() &gt;= s.GetGrade())
+        tmp.Insert(q.Remove());
+    tmp.Insert(s);
+    while (!q.IsEmpty())
+        tmp.Insert(q.Remove());
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
 }</code></pre>
 <p>בדוגמה מתקבל QueueHead[Dana(95),Avi(80),Noa(80),Tal(80),Ron(60)].
 הסימן &gt;= הוא שגורם לתלמיד עם ציון שווה להיכנס אחרי התלמידים
@@ -244,19 +244,19 @@ q.Insert(tmp.Remove());
 <p>כתבו את Split(Queue&lt;int&gt; q, int low, int high).</p>
 <pre class="csharp"><code>public static Queue&lt;int&gt; Split(Queue&lt;int&gt; q, int low, int high)
 {
-Queue&lt;int&gt; res = new Queue&lt;int&gt;();
-Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
-while (!q.IsEmpty())
-{
-int v = q.Remove();
-if (v &gt;= low &amp;&amp; v &lt;= high)
-res.Insert(v);
-else
-tmp.Insert(v);
-}
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
-return res;
+    Queue&lt;int&gt; res = new Queue&lt;int&gt;();
+    Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+    while (!q.IsEmpty())
+    {
+        int v = q.Remove();
+        if (v &gt;= low &amp;&amp; v &lt;= high)
+            res.Insert(v);
+        else
+            tmp.Insert(v);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return res;
 }</code></pre>
 <p>בדוגמה מוחזר QueueHead[12,25,30], ובתור נשאר QueueHead[40,7,60].</p>
 <h2 id="חלק-ג-שרשרת-חוליות">חלק ג' – שרשרת חוליות</h2>
@@ -310,15 +310,15 @@ return res;
 <p>כתבו את BestName(Node&lt;Student&gt; first). השרשרת לא ריקה.</p>
 <pre class="csharp"><code>public static string BestName(Node&lt;Student&gt; first)
 {
-Student best = first.GetValue();
-Node&lt;Student&gt; p = first.GetNext();
-while (p != null)
-{
-if (p.GetValue().GetGrade() &gt; best.GetGrade())
-best = p.GetValue();
-p = p.GetNext();
-}
-return best.GetName();
+    Student best = first.GetValue();
+    Node&lt;Student&gt; p = first.GetNext();
+    while (p != null)
+    {
+        if (p.GetValue().GetGrade() &gt; best.GetGrade())
+            best = p.GetValue();
+        p = p.GetNext();
+    }
+    return best.GetName();
 }</code></pre>
 <p>בדוגמה מוחזר Avi. הסימן &gt; (ולא &gt;=) הוא שגורם להחזיר את הראשון
 מבין התלמידים עם הציון הגבוה.</p>
@@ -327,13 +327,13 @@ return best.GetName();
 מהקטן לגדול.</p>
 <pre class="csharp"><code>public static Node&lt;int&gt; InsertSorted(Node&lt;int&gt; first, int x)
 {
-if (first == null || x &lt; first.GetValue())
-return new Node&lt;int&gt;(x, first);
-Node&lt;int&gt; p = first;
-while (p.HasNext() &amp;&amp; p.GetNext().GetValue() &lt; x)
-p = p.GetNext();
-p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));
-return first;
+    if (first == null || x &lt; first.GetValue())
+        return new Node&lt;int&gt;(x, first);
+    Node&lt;int&gt; p = first;
+    while (p.HasNext() &amp;&amp; p.GetNext().GetValue() &lt; x)
+        p = p.GetNext();
+    p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));
+    return first;
 }</code></pre>
 <p>בדיקה על first → 2 → 5 → 9 → null:</p>
 <table>
@@ -372,19 +372,19 @@ return first;
 <p>כתבו את RemoveAllX(Node&lt;int&gt; first, int x).</p>
 <pre class="csharp"><code>public static Node&lt;int&gt; RemoveAllX(Node&lt;int&gt; first, int x)
 {
-while (first != null &amp;&amp; first.GetValue() == x)
-first = first.GetNext();
-if (first == null)
-return null;
-Node&lt;int&gt; prev = first;
-while (prev.HasNext())
-{
-if (prev.GetNext().GetValue() == x)
-prev.SetNext(prev.GetNext().GetNext());
-else
-prev = prev.GetNext();
-}
-return first;
+    while (first != null &amp;&amp; first.GetValue() == x)
+        first = first.GetNext();
+    if (first == null)
+        return null;
+    Node&lt;int&gt; prev = first;
+    while (prev.HasNext())
+    {
+        if (prev.GetNext().GetValue() == x)
+            prev.SetNext(prev.GetNext().GetNext());
+        else
+            prev = prev.GetNext();
+    }
+    return first;
 }</code></pre>
 <p>בדוגמה מתקבל first → 3 → 5 → null. הלולאה הראשונה מוחקת מופעים ברצף
 בראש. בלולאה השנייה, אחרי מחיקה prev לא מתקדם, ולכן גם מופעים ברצף באמצע
@@ -558,18 +558,18 @@ O(n).</p>
 grade). יש לשמור על התור.</p>
 <pre class="csharp"><code>public static int CountAbove(Queue&lt;Student&gt; q, int grade)
 {
-Queue&lt;Student&gt; tmp = new Queue&lt;Student&gt;();
-int count = 0;
-while (!q.IsEmpty())
-{
-Student s = q.Remove();
-if (s.GetGrade() &gt; grade)
-count++;
-tmp.Insert(s);
-}
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
-return count;
+    Queue&lt;Student&gt; tmp = new Queue&lt;Student&gt;();
+    int count = 0;
+    while (!q.IsEmpty())
+    {
+        Student s = q.Remove();
+        if (s.GetGrade() &gt; grade)
+            count++;
+        tmp.Insert(s);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return count;
 }</code></pre>
 <p><strong>ב.</strong> כתבו את Top(Queue&lt;Student&gt; q, int k). חובה
 להשתמש בסעיף א', יש לשמור על q, ואין להשתמש במבנה פרט לתור.</p>
@@ -579,30 +579,30 @@ return count;
 בתשובה.</p>
 <pre class="csharp"><code>public static int Size(Queue&lt;Student&gt; q)
 {
-Queue&lt;Student&gt; tmp = new Queue&lt;Student&gt;();
-int count = 0;
-while (!q.IsEmpty())
-{
-tmp.Insert(q.Remove());
-count++;
-}
-while (!tmp.IsEmpty())
-q.Insert(tmp.Remove());
-return count;
+    Queue&lt;Student&gt; tmp = new Queue&lt;Student&gt;();
+    int count = 0;
+    while (!q.IsEmpty())
+    {
+        tmp.Insert(q.Remove());
+        count++;
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return count;
 }
 
 public static Queue&lt;Student&gt; Top(Queue&lt;Student&gt; q, int k)
 {
-Queue&lt;Student&gt; res = new Queue&lt;Student&gt;();
-int n = Size(q);
-for (int i = 0; i &lt; n; i++)
-{
-Student s = q.Remove();
-q.Insert(s);
-if (CountAbove(q, s.GetGrade()) &lt; k)
-res.Insert(s);
-}
-return res;
+    Queue&lt;Student&gt; res = new Queue&lt;Student&gt;();
+    int n = Size(q);
+    for (int i = 0; i &lt; n; i++)
+    {
+        Student s = q.Remove();
+        q.Insert(s);
+        if (CountAbove(q, s.GetGrade()) &lt; k)
+            res.Insert(s);
+    }
+    return res;
 }</code></pre>
 <p>בדוגמה מוחזר QueueHead[Avi(95),Ron(90)], והתור נשאר
 QueueHead[Dana(80),Avi(95),Noa(70),Ron(90)]. עם k שווה 0 מוחזר תור

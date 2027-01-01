@@ -86,9 +86,9 @@
 <li><p>מה צריך להתקבל: [(A1,2), (D4,1), (B2,3)].</p></li>
 <li><p>תיקון: שומרים את התוצאה במשתנה וקוראים ל-Take פעם אחת:</p></li>
 </ul>
-<pre class="csharp"><code>1 int got = this.Take(o.GetCode(), o.GetQty());
-2 if (got &lt; o.GetQty())
-3 missing.Insert(new Order(o.GetCode(), o.GetQty() - got));</code></pre>
+<pre class="csharp"><code>1   int got = this.Take(o.GetCode(), o.GetQty());
+2   if (got &lt; o.GetQty())
+3       missing.Insert(new Order(o.GetCode(), o.GetQty() - got));</code></pre>
 <p>כלל: פעולה שמשנה את המבנה קוראים פעם אחת ושומרים את מה שהחזירה.</p>
 <p><strong>באג 3 – HasPath.</strong> הטעות בשורות 3–4. התנאי מתייחס
 ל-null כאילו הוא עלה. לצומת עם בן אחד יש גם "בן" null, ולכן מסלול שנעצר
@@ -119,31 +119,31 @@
 <h3 id="ב1.-removebelow">ב1. RemoveBelow</h3>
 <p>קודם מוחקים מהראש כל עוד צריך (אולי כמה חוליות ברצף), ואז עוברים עם
 prev. אחרי מחיקה לא מקדמים את prev, כי החוליה הבאה עוד לא נבדקה.</p>
-<pre class="csharp"><code>1 public int RemoveBelow(int min)
-2 {
-3 int removed = 0;
-4 while (this.items != null &amp;&amp; this.items.GetValue().GetAmount() &lt; min)
-5 {
-6 this.items = this.items.GetNext();
-7 removed++;
-8 }
-9 if (this.items == null)
-10 return removed;
-11 Node&lt;Item&gt; prev = this.items;
-12 Node&lt;Item&gt; p = this.items.GetNext();
-13 while (p != null)
-14 {
-15 if (p.GetValue().GetAmount() &lt; min)
-16 {
-17 prev.SetNext(p.GetNext());
-18 removed++;
-19 }
-20 else
-21 prev = p;
-22 p = p.GetNext();
-23 }
-24 return removed;
-25 }</code></pre>
+<pre class="csharp"><code>1   public int RemoveBelow(int min)
+2   {
+3       int removed = 0;
+4       while (this.items != null &amp;&amp; this.items.GetValue().GetAmount() &lt; min)
+5       {
+6           this.items = this.items.GetNext();
+7           removed++;
+8       }
+9       if (this.items == null)
+10          return removed;
+11      Node&lt;Item&gt; prev = this.items;
+12      Node&lt;Item&gt; p = this.items.GetNext();
+13      while (p != null)
+14      {
+15          if (p.GetValue().GetAmount() &lt; min)
+16          {
+17              prev.SetNext(p.GetNext());
+18              removed++;
+19          }
+20          else
+21              prev = p;
+22          p = p.GetNext();
+23      }
+24      return removed;
+25  }</code></pre>
 <p>בדיקה: על הדוגמה הפעולה מחזירה 4 והשרשרת היא items → (C7,10) →
 (F6,12) → null (שתי מחיקות ברצף בראש ושתיים ברצף באמצע). כשכל המוצרים
 קטנים מ-min, הלולאה בשורה 4 מרוקנת את השרשרת ושורה 10 מחזירה. על שרשרת
@@ -153,18 +153,18 @@ prev. אחרי מחיקה לא מקדמים את prev, כי החוליה הבא�
 אחרי מחיקה (מדלג על חוליה כשיש שתי מחיקות ברצף).</p>
 <h3 id="ב2.-maxorder">ב2. MaxOrder</h3>
 <p>מקבצים עם Merge, ואז מחפשים מקסימום בתור שהתקבל.</p>
-<pre class="csharp"><code>1 public static Order MaxOrder(Queue&lt;Order&gt; q)
-2 {
-3 Queue&lt;Order&gt; m = Merge(q);
-4 Order best = m.Remove();
-5 while (!m.IsEmpty())
-6 {
-7 Order o = m.Remove();
-8 if (o.GetQty() &gt; best.GetQty())
-9 best = o;
-10 }
-11 return best;
-12 }</code></pre>
+<pre class="csharp"><code>1   public static Order MaxOrder(Queue&lt;Order&gt; q)
+2   {
+3       Queue&lt;Order&gt; m = Merge(q);
+4       Order best = m.Remove();
+5       while (!m.IsEmpty())
+6       {
+7           Order o = m.Remove();
+8           if (o.GetQty() &gt; best.GetQty())
+9               best = o;
+10      }
+11      return best;
+12  }</code></pre>
 <p>בדיקה: Merge מחזירה [(A1,7), (D4,5), (B2,9)], והפעולה מחזירה (B2,9).
 בגלל ה-&gt; החזק בשורה 8, בתיקו נשאר הקוד שהופיע ראשון.</p>
 <p>סיבוכיות: O(m²). Merge היא O(m²) במקרה הגרוע, והחיפוש אחריה O(m).</p>
@@ -172,21 +172,21 @@ prev. אחרי מחיקה לא מקדמים את prev, כי החוליה הבא�
 מתחילים את best מהזמנה חדשה עם כמות 0 ולא מהראשון.</p>
 <h3 id="ב3.-countpaths">ב3. CountPaths</h3>
 <p>כמו HasPath, אבל סוכמים את התשובות של שני הבנים במקום ||.</p>
-<pre class="csharp"><code>1 public static int CountPaths(BinNode&lt;int&gt; t, int k)
-2 {
-3 if (!t.HasLeft() &amp;&amp; !t.HasRight())
-4 {
-5 if (t.GetValue() == k)
-6 return 1;
-7 return 0;
-8 }
-9 int c = 0;
-10 if (t.HasLeft())
-11 c += CountPaths(t.GetLeft(), k - t.GetValue());
-12 if (t.HasRight())
-13 c += CountPaths(t.GetRight(), k - t.GetValue());
-14 return c;
-15 }</code></pre>
+<pre class="csharp"><code>1   public static int CountPaths(BinNode&lt;int&gt; t, int k)
+2   {
+3       if (!t.HasLeft() &amp;&amp; !t.HasRight())
+4       {
+5           if (t.GetValue() == k)
+6               return 1;
+7           return 0;
+8       }
+9       int c = 0;
+10      if (t.HasLeft())
+11          c += CountPaths(t.GetLeft(), k - t.GetValue());
+12      if (t.HasRight())
+13          c += CountPaths(t.GetRight(), k - t.GetValue());
+14      return c;
+15  }</code></pre>
 <p>בדיקה: על העץ שבדף, סכומי המסלולים הם 9, 11, 8, 11. לכן עבור 11 מוחזר
 2, עבור 9 מוחזר 1, ועבור 10 מוחזר 0. על העץ מהמבחן עם k = 12 מוחזר 0, כי
 4 אינו עלה.</p>
@@ -323,15 +323,15 @@ prev. אחרי מחיקה לא מקדמים את prev, כי החוליה הבא�
 לשאול תלמיד ששינה את 2 למה השינוי לא מספיק.</p>
 <p><strong>2.</strong> שרשרת יורדת שבה כל ערך גדול מסכום כל מה
 שמתחתיו:</p>
-<pre class="csharp"><code> 16
-/
-8
-/
-4
-/
-2
-/
-1</code></pre>
+<pre class="csharp"><code>          16
+         /
+        8
+       /
+      4
+     /
+    2
+   /
+  1</code></pre>
 <p>בדיקה: 16 ומתחתיו 15, 8 ומתחתיו 7, 4 ומתחתיו 3, 2 ומתחתיו 1, ו-1 הוא
 עלה. כל עץ שמקיים את התנאי בכל צומת מתקבל. למשל גם שורש 10 עם שני בנים 3
 ו-7, ול-7 שני עלים 1 ו-2.</p>

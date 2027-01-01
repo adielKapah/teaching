@@ -4,44 +4,44 @@
 <body><main>
 <nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/queue/index.html">תור</a></nav>
 <p class="dl">⬇ <a href="lesson-05-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="תור-שיעור-5-הסבר">תור, שיעור 5 – הסבר</h1>
-<p>שם: ______________ כיתה: ________</p>
+<p>שם: ______________   כיתה: ________</p>
 <p>כשפעולה מקבלת <strong>שני תורים</strong> ועוברת על שניהם, קל להרוס את
 אחד מהם. לכן מתחילים בפעולה Copy שמחזירה העתק של התור ומשאירה את המקור
 כפי שהיה. עובדים על ההעתקים, וההעתקים מתרוקנים במקום המקור.</p>
-<pre class="csharp"><code>1 public static Queue&lt;int&gt; Copy(Queue&lt;int&gt; q)
-2 {
-3 Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
-4 Queue&lt;int&gt; res = new Queue&lt;int&gt;();
-5 while (!q.IsEmpty())
-6 tmp.Insert(q.Remove());
-7 while (!tmp.IsEmpty())
-8 {
-9 int v = tmp.Remove();
-10 q.Insert(v);
-11 res.Insert(v);
-12 }
-13 return res;
+<pre class="csharp"><code>1  public static Queue&lt;int&gt; Copy(Queue&lt;int&gt; q)
+2  {
+3      Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+4      Queue&lt;int&gt; res = new Queue&lt;int&gt;();
+5      while (!q.IsEmpty())
+6          tmp.Insert(q.Remove());
+7      while (!tmp.IsEmpty())
+8      {
+9          int v = tmp.Remove();
+10         q.Insert(v);
+11         res.Insert(v);
+12     }
+13     return res;
 14 }</code></pre>
 <p>בשורות 9–11 כל איבר חוזר ל־q וגם נכנס ל־res. כך שני התורים זהים
 בסוף.</p>
 <h2 id="מיזוג-שני-תורים-ממוינים">מיזוג שני תורים ממוינים</h2>
-<pre class="csharp"><code>1 public static Queue&lt;int&gt; Merge(Queue&lt;int&gt; q1, Queue&lt;int&gt; q2)
-2 {
-3 Queue&lt;int&gt; c1 = Copy(q1);
-4 Queue&lt;int&gt; c2 = Copy(q2);
-5 Queue&lt;int&gt; res = new Queue&lt;int&gt;();
-6 while (!c1.IsEmpty() &amp;&amp; !c2.IsEmpty())
-7 {
-8 if (c1.Head() &lt;= c2.Head())
-9 res.Insert(c1.Remove());
-10 else
-11 res.Insert(c2.Remove());
-12 }
-13 while (!c1.IsEmpty())
-14 res.Insert(c1.Remove());
-15 while (!c2.IsEmpty())
-16 res.Insert(c2.Remove());
-17 return res;
+<pre class="csharp"><code>1  public static Queue&lt;int&gt; Merge(Queue&lt;int&gt; q1, Queue&lt;int&gt; q2)
+2  {
+3      Queue&lt;int&gt; c1 = Copy(q1);
+4      Queue&lt;int&gt; c2 = Copy(q2);
+5      Queue&lt;int&gt; res = new Queue&lt;int&gt;();
+6      while (!c1.IsEmpty() &amp;&amp; !c2.IsEmpty())
+7      {
+8          if (c1.Head() &lt;= c2.Head())
+9              res.Insert(c1.Remove());
+10         else
+11             res.Insert(c2.Remove());
+12     }
+13     while (!c1.IsEmpty())
+14         res.Insert(c1.Remove());
+15     while (!c2.IsEmpty())
+16         res.Insert(c2.Remove());
+17     return res;
 18 }</code></pre>
 <p>על התורים ‎2, 5, 9 ו־‎3, 4, 10 (ממוינים מהקטן לגדול, הראש משמאל) מתקבל
 ‎2, 3, 4, 5, 9, 10, ושני התורים המקוריים נשארים כפי שהיו.</p>

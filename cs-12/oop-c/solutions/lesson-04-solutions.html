@@ -52,19 +52,19 @@ Student(Student other).</p>
 <p>ב. name – פרמטר (ב-st3 העתקה). grade – פרמטר ב-st2, קבוע 60 ב-st1,
 העתקה ב-st3. year – קבוע 12 (ב-st3 אפשר גם להעתיק).</p>
 <p>ג.</p>
-<pre class="csharp"><code> 1 public Student(string name) : this(name, 60) { }
-2 public Student(string name, int grade)
-3 {
-4 this.name = name;
-5 this.grade = grade;
-6 this.year = 12;
-7 }
-8 public Student(Student other)
-9 {
-10 this.name = other.name;
-11 this.grade = other.grade;
-12 this.year = other.year;
-13 }</code></pre>
+<pre class="csharp"><code> 1  public Student(string name) : this(name, 60) { }
+2  public Student(string name, int grade)
+3  {
+4      this.name = name;
+5      this.grade = grade;
+6      this.year = 12;
+7  }
+8  public Student(Student other)
+9  {
+10      this.name = other.name;
+11      this.grade = other.grade;
+12      this.year = other.year;
+13  }</code></pre>
 <p>שורה 1: בלי גוף משלו – כל העבודה נעשית בשורות 2–7. שורות 10–12: מותר
 לגשת ל-other.name כי זו אותה מחלקה.</p>
 <p>ד. לא. בשורה 3 רץ new, ולכן נוצר עצם שלישי עם אותם ערכים. st2 == st3
@@ -75,33 +75,33 @@ Student(Student other).</p>
 עצמה, ו-size שלה גדול ב-1. זה לא עותק (בעותק inner היה מפנה ל-b1 ו-size
 היה 5).</p>
 <p>ב.</p>
-<pre class="csharp"><code> 1 public Box(int size, string color)
-2 {
-3 this.size = size;
-4 this.color = color;
-5 }
-6 public Box(int size) : this(size, &quot;white&quot;) { }</code></pre>
+<pre class="csharp"><code> 1  public Box(int size, string color)
+2  {
+3      this.size = size;
+4      this.color = color;
+5  }
+6  public Box(int size) : this(size, &quot;white&quot;) { }</code></pre>
 <p>ג.</p>
-<pre class="csharp"><code> 1 public GiftBox(Box inner, int ribbons) : base(inner.GetSize() + 1, &quot;gold&quot;)
-2 {
-3 this.inner = inner;
-4 this.ribbons = ribbons;
-5 }
-6 public GiftBox(GiftBox other) : base(other.GetSize() + 1, &quot;gold&quot;)
-7 {
-8 this.inner = other;
-9 this.ribbons = other.ribbons;
-10 }</code></pre>
+<pre class="csharp"><code> 1  public GiftBox(Box inner, int ribbons) : base(inner.GetSize() + 1, &quot;gold&quot;)
+2  {
+3      this.inner = inner;
+4      this.ribbons = ribbons;
+5  }
+6  public GiftBox(GiftBox other) : base(other.GetSize() + 1, &quot;gold&quot;)
+7  {
+8      this.inner = other;
+9      this.ribbons = other.ribbons;
+10  }</code></pre>
 <p>שורות 1 ו-6: size ו-color פרטיות ב-Box, לכן רק דרך base. הערך size
 נמצא בבדיקה: 4 + 1 = 5 ו-5 + 1 = 6. "gold" לא מופיע בקוד, לכן קבוע. שורה
 9: מותר other.ribbons כי זו אותה מחלקה. (הרצנו וקיבלנו בדיוק את
 הטבלה.)</p>
 <p>ד. אפשרות שנייה לבנאי של שורה 16:</p>
-<pre class="csharp"><code>1 public GiftBox(Box b) : base(b.GetSize() + 1, &quot;gold&quot;)
-2 {
-3 this.inner = b;
-4 this.ribbons = 2;
-5 }</code></pre>
+<pre class="csharp"><code>1  public GiftBox(Box b) : base(b.GetSize() + 1, &quot;gold&quot;)
+2  {
+3      this.inner = b;
+4      this.ribbons = 2;
+5  }</code></pre>
 <p>ההבדל: בגרסה הראשונה ribbons מועתק מהקופסה שבפנים, והבנאי מקבל רק
 GiftBox. בגרסה השנייה ribbons תמיד 2, והבנאי מקבל כל Box. שורה מכריעה,
 למשל: GiftBox g3 = new GiftBox(new GiftBox(b2, 7));. בגרסה הראשונה
@@ -179,26 +179,26 @@ A(4) מדפיס A0 A4. (הרצנו.)</p>
 ובסעיף ג' היו יחד, גם שורה 8 הייתה נכשלת.</p>
 <h2 id="רמה-ג-שאלה-5-אב-ובן">רמה ג' – שאלה 5: אב ובן</h2>
 <p><strong>א.</strong> (5 נק')</p>
-<pre class="csharp"><code>1 public Father(string name)
-2 {
-3 count++;
-4 this.id = count;
-5 this.name = name;
-6 }</code></pre>
+<pre class="csharp"><code>1  public Father(string name)
+2  {
+3      count++;
+4      this.id = count;
+5      this.name = name;
+6  }</code></pre>
 <p>ניקוד: חתימה עם פרמטר אחד – 1. קידום count לפני ההשמה (כדי ש-f1 יקבל
 1) – 2. id מ-count – 1. name – 1. טעות נפוצה: id = count; count++; נותן
 מספור מ-0 (מורידים 2).</p>
 <p><strong>ב.</strong> (8 נק')</p>
-<pre class="csharp"><code> 1 public Son(string name, Father dad, int age) : base(name)
-2 {
-3 this.dad = dad;
-4 this.age = age;
-5 }
-6 public Son(Son other) : base(other.GetName())
-7 {
-8 this.dad = other.dad;
-9 this.age = other.age;
-10 }</code></pre>
+<pre class="csharp"><code> 1  public Son(string name, Father dad, int age) : base(name)
+2  {
+3      this.dad = dad;
+4      this.age = age;
+5  }
+6  public Son(Son other) : base(other.GetName())
+7  {
+8      this.dad = other.dad;
+9      this.age = other.age;
+10  }</code></pre>
 <p>ממה רואים בתרשים: s2 קיבל id חדש (4), לכן הבנאי המעתיק עובר דרך הבנאי
 של Father שמקדם את count. ה-dad של s2 מפנה לאותו f1, לכן העתקה רדודה
 (שורה 8). בשורה 20 מועבר s1 כ-dad: זה תקין, כי Son הוא Father.</p>
@@ -244,12 +244,12 @@ A(4) מדפיס A0 A4. (הרצנו.)</p>
 </table>
 <p>ניקוד: 1.5 לכל שורה. (הרצנו.)</p>
 <p><strong>ד.</strong> (6 נק')</p>
-<pre class="csharp"><code>1 public string Line()
-2 {
-3 if (dad is Son)
-4 return GetName() + &quot; &quot; + ((Son)dad).Line();
-5 return GetName() + &quot; &quot; + dad.GetName();
-6 }</code></pre>
+<pre class="csharp"><code>1  public string Line()
+2  {
+3      if (dad is Son)
+4          return GetName() + &quot; &quot; + ((Son)dad).Line();
+5      return GetName() + &quot; &quot; + dad.GetName();
+6  }</code></pre>
 <p>בדיקה: s3.Line() מחזירה "Eli " + s1.Line() = "Eli Dan Avi". s1.Line()
 מחזירה "Dan Avi". בשורה 4 חובה להסב ל-Son, כי ב-Father אין Line.</p>
 <p>סיבוכיות: O(k), כאשר k הוא מספר הדורות בשרשרת. יש קריאה רקורסיבית אחת

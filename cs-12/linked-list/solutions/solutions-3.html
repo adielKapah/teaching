@@ -70,26 +70,26 @@ p.SetNext(n);</code></pre>
 <p><strong>פתרון:</strong></p>
 <pre class="csharp"><code>public static int Count(Node&lt;int&gt; lst)
 {
-int count = 0;
-Node&lt;int&gt; p = lst;
-while (p != null)
-{
-count++;
-p = p.GetNext();
-}
-return count;
+    int count = 0;
+    Node&lt;int&gt; p = lst;
+    while (p != null)
+    {
+        count++;
+        p = p.GetNext();
+    }
+    return count;
 }
 
 public static int Sum(Node&lt;int&gt; lst)
 {
-int sum = 0;
-Node&lt;int&gt; p = lst;
-while (p != null)
-{
-sum += p.GetValue();
-p = p.GetNext();
-}
-return sum;
+    int sum = 0;
+    Node&lt;int&gt; p = lst;
+    while (p != null)
+    {
+        sum += p.GetValue();
+        p = p.GetNext();
+    }
+    return sum;
 }</code></pre>
 <p>סיבוכיות O(n) לכל אחת. מתקדמים עם p ולא עם lst – כך הראש לא הולך
 לאיבוד.</p>
@@ -97,29 +97,29 @@ return sum;
 <p><strong>פתרון:</strong></p>
 <pre class="csharp"><code>public static bool IsExist(Node&lt;int&gt; lst, int x)
 {
-Node&lt;int&gt; p = lst;
-while (p != null)
-{
-if (p.GetValue() == x)
-return true;
-p = p.GetNext();
-}
-return false;
+    Node&lt;int&gt; p = lst;
+    while (p != null)
+    {
+        if (p.GetValue() == x)
+            return true;
+        p = p.GetNext();
+    }
+    return false;
 }</code></pre>
 <p>סיבוכיות O(n) במקרה הגרוע.</p>
 <p><strong>שאלה 4 – Max (השרשרת אינה ריקה).</strong></p>
 <p><strong>פתרון:</strong></p>
 <pre class="csharp"><code>public static int Max(Node&lt;int&gt; lst)
 {
-int max = lst.GetValue();
-Node&lt;int&gt; p = lst.GetNext();
-while (p != null)
-{
-if (p.GetValue() &gt; max)
-max = p.GetValue();
-p = p.GetNext();
-}
-return max;
+    int max = lst.GetValue();
+    Node&lt;int&gt; p = lst.GetNext();
+    while (p != null)
+    {
+        if (p.GetValue() &gt; max)
+            max = p.GetValue();
+        p = p.GetNext();
+    }
+    return max;
 }</code></pre>
 <p>מאתחלים את max בערך הראשון ולא ב־0 – אחרת שרשרת של מספרים שליליים
 תחזיר תשובה שגויה. סיבוכיות O(n).</p>
@@ -129,19 +129,19 @@ return max;
 <p><strong>פתרון (חוליית דמה + מצביע זנב):</strong></p>
 <pre class="csharp"><code>public static Node&lt;int&gt; CopyEven(Node&lt;int&gt; lst)
 {
-Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
-Node&lt;int&gt; tail = dummy;
-Node&lt;int&gt; p = lst;
-while (p != null)
-{
-if (p.GetValue() % 2 == 0)
-{
-tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
-tail = tail.GetNext();
-}
-p = p.GetNext();
-}
-return dummy.GetNext();
+    Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+    Node&lt;int&gt; tail = dummy;
+    Node&lt;int&gt; p = lst;
+    while (p != null)
+    {
+        if (p.GetValue() % 2 == 0)
+        {
+            tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+            tail = tail.GetNext();
+        }
+        p = p.GetNext();
+    }
+    return dummy.GetNext();
 }</code></pre>
 <p>חוליית הדמה חוסכת את המקרה המיוחד של "השרשרת החדשה עדיין ריקה".
 מחזירים dummy.GetNext() – הדמה עצמה לא חלק מהתוצאה. סיבוכיות O(n).
@@ -152,18 +152,18 @@ return dummy.GetNext();
 <p><strong>פתרון:</strong></p>
 <pre class="csharp"><code>public static Node&lt;int&gt; AddSorted(Node&lt;int&gt; lst, int x)
 {
-Node&lt;int&gt; node = new Node&lt;int&gt;(x);
-if (lst == null || x &lt;= lst.GetValue())
-{
-node.SetNext(lst);
-return node;
-}
-Node&lt;int&gt; p = lst;
-while (p.HasNext() &amp;&amp; p.GetNext().GetValue() &lt; x)
-p = p.GetNext();
-node.SetNext(p.GetNext());
-p.SetNext(node);
-return lst;
+    Node&lt;int&gt; node = new Node&lt;int&gt;(x);
+    if (lst == null || x &lt;= lst.GetValue())
+    {
+        node.SetNext(lst);
+        return node;
+    }
+    Node&lt;int&gt; p = lst;
+    while (p.HasNext() &amp;&amp; p.GetNext().GetValue() &lt; x)
+        p = p.GetNext();
+    node.SetNext(p.GetNext());
+    p.SetNext(node);
+    return lst;
 }</code></pre>
 <p><strong>למה מחזירים את הראש:</strong> אם x קטן מכל הערכים (או שהשרשרת
 ריקה), החוליה החדשה הופכת לראש. הפעולה לא יכולה לשנות את המשתנה lst של
@@ -175,19 +175,19 @@ AddSorted(lst, x);. עוצרים על החוליה <strong>שלפני</strong> �
 <p><strong>פתרון:</strong></p>
 <pre class="csharp"><code>public static Node&lt;int&gt; RemoveAll(Node&lt;int&gt; lst, int x)
 {
-while (lst != null &amp;&amp; lst.GetValue() == x)
-lst = lst.GetNext();
-if (lst == null)
-return null;
-Node&lt;int&gt; prev = lst;
-while (prev.HasNext())
-{
-if (prev.GetNext().GetValue() == x)
-prev.SetNext(prev.GetNext().GetNext());
-else
-prev = prev.GetNext();
-}
-return lst;
+    while (lst != null &amp;&amp; lst.GetValue() == x)
+        lst = lst.GetNext();
+    if (lst == null)
+        return null;
+    Node&lt;int&gt; prev = lst;
+    while (prev.HasNext())
+    {
+        if (prev.GetNext().GetValue() == x)
+            prev.SetNext(prev.GetNext().GetNext());
+        else
+            prev = prev.GetNext();
+    }
+    return lst;
 }</code></pre>
 <p>שלב 1 מוחק מופעים בראש (אולי כמה ברצף). שלב 2: <strong>אחרי מחיקה לא
 מתקדמים</strong> – בודקים שוב את החוליה החדשה שאחרי prev. כך מופעים ברצף
@@ -272,26 +272,26 @@ O(n).</p>
 והחזרת מספר הנמחקים.</strong></p>
 <pre class="csharp"><code>public int RemoveAbove(int limit)
 {
-int count = 0;
-while (lst != null &amp;&amp; lst.GetValue().GetPrice() &gt; limit)
-{
-lst = lst.GetNext();
-count++;
-}
-if (lst == null)
-return count;
-Node&lt;Product&gt; prev = lst;
-while (prev.HasNext())
-{
-if (prev.GetNext().GetValue().GetPrice() &gt; limit)
-{
-prev.SetNext(prev.GetNext().GetNext());
-count++;
-}
-else
-prev = prev.GetNext();
-}
-return count;
+    int count = 0;
+    while (lst != null &amp;&amp; lst.GetValue().GetPrice() &gt; limit)
+    {
+        lst = lst.GetNext();
+        count++;
+    }
+    if (lst == null)
+        return count;
+    Node&lt;Product&gt; prev = lst;
+    while (prev.HasNext())
+    {
+        if (prev.GetNext().GetValue().GetPrice() &gt; limit)
+        {
+            prev.SetNext(prev.GetNext().GetNext());
+            count++;
+        }
+        else
+            prev = prev.GetNext();
+    }
+    return count;
 }</code></pre>
 <p>זו פעולה <strong>פנימית</strong>, ולכן היא מעדכנת ישירות את התכונה
 lst ולא צריכה להחזיר ראש. סיבוכיות O(n).</p>
@@ -301,30 +301,30 @@ lst ולא צריכה להחזיר ראש. סיבוכיות O(n).</p>
 שלפניה), מוחקים אותה ומוסיפים את מחירה לסכום.</p>
 <pre class="csharp"><code>public int RemoveTopK(int k)
 {
-int sum = 0;
-for (int i = 0; i &lt; k; i++)
-{
-Node&lt;Product&gt; maxNode = lst;
-Node&lt;Product&gt; maxPrev = null;
-Node&lt;Product&gt; prev = lst;
-Node&lt;Product&gt; p = lst.GetNext();
-while (p != null)
-{
-if (p.GetValue().GetPrice() &gt; maxNode.GetValue().GetPrice())
-{
-maxNode = p;
-maxPrev = prev;
-}
-prev = p;
-p = p.GetNext();
-}
-sum += maxNode.GetValue().GetPrice();
-if (maxPrev == null)
-lst = lst.GetNext();
-else
-maxPrev.SetNext(maxNode.GetNext());
-}
-return sum;
+    int sum = 0;
+    for (int i = 0; i &lt; k; i++)
+    {
+        Node&lt;Product&gt; maxNode = lst;
+        Node&lt;Product&gt; maxPrev = null;
+        Node&lt;Product&gt; prev = lst;
+        Node&lt;Product&gt; p = lst.GetNext();
+        while (p != null)
+        {
+            if (p.GetValue().GetPrice() &gt; maxNode.GetValue().GetPrice())
+            {
+                maxNode = p;
+                maxPrev = prev;
+            }
+            prev = p;
+            p = p.GetNext();
+        }
+        sum += maxNode.GetValue().GetPrice();
+        if (maxPrev == null)
+            lst = lst.GetNext();
+        else
+            maxPrev.SetNext(maxNode.GetNext());
+    }
+    return sum;
 }</code></pre>
 <p>maxPrev == null פירושו שהיקר ביותר נמצא בראש – מקרה מיוחד.
 <strong>סיבוכיות O(k·n):</strong> k סיבובים, ובכל אחד מעבר על השרשרת.
@@ -333,27 +333,27 @@ return sum;
 בשרשרות, ספרת האחדות בראש.</p>
 <pre class="csharp"><code>public static Node&lt;int&gt; SumLists(Node&lt;int&gt; a, Node&lt;int&gt; b)
 {
-Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
-Node&lt;int&gt; tail = dummy;
-int carry = 0;
-while (a != null || b != null || carry != 0)
-{
-int s = carry;
-if (a != null)
-{
-s += a.GetValue();
-a = a.GetNext();
-}
-if (b != null)
-{
-s += b.GetValue();
-b = b.GetNext();
-}
-tail.SetNext(new Node&lt;int&gt;(s % 10));
-tail = tail.GetNext();
-carry = s / 10;
-}
-return dummy.GetNext();
+    Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+    Node&lt;int&gt; tail = dummy;
+    int carry = 0;
+    while (a != null || b != null || carry != 0)
+    {
+        int s = carry;
+        if (a != null)
+        {
+            s += a.GetValue();
+            a = a.GetNext();
+        }
+        if (b != null)
+        {
+            s += b.GetValue();
+            b = b.GetNext();
+        }
+        tail.SetNext(new Node&lt;int&gt;(s % 10));
+        tail = tail.GetNext();
+        carry = s / 10;
+    }
+    return dummy.GetNext();
 }</code></pre>
 <p>בדוגמה: 9+3 = 12 ← ספרה 2, נשא 1; ‏4+7+1 = 12 ← ספרה 2, נשא 1; ‏1+1 = 2
 ← ספרה 2. מתקבל 2 → 2 → 2. התנאי carry != 0 בלולאה מטפל בנשא אחרון (למשל
@@ -363,22 +363,22 @@ return dummy.GetNext();
 val.</p>
 <pre class="csharp"><code>public static int CountSegments(Node&lt;int&gt; lst, int val)
 {
-int count = 0;
-Node&lt;int&gt; start = lst;
-while (start != null)
-{
-int sum = 0;
-Node&lt;int&gt; p = start;
-while (p != null)
-{
-sum += p.GetValue();
-if (sum == val)
-count++;
-p = p.GetNext();
-}
-start = start.GetNext();
-}
-return count;
+    int count = 0;
+    Node&lt;int&gt; start = lst;
+    while (start != null)
+    {
+        int sum = 0;
+        Node&lt;int&gt; p = start;
+        while (p != null)
+        {
+            sum += p.GetValue();
+            if (sum == val)
+                count++;
+            p = p.GetNext();
+        }
+        start = start.GetNext();
+    }
+    return count;
 }</code></pre>
 <p>לולאה חיצונית על נקודת ההתחלה, ולולאה פנימית שמאריכה את הרצף ובודקת
 את הסכום בכל צעד. לא עוצרים כשמגיעים ל־val, כי יש מספרים שליליים והסכום

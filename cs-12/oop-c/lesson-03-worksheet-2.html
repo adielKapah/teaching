@@ -8,48 +8,48 @@
 <h2 id="רמה-א-מה-מתקמפל-ומעקב">רמה א' – מה מתקמפל ומעקב</h2>
 <h3 id="שאלה-1">שאלה 1</h3>
 <p>נתונות המחלקות:</p>
-<pre class="csharp"><code> 1 public interface IShippable { int Weight(); }
-2 public abstract class Item
-3 {
-4 protected string name;
-5 protected int price;
-6 public Item(string name, int price) { this.name = name; this.price = price; }
-7 public string GetName() { return name; }
-8 }
-9 public class Book : Item, IShippable
-10 {
-11 private int pages;
-12 public Book(string name, int price, int pages) : base(name, price) { this.pages = pages; }
-13 public int Weight() { return pages * 2; }
-14 }
-15 public class Laptop : Item, IShippable
-16 {
-17 private int grams;
-18 public Laptop(string name, int price, int grams) : base(name, price) { this.grams = grams; }
-19 public int Weight() { return grams; }
-20 }
-21 public class GiftCard : Item
-22 {
-23 public GiftCard(int price) : base(&quot;GiftCard&quot;, price) { }
-24 }
-25 public class Letter : IShippable
-26 {
-27 public int Weight() { return 20; }
-28 }</code></pre>
+<pre class="csharp"><code> 1  public interface IShippable { int Weight(); }
+2  public abstract class Item
+3  {
+4      protected string name;
+5      protected int price;
+6      public Item(string name, int price) { this.name = name; this.price = price; }
+7      public string GetName() { return name; }
+8  }
+9  public class Book : Item, IShippable
+10  {
+11      private int pages;
+12      public Book(string name, int price, int pages) : base(name, price) { this.pages = pages; }
+13      public int Weight() { return pages * 2; }
+14  }
+15  public class Laptop : Item, IShippable
+16  {
+17      private int grams;
+18      public Laptop(string name, int price, int grams) : base(name, price) { this.grams = grams; }
+19      public int Weight() { return grams; }
+20  }
+21  public class GiftCard : Item
+22  {
+23      public GiftCard(int price) : base(&quot;GiftCard&quot;, price) { }
+24  }
+25  public class Letter : IShippable
+26  {
+27      public int Weight() { return 20; }
+28  }</code></pre>
 <p>בתוך Main נכתבו שתי השורות הבאות:</p>
-<pre class="csharp"><code>29 IShippable a = new Laptop(&quot;HP&quot;, 2500, 1500);
-30 Item b = new Book(&quot;Java&quot;, 80, 250);</code></pre>
+<pre class="csharp"><code>29  IShippable a = new Laptop(&quot;HP&quot;, 2500, 1500);
+30  Item b = new Book(&quot;Java&quot;, 80, 250);</code></pre>
 <p>אחריהן נבדקת כל אחת מהשורות 31–40 לבד:</p>
-<pre class="csharp"><code>31 int w1 = a.Weight();
-32 int w2 = b.Weight();
-33 string s = a.GetName();
-34 IShippable c = b;
-35 IShippable d = (IShippable)b;
-36 Letter e = (Letter)a;
-37 Item f = new Letter();
-38 IShippable[] arr = new IShippable[3];
-39 GiftCard g = (GiftCard)b;
-40 IShippable h = new GiftCard(100);</code></pre>
+<pre class="csharp"><code>31  int w1 = a.Weight();
+32  int w2 = b.Weight();
+33  string s = a.GetName();
+34  IShippable c = b;
+35  IShippable d = (IShippable)b;
+36  Letter e = (Letter)a;
+37  Item f = new Letter();
+38  IShippable[] arr = new IShippable[3];
+39  GiftCard g = (GiftCard)b;
+40  IShippable h = new GiftCard(100);</code></pre>
 <p>א. לכל שורה כתבו: תקינה, שגיאת הידור או שגיאת ריצה, ונמקו במשפט.</p>
 <table>
 <colgroup>
@@ -125,27 +125,27 @@
 הסבירו.</p>
 <h3 id="שאלה-2-מעקב">שאלה 2 – מעקב</h3>
 <p>למחלקות משאלה 1 מוסיפים ממשק ומחלקה:</p>
-<pre class="csharp"><code> 1 public interface IFragile { int ExtraFee(); }
-2 public class Glass : Item, IShippable, IFragile
-3 {
-4 public Glass(string name, int price) : base(name, price) { }
-5 public int Weight() { return 500; }
-6 public int ExtraFee() { return 15; }
-7 }</code></pre>
-<pre class="csharp"><code> 8 Item[] items = { new Book(&quot;C#&quot;, 90, 300), new GiftCard(100),
-9 new Glass(&quot;Cup&quot;, 40), new Laptop(&quot;Dell&quot;, 3000, 1800) };
-10 int w = 0, fee = 0, cnt = 0;
-11 for (int i = 0; i &lt; items.Length; i++)
-12 {
-13 if (items[i] is IShippable)
-14 {
-15 w += ((IShippable)items[i]).Weight();
-16 cnt++;
-17 }
-18 if (items[i] is IFragile)
-19 fee += ((IFragile)items[i]).ExtraFee();
-20 }
-21 Console.WriteLine(cnt + &quot; &quot; + w + &quot; &quot; + fee);</code></pre>
+<pre class="csharp"><code> 1  public interface IFragile { int ExtraFee(); }
+2  public class Glass : Item, IShippable, IFragile
+3  {
+4      public Glass(string name, int price) : base(name, price) { }
+5      public int Weight() { return 500; }
+6      public int ExtraFee() { return 15; }
+7  }</code></pre>
+<pre class="csharp"><code> 8  Item[] items = { new Book(&quot;C#&quot;, 90, 300), new GiftCard(100),
+9                   new Glass(&quot;Cup&quot;, 40), new Laptop(&quot;Dell&quot;, 3000, 1800) };
+10  int w = 0, fee = 0, cnt = 0;
+11  for (int i = 0; i &lt; items.Length; i++)
+12  {
+13      if (items[i] is IShippable)
+14      {
+15          w += ((IShippable)items[i]).Weight();
+16          cnt++;
+17      }
+18      if (items[i] is IFragile)
+19          fee += ((IFragile)items[i]).ExtraFee();
+20  }
+21  Console.WriteLine(cnt + &quot; &quot; + w + &quot; &quot; + fee);</code></pre>
 <p>א. עקבו אחרי הלולאה בטבלה:</p>
 <table>
 <colgroup>
@@ -244,22 +244,22 @@ count (מספר הפריטים בפועל). כתבו בה:</p>
 התיבה, ממוצע התלמיד.</p></li>
 </ol>
 <p>ב. מצאו את כל השגיאות בקוד, ונמקו כל אחת:</p>
-<pre class="csharp"><code> 1 public interface ICounter
-2 {
-3 private int count;
-4 public ICounter() { count = 0; }
-5 void Add();
-6 }
-7 public class Clicker : ICounter
-8 {
-9 private int n;
-10 public override void Add() { n++; }
-11 }
-12 public class Tally : ICounter
-13 {
-14 private int n;
-15 void Add() { n++; }
-16 }</code></pre>
+<pre class="csharp"><code> 1  public interface ICounter
+2  {
+3      private int count;
+4      public ICounter() { count = 0; }
+5      void Add();
+6  }
+7  public class Clicker : ICounter
+8  {
+9      private int n;
+10      public override void Add() { n++; }
+11  }
+12  public class Tally : ICounter
+13  {
+14      private int n;
+15      void Add() { n++; }
+16  }</code></pre>
 <h2 id="רמה-ג-שאלת-בגרות">רמה ג' – שאלת בגרות</h2>
 <h3 id="שאלה-5-חנות-מקוונת-25-נק">שאלה 5 – חנות מקוונת (25 נק')</h3>
 <p>בחנות מקוונת נמכרים מוצרים. לכל מוצר יש שם ומחיר (מספר שלם). סוגי

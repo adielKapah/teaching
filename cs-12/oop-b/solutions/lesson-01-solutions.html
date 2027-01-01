@@ -111,42 +111,42 @@
 <p>א. מודפס שם המחלקה: Point. ב-Visual Studio, כשהמחלקה בתוך namespace,
 מודפס גם שמו, למשל CS12.Point.</p>
 <p>ב.</p>
-<pre class="csharp"><code> 1 public class Point
-2 {
-3 private int x;
-4 private int y;
-5 public Point(int x, int y) { this.x = x; this.y = y; }
-6 public override string ToString()
-7 {
-8 return &quot;(&quot; + x + &quot;,&quot; + y + &quot;)&quot;;
-9 }
-10 }</code></pre>
+<pre class="csharp"><code> 1  public class Point
+2  {
+3      private int x;
+4      private int y;
+5      public Point(int x, int y) { this.x = x; this.y = y; }
+6      public override string ToString()
+7      {
+8          return &quot;(&quot; + x + &quot;,&quot; + y + &quot;)&quot;;
+9      }
+10  }</code></pre>
 <p>טעות נפוצה: לכתוב בתוך ToString את הפקודה Console.WriteLine. הפעולה
 צריכה להחזיר מחרוזת, לא להדפיס.</p>
 <h2 id="רמה-ב">רמה ב'</h2>
 <h3 id="שאלה-4-עובדים-ומנהלים">שאלה 4 – עובדים ומנהלים</h3>
-<pre class="csharp"><code> 1 public class Employee
-2 {
-3 protected string name;
-4 protected double salary;
-5 public Employee(string name, double salary)
-6 {
-7 this.name = name;
-8 this.salary = salary;
-9 }
-10 public virtual double Bonus() { return salary * 0.05; }
-11 public override string ToString() { return name + &quot;, salary &quot; + salary; }
-12 }
-13 public class Manager : Employee
-14 {
-15 private int team;
-16 public Manager(string name, double salary, int team) : base(name, salary)
-17 {
-18 this.team = team;
-19 }
-20 public override double Bonus() { return base.Bonus() + 100 * team; }
-21 public override string ToString() { return base.ToString() + &quot;, team &quot; + team; }
-22 }</code></pre>
+<pre class="csharp"><code> 1  public class Employee
+2  {
+3      protected string name;
+4      protected double salary;
+5      public Employee(string name, double salary)
+6      {
+7          this.name = name;
+8          this.salary = salary;
+9      }
+10      public virtual double Bonus() { return salary * 0.05; }
+11      public override string ToString() { return name + &quot;, salary &quot; + salary; }
+12  }
+13  public class Manager : Employee
+14  {
+15      private int team;
+16      public Manager(string name, double salary, int team) : base(name, salary)
+17      {
+18          this.team = team;
+19      }
+20      public override double Bonus() { return base.Bonus() + 100 * team; }
+21      public override string ToString() { return base.ToString() + &quot;, team &quot; + team; }
+22  }</code></pre>
 <p>בדוגמה (הרצנו): 500 ו-1000, והשורות Dana, salary 10000 ו-Ron, salary
 12000, team 4.</p>
 <p>ניקוד (10 נק'): Employee עם תכונות protected ובנאי – 2. Bonus עם
@@ -159,10 +159,10 @@ base.Bonus(); לשכוח virtual ב-Employee.</p>
 <p>א. בשורה 5 חסר override. הפעולה החדשה לא דורסת את ToString של object,
 והמהדר נותן רק אזהרה (CS0114). WriteLine קוראת לגרסה שדורסת את זו של
 object, ולכן מגיעה לגרסה של object ומדפיסה את שם המחלקה. התיקון:</p>
-<pre class="csharp"><code>5 public override string ToString() { return &quot;Song: &quot; + title; }</code></pre>
+<pre class="csharp"><code>5      public override string ToString() { return &quot;Song: &quot; + title; }</code></pre>
 <p>ב. בשורה 4 הפעולה ToString קוראת לעצמה בלי סוף, עד שהזיכרון של
 הקריאות נגמר (StackOverflowException). צריך לקרוא לגרסה של האב:</p>
-<pre class="csharp"><code>4 public override string ToString() { return base.ToString() + &quot; (remix)&quot;; }</code></pre>
+<pre class="csharp"><code>4      public override string ToString() { return base.ToString() + &quot; (remix)&quot;; }</code></pre>
 <p>אחרי התיקון מודפס Song: Hello (remix) (הרצנו).</p>
 <h2 id="רמה-ג">רמה ג'</h2>
 <h3 id="שאלה-6-מעקב-בשלוש-רמות">שאלה 6 – מעקב בשלוש רמות</h3>
@@ -223,53 +223,53 @@ object, ולכן מגיעה לגרסה של object ומדפיסה את שם המ
 <p>ניקוד: כל ירושה – 1. אין מחלקה מיותרת ואין חיבור בין שני הבנים –
 1.</p>
 <p>ב. (6 נק')</p>
-<pre class="csharp"><code> 1 public class Ticket
-2 {
-3 protected int row;
-4 protected int seat;
-5 protected double basePrice;
-6 public Ticket(int row, int seat, double basePrice)
-7 {
-8 this.row = row;
-9 this.seat = seat;
-10 this.basePrice = basePrice;
-11 }
-12 public virtual double Price() { return basePrice; }
-13 public override string ToString() { return &quot;Row &quot; + row + &quot; Seat &quot; + seat; }
-14 }</code></pre>
+<pre class="csharp"><code> 1  public class Ticket
+2  {
+3      protected int row;
+4      protected int seat;
+5      protected double basePrice;
+6      public Ticket(int row, int seat, double basePrice)
+7      {
+8          this.row = row;
+9          this.seat = seat;
+10          this.basePrice = basePrice;
+11      }
+12      public virtual double Price() { return basePrice; }
+13      public override string ToString() { return &quot;Row &quot; + row + &quot; Seat &quot; + seat; }
+14  }</code></pre>
 <p>ניקוד: תכונות protected – 1. בנאי – 1. Price עם virtual – 2. ToString
 עם override – 2.</p>
 <p>ג. (10 נק')</p>
-<pre class="csharp"><code> 1 public class VipTicket : Ticket
-2 {
-3 private bool snack;
-4 public VipTicket(int row, int seat, double basePrice, bool snack)
-5 : base(row, seat, basePrice)
-6 {
-7 this.snack = snack;
-8 }
-9 public override double Price()
-10 {
-11 double p = base.Price() * 1.5;
-12 if (snack) p = p + 20;
-13 return p;
-14 }
-15 public override string ToString() { return base.ToString() + &quot; VIP&quot;; }
-16 }
-17 public class ChildTicket : Ticket
-18 {
-19 private int age;
-20 public ChildTicket(int row, int seat, double basePrice, int age)
-21 : base(row, seat, basePrice)
-22 {
-23 this.age = age;
-24 }
-25 public override double Price()
-26 {
-27 if (age &lt; 3) return 0;
-28 return base.Price() - 15;
-29 }
-30 }</code></pre>
+<pre class="csharp"><code> 1  public class VipTicket : Ticket
+2  {
+3      private bool snack;
+4      public VipTicket(int row, int seat, double basePrice, bool snack)
+5          : base(row, seat, basePrice)
+6      {
+7          this.snack = snack;
+8      }
+9      public override double Price()
+10      {
+11          double p = base.Price() * 1.5;
+12          if (snack) p = p + 20;
+13          return p;
+14      }
+15      public override string ToString() { return base.ToString() + &quot; VIP&quot;; }
+16  }
+17  public class ChildTicket : Ticket
+18  {
+19      private int age;
+20      public ChildTicket(int row, int seat, double basePrice, int age)
+21          : base(row, seat, basePrice)
+22      {
+23          this.age = age;
+24      }
+25      public override double Price()
+26      {
+27          if (age &lt; 3) return 0;
+28          return base.Price() - 15;
+29      }
+30  }</code></pre>
 <p>ניקוד: VipTicket – תכונה ובנאי עם base – 2, Price – 2, ToString עם
 base – 2. ChildTicket – תכונה ובנאי עם base – 2, Price עם שני המקרים –
 2. מקבלים גם basePrice במקום base.Price(), כי התכונה protected.</p>

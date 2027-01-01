@@ -50,29 +50,29 @@ p עובר ל-Or. הבא אחריו Ruach (260) נמחק, total = 680. עכשי�
 <p><strong>ג. התיקון.</strong> שלושה שינויים: שורה 4 הופכת ל-while עם
 בדיקת songs != null, מוסיפים יציאה אם הרשימה התרוקנה, ומכניסים את שורה
 17 ל-else.</p>
-<pre class="csharp"><code>1 public int Trim(int maxSec)
-2 {
-3 int total = 0;
-4 while (songs != null &amp;&amp; songs.GetValue().GetSec() &gt; maxSec)
-5 {
-6 total += songs.GetValue().GetSec();
-7 songs = songs.GetNext();
-8 }
-9 if (songs == null)
-10 return total;
-11 Node&lt;Song&gt; p = songs;
-12 while (p.GetNext() != null)
-13 {
-14 if (p.GetNext().GetValue().GetSec() &gt; maxSec)
-15 {
-16 total += p.GetNext().GetValue().GetSec();
-17 p.SetNext(p.GetNext().GetNext());
-18 }
-19 else
-20 p = p.GetNext();
-21 }
-22 return total;
-23 }</code></pre>
+<pre class="csharp"><code>1   public int Trim(int maxSec)
+2   {
+3       int total = 0;
+4       while (songs != null &amp;&amp; songs.GetValue().GetSec() &gt; maxSec)
+5       {
+6           total += songs.GetValue().GetSec();
+7           songs = songs.GetNext();
+8       }
+9       if (songs == null)
+10          return total;
+11      Node&lt;Song&gt; p = songs;
+12      while (p.GetNext() != null)
+13      {
+14          if (p.GetNext().GetValue().GetSec() &gt; maxSec)
+15          {
+16              total += p.GetNext().GetValue().GetSec();
+17              p.SetNext(p.GetNext().GetNext());
+18          }
+19          else
+20              p = p.GetNext();
+21      }
+22      return total;
+23  }</code></pre>
 <p>על הרשימה מסעיף א הפעולה המתוקנת מחזירה 980 (420 + 300 + 260),
 והרשימה היא songs → (Or,180) → null.</p>
 <h3 id="שאלה-2-removeevery-שגויה">שאלה 2 – RemoveEvery שגויה</h3>
@@ -161,30 +161,30 @@ p עובר ל-Or. הבא אחריו Ruach (260) נמחק, total = 680. עכשי�
 <h3 id="שאלה-3-keepevery">שאלה 3 – KeepEvery</h3>
 <p>הערכים חיוביים, ולכן מספר שלילי (למשל ‎-1) לא יכול להופיע בתור ומתאים
 לזקיף. הסבר בלי הנתון "חיוביים" לא מספיק.</p>
-<pre class="csharp"><code>1 public static void KeepEvery(Queue&lt;int&gt; q, int k)
-2 {
-3 q.Insert(-1);
-4 int i = 1;
-5 int x = q.Remove();
-6 while (x != -1)
-7 {
-8 if (i % k == 0)
-9 q.Insert(x);
-10 i++;
-11 x = q.Remove();
-12 }
-13 }</code></pre>
+<pre class="csharp"><code>1   public static void KeepEvery(Queue&lt;int&gt; q, int k)
+2   {
+3       q.Insert(-1);
+4       int i = 1;
+5       int x = q.Remove();
+6       while (x != -1)
+7       {
+8           if (i % k == 0)
+9               q.Insert(x);
+10          i++;
+11          x = q.Remove();
+12      }
+13  }</code></pre>
 <p>נבדק: על הדוגמה מתקבל [2, 9]. על תור עם איבר אחד ו-k = 2 מתקבל תור
 ריק.</p>
 <p><strong>סיבוכיות: O(n).</strong> כל איבר יוצא פעם אחת ונכנס לכל היותר
 פעם אחת, וכל פעולת תור היא O(1).</p>
 <h3 id="שאלה-4-what-הפוך">שאלה 4 – What הפוך</h3>
 <p><strong>א.</strong> דוגמה אחת:</p>
-<pre class="csharp"><code> 7
-/ \
-2 4
-/
-3</code></pre>
+<pre class="csharp"><code>        7
+       / \
+      2   4
+     /
+    3</code></pre>
 <p>7 ברמה 1, 2 ו-4 ברמה 2 (זוגיים), 3 ברמה 3. הערכים שונים. בודקים כל
 תשובה לפי התנאי.</p>
 <p><strong>ב. הערך הקטן ביותר הוא 4.</strong> כאן What מופעלת רק מהשורש,
@@ -202,46 +202,46 @@ p עובר ל-Or. הבא אחריו Ruach (260) נמחק, total = 680. עכשי�
 <h3 id="שאלה-5">שאלה 5</h3>
 <p><strong>סעיף א – LongestRun.</strong> מעבר אחד עם שני צוברים: הרצף
 הנוכחי והרצף הטוב ביותר עד עכשיו.</p>
-<pre class="csharp"><code>1 public string LongestRun()
-2 {
-3 if (songs == null)
-4 return null;
-5 string best = songs.GetValue().GetSinger();
-6 int bestLen = 1;
-7 string cur = best;
-8 int len = 1;
-9 Node&lt;Song&gt; p = songs.GetNext();
-10 while (p != null)
-11 {
-12 if (p.GetValue().GetSinger() == cur)
-13 len++;
-14 else
-15 {
-16 cur = p.GetValue().GetSinger();
-17 len = 1;
-18 }
-19 if (len &gt; bestLen) // &gt; ולא &gt;=: בתיקו נשאר הרצף הראשון
-20 {
-21 bestLen = len;
-22 best = cur;
-23 }
-24 p = p.GetNext();
-25 }
-26 return best;
-27 }</code></pre>
+<pre class="csharp"><code>1   public string LongestRun()
+2   {
+3       if (songs == null)
+4           return null;
+5       string best = songs.GetValue().GetSinger();
+6       int bestLen = 1;
+7       string cur = best;
+8       int len = 1;
+9       Node&lt;Song&gt; p = songs.GetNext();
+10      while (p != null)
+11      {
+12          if (p.GetValue().GetSinger() == cur)
+13              len++;
+14          else
+15          {
+16              cur = p.GetValue().GetSinger();
+17              len = 1;
+18          }
+19          if (len &gt; bestLen)     // &gt; ולא &gt;=: בתיקו נשאר הרצף הראשון
+20          {
+21              bestLen = len;
+22              best = cur;
+23          }
+24          p = p.GetNext();
+25      }
+26      return best;
+27  }</code></pre>
 <p>נבדק: על שתי הדוגמאות (Noa, Eden) ועל רשימה עם שיר אחד. סיבוכיות
 O(n), מעבר אחד. טעות נפוצה: בדיקת המקסימום רק כשהרצף נשבר. אז רצף
 שמסתיים בסוף הרשימה לא נבדק.</p>
 <p><strong>סעיף ב – CountLevel.</strong> פרמטר שיורד: בכל צעד למטה הרמה
 המבוקשת קרובה ב-1.</p>
-<pre class="csharp"><code>1 public static int CountLevel(BinNode&lt;int&gt; t, int k)
-2 {
-3 if (t == null)
-4 return 0;
-5 if (k == 1)
-6 return 1;
-7 return CountLevel(t.GetLeft(), k - 1) + CountLevel(t.GetRight(), k - 1);
-8 }</code></pre>
+<pre class="csharp"><code>1   public static int CountLevel(BinNode&lt;int&gt; t, int k)
+2   {
+3       if (t == null)
+4           return 0;
+5       if (k == 1)
+6           return 1;
+7       return CountLevel(t.GetLeft(), k - 1) + CountLevel(t.GetRight(), k - 1);
+8   }</code></pre>
 <p>נבדק: על העץ t מהסימולציה CountLevel(t, 3) מחזירה 3.</p>
 <p><strong>סעיף ג – סיבוכיות.</strong></p>
 <ol type="1">

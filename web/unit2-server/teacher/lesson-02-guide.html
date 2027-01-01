@@ -162,24 +162,24 @@ namespace MySite.Pages;
 
 public class HelloModel : PageModel
 {
-public string Title { get; set; } = &quot;&quot;;
-public int Count { get; set; }
-public int Hour { get; set; }
-public int Price { get; set; }
+    public string Title { get; set; } = &quot;&quot;;
+    public int Count { get; set; }
+    public int Hour { get; set; }
+    public int Price { get; set; }
 
-public void OnGet()
-{
-Title = &quot;Hiking in Israel&quot;;
-Count = 3;
-Hour = DateTime.Now.Hour;
-Price = 50;
-}
+    public void OnGet()
+    {
+        Title = &quot;Hiking in Israel&quot;;
+        Count = 3;
+        Hour = DateTime.Now.Hour;
+        Price = 50;
+    }
 }</code></pre>
 <p>Pages/Hello.cshtml</p>
 <pre class="csharp"><code>@page
 @model HelloModel
 @{
-ViewData[&quot;Title&quot;] = &quot;Hello&quot;;
+    ViewData[&quot;Title&quot;] = &quot;Hello&quot;;
 }
 
 &lt;h1&gt;@Model.Title&lt;/h1&gt;
@@ -187,18 +187,18 @@ ViewData[&quot;Title&quot;] = &quot;Hello&quot;;
 
 @if (Model.Hour &lt; 12)
 {
-&lt;p&gt;Good morning&lt;/p&gt;
+    &lt;p&gt;Good morning&lt;/p&gt;
 }
 else
 {
-&lt;p&gt;Good evening&lt;/p&gt;
+    &lt;p&gt;Good evening&lt;/p&gt;
 }
 
 &lt;ul&gt;
-@for (int i = 1; i &lt;= Model.Count; i++)
-{
-&lt;li&gt;Trail @i&lt;/li&gt;
-}
+    @for (int i = 1; i &lt;= Model.Count; i++)
+    {
+        &lt;li&gt;Trail @i&lt;/li&gt;
+    }
 &lt;/ul&gt;
 
 &lt;p&gt;Price: @Model.Price * 2&lt;/p&gt;
@@ -212,26 +212,26 @@ namespace MySite.Pages;
 
 public class IndexModel : PageModel
 {
-public string SiteName { get; set; } = &quot;Trails in Israel&quot;;
-public string Greeting { get; set; } = &quot;&quot;;
-public string ServerTime { get; set; } = &quot;&quot;;
+    public string SiteName { get; set; } = &quot;Trails in Israel&quot;;
+    public string Greeting { get; set; } = &quot;&quot;;
+    public string ServerTime { get; set; } = &quot;&quot;;
 
-public void OnGet()
-{
-int hour = DateTime.Now.Hour;
-if (hour &lt; 12)
-Greeting = &quot;Good morning&quot;;
-else
-Greeting = &quot;Good evening&quot;;
+    public void OnGet()
+    {
+        int hour = DateTime.Now.Hour;
+        if (hour &lt; 12)
+            Greeting = &quot;Good morning&quot;;
+        else
+            Greeting = &quot;Good evening&quot;;
 
-ServerTime = DateTime.Now.ToString(&quot;HH:mm&quot;);
-}
+        ServerTime = DateTime.Now.ToString(&quot;HH:mm&quot;);
+    }
 }</code></pre>
 <p>Pages/Index.cshtml</p>
 <pre class="csharp"><code>@page
 @model IndexModel
 @{
-ViewData[&quot;Title&quot;] = &quot;Home&quot;;
+    ViewData[&quot;Title&quot;] = &quot;Home&quot;;
 }
 
 &lt;h1&gt;@Model.SiteName&lt;/h1&gt;
@@ -405,63 +405,63 @@ namespace MySite.Pages;
 
 public class RegisterModel : PageModel
 {
-[BindProperty]
-public string FullName { get; set; } = &quot;&quot;;
-[BindProperty]
-public string Email { get; set; } = &quot;&quot;;
-[BindProperty]
-public int Age { get; set; }
+    [BindProperty]
+    public string FullName { get; set; } = &quot;&quot;;
+    [BindProperty]
+    public string Email { get; set; } = &quot;&quot;;
+    [BindProperty]
+    public int Age { get; set; }
 
-public string Message { get; set; } = &quot;&quot;;
+    public string Message { get; set; } = &quot;&quot;;
 
-public void OnGet()
-{
-}
+    public void OnGet()
+    {
+    }
 
-public IActionResult OnPost()
-{
-string city = Request.Form[&quot;City&quot;].ToString(); // the second way, without BindProperty
+    public IActionResult OnPost()
+    {
+        string city = Request.Form[&quot;City&quot;].ToString();   // the second way, without BindProperty
 
-if (string.IsNullOrEmpty(FullName))
-{
-Message = &quot;Name is required&quot;;
-return Page();
-}
-if (string.IsNullOrEmpty(Email) || !Email.Contains(&quot;@&quot;))
-{
-Message = &quot;Email is not valid&quot;;
-return Page();
-}
-if (Age &lt; 12 || Age &gt; 120)
-{
-Message = &quot;Age must be between 12 and 120&quot;;
-return Page();
-}
-if (city == &quot;&quot;)
-{
-Message = &quot;City is required&quot;;
-return Page();
-}
+        if (string.IsNullOrEmpty(FullName))
+        {
+            Message = &quot;Name is required&quot;;
+            return Page();
+        }
+        if (string.IsNullOrEmpty(Email) || !Email.Contains(&quot;@&quot;))
+        {
+            Message = &quot;Email is not valid&quot;;
+            return Page();
+        }
+        if (Age &lt; 12 || Age &gt; 120)
+        {
+            Message = &quot;Age must be between 12 and 120&quot;;
+            return Page();
+        }
+        if (city == &quot;&quot;)
+        {
+            Message = &quot;City is required&quot;;
+            return Page();
+        }
 
-// unit 3: INSERT INTO Users ... goes here
-return RedirectToPage(&quot;/Thanks&quot;);
-}
+        // unit 3: INSERT INTO Users ... goes here
+        return RedirectToPage(&quot;/Thanks&quot;);
+    }
 }</code></pre>
 <p>Pages/Register.cshtml</p>
 <pre class="csharp"><code>@page
 @model RegisterModel
 @{
-ViewData[&quot;Title&quot;] = &quot;Register&quot;;
+    ViewData[&quot;Title&quot;] = &quot;Register&quot;;
 }
 
 &lt;h1&gt;Register&lt;/h1&gt;
 
 &lt;form method=&quot;post&quot; onsubmit=&quot;return checkForm()&quot;&gt;
-&lt;p&gt;Full name: &lt;input type=&quot;text&quot; name=&quot;FullName&quot; id=&quot;fullName&quot; /&gt;&lt;/p&gt;
-&lt;p&gt;Email: &lt;input type=&quot;text&quot; name=&quot;Email&quot; id=&quot;email&quot; /&gt;&lt;/p&gt;
-&lt;p&gt;Age: &lt;input type=&quot;text&quot; name=&quot;Age&quot; id=&quot;age&quot; /&gt;&lt;/p&gt;
-&lt;p&gt;City: &lt;input type=&quot;text&quot; name=&quot;City&quot; id=&quot;city&quot; /&gt;&lt;/p&gt;
-&lt;p&gt;&lt;input type=&quot;submit&quot; value=&quot;Send&quot; /&gt;&lt;/p&gt;
+    &lt;p&gt;Full name: &lt;input type=&quot;text&quot; name=&quot;FullName&quot; id=&quot;fullName&quot; /&gt;&lt;/p&gt;
+    &lt;p&gt;Email: &lt;input type=&quot;text&quot; name=&quot;Email&quot; id=&quot;email&quot; /&gt;&lt;/p&gt;
+    &lt;p&gt;Age: &lt;input type=&quot;text&quot; name=&quot;Age&quot; id=&quot;age&quot; /&gt;&lt;/p&gt;
+    &lt;p&gt;City: &lt;input type=&quot;text&quot; name=&quot;City&quot; id=&quot;city&quot; /&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;input type=&quot;submit&quot; value=&quot;Send&quot; /&gt;&lt;/p&gt;
 &lt;/form&gt;
 
 &lt;p id=&quot;msg&quot;&gt;@Model.Message&lt;/p&gt;
@@ -470,7 +470,7 @@ ViewData[&quot;Title&quot;] = &quot;Register&quot;;
 <p>Pages/Thanks.cshtml (דף בלי מודל)</p>
 <pre class="csharp"><code>@page
 @{
-ViewData[&quot;Title&quot;] = &quot;Thanks&quot;;
+    ViewData[&quot;Title&quot;] = &quot;Thanks&quot;;
 }
 
 &lt;h1&gt;Thank you!&lt;/h1&gt;
@@ -478,24 +478,24 @@ ViewData[&quot;Title&quot;] = &quot;Thanks&quot;;
 <p>wwwroot/js/register.js</p>
 <pre class="csharp"><code>// from unit 1: client side check before the form is sent
 function checkForm() {
-let name = document.getElementById(&quot;fullName&quot;).value;
-let email = document.getElementById(&quot;email&quot;).value;
-let age = document.getElementById(&quot;age&quot;).value;
-let msg = document.getElementById(&quot;msg&quot;);
+    let name = document.getElementById(&quot;fullName&quot;).value;
+    let email = document.getElementById(&quot;email&quot;).value;
+    let age = document.getElementById(&quot;age&quot;).value;
+    let msg = document.getElementById(&quot;msg&quot;);
 
-if (name.length &lt; 2) {
-msg.innerHTML = &quot;Name is too short&quot;;
-return false;
-}
-if (!email.includes(&quot;@&quot;)) {
-msg.innerHTML = &quot;Email must include @&quot;;
-return false;
-}
-if (isNaN(age) || age.length == 0) {
-msg.innerHTML = &quot;Age must be a number&quot;;
-return false;
-}
-return true;
+    if (name.length &lt; 2) {
+        msg.innerHTML = &quot;Name is too short&quot;;
+        return false;
+    }
+    if (!email.includes(&quot;@&quot;)) {
+        msg.innerHTML = &quot;Email must include @&quot;;
+        return false;
+    }
+    if (isNaN(age) || age.length == 0) {
+        msg.innerHTML = &quot;Age must be a number&quot;;
+        return false;
+    }
+    return true;
 }</code></pre>
 <p>נבדק בשליחת טפסים לשרת רץ: שם ריק, אימייל בלי @, גיל abc ועיר חסרה
 החזירו כל אחד את ההודעה שלו, וטופס תקין הפנה ל-Thanks.</p>
@@ -661,14 +661,14 @@ Counter בשני דפדפנים.</td>
 <pre class="csharp"><code>var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorPages();
-builder.Services.AddSession(); // unit 2, session 9
+builder.Services.AddSession();          // unit 2, session 9
 
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
 {
-app.UseExceptionHandler(&quot;/Error&quot;);
-app.UseHsts();
+    app.UseExceptionHandler(&quot;/Error&quot;);
+    app.UseHsts();
 }
 
 app.UseHttpsRedirection();
@@ -676,7 +676,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-app.UseSession(); // unit 2, session 9
+app.UseSession();                       // unit 2, session 9
 
 app.UseAuthorization();
 
@@ -691,42 +691,42 @@ namespace MySite.Pages;
 
 public class LoginModel : PageModel
 {
-[BindProperty]
-public string UserName { get; set; } = &quot;&quot;;
-[BindProperty]
-public string Password { get; set; } = &quot;&quot;;
+    [BindProperty]
+    public string UserName { get; set; } = &quot;&quot;;
+    [BindProperty]
+    public string Password { get; set; } = &quot;&quot;;
 
-public string Message { get; set; } = &quot;&quot;;
+    public string Message { get; set; } = &quot;&quot;;
 
-public void OnGet()
-{
-}
+    public void OnGet()
+    {
+    }
 
-public IActionResult OnPost()
-{
-// unit 3: SELECT from the Users table instead of a fixed user
-if (UserName == &quot;admin&quot; &amp;&amp; Password == &quot;1234&quot;)
-{
-HttpContext.Session.SetString(&quot;user&quot;, UserName);
-return RedirectToPage(&quot;/Members&quot;);
-}
-Message = &quot;Wrong user name or password&quot;;
-return Page();
-}
+    public IActionResult OnPost()
+    {
+        // unit 3: SELECT from the Users table instead of a fixed user
+        if (UserName == &quot;admin&quot; &amp;&amp; Password == &quot;1234&quot;)
+        {
+            HttpContext.Session.SetString(&quot;user&quot;, UserName);
+            return RedirectToPage(&quot;/Members&quot;);
+        }
+        Message = &quot;Wrong user name or password&quot;;
+        return Page();
+    }
 }</code></pre>
 <p>Pages/Login.cshtml</p>
 <pre class="csharp"><code>@page
 @model LoginModel
 @{
-ViewData[&quot;Title&quot;] = &quot;Login&quot;;
+    ViewData[&quot;Title&quot;] = &quot;Login&quot;;
 }
 
 &lt;h1&gt;Login&lt;/h1&gt;
 
 &lt;form method=&quot;post&quot;&gt;
-&lt;p&gt;User name: &lt;input type=&quot;text&quot; name=&quot;UserName&quot; /&gt;&lt;/p&gt;
-&lt;p&gt;Password: &lt;input type=&quot;password&quot; name=&quot;Password&quot; /&gt;&lt;/p&gt;
-&lt;p&gt;&lt;input type=&quot;submit&quot; value=&quot;Login&quot; /&gt;&lt;/p&gt;
+    &lt;p&gt;User name: &lt;input type=&quot;text&quot; name=&quot;UserName&quot; /&gt;&lt;/p&gt;
+    &lt;p&gt;Password: &lt;input type=&quot;password&quot; name=&quot;Password&quot; /&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;input type=&quot;submit&quot; value=&quot;Login&quot; /&gt;&lt;/p&gt;
 &lt;/form&gt;
 
 &lt;p&gt;@Model.Message&lt;/p&gt;</code></pre>
@@ -738,24 +738,24 @@ namespace MySite.Pages;
 
 public class MembersModel : PageModel
 {
-public string UserName { get; set; } = &quot;&quot;;
+    public string UserName { get; set; } = &quot;&quot;;
 
-public IActionResult OnGet()
-{
-string? user = HttpContext.Session.GetString(&quot;user&quot;);
-if (user == null)
-{
-return RedirectToPage(&quot;/Login&quot;);
-}
-UserName = user;
-return Page();
-}
+    public IActionResult OnGet()
+    {
+        string? user = HttpContext.Session.GetString(&quot;user&quot;);
+        if (user == null)
+        {
+            return RedirectToPage(&quot;/Login&quot;);
+        }
+        UserName = user;
+        return Page();
+    }
 }</code></pre>
 <p>Pages/Members.cshtml</p>
 <pre class="csharp"><code>@page
 @model MembersModel
 @{
-ViewData[&quot;Title&quot;] = &quot;Members&quot;;
+    ViewData[&quot;Title&quot;] = &quot;Members&quot;;
 }
 
 &lt;h1&gt;Members only&lt;/h1&gt;
@@ -770,11 +770,11 @@ namespace MySite.Pages;
 
 public class LogoutModel : PageModel
 {
-public IActionResult OnGet()
-{
-HttpContext.Session.Clear();
-return RedirectToPage(&quot;/Index&quot;);
-}
+    public IActionResult OnGet()
+    {
+        HttpContext.Session.Clear();
+        return RedirectToPage(&quot;/Index&quot;);
+    }
 }</code></pre>
 <p>Pages/Counter.cshtml.cs (הדגמה של שלושת המונים)</p>
 <pre class="csharp"><code>using Microsoft.AspNetCore.Mvc;
@@ -784,32 +784,32 @@ namespace MySite.Pages;
 
 public class CounterModel : PageModel
 {
-static int total = 0; // shared by everybody, lost when the server stops
-int field = 0; // a new PageModel is created for every request
+    static int total = 0;     // shared by everybody, lost when the server stops
+    int field = 0;            // a new PageModel is created for every request
 
-public int Total { get; set; }
-public int Mine { get; set; }
-public int Field { get; set; }
+    public int Total { get; set; }
+    public int Mine { get; set; }
+    public int Field { get; set; }
 
-public void OnGet()
-{
-total++;
-Total = total;
+    public void OnGet()
+    {
+        total++;
+        Total = total;
 
-int mine = HttpContext.Session.GetInt32(&quot;mine&quot;) ?? 0;
-mine++;
-HttpContext.Session.SetInt32(&quot;mine&quot;, mine);
-Mine = mine;
+        int mine = HttpContext.Session.GetInt32(&quot;mine&quot;) ?? 0;
+        mine++;
+        HttpContext.Session.SetInt32(&quot;mine&quot;, mine);
+        Mine = mine;
 
-field++;
-Field = field;
-}
+        field++;
+        Field = field;
+    }
 }</code></pre>
 <p>Pages/Counter.cshtml</p>
 <pre class="csharp"><code>@page
 @model CounterModel
 @{
-ViewData[&quot;Title&quot;] = &quot;Counter&quot;;
+    ViewData[&quot;Title&quot;] = &quot;Counter&quot;;
 }
 
 &lt;h1&gt;Counter&lt;/h1&gt;
@@ -818,10 +818,10 @@ ViewData[&quot;Title&quot;] = &quot;Counter&quot;;
 &lt;p&gt;Instance field: @Model.Field&lt;/p&gt;</code></pre>
 <p>בתפריט שב-Pages/Shared/_Layout.cshtml, בתוך רשימת הקישורים:</p>
 <pre class="csharp"><code>&lt;li class=&quot;nav-item&quot;&gt;
-&lt;a class=&quot;nav-link text-dark&quot; asp-area=&quot;&quot; asp-page=&quot;/Login&quot;&gt;Login&lt;/a&gt;
+    &lt;a class=&quot;nav-link text-dark&quot; asp-area=&quot;&quot; asp-page=&quot;/Login&quot;&gt;Login&lt;/a&gt;
 &lt;/li&gt;
 &lt;li class=&quot;nav-item&quot;&gt;
-&lt;span class=&quot;nav-link&quot;&gt;@Context.Session.GetString(&quot;user&quot;)&lt;/span&gt;
+    &lt;span class=&quot;nav-link&quot;&gt;@Context.Session.GetString(&quot;user&quot;)&lt;/span&gt;
 &lt;/li&gt;</code></pre>
 <p>נבדק על שרת רץ: בלי התחברות Members מפנה ל-Login; סיסמה שגויה מציגה
 הודעה; admin ו-1234 מפנים ל-Members עם Welcome admin והשם בתפריט; אחרי
