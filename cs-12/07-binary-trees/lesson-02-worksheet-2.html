@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – שיעור 2: בניית עץ בקוד</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/07-binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="lesson-02-worksheet-2.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-שיעור-2-בניית-עץ-בקוד">דף עבודה – שיעור 2: בניית עץ
+בקוד</h1>
+<h2 id="רמה-א-מקוד-לציור-ומציור-לקוד">רמה א' – מקוד לציור ומציור
+לקוד</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>נתון הקטע:</p>
+<pre class="csharp"><code>BinNode&lt;int&gt; a = new BinNode&lt;int&gt;(4);
+BinNode&lt;int&gt; b = new BinNode&lt;int&gt;(new BinNode&lt;int&gt;(1), 7, null);
+BinNode&lt;int&gt; c = new BinNode&lt;int&gt;(a, 9, b);
+BinNode&lt;int&gt; t = new BinNode&lt;int&gt;(c, 5, new BinNode&lt;int&gt;(null, 2, new BinNode&lt;int&gt;(6)));
+Console.WriteLine(t.GetLeft() == c);
+Console.WriteLine(c.GetRight().GetLeft().GetValue());</code></pre>
+<p>א. ציירו את העץ ש-t מצביע עליו.</p>
+<p>ב. מה יודפס? הסבירו את השורה הראשונה של הפלט.</p>
+<p>ג. כמה צמתים נוצרו בקטע?</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>נתון העץ t2:</p>
+<p><img src="media/image1.png" style="width:4.4375in;height:2.45833in"
+alt="העץ t2" /></p>
+<p>א. כתבו הוראה אחת שבונה את t2, עם הבנאי שמקבל שלושה פרמטרים.</p>
+<p>ב. כתבו קוד שבונה את t2 מלמעלה למטה: מתחילים ב-BinNode&lt;int&gt; r =
+new BinNode&lt;int&gt;(3);, וממשיכים רק עם SetLeft ו-SetRight.</p>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>נתון העץ t1, ו-t2 משאלה 2:</p>
+<p><img src="media/image2.png" style="width:5.16667in;height:3.29167in"
+alt="העץ t1" /></p>
+<p>א. כתבו ביטוי שמחזיר את הערך 6 מתוך t1.</p>
+<p>ב. כתבו ביטוי שמחזיר את הערך 1 מתוך t1.</p>
+<p>ג. מה מחזיר הביטוי הבא?</p>
+<pre class="csharp"><code>t2.GetLeft().GetRight().GetValue() + t2.GetRight().GetLeft().GetValue()</code></pre>
+<p>ד. מה קורה כשמריצים את
+Console.WriteLine(t2.GetRight().GetRight().GetValue());? הסבירו.</p>
+<p>ה. כתבו מסלול אחד, כלומר רצף של GetLeft() ו-GetRight() ואחריו
+GetValue(), שמחזיר 7 כשמפעילים אותו על t1, ומחזיר 1 כשמפעילים אותו על
+t2.</p>
+<h2 id="רמה-ב-גישה-בטוחה-ושינוי-עץ">רמה ב' – גישה בטוחה ושינוי עץ</h2>
+<h3 id="שאלה-4-מצאו-את-הבאג">שאלה 4 – מצאו את הבאג</h3>
+<p>הפעולה אמורה להחזיר את סכום הערכים של הבנים של t:</p>
+<pre class="csharp"><code>public static int SumChildren(BinNode&lt;int&gt; t)
+{
+    return t.GetLeft().GetValue() + t.GetRight().GetValue();
+}</code></pre>
+<p>א. מה מחזירה הפעולה עבור השורש של t1? ועבור הצומת 9?</p>
+<p>ב. מה קורה בקריאה עם הצומת 2 של t1? הסבירו.</p>
+<p>ג. תקנו את הפעולה: בן שלא קיים לא מוסיף לסכום.</p>
+<p>ד. מה מחזירה הפעולה המתוקנת עבור הצומת 7? ועבור העלה 4?</p>
+<p>ה. מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p>הפעולה T1() מחזירה עץ חדש כמו t1. נתון הקטע:</p>
+<pre class="csharp"><code>BinNode&lt;int&gt; t = T1();
+BinNode&lt;int&gt; p = t.GetLeft();
+p.GetRight().SetLeft(null);
+t.GetRight().SetLeft(new BinNode&lt;int&gt;(8));
+p.SetValue(p.GetLeft().GetValue() + 1);</code></pre>
+<p>א. ציירו את העץ אחרי הקטע.</p>
+<p>ב. כמה עלים יש עכשיו, ומה הגובה?</p>
+<p>ג. מה קרה לצומת שהיה בו 1?</p>
+<h3 id="שאלה-6">שאלה 6</h3>
+<p>בקטע הבא t הוא עץ לא ריק:</p>
+<pre class="csharp"><code>BinNode&lt;int&gt; p = t;
+while (p.HasLeft())
+    p = p.GetLeft();
+Console.WriteLine(p.GetValue());</code></pre>
+<p>א. מה יודפס כש-t הוא t1? כשהוא t2? כשהוא t3?</p>
+<p><img src="media/image3.png" style="width:2.97917in;height:3.29167in"
+alt="העץ t3" /></p>
+<p>ב. תארו במילים איזה ערך הקטע מדפיס, בלי להתייחס לעץ מסוים.</p>
+<p>ג. בנו עץ עם 5 צמתים שהשורש שלו 5, ושעבורו הקטע מדפיס 9.</p>
+<p>ד. מתי הקטע מדפיס את הערך שבשורש?</p>
+<p>ה. מהי סיבוכיות זמן הריצה במקרה הגרוע? הציגו עץ עם n צמתים שבו זה
+קורה.</p>
+<h2 id="רמה-ג-בנוסח-בגרות">רמה ג' – בנוסח בגרות</h2>
+<h3 id="שאלה-7">שאלה 7</h3>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static BinNode&lt;int&gt; MakeTree(int n)
+{
+    BinNode&lt;int&gt; t = new BinNode&lt;int&gt;(n);
+    BinNode&lt;int&gt; p = t;
+    for (int i = n - 1; i &gt;= 1; i--)
+    {
+        if (i % 2 == 0)
+        {
+            p.SetLeft(new BinNode&lt;int&gt;(i));
+            p = p.GetLeft();
+        }
+        else
+        {
+            p.SetRight(new BinNode&lt;int&gt;(i));
+            p = p.GetRight();
+        }
+    }
+    return t;
+}</code></pre>
+<p><strong>א.</strong> (5 נק') ציירו את העץ שמחזירה MakeTree(5).</p>
+<p><strong>ב.</strong> (5 נק') עבור n ≥ 2: מה הגובה של MakeTree(n), וכמה
+עלים יש בו? האם העלה הוא בן שמאלי או בן ימני? נמקו.</p>
+<p><strong>ג.</strong> (7 נק') כתבו פעולה int
+SumChain(BinNode&lt;int&gt; t) שמקבלת עץ לא ריק שבו לכל צומת יש לכל
+היותר בן אחד (כמו העצים ש-MakeTree בונה), ומחזירה את סכום הערכים בעץ.
+אין להשתמש ברקורסיה.</p>
+<p><strong>ד.</strong> (4 נק') עבור איזה n הביטוי SumChain(MakeTree(n))
+מחזיר 21? האם יש n שעבורו הוא מחזיר 50? נמקו.</p>
+<p><strong>ה.</strong> (4 נק') מהי סיבוכיות זמן הריצה של MakeTree ושל
+SumChain? נמקו.</p>
+
+</main></body></html>

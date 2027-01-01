@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תקופת בגרויות – שיעור 8: תחנות חיזוק, פרק שני (OOP)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style>
+:root{--dark:#14213D;--light:#F7F5EF;--ink:#1C2430;--soft:#4A5568;--acc:#B4521A;--acc2:#1F6F7F;--ans:#E9F2F1;--code:#1E2433;--codeink:#E8EDF5;--exit:#F2C14E;}
+body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;background:var(--light);direction:rtl;text-align:right;display:flex;flex-direction:column;gap:28px;font-family:'Rubik',Arial,sans-serif;}
+section.dark{background:var(--dark);color:#F2F4F8;}
+section.ans{background:var(--ans);}
+section.exit{background:var(--exit);}
+section.cover{background:var(--dark);color:#F2F4F8;justify-content:center;}
+h1{font-size:96px;font-weight:700;line-height:1.1;}
+h2{font-size:56px;font-weight:700;line-height:1.15;color:var(--dark);}
+section.dark h2,section.cover h2{color:#F2F4F8;}
+h3{font-size:36px;font-weight:600;line-height:1.2;color:var(--dark);}
+p{font-size:36px;line-height:1.45;}
+.eyebrow{font-size:26px;font-weight:600;color:var(--acc);letter-spacing:1px;}
+section.ans .eyebrow{color:var(--acc2);}
+section.dark .eyebrow,section.cover .eyebrow{color:#F2C14E;}
+section.exit .eyebrow{color:#5A3A00;}
+.sub{font-size:36px;color:#BFD8D5;}
+.big{font-size:46px;font-weight:600;line-height:1.3;}
+.muted{color:var(--soft);font-size:30px;}
+.ic{color:#1F5F99;}
+section.dark .ic,section.cover .ic{color:#9CC9FF;}
+ul.bl{font-size:36px;line-height:1.5;padding-right:44px;}
+ul.bl li{margin-bottom:12px;}
+.code{direction:ltr;text-align:left;background:var(--code);border-radius:14px;padding:24px 32px;align-self:flex-start;}
+.code p{white-space:nowrap;font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.5;color:var(--codeink);direction:ltr;text-align:left;}
+.code.sm p{font-size:24px;line-height:1.4;}
+.code.xs p{line-height:1.3;}
+.code .cm{color:#8FA3BF;}
+.codelbl{font-size:26px;font-weight:600;color:var(--soft);}
+.out{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:6px 18px;color:var(--ink);}
+.rowline{display:flex;flex-direction:row;align-items:center;gap:20px;}
+.cols{display:flex;flex-direction:row;gap:56px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.colnar{display:flex;flex-direction:column;gap:20px;}
+.card{background:#FFFFFF;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc2);}
+section.ans .card{background:#FBFDFD;}
+.chain{direction:ltr;display:flex;flex-direction:row;align-items:flex-start;gap:14px;align-self:flex-start;}
+.ncol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.hv{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;font-weight:700;color:var(--acc2);padding:14px 4px;}
+.node{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;font-weight:700;background:#FFFFFF;border:3px solid var(--dark);border-radius:12px;padding:10px 26px;color:var(--ink);text-align:center;}
+.node.lost{border:3px dashed #A0AEC0;color:#8A94A6;background:#EEF0F3;}
+.node.hl{background:#FDE7C8;}
+.arr{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;color:var(--dark);padding:12px 0;}
+.nul{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;color:var(--soft);padding:14px 0;}
+.plab{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;font-weight:700;color:var(--acc);text-align:center;}
+.trow{display:flex;flex-direction:row;gap:0;border-bottom:2px solid #D5DCE3;align-items:stretch;}
+.trow.th{border-bottom:3px solid var(--dark);}
+.tc{padding:10px 16px;font-size:30px;line-height:1.35;}
+.trow.th .tc{font-weight:700;color:var(--dark);}
+.tc.l{direction:ltr;text-align:left;font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tbl{display:flex;flex-direction:column;align-self:stretch;}
+.pill{font-size:28px;font-weight:600;background:var(--dark);color:#F2F4F8;border-radius:40px;padding:6px 22px;align-self:flex-start;}
+.rule{font-size:44px;font-weight:700;color:var(--dark);background:#FFFFFF;border-right:12px solid var(--acc);padding:24px 32px;border-radius:8px;}
+.code.tiny p{font-size:20px;line-height:1.28;}
+.tc.c{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tree{direction:ltr;align-self:flex-start;}
+.trees{display:flex;flex-direction:row;gap:56px;align-items:flex-end;direction:rtl;align-self:flex-start;}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.tlab{font-family:'Rubik',Arial,sans-serif;font-size:28px;font-weight:600;color:var(--acc2);text-align:center;direction:rtl;}
+
+.small{font-size:30px;line-height:1.4;}
+.tc p{font-size:inherit;line-height:inherit;}
+.steps{display:flex;flex-direction:row;gap:28px;align-self:stretch;}
+.step{flex:1;background:#FFFFFF;border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--acc);}
+.step .num{font-family:'JetBrains Mono','Courier New',monospace;font-size:56px;font-weight:700;color:var(--acc);}
+.step p{font-size:32px;line-height:1.4;}
+.verdict{font-size:40px;font-weight:700;color:var(--acc2);}
+.code .ln{color:#6B7A90;}
+.objrow{display:flex;flex-direction:row;gap:28px;align-items:stretch;align-self:flex-start;}
+.obj{background:#FFFFFF;border:3px solid var(--dark);border-radius:14px;padding:18px 28px;display:flex;flex-direction:column;gap:6px;}
+.obj.cls{background:var(--dark);border-color:var(--dark);}
+.obj .on{font-size:28px;font-weight:600;color:var(--acc2);}
+.obj.cls .on{color:#F2C14E;}
+.obj .ov{font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;font-weight:700;color:var(--ink);direction:ltr;text-align:left;}
+.obj.cls .ov{color:#F2F4F8;}
+.ok{color:#1F6F4A;font-weight:700;}
+.bad{color:#A3361A;font-weight:700;}
+section.dark .card p{color:var(--ink);}
+section.dark .card .ic{color:#1F5F99;}
+.tc.n{text-align:center;direction:ltr;font-family:'JetBrains Mono','Courier New',monospace;}
+.tc.hc{text-align:center;}
+.outbox{direction:ltr;text-align:left;align-self:flex-start;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:14px 26px;display:flex;flex-direction:column;}
+.outbox p{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.4;color:var(--ink);white-space:nowrap;direction:ltr;text-align:left;}
+.dg{display:flex;flex-direction:row;gap:64px;align-items:flex-start;align-self:flex-start;}
+.dgc{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.tc.l p{direction:ltr;text-align:left;}
+.ic{direction:ltr;unicode-bidi:isolate;}
+.ltr{direction:ltr;unicode-bidi:isolate;}
+.timebar{display:flex;flex-direction:row;align-self:stretch;gap:0;border-radius:12px;overflow:hidden;}
+.tseg{display:flex;flex-direction:column;gap:6px;padding:22px 24px;color:#F2F4F8;}
+.tseg .tm{font-family:'JetBrains Mono','Courier New',monospace;font-size:44px;font-weight:700;}
+.tseg p{font-size:28px;line-height:1.3;}
+.chk{font-size:34px;line-height:1.45;}
+.slip{display:flex;flex-direction:column;align-self:stretch;}
+.code.pre p{white-space:pre;}
+.cols2{display:flex;flex-direction:row;gap:64px;align-items:flex-start;align-self:stretch;}
+.q{font-size:36px;font-weight:600;color:var(--acc);}
+.fixlbl{font-size:28px;font-weight:700;color:#1F6F4A;}
+section.dark .step p{color:var(--ink);}
+.stmap .tc{font-size:28px;}
+.letter{font-family:'Rubik',Arial,sans-serif;font-size:44px;font-weight:700;color:var(--acc);}
+</style></head>
+<body>
+<div id="vbar"><a href="../../cs-12/11-bagrut-period/index.html">→ חזרה</a><span class="t">תקופת בגרויות – שיעור 8: תחנות חיזוק, פרק שני (OOP)</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s001" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">תקופת בגרויות · י"ב · שיעור 8</p>
+<h1>תחנות חיזוק – פרק שני (OOP)</h1>
+<p class="sub">כל תלמיד עובד בשתי התחנות של האותיות שלו ממעבדת הטעויות של OOP</p>
+<aside>לפני השיעור: להדפיס את דף התחנות ולפזר את הכרטיסים בשש פינות. התלמידים מביאים את המבחן הבדוק משיעורים 4–5 ואת טבלת האותיות משיעור 6. לפי ספירת הידיים בשיעור 6 – שני עותקים בתחנה של האות הנפוצה. מומלץ מחשב אחד בכל תחנה, כדי לבדוק תשובות מעקב בהרצה (תיקיית CS12).</aside>
+</section>
+<section id="s002" class="" dir="rtl" lang="he">
+<p class="eyebrow">מבנה השיעור</p>
+<h2>45 דקות, שתי תחנות</h2>
+<div class="timebar"><div class="tseg" style="flex:5;background:#14213D;"><p class="tm">5</p><p>בחירה</p></div><div class="tseg" style="flex:17;background:#1F6F7F;"><p class="tm">17</p><p>תחנה ראשונה</p></div><div class="tseg" style="flex:17;background:#B4521A;"><p class="tm">17</p><p>תחנה שנייה</p></div><div class="tseg" style="flex:6;background:#4A5568;"><p class="tm">6</p><p>יציאה</p></div></div>
+<p>בכל תחנה: כלל אחד, תרגיל בסיס ותרגיל ברמת בגרות. קודם כותבים תשובה ביד, ורק אחר כך מריצים.</p>
+<aside>המחשב בתחנה הוא לבדיקה, לא לניחוש: תלמיד שמריץ לפני שכתב תשובה – מחזירים אותו לדף. בבגרות אין מחשב.</aside>
+</section>
+<section id="s003" class="" dir="rtl" lang="he">
+<p class="eyebrow">מפת התחנות</p>
+<h2>האות שלך קובעת את התחנה</h2>
+<div class="tbl stmap"><div class="trow th"><div class="tc" style="flex:0.5;"><p>אות</p></div><div class="tc" style="flex:1.8;"><p>תחנה</p></div><div class="tc" style="flex:4;"><p>מה מתרגלים</p></div></div><div class="trow"><div class="tc" style="flex:0.5;"><p>ב</p></div><div class="tc" style="flex:1.8;"><p>בנאים</p></div><div class="tc" style="flex:4;"><p>שרשור בנאים, סדר הדפסות, בנאי מתוך תרשים עצמים</p></div></div><div class="trow"><div class="tc" style="flex:0.5;"><p>ה</p></div><div class="tc" style="flex:1.8;"><p>הרשאות</p></div><div class="tc" style="flex:4;"><p>private, protected ו-public: מה מתקמפל ואיפה</p></div></div><div class="trow"><div class="tc" style="flex:0.5;"><p>ד</p></div><div class="tc" style="flex:1.8;"><p>דריסה מול הסתרה</p></div><div class="tc" style="flex:4;"><p>virtual ו-override מול פעולה רגילה ו-new</p></div></div><div class="trow"><div class="tc" style="flex:0.5;"><p>ע</p></div><div class="tc" style="flex:1.8;"><p>העמסה</p></div><div class="tc" style="flex:4;"><p>הכלל של C# בשלושה שלבים</p></div></div><div class="trow"><div class="tc" style="flex:0.5;"><p>ס</p></div><div class="tc" style="flex:1.8;"><p>הסבות</p></div><div class="tc" style="flex:4;"><p>שגיאת הידור, שגיאת ריצה, או תקין</p></div></div><div class="trow"><div class="tc" style="flex:0.5;"><p>ש</p></div><div class="tc" style="flex:1.8;"><p>static</p></div><div class="tc" style="flex:4;"><p>מונים בבנאים, גם דרך בנאי האב</p></div></div></div>
+<aside>האותיות הן אותן אותיות משיעור 6 (מעבדת טעויות, פרק ב'). שימו לב: ה ו-ס כאן הן הרשאות והסבות, לא האותיות של פרק א'.</aside>
+</section>
+<section id="s004" class="" dir="rtl" lang="he">
+<p class="eyebrow">איך בוחרים ואיך עובדים</p>
+<h2>שתי האותיות הנפוצות אצלך</h2>
+<div class="steps"><div class="step"><p class="num">1</p><p>סופרים בטבלת האותיות משיעור 6. שתי הנפוצות הן שתי התחנות שלך.</p></div><div class="step"><p class="num">2</p><p>קוראים את הכלל בראש הכרטיס, ומעתיקים אותו למחברת במילים שלכם.</p></div><div class="step"><p class="num">3</p><p>תרגיל 1 לבד, ואז בודקים מול "בדיקה עצמית" בתחתית הכרטיס.</p></div><div class="step"><p class="num">4</p><p>תרגיל 2 ברמת בגרות. במעקב: כותבים את הפלט ביד, ורק אז מריצים.</p></div></div>
+<aside>אות אחת בלבד, או אף אות? התחנה השנייה היא ע (העמסה): הכלל של C# שונה מזה של Java, והוא חוזר בשאלות המעקב בבגרות (למשל תשפ"ו קיץ, שאלה 12).</aside>
+</section>
+<section id="s005" class="" dir="rtl" lang="he">
+<p class="eyebrow">תחנה ב · בנאים</p>
+<h2>בנאי הבן מפעיל קודם את בנאי האב</h2>
+<div class="cols2"><div class="colnar"><div class="code pre sm"><p><span class="ln">1  </span>class A { public A(int x) { Console.WriteLine("A" + x); } }</p><p><span class="ln">2  </span>class B : A { public B() : base(5) { Console.WriteLine("B"); } }</p><p><span class="ln">3  </span>class C : B { public C(int y) { Console.WriteLine("C" + y); } }</p></div><div class="outbox"><p>new C(7)  →  A5  B  C7</p></div></div></div>
+<ul class="bl"><li>אם לא כתוב base, השפה קוראת בשקט לבנאי של האב שאין לו פרמטרים.</li><li>אין בנאי כזה באב? שגיאת הידור, עוד לפני כל הרצה.</li></ul>
+<aside>הטעות מהמבחן: ArtCourse בלי base(...). לשאול: "מה היה קורה אם בשורה 2 לא היה כתוב base(5)?" – שגיאת הידור, כי ל-A אין בנאי בלי פרמטרים.</aside>
+</section>
+<section id="s006" class="" dir="rtl" lang="he">
+<p class="eyebrow">תחנה ה · הרשאות</p>
+<h2>מי רואה את התכונה?</h2>
+<div class="tbl"><div class="trow th"><div class="tc" style="flex:1.4;"><p>הרשאה</p></div><div class="tc hc" style="flex:1.6;"><p>בתוך המחלקה</p></div><div class="tc hc" style="flex:1.6;"><p>במחלקה יורשת</p></div><div class="tc hc" style="flex:1.6;"><p>מחוץ (Main)</p></div></div><div class="trow"><div class="tc l" style="flex:1.4;"><p>private</p></div><div class="tc hc" style="flex:1.6;"><p class="ok">כן</p></div><div class="tc hc" style="flex:1.6;"><p class="bad">לא</p></div><div class="tc hc" style="flex:1.6;"><p class="bad">לא</p></div></div><div class="trow"><div class="tc l" style="flex:1.4;"><p>protected</p></div><div class="tc hc" style="flex:1.6;"><p class="ok">כן</p></div><div class="tc hc" style="flex:1.6;"><p class="ok">כן</p></div><div class="tc hc" style="flex:1.6;"><p class="bad">לא</p></div></div><div class="trow"><div class="tc l" style="flex:1.4;"><p>public</p></div><div class="tc hc" style="flex:1.6;"><p class="ok">כן</p></div><div class="tc hc" style="flex:1.6;"><p class="ok">כן</p></div><div class="tc hc" style="flex:1.6;"><p class="ok">כן</p></div></div></div>
+<p class="muted">תכונה private של האב קיימת בעצם של הבן, אבל הבן ניגש אליה רק דרך פעולת Get.</p>
+<aside>הטעות מהמבחן: גישה ל-room, שהיא private ב-StudioCourse. בתחנה יש גם שאלה בסגנון AAA: מה חייב להיות באב כדי שהבן יתקמפל.</aside>
+</section>
+<section id="s007" class="" dir="rtl" lang="he">
+<p class="eyebrow">תחנה ד · דריסה מול הסתרה</p>
+<h2>עם virtual לפי העצם, בלי virtual לפי ההפניה</h2>
+<div class="cols2"><div class="colnar"><div class="code pre sm"><p><span class="ln">1  </span>class A {</p><p><span class="ln">2  </span>  public virtual string F() { return "A.F"; }</p><p><span class="ln">3  </span>  public string G() { return "A.G"; } }</p><p><span class="ln">4  </span>class B : A {</p><p><span class="ln">5  </span>  public override string F() { return "B.F"; }</p><p><span class="ln">6  </span>  public new string G() { return "B.G"; } }</p><p><span class="ln">7  </span></p><p><span class="ln">8  </span>A a = new B();</p></div></div><div class="col"><div class="tbl"><div class="trow th"><div class="tc l" style="flex:1;"><p>קריאה</p></div><div class="tc l" style="flex:1;"><p>פלט</p></div></div><div class="trow"><div class="tc l" style="flex:1;"><p>a.F()</p></div><div class="tc l" style="flex:1;"><p>B.F</p></div></div><div class="trow"><div class="tc l" style="flex:1;"><p>a.G()</p></div><div class="tc l" style="flex:1;"><p>A.G</p></div></div><div class="trow"><div class="tc l" style="flex:1;"><p>((B)a).G()</p></div><div class="tc l" style="flex:1;"><p>B.G</p></div></div></div></div></div>
+<aside>הטעות מהמבחן: Price בלי virtual, ו-K עם new ב-C. ההבדל מ-Java: ב-C# פעולה בלי virtual לא נדרסת אף פעם, גם אם לבן יש פעולה באותה חתימה.</aside>
+</section>
+<section id="s008" class="" dir="rtl" lang="he">
+<p class="eyebrow">תחנה ע · העמסה</p>
+<h2>שלושה שלבים, בסדר הזה</h2>
+<div class="steps"><div class="step"><p class="num">1</p><p>מתחילים במחלקה של טיפוס ההפניה, רק בפעולות שהוגדרו בה עצמה (override לא נחשבת).</p></div><div class="step"><p class="num">2</p><p>יש שם פעולה מתאימה? בוחרים מביניהן, גם אם באב יש התאמה טובה יותר. אין? עולים לאב.</p></div><div class="step"><p class="num">3</p><p>החתימה שנבחרה virtual? בזמן ריצה רצה הגרסה של העצם.</p></div></div>
+<p class="rule">דוגמה: ב-Y מוגדרת <span class="ltr">Q(object)</span> וב-X מוגדרת <span class="ltr">Q(Y)</span>, ולכן הקריאה <span class="ltr">y.Q(y)</span> בוחרת ב-<span class="ltr">Q(object)</span> של Y.</p>
+<aside>הטעות מהמבחן: b1.P(b1) נפתר לפי הכלל של Java. ב-Java הייתה נבחרת Q(Y) של X, כי היא מתאימה יותר. ב-C# מתחילים ב-Y, ו-Q(object) מתאימה, אז לא עולים בכלל.</aside>
+</section>
+<section id="s009" class="" dir="rtl" lang="he">
+<p class="eyebrow">תחנה ס · הסבות</p>
+<h2>שתי בדיקות: הקומפיילר, ואז הריצה</h2>
+<div class="tbl"><div class="trow th"><div class="tc" style="flex:2.4;"><p>שורה (Dog ו-Cat יורשות מ-Animal)</p></div><div class="tc" style="flex:1.4;"><p>תוצאה</p></div><div class="tc" style="flex:2.4;"><p>למה</p></div></div><div class="trow"><div class="tc l" style="flex:2.4;"><p>Animal a = new Dog();</p></div><div class="tc" style="flex:1.4;"><p class="ok">תקין</p></div><div class="tc" style="flex:2.4;"><p>הסבה למעלה, בלי סוגריים</p></div></div><div class="trow"><div class="tc l" style="flex:2.4;"><p>Dog d = a;</p></div><div class="tc" style="flex:1.4;"><p class="bad">שגיאת הידור</p></div><div class="tc" style="flex:2.4;"><p>למטה חייבים (Dog)</p></div></div><div class="trow"><div class="tc l" style="flex:2.4;"><p>Dog d = (Dog)a;</p></div><div class="tc" style="flex:1.4;"><p class="ok">תקין</p></div><div class="tc" style="flex:2.4;"><p>העצם הוא באמת Dog</p></div></div><div class="trow"><div class="tc l" style="flex:2.4;"><p>Cat c = (Cat)a;</p></div><div class="tc" style="flex:1.4;"><p class="bad">שגיאת ריצה</p></div><div class="tc" style="flex:2.4;"><p>עובר הידור; העצם אינו Cat</p></div></div><div class="trow"><div class="tc l" style="flex:2.4;"><p>Cat c = (Cat)d;</p></div><div class="tc" style="flex:1.4;"><p class="bad">שגיאת הידור</p></div><div class="tc" style="flex:2.4;"><p>Dog ו-Cat אחיות, לא באותו קו</p></div></div></div>
+<aside>הטעות מהמבחן: שגיאת הידור במקום שגיאת ריצה בקטע 3. הקומפיילר מסתכל רק על טיפוסי ההפניות; את העצם עצמו בודקים רק בזמן ריצה.</aside>
+</section>
+<section id="s010" class="" dir="rtl" lang="he">
+<p class="eyebrow">תחנה ש · static</p>
+<h2>מונה static אחד לכל המחלקה</h2>
+<div class="cols2"><div class="colnar"><div class="code pre sm"><p><span class="ln">1  </span>class S {</p><p><span class="ln">2  </span>  private static int count = 0;</p><p><span class="ln">3  </span>  public S() { count++; } }</p><p><span class="ln">4  </span>class T : S {</p><p><span class="ln">5  </span>  private static int countT = 10;</p><p><span class="ln">6  </span>  public T() { countT++; } }</p></div></div><div class="col"><p class="small">אחרי שלוש השורות</p><p class="out">new S(); new T(); new T();</p><p class="big"><span class="ltr">count = 3</span></p><p class="big"><span class="ltr">countT = 12</span></p></div></div>
+<p class="muted">כל יצירה של T מפעילה קודם את הבנאי של S, ולכן גם count עולה.</p>
+<aside>הטעויות מהמבחן: count בלי ה-10 של C, או בלי A() המרומז. לבקש מהתלמידים לכתוב ליד כל new את כל הבנאים שרצים, לפי הסדר.</aside>
+</section>
+<section id="s011" class="exit" dir="rtl" lang="he">
+<p class="eyebrow">כרטיס יציאה</p>
+<h2>כלל אחד לכל תחנה שעשיתם</h2>
+<p class="big">כתבו את הכלל במילים שלכם, ומתחתיו את השורה במבחן שבה הוא היה מציל לכם נקודות.</p>
+<aside>אוספים את הכרטיסים. מי שכתב כלל שגוי – לתקן איתו בשיעור הבא, לפני הסימולציה.</aside>
+</section>
+<section id="s012" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">מה הלאה</p>
+<h2>שיעורים 9–12: סימולציה מלאה ראשונה</h2>
+<p class="sub">בחינה מלאה בשני הפרקים, על שעון; אחר כך בדיקה עצמית לפי מחוון.</p>
+<aside>להזכיר: בסימולציה נכנסים עם דפי התבניות בלבד, כמו בבגרות. לבדוק שכל תלמיד מחזיק גרסה נקייה של דף התבניות.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

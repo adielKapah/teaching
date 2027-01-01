@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – תור, שיעור 3: תור של עצמים ותור כשדה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/05-queue/index.html">תור</a></nav>
+<p class="dl">⬇ <a href="lesson-03-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-תור-שיעור-3">דף עבודה: תור, שיעור 3</h1>
+<p>שם: ______________  תאריך: ______________</p>
+<p><strong>הנחיות:</strong> כותבים על נייר, בלי מחשב. הקוד בשפת C#. אסור
+להשתמש במערך או ברשימה מקושרת. מותר להשתמש רק בפעולות Insert, Remove,
+Head, IsEmpty ובתורי עזר.</p>
+<p>המחלקות של השאלות (עדיפות גדולה משמעה דחוף יותר):</p>
+<pre class="csharp"><code>class Patient
+{
+    public int Id { get; set; }
+    public int Priority { get; set; }
+}
+
+class WaitingLine
+{
+    private Queue&lt;Patient&gt; q;
+    public WaitingLine() { q = new Queue&lt;Patient&gt;(); }
+}</code></pre>
+<p>כל הפעולות הבאות נכתבות בתוך המחלקה WaitingLine, ופונות ישירות ל-q.
+הופעולות PriorityInsert ו-Update כבר נוסדו בשיעור.</p>
+<h2 id="חלק-א-פעולות-על-התור">חלק א׳: פעולות על התור</h2>
+<p><strong>שאלה 1.</strong> כתבו פעולה int MaxPriority() שמחזירה את
+העדיפות הגבוהה ביותר בתור (התור לא ריק). התור חייב להישאר כפי שהיה.</p>
+<p><strong>שאלה 2.</strong> כתבו פעולה bool Contains(int id) שמחזירה
+true אם יש בתור מטופל עם המזהה id. התור חייב להישאר כפי שהיה.</p>
+<p><strong>שאלה 3.</strong> כתבו פעולה Patient Serve() שמוציאה את המטופל
+הראשון בתור ומחזירה אותו, או null אם התור ריק.</p>
+<h2 id="חלק-ב-הכנסה-לפי-עדיפות">חלק ב׳: הכנסה לפי עדיפות</h2>
+<p>התור q במצב ההתחלתי בשאלות 4 עד 6 (מזהה:עדיפות, הראש משמאל): 1:5,
+2:3, 3:3, 4:1.</p>
+<p><strong>שאלה 4.</strong> הפעילו PriorityInsert על מטופל חדש 9:3. בכל
+צעד כתבו את Head, אם המטופל החדש מוכנס עכשיו, ואת תוכן tmp. כתבו את התור
+הסופי.</p>
+<p><strong>שאלה 5.</strong> מה יקרה אם במקום &lt; בתנאי של
+PriorityInsert יהיה כתוב &lt;=? רשמו את התור הסופי לאחר הכנסת 9:3,
+והסבירו במשפט מה הבעיה.</p>
+<p><strong>שאלה 6.</strong> הפעילו Update(4, 5) על התור ההתחלתי (1:5,
+2:3, 3:3, 4:1) וכתבו את התור הסופי. הסבירו למה מטופל 4 מופיע אחרי מטופל
+1 ולא לפניו.</p>
+<p><strong>שאלה 7.</strong> כתבו פעולה bool RemoveById(int id) שמסירה את
+המטופל עם המזהה id מהתור ומחזירה true אם הוא היה בתור. שאר המטופלים
+נשארים באותו סדר.</p>
+<h2 id="חלק-ג-אתגר">חלק ג׳: אתגר</h2>
+<p><strong>שאלה 8.</strong> כתבו פעולה Queue&lt;Patient&gt;
+SplitUrgent(int minPri) שמוציאה מהתור את כל המטופלים שהעדיפות שלהם גדולה
+או שווה ל-minPri, ומחזירה אותם בתור חדש באותו סדר. שאר המטופלים נשארים
+ב-q באותו סדר.</p>
+<h2 id="מפתח-תשובות-למורה">מפתח תשובות למורה</h2>
+<p><strong>שאלה 1:</strong></p>
+<pre class="csharp"><code>public int MaxPriority()
+{
+    Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+    int max = q.Head().Priority;
+    while (!q.IsEmpty())
+    {
+        Patient p = q.Remove();
+        if (p.Priority &gt; max)
+            max = p.Priority;
+        tmp.Insert(p);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return max;
+}</code></pre>
+<p><strong>שאלה 2:</strong></p>
+<pre class="csharp"><code>public bool Contains(int id)
+{
+    Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+    bool found = false;
+    while (!q.IsEmpty())
+    {
+        Patient p = q.Remove();
+        if (p.Id == id)
+            found = true;
+        tmp.Insert(p);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return found;
+}</code></pre>
+<p>שגיאה נפוצה: return true באמצע הלולאה, שמשאיר את התור חצי ריק.</p>
+<p><strong>שאלה 3:</strong></p>
+<pre class="csharp"><code>public Patient Serve()
+{
+    if (q.IsEmpty())
+        return null;
+    return q.Remove();
+}</code></pre>
+<p><strong>שאלה 4:</strong> המעקב: Head=1:5, לא מוכנס (5 לא קטן מ-3),
+tmp=1:5. Head=2:3, לא מוכנס, tmp=1:5, 2:3. Head=3:3, לא מוכנס, tmp=1:5,
+2:3, 3:3. Head=4:1, מוכנס 9:3 לפניו, tmp=1:5, 2:3, 3:3, 9:3, 4:1. התור
+הסופי: 1:5, 2:3, 3:3, 9:3, 4:1.</p>
+<p><strong>שאלה 5:</strong> עם &lt;= המטופל 9:3 מוכנס לפני הראשון
+שהעדיפות שלו קטנה או שווה ל-3, כלומר לפני 2:3. התור הסופי: 1:5, 9:3,
+2:3, 3:3, 4:1. הבעיה: מטופל 9 עוקף מטופלים 2 ו-3 שהגיעו לפניו עם אותה
+עדיפות, וזה פוגע ביציבות.</p>
+<p><strong>שאלה 6:</strong> מטופל 4 מוסר מהתור המקורי (נשאר 1:5, 2:3,
+3:3), העדיפות שלו הופכת ל-5, והוא מוכנס שוב בעזרת PriorityInsert.
+ההשוואה היא Head().Priority &lt; 5: 1:5 לא קטן מ-5, ולכן המטופל 4 מוכנס
+מיד אחריו, לפני 2:3. התור הסופי: 1:5, 4:5, 2:3, 3:3. מטופל 4 אחרי מטופל
+1 כי ההכנסה יציבה: הוא מוכנס אחרי מי שהעדיפות שלו שווה.</p>
+<p><strong>שאלה 7:</strong></p>
+<pre class="csharp"><code>public bool RemoveById(int id)
+{
+    Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+    bool found = false;
+    while (!q.IsEmpty())
+    {
+        Patient p = q.Remove();
+        if (!found &amp;&amp; p.Id == id)
+            found = true;
+        else
+            tmp.Insert(p);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return found;
+}</code></pre>
+<p><strong>שאלה 8:</strong></p>
+<pre class="csharp"><code>public Queue&lt;Patient&gt; SplitUrgent(int minPri)
+{
+    Queue&lt;Patient&gt; res = new Queue&lt;Patient&gt;();
+    Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+    while (!q.IsEmpty())
+    {
+        Patient p = q.Remove();
+        if (p.Priority &gt;= minPri)
+            res.Insert(p);
+        else
+            tmp.Insert(p);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return res;
+}</code></pre>
+
+</main></body></html>

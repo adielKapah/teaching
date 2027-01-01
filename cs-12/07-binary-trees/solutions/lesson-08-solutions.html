@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרונות – שיעור 8: מסלולים וחיפוש הורה</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/07-binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="lesson-08-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="פתרונות-שיעור-8-מסלולים-וחיפוש-הורה">פתרונות – שיעור 8: מסלולים
+וחיפוש הורה</h1>
+<p>כל התשובות נבדקו בהרצה ב-C# על העצים הקבועים:</p>
+<p><img src="media/image1.png" style="width:6in;height:1.70845in"
+alt="העצים t1, t2, t3" /></p>
+<h2 id="רמה-א">רמה א'</h2>
+<h3 id="שאלה-1-haspathsum">שאלה 1 – HasPathSum</h3>
+<p><strong>א.</strong> ב-t1 יש שלושה מסלולים: 5, 9, 4 (סכום 18); 5, 9,
+7, 1 (סכום 22); 5, 2, 6 (סכום 13). ב-t2: 3, 8, 2 (סכום 13); 3, 8, 1
+(סכום 12); 3, 5, 4 (סכום 12).</p>
+<p><strong>ב.</strong></p>
+<table>
+<colgroup>
+<col style="width: 65%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HasPathSum(t1, 18)</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<td>HasPathSum(t1, 14)</td>
+<td>false</td>
+</tr>
+<tr class="odd">
+<td>HasPathSum(t1, 22)</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<td>HasPathSum(t2, 12)</td>
+<td>true</td>
+</tr>
+<tr class="odd">
+<td>HasPathSum(null, 0)</td>
+<td>false</td>
+</tr>
+</tbody>
+</table>
+<p>HasPathSum(t1, 14) מחזירה false למרות ש-5 + 9 = 14: הצומת 9 אינו עלה,
+ולכן 5, 9 אינו מסלול.</p>
+<p><strong>ג.</strong> s הוא הסכום שעוד חסר כדי להגיע לסכום המבוקש,
+כשמגיעים לצומת t. בזימון HasPathSum(t1, 22) הקריאה על 7 מקבלת s = 8 (22
+פחות 5 פחות 9). אחרי החיסור s = 1, והקריאה על העלה 1 מגיעה ל-0 ומחזירה
+true.</p>
+<h3 id="שאלה-2-maxpathsum">שאלה 2 – MaxPathSum</h3>
+<p><strong>א.</strong></p>
+<pre class="csharp"><code>public static int MaxPathSum(BinNode&lt;int&gt; t)
+{
+    if (!t.HasLeft() &amp;&amp; !t.HasRight())
+        return t.GetValue();
+    if (!t.HasLeft())
+        return t.GetValue() + MaxPathSum(t.GetRight());
+    if (!t.HasRight())
+        return t.GetValue() + MaxPathSum(t.GetLeft());
+    return t.GetValue() + Math.Max(MaxPathSum(t.GetLeft()), MaxPathSum(t.GetRight()));
+}</code></pre>
+<p>מקרה הבסיס הוא עלה. לצומת עם בן יחיד יש רק המשך אחד, ולכן לא משווים
+בכלל לצד הריק.</p>
+<p><strong>ב.</strong> הגרסה הקצרה נכונה כשכל הערכים חיוביים: המסלול
+האמיתי תמיד גדול מ-0, ולכן Math.Max לא בוחרת את הצד הריק. עם ערכים
+שליליים היא נכשלת. למשל עץ שבשורש 5, ויש לו רק בן ימני ‎-3. התשובה הנכונה
+היא 2 (המסלול 5, ‎-3), אבל הגרסה הקצרה מחזירה 5: היא "עוצרת" בשורש, שאינו
+עלה.</p>
+<p><strong>ג.</strong> O(n): כל צומת מבוקר פעם אחת, ובכל צומת עבודה של
+O(1).</p>
+<h3 id="שאלה-3-findparent-ו-sibling">שאלה 3 – FindParent ו-Sibling</h3>
+<p><strong>א.</strong> FindParent(t1, 7) מחזירה את הצומת 9.
+FindParent(t1, 6) מחזירה את הצומת 2. FindParent(t1, 5) מחזירה null, כי 5
+בשורש. FindParent(t1, 8) מחזירה null, כי 8 לא בעץ.</p>
+<p><strong>ב.</strong></p>
+<pre class="csharp"><code>public static int Sibling(BinNode&lt;int&gt; t, int x)
+{
+    BinNode&lt;int&gt; p = FindParent(t, x);
+    if (p == null)
+        return -1;
+    if (p.HasLeft() &amp;&amp; p.GetLeft().GetValue() == x)
+    {
+        if (p.HasRight())
+            return p.GetRight().GetValue();
+        return -1;
+    }
+    if (p.HasLeft())
+        return p.GetLeft().GetValue();
+    return -1;
+}</code></pre>
+<p>קודם בודקים אם x הוא הבן השמאלי או הימני של p, ורק אז מחזירים את הבן
+השני, אם הוא קיים.</p>
+<p><strong>ג.</strong> O(n): FindParent עוברת במקרה הגרוע על כל העץ,
+והשאר O(1).</p>
+<h2 id="רמה-ב">רמה ב'</h2>
+<h3 id="שאלה-4-מצאו-את-הבאג">שאלה 4 – מצאו את הבאג</h3>
+<p><strong>א.</strong> הפעולה של התלמיד מחזירה true בכל ארבעת המקרים.
+(t1, 18) נכון. (t1, 7) שגוי: 5, 2 אינו מסלול, כי 2 אינו עלה. (t2, 8)
+שגוי: 3, 5 אינו מסלול, כי ל-5 יש בן שמאלי. (null, 0) שגוי: בעץ ריק אין
+מסלולים.</p>
+<p><strong>ב.</strong> הפעולה בודקת אם יש מסלול מהשורש אל <strong>מקום
+ריק</strong> בעץ שהסכום שלו s. מקום ריק יכול להיות מתחת לעלה, אבל גם הבן
+החסר של צומת עם בן יחיד, ושם המסלול נעצר בצומת שאינו עלה.</p>
+<p><strong>ג.</strong> הפעולה נכונה תמיד עבור עץ מלא שאינו ריק (לכל צומת
+0 או 2 בנים, IsFull משיעור 6). בעץ כזה כל מקום ריק נמצא מתחת לעלה, ולכן
+כל מסלול למקום ריק הוא מסלול לעלה.</p>
+<h3 id="שאלה-5-countevenpaths">שאלה 5 – CountEvenPaths</h3>
+<p><strong>א.</strong></p>
+<pre class="csharp"><code>public static int CountEvenPaths(BinNode&lt;int&gt; t, int sum)
+{
+    if (t == null)
+        return 0;
+    sum = sum + t.GetValue();
+    if (!t.HasLeft() &amp;&amp; !t.HasRight())
+    {
+        if (sum % 2 == 0)
+            return 1;
+        return 0;
+    }
+    return CountEvenPaths(t.GetLeft(), sum) + CountEvenPaths(t.GetRight(), sum);
+}</code></pre>
+<p>הפרמטר sum יורד למטה (וגדל בדרך), והספירה עולה למעלה כערך מוחזר. בעלה
+מחליטים אם המסלול נספר.</p>
+<p><strong>ב.</strong> ל-sum מוסיפים את הערך של t בתוך הקריאה. בשורש עוד
+לא נצבר שום סכום, ולכן מתחילים מ-0.</p>
+<p><strong>ג.</strong> O(n): כל צומת מבוקר פעם אחת.</p>
+<h3 id="שאלה-6-שאלות-הפוכות">שאלה 6 – שאלות הפוכות</h3>
+<p><strong>א.</strong> 21: כל ששת הערכים על מסלול אחד, בשרוך. מסלול לא
+יכול להכיל יותר מכל הערכים, ולכן אי אפשר יותר.</p>
+<p><img src="media/image2.png" style="width:6in;height:7.19522in"
+alt="שרוך עם הערכים 1 עד 6" /></p>
+<p><strong>ב.</strong> 9. למשל העץ הבא: 1 בשורש, בצד אחד 2 ומתחתיו 6,
+ובצד השני 3 ומתחתיו 4 ו-5. סכומי המסלולים: 9, 8, 9.</p>
+<p><img src="media/image3.png" style="width:6in;height:3.89641in"
+alt="עץ שבו המסלול הגדול ביותר הוא 9" /></p>
+<p>למה אי אפשר פחות: המסלול שעובר דרך 6 כולל גם את השורש. אם 6 בשורש,
+המסלול שעובר דרך 5 שווה לפחות 6 + 5 = 11. אם יש צומת נוסף בין השורש ל-6,
+המסלול שלו לפחות 1 + 2 + 6 = 9. נשאר המקרה ש-6 הוא בן ישיר של השורש: אז
+ארבעת הערכים האחרים יושבים מתחת לבן השני, ובדיקה של האפשרויות נותנת 10
+לפחות. התשובה נבדקה בהרצה על כל 95,040 העצים האפשריים.</p>
+<h2 id="רמה-ג">רמה ג'</h2>
+<h3 id="שאלה-7-what-ו-uncle">שאלה 7 – What ו-Uncle</h3>
+<p><strong>א.</strong> What(t1, 7) מחזירה 21 (5 + 9 + 7). What(t1, 6)
+מחזירה 13 (5 + 2 + 6). What(t1, 8) מחזירה ‎-1. What(t2, 4) מחזירה 12 (3 +
+5 + 4).</p>
+<p><strong>ב.</strong> אם x נמצא בעץ, הפעולה מחזירה את סכום הערכים
+במסלול מהשורש ועד הצומת שהערך שלו x, כולל שניהם. אם x לא בעץ היא מחזירה
+‎-1.</p>
+<p><strong>ג.</strong> (9 נק')</p>
+<pre class="csharp"><code>public static int Uncle(BinNode&lt;int&gt; t, int x)
+{
+    BinNode&lt;int&gt; p = FindParent(t, x);
+    if (p == null)
+        return -1;
+    BinNode&lt;int&gt; g = FindParent(t, p.GetValue());
+    if (g == null)
+        return -1;
+    if (g.GetLeft() == p)
+    {
+        if (g.HasRight())
+            return g.GetRight().GetValue();
+        return -1;
+    }
+    if (g.HasLeft())
+        return g.GetLeft().GetValue();
+    return -1;
+}</code></pre>
+<p>g.GetLeft() == p משווה הפניות: האם p הוא הבן השמאלי של g. אפשר גם
+להשוות ערכים, כי הערכים שונים.</p>
+<p>מחוון: מציאת ההורה וטיפול ב-null (2), מציאת הסב דרך הערך של ההורה
+וטיפול ב-null (3), זיהוי הצד של ההורה (2), החזרת הבן השני של הסב או ‎-1
+כשאין (2). קריסה על GetValue() של בן חסר – מוריד 2.</p>
+<p><strong>ד.</strong></p>
+<ol type="1">
+<li><p>21: שרוך שבו 6 בתחתית (כמו בשאלה 6 א). כל הערכים על המסלול מהשורש
+ל-6.</p></li>
+<li><p>7: 1 בשורש ו-6 בן שלו (עלה). המסלול חייב לכלול את השורש ואת 6,
+ולכן 6 + 1 = 7 הוא המינימום. שאר הערכים מתחת לבן השני של השורש.</p></li>
+</ol>
+<p><img src="media/image4.png" style="width:6in;height:4.99601in"
+alt="עץ שבו What(t, 6) מחזירה 7" /></p>
+<p><strong>ה.</strong> What: O(n), כל צומת מבוקר פעם אחת לכל היותר.
+Uncle: O(n), שני זימונים של FindParent (כל אחד O(n)) ועוד O(1).</p>
+
+</main></body></html>

@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה עם תשובות – תנאים מורכבים (כיתה י&#x27;)</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-foundations/index.html">מדמ&quot;ח יסודות (י–י&quot;א)</a> › <a href="../../../cs-foundations/06-unit-03-conditions/index.html">יחידה 3 – תנאים ו־bool (כיתה י&#x27;)</a></nav>
+<p class="dl">⬇ <a href="solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-עם-תשובות-תנאים-מורכבים-כיתה-י">דף עבודה עם תשובות –
+תנאים מורכבים (כיתה י')</h1>
+<p>‏12 בנוב׳ 2026‏ · @adiel</p>
+<h2 id="הוראות">הוראות</h2>
+<p>זהו העותק למורה: אותן 12 שאלות מדף העבודה, ואחרי כל שאלה תשובה מלאה.
+כל הקוד וכל הפלטים נבדקו בהרצה.</p>
+<ul>
+<li><p>הפתרונות כתובים בשפת C#, ומשתמשים רק במה שנלמד עד תנאים.</p></li>
+<li><p>בשאלות הכתיבה מופיע פתרון אחד אפשרי. כל פתרון שנותן את אותו פלט
+על כל הקלטים מתקבל.</p></li>
+<li><p>הקלט נקלט בעזרת int.Parse(Console.ReadLine()). בקטעים הקצרים
+השמטנו את שורות הקלט.</p></li>
+</ul>
+<h2 id="חלק-א-תנאים-משולבים">חלק א – תנאים משולבים</h2>
+<h3 id="שאלה-1-סיווג-ציון">שאלה 1 – סיווג ציון</h3>
+<p>א. כתבו תוכנית שקולטת ציון שלם ומדפיסה את הדירוג שלו לפי הטבלה. בשאלה
+זו <strong>כן</strong> בודקים את הקלט: עבור ציון מחוץ לתחום 0–100
+מדפיסים Error.</p>
+<table>
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 53%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ציון</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>90–100</td>
+<td>Excellent</td>
+</tr>
+<tr class="even">
+<td>80–89</td>
+<td>Very Good</td>
+</tr>
+<tr class="odd">
+<td>70–79</td>
+<td>Good</td>
+</tr>
+<tr class="even">
+<td>55–69</td>
+<td>Pass</td>
+</tr>
+<tr class="odd">
+<td>0–54</td>
+<td>Fail</td>
+</tr>
+</tbody>
+</table>
+<p>ב. תלמיד כתב את הקטע הבא:</p>
+<pre class="csharp"><code>if (grade &gt;= 55) Console.WriteLine(&quot;Pass&quot;);
+else if (grade &gt;= 70) Console.WriteLine(&quot;Good&quot;);
+else if (grade &gt;= 90) Console.WriteLine(&quot;Excellent&quot;);
+else Console.WriteLine(&quot;Fail&quot;);</code></pre>
+<p>מה יודפס עבור הציון 95? האם יש ציון שעבורו יודפס Excellent? הסבירו
+במשפט אחד את הבעיה.</p>
+<blockquote>
+<p><strong>תשובה – סעיף א</strong></p>
+</blockquote>
+<pre class="csharp"><code>int grade = int.Parse(Console.ReadLine());
+if (grade &lt; 0 || grade &gt; 100) Console.WriteLine(&quot;Error&quot;);
+else if (grade &gt;= 90) Console.WriteLine(&quot;Excellent&quot;);
+else if (grade &gt;= 80) Console.WriteLine(&quot;Very Good&quot;);
+else if (grade &gt;= 70) Console.WriteLine(&quot;Good&quot;);
+else if (grade &gt;= 55) Console.WriteLine(&quot;Pass&quot;);
+else Console.WriteLine(&quot;Fail&quot;);</code></pre>
+<p>בדיקות: 95 ← Excellent, 89 ← Very Good, 72 ← Good, 55 ← Pass, 54 ←
+Fail, 101 ← Error, 3- ← Error. בזכות ה־ else if לא צריך לכתוב תחום כפול
+(למשל grade &gt;= 80 &amp;&amp; grade &lt; 90), כי לענף מגיעים רק אם כל
+התנאים שלפניו היו false.</p>
+<blockquote>
+<p><strong>תשובה – סעיף ב</strong></p>
+</blockquote>
+<p>עבור 95 יודפס Pass. אין ציון שעבורו יודפס Excellent או Good. הבעיה:
+כל ציון גדול מ־55 „נתפס“ כבר בתנאי הראשון, ולכן התנאים הבאים לעולם לא
+נבדקים. בשרשרת else if עם &gt;= צריך לעבור מהתנאי המחמיר למקל.</p>
+<h3 id="שאלה-2-משולש">שאלה 2 – משולש</h3>
+<p>קולטים שלושה מספרים שלמים חיוביים a, b, c, אורכי צלעות. משולש קיים רק
+אם סכום כל שתי צלעות גדול מהצלע השלישית.</p>
+<p>א. כתבו תוכנית שמדפיסה Not a triangle אם אין משולש. אם יש משולש, היא
+מדפיסה את סוגו: Equilateral (שווה צלעות), Isosceles (שווה שוקיים) או
+Scalene (שונה צלעות).</p>
+<p>ב. הוסיפו לתוכנית: אם המשולש ישר זווית, יודפס גם Right. שימו לב: הצלע
+הארוכה יכולה להיות כל אחת מהשלוש.</p>
+<p>ג. מה תדפיס התוכנית שלכם עבור כל אחד מהקלטים: (3, 4, 5), (5, 5, 8),
+(2, 2, 5), (13, 5, 12)?</p>
+<blockquote>
+<p><strong>תשובה – סעיפים א וב</strong></p>
+</blockquote>
+<pre class="csharp"><code>int a = int.Parse(Console.ReadLine());
+int b = int.Parse(Console.ReadLine());
+int c = int.Parse(Console.ReadLine());
+if (a + b &gt; c &amp;&amp; a + c &gt; b &amp;&amp; b + c &gt; a)
+{
+    if (a == b &amp;&amp; b == c) Console.WriteLine(&quot;Equilateral&quot;);
+    else if (a == b || b == c || a == c) Console.WriteLine(&quot;Isosceles&quot;);
+    else Console.WriteLine(&quot;Scalene&quot;);
+
+    // סעיף ב
+    if (a * a + b * b == c * c || a * a + c * c == b * b || b * b + c * c == a * a)
+        Console.WriteLine(&quot;Right&quot;);
+}
+else
+{
+    Console.WriteLine(&quot;Not a triangle&quot;);
+}</code></pre>
+<p>בדיקת שווה הצלעות חייבת להיות לפני שווה השוקיים: משולש שווה צלעות
+מקיים גם את התנאי a == b. בסעיף ב עדיף הכפלה a * a על פני Math.Pow, כי
+Math.Pow מחזיר double.</p>
+<blockquote>
+<p><strong>תשובה – סעיף ג</strong></p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 79%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3, 4, 5</td>
+<td>Scalene, Right</td>
+</tr>
+<tr class="even">
+<td>5, 5, 8</td>
+<td>Isosceles</td>
+</tr>
+<tr class="odd">
+<td>2, 2, 5</td>
+<td>Not a triangle (2 + 2 לא גדול מ־5)</td>
+</tr>
+<tr class="even">
+<td>13, 5, 12</td>
+<td>Scalene, Right (היתר הוא a)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-3-פירוק-מספר-תלתספרתי">שאלה 3 – פירוק מספר תלת־ספרתי</h3>
+<p>כתבו תוכנית שקולטת מספר חיובי בן 3 ספרות ומדפיסה:</p>
+<ol type="1">
+<li><p>את סכום הספרות.</p></li>
+<li><p>את הספרה הגדולה ביותר.</p></li>
+<li><p>את המילה Balanced אם ספרת העשרות שווה לסכום ספרת המאות וספרת
+האחדות, ואת המילים Not balanced אחרת.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 79%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>132</td>
+<td>Sum: 6, Max: 3, Balanced</td>
+</tr>
+<tr class="even">
+<td>707</td>
+<td>Sum: 14, Max: 7, Not balanced</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>תשובה</strong></p>
+</blockquote>
+<pre class="csharp"><code>int num = int.Parse(Console.ReadLine());
+int hundreds = num / 100;
+int tens = num / 10 % 10;
+int units = num % 10;
+
+int sum = hundreds + tens + units;
+int max = hundreds;
+if (tens &gt; max) max = tens;
+if (units &gt; max) max = units;
+
+Console.WriteLine(&quot;Sum: &quot; + sum);
+Console.WriteLine(&quot;Max: &quot; + max);
+if (tens == hundreds + units) Console.WriteLine(&quot;Balanced&quot;);
+else Console.WriteLine(&quot;Not balanced&quot;);</code></pre>
+<p>דוגמאות נוספות: 385 ← Sum: 16, Max: 8, Balanced. 264 ← Sum: 12, Max:
+6, Balanced. המקסימום נמצא בתבנית „מקסימום זמני“, אותה תבנית שתשמש בהמשך
+בלולאות.</p>
+<h3 id="שאלה-4-שנה-מעוברת">שאלה 4 – שנה מעוברת</h3>
+<p>שנה היא מעוברת אם היא מתחלקת ב־4 ולא מתחלקת ב־100, או שהיא מתחלקת
+ב־400.</p>
+<p>א. כתבו תוכנית שקולטת שנה ומדפיסה Leap או Not leap. השתמשו בתנאי אחד
+עם &amp;&amp; ו־||.</p>
+<p>ב. תלמידה כתבה את התנאי הבא:</p>
+<pre class="csharp"><code>if (y % 4 == 0 || y % 100 != 0 &amp;&amp; y % 400 == 0)
+    Console.WriteLine(&quot;Leap&quot;);
+else
+    Console.WriteLine(&quot;Not leap&quot;);</code></pre>
+<p>מה יודפס עבור השנים 2024, 2023 ו־1900? האם התנאי נכון? אם לא, תנו שנה
+שעבורה התוכנית טועה, והסבירו מה מחושב קודם: &amp;&amp; או ||.</p>
+<blockquote>
+<p><strong>תשובה – סעיף א</strong></p>
+</blockquote>
+<pre class="csharp"><code>int y = int.Parse(Console.ReadLine());
+if (y % 4 == 0 &amp;&amp; y % 100 != 0 || y % 400 == 0)
+    Console.WriteLine(&quot;Leap&quot;);
+else
+    Console.WriteLine(&quot;Not leap&quot;);</code></pre>
+<p>בדיקות: 2024 ← Leap, 2023 ← Not leap, 1900 ← Not leap, 2000 ← Leap.
+אפשר להוסיף סוגריים לקריאות: (y % 4 == 0 &amp;&amp; y % 100 != 0) || y %
+400 == 0.</p>
+<blockquote>
+<p><strong>תשובה – סעיף ב</strong></p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 42%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שנה</th>
+<th>פלט התלמידה</th>
+<th>תשובה נכונה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2024</td>
+<td>Leap</td>
+<td>Leap</td>
+</tr>
+<tr class="even">
+<td>2023</td>
+<td>Not leap</td>
+<td>Not leap</td>
+</tr>
+<tr class="odd">
+<td>1900</td>
+<td>Leap</td>
+<td>Not leap</td>
+</tr>
+</tbody>
+</table>
+<p>התנאי שגוי. &amp;&amp; מחושב לפני ||, ולכן התנאי שקול ל־ y % 4 == 0
+|| (y % 100 != 0 &amp;&amp; y % 400 == 0). כל שנה שמתחלקת ב־4 נחשבת
+מעוברת, ולכן התוכנית טועה בשנים כמו 1900 ו־2100. החלק שאחרי || לעולם לא
+מתקיים, כי מספר שמתחלק ב־400 מתחלק גם ב־100.</p>
+<h2 id="חלק-ב-מעקב-והנדסה-הפוכה">חלק ב – מעקב והנדסה הפוכה</h2>
+<h3 id="שאלה-5-מעקב-על-תנאים-מקוננים">שאלה 5 – מעקב על תנאים
+מקוננים</h3>
+<p>נתון קטע התוכנית הבא. a, b ו־ c הם מספרים שלמים שנקלטו מהמשתמש.</p>
+<pre class="csharp"><code>int res = 0;
+if (a &gt; b)
+{
+    if (a &gt; c) res = a - c;
+    else res = c - b;
+}
+else if (b % 2 == 0)
+{
+    res = b / 2 + c;
+}
+else
+{
+    res = a * c % 7;
+}
+Console.WriteLine(res);</code></pre>
+<p>א. העתיקו ומלאו את טבלת המעקב עבור ארבעת הקלטים. בעמודה "תנאים" כתבו
+את ערך כל תנאי שנבדק (true / false).</p>
+<p>ב. תנו קלט שעבורו יודפס 0, והביצוע עובר בענף ה־ else האחרון.</p>
+<p>ג. האם ייתכן שיודפס 0 כשהביצוע עובר בשורה res = a - c? נמקו.</p>
+<blockquote>
+<p><strong>תשובה – סעיף א</strong></p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 42%" />
+<col style="width: 19%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>a</th>
+<th>b</th>
+<th>c</th>
+<th>תנאים שנבדקו</th>
+<th>res</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>9</td>
+<td>4</td>
+<td>6</td>
+<td>a &gt; b: true, a &gt; c: true</td>
+<td>9 - 6 = 3</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>2</td>
+<td>6</td>
+<td>a &gt; b: true, a &gt; c: false</td>
+<td>6 - 2 = 4</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>8</td>
+<td>3</td>
+<td>a &gt; b: false, b % 2 == 0: true</td>
+<td>8 / 2 + 3 = 7</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>7</td>
+<td>4</td>
+<td>a &gt; b: false, b % 2 == 0: false</td>
+<td>20 % 7 = 6</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>תשובה – סעיף ב</strong></p>
+</blockquote>
+<p>צריך a &lt;= b, b אי־זוגי, ומכפלה a * c שמתחלקת ב־7. למשל a = 7, b =
+9, c = 1: מתקבל 7 % 7 = 0. כל קלט שמקיים את שלושת התנאים מתקבל (למשל 2,
+3, 7).</p>
+<blockquote>
+<p><strong>תשובה – סעיף ג</strong></p>
+</blockquote>
+<p>לא. לשורה res = a - c מגיעים רק כשהתנאי a &gt; c מתקיים, ולכן a - c
+תמיד חיובי (לפחות 1).</p>
+<h3 id="שאלה-6-הנדסה-הפוכה">שאלה 6 – הנדסה הפוכה</h3>
+<p>נתונה התוכנית הבאה. הקלט x הוא מספר חיובי בן 3 ספרות.</p>
+<pre class="csharp"><code>int x = int.Parse(Console.ReadLine());
+int a = x / 100, b = x / 10 % 10, c = x % 10;
+int res = 0;
+if (a &gt; b) res += a * 100;
+else res += b * 100;
+if (c % 2 == 0) res += c;
+else res += 1;
+Console.WriteLine(res);</code></pre>
+<p>א. מלאו את טבלת המעקב עבור הקלטים 748 ו־199.</p>
+<p>ב. תנו שני קלטים שונים שעבור כל אחד מהם יודפס 301.</p>
+<p>ג. הסבירו מדוע אין קלט שעבורו יודפס 305.</p>
+<p>ד. (אתגר) כמה מספרים תלת־ספרתיים יש שעבורם יודפס 301? פרטו איך
+ספרתם.</p>
+<blockquote>
+<p><strong>תשובה – סעיף א</strong></p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 28%" />
+<col style="width: 31%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>x</th>
+<th>a</th>
+<th>b</th>
+<th>c</th>
+<th>res אחרי התנאי הראשון</th>
+<th>res בסוף</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>748</td>
+<td>7</td>
+<td>4</td>
+<td>8</td>
+<td>700 (a &gt; b)</td>
+<td>708 (c זוגי, מוסיפים 8)</td>
+<td>708</td>
+</tr>
+<tr class="even">
+<td>199</td>
+<td>1</td>
+<td>9</td>
+<td>9</td>
+<td>900 (a &gt; b לא מתקיים)</td>
+<td>901 (c אי־זוגי, מוסיפים 1)</td>
+<td>901</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>תשובה – סעיף ב</strong></p>
+</blockquote>
+<p>ספרת המאות של res היא הגדולה מבין a ו־ b, ולכן צריך שהגדולה מביניהן
+תהיה 3. כדי להוסיף 1 צריך ש־ c תהיה אי־זוגית. דוגמאות: 315 ו־135. גם
+331, 237 ועוד מתקבלים.</p>
+<blockquote>
+<p><strong>תשובה – סעיף ג</strong></p>
+</blockquote>
+<p>ספרת האחדות של res יכולה להיות רק c זוגי (0, 2, 4, 6, 8) או 1 (כש־ c
+אי־זוגי). הספרה 5 לא יכולה להופיע בספרת האחדות, ולכן 305 לא יודפס
+לעולם.</p>
+<blockquote>
+<p><strong>תשובה – סעיף ד</strong></p>
+</blockquote>
+<p>30 מספרים. צריך שהגדולה מבין a ו־ b תהיה 3, וזכרו ש־ a לא יכולה להיות
+0. אם a = 3, יש 4 אפשרויות ל־ b (0 עד 3). אם a היא 1 או 2, חייב להיות b
+= 3, כלומר עוד 2 אפשרויות. בסך הכול 6 זוגות (a, b), ולכל זוג 5 ערכים
+אי־זוגיים ל־ c: 6 × 5 = 30. התוצאה אומתה במעבר על כל המספרים מ־100 עד
+999.</p>
+<h3 id="שאלה-7-מלכודות-של-c">שאלה 7 – מלכודות של C#</h3>
+<p>מה יודפס בכל שורה? ענו בלי להריץ את הקוד.</p>
+<pre class="csharp"><code>int a = 7, b = 8, c = 8;
+Console.WriteLine(Math.Round(2.5));      // 1
+Console.WriteLine(Math.Round(3.5));      // 2
+Console.WriteLine(-7 % 3);               // 3
+Console.WriteLine(7 % -3);               // 4
+Console.WriteLine((a + b + c) / 3);      // 5
+double d = 10 / 4;
+Console.WriteLine(d);                    // 6
+double e = 10 / 4.0;
+Console.WriteLine(e);                    // 7
+Console.WriteLine(5 &gt; 3 &amp;&amp; 2 &gt; 4);       // 8
+Console.WriteLine((int)7.9);             // 9</code></pre>
+<p>סעיף נוסף: אילו ערכים יכול להחזיר rnd.Next(1, 6)? כתבו ביטוי שמגריל
+תוצאה של קוביה רגילה (1 עד 6).</p>
+<blockquote>
+<p><strong>תשובה</strong></p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 12%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2</td>
+<td>עיגול בנקאי: מספר שמסתיים ב־.5 מעוגל למספר הזוגי הקרוב</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>4</td>
+<td>עיגול בנקאי, 4 הוא הזוגי הקרוב</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>1-</td>
+<td>לשארית יש את הסימן של המחולק (7-)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>1</td>
+<td>המחולק 7 חיובי, ולכן השארית חיובית</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>7</td>
+<td>23 / 3 בין מספרים שלמים היא חלוקת שלמים</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>2</td>
+<td>החלוקה 10 / 4 מחושבת כשלמים (2) לפני ההצבה, והערך 2.0 מודפס בלי
+.0</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>2.5</td>
+<td>אחד המספרים הוא double, ולכן החלוקה מדויקת</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>False</td>
+<td>bool מודפס באות גדולה</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>7</td>
+<td>המרה ל־ int קוטעת את החלק העשרוני ולא מעגלת</td>
+</tr>
+</tbody>
+</table>
+<p>סעיף נוסף: rnd.Next(1, 6) מחזיר ערכים מ־1 עד 5, כי הגבול העליון לא
+נכלל. קוביה רגילה: rnd.Next(1, 7).</p>
+<h2 id="חלק-ג-שאלות-ברמת-בגרות">חלק ג – שאלות ברמת בגרות</h2>
+<h3 id="שאלה-8-מספר-מדרגה">שאלה 8 – מספר מדרגה</h3>
+<p>מספר תלת־ספרתי נקרא <strong>מספר מדרגה</strong> אם כל ספרה בו גדולה
+ב־1 מהספרה שמשמאלה. למשל 123 ו־789.</p>
+<p>א. כתבו תוכנית שקולטת מספר חיובי בן 3 ספרות ומדפיסה Step אם הוא מספר
+מדרגה, ואת Not step אחרת.</p>
+<p>ב. הרחיבו את התוכנית: אם כל ספרה קטנה ב־1 מהספרה שמשמאלה (למשל 321 או
+765), יודפס Down step.</p>
+<p>ג. מה תדפיס התוכנית עבור 890, 901 ו־111? הסבירו.</p>
+<blockquote>
+<p><strong>תשובה – סעיפים א וב</strong></p>
+</blockquote>
+<pre class="csharp"><code>int num = int.Parse(Console.ReadLine());
+int h = num / 100;
+int t = num / 10 % 10;
+int u = num % 10;
+
+if (t == h + 1 &amp;&amp; u == t + 1) Console.WriteLine(&quot;Step&quot;);
+else if (t == h - 1 &amp;&amp; u == t - 1) Console.WriteLine(&quot;Down step&quot;);   // סעיף ב
+else Console.WriteLine(&quot;Not step&quot;);</code></pre>
+<p>בדיקות: 123 ← Step, 789 ← Step, 321 ← Down step, 765 ← Down step, 124
+← Not step.</p>
+<blockquote>
+<p><strong>תשובה – סעיף ג</strong></p>
+</blockquote>
+<p>שלושת הקלטים מדפיסים Not step. ב־890 הספרה שאחרי 9 היא 0 ולא 10, כי
+אין „מעבר“ בספרות. ב־901 הספרה 0 אינה 9 + 1. ב־111 הספרות שוות, ולא
+גדלות או קטנות ב־1.</p>
+<h3 id="שאלה-9-מספר-זברה">שאלה 9 – מספר זברה</h3>
+<p>מספר בן 5 ספרות נקרא <strong>מספר זברה</strong> אם מתקיימים בו שלושת
+התנאים: הוא פלינדרום, הוא בנוי משתי ספרות שונות בדיוק, ואין בו שתי ספרות
+זהות צמודות. למשל 12121 ו־90909 הם מספרי זברה, ו־12321, 11111 ו־12212
+אינם.</p>
+<p>א. כתבו תוכנית שקולטת מספר חיובי בן 5 ספרות ומדפיסה Palindrome או Not
+palindrome.</p>
+<p>ב. הרחיבו את התוכנית כך שתדפיס Zebra או Not zebra. ניתן להיעזר בקטע
+מסעיף א.</p>
+<p>ג. הסבירו מדוע במספר זברה הספרות במקומות 1, 3 ו־5 חייבות להיות זהות.
+כתבו תנאי קצר יותר שבודק אם מספר הוא מספר זברה.</p>
+<blockquote>
+<p><strong>תשובה – סעיפים א וב</strong></p>
+</blockquote>
+<pre class="csharp"><code>int num = int.Parse(Console.ReadLine());
+int d1 = num / 10000;
+int d2 = num / 1000 % 10;
+int d3 = num / 100 % 10;
+int d4 = num / 10 % 10;
+int d5 = num % 10;
+
+// סעיף א
+bool isPal = d1 == d5 &amp;&amp; d2 == d4;
+if (isPal) Console.WriteLine(&quot;Palindrome&quot;);
+else Console.WriteLine(&quot;Not palindrome&quot;);
+
+// סעיף ב: בפלינדרום הספרות הן רק d1, d2, d3
+bool twoDigits = (d1 == d2 || d1 == d3 || d2 == d3) &amp;&amp; !(d1 == d2 &amp;&amp; d2 == d3);
+bool noSameNeighbors = d1 != d2 &amp;&amp; d2 != d3 &amp;&amp; d3 != d4 &amp;&amp; d4 != d5;
+if (isPal &amp;&amp; twoDigits &amp;&amp; noSameNeighbors) Console.WriteLine(&quot;Zebra&quot;);
+else Console.WriteLine(&quot;Not zebra&quot;);</code></pre>
+<p>בדיקות: 12121 ← Palindrome, Zebra. 12321 ← Palindrome, Not zebra.
+11111 ← Palindrome, Not zebra. 12212 ← Not palindrome, Not zebra.</p>
+<p>התנאי twoDigits פירושו „לפחות שתיים שוות, אבל לא שלושתן“. מספיק לבדוק
+את d1, d2 ו־ d3, כי בפלינדרום d4 ו־ d5 הן עותקים שלהן.</p>
+<blockquote>
+<p><strong>תשובה – סעיף ג</strong></p>
+</blockquote>
+<p>אין ספרות צמודות זהות, ולכן d3 שונה מ־ d2. יש רק שתי ספרות שונות,
+ולכן d3 חייבת להיות שווה ל־ d1. מהפלינדרום d5 שווה ל־ d1. לכן מספר זברה
+הוא תמיד בצורה ABABA.</p>
+<pre class="csharp"><code>if (d1 == d3 &amp;&amp; d3 == d5 &amp;&amp; d2 == d4 &amp;&amp; d1 != d2) Console.WriteLine(&quot;Zebra&quot;);
+else Console.WriteLine(&quot;Not zebra&quot;);</code></pre>
+<p>שני התנאים נותנים את אותה תשובה על כל המספרים מ־10000 עד 99999. יש
+בדיוק 81 מספרי זברה.</p>
+<h3 id="שאלה-10-רצף-עולה-הארוך-ביותר">שאלה 10 – רצף עולה הארוך
+ביותר</h3>
+<p>קולטים 4 מספרים שלמים בזה אחר זה. רצף עולה הוא קבוצת מספרים צמודים
+שכל אחד מהם גדול מהקודם לו (גדול ממש, לא שווה).</p>
+<p>א. כתבו תוכנית שמדפיסה את אורך הרצף העולה הארוך ביותר, עם המשתנים
+num, prev, count ו־ max בלבד. דוגמאות: 3, 5, 2, 8 ← 2. 1, 2, 3, 0 ← 3.
+5, 4, 3, 2 ← 1. 4, 4, 5, 6 ← 3.</p>
+<p>ב. מלאו טבלת מעקב על התוכנית שלכם עבור הקלט 7, 1, 2, 3, עם העמודות
+num, prev, count, max.</p>
+<blockquote>
+<p><strong>תשובה – סעיף א</strong></p>
+</blockquote>
+<pre class="csharp"><code>int prev = int.Parse(Console.ReadLine());
+int count = 1, max = 1;
+
+int num = int.Parse(Console.ReadLine());      // מספר שני
+if (num &gt; prev) count++;
+else count = 1;
+if (count &gt; max) max = count;
+prev = num;
+
+num = int.Parse(Console.ReadLine());          // מספר שלישי
+if (num &gt; prev) count++;
+else count = 1;
+if (count &gt; max) max = count;
+prev = num;
+
+num = int.Parse(Console.ReadLine());          // מספר רביעי
+if (num &gt; prev) count++;
+else count = 1;
+if (count &gt; max) max = count;
+
+Console.WriteLine(max);</code></pre>
+<p>הבלוק חוזר על עצמו 3 פעמים בדיוק אותו דבר. זה בדיוק גוף הלולאה שילמדו
+בהמשך (LongestIncrease מהבגרות).</p>
+<blockquote>
+<p><strong>תשובה – סעיף ב</strong></p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 7%" />
+<col style="width: 36%" />
+<col style="width: 14%" />
+<col style="width: 8%" />
+<col style="width: 7%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שלב</th>
+<th>num</th>
+<th>prev (לפני ההשוואה)</th>
+<th>num &gt; prev</th>
+<th>count</th>
+<th>max</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>אתחול</td>
+<td>–</td>
+<td>7</td>
+<td>–</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>מספר שני</td>
+<td>1</td>
+<td>7</td>
+<td>false</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>מספר שלישי</td>
+<td>2</td>
+<td>1</td>
+<td>true</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>מספר רביעי</td>
+<td>3</td>
+<td>2</td>
+<td>true</td>
+<td>3</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>פלט: 3.</p>
+<h3 id="שאלה-11-משחק-קוביות">שאלה 11 – משחק קוביות</h3>
+<p>מגרילים שתי קוביות (1 עד 6). אם יצא זוג, הניקוד הוא פי 2 מהסכום.
+אחרת, אם הסכום הוא 7, הניקוד הוא 0. בכל מקרה אחר הניקוד הוא הסכום.</p>
+<p>א. כתבו תוכנית שמגרילה שתי קוביות ומדפיסה את ערכי הקוביות ואת
+הניקוד.</p>
+<p>ב. מה הניקוד הנמוך ביותר והניקוד הגבוה ביותר שאפשר לקבל? תנו ערכי
+קוביות לכל אחד מהם.</p>
+<p>ג. האם אפשר לקבל ניקוד 2? וניקוד 7? נמקו.</p>
+<blockquote>
+<p><strong>תשובה – סעיף א</strong></p>
+</blockquote>
+<pre class="csharp"><code>Random rnd = new Random();
+int d1 = rnd.Next(1, 7);
+int d2 = rnd.Next(1, 7);
+int sum = d1 + d2;
+int score;
+if (d1 == d2) score = sum * 2;
+else if (sum == 7) score = 0;
+else score = sum;
+Console.WriteLine(&quot;Dice: &quot; + d1 + &quot;, &quot; + d2);
+Console.WriteLine(&quot;Score: &quot; + score);</code></pre>
+<p>סדר התנאים לא משנה כאן, כי זוג לעולם לא נותן סכום 7 (סכום של זוג הוא
+תמיד זוגי).</p>
+<blockquote>
+<p><strong>תשובה – סעיף ב</strong></p>
+</blockquote>
+<p>הניקוד הנמוך ביותר הוא 0, למשל כשיוצאים 1 ו־6 או 3 ו־4. הניקוד הגבוה
+ביותר הוא 24, כשיוצאים 6 ו־6.</p>
+<blockquote>
+<p><strong>תשובה – סעיף ג</strong></p>
+</blockquote>
+<p>ניקוד 2 אי אפשר לקבל: הסכום 2 מתקבל רק מ־1 ו־1, שהוא זוג, ולכן הניקוד
+יהיה 4. גם ניקוד 7 אי אפשר לקבל: סכום 7 נותן 0, וניקוד של זוג הוא תמיד
+זוגי. במעבר על כל 36 הצירופים מתקבלים הניקודים 0, 3, 4, 5, 6, 8, 9, 10,
+11, 12, 16, 20 ו־24.</p>
+<h3 id="שאלה-12-מיון-שלושה-מספרים">שאלה 12 – מיון שלושה מספרים</h3>
+<p>א. כתבו תוכנית שקולטת שלושה מספרים שלמים ושומרת את הגדול ביותר במשתנה
+max ואת הקטן ביותר במשתנה min.</p>
+<p>ב. הרחיבו את התוכנית כך שתדפיס את שלושת המספרים בסדר עולה, בעזרת הקטע
+מסעיף א ובלי להוסיף תנאים. דוגמאות: 7, 2, 5 ← 2 5 7. 3, 3, 1 ← 1 3
+3.</p>
+<blockquote>
+<p><strong>תשובה</strong></p>
+</blockquote>
+<pre class="csharp"><code>int a = int.Parse(Console.ReadLine());
+int b = int.Parse(Console.ReadLine());
+int c = int.Parse(Console.ReadLine());
+
+// סעיף א
+int max = a, min = a;
+if (b &gt; max) max = b;
+if (c &gt; max) max = c;
+if (b &lt; min) min = b;
+if (c &lt; min) min = c;
+
+// סעיף ב
+int mid = a + b + c - max - min;
+Console.WriteLine(min + &quot; &quot; + mid + &quot; &quot; + max);</code></pre>
+<p>המספר האמצעי הוא מה שנשאר מהסכום אחרי שמורידים את הגדול ואת הקטן. זה
+עובד גם כשיש ערכים זהים: 3, 3, 1 ← 1 3 3, ו־9, 9, 9 ← 9 9 9.</p>
+
+</main></body></html>

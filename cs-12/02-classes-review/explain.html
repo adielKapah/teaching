@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סיכום נושאים למבחן – רקורסיה, יעילות, תור ושרשרת חוליות</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/02-classes-review/index.html">חזרה על מחלקות</a></nav>
+<p class="dl">⬇ <a href="explain.docx" download>הורדה כקובץ Word</a></p><h1 id="סיכום-נושאים-למבחן-רקורסיה-יעילות-תור-ושרשרת-חוליות">סיכום
+נושאים למבחן – רקורסיה, יעילות, תור ושרשרת חוליות</h1>
+<h2 id="רקורסיה">1. רקורסיה</h2>
+<p>פעולה רקורסיבית קוראת לעצמה על קלט קטן יותר, עד שמגיעים לתנאי
+העצירה.</p>
+<p><strong>שלוש שאלות לפני שכותבים:</strong></p>
+<ol type="1">
+<li><p>מתי עוצרים, ומה מחזירים אז?</p></li>
+<li><p>איך מקטינים את הקלט? למשל n / 10, n - 1 או i + 1.</p></li>
+<li><p>מה עושים עם התשובה שחזרה?</p></li>
+</ol>
+<p><strong>רקורסיה על ספרות של מספר:</strong> n % 10 היא הספרה האחרונה,
+ו-n / 10 הוא המספר בלעדיה.</p>
+<pre class="csharp"><code>public static int CountDigits(int n)
+{
+    if (n &lt; 10)
+        return 1;
+    return 1 + CountDigits(n / 10);
+}</code></pre>
+<p><strong>רקורסיה על מערך:</strong> המקום i מתקדם בכל קריאה, והמערך לא
+משתנה. הזימון הראשון הוא Sum(arr, 0).</p>
+<pre class="csharp"><code>public static int Sum(int[] arr, int i)
+{
+    if (i == arr.Length)
+        return 0;
+    return arr[i] + Sum(arr, i + 1);
+}</code></pre>
+<p><strong>מה שלפני הקריאה ומה שאחריה:</strong> שורה שכתובה לפני הקריאה
+מתבצעת בדרך למטה. שורה שכתובה אחריה מתבצעת בדרך חזרה, בסדר הפוך.</p>
+<pre class="csharp"><code>public static void Print(int n)
+{
+    if (n &gt; 0)
+    {
+        Console.Write(n + &quot; &quot;);
+        Print(n - 1);
+        Console.Write(n + &quot; &quot;);
+    }
+}</code></pre>
+<p>הזימון Print(3) מדפיס 3 2 1 1 2 3.</p>
+<p><strong>טעויות נפוצות:</strong></p>
+<ul>
+<li><p>שוכחים תנאי עצירה, או קוראים שוב עם אותו קלט. הרקורסיה לא נעצרת
+והתוכנית קורסת.</p></li>
+<li><p>בשאלה "מה הפעולה עושה?" מתארים את הדוגמה ולא את הפעולה. צריך
+תשובה שנכונה לכל קלט.</p></li>
+</ul>
+<h2 id="ניתוח-זמן-ריצה">2. ניתוח זמן ריצה</h2>
+<p>סיבוכיות מתארת איך מספר הצעדים גדל כשהקלט גדל. תמיד עונים על המקרה
+הגרוע.</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 40%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סיבוכיות</th>
+<th>איך מזהים</th>
+<th>דוגמה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>O(1)</td>
+<td>מספר קבוע של צעדים</td>
+<td>הוספה בראש השרשרת</td>
+</tr>
+<tr class="even">
+<td>O(log n)</td>
+<td>בכל סיבוב מכפילים או מחלקים</td>
+<td>while (n &gt; 1) n = n / 2;</td>
+</tr>
+<tr class="odd">
+<td>O(n)</td>
+<td>מעבר אחד על הקלט</td>
+<td>סכום של שרשרת</td>
+</tr>
+<tr class="even">
+<td>O(n²)</td>
+<td>מעבר בתוך מעבר</td>
+<td>לכל איבר עוברים על כל האיברים</td>
+</tr>
+</tbody>
+</table>
+<p><strong>כללים:</strong></p>
+<ul>
+<li><p>לולאה בתוך לולאה: <strong>מכפילים</strong>. לולאה אחרי לולאה:
+<strong>מחברים</strong>, ולכן O(n) ועוד O(n) הם O(n).</p></li>
+<li><p>לולאה שרצה מספר קבוע של פעמים היא O(1), גם אם המספר הוא
+מיליון.</p></li>
+<li><p>פעולה שנקראת בתוך לולאה נספרת בכל סיבוב. אם היא O(n) והלולאה רצה
+n פעמים, מקבלים O(n²).</p></li>
+<li><p>ברקורסיה: מספר הקריאות כפול העבודה בכל קריאה.</p></li>
+</ul>
+<p><strong>איך כותבים נימוק:</strong> "n הוא מספר האיברים בתור. הלולאה
+רצה n פעמים, ובכל סיבוב מתבצע מספר קבוע של פעולות. לכן הסיבוכיות היא
+O(n)."</p>
+<h2 id="תור">3. תור</h2>
+<p>בתור נכנסים מהסוף ויוצאים מהראש. רואים רק את הראש, ולכן כדי לעבור על
+התור חייבים להוציא איברים.</p>
+<p><strong>תבנית א': מעבר עם תור עזר.</strong> משתמשים בה כשכתוב "יש
+לשמור על התור".</p>
+<pre class="csharp"><code>public static int Size(Queue&lt;int&gt; q)
+{
+    Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+    int count = 0;
+    while (!q.IsEmpty())
+    {
+        tmp.Insert(q.Remove());
+        count++;
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return count;
+}</code></pre>
+<p><strong>תבנית ב': סיבוב עם זקיף.</strong> משתמשים בה כשאסור תור עזר.
+מכניסים לסוף ערך שלא יכול להופיע בתור, ומסובבים עד שהוא מגיע לראש.
+בדוגמה הערכים בתור חיוביים.</p>
+<pre class="csharp"><code>public static void AddOneToAll(Queue&lt;int&gt; q)
+{
+    q.Insert(-1);
+    while (q.Head() != -1)
+        q.Insert(q.Remove() + 1);
+    q.Remove();
+}</code></pre>
+<p><strong>תבנית ג': הכנסה לתור ממוין.</strong> מעבירים לתור עזר את מי
+שלפני, מכניסים את החדש, מעבירים את השאר ומחזירים הכול.</p>
+<pre class="csharp"><code>public static void InsertSorted(Queue&lt;int&gt; q, int x)
+{
+    Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+    while (!q.IsEmpty() &amp;&amp; q.Head() &lt;= x)
+        tmp.Insert(q.Remove());
+    tmp.Insert(x);
+    while (!q.IsEmpty())
+        tmp.Insert(q.Remove());
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+}</code></pre>
+<p><strong>טעויות נפוצות:</strong></p>
+<ul>
+<li><p>קוראים ל-Remove פעמיים באותו סיבוב ומאבדים איבר. שומרים את הערך
+במשתנה: int v = q.Remove();.</p></li>
+<li><p>שוכחים להחזיר את האיברים מתור העזר.</p></li>
+<li><p>כותבים q.Head() לפני שבודקים !q.IsEmpty(). על תור ריק Head
+קורסת.</p></li>
+</ul>
+<h2 id="שרשרת-חוליות-הפניות-ומעקב">4. שרשרת חוליות: הפניות ומעקב</h2>
+<p>כל חוליה מחזיקה ערך והפניה לחוליה הבאה. האות T ב-Node&lt;T&gt; היא
+הטיפוס של הערך: Node&lt;int&gt;, Node&lt;string&gt;,
+Node&lt;Student&gt;.</p>
+<pre class="csharp"><code>Node&lt;int&gt; first = new Node&lt;int&gt;(3, new Node&lt;int&gt;(8, new Node&lt;int&gt;(5)));
+Node&lt;int&gt; p = first.GetNext();
+p.SetValue(1);</code></pre>
+<p>אחרי הקוד השרשרת היא first → 3 → 1 → 5 → null, ו-p מצביע על החוליה
+1.</p>
+<ul>
+<li><p>המשתנה p הוא <strong>חץ</strong> לחוליה, ולא עותק שלה. שינוי דרך
+p משנה את השרשרת.</p></li>
+<li><p>השורה p = p.GetNext(); מזיזה את החץ בלבד. השורה p.SetNext(...)
+משנה את השרשרת.</p></li>
+<li><p>חוליה שאף אחד לא מצביע עליה הולכת לאיבוד.</p></li>
+<li><p>בכל שאלה מציירים קודם את השרשרת.</p></li>
+</ul>
+<h2 id="סריקה-של-שרשרת">5. סריקה של שרשרת</h2>
+<p>סורקים עם משתנה עזר p, ולא מזיזים את first.</p>
+<pre class="csharp"><code>public static int Max(Node&lt;int&gt; first)
+{
+    int max = first.GetValue();
+    Node&lt;int&gt; p = first.GetNext();
+    while (p != null)
+    {
+        if (p.GetValue() &gt; max)
+            max = p.GetValue();
+        p = p.GetNext();
+    }
+    return max;
+}</code></pre>
+<p>הפעולה מניחה שהשרשרת לא ריקה.</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 35%" />
+<col style="width: 47%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תנאי</th>
+<th>איפה נעצרים</th>
+<th>מתי משתמשים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>p != null</td>
+<td>אחרי החוליה האחרונה</td>
+<td>ספירה, סכום, מקסימום, חיפוש</td>
+</tr>
+<tr class="even">
+<td>p.HasNext()</td>
+<td>על החוליה האחרונה</td>
+<td>הוספה בסוף, השוואה לחוליה הבאה</td>
+</tr>
+</tbody>
+</table>
+<p>לפני p.HasNext() צריך לוודא ש-p הוא לא null.</p>
+<h2 id="הוספת-חוליה">6. הוספת חוליה</h2>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 51%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>איפה</th>
+<th>קוד</th>
+<th>סיבוכיות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>בהתחלה</td>
+<td>first = new Node&lt;int&gt;(x, first);</td>
+<td>O(1)</td>
+</tr>
+<tr class="even">
+<td>אחרי p</td>
+<td>p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));</td>
+<td>O(1)</td>
+</tr>
+<tr class="odd">
+<td>בסוף</td>
+<td>הולכים עד האחרונה ומחברים אחריה</td>
+<td>O(n)</td>
+</tr>
+<tr class="even">
+<td>במקום ממוין</td>
+<td>עוצרים על החוליה שלפני המקום</td>
+<td>O(n)</td>
+</tr>
+</tbody>
+</table>
+<p>פעולה סטטית שעלולה לשנות את הראש <strong>מחזירה</strong> את הראש,
+והזימון הוא first = AddFirst(first, 7);. בלי ההשמה השינוי של הראש הולך
+לאיבוד.</p>
+<pre class="csharp"><code>public static Node&lt;int&gt; InsertSorted(Node&lt;int&gt; first, int x)
+{
+    if (first == null || x &lt;= first.GetValue())
+        return new Node&lt;int&gt;(x, first);
+    Node&lt;int&gt; p = first;
+    while (p.HasNext() &amp;&amp; p.GetNext().GetValue() &lt; x)
+        p = p.GetNext();
+    p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));
+    return first;
+}</code></pre>
+<h2 id="מחיקת-חוליה">7. מחיקת חוליה</h2>
+<p>כדי למחוק חוליה עומדים על החוליה <strong>שלפניה</strong>. לראש אין
+חוליה לפניו, ולכן מטפלים בו בנפרד.</p>
+<pre class="csharp"><code>public static Node&lt;int&gt; RemoveAll(Node&lt;int&gt; first, int x)
+{
+    while (first != null &amp;&amp; first.GetValue() == x)
+        first = first.GetNext();
+    if (first == null)
+        return null;
+    Node&lt;int&gt; prev = first;
+    while (prev.HasNext())
+    {
+        if (prev.GetNext().GetValue() == x)
+            prev.SetNext(prev.GetNext().GetNext());
+        else
+            prev = prev.GetNext();
+    }
+    return first;
+}</code></pre>
+<p><strong>שלושה דברים לבדוק:</strong></p>
+<ul>
+<li><p>הראש נמחק, ואולי כמה חוליות ברצף בהתחלה.</p></li>
+<li><p>אחרי מחיקה <strong>לא מתקדמים</strong>, כי גם החוליה הבאה יכולה
+להיות למחיקה. לכן יש else.</p></li>
+<li><p>כל החוליות נמחקו, ומוחזר null.</p></li>
+</ul>
+<h2 id="בניית-שרשרת-חדשה">8. בניית שרשרת חדשה</h2>
+<p>מתחילים מחוליית דמה (dummy). המשתנה tail מצביע תמיד על החוליה
+האחרונה, ולכן כל הוספה בסוף היא O(1).</p>
+<pre class="csharp"><code>public static Node&lt;int&gt; Evens(Node&lt;int&gt; first)
+{
+    Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+    Node&lt;int&gt; tail = dummy;
+    Node&lt;int&gt; p = first;
+    while (p != null)
+    {
+        if (p.GetValue() % 2 == 0)
+        {
+            tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+            tail = tail.GetNext();
+        }
+        p = p.GetNext();
+    }
+    return dummy.GetNext();
+}</code></pre>
+<ul>
+<li><p>מחזירים dummy.GetNext(), כי הדמה עצמה לא שייכת לתוצאה.</p></li>
+<li><p>יוצרים new Node. אם כותבים tail.SetNext(p), מחברים את החוליות
+המקוריות והורסים את השרשרת המקורית.</p></li>
+<li><p>אם הסדר צריך להיות הפוך, לא צריך דמה: מוסיפים כל ערך
+בהתחלה.</p></li>
+</ul>
+<h2 id="שרשרת-כתכונה-במחלקה">9. שרשרת כתכונה במחלקה</h2>
+<p>השרשרת היא תכונה פרטית של העצם, והפעולות לא מקבלות את first
+כפרמטר.</p>
+<pre class="csharp"><code>public class Library
+{
+    private Node&lt;Book&gt; books;
+
+    public Library()
+    {
+        books = null;
+    }
+    public void Add(Book b)
+    {
+        books = new Node&lt;Book&gt;(b, books);
+    }
+    public int CountBefore(int year)
+    {
+        int count = 0;
+        Node&lt;Book&gt; p = books;
+        while (p != null)
+        {
+            if (p.GetValue().GetYear() &lt; year)
+                count++;
+            p = p.GetNext();
+        }
+        return count;
+    }
+}</code></pre>
+<ul>
+<li><p>Add יכולה להיות void, כי היא משנה תכונה של העצם והשינוי
+נשמר.</p></li>
+<li><p>סורקים עם p ולא עם books. אם כותבים books = books.GetNext();
+בפעולה שרק סופרת, הספרייה מתרוקנת.</p></li>
+<li><p>p.GetValue() מחזירה ספר, ולכן אפשר להמשיך
+ל-p.GetValue().GetYear().</p></li>
+</ul>
+<h2 id="בדיקה-עצמית-לפני-שמגישים">10. בדיקה עצמית לפני שמגישים</h2>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />קראתי את ההגבלות: לשמור על התור,
+בלי מבנה עזר, להשתמש בסעיף א'.</label></p></li>
+<li><p><label><input type="checkbox" />ציירתי את השרשרת או את התור לפני
+הקוד.</label></p></li>
+<li><p><label><input type="checkbox" />בדקתי מבנה ריק, איבר אחד, ושינוי
+בראש ובסוף.</label></p></li>
+<li><p><label><input type="checkbox" />הרצתי את הקוד ביד על הדוגמה
+שבשאלה.</label></p></li>
+<li><p><label><input type="checkbox" />הפעולה מחזירה את מה שביקשו,
+והחתימה מדויקת.</label></p></li>
+<li><p><label><input type="checkbox" />כתבתי סיבוכיות <strong>עם
+נימוק</strong>, והסברתי מה הוא n.</label></p></li>
+</ul>
+
+</main></body></html>

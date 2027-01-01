@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף חזרה – רקורסיה, תור, שרשרת חוליות ויעילות</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/12-review/index.html">חזרה</a></nav>
+<p class="dl">⬇ <a href="review.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-חזרה-רקורסיה-תור-שרשרת-חוליות-ויעילות">דף חזרה – רקורסיה,
+תור, שרשרת חוליות ויעילות</h1>
+<h2 id="חלק-א-רקורסיה">חלק א' – רקורסיה</h2>
+<p><strong>בקצרה:</strong></p>
+<ul>
+<li><p>לכל פעולה רקורסיבית יש תנאי עצירה, ויש קריאה לעצמה על קלט קטן
+יותר (n / 10, n - 1, i + 1, תור עם איבר אחד פחות).</p></li>
+<li><p>מה שכתוב לפני הקריאה קורה בדרך למטה. מה שכתוב אחריה קורה בדרך
+חזרה, בסדר הפוך.</p></li>
+<li><p>יש פרמטר שמשתנה בין הקריאות (המיקום i), ויש פרמטר שנשאר קבוע
+(המערך).</p></li>
+<li><p>"מה הפעולה עושה?" עונים באופן כללי, על כל קלט, ולא מתארים את
+הדוגמה.</p></li>
+</ul>
+<h3 id="מעקב-אחרי-רקורסיה-שמחזירה-ערך">1. מעקב אחרי רקורסיה שמחזירה
+ערך</h3>
+<p>רושמים בטבלה את הקריאות בדרך למטה, ואת הערכים שחוזרים בדרך למעלה.</p>
+<pre class="csharp"><code>public static int Sod(int n)
+{
+    if (n &lt; 10)
+        return n % 2;
+    return n % 2 + Sod(n / 10);
+}</code></pre>
+<p><strong>דוגמה:</strong> מעקב אחרי Sod(3572).</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 44%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>n % 2</th>
+<th>מחזירה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sod(3572)</td>
+<td>0</td>
+<td>0 + 3 = 3</td>
+</tr>
+<tr class="even">
+<td>Sod(357)</td>
+<td>1</td>
+<td>1 + 2 = 3</td>
+</tr>
+<tr class="odd">
+<td>Sod(35)</td>
+<td>1</td>
+<td>1 + 1 = 2</td>
+</tr>
+<tr class="even">
+<td>Sod(3)</td>
+<td>תנאי עצירה</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 1.</strong> עקבו בטבלה אחרי הזימון Big(4927). מה הערך
+שמוחזר?</p>
+<pre class="csharp"><code>public static int Big(int n)
+{
+    if (n &lt; 10)
+        return n;
+    int m = Big(n / 10);
+    if (n % 10 &gt; m)
+        return n % 10;
+    return m;
+}</code></pre>
+<h3 id="הדפסה-לפני-הקריאה-ואחריה">2. הדפסה לפני הקריאה ואחריה</h3>
+<p>מה שכתוב לפני הקריאה מודפס בדרך למטה. מה שכתוב אחריה מודפס בדרך חזרה,
+בסדר הפוך.</p>
+<pre class="csharp"><code>public static void Mirror(int n)
+{
+    if (n &gt; 0)
+    {
+        Console.Write(n % 10);
+        Mirror(n / 10);
+        Console.Write(n % 10);
+    }
+}</code></pre>
+<p><strong>דוגמה:</strong> הזימון Mirror(123) מדפיס 321123. בדרך למטה
+מודפסות הספרות 3, 2, 1, ובדרך חזרה 1, 2, 3.</p>
+<p><strong>תרגיל 2.</strong> מה ידפיס הזימון Down(5)? ומה ידפיס
+Down(4)?</p>
+<pre class="csharp"><code>public static void Down(int n)
+{
+    if (n &gt; 0)
+    {
+        Console.Write(n + &quot; &quot;);
+        Down(n - 2);
+        Console.Write(n + &quot; &quot;);
+    }
+}</code></pre>
+<h3 id="מה-הפעולה-עושה">3. מה הפעולה עושה?</h3>
+<p>התשובה מתאימה לכל קלט. תשובה כמו "מחזירה 3" או "עוברת על הספרות" לא
+מספיקה.</p>
+<p><strong>דוגמה:</strong> הפעולה Sod מחזירה את מספר הספרות האי-זוגיות
+של n.</p>
+<p><strong>תרגיל 3.</strong> מה עושה הפעולה Big מתרגיל 1?</p>
+<h3 id="שאלה-הפוכה">4. שאלה הפוכה</h3>
+<p>משתמשים בתשובה ל"מה הפעולה עושה" כדי לבנות קלט שנותן תוצאה מסוימת, או
+כדי למצוא את הערך הגבוה או הנמוך ביותר.</p>
+<p><strong>דוגמה:</strong> מספר בן 4 ספרות שעבורו Sod מחזירה 0 הוא 2000,
+כי כל הספרות שלו זוגיות. הערך הגבוה ביותר ש-Sod תחזיר למספר בן 4 ספרות
+הוא 4, והמספר הקטן ביותר שעבורו זה קורה הוא 1111.</p>
+<p><strong>תרגיל 4.</strong> א. מה הערך הנמוך ביותר ש-Big יכולה להחזיר
+למספר בן 3 ספרות? ב. מהו המספר הקטן ביותר בן 3 ספרות שעבורו היא מחזירה
+את הערך הזה?</p>
+<h3 id="כתיבת-רקורסיה-על-מערך">5. כתיבת רקורסיה על מערך</h3>
+<p>המיקום i משתנה בין הקריאות, והמערך נשאר קבוע. תנאי העצירה הוא הגעה
+לסוף המערך.</p>
+<p><strong>דוגמה:</strong> הפעולה מחזירה כמה איברים במערך גדולים מהאיבר
+שלפניהם. הזימון הוא CountUp(arr, 1).</p>
+<pre class="csharp"><code>public static int CountUp(int[] arr, int i)
+{
+    if (i &gt;= arr.Length)
+        return 0;
+    if (arr[i] &gt; arr[i - 1])
+        return 1 + CountUp(arr, i + 1);
+    return CountUp(arr, i + 1);
+}</code></pre>
+<p>על המערך {3, 5, 2, 8, 9} הפעולה מחזירה 3.</p>
+<p><strong>תרגיל 5.</strong> כתבו פעולה רקורסיבית int SumEvenPos(int[]
+arr, int i) שמחזירה את סכום האיברים שנמצאים במקומות הזוגיים במערך (0, 2,
+4...). הזימון הוא SumEvenPos(arr, 0). למשל, על {4, 1, 6, 2, 5} הפעולה
+מחזירה 15.</p>
+<h3 id="מצאו-את-הטעות">6. מצאו את הטעות</h3>
+<p>רקורסיה בלי תנאי עצירה, או עם קריאה שלא מקטינה את הקלט, לא נעצרת,
+והתוכנית קורסת.</p>
+<p><strong>דוגמה:</strong></p>
+<pre class="csharp"><code>public static int SumDigits(int n)
+{
+    return n % 10 + SumDigits(n / 10);
+}</code></pre>
+<p>חסר תנאי עצירה. התיקון: מוסיפים בתחילת הפעולה את השורה if (n == 0)
+return 0;.</p>
+<p><strong>תרגיל 6.</strong> הפעולה אמורה להחזיר כמה פעמים מופיעה הספרה
+7 ב-n. מצאו את הטעות ותקנו אותה.</p>
+<pre class="csharp"><code>public static int Count7(int n)
+{
+    if (n == 0)
+        return 0;
+    if (n % 10 == 7)
+        return 1 + Count7(n);
+    return Count7(n / 10);
+}</code></pre>
+<h3 id="רקורסיה-על-תור">7. רקורסיה על תור</h3>
+<p>עוקבים גם אחרי הערך שמוחזר וגם אחרי מצב התור בסוף.</p>
+<pre class="csharp"><code>public static int What(Queue&lt;int&gt; q)
+{
+    if (q.IsEmpty())
+        return 0;
+    int x = q.Remove();
+    int s = What(q);
+    q.Insert(x);
+    return s + x;
+}</code></pre>
+<p><strong>דוגמה:</strong> על התור QueueHead[1,2,3] הפעולה מחזירה 6,
+והתור בסוף הוא QueueHead[3,2,1]. היא מחזירה את סכום האיברים והופכת את
+סדר התור, כי כל איבר חוזר לתור רק אחרי שכל האיברים שאחריו כבר חזרו.</p>
+<p><strong>תרגיל 7.</strong> הערכים בתור חיוביים. מה תחזיר Mystery על
+התור QueueHead[3,8,2], ומה יהיה מצב התור אחרי הזימון? מה הפעולה
+עושה?</p>
+<pre class="csharp"><code>public static int Mystery(Queue&lt;int&gt; q)
+{
+    if (q.IsEmpty())
+        return 0;
+    int x = q.Remove();
+    int m = Mystery(q);
+    if (x &gt; m)
+        return x;
+    return m;
+}</code></pre>
+<h2 id="חלק-ב-תור">חלק ב' – תור</h2>
+<p><strong>בקצרה:</strong></p>
+<ul>
+<li><p>הפעולות של Queue&lt;T&gt; הן Insert (לסוף), Remove (מוציאה את
+הראש ומחזירה אותו), Head (מחזירה את הראש בלי להוציא), IsEmpty. אין פעולת
+גודל: אם צריך Size, כותבים אותה בתשובה.</p></li>
+<li><p>בתור רואים רק את הראש. כדי לעבור על התור מוציאים את כל
+האיברים.</p></li>
+<li><p>"יש לשמור על התור": מעבירים לתור עזר ובסוף מחזירים. "אין להשתמש
+במבנה עזר": מסובבים את התור עם ערך זקיף.</p></li>
+<li><p>לפני Head או Remove בודקים קודם !q.IsEmpty().</p></li>
+</ul>
+<h3 id="מעקב-על-פעולות-תור">1. מעקב על פעולות תור</h3>
+<pre class="csharp"><code>Queue&lt;int&gt; q = new Queue&lt;int&gt;();
+q.Insert(4);
+q.Insert(7);
+q.Insert(1);
+int x = q.Remove();
+q.Insert(x * 2);
+q.Insert(q.Head() + q.Remove());
+Console.WriteLine(q);</code></pre>
+<p><strong>דוגמה:</strong> הפלט הוא QueueHead[1,8,14]. בשורה שלפני
+האחרונה Head מחזירה 7, אחר כך Remove מוציאה את אותו 7, ולכן נכנס 14.
+שימו לב: Head על תור ריק גורמת לשגיאה, ו-Remove על תור ריק מחזירה 0.</p>
+<p><strong>תרגיל 8.</strong> מה יודפס?</p>
+<pre class="csharp"><code>Queue&lt;int&gt; q = new Queue&lt;int&gt;();
+for (int i = 1; i &lt;= 4; i++)
+    q.Insert(i * 3);
+q.Insert(q.Remove());
+q.Insert(q.Remove() + q.Head());
+Console.WriteLine(q);</code></pre>
+<h3 id="מעבר-על-התור-ושמירה-עליו">2. מעבר על התור ושמירה עליו</h3>
+<p>מוציאים כל איבר, מטפלים בו ומכניסים לתור עזר. בסוף מחזירים הכול לתור
+המקורי.</p>
+<p><strong>דוגמה:</strong> כמה איברים בתור גדולים מ-x. יש לשמור על
+התור.</p>
+<pre class="csharp"><code>public static int CountBigger(Queue&lt;int&gt; q, int x)
+{
+    Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+    int count = 0;
+    while (!q.IsEmpty())
+    {
+        int v = q.Remove();
+        if (v &gt; x)
+            count++;
+        tmp.Insert(v);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return count;
+}</code></pre>
+<p><strong>תרגיל 9.</strong> כתבו פעולה int SumEven(Queue&lt;int&gt; q)
+שמחזירה את סכום האיברים הזוגיים בתור. יש לשמור על התור. לדוגמה, עבור
+QueueHead[3,8,5,2,6] הפעולה מחזירה 16.</p>
+<h3 id="שכנים-ומיקום">3. שכנים ומיקום</h3>
+<p>בתור רואים רק את הראש, ולכן את האיבר הקודם ואת הנוכחי שומרים
+במשתנים.</p>
+<p><strong>דוגמה:</strong> "איבר קסם" הוא איבר ששווה לסכום שני שכניו.
+הפעולה סופרת אותם ושומרת על התור.</p>
+<pre class="csharp"><code>public static int CountMagic(Queue&lt;int&gt; q)
+{
+    Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+    int count = 0, i = 0, prev = 0, cur = 0;
+    while (!q.IsEmpty())
+    {
+        int next = q.Remove();
+        tmp.Insert(next);
+        if (i &gt;= 2 &amp;&amp; cur == prev + next)
+            count++;
+        prev = cur;
+        cur = next;
+        i++;
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return count;
+}</code></pre>
+<p>עבור QueueHead[2,5,3,1,4,9,5] מוחזר 2: האיבר 5 (שווה ל-2 ועוד 3)
+והאיבר 9 (שווה ל-4 ועוד 5).</p>
+<p><strong>תרגיל 10.</strong> "פסגה" היא איבר שגדול משני שכניו. כתבו
+פעולה int CountPeaks(Queue&lt;int&gt; q) שמחזירה כמה פסגות יש בתור.
+לאיבר הראשון ולאחרון אין שני שכנים. יש לשמור על התור. לדוגמה, עבור
+QueueHead[1,5,2,7,3,3] מוחזר 2.</p>
+<h3 id="סיבוב-עם-זקיף-בלי-מבנה-עזר">4. סיבוב עם זקיף, בלי מבנה עזר</h3>
+<p>כשאסור להשתמש בתור עזר, מכניסים לסוף התור ערך זקיף שלא יכול להופיע
+בו, ומסובבים את התור עד שהזקיף מגיע לראש.</p>
+<p><strong>דוגמה:</strong> מחיקת כל המופעים של x. הערכים בתור חיוביים,
+ואין להשתמש בשום מבנה עזר.</p>
+<pre class="csharp"><code>public static void RemoveAll(Queue&lt;int&gt; q, int x)
+{
+    q.Insert(-1);
+    while (q.Head() != -1)
+    {
+        int v = q.Remove();
+        if (v != x)
+            q.Insert(v);
+    }
+    q.Remove();
+}</code></pre>
+<p>עבור QueueHead[3,5,3,8] ו-x שווה 3 מתקבל QueueHead[5,8].</p>
+<p><strong>תרגיל 11.</strong> הערכים בתור חיוביים. כתבו פעולה void
+DuplicateX(Queue&lt;int&gt; q, int x) שמכפילה כל מופע של x, כך שהעותק
+נמצא מיד אחריו. אין להשתמש בשום מבנה עזר. לדוגמה, עבור QueueHead[2,5,2]
+ו-x שווה 2 מתקבל QueueHead[2,2,5,2,2].</p>
+<h3 id="הכנסה-לתור-ממוין">5. הכנסה לתור ממוין</h3>
+<p>מעבירים לתור עזר את כל מי שצריך להיות לפני הערך החדש, מכניסים אותו,
+ואחריו את השאר. ערך שווה נכנס אחרי הערכים הקיימים, כמו בתור
+עדיפויות.</p>
+<p><strong>דוגמה:</strong></p>
+<pre class="csharp"><code>public static void InsertSorted(Queue&lt;int&gt; q, int x)
+{
+    Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+    while (!q.IsEmpty() &amp;&amp; q.Head() &lt;= x)
+        tmp.Insert(q.Remove());
+    tmp.Insert(x);
+    while (!q.IsEmpty())
+        tmp.Insert(q.Remove());
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+}</code></pre>
+<p>עבור QueueHead[2,5,9] ו-x שווה 6 מתקבל QueueHead[2,5,6,9].</p>
+<p><strong>תרגיל 12.</strong> התור ממוין לפי ציון מהגבוה לנמוך. כתבו
+פעולה void InsertByGrade(Queue&lt;Student&gt; q, Student s) שמכניסה את s
+למקום המתאים. תלמיד עם ציון שווה נכנס אחרי התלמידים הקיימים עם אותו
+ציון. לדוגמה, אם בתור יש את Dana(95), Avi(80), Noa(80) ו-Ron(60), אז
+Tal(80) נכנס בין Noa ל-Ron.</p>
+<h3 id="פיצול-תור">6. פיצול תור</h3>
+<p>עוברים על התור ומעבירים כל איבר לתור המתאים לו. תור שמוחזר הוא תור
+חדש.</p>
+<p><strong>דוגמה:</strong> הפעולה מוציאה מהתור את התלמידים שנכשלו (ציון
+מתחת ל-55) ומחזירה אותם בתור חדש. שאר התלמידים נשארים בתור באותו
+סדר.</p>
+<pre class="csharp"><code>public static Queue&lt;Student&gt; Failed(Queue&lt;Student&gt; q)
+{
+    Queue&lt;Student&gt; failed = new Queue&lt;Student&gt;();
+    Queue&lt;Student&gt; tmp = new Queue&lt;Student&gt;();
+    while (!q.IsEmpty())
+    {
+        Student s = q.Remove();
+        if (s.GetGrade() &lt; 55)
+            failed.Insert(s);
+        else
+            tmp.Insert(s);
+    }
+    while (!tmp.IsEmpty())
+        q.Insert(tmp.Remove());
+    return failed;
+}</code></pre>
+<p><strong>תרגיל 13.</strong> כתבו פעולה Queue&lt;int&gt;
+Split(Queue&lt;int&gt; q, int low, int high) שמוציאה מהתור את כל הערכים
+שבין low ל-high (כולל), ומחזירה אותם בתור חדש באותו סדר. שאר הערכים
+נשארים בתור באותו סדר. לדוגמה, עבור QueueHead[12,40,7,25,60,30] עם low
+שווה 10 ו-high שווה 30, מוחזר QueueHead[12,25,30], ובתור נשאר
+QueueHead[40,7,60].</p>
+<h2 id="חלק-ג-שרשרת-חוליות">חלק ג' – שרשרת חוליות</h2>
+<p><strong>בקצרה:</strong></p>
+<ul>
+<li><p>משתנה מסוג Node&lt;T&gt; מחזיק הפניה לחוליה, לא את החוליה עצמה.
+שני משתנים יכולים להצביע על אותה חוליה.</p></li>
+<li><p>את first לא מזיזים: עוברים על השרשרת עם מצביע עזר, p =
+p.GetNext(), עד null.</p></li>
+<li><p>מציירים לפני שכותבים, ובודקים מקרי קצה: שרשרת ריקה, הראש, הסוף,
+מופעים ברצף.</p></li>
+<li><p>פעולה שעשויה לשנות את הראש (הוספה בהתחלה, מחיקת הראש) מחזירה את
+הראש החדש.</p></li>
+<li><p>במחיקה עומדים על החוליה שלפני (prev). אחרי מחיקה לא
+מתקדמים.</p></li>
+</ul>
+<h3 id="מעקב-מצביעים">1. מעקב מצביעים</h3>
+<p>מציירים את השרשרת לפני הקטע ואחריו, ומסמנים לאן מצביע כל משתנה.</p>
+<pre class="csharp"><code>Node&lt;int&gt; first = new Node&lt;int&gt;(3, new Node&lt;int&gt;(8, new Node&lt;int&gt;(1)));
+Node&lt;int&gt; p = first.GetNext();
+p.SetValue(5);
+first.SetNext(p.GetNext());</code></pre>
+<p><strong>דוגמה:</strong> בסוף הקטע first → 3 → 1 → null. המשתנה p
+עדיין מצביע על החוליה שהערך שלה עכשיו 5, ולכן p → 5 → 1 → null.</p>
+<p><strong>תרגיל 14.</strong> ציירו את השרשרת בסוף הקטע. על איזו חוליה
+מצביע p? מה קרה לחוליה 2?</p>
+<pre class="csharp"><code>Node&lt;int&gt; first = new Node&lt;int&gt;(2, new Node&lt;int&gt;(4, new Node&lt;int&gt;(6)));
+Node&lt;int&gt; p = first;
+p = p.GetNext();
+p.SetNext(new Node&lt;int&gt;(5, p.GetNext()));
+first = first.GetNext();</code></pre>
+<h3 id="תבנית-הסריקה">2. תבנית הסריקה</h3>
+<p>מצביע עזר מתקדם עד null. התבנית מתאימה לספירה, לסכום, למקסימום
+ולחיפוש, וגם לשרשרת של עצמים.</p>
+<p><strong>דוגמה:</strong></p>
+<pre class="csharp"><code>public static int SumChain(Node&lt;int&gt; first)
+{
+    int sum = 0;
+    Node&lt;int&gt; p = first;
+    while (p != null)
+    {
+        sum += p.GetValue();
+        p = p.GetNext();
+    }
+    return sum;
+}</code></pre>
+<p>על first → 3 → 8 → 1 → null מוחזר 12.</p>
+<p><strong>תרגיל 15.</strong> כתבו פעולה string
+BestName(Node&lt;Student&gt; first) שמחזירה את שם התלמיד עם הציון הגבוה
+ביותר בשרשרת. אם יש כמה כאלה, מחזירים את הראשון. השרשרת לא ריקה. לדוגמה,
+אם בשרשרת יש את Dana(80), Avi(95) ו-Noa(95) בסדר הזה, מוחזר Avi.</p>
+<h3 id="הוספת-חוליה">3. הוספת חוליה</h3>
+<p>הוספה בהתחלה יוצרת ראש חדש. הוספה אחרי חוליה p נעשית בשורה אחת, והסדר
+חשוב: החוליה החדשה מקבלת קודם את ההמשך של p.</p>
+<p><strong>דוגמה:</strong> השרשרת היא first → 3 → 8 → null.</p>
+<pre class="csharp"><code>first = new Node&lt;int&gt;(1, first);
+Node&lt;int&gt; p = first.GetNext();
+p.SetNext(new Node&lt;int&gt;(9, p.GetNext()));</code></pre>
+<p>אחרי השורה הראשונה first → 1 → 3 → 8 → null. המשתנה p מצביע על החוליה
+3, ואחרי השורה השלישית first → 1 → 3 → 9 → 8 → null.</p>
+<p><strong>תרגיל 16.</strong> השרשרת ממוינת מהקטן לגדול. כתבו פעולה
+Node&lt;int&gt; InsertSorted(Node&lt;int&gt; first, int x) שמוסיפה חוליה
+עם x במקום המתאים ומחזירה את ראש השרשרת. בדקו את הפתרון גם כש-x הקטן
+ביותר, כש-x הגדול ביותר וכשהשרשרת ריקה.</p>
+<h3 id="מחיקת-חוליה">4. מחיקת חוליה</h3>
+<p>הראש הוא מקרה מיוחד. בשאר המקרים עומדים על prev ומדלגים על החוליה
+שאחריו.</p>
+<p><strong>דוגמה:</strong> מחיקת המופע הראשון של x.</p>
+<pre class="csharp"><code>public static Node&lt;int&gt; RemoveFirstX(Node&lt;int&gt; first, int x)
+{
+    if (first == null)
+        return null;
+    if (first.GetValue() == x)
+        return first.GetNext();
+    Node&lt;int&gt; prev = first;
+    while (prev.HasNext() &amp;&amp; prev.GetNext().GetValue() != x)
+        prev = prev.GetNext();
+    if (prev.HasNext())
+        prev.SetNext(prev.GetNext().GetNext());
+    return first;
+}</code></pre>
+<p>על first → 4 → 7 → 2 → 7 → null עם x שווה 7 מתקבל first → 4 → 2 → 7 →
+null.</p>
+<p><strong>תרגיל 17.</strong> כתבו פעולה Node&lt;int&gt;
+RemoveAllX(Node&lt;int&gt; first, int x) שמוחקת את כל המופעים של x
+ומחזירה את ראש השרשרת. לדוגמה, first → 7 → 7 → 3 → 7 → 7 → 5 → 7 → null
+עם x שווה 7 הופכת ל-first → 3 → 5 → null.</p>
+<h3 id="סיבוכיות-של-פעולות-על-שרשרת">5. סיבוכיות של פעולות על שרשרת</h3>
+<p>הוספה בהתחלה היא O(1). סריקה, הוספה בסוף, הוספה ממוינת ומחיקה הן
+O(n), כי במקרה הגרוע עוברים על כל השרשרת.</p>
+<p><strong>דוגמה:</strong> ב-RemoveFirstX הלולאה מתקדמת לכל היותר n
+פעמים, ובכל פעם מתבצעת עבודה קבועה, ולכן הסיבוכיות היא O(n).</p>
+<p><strong>תרגיל 18.</strong> מהי הסיבוכיות של הפעולות מתרגילים 15, 16
+ו-17? נמקו כל תשובה.</p>
+<h2 id="חלק-ד-ניתוח-זמן-ריצה">חלק ד' – ניתוח זמן ריצה</h2>
+<p><strong>בקצרה:</strong></p>
+<ul>
+<li><p>השאלה הקבועה בבגרות: "מהי סיבוכיות זמן הריצה של הפעולה? נמקו".
+תשובה בלי נימוק מקבלת חלק מהניקוד.</p></li>
+<li><p>הנימוק מתחיל בהגדרה של n (מספר האיברים בתור, אורך המערך, מספר
+החוליות).</p></li>
+<li><p>סופרים כמה פעמים רצה הלולאה, ומכפילים בעבודה שנעשית בכל
+סיבוב.</p></li>
+<li><p>סדרי הגודל: O(1) קבוע, O(log n) מכפילים או מחלקים ב-2, O(n) מעבר
+אחד, O(n²) מעבר בתוך מעבר.</p></li>
+<li><p>עונים על המקרה הגרוע.</p></li>
+</ul>
+<h3 id="לולאה-אחת">1. לולאה אחת</h3>
+<p>לולאה שרצה על כל הקלט היא O(n). לולאה שרצה מספר קבוע של פעמים היא
+O(1), גם אם המספר גדול. לולאה שתלויה בערך, ולא בגודל הקלט, נמדדת לפי
+הערך.</p>
+<p><strong>דוגמה:</strong></p>
+<pre class="csharp"><code>for (int i = 0; i &lt; 100; i++)
+    sum += arr[0];
+
+for (int i = 0; i &lt; arr.Length; i++)
+    sum += arr[i];
+
+for (int i = 1; i &lt;= q.Head(); i++)
+    count++;</code></pre>
+<p>הלולאה הראשונה היא O(1), והשנייה O(n). השלישית תלויה בערך שבראש התור,
+ולא במספר האיברים בו, ולכן היא O(k), כש-k הוא הערך שבראש.</p>
+<p><strong>תרגיל 19.</strong> מהי הסיבוכיות של כל לולאה? n הוא אורך
+המערך.</p>
+<pre class="csharp"><code>for (int i = 0; i &lt; arr.Length / 2; i++)
+    sum += arr[i];
+
+for (int i = 0; i &lt; 1000; i++)
+    sum += i;
+
+for (int i = 0; i &lt; arr[0]; i++)
+    sum += i;</code></pre>
+<h3 id="לולאה-מקוננת-ולולאה-שמכפילה">2. לולאה מקוננת ולולאה שמכפילה</h3>
+<p>לולאה בתוך לולאה, ששתיהן תלויות ב-n, היא O(n²), גם כשהפנימית מתחילה
+מ-i. לולאה שהמשתנה שלה מוכפל בכל סיבוב היא O(log n).</p>
+<p><strong>דוגמה:</strong></p>
+<pre class="csharp"><code>for (int i = 0; i &lt; n; i++)
+    for (int j = i + 1; j &lt; n; j++)
+        count++;
+
+for (int i = 1; i &lt; n; i *= 2)
+    count++;</code></pre>
+<p>עבור n שווה 16 הלולאה המקוננת רצה 120 פעמים, כלומר n(n-1)/2, ולכן
+O(n²). הלולאה השנייה רצה 4 פעמים בלבד, ולכן O(log n).</p>
+<p><strong>תרגיל 20.</strong> מהי הסיבוכיות של כל קטע?</p>
+<pre class="csharp"><code>for (int i = 0; i &lt; n; i++)
+    for (int j = 0; j &lt; 10; j++)
+        count++;
+
+for (int i = 0; i &lt; n; i++)
+    for (int j = 0; j &lt; i; j++)
+        count++;
+
+while (n &gt; 1)
+    n = n / 2;</code></pre>
+<h3 id="פעולה-בתוך-לולאה">3. פעולה בתוך לולאה</h3>
+<p>אם בכל סיבוב של הלולאה נקראת פעולה שעוברת על כל התור, מכפילים.</p>
+<p><strong>דוגמה:</strong></p>
+<pre class="csharp"><code>int i = 0;
+while (i &lt; Size(q))
+{
+    Console.WriteLine(i);
+    i++;
+}</code></pre>
+<p>הפעולה Size עוברת על כל התור, ולכן היא O(n). היא נקראת בתנאי של
+הלולאה n פעמים, ולכן בסך הכול n × O(n) = O(n²). אם שומרים את Size(q)
+במשתנה לפני הלולאה, מקבלים O(n).</p>
+<p><strong>תרגיל 21.</strong> הפעולה CountBigger היא הפעולה מחלק ב'. מהי
+הסיבוכיות של הקטע? נמקו.</p>
+<pre class="csharp"><code>int count = 0;
+Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+while (!q.IsEmpty())
+{
+    int v = q.Remove();
+    tmp.Insert(v);
+    if (CountBigger(q, v) == 0)
+        count++;
+}</code></pre>
+<h3 id="סיבוכיות-של-רקורסיה">4. סיבוכיות של רקורסיה</h3>
+<p>מספר הקריאות × העבודה בכל קריאה.</p>
+<p><strong>דוגמה:</strong> הפעולה CountUp מחלק א' קוראת לעצמה פעם אחת
+לכל איבר, ובכל קריאה יש עבודה קבועה. n קריאות × O(1) = O(n). אילו בכל
+קריאה הייתה גם קריאה ל-Size, היינו מקבלים n × O(n) = O(n²).</p>
+<p><strong>תרגיל 22.</strong> מהי הסיבוכיות של Big (תרגיל 1), של
+SumEvenPos (תרגיל 5) ושל Mystery (תרגיל 7)? בכל תשובה הגדירו מה הוא
+n.</p>
+<h3 id="מקרה-טוב-ומקרה-גרוע">5. מקרה טוב ומקרה גרוע</h3>
+<p>מזהים את הקלט שבו הפעולה נגמרת מהר, ואת הקלט שבו היא עוברת על הכול.
+הסיבוכיות היא של המקרה הגרוע.</p>
+<p><strong>דוגמה:</strong></p>
+<pre class="csharp"><code>public static bool Exists(int[] arr, int x)
+{
+    for (int i = 0; i &lt; arr.Length; i++)
+        if (arr[i] == x)
+            return true;
+    return false;
+}</code></pre>
+<p>במקרה הטוב x נמצא בתא הראשון, O(1). במקרה הגרוע x לא נמצא במערך,
+והפעולה עוברת על כל n התאים, O(n). הסיבוכיות היא O(n).</p>
+<p><strong>תרגיל 23.</strong> מהו המקרה הטוב ומהו המקרה הגרוע של
+RemoveFirstX מחלק ג'? ושל InsertSorted על תור מחלק ב'? (שימו לב: יש
+פעולה שאין לה מקרה טוב.)</p>
+<h3 id="נימוק-על-קוד-שכתבתם">6. נימוק על קוד שכתבתם</h3>
+<p>בבגרות שואלים על הסיבוכיות גם של הקוד שאתם כתבתם. הנימוק בנוי ממשפט
+אחד: מה הוא n, כמה פעמים רצה הלולאה, כמה עבודה יש בכל סיבוב, ולכן מה
+הסיבוכיות.</p>
+<p><strong>דוגמה:</strong> ב-InsertSorted על תור n הוא מספר האיברים
+בתור. כל איבר עובר לתור העזר פעם אחת וחוזר פעם אחת, וכל העברה היא O(1).
+לכן הסיבוכיות היא O(n).</p>
+<p><strong>תרגיל 24.</strong> נמקו את הסיבוכיות של הפתרון שלכם לתרגיל 9
+(SumEven) ולתרגיל 11 (DuplicateX).</p>
+<h2 id="שאלה-מסכמת-ברמת-בגרות-תרגיל-25">שאלה מסכמת ברמת בגרות (תרגיל
+25)</h2>
+<p>נתונה המחלקה Student עם הפעולות GetName() ו-GetGrade().</p>
+<p><strong>א.</strong> כתבו פעולה int CountAbove(Queue&lt;Student&gt; q,
+int grade) שמחזירה כמה תלמידים בתור קיבלו ציון גבוה מ-grade. יש לשמור על
+התור.</p>
+<p><strong>ב.</strong> כתבו פעולה Queue&lt;Student&gt;
+Top(Queue&lt;Student&gt; q, int k) שמחזירה תור חדש של התלמידים שיש בתור
+פחות מ-k תלמידים עם ציון גבוה משלהם. התלמידים בתור החדש יופיעו בסדר שלהם
+ב-q.</p>
+<ul>
+<li><p>חובה להשתמש בפעולה מסעיף א'.</p></li>
+<li><p>יש לשמור על התור q.</p></li>
+<li><p>אין להשתמש בשום מבנה נתונים פרט לתור. פתרון עם מערך לא יזוכה
+בנקודות.</p></li>
+</ul>
+<p>דוגמה: בתור נמצאים Dana(80), Avi(95), Noa(70) ו-Ron(90), בסדר הזה,
+ו-k שווה 2.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 47%" />
+<col style="width: 37%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תלמיד</th>
+<th>כמה קיבלו יותר ממנו</th>
+<th>נכנס לתור החדש?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dana(80)</td>
+<td>2</td>
+<td>לא</td>
+</tr>
+<tr class="even">
+<td>Avi(95)</td>
+<td>0</td>
+<td>כן</td>
+</tr>
+<tr class="odd">
+<td>Noa(70)</td>
+<td>3</td>
+<td>לא</td>
+</tr>
+<tr class="even">
+<td>Ron(90)</td>
+<td>1</td>
+<td>כן</td>
+</tr>
+</tbody>
+</table>
+<p>הפעולה מחזירה QueueHead[Avi(95),Ron(90)], והתור q נשאר כמו שהיה.</p>
+<p><strong>ג.</strong> מהי סיבוכיות זמן הריצה של הפעולה מסעיף ב'?
+נמקו.</p>
+
+</main></body></html>

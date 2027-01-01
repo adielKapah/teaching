@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תור, שיעור 5 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/05-queue/index.html">תור</a></nav>
+<p class="dl">⬇ <a href="lesson-05-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="תור-שיעור-5-הסבר">תור, שיעור 5 – הסבר</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>כשפעולה מקבלת <strong>שני תורים</strong> ועוברת על שניהם, קל להרוס את
+אחד מהם. לכן מתחילים בפעולה Copy שמחזירה העתק של התור ומשאירה את המקור
+כפי שהיה. עובדים על ההעתקים, וההעתקים מתרוקנים במקום המקור.</p>
+<pre class="csharp"><code>1  public static Queue&lt;int&gt; Copy(Queue&lt;int&gt; q)
+2  {
+3      Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+4      Queue&lt;int&gt; res = new Queue&lt;int&gt;();
+5      while (!q.IsEmpty())
+6          tmp.Insert(q.Remove());
+7      while (!tmp.IsEmpty())
+8      {
+9          int v = tmp.Remove();
+10         q.Insert(v);
+11         res.Insert(v);
+12     }
+13     return res;
+14 }</code></pre>
+<p>בשורות 9–11 כל איבר חוזר ל־q וגם נכנס ל־res. כך שני התורים זהים
+בסוף.</p>
+<h2 id="מיזוג-שני-תורים-ממוינים">מיזוג שני תורים ממוינים</h2>
+<pre class="csharp"><code>1  public static Queue&lt;int&gt; Merge(Queue&lt;int&gt; q1, Queue&lt;int&gt; q2)
+2  {
+3      Queue&lt;int&gt; c1 = Copy(q1);
+4      Queue&lt;int&gt; c2 = Copy(q2);
+5      Queue&lt;int&gt; res = new Queue&lt;int&gt;();
+6      while (!c1.IsEmpty() &amp;&amp; !c2.IsEmpty())
+7      {
+8          if (c1.Head() &lt;= c2.Head())
+9              res.Insert(c1.Remove());
+10         else
+11             res.Insert(c2.Remove());
+12     }
+13     while (!c1.IsEmpty())
+14         res.Insert(c1.Remove());
+15     while (!c2.IsEmpty())
+16         res.Insert(c2.Remove());
+17     return res;
+18 }</code></pre>
+<p>על התורים ‎2, 5, 9 ו־‎3, 4, 10 (ממוינים מהקטן לגדול, הראש משמאל) מתקבל
+‎2, 3, 4, 5, 9, 10, ושני התורים המקוריים נשארים כפי שהיו.</p>
+<h2 id="ארבע-תבניות-של-שני-תורים">ארבע תבניות של שני תורים</h2>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 29%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תבנית</th>
+<th>התנאי של הלולאה</th>
+<th>מה קורה בכל צעד</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>השוואה (Equal)</td>
+<td>שני ההעתקים לא ריקים</td>
+<td>מוציאים איבר מכל העתק ומשווים. בסוף בודקים ששניהם ריקים</td>
+</tr>
+<tr class="even">
+<td>מיזוג ממוין (Merge)</td>
+<td>שני ההעתקים לא ריקים</td>
+<td>מעבירים את הקטן מבין שני הראשים, ואחר כך את השארית</td>
+</tr>
+<tr class="odd">
+<td>שזירה (Interleave)</td>
+<td>אחד ההעתקים לפחות לא ריק</td>
+<td>איבר מהראשון ואז איבר מהשני, אם יש</td>
+</tr>
+<tr class="even">
+<td>חיפוש (IsIn)</td>
+<td>ההעתק לא ריק</td>
+<td>מוציאים ובודקים אם האיבר שווה ל־x</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שימו-לב">שימו לב</h2>
+<ul>
+<li><p><strong>עובדים על העתקים.</strong> אחרי Copy מותר לרוקן את ההעתק,
+והתור המקורי לא משתנה. return באמצע הלולאה כבר לא מזיק, כי ההעתק נזרק
+בכל מקרה.</p></li>
+<li><p><strong>השוואה צריכה בדיקה בסוף.</strong> התורים ‎4, 9 ו־‎4, 9, 1
+שונים, גם אם כל הזוגות שהושוו שווים.</p></li>
+<li><p><strong>במיזוג שתי לולאות בסוף.</strong> רק אחד ההעתקים יכול
+להישאר לא ריק, ולכן רק אחת מהן תעבוד.</p></li>
+<li><p><strong>סיבוכיות:</strong> Copy, Equal, Merge ו־Interleave הן
+O(n). פעולה שקוראת ל־IsIn על כל איבר של תור אחר היא O(n·m).</p></li>
+</ul>
+
+</main></body></html>

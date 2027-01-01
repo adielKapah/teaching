@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP ב&#x27;, שיעור 4 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/09-oop-b/index.html">OOP ב&#x27;: פולימורפיזם, הסבות, מעקב</a></nav>
+<p class="dl">⬇ <a href="lesson-04-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="oop-ב-שיעור-4-הסבר">OOP ב', שיעור 4 – הסבר</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>נושא השיעור: המרה (casting), והמילים is ו־as.</p>
+<h2 id="המרה">המרה</h2>
+<pre class="csharp"><code>1  Animal a = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+2  Dog d = (Dog)a;
+3  Console.WriteLine(d.Fetch());          // Rex fetches
+4  Console.WriteLine(((Dog)a).Fetch());   // the same, in one line</code></pre>
+<p>בהמרה אומרים למהדר: אני יודע שבמשתנה הזה יש כלב. העצם עצמו לא משתנה.
+משתנה רק הטיפוס שדרכו מסתכלים עליו, ולכן מותר לקרוא ל־Fetch.</p>
+<p>בשורה 4 צריך שני זוגות סוגריים: קודם ממירים, ורק אז קוראים
+לפעולה.</p>
+<h2 id="מתי-המרה-נכשלת">מתי המרה נכשלת</h2>
+<table>
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הקוד</th>
+<th>מה קורה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>המשתנה מטיפוס Animal, והעצם חתול, וממירים ל־Dog</td>
+<td>עובר קומפילציה, ונופל בזמן ריצה (InvalidCastException)</td>
+</tr>
+<tr class="even">
+<td>המשתנה מטיפוס Dog, וממירים ל־Cat</td>
+<td>שגיאת קומפילציה (CS0030): כלב לעולם לא יהיה חתול</td>
+</tr>
+</tbody>
+</table>
+<h2 id="המילה-is-בודקים-לפני-שממירים">המילה is: בודקים לפני שממירים</h2>
+<pre class="csharp"><code>1  for (int i = 0; i &lt; zoo.Length; i++)
+2      if (zoo[i] is Dog)
+3          Console.WriteLine(((Dog)zoo[i]).Fetch());</code></pre>
+<p>zoo[i] is Dog מחזיר true אם העצם הוא כלב, או ממחלקה שיורשת מכלב. לכן
+גור עונה true גם לשאלה is Dog וגם לשאלה is Animal.</p>
+<h2 id="המילה-as-המרה-שלא-נופלת">המילה as: המרה שלא נופלת</h2>
+<pre class="csharp"><code>1  Dog d = zoo[i] as Dog;
+2  if (d != null)
+3      Console.WriteLine(d.Fetch());</code></pre>
+<p>אם העצם הוא כלב, as מחזיר אותו ככלב. אם לא, הוא מחזיר null ולא נופל.
+בודקים null לפני שמשתמשים בתוצאה.</p>
+<h2 id="בבגרות">בבגרות</h2>
+<p>התבנית הנפוצה היא לולאה על מערך מטיפוס האב, בדיקה עם is, והמרה כדי
+לקרוא לפעולה שיש רק לבן.</p>
+
+</main></body></html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP א&#x27; – שיעור 3: תכנון היררכייה</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style>
+:root{--dark:#14213D;--light:#F7F5EF;--ink:#1C2430;--soft:#4A5568;--acc:#B4521A;--acc2:#1F6F7F;--ans:#E9F2F1;--code:#1E2433;--codeink:#E8EDF5;--exit:#F2C14E;}
+body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;background:var(--light);direction:rtl;text-align:right;display:flex;flex-direction:column;gap:28px;font-family:'Rubik',Arial,sans-serif;}
+section.dark{background:var(--dark);color:#F2F4F8;}
+section.ans{background:var(--ans);}
+section.exit{background:var(--exit);}
+section.cover{background:var(--dark);color:#F2F4F8;justify-content:center;}
+h1{font-size:96px;font-weight:700;line-height:1.1;}
+h2{font-size:56px;font-weight:700;line-height:1.15;color:var(--dark);}
+section.dark h2,section.cover h2{color:#F2F4F8;}
+h3{font-size:36px;font-weight:600;line-height:1.2;color:var(--dark);}
+p{font-size:36px;line-height:1.45;}
+.eyebrow{font-size:26px;font-weight:600;color:var(--acc);letter-spacing:1px;}
+section.ans .eyebrow{color:var(--acc2);}
+section.dark .eyebrow,section.cover .eyebrow{color:#F2C14E;}
+section.exit .eyebrow{color:#5A3A00;}
+.sub{font-size:36px;color:#BFD8D5;}
+.big{font-size:46px;font-weight:600;line-height:1.3;}
+.muted{color:var(--soft);font-size:30px;}
+.ic{color:#1F5F99;}
+section.dark .ic,section.cover .ic{color:#9CC9FF;}
+ul.bl{font-size:36px;line-height:1.5;padding-right:44px;}
+ul.bl li{margin-bottom:12px;}
+.code{direction:ltr;text-align:left;background:var(--code);border-radius:14px;padding:24px 32px;align-self:flex-start;}
+.code p{white-space:nowrap;font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.5;color:var(--codeink);direction:ltr;text-align:left;}
+.code.sm p{font-size:24px;line-height:1.4;}
+.code.xs p{line-height:1.3;}
+.code .cm{color:#8FA3BF;}
+.codelbl{font-size:26px;font-weight:600;color:var(--soft);}
+.out{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:6px 18px;color:var(--ink);}
+.rowline{display:flex;flex-direction:row;align-items:center;gap:20px;}
+.cols{display:flex;flex-direction:row;gap:56px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.colnar{display:flex;flex-direction:column;gap:20px;}
+.card{background:#FFFFFF;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc2);}
+section.ans .card{background:#FBFDFD;}
+.chain{direction:ltr;display:flex;flex-direction:row;align-items:flex-start;gap:14px;align-self:flex-start;}
+.ncol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.hv{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;font-weight:700;color:var(--acc2);padding:14px 4px;}
+.node{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;font-weight:700;background:#FFFFFF;border:3px solid var(--dark);border-radius:12px;padding:10px 26px;color:var(--ink);text-align:center;}
+.node.lost{border:3px dashed #A0AEC0;color:#8A94A6;background:#EEF0F3;}
+.node.hl{background:#FDE7C8;}
+.arr{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;color:var(--dark);padding:12px 0;}
+.nul{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;color:var(--soft);padding:14px 0;}
+.plab{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;font-weight:700;color:var(--acc);text-align:center;}
+.trow{display:flex;flex-direction:row;gap:0;border-bottom:2px solid #D5DCE3;align-items:stretch;}
+.trow.th{border-bottom:3px solid var(--dark);}
+.tc{padding:10px 16px;font-size:30px;line-height:1.35;}
+.trow.th .tc{font-weight:700;color:var(--dark);}
+.tc.l{direction:ltr;text-align:left;font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tbl{display:flex;flex-direction:column;align-self:stretch;}
+.pill{font-size:28px;font-weight:600;background:var(--dark);color:#F2F4F8;border-radius:40px;padding:6px 22px;align-self:flex-start;}
+.rule{font-size:44px;font-weight:700;color:var(--dark);background:#FFFFFF;border-right:12px solid var(--acc);padding:24px 32px;border-radius:8px;}
+.code.tiny p{font-size:20px;line-height:1.28;}
+.tc.c{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tree{direction:ltr;align-self:flex-start;}
+.trees{display:flex;flex-direction:row;gap:56px;align-items:flex-end;direction:rtl;align-self:flex-start;}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.tlab{font-family:'Rubik',Arial,sans-serif;font-size:28px;font-weight:600;color:var(--acc2);text-align:center;direction:rtl;}
+
+.small{font-size:30px;line-height:1.4;}
+.tc p{font-size:inherit;line-height:inherit;}
+.steps{display:flex;flex-direction:row;gap:28px;align-self:stretch;}
+.step{flex:1;background:#FFFFFF;border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--acc);}
+.step .num{font-family:'JetBrains Mono','Courier New',monospace;font-size:56px;font-weight:700;color:var(--acc);}
+.step p{font-size:32px;line-height:1.4;}
+.verdict{font-size:40px;font-weight:700;color:var(--acc2);}
+.code .ln{color:#6B7A90;}
+.objrow{display:flex;flex-direction:row;gap:28px;align-items:stretch;align-self:flex-start;}
+.obj{background:#FFFFFF;border:3px solid var(--dark);border-radius:14px;padding:18px 28px;display:flex;flex-direction:column;gap:6px;}
+.obj.cls{background:var(--dark);border-color:var(--dark);}
+.obj .on{font-size:28px;font-weight:600;color:var(--acc2);}
+.obj.cls .on{color:#F2C14E;}
+.obj .ov{font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;font-weight:700;color:var(--ink);direction:ltr;text-align:left;}
+.obj.cls .ov{color:#F2F4F8;}
+.ok{color:#1F6F4A;font-weight:700;}
+.bad{color:#A3361A;font-weight:700;}
+section.dark .card p{color:var(--ink);}
+section.dark .card .ic{color:#1F5F99;}
+.tc.n{text-align:center;direction:ltr;font-family:'JetBrains Mono','Courier New',monospace;}
+.tc.hc{text-align:center;}
+.fragment{opacity:0;}
+.fragment.visible{opacity:1;}
+.trow.hl{background:#FDE7C8;}
+.err{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:26px;color:#A3361A;background:#FBEDE8;border-radius:10px;padding:10px 18px;}
+.qs p{font-size:32px;line-height:1.4;}
+</style></head>
+<body>
+<div id="vbar"><a href="../../cs-12/08-oop-a/index.html">→ חזרה</a><span class="t">OOP א&#x27; – שיעור 3: תכנון היררכייה</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s001" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">OOP א' · י"ב</p>
+<h1>שיעור 3 – תכנון היררכייה</h1>
+<p class="sub">מרשימת מחלקות ותכונות לתרשים ולקוד</p></section>
+<section id="s002" class="" dir="rtl" lang="he">
+<p class="eyebrow">חזרה מרווחת · 10 דקות</p>
+<h2>מהשיעור הקודם: שרשור בנאים</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">1</span>&nbsp;&nbsp;class&nbsp;F</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;F(int&nbsp;a)&nbsp;{&nbsp;Console.Write("F"&nbsp;+&nbsp;a&nbsp;+&nbsp;"&nbsp;");&nbsp;}</p><p><span class="ln">4</span>&nbsp;&nbsp;}</p><p><span class="ln">5</span>&nbsp;&nbsp;class&nbsp;G&nbsp;:&nbsp;F</p><p><span class="ln">6</span>&nbsp;&nbsp;{</p><p><span class="ln">7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;G()&nbsp;:&nbsp;this(4)&nbsp;{&nbsp;Console.Write("G&nbsp;");&nbsp;}</p><p><span class="ln">8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;G(int&nbsp;a)&nbsp;:&nbsp;base(a&nbsp;-&nbsp;1)&nbsp;{&nbsp;Console.Write("G"&nbsp;+&nbsp;a&nbsp;+&nbsp;"&nbsp;");&nbsp;}</p><p><span class="ln">9</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col qs"><p>1. מה ידפיס <span class="ic">&lrm;new G()&lrm;</span>?</p><p>2. מוחקים בשורה 8 את <span class="ic">&lrm;: base(a - 1)&lrm;</span>. מה יקרה?</p></div></div><aside>1) F3 G4 G: הבנאי G() קורא ל-G(4), שקורא ל-F(3). 2) שגיאת הידור: בלי base כתוב נוסף base(), ול-F אין בנאי בלי פרמטרים. הרצנו את שניהם.</aside></section>
+<section id="s003" class="" dir="rtl" lang="he">
+<p class="eyebrow">סוג שאלה בבגרות</p>
+<h2>שאלת תכנון היררכייה</h2>
+<p>בכל מבחן בפרק ב' יש שאלה שמתחילה ברשימה: כמה מחלקות, ולכל אחת התכונות שלה. מבקשים תרשים, כותרות, תכונות ובנאים, ובסעיפים הבאים פעולות.</p>
+<div class="steps">
+<div class="card" style="flex:1"><h3>ספר</h3><p>קוד, שם, שנת הוצאה, סופר, מספר עמודים</p></div>
+<div class="card" style="flex:1"><h3>סרט</h3><p>קוד, שם, שנת הוצאה, במאי, אורך בדקות</p></div>
+<div class="card" style="flex:1"><h3>משחק</h3><p>קוד, שם, שנת הוצאה, גיל מינימלי</p></div>
+</div>
+<p class="muted">דוגמה: ספרייה שמשאילה ספרים, סרטים ומשחקים.</p><aside>לשאול את הכיתה לפני הכול: מה חוזר בשלוש הרשימות? מה מיוחד לכל אחת?</aside></section>
+<section id="s004" class="" dir="rtl" lang="he">
+<p class="eyebrow">השיטה</p>
+<h2>ארבעה צעדים מהרשימה לקוד</h2>
+<div class="steps">
+<div class="step"><p class="num">1</p><h3>טבלה</h3><p>שורה לכל תכונה, עמודה לכל מחלקה. מסמנים מי מחזיק מה.</p></div>
+<div class="step"><p class="num">2</p><h3>משותף</h3><p>תכונות שיש לכל המחלקות עוברות למחלקת אב עם שם כללי.</p></div>
+<div class="step"><p class="num">3</p><h3>בדיקה</h3><p>לכל בן: האם המשפט "הבן הוא סוג של האב" נכון?</p></div>
+<div class="step"><p class="num">4</p><h3>קוד</h3><p>כותרות, תכונות ובנאים. הבן כותב רק את התכונות שלו, ושולח את השאר ב-base.</p></div>
+</div><aside>בבגרות התרשים שווה נקודות בפני עצמו. כדאי לצייר אותו לפני הקוד, גם כשלא מבקשים.</aside></section>
+<section id="s005" class="" dir="rtl" lang="he">
+<p class="eyebrow">צעד 1–2</p>
+<h2>הטבלה מראה מה משותף</h2>
+<div class="tbl "><div class="trow th"><div class="tc" style="flex:0 0 320px"><p>תכונה</p></div><div class="tc hc" style="flex:1"><p>Book</p></div><div class="tc hc" style="flex:1"><p>Movie</p></div><div class="tc hc" style="flex:1"><p>Game</p></div></div><div class="trow hl"><div class="tc l" style="flex:0 0 320px"><p>code</p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div></div><div class="trow hl"><div class="tc l" style="flex:0 0 320px"><p>title</p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div></div><div class="trow hl"><div class="tc l" style="flex:0 0 320px"><p>year</p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div></div><div class="trow"><div class="tc l" style="flex:0 0 320px"><p>author</p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div><div class="tc hc" style="flex:1"><p></p></div><div class="tc hc" style="flex:1"><p></p></div></div><div class="trow"><div class="tc l" style="flex:0 0 320px"><p>pages</p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div><div class="tc hc" style="flex:1"><p></p></div><div class="tc hc" style="flex:1"><p></p></div></div><div class="trow"><div class="tc l" style="flex:0 0 320px"><p>director</p></div><div class="tc hc" style="flex:1"><p></p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div><div class="tc hc" style="flex:1"><p></p></div></div><div class="trow"><div class="tc l" style="flex:0 0 320px"><p>minutes</p></div><div class="tc hc" style="flex:1"><p></p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div><div class="tc hc" style="flex:1"><p></p></div></div><div class="trow"><div class="tc l" style="flex:0 0 320px"><p>minAge</p></div><div class="tc hc" style="flex:1"><p></p></div><div class="tc hc" style="flex:1"><p></p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div></div></div>
+<p class="small">בשורות המודגשות: תכונות שיש לכל שלוש המחלקות. הן עוברות לאב.</p><aside>שאלה לכיתה: איך נקרא לאב? לא Book, כי סרט הוא לא ספר. שם כללי: Item, פריט להשאלה.</aside></section>
+<section id="s006" class="" dir="rtl" lang="he">
+<p class="eyebrow">צעד 2–3</p>
+<h2>התרשים</h2>
+<div class="cols"><div class="colnar"><svg aria-label="תרשים ירושה: המחלקה Item עם code, title ו-year למעלה. שלוש מחלקות יורשות ממנה: Book עם author ו-pages, Movie עם director ו-minutes, Game עם minAge" xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" style="align-self:center;width:1000px;height:430px;"><rect x="330" y="10" width="340" height="170" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><rect x="330" y="10" width="340" height="50" rx="12" fill="#14213D"/><rect x="330" y="46" width="340" height="14" fill="#14213D"/><text x="500.0" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700" fill="#F2F4F8">Item</text><text x="348" y="88" font-family="JetBrains Mono, monospace" font-size="24" fill="#1C2430">code</text><text x="348" y="128" font-family="JetBrains Mono, monospace" font-size="24" fill="#1C2430">title</text><text x="348" y="168" font-family="JetBrains Mono, monospace" font-size="24" fill="#1C2430">year</text><rect x="25" y="290" width="300" height="130" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><rect x="25" y="290" width="300" height="50" rx="12" fill="#1F6F7F"/><rect x="25" y="326" width="300" height="14" fill="#1F6F7F"/><text x="175.0" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700" fill="#F2F4F8">Book</text><text x="43" y="368" font-family="JetBrains Mono, monospace" font-size="24" fill="#1C2430">author</text><text x="43" y="408" font-family="JetBrains Mono, monospace" font-size="24" fill="#1C2430">pages</text><line x1="175.0" y1="290" x2="175.0" y2="240" stroke="#14213D" stroke-width="3"/><rect x="350" y="290" width="300" height="130" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><rect x="350" y="290" width="300" height="50" rx="12" fill="#1F6F7F"/><rect x="350" y="326" width="300" height="14" fill="#1F6F7F"/><text x="500.0" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700" fill="#F2F4F8">Movie</text><text x="368" y="368" font-family="JetBrains Mono, monospace" font-size="24" fill="#1C2430">director</text><text x="368" y="408" font-family="JetBrains Mono, monospace" font-size="24" fill="#1C2430">minutes</text><line x1="500.0" y1="290" x2="500.0" y2="240" stroke="#14213D" stroke-width="3"/><rect x="675" y="290" width="300" height="90" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><rect x="675" y="290" width="300" height="50" rx="12" fill="#1F6F7F"/><rect x="675" y="326" width="300" height="14" fill="#1F6F7F"/><text x="825.0" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700" fill="#F2F4F8">Game</text><text x="693" y="368" font-family="JetBrains Mono, monospace" font-size="24" fill="#1C2430">minAge</text><line x1="825.0" y1="290" x2="825.0" y2="240" stroke="#14213D" stroke-width="3"/><line x1="175.0" y1="240" x2="825.0" y2="240" stroke="#14213D" stroke-width="3"/><line x1="500.0" y1="240" x2="500.0" y2="204" stroke="#14213D" stroke-width="3"/><polygon points="486.0,204 514.0,204 500.0,182" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/></svg></div>
+<div class="col"><p>החץ עם המשולש החלול יוצא מהבן ומצביע אל האב.</p><p>בכל קופסה רק התכונות שהמחלקה מוסיפה.</p><p class="rule">ספר הוא פריט. סרט הוא פריט. משחק הוא פריט.</p></div></div><aside>בבגרות מקבלים גם תרשים בלי סימון UML מדויק, כל עוד ברור מי יורש ממי. החץ תמיד מהבן אל האב.</aside></section>
+<section id="s007" class="" dir="rtl" lang="he">
+<p class="eyebrow">צעד 4</p>
+<h2>כותרות, תכונות ובנאי</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Item</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;int&nbsp;code;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;string&nbsp;title;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;int&nbsp;year;</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Item(int&nbsp;code,&nbsp;string&nbsp;title,&nbsp;int&nbsp;year)</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;this.code&nbsp;=&nbsp;code;&nbsp;this.title&nbsp;=&nbsp;title;&nbsp;this.year&nbsp;=&nbsp;year;&nbsp;}</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;GetTitle()&nbsp;{&nbsp;return&nbsp;title;&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;int&nbsp;GetYear()&nbsp;{&nbsp;return&nbsp;year;&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;}</p><p><span class="ln">11</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Book&nbsp;:&nbsp;Item</p><p><span class="ln">12</span>&nbsp;&nbsp;{</p><p><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;author;</p><p><span class="ln">14</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;pages;</p><p><span class="ln">15</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Book(int&nbsp;code,&nbsp;string&nbsp;title,&nbsp;int&nbsp;year,</p><p><span class="ln">16</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;string&nbsp;author,&nbsp;int&nbsp;pages)</p><p><span class="ln">17</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;base(code,&nbsp;title,&nbsp;year)</p><p><span class="ln">18</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;this.author&nbsp;=&nbsp;author;&nbsp;this.pages&nbsp;=&nbsp;pages;&nbsp;}</p><p><span class="ln">19</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><p>באב התכונות protected, כדי שהבנים יוכלו להשתמש בהן בפעולות.</p>
+<p>הבנאי של Book מקבל את כל חמשת הערכים: שלושה הולכים ל-base, ושניים נשמרים אצלו.</p></div></div><aside>סדר הפרמטרים בבנאי של הבן: קודם של האב, אחר כך של הבן. זה לא חובה, אבל כך קל לקרוא.</aside></section>
+<section id="s008" class="" dir="rtl" lang="he">
+<p class="eyebrow">תורכם</p>
+<h2>כתבו את המחלקה Game</h2>
+<div class="cols"><div class="col"><p>למשחק יש קוד, שם, שנת הוצאה וגיל מינימלי.</p><p>כתבו כותרת, תכונה ובנאי.</p>
+<p class="muted">דוגמה לשימוש: <span class="ic">&lrm;Game g = new Game(12, "Catan", 1995, 10);&lrm;</span></p></div>
+<div class="colnar fragment"><div class="code sm xs"><p><span class="ln">1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Game&nbsp;:&nbsp;Item</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;minAge;</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Game(int&nbsp;code,&nbsp;string&nbsp;title,&nbsp;int&nbsp;year,&nbsp;int&nbsp;minAge)</p><p><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;base(code,&nbsp;title,&nbsp;year)</p><p><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;this.minAge&nbsp;=&nbsp;minAge;&nbsp;}</p><p><span class="ln">7</span>&nbsp;&nbsp;}</p></div></div></div><aside>ואם יש זמן: לכתוב גם את Movie. אותו מבנה, עם director ו-minutes.</aside></section>
+<section id="s009" class="" dir="rtl" lang="he">
+<p class="eyebrow">מלכודת</p>
+<h2>אותו שם לא תמיד אומר אותה תכונה</h2>
+<div class="cols"><div class="col"><p>בחנות בגדים: לחולצה יש מידה, ולנעל יש מידה.</p>
+<div class="objrow"><div class="obj"><p class="on">Shirt</p><p class="ov">size = "M"</p></div><div class="obj"><p class="on">Shoes</p><p class="ov">size = 42</p></div></div>
+<p>המידה של חולצה היא מחרוזת, והמידה של נעל היא מספר. אלה שתי תכונות שונות, ולכן כל אחת נשארת בבן שלה.</p></div>
+<div class="col"><div class="card"><h3>תכונה שיש רק לחלק מהבנים</h3><p>בינתיים היא נשארת בכל בן בנפרד. בשיעורים הבאים נראה מחלקת ביניים: היררכייה בשלוש רמות.</p></div></div></div><aside>לפני שמעבירים תכונה לאב שואלים שתי שאלות: האם יש אותה לכל הבנים? והאם זה אותו דבר, עם אותו טיפוס?</aside></section>
+<section id="s010" class="" dir="rtl" lang="he">
+<p class="eyebrow">הוא או יש לו</p>
+<h2>סופר הוא לא תכונה פשוטה</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Author</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;name;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;birthYear;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;constructor,&nbsp;GetName&nbsp;...</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Book&nbsp;:&nbsp;Item</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;Author&nbsp;author;&nbsp;&nbsp;&nbsp;//&nbsp;a&nbsp;book&nbsp;has&nbsp;an&nbsp;author</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;pages;</p><p><span class="ln">11</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><p>אם לסופר יש כמה פרטים, כמו שם ושנת לידה, הוא מחלקה משלו.</p>
+<p>ספר הוא לא סופר, ולכן אין כאן ירושה. לספר <b>יש</b> סופר: תכונה שהטיפוס שלה הוא Author.</p>
+<p class="rule">"יש לו" זו הכלה. נעמיק בה בשיעור הבא.</p></div></div><aside>בבגרות מופיעות הכלות כמו Contract בתוך Vehicle ו-Date בתוך Chair. בתרשים מסמנים הכלה בקו עם יהלום אצל המחלקה המכילה, או בחץ רגיל, לפי מה שלמדתם.</aside></section>
+<section id="s011" class="" dir="rtl" lang="he">
+<p class="eyebrow">מה יודפס?</p>
+<h2>מה יודפס?</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Movie&nbsp;:&nbsp;Item</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;director;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;minutes;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Movie(int&nbsp;code,&nbsp;string&nbsp;title,&nbsp;int&nbsp;year,</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;string&nbsp;director,&nbsp;int&nbsp;minutes)</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;base(code,&nbsp;title,&nbsp;year)</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;this.director&nbsp;=&nbsp;director;&nbsp;this.minutes&nbsp;=&nbsp;minutes;&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;bool&nbsp;IsLong()&nbsp;{&nbsp;return&nbsp;minutes&nbsp;&gt;&nbsp;120;&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;}</p></div><div class="code sm"><p><span class="ln">11</span>&nbsp;&nbsp;Movie&nbsp;m&nbsp;=&nbsp;new&nbsp;Movie(7,&nbsp;"Up",&nbsp;2009,&nbsp;"Docter",&nbsp;96);</p><p><span class="ln">12</span>&nbsp;&nbsp;Console.WriteLine(m.GetTitle()&nbsp;+&nbsp;"&nbsp;"&nbsp;+&nbsp;m.IsLong());</p><p><span class="ln">13</span>&nbsp;&nbsp;Console.WriteLine(m.GetYear()&nbsp;-&nbsp;2000);</p></div></div>
+<div class="col"><div class="fragment"><div class="out">Up False</div></div><div class="fragment"><div class="out">9</div></div>
+<p class="fragment">GetTitle ו-GetYear עברו בירושה מ-Item. הסרט 96 דקות, ולכן IsLong מחזירה False.</p></div></div><aside>הרצנו.</aside></section>
+<section id="s012" class="" dir="rtl" lang="he">
+<p class="eyebrow">טעויות נפוצות</p>
+<h2>ארבע טעויות בתכנון</h2>
+<div class="tbl "><div class="trow th"><div class="tc" style="flex:0 0 700px"><p>הטעות</p></div><div class="tc" style="flex:1"><p>מה קורה</p></div></div><div class="trow"><div class="tc" style="flex:0 0 700px"><p>קוראים לאב בשם של אחד הבנים, למשל Book</p></div><div class="tc" style="flex:1"><p>סרט יורש מ-Book, וזה אומר שסרט הוא ספר. האב צריך שם כללי</p></div></div><div class="trow"><div class="tc" style="flex:0 0 700px"><p>כותבים שוב את title ב-Movie</p></div><div class="tc" style="flex:1"><p>נוצרות שתי תכונות title, ואחת מהן נשארת ריקה</p></div></div><div class="trow"><div class="tc" style="flex:0 0 700px"><p>יורשים כשיש "יש לו", למשל Library יורשת מ-Book</p></div><div class="tc" style="flex:1"><p>ספרייה היא לא ספר. נכון לשים בה מערך של ספרים</p></div></div><div class="trow"><div class="tc" style="flex:0 0 700px"><p>מעבירים לאב תכונה שיש רק לחלק מהבנים</p></div><div class="tc" style="flex:1"><p>בנים אחרים מקבלים תכונה שאין להם בכלל</p></div></div></div></section>
+<section id="s013" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">סיכום</p>
+<h2>תכנון היררכייה</h2>
+<p class="big">מה שמשותף לכל המחלקות עובר לאב עם שם כללי. כל בן מוסיף רק את שלו.</p>
+<ul class="bl"><li>טבלה של תכונות לפני תרשים, ותרשים לפני קוד.</li><li>בודקים: הבן הוא סוג של האב.</li><li>אותו שם עם טיפוס אחר הוא תכונה אחרת.</li><li>"יש לו" זו הכלה, לא ירושה.</li></ul></section>
+<section id="s014" class="exit" dir="rtl" lang="he">
+<p class="eyebrow">כרטיס יציאה</p>
+<h2>תכננו את חיות המחמד</h2>
+<div class="cols"><div class="col"><div class="card"><h3>חתול</h3><p>שם, גיל, האם הוא חתול בית</p></div><div class="card"><h3>תוכי</h3><p>שם, גיל, מספר מילים שהוא יודע</p></div></div>
+<div class="col"><p>1. מה שם האב, ואילו תכונות יש בו?</p><p>2. כתבו את מחלקת האב ואת המחלקה Parrot: כותרות, תכונות ובנאים.</p></div></div><aside>תשובה: Pet עם protected string name ו-protected int age, ובנאי Pet(string name, int age). Parrot : Pet עם private int words, ובנאי Parrot(string name, int age, int words) : base(name, age) { this.words = words; }. גם Animal מתקבל כשם האב. הרצנו.</aside></section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

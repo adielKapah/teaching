@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 10 – מערך דו־ממדי: מצגת</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style>:root {
+  --ink: #1B2A41;
+  --paper: #F7F5F0;
+  --paper2: #ECE8DF;
+  --accent: #E07A2E;
+  --soft: #4A5568;
+  --codebg: #1E2433;
+  --codefg: #E6E9EF;
+  --lnum: #7D89A0;
+  --kw: #F2A65A;
+  --str: #9FD3A0;
+}
+body { font-family: 'Rubik', Arial, sans-serif; color: var(--ink); }
+section { padding: 128px; direction: rtl; text-align: right; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; gap: 36px; }
+section.alt { background: var(--paper2); }
+section.dark { background: var(--ink); color: var(--paper); justify-content: center; }
+section.ticket { background: var(--accent); color: var(--ink); }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.1; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.15; }
+h3 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.45; }
+.eyebrow { font-size: 28px; font-weight: 600; color: var(--accent); letter-spacing: 1px; }
+section.dark .eyebrow { color: var(--kw); }
+section.ticket .eyebrow { color: var(--ink); }
+.sub { font-size: 40px; color: #C9D3E0; line-height: 1.35; }
+.lead { font-size: 34px; color: var(--soft); line-height: 1.4; }
+.cols { display: flex; flex-direction: row-reverse; gap: 56px; align-items: flex-start; }
+.cols3 { display: flex; flex-direction: row-reverse; gap: 40px; align-items: stretch; }
+.cols > div, .cols3 > div { flex: 1; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 24px; }
+.code { direction: ltr; text-align: left; background: var(--codebg); border-radius: 16px; padding: 28px 36px; display: flex; flex-direction: column; }
+.code p { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 26px; line-height: 1.45; color: var(--codefg); white-space: nowrap; }
+.code .ln { color: var(--lnum); }
+.code .kw { color: var(--kw); }
+.code .st { color: var(--str); }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; direction: ltr; text-align: left; }
+.card { background: #FBFBF8; border-radius: 16px; padding: 32px; border-top: 8px solid var(--accent); display: flex; flex-direction: column; gap: 12px; }
+.card p { font-size: 30px; color: var(--soft); }
+.answer { background: var(--ink); color: var(--paper); border-radius: 16px; padding: 24px 36px; font-size: 34px; font-weight: 600; }
+section.ticket .answer { background: var(--paper); color: var(--ink); }
+.warn { background: #FBE3D0; border-right: 10px solid var(--accent); border-radius: 12px; padding: 24px 32px; font-size: 32px; }
+table { font-size: 28px; color: var(--ink); }
+tr.head { background: var(--ink); color: var(--paper); }
+.ltr-table { direction: ltr; }
+.steps { display: flex; flex-direction: column; gap: 20px; }
+.step { display: flex; flex-direction: row-reverse; gap: 28px; align-items: center; }
+.step .n { background: var(--accent); color: #FBFBF8; font-size: 30px; font-weight: 700; width: 60px; height: 60px; border-radius: 30px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.step .t { font-size: 30px; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 400ms ease; }
+.grid { direction: ltr; border-collapse: collapse; font-family: 'JetBrains Mono', 'Courier New', monospace; }
+.grid td, .grid th { width: 110px; height: 76px; text-align: center; font-size: 30px; border: 3px solid var(--ink); background: #FBFBF8; }
+.grid th { background: transparent; border: none; color: var(--soft); font-size: 26px; }
+.grid td.hl { background: var(--accent); color: var(--ink); font-weight: 700; }
+.grid td.hl2 { background: #9DB8D9; color: var(--ink); font-weight: 700; }
+.grid td.both { background: var(--ink); color: var(--paper); font-weight: 700; }
+.grid td.dim { color: #A0A8B5; }
+.grid.small td { width: 92px; height: 64px; font-size: 26px; }
+.note { font-size: 28px; color: var(--soft); }
+</style></head>
+<body>
+<div id="vbar"><a href="../../cs-foundations/13-unit-10-arrays-2d/index.html">→ חזרה</a><span class="t">יחידה 10 – מערך דו־ממדי: מצגת</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="dark">
+<p class="eyebrow">⁧מדעי המחשב · ⁦C#⁩‎ · הכנה לבגרות⁩</p>
+<h1>⁧מערך דו־ממדי⁩</h1>
+<p class="sub">⁧ארבעה שיעורים: הגדרה וגישה, מעבר על שורות ועמודות, סכום ומקסימום בשורה או בעמודה, ואלכסונים.⁩</p>
+<aside>שער היחידה. 4 שיעורי הקניה מתוך 12 שעות. בכל שיעור יש שקף "מה יודפס?" וכרטיס יציאה. החוברת כוללת 32 תרגילים ו־3 שאלות בסגנון בגרות.</aside>
+</section>
+<section id="l1-open" class="dark">
+<p class="eyebrow">⁧שיעור ⁦1⁩⁩</p>
+<h1>⁧טבלה של תאים⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו להגדיר מערך דו־ממדי, לגשת לתא לפי שורה ועמודה, ולעבור על כל התאים בלולאה מקוננת.⁩</p>
+<aside>חימום (5 דקות) מיחידה 9: מה יודפס? int[] a = {4, 1, 7}; Console.WriteLine(a.Length + a[2]); התשובה: 10.</aside>
+</section>
+<section id="l1-why">
+<h2>⁧למה צריך טבלה?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧⁦30⁩ תלמידים, ולכל אחד ⁦4⁩ מבחנים. במערכים חד־ממדיים צריך ⁦30⁩ מערכים, או ⁦4⁩ מערכים מקבילים.⁩</p>
+<p class="lead">⁧מערך דו־ממדי שומר הכול במשתנה אחד: שורה לכל תלמיד, עמודה לכל מבחן.⁩</p>
+<p class="warn">⁧בבגרות: אולם, לוח משחק, טבלת ציונים, מכירות לפי חודש.⁩</p>
+</div>
+<div class="stack">
+<div style="direction:ltr;display:grid;grid-template-columns:repeat(5,110px);gap:4px;align-self:flex-start">
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;"></p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">0</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">1</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">2</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">3</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">0</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">70</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">95</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">60</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">80</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">1</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">85</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">78</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">75</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">72</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">2</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">90</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">66</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">80</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">79</p></div>
+</div>
+</div>
+</div>
+<aside>שאלו את הכיתה: איפה בחיים יש טבלאות? מפת מושבים, לוח שחמט, אקסל. כל אחת היא שורות ועמודות.</aside>
+</section>
+<section id="l1-grid" class="alt">
+<h2>⁧הגדרה ואינדקסים⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧קודם מספר השורות, אחר כך מספר העמודות.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧בכל התאים יש אפס עד שמכניסים ערך אחר.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧מספור השורות והעמודות מתחיל מאפס, כמו במערך רגיל.⁩</p></div>
+<div class="step"><div class="n">4</div><p class="t">⁧התא המסומן בטבלה נמצא בשורה ⁦1⁩ ובעמודה ⁦2⁩.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span>[,] mat = <span class="kw">new</span> <span class="kw">int</span>[3, 4];</p>
+<p><span class="ln">2&#160;&#160;</span>mat[1, 2] = 7;</p>
+</div>
+<div style="direction:ltr;display:grid;grid-template-columns:repeat(5,92px);gap:4px;align-self:flex-start">
+<div style="width:92px;height:64px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;color:#4A5568;"></p></div>
+<div style="width:92px;height:64px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;color:#4A5568;">0</p></div>
+<div style="width:92px;height:64px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;color:#4A5568;">1</p></div>
+<div style="width:92px;height:64px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;color:#4A5568;">2</p></div>
+<div style="width:92px;height:64px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;color:#4A5568;">3</p></div>
+<div style="width:92px;height:64px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;color:#4A5568;">0</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">0</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">0</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">0</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">0</p></div>
+<div style="width:92px;height:64px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;color:#4A5568;">1</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">0</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">0</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#E07A2E;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:26px;text-align:center;background:#E07A2E;color:#1B2A41;font-weight:700">7</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">0</p></div>
+<div style="width:92px;height:64px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;color:#4A5568;">2</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">0</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">0</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">0</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">0</p></div>
+</div>
+</div>
+</div>
+<aside>מספרי השורות משמאל לטבלה ומספרי העמודות מעליה. התא [1, 2] מסומן בצבע וגם בערך 7. הדגישו: פסיק אחד בתוך סוגריים אחד.</aside>
+</section>
+<section id="l1-access">
+<h2>⁧גודל המערך⁩</h2>
+<table class="ltr-table">
+<tr class="head"><th style="width:40%">⁧ביטוי⁩</th><th style="width:20%">⁧ערך⁩</th><th style="width:40%">⁧מה זה⁩</th></tr>
+<tr><td>mat.GetLength(0)</td><td>3</td><td>⁧מספר השורות⁩</td></tr>
+<tr><td>mat.GetLength(1)</td><td>4</td><td>⁧מספר העמודות⁩</td></tr>
+<tr><td>mat.Length</td><td>12</td><td>⁧כל התאים⁩</td></tr>
+<tr><td>{ { 4, 7, 1 }, { 2, 0, 5 } }</td><td>2 × 3</td><td>⁧אתחול: כל זוג סוגריים פנימי הוא שורה⁩</td></tr>
+</table>
+<p class="warn">⁧בכל מקום הסדר הוא שורה ואז עמודה: בהגדרה, בגישה לתא ובפעולה ⁦GetLength⁩.⁩</p>
+<aside>תרגיל 1 בחוברת מתרגל בדיוק את הטבלה הזו. Length נפוץ כמלכודת (תרגיל 7).</aside>
+</section>
+<section id="l1-loop">
+<h2>⁧מעבר על כל התאים⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧הלולאה החיצונית עוברת על השורות.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧הפנימית עוברת על העמודות של השורה.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧אחרי כל שורה יורדים שורה בהדפסה.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="code">
+<p style="font-size:25px"><span class="ln">1&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> r = 0; r &lt; mat.GetLength(0); r++)</p>
+<p style="font-size:25px"><span class="ln">2&#160;&#160;</span>{</p>
+<p style="font-size:25px"><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> c = 0; c &lt; mat.GetLength(1); c++)</p>
+<p style="font-size:25px"><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Console.Write(mat[r, c] + <span class="st">" "</span>);</p>
+<p style="font-size:25px"><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;Console.WriteLine();</p>
+<p style="font-size:25px"><span class="ln">6&#160;&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>זו הלולאה המקוננת מיחידה 7, רק שהפעם היא עוברת על תאים. שורה 5 מחוץ ללולאה הפנימית. תרגילים 3 ו־5 בחוברת.</aside>
+</section>
+<section id="l1-traps" class="alt">
+<h2>⁧שלוש טעויות של מתחילים⁩</h2>
+<div class="cols3">
+<div class="card">
+<h3>m[1][2]</h3>
+<p>⁧זה כתיב של סוג מערך אחר, ויש שגיאת קומפילציה. אצלנו שני האינדקסים באותם סוגריים, עם פסיק ביניהם.⁩</p>
+</div>
+<div class="card">
+<h3>⁧⁦GetLength⁩ הפוך⁩</h3>
+<p>⁧בלולאת השורות כתוב ⁦GetLength(1)⁩: במערך לא ריבועי יוצאים מהגבול.⁩</p>
+</div>
+<div class="card">
+<h3>Length</h3>
+<p>⁧זה מספר כל התאים, לא מספר השורות.⁩</p>
+</div>
+</div>
+<p class="warn">⁧שאלה קבועה לפני שכותבים לולאה: מה האינדקס האחרון של השורות? ושל העמודות?⁩</p>
+<aside>תרגיל 4 בחוברת מכיל את שלוש הטעויות. הדגימו במחשב את ההודעה IndexOutOfRangeException.</aside>
+</section>
+<section id="l1-what" class="alt">
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦3 2 3⁩: שלוש שורות, שתי עמודות, והערך ⁦3⁩ שבשורה האחרונה ובעמודה השנייה.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p style="font-size:23px"><span class="ln">1&#160;&#160;</span><span class="kw">int</span>[,] m = { { 2, 4 },</p>
+<p style="font-size:23px"><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{ 6, 8 },</p>
+<p style="font-size:23px"><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{ 1, 3 } };</p>
+<p style="font-size:23px"><span class="ln">4&#160;&#160;</span>Console.WriteLine(m.GetLength(0) + <span class="st">" "</span> +</p>
+<p style="font-size:23px"><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;m.GetLength(1) + <span class="st">" "</span> + m[2, 1]);</p>
+</div>
+</div>
+</div>
+<aside>מי שענה 2 3 הפך את השורות והעמודות.</aside>
+</section>
+<section id="l1-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור ⁦1⁩⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦5⁩: בשורה ⁦1⁩ ועמודה ⁦0⁩ יש ⁦5⁩, ובתא שלידו נשאר אפס.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span>[,] a = <span class="kw">new</span> <span class="kw">int</span>[2, 2];</p>
+<p><span class="ln">2&#160;&#160;</span>a[0, 1] = 4;</p>
+<p><span class="ln">3&#160;&#160;</span>a[1, 0] = a[0, 1] + 1;</p>
+<p><span class="ln">4&#160;&#160;</span>Console.WriteLine(a[1, 0] + a[1, 1]);</p>
+</div>
+</div>
+</div>
+<aside>תלמיד שענה שגיאה חשב שתא בלי השמה אינו קיים. במערך int כל התאים מתחילים ב־0.</aside>
+</section>
+<section id="l2-open" class="dark">
+<p class="eyebrow">⁧שיעור ⁦2⁩⁩</p>
+<h1>⁧שורות או עמודות?⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לעבור על המערך שורה אחרי שורה או עמודה אחרי עמודה, ולכתוב פעולה שמקבלת מערך דו־ממדי.⁩</p>
+<aside>חימום (5 דקות) מיחידה 7: איזו תבנית סופרת כמה מספרים מקיימים תנאי? מונה. ואיזו בודקת אם קיים אחד? דגל או return מוקדם.</aside>
+</section>
+<section id="l2-two">
+<h2>⁧שני סדרי מעבר⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧סדר הלולאות קובע את סדר הביקור. בשני המקרים האינדקס של השורה נכתב ראשון בסוגריים.⁩</p>
+<p class="answer">⁧לפי שורות: ⁦3 8 1 6 2 9⁩⁩</p>
+<p class="answer">⁧לפי עמודות: ⁦3 6 8 2 1 9⁩⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span>// m = { { 3, 8, 1 }, { 6, 2, 9 } }</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> r = 0; r &lt; 2; r++)</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> c = 0; c &lt; 3; c++)</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Console.Write(m[r, c] + <span class="st">" "</span>);</p>
+<p><span class="ln">5&#160;&#160;</span></p>
+<p><span class="ln">6&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> c = 0; c &lt; 3; c++)</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> r = 0; r &lt; 2; r++)</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Console.Write(m[r, c] + <span class="st">" "</span>);</p>
+</div>
+</div>
+</div>
+<aside>תרגיל 1 בחוברת. בקשו מהתלמידים להצביע על התאים בטבלה לפי הסדר לפני שמראים את התשובה.</aside>
+</section>
+<section id="l2-count" class="alt">
+<h2>⁧פעולה על כל התאים⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧בכותרת הפעולה מקבלת מערך דו־ממדי.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧מונה מאותחל ל־⁦0⁩ לפני שתי הלולאות.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧התנאי בתוך הלולאה הפנימית.⁩</p></div>
+<div class="step"><div class="n">4</div><p class="t">⁧⁦return⁩ אחרי שתי הלולאות.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="code">
+<p style="font-size:23px"><span class="ln">1&#160;&#160;</span><span class="kw">static</span> <span class="kw">int</span> CountEven(<span class="kw">int</span>[,] mat)</p>
+<p style="font-size:23px"><span class="ln">2&#160;&#160;</span>{</p>
+<p style="font-size:23px"><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> count = 0;</p>
+<p style="font-size:23px"><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> r = 0; r &lt; mat.GetLength(0); r++)</p>
+<p style="font-size:23px"><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> c = 0; c &lt; mat.GetLength(1); c++)</p>
+<p style="font-size:23px"><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> (mat[r, c] % 2 == 0)</p>
+<p style="font-size:23px"><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count++;</p>
+<p style="font-size:23px"><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> count;</p>
+<p style="font-size:23px"><span class="ln">9&#160;&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>אותה תבנית מונה מיחידה 4, עם לולאה כפולה. כדאי להוסיף לדף התבניות. תרגילים 2 ו־3 בחוברת.</aside>
+</section>
+<section id="l2-search">
+<h2>⁧חיפוש: ⁦return⁩ מוקדם⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧ברגע שמוצאים את ⁦x⁩ אין צורך להמשיך, ולכן מחזירים ⁦true⁩ מתוך הלולאה.⁩</p>
+<p class="lead">⁧את ⁦false⁩ מחזירים רק אחרי שתי הלולאות, כשכבר בדקנו הכול.⁩</p>
+<p class="warn">⁧⁦else return false⁩ בתוך הלולאה עוצר אחרי התא הראשון.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p style="font-size:23px"><span class="ln">1&#160;&#160;</span><span class="kw">static</span> <span class="kw">bool</span> Contains(<span class="kw">int</span>[,] mat, <span class="kw">int</span> x)</p>
+<p style="font-size:23px"><span class="ln">2&#160;&#160;</span>{</p>
+<p style="font-size:23px"><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> r = 0; r &lt; mat.GetLength(0); r++)</p>
+<p style="font-size:23px"><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> c = 0; c &lt; mat.GetLength(1); c++)</p>
+<p style="font-size:23px"><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> (mat[r, c] == x)</p>
+<p style="font-size:23px"><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="kw">true</span>;</p>
+<p style="font-size:23px"><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="kw">false</span>;</p>
+<p style="font-size:23px"><span class="ln">8&#160;&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>חיפוש סדרתי מיחידה 9, עכשיו על טבלה. תרגיל 6 בחוברת.</aside>
+</section>
+<section id="l2-prev" class="alt">
+<h2>⁧התא הקודם בשורה⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧תבנית ⁦prev⁩ מיחידה ⁦7⁩: משווים כל תא לתא שמשמאלו, כלומר לתא שבעמודה ⁦c - 1⁩ באותה שורה.⁩</p>
+<p class="lead">⁧לכן הלולאה הפנימית מתחילה מעמודה ⁦1⁩, אחרת ניגשים לעמודה שלא קיימת.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p style="font-size:23px"><span class="ln">1&#160;&#160;</span><span class="kw">static</span> <span class="kw">bool</span> AllRowsIncreasing(<span class="kw">int</span>[,] mat)</p>
+<p style="font-size:23px"><span class="ln">2&#160;&#160;</span>{</p>
+<p style="font-size:23px"><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> r = 0; r &lt; mat.GetLength(0); r++)</p>
+<p style="font-size:23px"><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> c = 1; c &lt; mat.GetLength(1); c++)</p>
+<p style="font-size:23px"><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> (mat[r, c] &lt;= mat[r, c - 1])</p>
+<p style="font-size:23px"><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="kw">false</span>;</p>
+<p style="font-size:23px"><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="kw">true</span>;</p>
+<p style="font-size:23px"><span class="ln">8&#160;&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>תרגיל 8 בחוברת. שאלו: מה צריך לשנות כדי לבדוק שכל עמודה עולה? (mat[r - 1, c], ו־r מתחיל מ־1.)</aside>
+</section>
+<section id="l2-traps">
+<h2>⁧טעויות בפעולות על מערך⁩</h2>
+<div class="cols3">
+<div class="card">
+<h3>⁧איפוס בתוך הלולאה⁩</h3>
+<p>⁧איפוס ⁦count⁩ בתחילת כל שורה: נספרת רק השורה האחרונה.⁩</p>
+</div>
+<div class="card">
+<h3>⁧⁦GetLength(0)⁩ לעמודות⁩</h3>
+<p>⁧במערך ריבועי זה לא נראה. בודקים תמיד גם עם מערך לא ריבועי.⁩</p>
+</div>
+<div class="card">
+<h3>⁧⁦return⁩ מוקדם מדי⁩</h3>
+<p>⁧⁦return⁩ בתוך הלולאה מחזיר אחרי שורה אחת.⁩</p>
+</div>
+</div>
+<aside>תרגיל 4 בחוברת מכיל את שתי הטעויות הראשונות. הפעולה מחזירה 1 במקום 5.</aside>
+</section>
+<section id="l2-what" class="alt">
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦1 5 3⁩: המעבר הוא לפי עמודות, ובכל עמודה יש אי־זוגי אחד.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span>[,] m = { { 1, 2, 3 },</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{ 4, 5, 6 } };</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> c = 0; c &lt; m.GetLength(1); c++)</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> r = 0; r &lt; m.GetLength(0); r++)</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> (m[r, c] % 2 == 1)</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Console.Write(m[r, c] + <span class="st">" "</span>);</p>
+</div>
+</div>
+</div>
+<aside>מי שענה 1 3 5 עבר לפי שורות.</aside>
+</section>
+<section id="l2-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור ⁦2⁩⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦12⁩, כלומר ⁦1 + 2 + 4 + 5⁩: הלולאה הפנימית לא מגיעה לעמודה ⁦2⁩.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span>[,] m = { { 1, 2, 3 },</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{ 4, 5, 6 } };</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">int</span> sum = 0;</p>
+<p><span class="ln">4&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> r = 0; r &lt; m.GetLength(0); r++)</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> c = 0; c &lt; m.GetLength(0); c++)</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;sum += m[r, c];</p>
+<p><span class="ln">7&#160;&#160;</span>Console.WriteLine(sum);</p>
+</div>
+</div>
+</div>
+<aside>מי שענה 21 לא שם לב ל־GetLength(0) בשורה 5.</aside>
+</section>
+<section id="l3-open" class="dark">
+<p class="eyebrow">⁧שיעור ⁦3⁩⁩</p>
+<h1>⁧שורה אחת, עמודה אחת⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לסכום ולמצוא מקסימום בשורה או בעמודה אחת, ולכתוב פעולה שמשתמשת בפעולות האלה.⁩</p>
+<aside>חימום (5 דקות) מיחידה 4: איך מאתחלים מקסימום? מהאיבר הראשון, לא מ־0.</aside>
+</section>
+<section id="l3-fix" class="alt">
+<h2>⁧מקבעים אינדקס אחד⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧שורה ⁦r⁩: מקבעים את ⁦r⁩, ולולאה אחת עוברת על כל העמודות.⁩</p>
+<p class="lead">⁧עמודה ⁦c⁩: מקבעים את ⁦c⁩, ולולאה אחת עוברת על כל השורות.⁩</p>
+<p class="note">⁧בטבלה: שורה ⁦1⁩ מסומנת בכתום, עמודה ⁦2⁩ בכחול, והתא המשותף בכהה.⁩</p>
+</div>
+<div class="stack">
+<div style="direction:ltr;display:grid;grid-template-columns:repeat(4,110px);gap:4px;align-self:flex-start">
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;"></p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">0</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">1</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">2</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">0</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">5</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">1</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#9DB8D9;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:30px;text-align:center;background:#9DB8D9;color:#1B2A41;font-weight:700">4</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">1</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#E07A2E;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:30px;text-align:center;background:#E07A2E;color:#1B2A41;font-weight:700">2</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#E07A2E;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:30px;text-align:center;background:#E07A2E;color:#1B2A41;font-weight:700">7</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#1B2A41;color:#F7F5F0;font-weight:700"><p class="mono" style="font-size:30px;text-align:center;background:#1B2A41;color:#F7F5F0;font-weight:700">3</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">2</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">6</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">0</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#9DB8D9;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:30px;text-align:center;background:#9DB8D9;color:#1B2A41;font-weight:700">8</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">3</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">1</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">9</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#9DB8D9;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:30px;text-align:center;background:#9DB8D9;color:#1B2A41;font-weight:700">2</p></div>
+</div>
+</div>
+</div>
+<aside>רק לולאה אחת, לא מקוננת. שאלו: מה סכום שורה 1? (12) ומה סכום עמודה 2? (17)</aside>
+</section>
+<section id="l3-rowsum">
+<h2>⁧סכום שורה וסכום עמודה⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="code">
+<p style="font-size:24px"><span class="ln">1&#160;&#160;</span><span class="kw">static</span> <span class="kw">int</span> ColSum(<span class="kw">int</span>[,] mat, <span class="kw">int</span> c)</p>
+<p style="font-size:24px"><span class="ln">2&#160;&#160;</span>{</p>
+<p style="font-size:24px"><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> sum = 0;</p>
+<p style="font-size:24px"><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> r = 0; r &lt; mat.GetLength(0); r++)</p>
+<p style="font-size:24px"><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;sum += mat[r, c];</p>
+<p style="font-size:24px"><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> sum;</p>
+<p style="font-size:24px"><span class="ln">7&#160;&#160;</span>}</p>
+</div>
+</div>
+<div class="stack">
+<div class="code">
+<p style="font-size:24px"><span class="ln">1&#160;&#160;</span><span class="kw">static</span> <span class="kw">int</span> RowSum(<span class="kw">int</span>[,] mat, <span class="kw">int</span> r)</p>
+<p style="font-size:24px"><span class="ln">2&#160;&#160;</span>{</p>
+<p style="font-size:24px"><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> sum = 0;</p>
+<p style="font-size:24px"><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> c = 0; c &lt; mat.GetLength(1); c++)</p>
+<p style="font-size:24px"><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;sum += mat[r, c];</p>
+<p style="font-size:24px"><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> sum;</p>
+<p style="font-size:24px"><span class="ln">7&#160;&#160;</span>}</p>
+</div>
+</div>
+</div>
+<p class="warn">⁧ההבדל כולו בשורה ⁦4⁩: איזה אינדקס רץ בלולאה, ואיזה ⁦GetLength⁩ קובע את הגבול.⁩</p>
+<aside>משמאל RowSum ומימין ColSum. תרגילים 1 ו־2 בחוברת.</aside>
+</section>
+<section id="l3-max" class="alt">
+<h2>⁧מקסימום בשורה⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧מאתחלים מהתא שבעמודה ⁦0⁩ של השורה.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧הלולאה מתחילה מעמודה ⁦1⁩.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧לא מאתחלים ל־⁦0⁩: כל השורה יכולה להיות שלילית.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="code">
+<p style="font-size:25px"><span class="ln">1&#160;&#160;</span><span class="kw">static</span> <span class="kw">int</span> RowMax(<span class="kw">int</span>[,] mat, <span class="kw">int</span> r)</p>
+<p style="font-size:25px"><span class="ln">2&#160;&#160;</span>{</p>
+<p style="font-size:25px"><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> max = mat[r, 0];</p>
+<p style="font-size:25px"><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> c = 1; c &lt; mat.GetLength(1); c++)</p>
+<p style="font-size:25px"><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> (mat[r, c] &gt; max)</p>
+<p style="font-size:25px"><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;max = mat[r, c];</p>
+<p style="font-size:25px"><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> max;</p>
+<p style="font-size:25px"><span class="ln">8&#160;&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>תרגיל 3 בחוברת (שורה שלילית). תרגיל 4: ColMax שמאותחל ל־mat[0, 0] במקום mat[0, c].</aside>
+</section>
+<section id="l3-best">
+<h2>⁧פעולה שמשתמשת בפעולה⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧איזו שורה הכי גדולה? שומרים את המיקום ⁦best⁩, ולא את הסכום.⁩</p>
+<p class="lead">⁧את הסכומים לא מחשבים מחדש, אלא קוראים ל־⁦RowSum⁩ בכל שורה.⁩</p>
+<p class="warn">⁧בבגרות, "חובה להשתמש בסעיף א" פירושו קריאה לפעולה.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p style="font-size:24px"><span class="ln">1&#160;&#160;</span><span class="kw">static</span> <span class="kw">int</span> BestRow(<span class="kw">int</span>[,] mat)</p>
+<p style="font-size:24px"><span class="ln">2&#160;&#160;</span>{</p>
+<p style="font-size:24px"><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> best = 0;</p>
+<p style="font-size:24px"><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> r = 1; r &lt; mat.GetLength(0); r++)</p>
+<p style="font-size:24px"><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> (RowSum(mat, r) &gt; RowSum(mat, best))</p>
+<p style="font-size:24px"><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;best = r;</p>
+<p style="font-size:24px"><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> best;</p>
+<p style="font-size:24px"><span class="ln">8&#160;&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>תרגיל 6 בחוברת. המקסימום עם מיקום מיחידה 4, על סכומי שורות.</aside>
+</section>
+<section id="l3-arr" class="alt">
+<h2>⁧מערך של סכומים⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧מטבלה לרשימה: תא ⁦r⁩ במערך החדש שומר את סכום שורה ⁦r⁩.⁩</p>
+<p class="lead">⁧אורך המערך החדש הוא ⁦GetLength(0)⁩, כלומר מספר השורות.⁩</p>
+<p class="answer">⁧הסכומים ⁦10, 12, 14, 12⁩ עבור הטבלה מהחוברת⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">static</span> <span class="kw">int</span>[] RowSums(<span class="kw">int</span>[,] mat)</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span>[] arr = <span class="kw">new</span> <span class="kw">int</span>[mat.GetLength(0)];</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> r = 0; r &lt; arr.Length; r++)</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;arr[r] = RowSum(mat, r);</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> arr;</p>
+<p><span class="ln">7&#160;&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>תרגיל 5 בחוברת. חיבור ליחידה 9: יצירת מערך חדש בגודל מדויק.</aside>
+</section>
+<section id="l3-what" class="alt">
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦16 10⁩, כי בשורה ⁦1⁩ יש ⁦8, 1, 7⁩ ובעמודה ⁦1⁩ יש ⁦9⁩ ו־⁦1⁩ בלבד.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p style="font-size:22px"><span class="ln">1&#160;&#160;</span><span class="kw">int</span>[,] m = { { 3, 9, 2 },</p>
+<p style="font-size:22px"><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{ 8, 1, 7 } };</p>
+<p style="font-size:22px"><span class="ln">3&#160;&#160;</span>Console.WriteLine(RowSum(m, 1) + <span class="st">" "</span> + ColSum(m, 1));</p>
+</div>
+</div>
+</div>
+<aside>מי שענה 14 ספר את שורה 0 (המספור מתחיל ב־0).</aside>
+</section>
+<section id="l3-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור ⁦3⁩⁩</p>
+<h2>⁧מה מחזירה ⁦BestRow⁩?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦1⁩: סכומי השורות הם ⁦8, 10, 8⁩. הפעולה מחזירה את מספר השורה, לא את הסכום.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span>[,] m = { { 4, 4 },</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{ 1, 9 },</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{ 5, 3 } };</p>
+<p><span class="ln">4&#160;&#160;</span>Console.WriteLine(BestRow(m));</p>
+</div>
+</div>
+</div>
+<aside>מי שענה 10 החזיר את הסכום. מי שענה 9 חיפש את התא הגדול.</aside>
+</section>
+<section id="l4-open" class="dark">
+<p class="eyebrow">⁧שיעור ⁦4⁩⁩</p>
+<h1>⁧אלכסונים ושאלת בגרות⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לעבור על שני האלכסונים בלולאה אחת, ולפתור שאלת בגרות על מערך דו־ממדי.⁩</p>
+<aside>חימום (5 דקות) משיעור 3: מה ההבדל בין RowSum ל־ColSum? אינדקס אחד קבוע, והלולאה על השני.</aside>
+</section>
+<section id="l4-diag" class="alt">
+<h2>⁧שני אלכסונים במערך ריבועי⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧ראשי, בכתום: בכל תא השורה שווה לעמודה.⁩</p>
+<p class="lead">⁧משני, בכחול: בכל תא סכום השורה והעמודה הוא ⁦n − 1⁩ בדיוק.⁩</p>
+<p class="note">⁧בכל תא כתובים השורה והעמודה שלו.⁩</p>
+</div>
+<div class="stack">
+<div style="direction:ltr;display:grid;grid-template-columns:repeat(5,92px);gap:4px;align-self:flex-start">
+<div style="width:92px;height:64px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;color:#4A5568;"></p></div>
+<div style="width:92px;height:64px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;color:#4A5568;">0</p></div>
+<div style="width:92px;height:64px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;color:#4A5568;">1</p></div>
+<div style="width:92px;height:64px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;color:#4A5568;">2</p></div>
+<div style="width:92px;height:64px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;color:#4A5568;">3</p></div>
+<div style="width:92px;height:64px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;color:#4A5568;">0</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#E07A2E;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:26px;text-align:center;background:#E07A2E;color:#1B2A41;font-weight:700">0,0</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">0,1</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">0,2</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#9DB8D9;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:26px;text-align:center;background:#9DB8D9;color:#1B2A41;font-weight:700">0,3</p></div>
+<div style="width:92px;height:64px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;color:#4A5568;">1</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">1,0</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#E07A2E;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:26px;text-align:center;background:#E07A2E;color:#1B2A41;font-weight:700">1,1</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#9DB8D9;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:26px;text-align:center;background:#9DB8D9;color:#1B2A41;font-weight:700">1,2</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">1,3</p></div>
+<div style="width:92px;height:64px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;color:#4A5568;">2</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">2,0</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#9DB8D9;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:26px;text-align:center;background:#9DB8D9;color:#1B2A41;font-weight:700">2,1</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#E07A2E;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:26px;text-align:center;background:#E07A2E;color:#1B2A41;font-weight:700">2,2</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">2,3</p></div>
+<div style="width:92px;height:64px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;color:#4A5568;">3</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#9DB8D9;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:26px;text-align:center;background:#9DB8D9;color:#1B2A41;font-weight:700">3,0</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">3,1</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:26px;text-align:center;">3,2</p></div>
+<div style="width:92px;height:64px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#E07A2E;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:26px;text-align:center;background:#E07A2E;color:#1B2A41;font-weight:700">3,3</p></div>
+</div>
+</div>
+</div>
+<aside>בקשו מהתלמידים לחבר את שני המספרים בכל תא כחול: תמיד 3, כלומר n − 1.</aside>
+</section>
+<section id="l4-code">
+<h2>⁧לולאה אחת לכל אלכסון⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧באלכסון יש ⁦n⁩ תאים, ולכן לולאה אחת מספיקה.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧המערך ריבועי, ולכן ⁦n⁩ הוא ⁦GetLength(0)⁩ בלבד.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧מי ששוכח את מינוס ⁦1⁩ יוצא מהגבול כבר בסיבוב הראשון.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">static</span> <span class="kw">int</span> SecDiagSum(<span class="kw">int</span>[,] mat)</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> n = mat.GetLength(0);</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> sum = 0;</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; n; i++)</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;sum += mat[i, n - 1 - i];</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> sum;</p>
+<p><span class="ln">8&#160;&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>MainDiagSum זהה, עם mat[i, i]. תרגילים 2 ו־3 בחוברת. אפשר גם לולאה מקוננת עם if (r == c), אבל היא עוברת על n בריבוע תאים.</aside>
+</section>
+<section id="l4-tri" class="alt">
+<h2>⁧מעל ומתחת לאלכסון⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧מעל האלכסון הראשי: התאים שבהם מספר השורה קטן ממספר העמודה.⁩</p>
+<p class="lead">⁧מתחת לאלכסון הראשי: התאים שבהם מספר השורה גדול ממספר העמודה.⁩</p>
+<p class="lead">⁧במערך סימטרי כל תא שווה לתא שמולו מעבר לאלכסון. מספיק לבדוק את התאים שמעל האלכסון, כש־⁦c⁩ מתחיל מ־⁦r + 1⁩ ולא מאפס.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p style="font-size:24px"><span class="ln">1&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> r = 0; r &lt; 4; r++)</p>
+<p style="font-size:24px"><span class="ln">2&#160;&#160;</span>{</p>
+<p style="font-size:24px"><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> c = 0; c &lt; 4; c++)</p>
+<p style="font-size:24px"><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;{</p>
+<p style="font-size:24px"><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> (r == c)</p>
+<p style="font-size:24px"><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Console.Write('X');</p>
+<p style="font-size:24px"><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">else</span> <span class="kw">if</span> (r &lt; c)</p>
+<p style="font-size:24px"><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Console.Write('&gt;');</p>
+<p style="font-size:24px"><span class="ln">9&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">else</span></p>
+<p style="font-size:24px"><span class="ln">10&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Console.Write('.');</p>
+<p style="font-size:24px"><span class="ln">11&#160;</span>&#160;&#160;&#160;&#160;}</p>
+<p style="font-size:24px"><span class="ln">12&#160;</span>&#160;&#160;&#160;&#160;Console.WriteLine();</p>
+<p style="font-size:24px"><span class="ln">13&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>תרגיל 5 בחוברת: הקוד מדפיס X באלכסון, > מעליו ונקודה מתחתיו. תרגיל 6: IsSymmetric.</aside>
+</section>
+<section id="l4-center">
+<h2>⁧מלכודת: התא שבמרכז⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧כש־⁦n⁩ אי־זוגי, התא שבמרכז נמצא על שני האלכסונים. מי שמחבר את שני הסכומים סופר אותו פעמיים.⁩</p>
+<p class="answer">⁧בדוגמה יוצא ⁦20⁩, כלומר ⁦11⁩ ועוד ⁦9⁩, אבל הסכום הנכון הוא ⁦15⁩ בלבד.⁩</p>
+<p class="warn">⁧תיקון: אם ⁦n⁩ אי־זוגי, מחסירים פעם אחת את התא שבמרכז.⁩</p>
+</div>
+<div class="stack">
+<div style="direction:ltr;display:grid;grid-template-columns:repeat(4,110px);gap:4px;align-self:flex-start">
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;"></p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">0</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">1</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">2</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">0</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#E07A2E;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:30px;text-align:center;background:#E07A2E;color:#1B2A41;font-weight:700">2</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">0</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#9DB8D9;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:30px;text-align:center;background:#9DB8D9;color:#1B2A41;font-weight:700">1</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">1</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">0</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#1B2A41;color:#F7F5F0;font-weight:700"><p class="mono" style="font-size:30px;text-align:center;background:#1B2A41;color:#F7F5F0;font-weight:700">5</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">0</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;">2</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#9DB8D9;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:30px;text-align:center;background:#9DB8D9;color:#1B2A41;font-weight:700">3</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">0</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#E07A2E;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:30px;text-align:center;background:#E07A2E;color:#1B2A41;font-weight:700">4</p></div>
+</div>
+</div>
+</div>
+<aside>תרגיל 4 בחוברת. התא הכהה (5) שייך לשני האלכסונים.</aside>
+</section>
+<section id="l4-bagrut" class="alt">
+<p class="eyebrow">⁧שאלה ⁦2⁩ בחוברת⁩</p>
+<h2>⁧ככה נראית שאלת בגרות⁩</h2>
+<div class="cols3">
+<div class="card">
+<h3>⁧הסיפור⁩</h3>
+<p>⁧אולם קולנוע: ⁦0⁩ מושב פנוי, ⁦1⁩ תפוס. שורה ⁦0⁩ הכי קרובה למסך.⁩</p>
+</div>
+<div class="card">
+<h3>⁧סעיף א⁩</h3>
+<p>⁧הפעולה ⁦CountFree⁩ סופרת בלולאה אחת את המושבים הפנויים בשורה.⁩</p>
+</div>
+<div class="card">
+<h3>⁧סעיף ב⁩</h3>
+<p>⁧הפעולה ⁦FindRow⁩ מחזירה את השורה הראשונה שבה ⁦CountFree⁩ גדול או שווה ל־⁦k⁩, ואם אין כזו, מינוס אחד.⁩</p>
+</div>
+</div>
+<p class="warn">⁧סעיף ב חייב לקרוא לסעיף א. את מינוס אחד מחזירים רק אחרי הלולאה.⁩</p>
+<aside>פתרו את סעיף א יחד בכיתה, ואת סעיף ב בזוגות. המחוון בלשונית הפתרונות.</aside>
+</section>
+<section id="l4-xo">
+<p class="eyebrow">⁧העשרה⁩</p>
+<h2>⁧איקס־עיגול⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧הלוח הוא מערך דו־ממדי של תווים, עם שלוש שורות ושלוש עמודות. מנצח מי שמילא שורה, עמודה או אלכסון.⁩</p>
+<p class="lead">⁧לולאה אחת בודקת את שורה ⁦i⁩ ואת עמודה ⁦i⁩, ואחריה שני האלכסונים.⁩</p>
+</div>
+<div class="stack">
+<div style="direction:ltr;display:grid;grid-template-columns:repeat(4,110px);gap:4px;align-self:flex-start">
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;"></p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#E07A2E;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:30px;text-align:center;background:#E07A2E;color:#1B2A41;font-weight:700">X</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">O</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">X</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;"></p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">O</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#E07A2E;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:30px;text-align:center;background:#E07A2E;color:#1B2A41;font-weight:700">X</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">O</p></div>
+<div style="width:110px;height:76px;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;color:#4A5568;"></p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">O</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;"><p class="mono" style="font-size:30px;text-align:center;">-</p></div>
+<div style="width:110px;height:76px;background:#FBFBF8;border:2px solid #1B2A41;display:flex;align-items:center;justify-content:center;background:#E07A2E;color:#1B2A41;font-weight:700"><p class="mono" style="font-size:30px;text-align:center;background:#E07A2E;color:#1B2A41;font-weight:700">X</p></div>
+</div>
+</div>
+</div>
+<aside>תרגיל 8 בחוברת, למתקדמים. האלכסון הראשי מסומן: X ניצח. אפשר להמשיך למשחק מלא לשני שחקנים.</aside>
+</section>
+<section id="l4-what" class="alt">
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦3 5 7⁩: זה האלכסון המשני, מלמעלה למטה.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span>[,] m = { { 1, 2, 3 },</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{ 4, 5, 6 },</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{ 7, 8, 9 } };</p>
+<p><span class="ln">4&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; 3; i++)</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;Console.Write(m[i, 2 - i] + <span class="st">" "</span>);</p>
+</div>
+</div>
+</div>
+<aside>מי שענה 1 5 9 התבלבל עם האלכסון הראשי.</aside>
+</section>
+<section id="l4-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור ⁦4⁩⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦19⁩, כי מתחת לאלכסון הראשי נמצאים ⁦4, 7⁩ ו־⁦8⁩ בלבד.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span>[,] m = { { 1, 2, 3 },</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{ 4, 5, 6 },</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{ 7, 8, 9 } };</p>
+<p><span class="ln">4&#160;&#160;</span><span class="kw">int</span> sum = 0;</p>
+<p><span class="ln">5&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> r = 0; r &lt; 3; r++)</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> c = 0; c &lt; 3; c++)</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> (r &gt; c)</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;sum += m[r, c];</p>
+<p><span class="ln">9&#160;&#160;</span>Console.WriteLine(sum);</p>
+</div>
+</div>
+</div>
+<aside>מי שענה 11 סכם את התאים שמעל האלכסון.</aside>
+</section>
+<section id="summary" class="alt">
+<p class="eyebrow">⁧סיכום היחידה⁩</p>
+<h2>⁧מה מכניסים לדף התבניות⁩</h2>
+<table class="ltr-table">
+<tr class="head"><th style="width:46%">⁧שורת המפתח⁩</th><th style="width:20%">⁧תבנית⁩</th><th style="width:34%">⁧מתי⁩</th></tr>
+<tr><td>int[,] m = new int[3, 4];</td><td>⁧הגדרה⁩</td><td>⁧שורות, ואז עמודות⁩</td></tr>
+<tr><td>m.GetLength(0) / m.GetLength(1)</td><td>⁧גודל⁩</td><td>⁧שורות / עמודות⁩</td></tr>
+<tr><td>for (r...) for (c...)</td><td>⁧מעבר מלא⁩</td><td>⁧מונה, צובר, חיפוש⁩</td></tr>
+<tr><td>sum += mat[r, c];  // r fixed</td><td>⁧שורה אחת⁩</td><td>RowSum, RowMax</td></tr>
+<tr><td>sum += mat[r, c];  // c fixed</td><td>⁧עמודה אחת⁩</td><td>ColSum, ColMax</td></tr>
+<tr><td>mat[i, i] / mat[i, n - 1 - i]</td><td>⁧אלכסונים⁩</td><td>⁧מערך ריבועי בלבד⁩</td></tr>
+</table>
+<aside>חלקו את הדף כתוספת לדף התבניות. יחידה 11 (מחלקות) תעבוד על מערך של עצמים.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

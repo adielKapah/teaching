@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – OOP ב&#x27; שיעור 5: הסתרה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/09-oop-b/index.html">OOP ב&#x27;: פולימורפיזם, הסבות, מעקב</a></nav>
+<p class="dl">⬇ <a href="lesson-05-worksheet-2.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-oop-ב-שיעור-5-הסתרה">דף עבודה – OOP ב' שיעור 5:
+הסתרה</h1>
+<p>הכלל לכל השאלות: בזמן הידור נבחרת גרסה לפי טיפוס ההפניה. רק אם היא
+virtual, יורדים בזמן ריצה לדריסה (override) הכי קרובה לעצם. new לא משנה
+את הפלט.</p>
+<h2 id="רמה-א-דריסה-או-הסתרה">רמה א' – דריסה או הסתרה</h2>
+<h3 id="שאלה-1-מה-זה">שאלה 1 ▂ – מה זה?</h3>
+<p>בכל שורה מופיעה פעולה M באב ובבן. כתבו אם זו דריסה, הסתרה, הסתרה עם
+אזהרה, או שגיאת הידור.</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 37%" />
+<col style="width: 38%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>באב</th>
+<th>בבן</th>
+<th>מה זה?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>public virtual string M()</td>
+<td>public override string M()</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>public string M()</td>
+<td>public new string M()</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>public string M()</td>
+<td>public string M()</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>public virtual string M()</td>
+<td>public string M()</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>public string M()</td>
+<td>public override string M()</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-2-מאפייה">שאלה 2 ▂ – מאפייה</h3>
+<pre class="csharp"><code>1  public class Shop
+2  {
+3      public string Open() { return &quot;9:00&quot;; }
+4      public virtual string Close() { return &quot;18:00&quot;; }
+5  }
+6  public class Bakery : Shop
+7  {
+8      public new string Open() { return &quot;6:00&quot;; }
+9      public override string Close() { return &quot;14:00&quot;; }
+10  }</code></pre>
+<p>בתוכנית נכתב: Shop s = new Bakery(); ו-Bakery b = new Bakery();. מה
+תדפיס כל שורה?</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 74%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>השורה</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Console.WriteLine(s.Open());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Console.WriteLine(b.Open());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Console.WriteLine(s.Close());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Console.WriteLine(b.Close());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Console.WriteLine(((Shop)b).Open());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Console.WriteLine(((Bakery)s).Open());</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-3-ספר-בלי-override">שאלה 3 ▂ – ספר בלי override</h3>
+<pre class="csharp"><code>1  public class Book
+2  {
+3      private string title;
+4      public Book(string t) { title = t; }
+5      public string ToString() { return &quot;Book: &quot; + title; }
+6  }</code></pre>
+<p>א. מה ידפיסו השורות?</p>
+<pre class="csharp"><code>1  Book bk = new Book(&quot;Dune&quot;);
+2  object o = bk;
+3  Console.WriteLine(bk.ToString());
+4  Console.WriteLine(bk);
+5  Console.WriteLine(o.ToString());</code></pre>
+<p>ב. הקומפיילר נותן אזהרה על שורה 5 במחלקה. מה צריך לשנות כדי ששלוש
+השורות ידפיסו Book: Dune?</p>
+<h2 id="רמה-ב-פעולה-של-האב-ושרשרת">רמה ב' – פעולה של האב, ושרשרת</h2>
+<h3 id="שאלה-4-מנורה">שאלה 4 ▂▄ – מנורה</h3>
+<pre class="csharp"><code> 1  public class Lamp
+2  {
+3      public string Color() { return &quot;white&quot;; }
+4      public virtual string Power() { return &quot;40W&quot;; }
+5      public string Desc() { return Color() + &quot; &quot; + Power(); }
+6  }
+7  public class LedLamp : Lamp
+8  {
+9      public new string Color() { return &quot;blue&quot;; }
+10      public override string Power() { return &quot;8W&quot;; }
+11  }</code></pre>
+<p>א. מה יודפס?</p>
+<pre class="csharp"><code>1  Lamp a = new LedLamp();
+2  LedLamp l = new LedLamp();
+3  Console.WriteLine(a.Desc());
+4  Console.WriteLine(l.Desc());
+5  Console.WriteLine(l.Color() + &quot; &quot; + l.Power());
+6  Console.WriteLine(a.Color());</code></pre>
+<p>ב. מה צריך לשנות במחלקות כדי ששורה 4 תדפיס blue 8W? כתבו את השורות
+המתוקנות.</p>
+<p>רמז: מתוך Desc, ההפניה היא this מטיפוס Lamp.</p>
+<h3 id="שאלה-5-שרשרת-שנקטעת">שאלה 5 ▂▄ – שרשרת שנקטעת</h3>
+<pre class="csharp"><code>1  public class X { public virtual string M() { return &quot;X&quot;; } }
+2  public class Y : X { public override string M() { return &quot;Y&quot;; } }
+3  public class Z : Y { public new virtual string M() { return &quot;Z&quot;; } }
+4  public class W : Z { public override string M() { return &quot;W&quot;; } }</code></pre>
+<p>מה תדפיס השורה האחרונה?</p>
+<pre class="csharp"><code>1  X x1 = new W();
+2  Y y1 = new W();
+3  Z z1 = new W();
+4  W w1 = new W();
+5  X x2 = new Z();
+6  Console.WriteLine(x1.M() + y1.M() + z1.M() + w1.M() + x2.M());</code></pre>
+<h2 id="רמה-ג-בסגנון-בגרות">רמה ג' – בסגנון בגרות</h2>
+<p>לכל שאלה 40 דקות, בלי רמזים.</p>
+<h3 id="שאלה-6-מעקב-25-נק">שאלה 6 ▂▄▆ – מעקב (25 נק')</h3>
+<pre class="csharp"><code> 1  public class E
+2  {
+3      protected int v;
+4      public E(int v) { this.v = v; }
+5      public int Val() { return v; }
+6      public virtual int Calc() { return Val() + 1; }
+7      public string Name() { return &quot;E&quot;; }
+8      public virtual string Tag() { return Name() + Calc(); }
+9  }
+10  public class F : E
+11  {
+12      public F(int v) : base(v * 2) { }
+13      public new int Val() { return v * 10; }
+14      public override int Calc() { return Val() + base.Calc(); }
+15      public new string Name() { return &quot;F&quot;; }
+16  }
+17  public class G : F
+18  {
+19      public G(int v) : base(v) { }
+20      public override string Tag() { return Name() + &quot;/&quot; + base.Tag(); }
+21  }
+22  public class H : G
+23  {
+24      public H(int v) : base(v + 1) { }
+25      public new int Calc() { return 0; }
+26  }</code></pre>
+<p>בתוכנית הראשית נכתבו השורות:</p>
+<pre class="csharp"><code>E e1 = new F(1);
+E e2 = new G(2);
+F f2 = new G(2);
+E e3 = new H(1);
+H h3 = new H(1);</code></pre>
+<p>א. (24 נק') מה תדפיס כל שורה? כל שורה נבדקת לבד.</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 75%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>השורה</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Console.WriteLine(e1.Val() + " " + ((F)e1).Val());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Console.WriteLine(e1.Calc());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Console.WriteLine(e1.Tag());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Console.WriteLine(e2.Tag());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Console.WriteLine(f2.Name() + " " + e2.Name());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Console.WriteLine(e3.Calc() + " " + h3.Calc());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Console.WriteLine(h3.Tag());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Console.WriteLine(((G)e3).Val());</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>ב. (1 נק') בשורה 3, Tag כתובה ב-E וקוראת גם ל-Name וגם ל-Calc. הסבירו
+למה Name נבחרת של E ו-Calc נבחרת של F.</p>
+<h3 id="שאלה-7-משכורות-25-נק">שאלה 7 ▂▄▆ – משכורות (25 נק')</h3>
+<p>מתכנת כתב את המחלקות הבאות:</p>
+<pre class="csharp"><code> 1  public class Employee
+2  {
+3      protected string name;
+4      protected double baseSalary;
+5      public Employee(string name, double baseSalary) { this.name = name; this.baseSalary = baseSalary; }
+6      public double Salary() { return baseSalary; }
+7      public string Report() { return name + &quot;: &quot; + Salary(); }
+8  }
+9  public class Manager : Employee
+10  {
+11      private double bonus;
+12      public Manager(string name, double baseSalary, double bonus) : base(name, baseSalary) { this.bonus = bonus; }
+13      public new double Salary() { return baseSalary + bonus; }
+14  }
+15  public class Company
+16  {
+17      private Employee[] arr;
+18      private int count;
+19      public Company(int max) { arr = new Employee[max]; count = 0; }
+20      public void Add(Employee e) { arr[count] = e; count++; }
+21      public double Total()
+22      {
+23          double sum = 0;
+24          for (int i = 0; i &lt; count; i++) sum += arr[i].Salary();
+25          return sum;
+26      }
+27  }</code></pre>
+<p>בחברה שני עובדים: Dana (עובדת, 8000) ו-Eli (מנהל, 10000, בונוס
+3000).</p>
+<p>א. (5 נק') מה תחזיר Total? מה תחזיר Report של Eli?</p>
+<p>ב. (4 נק') המתכנת ציפה ש-Total תחזיר 21000. הסבירו לפי הכלל למה זה לא
+קרה.</p>
+<p>ג. (5 נק') תקנו את Employee ואת Manager כך ש-Total ו-Report יחשבו
+נכון. אסור לשנות את Company.</p>
+<p>ד. (5 נק') הוסיפו מחלקה Intern: מתמחה הוא עובד, ומשכורתו חצי ממשכורת
+הבסיס.</p>
+<p>ה. (6 נק') כתבו ב-Company את הפעולה CountAbove(double x), שמחזירה כמה
+עובדים מרוויחים יותר מ-x. אחרי התיקון מוסיפים את Gal (מתמחה, 6000). מה
+יחזירו Total ו-CountAbove(5000)?</p>
+
+</main></body></html>

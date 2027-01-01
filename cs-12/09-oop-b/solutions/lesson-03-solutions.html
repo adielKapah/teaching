@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרונות – OOP ב&#x27; שיעור 3: הפניה מול עצם</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/09-oop-b/index.html">OOP ב&#x27;: פולימורפיזם, הסבות, מעקב</a></nav>
+<p class="dl">⬇ <a href="lesson-03-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="פתרונות-oop-ב-שיעור-3-הפניה-מול-עצם">פתרונות – OOP ב' שיעור 3:
+הפניה מול עצם</h1>
+<p>כל הקוד, הפלטים והשגיאות כאן נבדקו במהדר C#. בכל שגיאת הידור מקבלים
+את התשובה רק עם הסבר לפי הכלל.</p>
+<h2 id="רמה-א">רמה א'</h2>
+<h3 id="שאלה-1-הפניה-ועצם">שאלה 1 – הפניה ועצם</h3>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 47%" />
+<col style="width: 39%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>טיפוס ההפניה</th>
+<th>טיפוס העצם</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Animal</td>
+<td>Dog</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Dog</td>
+<td>Dog</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>object</td>
+<td>Cat</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Animal</td>
+<td>Animal</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>K</td>
+<td>Q</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-2-מתקמפל-ומה-יודפס">שאלה 2 – מתקמפל, ומה יודפס?</h3>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 87%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>תשובה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>student. ב-Person יש Role, ובזמן ריצה רצה הגרסה של העצם Student</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>שגיאת הידור: ל-Person אין Study, והקומפיילר בודק רק את ההפניה
+(CS1061)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Hi Ben. Hello עוברת בירושה ל-Student</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>שגיאת הידור: p1 היא Person, ולא כל אדם הוא תלמיד (CS0266)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>teacher Hi Gil</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>שגיאת הידור: לא כל אדם הוא מורה (CS0266)</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>שגיאת הידור: ל-object אין Role (CS1061)</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Gil. ToString היא virtual ב-object, ונדרסה ב-Person. Teacher מקבלת
+אותה בירושה</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-3-ארבע-רמות">שאלה 3 – ארבע רמות</h3>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 12%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>פלט</th>
+<th>איך</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5</td>
+<td>Sr</td>
+<td>F של S. ל-S אין G, ולכן רצה זו של R</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Str</td>
+<td>ל-T אין F, עולים ל-S. G של T מחזירה t ועוד G של R</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>SUtr</td>
+<td>F של U מחזירה F של T, שהיא בעצם של S, ועוד U. ל-U אין G, עולים
+ל-T</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>SUtr</td>
+<td>ההפניה שונה, אבל העצם אותו סוג, ולכן הפלט זהה לשורה 7</td>
+</tr>
+</tbody>
+</table>
+<h2 id="רמה-ב">רמה ב'</h2>
+<h3 id="שאלה-4-חשבון-בנק">שאלה 4 – חשבון בנק</h3>
+<p>א.</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 12%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>פלט</th>
+<th>חישוב</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4</td>
+<td>75</td>
+<td>100 פחות 20 פחות עמלה 5</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>80</td>
+<td>עמלה 0</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>65</td>
+<td>עמלה 15, כי GoldAccount מחזירה 5 כפול 3</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>30</td>
+<td>היתרה הייתה 65, ועכשיו פחות 20 ופחות 15</td>
+</tr>
+</tbody>
+</table>
+<p>ב. העצם a3 הוא GoldAccount, ולכן גם בתוך Withdraw, שכתובה רק
+ב-Account, הקריאה ל-Fee נבחרת לפי העצם ורצה הגרסה של GoldAccount.</p>
+<p>טעות נפוצה: לכתוב 75 בשורה 6, כי "Withdraw של Account קוראת ל-Fee של
+Account".</p>
+<h3 id="שאלה-5-השלימו-את-העצמים">שאלה 5 – השלימו את העצמים</h3>
+<p>א. (הרצנו)</p>
+<pre class="csharp"><code>2  ps[0] = new Teacher(&quot;Gil&quot;);
+3  ps[1] = new Person(&quot;Dov&quot;);
+4  ps[2] = new Student(&quot;Ami&quot;, 11);</code></pre>
+<p>כל שם וכל כיתה מתקבלים. חשוב רק הסוג של כל עצם, ושלבנאי של Student יש
+שני פרמטרים.</p>
+<p>ב. לא. ps[2] הוא הפניה מטיפוס Person, וב-Person אין Study. הקומפיילר
+עוצר בשלב 1 ולא יודע מה יש בתא בפועל. בשיעור 4 נלמד איך לפנות לעצם
+כתלמיד בעזרת הסבה.</p>
+<h2 id="רמה-ג">רמה ג'</h2>
+<h3 id="שאלה-6-מעקב-25-נק">שאלה 6 – מעקב (25 נק')</h3>
+<p>לפני הכול כדאי לכתוב את n של כל עצם: x הוא A עם n שווה 3. y הוא B(3),
+ולכן n שווה 4. z הוא C(3), שעובר ל-B(3), ולכן n שווה 4. w הוא C(1), ולכן
+n שווה 2.</p>
+<p>א. (24 נק', 2 לכל שורה)</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 30%" />
+<col style="width: 60%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>תשובה</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>3 40</td>
+<td>Get של A מחזירה 3. Get של B מחזירה 4 כפול 10</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>41</td>
+<td>Get של C מחזירה Get של B, כלומר 40, ועוד 1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>80</td>
+<td>Twice של A קוראת ל-Get של העצם B</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>82</td>
+<td>Twice של A קוראת ל-Get של העצם C</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>A4</td>
+<td>ToString של A. ל-B אין Name, ולכן A</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>C2</td>
+<td>ToString של A קוראת ל-Name של העצם C</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>שגיאת הידור</td>
+<td>ל-A אין OnlyB (CS1061)</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>onlyB</td>
+<td>w היא הפניה מטיפוס B</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>שגיאת הידור</td>
+<td>z היא A, ולא כל A הוא B (CS0266)</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>שגיאת הידור</td>
+<td>לא כל B הוא C (CS0266)</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>63</td>
+<td>Get מחזירה 21 ו-Twice מחזירה 42. זה חיבור של מספרים, לא של
+מחרוזות</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>105</td>
+<td>3 ועוד 40 ועוד 41 ועוד 21</td>
+</tr>
+</tbody>
+</table>
+<p>ב. (1 נק') Twice כתובה רק ב-A, אבל היא קוראת ל-Get, ו-Get היא
+virtual. העצם z הוא C, ולכן רצה Get של C, שמחזירה 41, ו-Twice מחזירה
+82.</p>
+<p>טעויות נפוצות: לשכוח את ה-1 שנוסף ל-n בבנאי של B; בשורה 11 לכתוב
+2142, כאילו מחברים מחרוזות; בשורה 9 לכתוב "תקין, כי z הוא C".</p>
+<h3 id="שאלה-7-מועדון-25-נק">שאלה 7 – מועדון (25 נק')</h3>
+<p>א. (4 נק') שורה 30. members[i] היא הפניה מטיפוס Member, וב-Member אין
+Discount. הקוד נעצר בשלב 1, בזמן הידור, גם אם בתא יש Vip (CS1061).</p>
+<p>ניקוד: השורה – 1. הסבר לפי טיפוס ההפניה – 3.</p>
+<p>ב. (6 נק') מוסיפים ל-Member פעולה virtual, ו-Vip דורסת אותה:</p>
+<pre class="csharp"><code> 1  public class Member
+2  {
+3      protected string name;
+4      protected double fee;
+5      public Member(string name, double fee) { this.name = name; this.fee = fee; }
+6      public double GetFee() { return fee; }
+7      public virtual double Discount() { return 0; }
+8  }
+9  public class Vip : Member
+10  {
+11      private int years;
+12      public Vip(string name, double fee, int years) : base(name, fee) { this.years = years; }
+13      public override double Discount() { return years * 10; }
+14  }</code></pre>
+<p>ניקוד: Discount ב-Member שמחזירה 0 – 2. virtual – 2. override ב-Vip –
+2.</p>
+<p>ג. (5 נק')</p>
+<pre class="csharp"><code>1  public class Senior : Member
+2  {
+3      public Senior(string name, double fee) : base(name, fee) { }
+4      public override double Discount() { return fee * 0.5; }
+5  }</code></pre>
+<p>ניקוד: ירושה ובנאי עם base – 2. Discount עם override – 3. מקבלים גם
+GetFee() * 0.5.</p>
+<p>ד. (6 נק')</p>
+<pre class="csharp"><code>1  public int CountDiscounted()
+2  {
+3      int c = 0;
+4      for (int i = 0; i &lt; count; i++)
+5          if (members[i].Discount() &gt; 0) c++;
+6      return c;
+7  }</code></pre>
+<p>ניקוד: לולאה עד count – 2. התנאי דרך Discount, בלי לבדוק סוג – 3.
+החזרה – 1.</p>
+<p>ה. (4 נק') Total מחזירה 470: Avi משלם 200, Bina משלמת 170 ו-Chen משלם
+100. CountDiscounted מחזירה 2 (הרצנו). שתי הפעולות O(n), כאשר n הוא מספר
+החברים: לולאה אחת על כל החברים, ו-Discount היא O(1) בכל סוג.</p>
+<p>ניקוד: שני הערכים – 2. סיבוכיות ונימוק – 2.</p>
+
+</main></body></html>

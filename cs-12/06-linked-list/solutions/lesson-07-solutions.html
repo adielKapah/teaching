@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – שיעור 7: בניית שרשרת חדשה (עם פתרונות)</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/06-linked-list/index.html">שרשרת חוליות</a></nav>
+<p class="dl">⬇ <a href="lesson-07-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-שיעור-7-בניית-שרשרת-חדשה-עם-פתרונות">דף עבודה – שיעור
+7: בניית שרשרת חדשה (עם פתרונות)</h1>
+<h2 id="רמה-א-התבנית">רמה א' – התבנית</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static Node&lt;int&gt; Mystery(Node&lt;int&gt; first)
+{
+    Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+    Node&lt;int&gt; tail = dummy;
+    Node&lt;int&gt; p = first;
+    while (p != null)
+    {
+        if (tail == dummy || p.GetValue() &gt; tail.GetValue())
+        {
+            tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+            tail = tail.GetNext();
+        }
+        p = p.GetNext();
+    }
+    return dummy.GetNext();
+}</code></pre>
+<p>א. עקבו בטבלה עבור first → 3 → 8 → 5 → 9 → 9 → 2 → null. מה
+מוחזר?</p>
+<p><strong>תשובה:</strong></p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 38%" />
+<col style="width: 13%" />
+<col style="width: 39%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>p</th>
+<th>נוספה חוליה?</th>
+<th>tail על</th>
+<th>השרשרת אחרי הדמה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>כן, tail עדיין הדמה</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>כן, 8 גדול מ-3</td>
+<td>8</td>
+<td>3,8</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>לא, 5 לא גדול מ-8</td>
+<td>8</td>
+<td>3,8</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>כן, 9 גדול מ-8</td>
+<td>9</td>
+<td>3,8,9</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>לא, 9 לא גדול מ-9</td>
+<td>9</td>
+<td>3,8,9</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>לא</td>
+<td>9</td>
+<td>3,8,9</td>
+</tr>
+</tbody>
+</table>
+<p>מוחזר 3,8,9,.</p>
+<p>ב. מה הפעולה עושה?</p>
+<p><strong>תשובה:</strong> מחזירה שרשרת חדשה עם הערכים שגדולים מכל
+הערכים שלפניהם ("שיאים"), בסדר המקורי. הערך הראשון נכנס תמיד. השרשרת
+שמוחזרת ממוינת בסדר עולה ממש (בלי שווים), והשרשרת המקורית לא משתנה.
+הרעיון המרכזי: tail מחזיק תמיד את הערך הגדול ביותר שנמצא עד עכשיו.</p>
+<p>ג. תלמיד מחק מהתנאי את tail == dummy ||. תנו שרשרת שעבורה התוצאה
+תשתנה.</p>
+<p><strong>תשובה:</strong> שרשרת שהערך הראשון בה קטן מ-0 או שווה לו,
+למשל first → -3 → -1 → -5 → null. עם הבדיקה מוחזר -3,-1,, ובלי הבדיקה
+מוחזרת שרשרת ריקה. בלי הבדיקה, הערך הראשון מושווה לערך של הדמה, 0, כאילו
+היה ערך אמיתי מהשרשרת. הערך של הדמה לא אמור להשפיע על התוצאה.</p>
+<p>ד. מהי הסיבוכיות? נמקו.</p>
+<p><strong>תשובה:</strong> O(n). מעבר אחד על השרשרת, ובכל סיבוב השוואה
+ולכל היותר הוספה אחרי tail, ב-O(1).</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>כתבו פעולה Node&lt;int&gt; Copy(Node&lt;int&gt; first) שמחזירה שרשרת
+חדשה עם אותם ערכים באותו סדר.</p>
+<p><strong>תשובה:</strong></p>
+<p>א.</p>
+<pre class="csharp"><code>public static Node&lt;int&gt; Copy(Node&lt;int&gt; first)
+{
+    Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+    Node&lt;int&gt; tail = dummy;
+    Node&lt;int&gt; p = first;
+    while (p != null)
+    {
+        tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+        tail = tail.GetNext();
+        p = p.GetNext();
+    }
+    return dummy.GetNext();
+}</code></pre>
+<p>ב. מודפס:</p>
+<pre class="csharp"><code>False
+3,8,5,
+100,8,5,</code></pre>
+<p>chain ו-copy מצביעים על חוליות שונות, ולכן ההשוואה בין ההפניות היא
+False. SetValue משנה רק את הראש של ההעתק, והמקורית נשארת 3,8,5,.</p>
+<p>ג. O(n). מעבר אחד, ובכל סיבוב יצירת חוליה וחיבור ב-O(1). בלי tail, עם
+AddLast בכל סיבוב, הסיבוכיות הייתה O(n²).</p>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>כתבו פעולה Node&lt;int&gt; Range(int a, int b) שמחזירה שרשרת עם
+המספרים מ-a עד b. אם a גדול מ-b, מוחזרת שרשרת ריקה.</p>
+<p><strong>תשובה:</strong></p>
+<p>א.</p>
+<pre class="csharp"><code>public static Node&lt;int&gt; Range(int a, int b)
+{
+    Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+    Node&lt;int&gt; tail = dummy;
+    for (int i = a; i &lt;= b; i++)
+    {
+        tail.SetNext(new Node&lt;int&gt;(i));
+        tail = tail.GetNext();
+    }
+    return dummy.GetNext();
+}</code></pre>
+<p>כאן הערכים מגיעים מלולאת for ולא משרשרת, אבל התבנית זהה. כש-a &gt; b
+הלולאה לא רצה, ו-dummy.GetNext() הוא null.</p>
+<p>ב. O(b − a + 1), כלומר לפי מספר החוליות שנוצרות. הלולאה רצה פעם אחת
+לכל מספר בטווח, ובכל סיבוב עבודה קבועה. כש-a &gt; b זה O(1).</p>
+<h2 id="רמה-ב-טיפוסים-כיוון-ובאג">רמה ב' – טיפוסים, כיוון ובאג</h2>
+<h3 id="שאלה-4">שאלה 4</h3>
+<p>כתבו פעולה Node&lt;string&gt; HighNames(Node&lt;Student&gt; first)
+שמחזירה שרשרת <strong>חדשה</strong> עם השמות של התלמידים שהציון שלהם 80
+ומעלה, בסדר המקורי. עבור first → Dana(85) → Avi(70) → Ron(80) → Maya(92)
+→ null יודפס Dana,Ron,Maya,.</p>
+<p><strong>תשובה:</strong></p>
+<p>א.</p>
+<pre class="csharp"><code>public static Node&lt;string&gt; HighNames(Node&lt;Student&gt; first)
+{
+    Node&lt;string&gt; dummy = new Node&lt;string&gt;(&quot;&quot;);
+    Node&lt;string&gt; tail = dummy;
+    Node&lt;Student&gt; p = first;
+    while (p != null)
+    {
+        if (p.GetValue().GetGrade() &gt;= 80)
+        {
+            tail.SetNext(new Node&lt;string&gt;(p.GetValue().GetName()));
+            tail = tail.GetNext();
+        }
+        p = p.GetNext();
+    }
+    return dummy.GetNext();
+}</code></pre>
+<p>ב. Node&lt;string&gt;, כמו השרשרת שהפעולה מחזירה. הדמה ו-tail שייכים
+לשרשרת החדשה, ו-tail.SetNext מקבל חוליה מאותו טיפוס. רק p, שעובר על
+השרשרת המקורית, הוא Node&lt;Student&gt;. הערך של הדמה ("") לא חשוב, כי
+הוא לא מוחזר.</p>
+<p>ג. O(n). מעבר אחד על n התלמידים, ובכל סיבוב בדיקה וחיבור ב-O(1).</p>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p>כתבו פעולה Node&lt;int&gt; Digits(int num) שמחזירה שרשרת של הספרות של
+num לפי הסדר שבו הן כתובות. עבור 4071 יודפס 4,0,7,1,, ועבור 0 יודפס
+0,.</p>
+<p><strong>תשובה:</strong></p>
+<p>א.</p>
+<pre class="csharp"><code>public static Node&lt;int&gt; Digits(int num)
+{
+    Node&lt;int&gt; first = new Node&lt;int&gt;(num % 10);
+    num = num / 10;
+    while (num &gt; 0)
+    {
+        first = new Node&lt;int&gt;(num % 10, first);
+        num = num / 10;
+    }
+    return first;
+}</code></pre>
+<p>החוליה הראשונה נבנית לפני הלולאה, ולכן גם עבור 0 מוחזרת חוליה אחת עם
+0. לולאת while (num &gt; 0) רגילה, בלי החוליה שלפניה, הייתה מחזירה שרשרת
+ריקה עבור 0.</p>
+<p>ב. לא. % 10 נותן את הספרות מימין לשמאל: 1, 7, 0, 4. אם כל ספרה נכנסת
+<strong>לפני</strong> הקודמת, מתקבל בדיוק הסדר הנכון. דמה ו-tail מתאימים
+כשהערכים מגיעים בסדר שבו הם צריכים להופיע. כאן הם מגיעים הפוך, ולכן
+מוסיפים בראש.</p>
+<p>ג. O(d). בכל סיבוב מחלקים ב-10, כך שהלולאה רצה פעם אחת לכל ספרה, ובכל
+סיבוב עבודה קבועה.</p>
+<h3 id="שאלה-6-מצאו-את-הבאג">שאלה 6 – מצאו את הבאג</h3>
+<p>תלמיד כתב פעולה לבניית שרשרת חדשה של הזוגיים:</p>
+<pre class="csharp"><code>public static Node&lt;int&gt; EvensBug(Node&lt;int&gt; first)
+{
+    Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+    Node&lt;int&gt; tail = dummy;
+    Node&lt;int&gt; p = first;
+    while (p != null)
+    {
+        if (p.GetValue() % 2 == 0)
+        {
+            tail.SetNext(p);
+            tail = p;
+        }
+        p = p.GetNext();
+    }
+    return dummy.GetNext();
+}</code></pre>
+<p><strong>תשובה:</strong></p>
+<p>א. מעקב על first → 4 → 7 → 2 → 5 → null:</p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 13%" />
+<col style="width: 46%" />
+<col style="width: 13%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>p</th>
+<th>זוגי?</th>
+<th>מה קורה</th>
+<th>tail על</th>
+<th>השרשרת המקורית</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4</td>
+<td>כן</td>
+<td>הדמה מצביעה על החוליה 4 <strong>המקורית</strong></td>
+<td>4</td>
+<td>4,7,2,5</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>לא</td>
+<td>–</td>
+<td>4</td>
+<td>4,7,2,5</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>כן</td>
+<td>החוליה 4 המקורית מצביעה על 2, ומדלגת על 7</td>
+<td>2</td>
+<td>4,2,5</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>לא</td>
+<td>–</td>
+<td>2</td>
+<td>4,2,5</td>
+</tr>
+</tbody>
+</table>
+<p>מוחזר 4,2,5,, וגם Console.WriteLine(first) מדפיס 4,2,5,.</p>
+<p>ב. שתי הבעיות נובעות מאותה סיבה: התוצאה בנויה מהחוליות של השרשרת
+המקורית, ולא מחוליות חדשות.</p>
+<ul>
+<li><p><strong>התוצאה שגויה:</strong> 5 מופיע בה, כי החוליה 2 המקורית
+עדיין מצביעה על 5. אף אחד לא ניתק אותה בסוף.</p></li>
+<li><p><strong>המקורית השתנתה:</strong> 7 נעלמה ממנה, כי החוליה 4
+המקורית שימשה כ-tail, וה-SetNext עליה דילג על 7.</p></li>
+</ul>
+<p>ג. יוצרים חוליה חדשה ומקדמים את tail אליה:</p>
+<pre class="csharp"><code>tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+tail = tail.GetNext();</code></pre>
+<h2 id="רמה-ג-בנוסח-בגרות">רמה ג' – בנוסח בגרות</h2>
+<h3 id="שאלה-7">שאלה 7</h3>
+<p>בשאלה זו אין להשתמש במערך. אין לשנות את השרשרת שהפעולות מקבלות.</p>
+<p><strong>א.</strong> כתבו פעולה bool Contains(Node&lt;int&gt; first,
+int x) שמחזירה true אם x מופיע בשרשרת, ו-false אחרת (גם כשהשרשרת
+ריקה).</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public static bool Contains(Node&lt;int&gt; first, int x)
+{
+    Node&lt;int&gt; p = first;
+    while (p != null)
+    {
+        if (p.GetValue() == x)
+            return true;
+        p = p.GetNext();
+    }
+    return false;
+}</code></pre>
+<p><strong>ב.</strong> כתבו פעולה Node&lt;int&gt; Unique(Node&lt;int&gt;
+first) שמחזירה שרשרת <strong>חדשה</strong>, שבה כל ערך מופיע פעם אחת
+בלבד, לפי סדר ההופעה הראשונה שלו. חובה להשתמש בפעולה מסעיף א'. עבור
+first → 5 → 3 → 5 → 8 → 3 → 5 → null יודפס 5,3,8,.</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public static Node&lt;int&gt; Unique(Node&lt;int&gt; first)
+{
+    Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+    Node&lt;int&gt; tail = dummy;
+    Node&lt;int&gt; p = first;
+    while (p != null)
+    {
+        if (!Contains(dummy.GetNext(), p.GetValue()))
+        {
+            tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+            tail = tail.GetNext();
+        }
+        p = p.GetNext();
+    }
+    return dummy.GetNext();
+}</code></pre>
+<p>הרעיון: לפני שמוסיפים ערך, בודקים אם הוא כבר בשרשרת
+<strong>החדשה</strong>. מעבירים ל-Contains את dummy.GetNext(), ולא את
+dummy, כדי שהערך 0 של הדמה לא ייחשב. אחרת, אם 0 מופיע בשרשרת המקורית,
+הוא לא ייכנס לתוצאה. השרשרת המקורית לא משתנה, כי כל חוליה בתוצאה
+חדשה.</p>
+<p>מחוון מוצע (8 נק'): שימוש ב-Contains על השרשרת החדשה – 2. דמה ו-tail,
+הסדר המקורי – 2. יצירת חוליות חדשות בלי לשנות את המקורית – 2. החזרת
+dummy.GetNext() וטיפול בשרשרת ריקה – 2.</p>
+<p><strong>ג.</strong> מהי סיבוכיות זמן הריצה של כל אחת מהפעולות?
+נמקו.</p>
+<p><strong>תשובה:</strong></p>
+<ul>
+<li><p>Contains: O(n). במקרה הגרוע x לא מופיע, והלולאה עוברת על כל
+השרשרת.</p></li>
+<li><p>Unique: O(n²). הלולאה רצה n פעמים, ובכל סיבוב Contains עוברת על
+השרשרת החדשה. במקרה הגרוע כל הערכים שונים, והשרשרת החדשה מגיעה עד n
+חוליות: 0 + 1 + 2 + … + (n−1), כלומר O(n²). ההוספה עצמה היא O(1) בזכות
+tail.</p></li>
+</ul>
+<p><strong>ד.</strong> הציגו שרשרת עם 6 חוליות שעבורה Unique תחזיר חוליה
+אחת, ושרשרת עם 6 חוליות שעבורה תחזיר 6 חוליות. עבור איזו מהן יהיו פחות
+צעדים?</p>
+<p><strong>תשובה:</strong></p>
+<ul>
+<li><p>חוליה אחת: כל הערכים שווים, למשל first → 7 → 7 → 7 → 7 → 7 → 7 →
+null. מוחזר 7,.</p></li>
+<li><p>6 חוליות: כל הערכים שונים, למשל first → 1 → 2 → 3 → 4 → 5 → 6 →
+null.</p></li>
+</ul>
+<p>בשרשרת של הערכים השווים יהיו פחות צעדים. השרשרת החדשה נשארת עם חוליה
+אחת, וכל קריאה ל-Contains מוצאת את הערך בצעד הראשון. בסך הכול O(n).
+בשרשרת השנייה Contains עוברת בכל פעם על שרשרת שמתארכת, וזה המקרה
+הגרוע.</p>
+<p>יש עוד תשובות נכונות. כל תשובה בודקים במעקב קצר.</p>
+
+</main></body></html>

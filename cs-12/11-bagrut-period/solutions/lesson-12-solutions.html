@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שיעור 12 – פתרונות: בדיקה עצמית ותרגול המשך, פרק שני OOP</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/11-bagrut-period/index.html">תקופת בגרויות (חזרה וסימולציות)</a></nav>
+<p class="dl">⬇ <a href="lesson-12-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="שיעור-12-פתרונות-בדיקה-עצמית-ותרגול-המשך-פרק-שני">שיעור 12 –
+פתרונות: בדיקה עצמית ותרגול המשך, פרק שני</h1>
+<p>כל הפלטים נבדקו בהרצה ב-C#.</p>
+<h2 id="רמה-א-מצאו-את-הבעיה">רמה א' – מצאו את הבעיה</h2>
+<h3 id="שאלה-1-frozenbox">שאלה 1 – FrozenBox</h3>
+<p><strong>א. שתי שגיאות הידור:</strong></p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 81%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>השגיאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6</td>
+<td>אין : base(...). ל-Package אין בנאי ריק, ולכן הקומפיילר לא יודע איך
+לבנות את החלק של האב.</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>המחלקה לא מממשת את Code, שהיא abstract ב-Package. מחלקה שאינה
+abstract חייבת לממש כל פעולה מופשטת.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב. הכללים שנשברים:</strong></p>
+<ul>
+<li><p>3א: FrozenBox יורשת מ-Package במקום מ-Box, ולכן volume מופיעה
+בשתי מחלקות ("אין לכתוב תכונה ביותר ממחלקה אחת").</p></li>
+<li><p>3ג: שורה 17 מחשבת מחדש את המחיר הבסיסי ואת מחיר הקופסה. אם המחיר
+לק"ג ישתנה, צריך לתקן שני מקומות.</p></li>
+</ul>
+<p><strong>ג. המחלקה הנכונה:</strong></p>
+<pre class="csharp"><code>1   public class FrozenBox : Box
+2   {
+3       private int temp;
+4
+5       public FrozenBox(int id, double weight, Address to, int volume, int temp)
+6           : base(id, weight, to, volume)
+7       {
+8           this.temp = temp;
+9       }
+10
+11      public override double Price()
+12      {
+13          return base.Price() + 30;
+14      }
+15
+16      public override int Code()
+17      {
+18          return 3;
+19      }
+20  }</code></pre>
+<h3 id="שאלה-2-הסתרה-מול-דריסה">שאלה 2 – הסתרה מול דריסה</h3>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 17%" />
+<col style="width: 11%" />
+<col style="width: 43%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>הפניה</th>
+<th>עצם</th>
+<th>virtual?</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td>A</td>
+<td>B</td>
+<td>לא (F מוסתרת ב-new)</td>
+<td>A.F</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>A</td>
+<td>B</td>
+<td>כן</td>
+<td>B.G</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>B</td>
+<td>B</td>
+<td>לא</td>
+<td>B.F</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>B</td>
+<td>B</td>
+<td>כן</td>
+<td>B.G</td>
+</tr>
+</tbody>
+</table>
+<p>הנקודה: בפעולה שאינה virtual קובעת ההפניה. בפעולה virtual קובע העצם,
+וההסבה בשורה 5 לא משנה דבר.</p>
+<h2 id="רמה-ב-אותן-מחלקות-קריאות-אחרות">רמה ב' – אותן מחלקות, קריאות
+אחרות</h2>
+<h3 id="שאלה-3-מעקב">שאלה 3 – מעקב</h3>
+<p>a הוא עצם R עם v = 20 ו-Get = 42. b הוא עצם Q עם v = 10 ו-Get =
+11.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 17%" />
+<col style="width: 66%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>פלט</th>
+<th>שלושת השלבים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>P 42</td>
+<td>הפניה P, Show לא virtual – של P. בתוכה Get של R</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Q 10</td>
+<td>הפניה Q: Q.Show</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Q 20</td>
+<td>ההסבה משנה את ההפניה ל-Q: Q.Show על העצם R</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Q.M(P) 42</td>
+<td>הפניה Q, ארגומנט מטיפוס P: M(Q) לא מתאימה, עולים ל-M(P). virtual –
+של Q</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Q.M(Q) 42</td>
+<td>ארגומנט מטיפוס Q: M(Q)</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Q.M(P) 11</td>
+<td>הפניה P: רק M(P). virtual – העצם R יורש את Q.M(P). הארגומנט b: Get =
+11</td>
+</tr>
+</tbody>
+</table>
+<p>שימו לב לשורה 8: הארגומנט הוא Q, ובכל זאת לא נבחרת M(Q), כי בהפניה
+מטיפוס P רואים רק את M(P).</p>
+<h3 id="שאלה-4-הסקה">שאלה 4 – הסקה</h3>
+<p><strong>א. שלושה תרשימים אפשריים.</strong> Y ו-Z שתיהן צריכות להיות
+צאצאים של X:</p>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 35%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תרשים</th>
+<th>האב של Y</th>
+<th>האב של Z</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>X</td>
+<td>Y</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Z</td>
+<td>X</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב. נשאר רק תרשים 2.</strong> b מפנה לעצם Z. ההסבה (Y)b רצה
+בלי שגיאה רק אם Z היא Y, כלומר Z יורשת מ-Y. בתרשימים 1 ו-3 הייתה שגיאת
+ריצה.</p>
+<p><strong>ג. נשארים תרשימים 1 ו-2.</strong> a מפנה לעצם Y. השורה
+מתקמפלת בכל התרשימים, כי Z יורשת מ-X. שגיאת הריצה אומרת שעצם Y אינו Z.
+בתרשים 3 Y יורשת מ-Z, וההסבה הייתה מצליחה.</p>
+<h2 id="רמה-ג-רמת-בגרות">רמה ג' – רמת בגרות</h2>
+<h3 id="שאלה-5-המחלקה-s">שאלה 5 – המחלקה S</h3>
+<pre class="csharp"><code>1   public class S : Q
+2   {
+3       public S(int x) : base(x) { n++; }
+4       public override int Get() { return v + 5; }
+5       public new void Show() { Console.WriteLine(&quot;S &quot; + v); }
+6       public void Twice() { Console.WriteLine(2 * Get()); }
+7   }</code></pre>
+<p>איך מגיעים לכל שורה:</p>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה בקטע</th>
+<th>מה זה מחייב ב-S</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3: Q 40</td>
+<td>base(x) של Q שומר v = 10 · 4 = 40. שורה 3 רצה ב-Q.Show, ולכן אסור
+לשנות את v</td>
+</tr>
+<tr class="even">
+<td>2: P 45</td>
+<td>P.Show קוראת ל-Get, שהיא virtual. צריך override שמחזיר v + 5</td>
+</tr>
+<tr class="odd">
+<td>5: S 40</td>
+<td>הפניה S: צריך Show חדשה (new) ב-S. עם override זה לא מתקמפל, כי
+Q.Show אינה virtual</td>
+</tr>
+<tr class="even">
+<td>6: Q.M(P) 45</td>
+<td>לא צריך כלום: S יורשת את Q.M(P), ו-Get של S מחזירה 45</td>
+</tr>
+<tr class="odd">
+<td>7: 90</td>
+<td>פעולה חדשה Twice שמדפיסה 2 · Get</td>
+</tr>
+<tr class="even">
+<td>8: 2</td>
+<td>בנאי P מוסיף 1, ובנאי S מוסיף עוד 1</td>
+</tr>
+</tbody>
+</table>
+<p>p.Twice() לא מתקמפלת: הקומפיילר מחפש את Twice במחלקה של טיפוס ההפניה,
+P, ושם אין כזו. זה שהעצם בפועל הוא S לא משנה בזמן הידור.</p>
+<p>מקבלים גם Show בלי המילה new: הקוד מתקמפל עם אזהרה בלבד.</p>
+<h3 id="שאלה-6-expressbox">שאלה 6 – ExpressBox</h3>
+<p><strong>א.</strong></p>
+<pre class="csharp"><code>1   public class ExpressBox : Box
+2   {
+3       public ExpressBox(int id, double weight, Address to, int volume)
+4           : base(id, weight, to, volume) { }
+5
+6       public override double Price()
+7       {
+8           return base.Price() * 2;
+9       }
+10
+11      public override int Code()
+12      {
+13          return 4;
+14      }
+15  }</code></pre>
+<p>בדוגמה: קופסה רגילה עולה 10 + 6 + 20 = 36, וקופסת אקספרס עולה 72.</p>
+<p><strong>ב.</strong> ב-Courier לא משנים כלום: AvgPrice קוראת ל-Code
+ול-Price, והעצם עצמו עונה. עם is היה צריך להוסיף ענף ל-ExpressBox,
+ולבדוק אותו לפני is Box, כי קופסת אקספרס היא גם Box. זו הסיבה שהבגרות
+אוסרת את is בסעיפים כאלה.</p>
+
+</main></body></html>

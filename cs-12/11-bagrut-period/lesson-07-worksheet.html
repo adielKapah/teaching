@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שיעור 7 – תחנות חיזוק, פרק ראשון: דף עבודה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/11-bagrut-period/index.html">תקופת בגרויות (חזרה וסימולציות)</a></nav>
+<p class="dl">⬇ <a href="lesson-07-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="שיעור-7-תחנות-חיזוק-פרק-ראשון">שיעור 7 – תחנות חיזוק, פרק
+ראשון</h1>
+<h2 id="תחנה-ה-הגבלות">תחנה ה – הגבלות</h2>
+<p><strong>הכלל:</strong> לפני שכותבים שורת קוד, מותחים קו מתחת לכל
+הגבלה בשאלה וכותבים לידה מה היא מתירה ומה היא אוסרת.</p>
+<h3 id="תרגיל-1-בסיס">תרגיל 1 (בסיס)</h3>
+<p>מלאו את הטבלה: כן או לא בכל משבצת.</p>
+<table>
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 11%" />
+<col style="width: 23%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ההגבלה בשאלה</th>
+<th>מותר תור עזר?</th>
+<th>מותר מערך?</th>
+<th>התור בסוף כמו בהתחלה?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>"יש לשמור על התור"</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>"מותר לשנות את התור"</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>"אין להשתמש במבנה נוסף פרט לתורים"</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>"יש לשמור על התור. אין להשתמש בשום מבנה נתונים נוסף"</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-2-רמת-בגרות">תרגיל 2 (רמת בגרות)</h3>
+<p>נתון תור q של מספרים שלמים <strong>חיוביים</strong>, ומספר שלם x.</p>
+<p>לדוגמה, עבור QueueHead[4,9,2,7,9] ו-x = 5 הפעולה מחזירה 3.</p>
+<p>א. כתבו את הפעולה שמחזירה כמה איברים בתור גדולים מ-x. <strong>מותר
+לשנות את התור.</strong></p>
+<pre class="csharp"><code>1  public static int CountAbove(Queue&lt;int&gt; q, int x)</code></pre>
+<p>ב. כתבו את הפעולה שוב. הפעם <strong>יש לשמור על התור, ואין להשתמש
+בשום מבנה נתונים נוסף.</strong></p>
+<p>ג. מהי סיבוכיות זמן הריצה של כל אחת משתי הפעולות? נמקו.</p>
+<h3 id="בדיקה-עצמית">בדיקה עצמית</h3>
+<ul>
+<li><p>אחרי סעיף ב, התור עדיין QueueHead[4,9,2,7,9]?</p></li>
+<li><p>מה מחזירה כל פעולה על תור ריק? והאם היא קורסת?</p></li>
+<li><p>למה בסעיף ב אפשר להשתמש בערך -1, ואי אפשר היה להשתמש בו אם התור
+היה יכול להכיל כל מספר?</p></li>
+</ul>
+<h2 id="תחנה-ק-מקרי-קצה">תחנה ק – מקרי קצה</h2>
+<p><strong>הכלל:</strong> לפני שמגישים, מריצים ביד ארבעה קלטים: מבנה
+ריק, איבר אחד, התשובה בראש או בסוף, ושני מופעים ברצף. בעץ בודקים גם צומת
+עם בן יחיד, שהוא לא עלה.</p>
+<h3 id="תרגיל-1-בסיס-1">תרגיל 1 (בסיס)</h3>
+<p>הפעולה אמורה למחוק מהשרשרת את כל החוליות שערכן x, ולהחזיר את ראש
+השרשרת.</p>
+<pre class="csharp"><code>1  public static Node&lt;int&gt; RemoveAll(Node&lt;int&gt; first, int x)
+2  {
+3      Node&lt;int&gt; p = first;
+4      while (p.HasNext())
+5      {
+6          if (p.GetNext().GetValue() == x)
+7              p.SetNext(p.GetNext().GetNext());
+8          p = p.GetNext();
+9      }
+10     return first;
+11 }</code></pre>
+<p>א. הריצו ביד עם x = 3 על השרשרת first → 5 → 3 → 3 → 8 → null. מה
+השרשרת שמוחזרת?</p>
+<p>ב. לכל מקרה, כתבו שרשרת קצרה שעליה הפעולה נכשלת (תוצאה שגויה או
+קריסה), ומה קורה בה: ערך x בראש; ערך x בסוף; שרשרת ריקה.</p>
+<p>ג. תקנו את הפעולה. ציינו ליד כל שינוי איזה מקרה הוא מתקן.</p>
+<h3 id="תרגיל-2-רמת-בגרות-1">תרגיל 2 (רמת בגרות)</h3>
+<p>הפעולה אמורה להחזיר true אם בעץ t קיים מסלול משורש לעלה שסכום ערכיו
+s, ו-false אחרת.</p>
+<pre class="csharp"><code>1  public static bool IsPathSum(BinNode&lt;int&gt; t, int s)
+2  {
+3      if (t == null)
+4          return s == 0;
+5      return IsPathSum(t.GetLeft(), s - t.GetValue()) ||
+6             IsPathSum(t.GetRight(), s - t.GetValue());
+7  }</code></pre>
+<p>א. ציירו עץ עם שני צמתים בלבד, ובחרו s, כך שהפעולה תחזיר true אף שאין
+בעץ מסלול כזה.</p>
+<p>ב. הסבירו במשפט אחד למה הפעולה טועה בעץ שציירתם.</p>
+<p>ג. תקנו את הפעולה.</p>
+<p>ד. מהי סיבוכיות זמן הריצה של הפעולה המתוקנת? נמקו.</p>
+<h3 id="בדיקה-עצמית-1">בדיקה עצמית</h3>
+<ul>
+<li><p>הפעולה המתוקנת בתרגיל 1 מחזירה null עבור first → 3 → 3 → null ו-x
+= 3?</p></li>
+<li><p>אחרי מחיקה בתרגיל 1, האם p מתקדם? אם כן, איזה מקרה עדיין
+נשבר?</p></li>
+<li><p>בעץ שציירתם בתרגיל 2, מה מחזירה הפעולה המתוקנת?</p></li>
+</ul>
+<h2 id="תחנה-ת-תבנית">תחנה ת – תבנית</h2>
+<p><strong>הכלל:</strong> הפועל בשאלה בוחר את התבנית. "האם קיים" – בסיס
+false וחיבור ב-||. "האם כל" – בסיס true וחיבור ב-&amp;&amp;. "כמה" –
+בסיס 0 וחיבור ב-+.</p>
+<h3 id="תרגיל-1-בסיס-2">תרגיל 1 (בסיס)</h3>
+<p>לכל ניסוח, כתבו איזו תבנית מתאימה, מה מחזירים על עץ ריק, ואיך מחברים
+את התשובות של שני הבנים.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הניסוח בשאלה</th>
+<th>תבנית</th>
+<th>עץ ריק מחזיר</th>
+<th>מחברים ב-</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>"האם כל העלים בעץ זוגיים?"</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>"כמה צמתים בעץ יש להם בן יחיד?"</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>"האם יש בעץ צומת שערכו שווה לסכום ערכי בניו?"</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>"האם כל הערכים בעץ קטנים מ-100?"</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>"מה סכום הערכים השליליים בעץ?"</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-2-רמת-בגרות-2">תרגיל 2 (רמת בגרות)</h3>
+<p>א. כתבו פעולה שמחזירה true אם <strong>כל</strong> העלים בעץ זוגיים,
+ו-false אחרת.</p>
+<pre class="csharp"><code>1  public static bool AllLeavesEven(BinNode&lt;int&gt; t)</code></pre>
+<p>ב. כתבו פעולה שמחזירה true אם <strong>קיים</strong> בעץ עלה זוגי,
+ו-false אחרת.</p>
+<pre class="csharp"><code>1  public static bool SomeLeafEven(BinNode&lt;int&gt; t)</code></pre>
+<p>ג. סמנו את השורות שבהן שתי הפעולות שונות זו מזו. כמה שורות כאלה
+יש?</p>
+<p>ד. ציירו עץ עם 4 צמתים שעבורו SomeLeafEven מחזירה true
+ו-AllLeavesEven מחזירה false.</p>
+<p>ה. מהי סיבוכיות זמן הריצה של AllLeavesEven? נמקו.</p>
+<h3 id="בדיקה-עצמית-2">בדיקה עצמית</h3>
+<ul>
+<li><p>מה מחזירה כל פעולה על עלה יחיד שערכו 7? ועל עץ ריק?</p></li>
+<li><p>בעץ שבו לשורש יש בן שמאלי בלבד, האם ה-null של הצד הימני משנה את
+התשובה של AllLeavesEven?</p></li>
+</ul>
+<h2 id="תחנה-מ-מעקב">תחנה מ – מעקב</h2>
+<p><strong>הכלל:</strong> מעקב כותבים בטבלה: שורה לכל צומת, מהעלים כלפי
+מעלה, עם מה שחזר משמאל, מה שחזר מימין ומה שהצומת מחזיר. Math.Max או ||
+בוחרים ענף אחד, ולכן התוצאה שייכת למסלול. + על שני הבנים אוסף את כל
+תת-העץ.</p>
+<h3 id="תרגיל-1-בסיס-3">תרגיל 1 (בסיס)</h3>
+<pre class="csharp"><code>1  BinNode&lt;int&gt; t = new BinNode&lt;int&gt;(
+2      new BinNode&lt;int&gt;(new BinNode&lt;int&gt;(2), 7, new BinNode&lt;int&gt;(1)),
+3      4,
+4      new BinNode&lt;int&gt;(null, 3, new BinNode&lt;int&gt;(8)));</code></pre>
+<p>א. ציירו את העץ t.</p>
+<p>ב. כמה עלים יש בעץ? לאיזה צומת יש בן יחיד?</p>
+<h3 id="תרגיל-2-רמת-בגרות-3">תרגיל 2 (רמת בגרות)</h3>
+<pre class="csharp"><code>1  public static int What(BinNode&lt;int&gt; t)
+2  {
+3      if (t == null)
+4          return 0;
+5      if (!t.HasLeft() &amp;&amp; !t.HasRight())
+6          return t.GetValue();
+7      return t.GetValue() + Math.Max(What(t.GetLeft()), What(t.GetRight()));
+8  }</code></pre>
+<p>א. עקבו אחרי What(t) עבור העץ מתרגיל 1. מלאו את הטבלה, מהעלים כלפי
+מעלה.</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 27%" />
+<col style="width: 27%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>צומת</th>
+<th>מה חזר משמאל</th>
+<th>מה חזר מימין</th>
+<th>מה הצומת מחזיר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>ב. מה מחזירה הפעולה What, עבור עץ שכל ערכיו חיוביים? תנו תשובה כללית,
+לא תיאור של הדוגמה.</p>
+<p>ג. ציירו עץ עם 4 צמתים, כולם חיוביים, שעבורו What מחזירה את סכום
+<strong>כל</strong> הצמתים בעץ.</p>
+<p>ד. מהי סיבוכיות זמן הריצה של What? נמקו.</p>
+<h3 id="בדיקה-עצמית-3">בדיקה עצמית</h3>
+<ul>
+<li><p>יצא לכם 25? זה סכום כל העץ. חזרו לשורה 7: כמה בנים נכנסים
+לסכום?</p></li>
+<li><p>בצומת 3, מה חזר מהצד השמאלי הריק?</p></li>
+</ul>
+<h2 id="תחנה-ס-סיבוכיות">תחנה ס – סיבוכיות</h2>
+<p><strong>הכלל:</strong> סיבוכיות = מספר הסיבובים × המחיר של סיבוב אחד.
+פעולה שנקראת בתוך לולאה או בתוך רקורסיה – כופלים במחיר שלה. לולאה שרצה
+עד ערך ולא עד גודל המבנה – תלויה בערכים. הנימוק כולל תמיד את שני
+המספרים: "הלולאה רצה ___ פעמים, ובכל סיבוב ___, ולכן ___".</p>
+<h3 id="תרגיל-1-בסיס-4">תרגיל 1 (בסיס)</h3>
+<p>לכל קטע: מהי סיבוכיות זמן הריצה? נמקו לפי התבנית שבכלל. Size היא
+פעולת העזר המוכרת, שעוברת על התור עם תור עזר ומחזירה את מספר
+האיברים.</p>
+<p>קטע א:</p>
+<pre class="csharp"><code>1  public static int CountBig(Queue&lt;int&gt; q)
+2  {
+3      int count = 0;
+4      Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+5      while (!q.IsEmpty())
+6      {
+7          int x = q.Remove();
+8          if (x &gt; Size(q))
+9              count++;
+10         tmp.Insert(x);
+11     }
+12     while (!tmp.IsEmpty())
+13         q.Insert(tmp.Remove());
+14     return count;
+15 }</code></pre>
+<p>קטע ב (Sum מחזירה את סכום כל הערכים בתת-העץ):</p>
+<pre class="csharp"><code>1  public static int Secret(BinNode&lt;int&gt; t)
+2  {
+3      if (t == null)
+4          return 0;
+5      int c = 0;
+6      if (Sum(t) &gt; 10)
+7          c = 1;
+8      return c + Secret(t.GetLeft()) + Secret(t.GetRight());
+9  }</code></pre>
+<p>קטע ג:</p>
+<pre class="csharp"><code>1  public static void PrintStars(Node&lt;int&gt; first)
+2  {
+3      Node&lt;int&gt; p = first;
+4      while (p != null)
+5      {
+6          for (int i = 0; i &lt; p.GetValue(); i++)
+7              Console.Write(&quot;*&quot;);
+8          Console.WriteLine();
+9          p = p.GetNext();
+10     }
+11 }</code></pre>
+<h3 id="תרגיל-2-רמת-בגרות-4">תרגיל 2 (רמת בגרות)</h3>
+<p>א. מה מחזירה CountBig עבור QueueHead[1,5,0,3,1]?</p>
+<p>ב. מה הפעולה CountBig מחזירה באופן כללי?</p>
+<p>ג. כתבו גרסה של CountBig שמחזירה אותה תוצאה בסיבוכיות O(n). יש לשמור
+על התור. ממשו בתשובה כל פעולת עזר שאתם משתמשים בה.</p>
+<h3 id="בדיקה-עצמית-4">בדיקה עצמית</h3>
+<ul>
+<li><p>בקטע א, כמה פעמים נקראת Size, וכמה היא עולה בכל פעם?</p></li>
+<li><p>בקטע ב, מה המחיר של Sum בשורש? ובעלה?</p></li>
+<li><p>בקטע ג, האם התשובה שלכם תלויה רק במספר החוליות?</p></li>
+</ul>
+<h2 id="תחנה-ז-זמן">תחנה ז – זמן</h2>
+<p><strong>הכלל:</strong> לכל סעיף יש תקציב דקות. כותבים קודם את כותרת
+הפעולה, כי גם היא שווה נקודות. נתקעתם 3 דקות? עוברים לסעיף הבא ומשאירים
+מקום לחזור.</p>
+<h3 id="תרגיל-1-בסיס-5">תרגיל 1 (בסיס)</h3>
+<p>לפני שמתחילים: קראו את כל השאלה בתרגיל 2 (2 דקות) וכתבו בשוליים:</p>
+<ul>
+<li><p>את ההגבלות של כל סעיף, ומה כל הגבלה אומרת בקוד.</p></li>
+<li><p>את השעה שבה אתם מתחילים, ואת השעה שבה כל סעיף צריך להסתיים: סעיף
+א אחרי 4 דקות, סעיף ב אחרי 8 דקות נוספות, סעיף ג אחרי 3 דקות
+נוספות.</p></li>
+</ul>
+<h3 id="תרגיל-2-רמת-בגרות-15-דקות">תרגיל 2 (רמת בגרות, 15 דקות)</h3>
+<p>נתונה המחלקה Patient (מטופל). לכל מטופל שם ורמת דחיפות, מספר שלם בין
+1 ל-5. במחלקה הפעולות GetName() ו-GetLevel().</p>
+<p>נתונה המחלקה Clinic (מרפאה), שבה התכונה:</p>
+<pre class="csharp"><code>1  private Queue&lt;Patient&gt; line;   // תור המטופלים הממתינים</code></pre>
+<p>לדוגמה, בתור יש חמישה מטופלים, בסדר הזה: דנה 2, עומר 4, ליאור 3, נועה
+4, יואב 1.</p>
+<p>א. (4 דקות) כתבו פעולה במחלקה Clinic שמחזירה כמה מטופלים בתור הם ברמת
+הדחיפות level. <strong>יש לשמור על התור.</strong></p>
+<pre class="csharp"><code>1  public int Count(int level)</code></pre>
+<p>ב. (8 דקות) כתבו פעולה במחלקה Clinic שמוציאה מהתור את המטופל
+<strong>הראשון</strong> שרמת הדחיפות שלו היא הגבוהה ביותר בתור, ומחזירה
+אותו. שאר המטופלים נשארים בתור בסדר המקורי שלהם. אם התור ריק, הפעולה
+מחזירה null. <strong>אין להשתמש במבנה נתונים נוסף פרט
+לתורים.</strong></p>
+<pre class="csharp"><code>1  public Patient Next()</code></pre>
+<p>בדוגמה, הפעולה מחזירה את עומר, ובתור נשארים דנה, ליאור, נועה
+ויואב.</p>
+<p>ג. (3 דקות) מהי סיבוכיות זמן הריצה של Next? נמקו.</p>
+<h3 id="בדיקה-עצמית-5">בדיקה עצמית</h3>
+<ul>
+<li><p>סיימתם כל סעיף בזמן שכתבתם? אם לא, באיזה סעיף הלכו
+הדקות?</p></li>
+<li><p>בסעיף ב, אם קוראים לפעולה פעמיים ברצף על הדוגמה, מי יוצא בפעם
+השנייה?</p></li>
+<li><p>בסעיף ב, מה מחזירה הפעולה על תור ריק? והאם היא קורסת?</p></li>
+</ul>
+
+</main></body></html>

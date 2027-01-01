@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – OOP ב&#x27; שיעור 4: הסבות</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/09-oop-b/index.html">OOP ב&#x27;: פולימורפיזם, הסבות, מעקב</a></nav>
+<p class="dl">⬇ <a href="lesson-04-worksheet-2.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-oop-ב-שיעור-4-הסבות">דף עבודה – OOP ב' שיעור 4:
+הסבות</h1>
+<p>הכלל לכל השאלות: הסבה משנה את טיפוס ההפניה, לא את העצם. הסבה למטה
+נבדקת פעמיים: בהידור לפי ההפניה, ובריצה לפי העצם.</p>
+<h2 id="רמה-א-למעלה-למטה-ו-is">רמה א' – למעלה, למטה, ו-is</h2>
+<h3 id="שאלה-1-מתקמפל-רץ">שאלה 1 ▂ – מתקמפל? רץ?</h3>
+<p>בשאלות 1–3 משתמשים במחלקות האלה:</p>
+<pre class="csharp"><code> 1  public class Person
+2  {
+3      protected string name;
+4      public Person(string name) { this.name = name; }
+5      public virtual string Role() { return &quot;person&quot;; }
+6      public override string ToString() { return name; }
+7  }
+8  public class Student : Person
+9  {
+10      private int grade;
+11      public Student(string name, int grade) : base(name) { this.grade = grade; }
+12      public override string Role() { return &quot;student&quot;; }
+13      public string Study() { return name + &quot; studies&quot;; }
+14      public int GetGrade() { return grade; }
+15  }
+16  public class Teacher : Person
+17  {
+18      public Teacher(string name) : base(name) { }
+19      public override string Role() { return &quot;teacher&quot;; }
+20  }</code></pre>
+<p>בתוכנית נכתב: Person p = new Student("Ami", 11); ו-Student s =
+(Student)p;. לכל שורה כתבו: הסבה למעלה או למטה, האם היא מתקמפלת, והאם
+היא רצה בלי שגיאה.</p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 42%" />
+<col style="width: 18%" />
+<col style="width: 20%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>השורה</th>
+<th>למעלה / למטה</th>
+<th>מתקמפלת?</th>
+<th>רצה?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Person p2 = new Teacher("Gil");</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Student s1 = (Student)p;</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Teacher t = (Teacher)p;</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Student s2 = p;</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Teacher t2 = (Teacher)s;</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>object o = s;</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-2-האופרטור-is">שאלה 2 ▂ – האופרטור is</h3>
+<p>מה תדפיס כל שורה? (p, s ו-o כמו בשאלה 1.)</p>
+<pre class="csharp"><code>1  Console.WriteLine(p is Student);
+2  Console.WriteLine(p is Person);
+3  Console.WriteLine(p is Teacher);
+4  Console.WriteLine(o is Person);
+5  Console.WriteLine(new Person(&quot;Dov&quot;) is Student);</code></pre>
+<h3 id="שאלה-3-סוגריים">שאלה 3 ▂ – סוגריים</h3>
+<p>לכל שורה כתבו מה תדפיס, או "שגיאת הידור" ולמה.</p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 70%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>השורה</th>
+<th>תשובה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Console.WriteLine(((Student)p).Study());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Console.WriteLine((Student)p.Study());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Console.WriteLine(((Person)s).Role());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Console.WriteLine(o);</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="רמה-ב-is-והסבה-בלולאה">רמה ב' – is והסבה בלולאה</h2>
+<h3 id="שאלה-4-רק-התלמידים">שאלה 4 ▂▄ – רק התלמידים</h3>
+<pre class="csharp"><code> 1  Person[] ps = { new Student(&quot;Ami&quot;, 11), new Teacher(&quot;Gil&quot;),
+2                  new Student(&quot;Ben&quot;, 12), new Person(&quot;Dov&quot;) };
+3  int n = 0;
+4  for (int i = 0; i &lt; ps.Length; i++)
+5      if (ps[i] is Student)
+6      {
+7          n++;
+8          Console.WriteLine(((Student)ps[i]).Study());
+9      }
+10  Console.WriteLine(n);</code></pre>
+<p>א. מה יודפס?</p>
+<p>ב. תלמיד מחק את שורה 5 (את ה-if). האם הקוד מתקמפל? מה יקרה בהרצה?
+כתבו מה יודפס עד שהתוכנית נעצרת.</p>
+<p>רמז: מה טיפוס העצם בתא 1?</p>
+<h3 id="שאלה-5-כתבו-פעולה">שאלה 5 ▂▄ – כתבו פעולה</h3>
+<p>כתבו פעולה סטטית CountStudentsAbove(Person[] arr, int g) שמחזירה כמה
+תלמידים במערך יש להם ציון גבוה מ-g. אסור להוסיף פעולות ל-Person.</p>
+<p>מה תחזיר הפעולה עבור המערך ps של שאלה 4 ו-g = 11? ועבור g = 10?</p>
+<h2 id="רמה-ג-בסגנון-בגרות">רמה ג' – בסגנון בגרות</h2>
+<p>לכל שאלה 40 דקות, בלי רמזים.</p>
+<h3 id="שאלה-6-מעקב-25-נק">שאלה 6 ▂▄▆ – מעקב (25 נק')</h3>
+<pre class="csharp"><code> 1  public class Vehicle
+2  {
+3      protected int speed;
+4      public Vehicle(int speed) { this.speed = speed; }
+5      public virtual string Info() { return &quot;V&quot; + speed; }
+6      public int Speed() { return speed; }
+7  }
+8  public class Car : Vehicle
+9  {
+10      public Car(int speed) : base(speed) { }
+11      public override string Info() { return &quot;C&quot; + speed; }
+12      public int Seats() { return 5; }
+13  }
+14  public class Sports : Car
+15  {
+16      public Sports(int speed) : base(speed * 2) { }
+17      public override string Info() { return &quot;S&quot; + base.Info(); }
+18      public string Turbo() { return &quot;turbo&quot;; }
+19  }
+20  public class Truck : Vehicle
+21  {
+22      public Truck(int speed) : base(speed) { }
+23      public int Load() { return speed * 100; }
+24  }</code></pre>
+<p>בתוכנית הראשית נכתבו השורות:</p>
+<pre class="csharp"><code>Vehicle v1 = new Car(50);
+Vehicle v2 = new Sports(60);
+Vehicle v3 = new Truck(40);
+Car c1 = new Sports(30);</code></pre>
+<p>א. (24 נק') לכל שורה כתבו מה תדפיס, או "שגיאת הידור", או "שגיאת
+ריצה", ולמה. כל שורה נבדקת לבד.</p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 70%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>השורה</th>
+<th>תשובה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Console.WriteLine(v1.Info() + " " + v2.Info());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Console.WriteLine(((Car)v2).Seats());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Console.WriteLine(((Sports)v1).Turbo());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Console.WriteLine(v3.Load());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Console.WriteLine(((Truck)v3).Load());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Truck t = (Truck)c1;</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Console.WriteLine(c1 is Sports);</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Console.WriteLine(v1 is Sports);</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Console.WriteLine(((Vehicle)c1).Info());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Sports sp = (Sports)c1; Console.WriteLine(sp.Turbo() +
+sp.Speed());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Car c2 = v2 as Car; Console.WriteLine(c2.Seats());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Car c3 = v3 as Car; Console.WriteLine(c3 == null);</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>ב. (1 נק') גם בשורה 3 וגם בשורה 6 יש הסבה לא נכונה. הסבירו למה אחת
+נעצרת בהידור והשנייה רק בריצה.</p>
+<h3 id="שאלה-7-מוסך-25-נק">שאלה 7 ▂▄▆ – מוסך (25 נק')</h3>
+<p>בשאלה הזו משתמשים במחלקות של שאלה 6.</p>
+<pre class="csharp"><code> 1  public class Garage
+2  {
+3      private Vehicle[] vs;
+4      private int count;
+5      public Garage(int max) { vs = new Vehicle[max]; count = 0; }
+6      public void Add(Vehicle v) { vs[count] = v; count++; }
+7      public int BadTotal()
+8      {
+9          int sum = 0;
+10          for (int i = 0; i &lt; count; i++)
+11              sum += ((Truck)vs[i]).Load();
+12          return sum;
+13      }
+14  }</code></pre>
+<p>א. (5 נק') BadTotal אמורה להחזיר את סכום המטען של כל המשאיות במוסך.
+היא מתקמפלת. הסבירו מה יקרה כשבמוסך יש גם רכב שאינו משאית.</p>
+<p>ב. (6 נק') כתבו את הפעולה TotalLoad() שעושה את מה ש-BadTotal אמורה
+לעשות.</p>
+<p>ג. (8 נק') כתבו את הפעולה FastestCar(), שמחזירה את המכונית (Car, כולל
+מכונית ספורט) המהירה ביותר במוסך, או null אם אין מכוניות.</p>
+<p>ד. (4 נק') במוסך נוספו לפי הסדר: new Truck(40), new Car(90), new
+Sports(50), new Vehicle(120), new Truck(25). מה תחזיר TotalLoad? מה
+תדפיס השורה Console.WriteLine(g.FastestCar().Info());?</p>
+<p>ה. (2 נק') מהי סיבוכיות זמן הריצה של FastestCar? נמקו.</p>
+
+</main></body></html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף פקודות ותבניות – שרשרת, תור, רקורסיה ויעילות</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/12-review/index.html">חזרה</a></nav>
+<p class="dl">⬇ <a href="doc-2.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-פקודות-ותבניות">דף פקודות ותבניות</h1>
+<h2 id="שרשרת-חוליות-הפקודות">שרשרת חוליות: הפקודות</h2>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הפקודה</th>
+<th>מה היא עושה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>new Node&lt;int&gt;(x)</td>
+<td>יוצרת חוליה חדשה בלי המשך</td>
+</tr>
+<tr class="even">
+<td>new Node&lt;int&gt;(x, next)</td>
+<td>יוצרת חוליה חדשה שמצביעה להמשך</td>
+</tr>
+<tr class="odd">
+<td>p.GetValue()</td>
+<td>מחזירה את הערך שבחוליה</td>
+</tr>
+<tr class="even">
+<td>p.SetValue(x)</td>
+<td>משנה את הערך שבחוליה</td>
+</tr>
+<tr class="odd">
+<td>p.GetNext()</td>
+<td>מחזירה את החוליה הבאה, או ריק אם אין</td>
+</tr>
+<tr class="even">
+<td>p.SetNext(q)</td>
+<td>משנה את ההמשך של החוליה</td>
+</tr>
+<tr class="odd">
+<td>p.HasNext()</td>
+<td>בודקת אם יש חוליה אחריה</td>
+</tr>
+<tr class="even">
+<td>Console.WriteLine(first)</td>
+<td>מדפיסה את כל הערכים מהחוליה ועד הסוף</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שרשרת-חוליות-אבני-בניין">שרשרת חוליות: אבני בניין</h2>
+<p><strong>מעבר על כל השרשרת:</strong></p>
+<pre class="csharp"><code>1  Node&lt;int&gt; p = first;
+2  while (p != null)
+3  {
+4      // use p.GetValue()
+5      p = p.GetNext();
+6  }</code></pre>
+<p><strong>הגעה לחוליה האחרונה, בשרשרת שאינה ריקה:</strong></p>
+<pre class="csharp"><code>1  Node&lt;int&gt; p = first;
+2  while (p.HasNext())
+3      p = p.GetNext();</code></pre>
+<p><strong>הוספה בתחילת השרשרת:</strong></p>
+<pre class="csharp"><code>1  first = new Node&lt;int&gt;(x, first);</code></pre>
+<p><strong>הוספה מיד אחרי חוליה:</strong></p>
+<pre class="csharp"><code>1  p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));</code></pre>
+<p><strong>מחיקת הראש:</strong></p>
+<pre class="csharp"><code>1  first = first.GetNext();</code></pre>
+<p><strong>מחיקת החוליה שאחרי החוליה הקודמת:</strong></p>
+<pre class="csharp"><code>1  prev.SetNext(prev.GetNext().GetNext());</code></pre>
+<p><strong>לזכור:</strong></p>
+<ul>
+<li><p>בודקים שהחוליה קיימת לפני שקוראים את הערך שלה.</p></li>
+<li><p>אחרי מחיקה לא מתקדמים.</p></li>
+<li><p>פעולה שעלולה לשנות את הראש מחזירה אותו.</p></li>
+</ul>
+<h2 id="תור-הפקודות">תור: הפקודות</h2>
+<table>
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 65%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הפקודה</th>
+<th>מה היא עושה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>new Queue&lt;int&gt;()</td>
+<td>יוצרת תור ריק</td>
+</tr>
+<tr class="even">
+<td>q.Insert(x)</td>
+<td>מכניסה לסוף התור</td>
+</tr>
+<tr class="odd">
+<td>q.Remove()</td>
+<td>מוציאה את הראש ומחזירה אותו</td>
+</tr>
+<tr class="even">
+<td>q.Head()</td>
+<td>מחזירה את הראש בלי להוציא</td>
+</tr>
+<tr class="odd">
+<td>q.IsEmpty()</td>
+<td>בודקת אם התור ריק</td>
+</tr>
+<tr class="even">
+<td>Console.WriteLine(q)</td>
+<td>מדפיסה את התור מהראש לסוף</td>
+</tr>
+</tbody>
+</table>
+<p>אין פקודה שמחזירה את גודל התור. לפני הוצאה או הצצה לראש בודקים שהתור
+לא ריק.</p>
+<h2 id="תור-תבניות">תור: תבניות</h2>
+<p><strong>מעבר על התור ושמירה עליו:</strong></p>
+<pre class="csharp"><code>1   Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+2   while (!q.IsEmpty())
+3   {
+4       int v = q.Remove();
+5       // use v
+6       tmp.Insert(v);
+7   }
+8   while (!tmp.IsEmpty())
+9       q.Insert(tmp.Remove());</code></pre>
+<p><strong>מעבר עם זקיף, בלי תור עזר.</strong> הזקיף הוא ערך שלא יכול
+להופיע בתור:</p>
+<pre class="csharp"><code>1  q.Insert(-1);
+2  while (q.Head() != -1)
+3  {
+4      int v = q.Remove();
+5      // use v
+6      q.Insert(v);
+7  }
+8  q.Remove();</code></pre>
+<h2 id="רקורסיה">רקורסיה</h2>
+<p>בכל פעולה רקורסיבית יש תנאי עצירה, ויש קריאה על קלט קטן יותר.</p>
+<p><strong>על ספרות של מספר.</strong> דוגמה: סכום הספרות.</p>
+<pre class="csharp"><code>1  public static int SumDigits(int n)
+2  {
+3      if (n == 0)
+4          return 0;
+5      return n % 10 + SumDigits(n / 10);
+6  }</code></pre>
+<p><strong>על מערך.</strong> דוגמה: סכום האיברים. הזימון הראשון הוא עם
+המקום 0.</p>
+<pre class="csharp"><code>1  public static int SumArray(int[] arr, int i)
+2  {
+3      if (i == arr.Length)
+4          return 0;
+5      return arr[i] + SumArray(arr, i + 1);
+6  }</code></pre>
+<p><strong>במעקב:</strong> את הקריאות רושמים מלמעלה למטה, ואת הערכים
+שחוזרים ממלאים מלמטה למעלה.</p>
+<h2 id="יעילות">יעילות</h2>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הסיבוכיות</th>
+<th>מתי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>O(1)</td>
+<td>מספר קבוע של פעולות, בלי לולאה</td>
+</tr>
+<tr class="even">
+<td>O(n)</td>
+<td>מעבר אחד, או כמה מעברים זה אחר זה</td>
+</tr>
+<tr class="odd">
+<td>O(n²)</td>
+<td>מעבר בתוך מעבר, או זימון של פעולה לינארית בתוך לולאה</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תשובה מלאה כוללת ארבעה חלקים:</strong></p>
+<ol type="1">
+<li><p>מה מסמנת האות n.</p></li>
+<li><p>כמה פעמים רצה הלולאה, או כמה קריאות רקורסיביות יש, במקרה
+הגרוע.</p></li>
+<li><p>כמה עבודה יש בכל סיבוב.</p></li>
+<li><p>המסקנה.</p></li>
+</ol>
+<h2 id="לפני-שמוסרים">לפני שמוסרים</h2>
+<ul>
+<li><p>הכותרת זהה לשאלה, ויש ערך מוחזר בכל מסלול.</p></li>
+<li><p>בדקתי מבנה ריק, איבר אחד ומקרה שקורה בראש.</p></li>
+<li><p>כתבתי כל פעולת עזר במלואה.</p></li>
+<li><p>נימקתי כל תשובה על סיבוכיות.</p></li>
+</ul>
+
+</main></body></html>

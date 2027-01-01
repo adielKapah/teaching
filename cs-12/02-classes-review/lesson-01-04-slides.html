@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חזרה על מחלקות, שיעורים 1–4 – מצגת</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #14213D; }
+section { padding: 128px 128px 160px; direction: rtl; text-align: right; background: #FBFBF8; color: #14213D; counter-increment: page; display: flex; flex-direction: column; gap: 36px; }
+section::after { content: counter(page); position: absolute; bottom: 64px; left: 128px; width: 120px; font-size: 24px; color: #6B7488; direction: ltr; text-align: left; }
+h1 { font-family: 'Rubik', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.1; }
+h2 { font-family: 'Rubik', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.15; color: #14213D; }
+h3 { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.45; color: #3D4760; }
+li { font-size: 32px; line-height: 1.45; color: #3D4760; }
+.eyebrow { font-size: 28px; font-weight: 700; color: #B86E0B; letter-spacing: 1px; }
+.lead { font-size: 44px; line-height: 1.35; color: #14213D; }
+
+/* dark opener */
+.dark { background: #14213D; color: #FBFBF8; justify-content: center; }
+.dark h1, .dark h2 { color: #FBFBF8; }
+.dark p { color: #C9D3E6; }
+.dark .eyebrow { color: #F2A541; }
+.dark .lead { color: #FBFBF8; }
+.dark::after { color: #8D9AB5; }
+.goal { font-size: 28px; color: #C9D3E6; border-top: 2px solid #3A4A6B; padding-top: 24px; }
+
+/* accent exit ticket */
+.accent { background: #F2A541; color: #14213D; }
+.accent h2 { color: #14213D; }
+.accent p { color: #14213D; }
+.accent .eyebrow { color: #14213D; }
+.accent::after { color: #14213D; }
+
+/* code */
+.code { direction: ltr; text-align: left; background: #1E2A44; border-radius: 16px; padding: 28px 40px; display: flex; flex-direction: column; }
+.code p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 26px; line-height: 1.5; color: #E8EDF5; direction: ltr; text-align: left; white-space: nowrap; }
+.code .ln { color: #7C8BA6; }
+.code .cm { color: #F2A541; }
+.code-sm p { font-size: 24px; }
+
+/* layout */
+.row { display: flex; flex-direction: row; gap: 56px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.col-code { flex: 1.6; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.card { background: #EEF1F6; border-radius: 16px; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+.card h3 { color: #14213D; }
+.card p { font-size: 30px; }
+.warn { background: #FCEBD3; }
+.ok { background: #DDEFE9; }
+
+/* cells diagram */
+.cells { direction: ltr; display: flex; flex-direction: row; gap: 12px; }
+.cell { width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cell .box { width: 150px; height: 110px; border: 4px solid #14213D; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; box-sizing: border-box; }
+.cell .box p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; font-weight: 700; }
+.cell .idx { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 28px; color: #B86E0B; }
+.cell.hl .box { background: #F2A541; }
+
+/* answer reveal */
+.answer { background: #14213D; color: #FBFBF8; border-radius: 16px; padding: 24px 36px; font-size: 36px; font-weight: 700; }
+.accent .answer { background: #14213D; color: #FBFBF8; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.35s ease; }
+
+/* table */
+.tbl { font-size: 30px; color: #14213D; width: 100%; }
+.tbl-ltr { direction: ltr; }
+
+/* map */
+.lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+.lesson { display: flex; flex-direction: row; gap: 24px; align-items: center; border-bottom: 2px solid #D9DEE8; padding-bottom: 14px; }
+.lesson .num { font-family: 'Rubik', Arial, sans-serif; font-size: 44px; font-weight: 800; color: #B86E0B; width: 56px; }
+.lesson p { font-size: 30px; color: #14213D; }
+.out { direction: ltr; text-align: left; font-family: 'Source Code Pro', 'Courier New', monospace; }
+
+/* lesson 2 deck: layout that does not depend on direction */
+section { direction: ltr; }
+.row { flex-direction: row-reverse; }
+.trio { display: flex; flex-direction: row-reverse; gap: 32px; }
+.trio .card { flex: 1; }
+.cell { width: 200px; }
+.cell .box { width: 200px; }
+.cell .name { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 30px; color: #14213D; }
+.cells { justify-content: center; }
+.answer { text-align: right; }
+.answer.out { text-align: left; }
+.tbl th, .tbl td { text-align: left; vertical-align: middle; }
+.tbl td { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 32px; background: #FFFFFF; }
+.tbl th { background: #14213D; color: #FBFBF8; font-size: 32px; }
+.tbl .he { font-family: 'Heebo', Arial, sans-serif; text-align: right; font-size: 36px; }
+
+/* lesson 3 deck */
+.side { text-align: right; color: #14213D; }
+.cap { text-align: right; font-size: 32px; color: #14213D; }
+.tbl b { color: #B86E0B; }
+
+.mono { font-family: 'Source Code Pro', 'Courier New', monospace; }
+/* loops decks */
+.tbl .c { text-align: center; }
+.big { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; }
+
+.sgrid { display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; margin: 16px 0 40px; }
+.sgrid .sg { border: 2px solid #14213D; background: #FBFBF8; padding: 16px 24px; box-sizing: border-box; }
+.sgrid .sg p { font-size: 32px; color: #14213D; text-align: right; margin: 0; }
+.sgrid .sg.head { background: #14213D; }
+.sgrid .sg.head p { color: #FBFBF8; font-weight: 700; }
+</style></head>
+<body>
+<div id="vbar"><a href="../../cs-12/02-classes-review/index.html">→ חזרה</a><span class="t">חזרה על מחלקות, שיעורים 1–4 – מצגת</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="c1-open" class="dark">
+<p class="eyebrow">⁧חזרה על מחלקות · שיעור 1⁩</p>
+<h1>⁧הפניות ותרשים עצמים⁩</h1>
+<p class="lead">⁧מה באמת יש בתוך משתנה מטיפוס של מחלקה?⁩</p>
+<p class="goal">⁧בסוף השיעור: מבחינים בין הפניה לעצם, מציירים תרשים עצמים, ומזהים null.⁩</p>
+<aside>המצגת קצרה בכוונה. רוב השיעור הוא קוד חי ב-Visual Studio.</aside>
+</section>
+<section id="c1-problem">
+<p class="eyebrow">⁧שיעור 1 · חימום⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧המחלקה Point מדפיסה נקודה בצורה של זוג בסוגריים.⁩</p>
+<p class="answer out fragment">(9,2)</p>
+<p class="answer out fragment">True</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Point a = new Point(1, 2);</p>
+<p><span class="ln">2 </span> Point b = a;</p>
+<p><span class="ln">3 </span> b.SetX(9);</p>
+<p><span class="ln">4 </span> Console.WriteLine(a);</p>
+<p><span class="ln">5 </span> Console.WriteLine(a == b);</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧שינינו את b, אז למה השתנה גם a?⁩</p></div>
+<aside>רוב הכיתה תענה (1,2). זה בדיוק הפער שהשיעור סוגר.</aside>
+</section>
+<section id="c1-ref">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 2⁩</p>
+<h2>⁧הפניה לעצם, ולא העצם עצמו⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧השמה⁩</h3><p>⁧השמה בין משתנים מעתיקה את ההפניה. שני המשתנים מפנים לאותו עצם.⁩</p></div>
+<div class="card warn"><h3>⁧עצם חדש⁩</h3><p>⁧רק new יוצר עצם נפרד. סימן השוויון הכפול משווה הפניות, לא ערכים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Point b = a;                 // same object</p>
+<p><span class="ln">2 </span> <span class="cm">Point c = new Point(a.GetX(), a.GetY());</span></p>
+<p><span class="ln">3 </span> c.SetX(0);</p>
+<p><span class="ln">4 </span> Console.WriteLine(a);         // (1,2)</p>
+<p><span class="ln">5 </span> Console.WriteLine(a == c);    // False</p>
+</div>
+</div>
+</div>
+<aside>מציירים על הלוח: תיבה לכל משתנה, מלבן לכל עצם, חץ לכל הפניה.</aside>
+</section>
+<section id="c1-null">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 4⁩</p>
+<h2>⁧null ומערך של עצמים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מערך חדש⁩</h3><p>⁧בכל תא של מערך עצמים חדש יש null, עד שמכניסים לתא עצם.⁩</p></div>
+<div class="card warn"><h3>⁧פעולה על null⁩</h3><p>⁧קריאה לפעולה על null נכשלת בזמן ריצה. בודקים קודם שהתא לא ריק.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Point[] arr = new Point[3];</p>
+<p><span class="ln">2 </span> arr[0] = new Point(1, 1);</p>
+<p><span class="ln">3 </span> <span class="cm">arr[1] = arr[0];</span></p>
+<p><span class="ln">4 </span> arr[1].SetY(5);</p>
+<p><span class="ln">5 </span> Console.WriteLine(arr[0]);         // (1,5)</p>
+<p><span class="ln">6 </span> Console.WriteLine(arr[2] == null); // True</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 3 מראים את השורה שבהערה: אם מורידים את ההערה, התוכנית נעצרת בשגיאה NullReferenceException.</aside>
+</section>
+<section id="c1-param">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 5⁩</p>
+<h2>⁧עצם כפרמטר⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧Move משנה⁩</h3><p>⁧הפעולה מקבלת הפניה לאותו עצם, ומשנה אותו דרכה.⁩</p></div>
+<div class="card warn"><h3>⁧Reset לא משנה⁩</h3><p>⁧הפרמטר מקבל עצם חדש, אבל המשתנה של מי שקרא עדיין מפנה לעצם הישן.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static void Move(Point p)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;p.SetX(p.GetX() + 1);</span></p>
+<p><span class="ln">4 </span> }</p>
+<p><span class="ln">5 </span> </p>
+<p><span class="ln">6 </span> static void Reset(Point p)</p>
+<p><span class="ln">7 </span> {</p>
+<p><span class="ln">8 </span> <span class="cm">&#160;&#160;&#160;&#160;p = new Point(0, 0);</span></p>
+<p><span class="ln">9 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 5 מודפס (5,4) פעמיים: Move הזיזה את הנקודה, ו־Reset לא שינתה כלום.</aside>
+</section>
+<section id="c1-summary">
+<p class="eyebrow">⁧שיעור 1 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧ארבעה כללים על הפניות⁩</h2>
+<table class="tbl">
+<tr><th style="width:42%">code</th><th class="he" style="width:58%">⁧מה קורה⁩</th></tr>
+<tr><td><span class="mono">Point b = a;</span></td><td class="he">⁧עוד הפניה לאותו עצם⁩</td></tr>
+<tr><td><span class="mono">new Point(...)</span></td><td class="he">⁧עצם חדש בזיכרון⁩</td></tr>
+<tr><td><span class="mono">a == b</span></td><td class="he">⁧בודק אם זה אותו עצם⁩</td></tr>
+<tr><td><span class="mono">p != null</span></td><td class="he">⁧בודקים לפני קריאה לפעולה⁩</td></tr>
+</table>
+<div class="card warn"><h3>⁧בכל שאלת מעקב⁩</h3><p>⁧מציירים תרשים עצמים לפני שכותבים מה יודפס.⁩</p></div>
+<aside>השקף נשאר מוקרן כל 20 דקות התרגול.</aside>
+</section>
+<section id="c1-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 1⁩</p>
+<h2>⁧שתי שאלות קצרות⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧1. מה יודפס?⁩</p>
+<div class="code">
+<p><span class="ln">1 </span> Point p = new Point(6, 1);</p>
+<p><span class="ln">2 </span> Point q = p;</p>
+<p><span class="ln">3 </span> q = new Point(0, 0);</p>
+<p><span class="ln">4 </span> q.SetX(2);</p>
+<p><span class="ln">5 </span> Console.WriteLine(p + " " + q);</p>
+</div>
+<p class="answer out fragment">(6,1) (2,0)</p>
+</div>
+<div class="col">
+<p class="lead">⁧2. מה יקרה בהרצה?⁩</p>
+<div class="code">
+<p><span class="ln">1 </span> Point r = null;</p>
+<p><span class="ln">2 </span> Console.WriteLine(r.GetX());</p>
+</div>
+<p class="answer fragment">⁧שגיאה בזמן ריצה, כי r לא מפנה לעצם⁩</p>
+</div>
+</div>
+<aside>מי שענה (2,0) גם עבור p לא שם לב שבשורה 3 q התחיל להפנות לעצם חדש.</aside>
+</section>
+<section id="c2-open" class="dark">
+<p class="eyebrow">⁧חזרה על מחלקות · שיעור 2⁩</p>
+<h1>⁧מחלקה עם מערך ומונה⁩</h1>
+<p class="lead">⁧קופסה של קוביות: איך מחלקה שומרת אוסף של עצמים?⁩</p>
+<p class="goal">⁧בסוף השיעור: מוסיפים, עוברים ומוציאים עצמים במערך, ותמיד עוצרים במונה count.⁩</p>
+<aside>המבנה הזה חוזר כמעט בכל בגרות: תחנה, ספרייה, תזמורת, קופסה.</aside>
+</section><section id="c2-problem">
+<p class="eyebrow">⁧שיעור 2 · חימום⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧בקופסה יש מקום לשתי קוביות בלבד.⁩</p>
+<p class="answer out fragment">True</p>
+<p class="answer out fragment">True</p>
+<p class="answer out fragment">False</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Box b = new Box(2);</p>
+<p><span class="ln">2 </span> Console.WriteLine(b.Add(new Cube("red", 3)));</p>
+<p><span class="ln">3 </span> Console.WriteLine(b.Add(new Cube("blue", 7)));</p>
+<p><span class="ln">4 </span> Console.WriteLine(b.Add(new Cube("green", 1)));</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧איך הקופסה יודעת שהיא מלאה, ואיפה לשים את הקובייה הבאה?⁩</p></div>
+<aside>התשובה היא המונה count. אחרי ההדגמה הראשונה מציירים את המערך עם שלושה תאים: שניים מלאים ואחד null.</aside>
+</section><section id="c2-count">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 2⁩</p>
+<h2>⁧המונה count⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧הוספה⁩</h3><p>⁧הקובייה החדשה נכנסת לתא שמספרו count, ואז count גדל באחד.⁩</p></div>
+<div class="card warn"><h3>⁧מעבר⁩</h3><p>⁧הלולאה עוצרת ב־count. אחרי count יש null, והקריאה לפעולה עליו נכשלת.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public int TotalSize()</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;int sum = 0;</p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;for (int i = 0; i &lt; count; i++)</span></p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;sum += cubes[i].GetSize();</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;return sum;</p>
+<p><span class="ln">7 </span> }</p>
+</div>
+</div>
+</div>
+<aside>מראים בהרצה מה קורה כשמחליפים את count ב־cubes.Length: שגיאה NullReferenceException.</aside>
+</section><section id="c2-search">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 4⁩</p>
+<h2>⁧ספירה וחיפוש בתוך הקופסה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧ספירה לפי תנאי⁩</h3><p>⁧מונה רגיל, אבל על העצמים: בודקים תכונה של כל קובייה.⁩</p></div>
+<div class="card warn"><h3>⁧הגדולה ביותר⁩</h3><p>⁧שומרים את העצם עצמו ולא רק את הגודל. בקופסה ריקה מחזירים את הערך null במקום עצם.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public Cube Biggest()</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;if (count == 0)</span></p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return null;</span></p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;Cube best = cubes[0];</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;for (int i = 1; i &lt; count; i++)</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (cubes[i].GetSize() &gt; best.GetSize())</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;best = cubes[i];</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;return best;</p>
+<p><span class="ln">10 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 3 CountColor מחזירה 2 עבור red ו־0 עבור pink. בהדגמה 4 Biggest מחזירה blue7.</aside>
+</section><section id="c2-remove">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 5⁩</p>
+<h2>⁧הוצאה עם הזזה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧סוגרים את החור⁩</h3><p>⁧כל קובייה שאחרי התא שהוצא זזה תא אחד שמאלה, כדי שהתאים המלאים יישארו רצופים.⁩</p></div>
+<div class="card warn"><h3>⁧לא לשכוח⁩</h3><p>⁧מקטינים את count, ושמים null בתא האחרון שהתפנה.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public Cube RemoveAt(int k)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;Cube res = cubes[k];</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;for (int i = k; i &lt; count - 1; i++)</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;cubes[i] = cubes[i + 1];</p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;cubes[count - 1] = null;</span></p>
+<p><span class="ln">7 </span> <span class="cm">&#160;&#160;&#160;&#160;count--;</span></p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;return res;</p>
+<p><span class="ln">9 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 5 מוציאים את red3, ומודפס Box[blue7,red2] ו־2.</aside>
+</section><section id="c2-summary">
+<p class="eyebrow">⁧שיעור 2 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧שלוש תבניות במחלקה עם מערך⁩</h2>
+<table class="tbl">
+<tr><th style="width:42%">code</th><th class="he" style="width:58%">⁧מה זוכרים⁩</th></tr>
+<tr><td><span class="mono">cubes[count] = c; count++;</span></td><td class="he">⁧הוספה, אחרי בדיקה שיש מקום⁩</td></tr>
+<tr><td><span class="mono">for (i = 0; i &lt; count; i++)</span></td><td class="he">⁧מעבר על העצמים שיש בקופסה⁩</td></tr>
+<tr><td><span class="mono">cubes[i] = cubes[i + 1];</span></td><td class="he">⁧הוצאה עם הזזה שמאלה⁩</td></tr>
+<tr><td><span class="mono">count--;</span></td><td class="he">⁧אחרי כל הוצאה⁩</td></tr>
+</table>
+<div class="card warn"><h3>⁧הכלל של היום⁩</h3><p>⁧המאפיין Length הוא הקיבולת, והמונה count אומר כמה עצמים יש בפועל.⁩</p></div>
+<aside>השקף נשאר מוקרן כל זמן התרגול.</aside>
+</section><section id="c2-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 2⁩</p>
+<h2>⁧בקופסה b יש שלוש קוביות⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧1. מה מחזירה הקריאה?⁩</p>
+<div class="code">
+<p><span class="ln">1 </span> <span class="cm">// b: red3, blue7, red2</span></p>
+<p><span class="ln">2 </span> Console.WriteLine(b.RemoveAt(1));</p>
+</div>
+<p class="answer out fragment">blue7</p>
+</div>
+<div class="col">
+<p class="lead">⁧2. מה יש בקופסה אחרי, ומה ערכו של המונה?⁩</p>
+<div class="code">
+<p><span class="ln">3 </span> Console.WriteLine(b + " " + b.GetCount());</p>
+</div>
+<p class="answer out fragment">Box[red3,red2] 2</p>
+</div>
+</div>
+<aside>מי שענה Box[red3,null,red2] שכח את ההזזה. מי שענה 3 שכח להקטין את count.</aside>
+</section><section id="c3-open" class="dark">
+<p class="eyebrow">⁧חזרה על מחלקות · שיעור 3⁩</p>
+<h1>⁧בנאים, בנאי מעתיק ו־ToString⁩</h1>
+<p class="lead">⁧איך יוצרים עצם חדש שהוא העתק של עצם קיים?⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים כמה בנאים למחלקה, בונים העתק אמיתי, ומבחינים בין העתק להפניה נוספת.⁩</p>
+<aside>הטעות של היום מופיעה בבגרויות שוב ושוב: השמה של הפניה במקום העתק.</aside>
+</section><section id="c3-problem">
+<p class="eyebrow">⁧שיעור 3 · חימום⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧לשחקן BB יש שם וניקוד, והוא מודפס כשם, נקודתיים וניקוד.⁩</p>
+<p class="answer out fragment">Dana:10</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> BB a = new BB("Dana", 7);</p>
+<p><span class="ln">2 </span> BB c = a;</p>
+<p><span class="ln">3 </span> c.AddScore(3);</p>
+<p><span class="ln">4 </span> Console.WriteLine(a);</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧רצינו ש־c יהיה עותק נפרד של a. איך עושים את זה?⁩</p></div>
+<aside>חוזרים על שיעור 1: השמה מעתיקה הפניה. התשובה היא בנאי מעתיק.</aside>
+</section><section id="c3-ctor">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 1⁩</p>
+<h2>⁧כמה בנאים באותה מחלקה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧העמסה⁩</h3><p>⁧לכל בנאי רשימת פרמטרים אחרת, והמהדר בוחר לפי מה שנשלח.⁩</p></div>
+<div class="card warn"><h3>⁧המילה this⁩</h3><p>⁧כשלפרמטר ולתכונה יש אותו שם, this מסמן את התכונה של העצם.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public BB(string name, int score)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;this.name = name;</span></p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;this.score = score;</p>
+<p><span class="ln">5 </span> }</p>
+<p><span class="ln">6 </span> </p>
+<p><span class="ln">7 </span> public BB(string name)</p>
+<p><span class="ln">8 </span> {</p>
+<p><span class="ln">9 </span> <span class="cm">&#160;&#160;&#160;&#160;this.name = name;</span></p>
+<p><span class="ln">10 </span> &#160;&#160;&#160;&#160;this.score = 0;</p>
+<p><span class="ln">11 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 1 מודפס Dana:7 ואחר כך Omer:0.</aside>
+</section><section id="c3-copy">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 3⁩</p>
+<h2>⁧העתק או אותו עצם⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧בנאי מעתיק⁩</h3><p>⁧מקבל עצם מאותה מחלקה ובונה עצם חדש עם אותם ערכים.⁩</p></div>
+<div class="card warn"><h3>⁧הטעות הנפוצה⁩</h3><p>⁧השמה בין תאים במערך לא יוצרת עצם. רק new יוצר.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public BB(BB other)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;this.name = other.name;</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;this.score = other.score;</p>
+<p><span class="ln">5 </span> }</p>
+<p><span class="ln">6 </span> </p>
+<p><span class="ln">7 </span> b[1] = b[0];          // same object</p>
+<p><span class="ln">8 </span> <span class="cm">b[2] = new BB(b[0]);  // new copy</span></p>
+<p><span class="ln">9 </span> b[0].AddScore(1);</p>
+<p><span class="ln">10 </span> // Dana:8 Dana:8 Dana:7</p>
+</div>
+</div>
+</div>
+<aside>מציירים את המערך: שני חצים מתאים 0 ו־1 לאותו מלבן, וחץ מתא 2 למלבן אחר.</aside>
+</section><section id="c3-deep">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 5⁩</p>
+<h2>⁧הפעולה ToString והעתקת מערך⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧הפעולה ToString⁩</h3><p>⁧נקראת לבד כשמדפיסים עצם או מחברים אותו למחרוזת.⁩</p></div>
+<div class="card warn"><h3>⁧העתק מלא של מערך⁩</h3><p>⁧מערך חדש לא מספיק. בונים עצם חדש לכל תא.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public override string ToString()</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;return name + ":" + score;</p>
+<p><span class="ln">4 </span> }</p>
+<p><span class="ln">5 </span> </p>
+<p><span class="ln">6 </span> BB[] copy = new BB[team.Length];</p>
+<p><span class="ln">7 </span> for (int i = 0; i &lt; team.Length; i++)</p>
+<p><span class="ln">8 </span> <span class="cm">&#160;&#160;&#160;&#160;copy[i] = new BB(team[i]);</span></p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 5 מוסיפים 10 ל־copy[0], ומודפס Dana:7 Dana:17. המקור לא השתנה.</aside>
+</section><section id="c3-summary">
+<p class="eyebrow">⁧שיעור 3 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧ארבעה דברים על בנאים⁩</h2>
+<table class="tbl">
+<tr><th style="width:42%">code</th><th class="he" style="width:58%">⁧מה זוכרים⁩</th></tr>
+<tr><td><span class="mono">public BB(...)</span></td><td class="he">⁧אותו שם כמו המחלקה, ובלי טיפוס מוחזר⁩</td></tr>
+<tr><td><span class="mono">this.name = name;</span></td><td class="he">⁧התכונה מקבלת את הפרמטר⁩</td></tr>
+<tr><td><span class="mono">new BB(other)</span></td><td class="he">⁧עצם חדש עם אותם ערכים⁩</td></tr>
+<tr><td><span class="mono">b[2] = b[0];</span></td><td class="he">⁧עוד הפניה, לא העתק⁩</td></tr>
+</table>
+<div class="card warn"><h3>⁧לפני שכותבים מה יודפס⁩</h3><p>⁧סופרים כמה פעמים כתוב new. זה מספר העצמים.⁩</p></div>
+<aside>השקף נשאר מוקרן כל זמן התרגול.</aside>
+</section><section id="c3-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 3⁩</p>
+<h2>⁧שתי שאלות על אותו קוד⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> BB[] b = new BB[3];</p>
+<p><span class="ln">2 </span> b[0] = new BB("Lior", 2);</p>
+<p><span class="ln">3 </span> b[1] = b[0];</p>
+<p><span class="ln">4 </span> b[2] = new BB(b[0]);</p>
+<p><span class="ln">5 </span> b[1].AddScore(5);</p>
+<p><span class="ln">6 </span> Console.WriteLine(b[0] + " " + b[2]);</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה יודפס?⁩</p>
+<p class="answer out fragment">Lior:7 Lior:2</p>
+<p class="lead">⁧2. כמה עצמים מסוג BB נוצרו?⁩</p>
+<p class="answer fragment">⁧שניים, כי כתוב new BB פעמיים⁩</p>
+</div>
+</div>
+<aside>מי שענה שלושה עצמים חשב שהשמה בין תאים יוצרת עצם.</aside>
+</section><section id="c4-open" class="dark">
+<p class="eyebrow">⁧חזרה על מחלקות · שיעור 4⁩</p>
+<h1>⁧פעולה פנימית ופעולה חיצונית⁩</h1>
+<p class="lead">⁧איפה כותבים את הפעולה, ולמה מותר לגשת מכל מקום?⁩</p>
+<p class="goal">⁧בסוף השיעור: בוחרים איפה לכתוב פעולה, וכותבים פעולה חיצונית על מערך של עצמים שמשתמשת בפעולה פנימית.⁩</p>
+<aside>זה המבנה של כמעט כל שאלת מחלקות בבגרות: סעיף א בתוך המחלקה, סעיף ב מבחוץ.</aside>
+</section><section id="c4-problem">
+<p class="eyebrow">⁧שיעור 4 · חימום⁩</p>
+<h2>⁧למה הקוד הזה לא מתקמפל?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧הפעולה כתובה במחלקה Program, מחוץ למחלקה Box.⁩</p>
+<p class="answer fragment">⁧התכונה count פרטית, ולכן אפשר לגשת אליה רק בתוך Box⁩</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int Count(Box b)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;return b.count;</span></p>
+<p><span class="ln">4 </span> }</p>
+<p><span class="ln">5 </span> </p>
+<p><span class="ln">6 </span> // error CS0122</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧מה מותר לפעולה מחוץ למחלקה, ומה מותר רק בפנים?⁩</p></div>
+<aside>התיקון הוא קריאה ל־GetCount. מכאן נכנסים להשוואה בין שתי הדרכים.</aside>
+</section><section id="c4-two">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 1⁩</p>
+<h2>⁧אותה פעולה בשתי דרכים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧פנימית⁩</h3><p>⁧כתובה בתוך Box, ניגשת ישירות למערך ולמונה, ונקראת על עצם.⁩</p></div>
+<div class="card warn"><h3>⁧חיצונית⁩</h3><p>⁧כתובה עם static מחוץ למחלקה, מקבלת את הקופסה כפרמטר, ועובדת רק דרך פעולות ציבוריות.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // inner, in class Box</p>
+<p><span class="ln">2 </span> sum += cubes[i].GetSize();</p>
+<p><span class="ln">3 </span> </p>
+<p><span class="ln">4 </span> // external, in class Program</p>
+<p><span class="ln">5 </span> static int TotalSizeOut(Box b)</p>
+<p><span class="ln">6 </span> {</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;int sum = 0;</p>
+<p><span class="ln">8 </span> <span class="cm">&#160;&#160;&#160;&#160;for (int i = 0; i &lt; b.GetCount(); i++)</span></p>
+<p><span class="ln">9 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;sum += b.GetCube(i).GetSize();</span></p>
+<p><span class="ln">10 </span> &#160;&#160;&#160;&#160;return sum;</p>
+<p><span class="ln">11 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 1 שתי הפעולות מחזירות 12.</aside>
+</section><section id="c4-array">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 3⁩</p>
+<h2>⁧פעולה חיצונית על מערך של עצמים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧עד Length⁩</h3><p>⁧מערך שמגיע מבחוץ מלא, ולכן הלולאה עוצרת באורך שלו.⁩</p></div>
+<div class="card warn"><h3>⁧משתמשים בסעיף א⁩</h3><p>⁧הפעולה החיצונית קוראת לפעולה הפנימית של כל קופסה, ולא כותבת אותה מחדש.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static Box Heaviest(Box[] boxes)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;Box best = boxes[0];</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;for (int i = 1; i &lt; boxes.Length; i++)</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (boxes[i].TotalSize() &gt; best.TotalSize())</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;best = boxes[i];</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;return best;</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 2 CountRed מחזירה 2. בהדגמה 3 מודפסת הקופסה Box[green8,red6].</aside>
+</section><section id="c4-new">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 5⁩</p>
+<h2>⁧פעולה חיצונית שבונה עצם חדש⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧קיבולת מדויקת⁩</h3><p>⁧קודם מחשבים כמה מקום צריך, ורק אז יוצרים את הקופסה.⁩</p></div>
+<div class="card warn"><h3>⁧המקור לא משתנה⁩</h3><p>⁧מוסיפים לקופסה החדשה, והקופסאות שהתקבלו נשארות כמו שהיו.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static Box Join(Box a, Box b)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;Box res = new Box(a.GetCount() + b.GetCount());</span></p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;for (int i = 0; i &lt; a.GetCount(); i++)</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;res.Add(a.GetCube(i));</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;for (int i = 0; i &lt; b.GetCount(); i++)</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;res.Add(b.GetCube(i));</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;return res;</p>
+<p><span class="ln">9 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 5 מודפס Box[red3,blue9,green8,red6] ו־4, והקופסה a עדיין Box[red3,blue9].</aside>
+</section><section id="c4-summary">
+<p class="eyebrow">⁧שיעור 4 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧איך בוחרים איפה לכתוב⁩</h2>
+<table class="tbl">
+<tr><th style="width:42%">code</th><th class="he" style="width:58%">⁧מתי⁩</th></tr>
+<tr><td><span class="mono">public int F()</span></td><td class="he">⁧המשימה על עצם אחד, בתוך המחלקה⁩</td></tr>
+<tr><td><span class="mono">static int F(Box[] boxes)</span></td><td class="he">⁧המשימה על מערך של עצמים⁩</td></tr>
+<tr><td><span class="mono">b.GetCount()</span></td><td class="he">⁧מבחוץ, במקום התכונה הפרטית⁩</td></tr>
+<tr><td><span class="mono">boxes[i].TotalSize()</span></td><td class="he">⁧מבחוץ, קריאה לפעולה של סעיף א⁩</td></tr>
+</table>
+<div class="card warn"><h3>⁧בבגרות⁩</h3><p>⁧כותבים כותרת מלאה לכל פעולה, עם static כשהיא חיצונית.⁩</p></div>
+<aside>השקף נשאר מוקרן כל זמן התרגול.</aside>
+</section><section id="c4-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 4⁩</p>
+<h2>⁧פעולה חיצונית על מערך קוביות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> static int Mystery(Cube[] arr)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;int k = 0;</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;for (int i = 1; i &lt; arr.Length; i++)</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (arr[i].GetSize() &lt; arr[k].GetSize())</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;k = i;</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;return k;</p>
+<p><span class="ln">8 </span> }</p>
+<p><span class="ln">9 </span> <span class="cm">// arr: red4, blue2, red7, green2</span></p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה מוחזר?⁩</p>
+<p class="answer out fragment">1</p>
+<p class="lead">⁧2. למה אי אפשר לגשת לתכונה size?⁩</p>
+<p class="answer fragment">⁧היא פרטית, והפעולה כתובה מחוץ למחלקה Cube⁩</p>
+</div>
+</div>
+<aside>מי שענה 3 לא שם לב שההשוואה חזקה, ולכן נשאר המקום הראשון של הגודל 2.</aside>
+</section></div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

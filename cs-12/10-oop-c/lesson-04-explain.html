@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP ג&#x27;, שיעור 4 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/10-oop-c/index.html">OOP ג&#x27;: static, מופשטות, שאלות הסקה</a></nav>
+<p class="dl">⬇ <a href="lesson-04-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="oop-ג-שיעור-4-הסבר">OOP ג', שיעור 4 – הסבר</h1>
+<p>בונים עצמים לפי תרשים עצמים, ומציירים תרשים לפי קוד.</p>
+<h2 id="מה-רואים-בתרשים-עצמים">מה רואים בתרשים עצמים</h2>
+<p>תרשים עצמים מצייר את הזיכרון ברגע מסוים. כל עצם הוא תיבה עם שם המשתנה
+והמחלקה, ובתוכה הערכים של התכונות. תכונה שהיא עצם מסומנת בחץ לתיבה אחרת,
+ותכונה ריקה כתובה null.</p>
+<pre class="csharp"><code>t : Team
+  name    = &quot;Lions&quot;
+  coach   ──► c : Coach
+                name  = &quot;Ron&quot;
+                years = 5
+  players ──► [ null , null , null ]
+  count   = 0</code></pre>
+<p>בבגרות מבקשים לכתוב את הקוד שיוצר את התרשים, או לצייר את התרשים שהקוד
+יוצר.</p>
+<h2 id="מהתרשים-לקוד-מהפנים-החוצה">מהתרשים לקוד: מהפנים החוצה</h2>
+<p>הבנאי של Team מקבל את המאמן, ולכן המאמן צריך להיות קיים לפני הקבוצה.
+כותבים קודם את התיבות שאין מהן חצים, ואחר כך את התיבות שמצביעות
+עליהן.</p>
+<pre class="csharp"><code>1  Coach c = new Coach(&quot;Ron&quot;, 5);
+2  Team t = new Team(&quot;Lions&quot;, c, 3);</code></pre>
+<p>בשורה 2 הבנאי של Team יוצר גם את המערך של השחקנים, בגודל 3 ועם null
+בכל תא. לכן בתרשים אין לזה שורת קוד נפרדת.</p>
+<p>אם בתרשים אין שם למאמן, אפשר ליצור אותו בתוך הקריאה:</p>
+<pre class="csharp"><code>1  Team t = new Team(&quot;Tigers&quot;, new Coach(&quot;Gil&quot;, 2), 2);</code></pre>
+<h2 id="שני-חצים-לאותה-תיבה">שני חצים לאותה תיבה</h2>
+<p>כששתי קבוצות מצביעות על אותו מאמן, יש בזיכרון מאמן אחד בלבד. שינוי
+דרך אחד החצים נראה מכל החצים.</p>
+<pre class="csharp"><code>1  Coach c = new Coach(&quot;Ron&quot;, 5);
+2  Team a = new Team(&quot;Lions&quot;, c, 3);
+3  Team b = new Team(&quot;Bears&quot;, c, 3);
+4  c.SetYears(6);
+5  Console.WriteLine(a.GetCoach().GetYears() + &quot; &quot; + b.GetCoach().GetYears());   // 6 6</code></pre>
+<pre class="csharp"><code>a : Team ──coach──┐
+                   ▼
+             c : Coach  name = &quot;Ron&quot;, years = 6
+                   ▲
+b : Team ──coach──┘</code></pre>
+<h2 id="מערך-בתוך-עצם">מערך בתוך עצם</h2>
+<p>כל קריאה ל־AddPlayer שמה שחקן חדש בתא הפנוי הבא ומקדמת את המונה. תאים
+שלא מולאו נשארים null.</p>
+<pre class="csharp"><code>1  t.AddPlayer(new Player(&quot;Avi&quot;, 7));
+2  t.AddPlayer(new Player(&quot;Dan&quot;, 10));</code></pre>
+<pre class="csharp"><code>players ──► [ ●  , ●  , null ]      count = 2
+              │    │
+              ▼    ▼
+            Avi 7  Dan 10</code></pre>
+<h2 id="ערכים-שווים-או-אותו-עצם">ערכים שווים או אותו עצם?</h2>
+<p>כל new יוצר עצם חדש, גם אם הערכים זהים. ההשוואה עם סימן השוויון הכפול
+בודקת אם שני החצים מגיעים לאותה תיבה, ולא אם התוכן שווה.</p>
+<pre class="csharp"><code>1  Coach c = new Coach(&quot;Ron&quot;, 5);
+2  Coach c2 = new Coach(&quot;Ron&quot;, 5);
+3  Team t = new Team(&quot;Lions&quot;, c, 3);
+4  Console.WriteLine((c == c2) + &quot; &quot; + (t.GetCoach() == c));   // False True</code></pre>
+<p>השמה של משתנה עצם למשתנה אחר מעתיקה את החץ, לא את העצם. אחרי השורה
+Coach d = c יש שני חצים ומאמן אחד.</p>
+<h2 id="סדר-העבודה">סדר העבודה</h2>
+<ol type="1">
+<li><p>סופרים כמה תיבות יש מכל מחלקה. זה מספר הפעמים ש־new
+מופיע.</p></li>
+<li><p>מוצאים את התיבות שאין מהן חצים, ובונים אותן ראשונות.</p></li>
+<li><p>תיבה שיש אליה יותר מחץ אחד שומרים במשתנה, כדי להעביר אותה כמה
+פעמים.</p></li>
+<li><p>מערך שהבנאי יוצר לא כותבים שוב. ממלאים אותו בפעולה של
+המחלקה.</p></li>
+</ol>
+
+</main></body></html>

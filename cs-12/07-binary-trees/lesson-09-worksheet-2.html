@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – שיעור 9: סריקה לפי רמות עם תור</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/07-binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="lesson-09-worksheet-2.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-שיעור-9-סריקה-לפי-רמות-עם-תור">דף עבודה – שיעור 9:
+סריקה לפי רמות עם תור</h1>
+<h2 id="רמה-א-הסריקה-ותבנית-מונה-הרמה">רמה א' – הסריקה ותבנית מונה
+הרמה</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>בכל הדף משתמשים בשלושת העצים הקבועים t1, t2 ו-t3, ובמחלקה
+Queue&lt;T&gt; של הפיקוח. <strong>סריקה לפי רמות</strong> עוברת על העץ
+רמה אחר רמה, מהשורש כלפי מטה, ובכל רמה משמאל לימין.</p>
+<p><img src="media/image1.png" style="width:6in;height:1.64516in"
+alt="העצים t1, t2, t3" /></p>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static void LevelOrder(BinNode&lt;int&gt; t)
+{
+    Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+    q.Insert(t);
+    while (!q.IsEmpty())
+    {
+        BinNode&lt;int&gt; p = q.Remove();
+        Console.Write(p.GetValue() + &quot; &quot;);
+        if (p.HasLeft())
+            q.Insert(p.GetLeft());
+        if (p.HasRight())
+            q.Insert(p.GetRight());
+    }
+    Console.WriteLine();
+}</code></pre>
+<p>א. מה מדפיסה הפעולה עבור t1, t2 ו-t3?</p>
+<p>ב. השלימו את טבלת המעקב עבור LevelOrder(t2). בעמודת התור רשמו את
+הערכים שבצמתים, כשראש התור משמאל.</p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 22%" />
+<col style="width: 44%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הצומת שהוצא</th>
+<th>מה הודפס</th>
+<th>התור אחרי ההכנסות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(לפני הלולאה)</td>
+<td>–</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>3</td>
+<td>8, 5</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>ג. כמה פעמים כל צומת נכנס לתור? כמה פעמים הוא יוצא ממנו? מהי סיבוכיות
+זמן הריצה של הפעולה? נמקו.</p>
+<p>ד. מה יקרה בזימון LevelOrder(null)? הוסיפו שורה אחת שמתקנת את
+המקרה.</p>
+<h3 id="שאלה-2-סכום-בכל-רמה">שאלה 2 – סכום בכל רמה</h3>
+<p>כדי לדעת איפה נגמרת רמה, משתמשים ב<strong>מונה רמה</strong>: count
+הוא מספר הצמתים ברמה הנוכחית, ולולאת for מוציאה בדיוק count צמתים. בזמן
+שמכניסים את הבנים סופרים אותם ב-next, וזה מספר הצמתים ברמה הבאה. כך לא
+צריך פעולת עזר שסופרת את התור.</p>
+<p>השלימו את הפעולה, שמדפיסה את סכום הערכים בכל רמה, כל סכום בשורה
+נפרדת:</p>
+<pre class="csharp"><code>public static void PrintLevelSums(BinNode&lt;int&gt; t)
+{
+    Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+    q.Insert(t);
+    int count = 1;
+    while (!q.IsEmpty())
+    {
+        int sum = 0;
+        int next = 0;
+        for (int i = 0; i &lt; count; i++)
+        {
+            BinNode&lt;int&gt; p = q.Remove();
+            ____________
+            if (p.HasLeft())
+            {
+                ____________
+                ____________
+            }
+            if (p.HasRight())
+            {
+                ____________
+                ____________
+            }
+        }
+        Console.WriteLine(sum);
+        ____________
+    }
+}</code></pre>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 62%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>מודפס (שורה לכל רמה)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PrintLevelSums(t1)</td>
+<td>5, 11, 17, 1</td>
+</tr>
+<tr class="even">
+<td>PrintLevelSums(t2)</td>
+<td>3, 13, 7</td>
+</tr>
+<tr class="odd">
+<td>PrintLevelSums(t3)</td>
+<td>1, 2, 3, 4</td>
+</tr>
+</tbody>
+</table>
+<p>א. השלימו את החסר.</p>
+<p>ב. למה count מתחיל ב-1? מה יקרה אם נאתחל אותו ל-0?</p>
+<p>ג. מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h3 id="שאלה-3-הרמה-הרחבה-ביותר">שאלה 3 – הרמה הרחבה ביותר</h3>
+<p>כתבו פעולה int WidestLevel(BinNode&lt;int&gt; t) שמחזירה את מספר הרמה
+שיש בה הכי הרבה צמתים. אם יש כמה רמות כאלה, הפעולה מחזירה את הרמה הקטנה
+ביותר מביניהן. הניחו שהעץ אינו ריק. השורש ברמה 0.</p>
+<table>
+<colgroup>
+<col style="width: 60%" />
+<col style="width: 39%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>WidestLevel(t1)</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>WidestLevel(t2)</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>WidestLevel(t3)</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>א. כתבו את הפעולה. השתמשו בתבנית מונה הרמה משאלה 2.</p>
+<p>ב. מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h2 id="רמה-ב-באג-ערך-אחרון-בכל-רמה-ושאלות-הפוכות">רמה ב' – באג, ערך
+אחרון בכל רמה ושאלות הפוכות</h2>
+<h3 id="שאלה-4-מצאו-את-הבאג">שאלה 4 – מצאו את הבאג</h3>
+<p>תלמיד כתב סריקה לפי רמות בלי לבדוק אם הבנים קיימים:</p>
+<pre class="csharp"><code>public static void LevelOrder2(BinNode&lt;int&gt; t)
+{
+    Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+    q.Insert(t);
+    while (!q.IsEmpty())
+    {
+        BinNode&lt;int&gt; p = q.Remove();
+        Console.Write(p.GetValue() + &quot; &quot;);
+        q.Insert(p.GetLeft());
+        q.Insert(p.GetRight());
+    }
+}</code></pre>
+<p>א. מה מודפס עבור t1 לפני שהתוכנית קורסת? באיזו שורה היא קורסת,
+ולמה?</p>
+<p>ב. תקנו את הפעולה בשתי דרכים: (1) בלי להכניס null לתור; (2) בלי לשנות
+את שתי שורות ההכנסה.</p>
+<p>ג. בתיקון (2), כמה פעמים מתבצעת הלולאה עבור t1? ועבור עץ עם n צמתים?
+מה הקשר למספר הקריאות בסריקה התחילית (שיעור 3)?</p>
+<h3 id="שאלה-5-הערך-האחרון-בכל-רמה">שאלה 5 – הערך האחרון בכל רמה</h3>
+<p>כתבו פעולה void LastInLevel(BinNode&lt;int&gt; t) שמדפיסה, בשורה אחת,
+את הערך האחרון (הימני ביותר) בכל רמה. אלה הערכים שרואה מי שעומד מימין
+לעץ. הניחו שהעץ אינו ריק.</p>
+<table>
+<colgroup>
+<col style="width: 60%" />
+<col style="width: 39%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>מודפס</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LastInLevel(t1)</td>
+<td>5 2 6 1</td>
+</tr>
+<tr class="even">
+<td>LastInLevel(t2)</td>
+<td>3 5 4</td>
+</tr>
+<tr class="odd">
+<td>LastInLevel(t3)</td>
+<td>1 2 3 4</td>
+</tr>
+</tbody>
+</table>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h3 id="שאלה-6-שאלות-הפוכות">שאלה 6 – שאלות הפוכות</h3>
+<p>א. בנו עץ עם 5 צמתים שהסריקה לפי רמות שלו מדפיסה 1 2 3 4 5, והסריקה
+התחילית שלו מדפיסה 1 2 4 5 3.</p>
+<p>ב. בשרוך, כמו t3, הסריקה לפי רמות זהה לסריקה התחילית. בנו עץ עם 4
+צמתים שאינו שרוך, ושבו שתי הסריקות זהות.</p>
+<p>ג. (אתגר) הסריקה לפי רמות של עץ מדפיסה 6 2 9 1 5, והסריקה התוכית שלו
+מדפיסה 1 2 6 9 5. ציירו את העץ. האם יש רק עץ אחד כזה? נמקו.</p>
+<h2 id="רמה-ג-בנוסח-בגרות">רמה ג' – בנוסח בגרות</h2>
+<h3 id="שאלה-7">שאלה 7</h3>
+<p>עץ בינרי של מספרים שלמים חיוביים נקרא <strong>עץ עולה</strong> אם
+סכום הערכים בכל רמה גדול מסכום הערכים ברמה שמעליה. עץ עם צומת אחד הוא עץ
+עולה.</p>
+<p>לדוגמה, t3 הוא עץ עולה: סכומי הרמות שלו הם 1, 2, 3, 4. העץ t1 אינו עץ
+עולה: סכומי הרמות שלו הם 5, 11, 17, 1.</p>
+<p><strong>א.</strong> (4 נק') האם t2 הוא עץ עולה? נמקו. ציירו עץ עולה
+שגובהו 2, עם 6 צמתים, שבו מופיעים הערכים 1 עד 6, כל ערך פעם אחת.</p>
+<p><strong>ב.</strong> (10 נק') כתבו פעולה bool
+IsIncreasing(BinNode&lt;int&gt; t) שמחזירה true אם t הוא עץ עולה,
+ו-false אחרת. הניחו שהעץ אינו ריק. יש להשתמש בסריקה לפי רמות עם תור.</p>
+<p><strong>ג.</strong> (4 נק') מהי סיבוכיות זמן הריצה של הפעולה שכתבתם?
+נמקו.</p>
+<p><strong>ד.</strong> (7 נק') בעץ עולה עם 6 צמתים מופיעים הערכים 1 עד
+6, כל ערך פעם אחת.</p>
+<ol type="1">
+<li><p>מהו הערך הגדול ביותר האפשרי בשורש? הציגו עץ מתאים.</p></li>
+<li><p>מהו הסכום הגדול ביותר האפשרי ברמה 1? הציגו עץ מתאים, והסבירו למה
+אי אפשר סכום גדול יותר.</p></li>
+</ol>
+
+</main></body></html>

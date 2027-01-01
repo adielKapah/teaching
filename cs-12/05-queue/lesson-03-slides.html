@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תור – שיעור 3: תור של עצמים ותור כשדה במחלקה</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style></style></head>
+<body>
+<div id="vbar"><a href="../../cs-12/05-queue/index.html">→ חזרה</a><span class="t">תור – שיעור 3: תור של עצמים ותור כשדה במחלקה</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" style="background:#1f2a44;color:#f7f5ef;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-size:40px;color:#e07a2f;font-weight:700">תור · שיעור 3</p>
+<h1 style="font-size:104px;font-weight:800;line-height:1.1">תור של עצמים ותור כשדה במחלקה</h1>
+<p style="font-size:44px;color:#c9d3e6">Queue&lt;Patient&gt;, והכנסה לפי עדיפות</p>
+</section>
+<section id="goal" style="background:#f7f5ef;color:#1f2a44;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:64px;font-weight:800">מה נלמד היום</h2>
+<div style="display:flex;gap:32px">
+<div style="flex:1;background:#ffffff;padding:40px;border:1px solid #d9d6cc;border-radius:16px"><h3 style="font-size:44px;font-weight:700;color:#2f7d8c">תור של עצמים</h3><p style="font-size:36px;line-height:1.5">אחרי Remove ניגשים לשדות של העצם</p></div>
+<div style="flex:1;background:#ffffff;padding:40px;border:1px solid #d9d6cc;border-radius:16px"><h3 style="font-size:44px;font-weight:700;color:#e07a2f">תור כשדה</h3><p style="font-size:36px;line-height:1.5">התור שייך למחלקה, והפעולות עובדות עליו</p></div>
+<div style="flex:1;background:#ffffff;padding:40px;border:1px solid #d9d6cc;border-radius:16px"><h3 style="font-size:44px;font-weight:700;color:#2f7d8c">עדיפות</h3><p style="font-size:36px;line-height:1.5">הכנסה יציבה לפי עדיפות, ועדכון עדיפות</p></div>
+</div>
+<p style="font-size:40px;font-weight:700">הדוגמה: תור המתנה במרפאה</p>
+</section>
+<section id="class" style="background:#e9f1f2;color:#1f2a44;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-size:56px;font-weight:800">המחלקות: מטופל ותור המתנה</h2>
+<div style="direction:ltr;background:#1f2a44;padding:28px 36px;border-radius:16px;display:flex;flex-direction:column">
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">class Patient</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">{</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;public int Id { get; set; }</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;public int Priority { get; set; }&nbsp;&nbsp;<span style="color:#f2b27f">// גדול = דחוף יותר</span></p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">}</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">class WaitingLine</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">{</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;private Queue&lt;Patient&gt; q;&nbsp;&nbsp;<span style="color:#f2b27f">// שדה</span></p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;public WaitingLine() { q = new Queue&lt;Patient&gt;(); }</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">}</p>
+</div>
+<p style="font-size:38px;font-weight:700">בתוך פעולות המחלקה פונים ישר ל-q, בלי לקבל אותו כפרמטר</p>
+</section>
+<section id="count" style="background:#f7f5ef;color:#1f2a44;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-size:56px;font-weight:800">CountUrgent: סופרים דחופים, והתור נשמר</h2>
+<div style="direction:ltr;background:#1f2a44;padding:28px 36px;border-radius:16px;display:flex;flex-direction:column">
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">public int CountUrgent(int minPri)</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">{</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;int c = 0;</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;while (!q.IsEmpty())</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;{</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;Patient p = q.Remove();</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;if (p.Priority &gt;= minPri) c++;</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;tmp.Insert(p);</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;}</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;while (!tmp.IsEmpty()) q.Insert(tmp.Remove());</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;return c;</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">}</p>
+</div>
+<p style="font-size:38px;font-weight:700">אותה צורה כמו בתור של מספרים: רק v הוחלף ב-p.Priority</p>
+</section>
+<section id="headrem" style="background:#e9f1f2;color:#1f2a44;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-size:56px;font-weight:800">ServeAll: Head כדי להציץ, Remove כדי לקחת</h2>
+<div style="direction:ltr;background:#1f2a44;padding:28px 36px;border-radius:16px;display:flex;flex-direction:column">
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">public int ServeAll(int minPri)</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">{</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;int c = 0;</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;while (!q.IsEmpty() &amp;&amp; q.Head().Priority &gt;= minPri)</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;{</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;q.Remove();</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;c++;</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;}</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;return c;</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">}</p>
+</div>
+<ul style="font-size:38px;line-height:1.5"><li>מטפלים רק ברישום שבראש התור, ועוצרים כשהוא לא מתאים</li><li>בודקים IsEmpty לפני Head, בסדר הזה, ואחרת Head על תור ריק קורס</li></ul>
+</section>
+<section id="pinsert" style="background:#f7f5ef;color:#1f2a44;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-size:56px;font-weight:800">PriorityInsert: הכנסה יציבה לפי עדיפות</h2>
+<div style="direction:ltr;background:#1f2a44;padding:28px 36px;border-radius:16px;display:flex;flex-direction:column">
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">public void PriorityInsert(Patient p)</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">{</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;bool done = false;</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;while (!q.IsEmpty())</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;{</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;if (!done &amp;&amp; q.Head().Priority &lt; p.Priority)</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;{ tmp.Insert(p); done = true; }</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;tmp.Insert(q.Remove());</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;}</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;if (!done) tmp.Insert(p);</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;while (!tmp.IsEmpty()) q.Insert(tmp.Remove());</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">}</p>
+</div>
+<p style="font-size:36px;font-weight:700">יציב: המטופל החדש מוכנס אחרי כל מי שהעדיפות שלו שווה או גדולה, ולכן הסימן הוא &lt; ולא &lt;=</p>
+</section>
+<section id="update" style="background:#e9f1f2;color:#1f2a44;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-size:56px;font-weight:800">Update: משנים עדיפות של מטופל לפי מזהה</h2>
+<div style="direction:ltr;background:#1f2a44;padding:28px 36px;border-radius:16px;display:flex;flex-direction:column">
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">public void Update(int id, int pri)</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">{</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;Patient found = null;</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;while (!q.IsEmpty())</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;{</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;Patient p = q.Remove();</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;if (p.Id == id) found = p;</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;else tmp.Insert(p);</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;}</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;while (!tmp.IsEmpty()) q.Insert(tmp.Remove());</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;if (found != null)</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;{ found.Priority = pri; PriorityInsert(found); }</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:30px;line-height:1.35;color:#f7f5ef">}</p>
+</div>
+<p style="font-size:36px;font-weight:700">שלושה שלבים: מוציאים אותו מהתור, משנים, ומכניסים מחדש בעזרת PriorityInsert</p>
+</section>
+<section id="practice" style="background:#f7f5ef;color:#1f2a44;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<h2 style="font-size:64px;font-weight:800">תרגול בזוגות על נייר</h2>
+<div style="display:flex;gap:32px">
+<div style="flex:1;background:#ffffff;padding:36px;border:1px solid #d9d6cc;border-radius:16px"><h3 style="font-size:40px;font-weight:700;color:#2f7d8c">פעולות על התור</h3><ul style="font-size:36px;line-height:1.5"><li>MaxPriority: העדיפות הגבוהה ביותר</li><li>Contains(id): האם המטופל בתור?</li><li>Serve: מוציאים את הראשון, או null</li></ul></div>
+<div style="flex:1;background:#ffffff;padding:36px;border:1px solid #d9d6cc;border-radius:16px"><h3 style="font-size:40px;font-weight:700;color:#e07a2f">עדיפות</h3><ul style="font-size:36px;line-height:1.5"><li>מעקב אחרי PriorityInsert</li><li>מה משתנה אם כותבים &lt;= ?</li><li>מעקב אחרי Update</li></ul></div>
+</div>
+<p style="font-size:40px;font-weight:700">לכל פעולה: האם התור נשמר? ומה קורה בתור ריק?</p>
+</section>
+<section id="wrap" style="background:#1f2a44;color:#f7f5ef;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:800">סיכום</h2>
+<ul style="font-size:42px;line-height:1.6"><li>תור של עצמים: Remove מחזיר עצם, ופונים לשדות שלו</li><li>תור כשדה: הפעולות פונות ישר ל-q ושומרות עליו</li><li>PriorityInsert יציב עם &lt;, ו-Update הוא הוצאה, שינוי והכנסה מחדש</li></ul>
+<p style="font-size:42px;color:#e07a2f;font-weight:700">בבית: שאלות 1 עד 7 בדף העבודה</p>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

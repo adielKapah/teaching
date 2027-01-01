@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP ג&#x27;, שיעור 2 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/10-oop-c/index.html">OOP ג&#x27;: static, מופשטות, שאלות הסקה</a></nav>
+<p class="dl">⬇ <a href="lesson-02-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="oop-ג-שיעור-2-הסבר">OOP ג', שיעור 2 – הסבר</h1>
+<p>מחלקות ופעולות מופשטות (abstract).</p>
+<h2 id="מחלקה-שאין-ממנה-עצמים">מחלקה שאין ממנה עצמים</h2>
+<p>יש מושגים שאין להם עצם "סתם". אין צורה שהיא רק צורה: יש מלבן, משולש
+וריבוע. מחלקה כזאת מסמנים במילה abstract. אי אפשר ליצור ממנה עצם, אבל
+אפשר לרשת ממנה ולהצהיר על משתנים מהטיפוס שלה.</p>
+<pre class="csharp"><code>1  abstract class Shape
+2  {
+3      private string name;
+4      public Shape(string name) { this.name = name; }
+5      public abstract double Area();
+6      public string Describe() { return name + &quot; &quot; + Area(); }
+7  }</code></pre>
+<p>השורה new Shape("blob") היא שגיאת הידור CS0144. השורה Shape r = new
+Rect(2, 5) תקינה: המשתנה מטיפוס Shape, והעצם מלבן.</p>
+<h2 id="פעולה-מופשטת">פעולה מופשטת</h2>
+<p>בשורה 5 הפעולה Area מופשטת: יש לה כותרת, ואין לה גוף. כל צורה מחשבת
+שטח אחרת, ולכן אין גרסה משותפת שאפשר לכתוב באב.</p>
+<ul>
+<li><p>פעולה מופשטת יכולה להופיע רק במחלקה מופשטת (אחרת שגיאה
+CS0513).</p></li>
+<li><p>פעולה מופשטת היא וירטואלית. בן שאינו מופשט חייב לדרוס אותה עם
+override (אחרת שגיאה CS0534).</p></li>
+</ul>
+<pre class="csharp"><code>1  class Rect : Shape
+2  {
+3      private int w;
+4      private int h;
+5      public Rect(int w, int h) : base(&quot;rect&quot;) { this.w = w; this.h = h; }
+6      public override double Area() { return w * h; }
+7  }</code></pre>
+<h2 id="מה-עוד-יש-במחלקה-מופשטת">מה עוד יש במחלקה מופשטת</h2>
+<p>למחלקה מופשטת יכולים להיות תכונות, בנאי ופעולות רגילות. הבנאי רץ
+כשנוצר עצם של בן, דרך base. פעולה רגילה יכולה לקרוא לפעולה המופשטת, כמו
+Describe בשורה 6. הקריאה הולכת לעצם, כמו כל פעולה וירטואלית:</p>
+<pre class="csharp"><code>1  Shape t = new Triangle(4, 3);
+2  Console.WriteLine(t.Describe());   // triangle 6</code></pre>
+<h2 id="מערך-מהטיפוס-המופשט">מערך מהטיפוס המופשט</h2>
+<p>מערך של Shape יכול להחזיק מלבנים, משולשים וריבועים. בכל תא הפעולה
+Area רצה לפי העצם שבו, ולכן לולאה אחת מחשבת את סכום השטחים.</p>
+<h2 id="מתי-מופשטת-ומתי-virtual">מתי מופשטת ומתי virtual</h2>
+<table>
+<colgroup>
+<col style="width: 68%" />
+<col style="width: 14%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>virtual</th>
+<th>abstract</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>יש גוף באב</td>
+<td>כן</td>
+<td>לא</td>
+</tr>
+<tr class="even">
+<td>הבן חייב לדרוס</td>
+<td>לא</td>
+<td>כן</td>
+</tr>
+<tr class="odd">
+<td>אפשר ליצור עצם של האב</td>
+<td>כן</td>
+<td>לא</td>
+</tr>
+</tbody>
+</table>
+<p>בוחרים abstract כשאין תשובה הגיונית אחת באב, וכל בן חייב לתת תשובה
+משלו.</p>
+
+</main></body></html>

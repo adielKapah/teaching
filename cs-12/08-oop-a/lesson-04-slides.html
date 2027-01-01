@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP א&#x27; – שיעור 4: הכלה</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style>
+:root{--dark:#14213D;--light:#F7F5EF;--ink:#1C2430;--soft:#4A5568;--acc:#B4521A;--acc2:#1F6F7F;--ans:#E9F2F1;--code:#1E2433;--codeink:#E8EDF5;--exit:#F2C14E;}
+body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;background:var(--light);direction:rtl;text-align:right;display:flex;flex-direction:column;gap:28px;font-family:'Rubik',Arial,sans-serif;}
+section.dark{background:var(--dark);color:#F2F4F8;}
+section.ans{background:var(--ans);}
+section.exit{background:var(--exit);}
+section.cover{background:var(--dark);color:#F2F4F8;justify-content:center;}
+h1{font-size:96px;font-weight:700;line-height:1.1;}
+h2{font-size:56px;font-weight:700;line-height:1.15;color:var(--dark);}
+section.dark h2,section.cover h2{color:#F2F4F8;}
+h3{font-size:36px;font-weight:600;line-height:1.2;color:var(--dark);}
+p{font-size:36px;line-height:1.45;}
+.eyebrow{font-size:26px;font-weight:600;color:var(--acc);letter-spacing:1px;}
+section.ans .eyebrow{color:var(--acc2);}
+section.dark .eyebrow,section.cover .eyebrow{color:#F2C14E;}
+section.exit .eyebrow{color:#5A3A00;}
+.sub{font-size:36px;color:#BFD8D5;}
+.big{font-size:46px;font-weight:600;line-height:1.3;}
+.muted{color:var(--soft);font-size:30px;}
+.ic{color:#1F5F99;}
+section.dark .ic,section.cover .ic{color:#9CC9FF;}
+ul.bl{font-size:36px;line-height:1.5;padding-right:44px;}
+ul.bl li{margin-bottom:12px;}
+.code{direction:ltr;text-align:left;background:var(--code);border-radius:14px;padding:24px 32px;align-self:flex-start;}
+.code p{white-space:nowrap;font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.5;color:var(--codeink);direction:ltr;text-align:left;}
+.code.sm p{font-size:24px;line-height:1.4;}
+.code.xs p{line-height:1.3;}
+.code .cm{color:#8FA3BF;}
+.codelbl{font-size:26px;font-weight:600;color:var(--soft);}
+.out{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:6px 18px;color:var(--ink);}
+.rowline{display:flex;flex-direction:row;align-items:center;gap:20px;}
+.cols{display:flex;flex-direction:row;gap:56px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.colnar{display:flex;flex-direction:column;gap:20px;}
+.card{background:#FFFFFF;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc2);}
+section.ans .card{background:#FBFDFD;}
+.chain{direction:ltr;display:flex;flex-direction:row;align-items:flex-start;gap:14px;align-self:flex-start;}
+.ncol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.hv{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;font-weight:700;color:var(--acc2);padding:14px 4px;}
+.node{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;font-weight:700;background:#FFFFFF;border:3px solid var(--dark);border-radius:12px;padding:10px 26px;color:var(--ink);text-align:center;}
+.node.lost{border:3px dashed #A0AEC0;color:#8A94A6;background:#EEF0F3;}
+.node.hl{background:#FDE7C8;}
+.arr{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;color:var(--dark);padding:12px 0;}
+.nul{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;color:var(--soft);padding:14px 0;}
+.plab{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;font-weight:700;color:var(--acc);text-align:center;}
+.trow{display:flex;flex-direction:row;gap:0;border-bottom:2px solid #D5DCE3;align-items:stretch;}
+.trow.th{border-bottom:3px solid var(--dark);}
+.tc{padding:10px 16px;font-size:30px;line-height:1.35;}
+.trow.th .tc{font-weight:700;color:var(--dark);}
+.tc.l{direction:ltr;text-align:left;font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tbl{display:flex;flex-direction:column;align-self:stretch;}
+.pill{font-size:28px;font-weight:600;background:var(--dark);color:#F2F4F8;border-radius:40px;padding:6px 22px;align-self:flex-start;}
+.rule{font-size:44px;font-weight:700;color:var(--dark);background:#FFFFFF;border-right:12px solid var(--acc);padding:24px 32px;border-radius:8px;}
+.code.tiny p{font-size:20px;line-height:1.28;}
+.tc.c{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tree{direction:ltr;align-self:flex-start;}
+.trees{display:flex;flex-direction:row;gap:56px;align-items:flex-end;direction:rtl;align-self:flex-start;}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.tlab{font-family:'Rubik',Arial,sans-serif;font-size:28px;font-weight:600;color:var(--acc2);text-align:center;direction:rtl;}
+
+.small{font-size:30px;line-height:1.4;}
+.tc p{font-size:inherit;line-height:inherit;}
+.steps{display:flex;flex-direction:row;gap:28px;align-self:stretch;}
+.step{flex:1;background:#FFFFFF;border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--acc);}
+.step .num{font-family:'JetBrains Mono','Courier New',monospace;font-size:56px;font-weight:700;color:var(--acc);}
+.step p{font-size:32px;line-height:1.4;}
+.verdict{font-size:40px;font-weight:700;color:var(--acc2);}
+.code .ln{color:#6B7A90;}
+.objrow{display:flex;flex-direction:row;gap:28px;align-items:stretch;align-self:flex-start;}
+.obj{background:#FFFFFF;border:3px solid var(--dark);border-radius:14px;padding:18px 28px;display:flex;flex-direction:column;gap:6px;}
+.obj.cls{background:var(--dark);border-color:var(--dark);}
+.obj .on{font-size:28px;font-weight:600;color:var(--acc2);}
+.obj.cls .on{color:#F2C14E;}
+.obj .ov{font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;font-weight:700;color:var(--ink);direction:ltr;text-align:left;}
+.obj.cls .ov{color:#F2F4F8;}
+.ok{color:#1F6F4A;font-weight:700;}
+.bad{color:#A3361A;font-weight:700;}
+section.dark .card p{color:var(--ink);}
+section.dark .card .ic{color:#1F5F99;}
+.tc.n{text-align:center;direction:ltr;font-family:'JetBrains Mono','Courier New',monospace;}
+.tc.hc{text-align:center;}
+.fragment{opacity:0;}
+.fragment.visible{opacity:1;}
+.trow.hl{background:#FDE7C8;}
+.err{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:26px;color:#A3361A;background:#FBEDE8;border-radius:10px;padding:10px 18px;}
+.qs p{font-size:32px;line-height:1.4;}
+</style></head>
+<body>
+<div id="vbar"><a href="../../cs-12/08-oop-a/index.html">→ חזרה</a><span class="t">OOP א&#x27; – שיעור 4: הכלה</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s001" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">OOP א' · י"ב</p>
+<h1>שיעור 4 – הכלה</h1>
+<p class="sub">כשלעצם "יש" עצם אחר: תכונה שהטיפוס שלה הוא מחלקה</p></section>
+<section id="s002" class="" dir="rtl" lang="he">
+<p class="eyebrow">חזרה מרווחת · 10 דקות</p>
+<h2>מהשיעור הקודם: מצאו שתי טעויות</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Fruit</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;string&nbsp;name;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;double&nbsp;price;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Fruit(string&nbsp;name,&nbsp;double&nbsp;price)</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;this.name&nbsp;=&nbsp;name;&nbsp;this.price&nbsp;=&nbsp;price;&nbsp;}</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Apple&nbsp;:&nbsp;Fruit</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;{</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;double&nbsp;price;</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;color;</p><p><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Apple(string&nbsp;name,&nbsp;double&nbsp;price,&nbsp;string&nbsp;color)</p><p><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">14</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.color&nbsp;=&nbsp;color;</p><p><span class="ln">15</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">16</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col qs"><p>1. איזו שורה לא תתקמפל, ולמה?</p><p>2. איזו שורה מתקמפלת, אבל היא טעות?</p><p>3. תקנו את הבנאי של Apple.</p></div></div><aside>1) שורה 12: אין base, ולכן נקרא Fruit() שלא קיים. 2) שורה 10: price כבר נורשה, ותכונה שנייה בשם הזה מסתירה את של האב (אזהרה CS0108). 3) מוחקים את שורה 10, ובשורה 12 מוסיפים : base(name, price). הרצנו.</aside></section>
+<section id="s003" class="" dir="rtl" lang="he">
+<p class="eyebrow">למה צריך את זה</p>
+<h2>שלוש תכונות שחוזרות בכל מקום</h2>
+<div class="steps">
+<div class="card" style="flex:1"><h3>כיסא</h3><p>קוד, יום קנייה, חודש קנייה, שנת קנייה</p></div>
+<div class="card" style="flex:1"><h3>שולחן</h3><p>קוד, אורך, יום קנייה, חודש קנייה, שנת קנייה</p></div>
+<div class="card" style="flex:1"><h3>מנורה</h3><p>קוד, הספק, יום קנייה, חודש קנייה, שנת קנייה</p></div>
+</div>
+<p>יום, חודש ושנה הם יחד דבר אחד: תאריך. אבל כיסא הוא לא תאריך, ולכן ירושה לא מתאימה כאן.</p>
+<p class="rule">לכיסא <b>יש</b> תאריך קנייה. בונים מחלקה Date, ובכיסא שמים תכונה אחת מסוג Date.</p><aside>לשאול את הכיתה: האם Chair יכולה לרשת מ-Date? לבדוק במשפט: "כיסא הוא סוג של תאריך". לא נכון, ולכן לא ירושה.</aside></section>
+<section id="s004" class="" dir="rtl" lang="he">
+<p class="eyebrow">המחלקה המוכלת</p>
+<h2>המחלקה Date</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Date</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;day;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;month;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;year;</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Date(int&nbsp;day,&nbsp;int&nbsp;month,&nbsp;int&nbsp;year)</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.day&nbsp;=&nbsp;day;</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.month&nbsp;=&nbsp;month;</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.year&nbsp;=&nbsp;year;</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;int&nbsp;GetYear()&nbsp;{&nbsp;return&nbsp;year;&nbsp;}</p><p><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;void&nbsp;SetYear(int&nbsp;year)&nbsp;{&nbsp;this.year&nbsp;=&nbsp;year;&nbsp;}</p><p><span class="ln">14</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;Show()</p><p><span class="ln">15</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;return&nbsp;day&nbsp;+&nbsp;"/"&nbsp;+&nbsp;month&nbsp;+&nbsp;"/"&nbsp;+&nbsp;year;&nbsp;}</p><p><span class="ln">16</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><p>מחלקה רגילה לגמרי: תכונות, בנאי ופעולות.</p><p>היא לא יודעת שיש כיסאות בעולם. אותה מחלקה תשמש גם שולחן, מנורה או חוזה.</p><p class="rule">כותבים פעם אחת, משתמשים בכל מקום.</p></div></div></section>
+<section id="s005" class="" dir="rtl" lang="he">
+<p class="eyebrow">המחלקה המכילה</p>
+<h2>לכיסא יש תאריך</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Chair</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;code;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;Date&nbsp;bought;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Chair(int&nbsp;code,&nbsp;Date&nbsp;bought)</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.code&nbsp;=&nbsp;code;</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.bought&nbsp;=&nbsp;bought;</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Date&nbsp;GetBought()&nbsp;{&nbsp;return&nbsp;bought;&nbsp;}</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;bool&nbsp;IsOld(int&nbsp;thisYear)</p><p><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;return&nbsp;thisYear&nbsp;-&nbsp;bought.GetYear()&nbsp;&gt;=&nbsp;5;&nbsp;}</p><p><span class="ln">13</span>&nbsp;&nbsp;}</p></div><div class="code sm"><p><span class="ln">13</span>&nbsp;&nbsp;Chair&nbsp;c&nbsp;=&nbsp;new&nbsp;Chair(17,&nbsp;new&nbsp;Date(3,&nbsp;9,&nbsp;2018));</p><p><span class="ln">14</span>&nbsp;&nbsp;Console.WriteLine(c.IsOld(2024)&nbsp;+&nbsp;"&nbsp;"&nbsp;+&nbsp;c.GetBought().Show());</p></div></div>
+<div class="col"><p>שורה 4: תכונה שהטיפוס שלה הוא Date.</p><p>שורה 12: כדי לדעת את השנה, הכיסא שואל את התאריך.</p><div class="fragment"><div class="out">True 3/9/2018</div></div></div></div><aside>הרצנו. בשורה 14 יש שרשור קריאות: GetBought מחזירה את התאריך, ועליו קוראים ל-Show.</aside></section>
+<section id="s006" class="" dir="rtl" lang="he">
+<p class="eyebrow">בזיכרון</p>
+<h2>שני עצמים, והפניה ביניהם</h2>
+<svg aria-label="תרשים עצמים: המשתנה c מצביע על עצם Chair עם code 17. התכונה bought בתוכו מצביעה על עצם Date נפרד עם day 3, month 9, year 2018" xmlns="http://www.w3.org/2000/svg" width="1300" height="260" viewBox="0 0 1300 260" style="align-self:center;width:1300px;height:260px;"><defs><marker id="ahr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#B4521A"/></marker></defs><path d="M410,176.0 C615.0,176.0 615.0,151.0 808,151.0" fill="none" stroke="#B4521A" stroke-width="3" marker-end="url(#ahr)"/><text x="285.0" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#B4521A">c</text><rect x="120" y="60" width="330" height="138" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><rect x="120" y="60" width="330" height="50" rx="12" fill="#14213D"/><rect x="120" y="96" width="330" height="14" fill="#14213D"/><text x="285.0" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#F2F4F8">Chair</text><text x="136" y="140" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">code</text><text x="434" y="140" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" fill="#1C2430">17</text><line x1="120" y1="154" x2="450" y2="154" stroke="#C9D3DD" stroke-width="2"/><text x="136" y="184" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">bought</text><circle cx="410" cy="176.0" r="8" fill="#B4521A"/><rect x="820" y="60" width="330" height="182" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><rect x="820" y="60" width="330" height="50" rx="12" fill="#14213D"/><rect x="820" y="96" width="330" height="14" fill="#14213D"/><text x="985.0" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#F2F4F8">Date</text><text x="836" y="140" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">day</text><text x="1134" y="140" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" fill="#1C2430">3</text><line x1="820" y1="154" x2="1150" y2="154" stroke="#C9D3DD" stroke-width="2"/><text x="836" y="184" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">month</text><text x="1134" y="184" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" fill="#1C2430">9</text><line x1="820" y1="198" x2="1150" y2="198" stroke="#C9D3DD" stroke-width="2"/><text x="836" y="228" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">year</text><text x="1134" y="228" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" fill="#1C2430">2018</text></svg>
+<p>התאריך לא יושב בתוך הכיסא. בכיסא יש רק הפניה לעצם Date שנמצא במקום אחר בזיכרון.</p><aside>זה ההבדל מירושה: בירושה יש עצם אחד עם כל התכונות. בהכלה יש שני עצמים נפרדים.</aside></section>
+<section id="s007" class="" dir="rtl" lang="he">
+<p class="eyebrow">מה מותר</p>
+<h2>הכיסא לא רואה את התכונות של התאריך</h2>
+<div class="tbl "><div class="trow th"><div class="tc" style="flex:0 0 520px"><p>בתוך Chair</p></div><div class="tc hc" style="flex:0 0 200px"><p>מתקמפל?</p></div><div class="tc" style="flex:1"><p>למה</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 520px"><p>bought.GetYear()</p></div><div class="tc hc" style="flex:0 0 200px"><p>כן</p></div><div class="tc" style="flex:1"><p>פעולה public של Date</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 520px"><p>bought.year</p></div><div class="tc hc" style="flex:0 0 200px"><p>לא</p></div><div class="tc" style="flex:1"><p>year היא private ב-Date (שגיאה CS0122)</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 520px"><p>bought = new Date(1, 1, 2020);</p></div><div class="tc hc" style="flex:0 0 200px"><p>כן</p></div><div class="tc" style="flex:1"><p>bought היא תכונה של הכיסא, מותר להחליף אותה</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 520px"><p>base(code, bought)</p></div><div class="tc hc" style="flex:0 0 200px"><p>לא</p></div><div class="tc" style="flex:1"><p>ל-Chair אין אב חוץ מ-object, ואין לו בנאי כזה</p></div></div></div>
+<p class="rule">הכלה לא נותנת גישה מיוחדת. למחלקה המכילה יש רק את מה שיש לכל אחד: פעולות public.</p><aside>protected עוזר רק לבנים. Chair לא יורשת מ-Date, ולכן גם protected לא היה עוזר כאן. הרצנו את השגיאות.</aside></section>
+<section id="s008" class="" dir="rtl" lang="he">
+<p class="eyebrow">שתי דרכים לבנות</p>
+<h2>מי יוצר את התאריך?</h2>
+<div class="cols"><div class="col"><h3>הבנאי מקבל תאריך מוכן</h3><div class="code sm"><p><span class="ln">1</span>&nbsp;&nbsp;public&nbsp;Chair(int&nbsp;code,&nbsp;Date&nbsp;bought)</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.code&nbsp;=&nbsp;code;</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.bought&nbsp;=&nbsp;bought;</p><p><span class="ln">5</span>&nbsp;&nbsp;}</p></div><p class="small">מי שקורא לבנאי יוצר את התאריך.</p></div>
+<div class="col"><h3>הבנאי יוצר את התאריך</h3><div class="code sm"><p><span class="ln">1</span>&nbsp;&nbsp;public&nbsp;Chair(int&nbsp;code,&nbsp;int&nbsp;d,&nbsp;int&nbsp;m,&nbsp;int&nbsp;y)</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.code&nbsp;=&nbsp;code;</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bought&nbsp;=&nbsp;new&nbsp;Date(d,&nbsp;m,&nbsp;y);</p><p><span class="ln">5</span>&nbsp;&nbsp;}</p></div><p class="small">התאריך נוצר בתוך הכיסא, ואף אחד אחר לא מחזיק אותו.</p></div></div>
+<p class="rule">בבגרות עושים מה שכתוב בשאלה: "הבנאי מקבל תאריך" או "הבנאי מקבל יום, חודש ושנה".</p><aside>שתי הגרסאות מתקמפלות (הרצנו). ההבדל חשוב בשקף הבא: מה קורה כשכמה עצמים מחזיקים אותו תאריך.</aside></section>
+<section id="s009" class="" dir="rtl" lang="he">
+<p class="eyebrow">מה יודפס?</p>
+<h2>שני כיסאות, תאריך אחד</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">1</span>&nbsp;&nbsp;Date&nbsp;d&nbsp;=&nbsp;new&nbsp;Date(1,&nbsp;9,&nbsp;2020);</p><p><span class="ln">2</span>&nbsp;&nbsp;Chair&nbsp;a&nbsp;=&nbsp;new&nbsp;Chair(1,&nbsp;d);</p><p><span class="ln">3</span>&nbsp;&nbsp;Chair&nbsp;b&nbsp;=&nbsp;new&nbsp;Chair(2,&nbsp;d);</p><p><span class="ln">4</span>&nbsp;&nbsp;d.SetYear(2023);</p><p><span class="ln">5</span>&nbsp;&nbsp;Console.WriteLine(a.GetBought().GetYear()&nbsp;+&nbsp;"&nbsp;"&nbsp;+</p><p><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b.GetBought().GetYear());</p></div></div>
+<div class="col"><div class="fragment"><div class="out">2023 2023</div></div>
+<p class="fragment">יש רק עצם Date אחד. שני הכיסאות מצביעים עליו, וגם d. שינוי דרך d נראה בשני הכיסאות.</p></div></div><aside>לצייר על הלוח: שלושה חצים (d, a.bought, b.bought) אל אותו עצם Date. הרצנו.</aside></section>
+<section id="s010" class="" dir="rtl" lang="he">
+<p class="eyebrow">ירושה והכלה יחד</p>
+<h2>לכלי רכב יש חוזה</h2>
+<div class="cols"><div class="colnar"><svg aria-label="תרשים: Car ו-Truck יורשות מ-Vehicle. ל-Vehicle יש תכונה contract מסוג Contract, קו עם יהלום אצל Vehicle" xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" style="align-self:center;width:800px;height:400px;"><polyline points="150.0,290 150.0,227.0 190.0,227.0 190.0,164" fill="none" stroke="#14213D" stroke-width="3"/><polygon points="176.0,164 204.0,164 190.0,142" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><polyline points="490.0,290 490.0,227.0 190.0,227.0 190.0,164" fill="none" stroke="#14213D" stroke-width="3"/><polygon points="176.0,164 204.0,164 190.0,142" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><line x1="370" y1="41.0" x2="480" y2="41.0" stroke="#B4521A" stroke-width="3"/><polygon points="340,41.0 355,31.0 370,41.0 355,51.0" fill="#B4521A"/><rect x="40" y="10" width="300" height="130" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><rect x="40" y="10" width="300" height="50" rx="12" fill="#14213D"/><rect x="40" y="46" width="300" height="14" fill="#14213D"/><text x="190.0" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700" fill="#F2F4F8">Vehicle</text><text x="58" y="88" font-family="JetBrains Mono, monospace" font-size="24" fill="#1C2430">plate</text><text x="58" y="128" font-family="JetBrains Mono, monospace" font-size="24" fill="#1C2430">contract</text><rect x="480" y="10" width="300" height="170" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><rect x="480" y="10" width="300" height="50" rx="12" fill="#B4521A"/><rect x="480" y="46" width="300" height="14" fill="#B4521A"/><text x="630.0" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700" fill="#F2F4F8">Contract</text><text x="498" y="88" font-family="JetBrains Mono, monospace" font-size="24" fill="#1C2430">owner</text><text x="498" y="128" font-family="JetBrains Mono, monospace" font-size="24" fill="#1C2430">price</text><text x="498" y="168" font-family="JetBrains Mono, monospace" font-size="24" fill="#1C2430">months</text><rect x="0" y="290" width="300" height="90" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><rect x="0" y="290" width="300" height="50" rx="12" fill="#1F6F7F"/><rect x="0" y="326" width="300" height="14" fill="#1F6F7F"/><text x="150.0" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700" fill="#F2F4F8">Car</text><text x="18" y="368" font-family="JetBrains Mono, monospace" font-size="24" fill="#1C2430">seats</text><rect x="340" y="290" width="300" height="90" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><rect x="340" y="290" width="300" height="50" rx="12" fill="#1F6F7F"/><rect x="340" y="326" width="300" height="14" fill="#1F6F7F"/><text x="490.0" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700" fill="#F2F4F8">Truck</text><text x="358" y="368" font-family="JetBrains Mono, monospace" font-size="24" fill="#1C2430">maxLoad</text></svg></div>
+<div class="col"><div class="code sm"><p><span class="ln">1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Vehicle</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;string&nbsp;plate;</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;Contract&nbsp;contract;</p><p><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;constructor...</p><p><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;double&nbsp;Payment()</p><p><span class="ln">7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;return&nbsp;contract.Total();&nbsp;}</p><p><span class="ln">8</span>&nbsp;&nbsp;}</p></div><p class="small">המשולש החלול: ירושה. היהלום: הכלה, בצד של המחלקה המכילה.</p></div></div><aside>זה הדפוס של שאלות בגרות: Contract בתוך Vehicle, Date בתוך Chair. גם Car וגם Truck מקבלות את contract בירושה. הבנאי של Car: Car(string plate, Contract contract, int seats) : base(plate, contract).</aside></section>
+<section id="s011" class="" dir="rtl" lang="he">
+<p class="eyebrow">מערך של עצמים</p>
+<h2>בכיתה יש כיסאות</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Classroom</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;Chair[]&nbsp;chairs;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;count;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Classroom(int&nbsp;max)</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;chairs&nbsp;=&nbsp;new&nbsp;Chair[max];</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;count&nbsp;=&nbsp;0;</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;int&nbsp;CountOld(int&nbsp;thisYear)</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;c&nbsp;=&nbsp;0;</p><p><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(int&nbsp;i&nbsp;=&nbsp;0;&nbsp;i&nbsp;&lt;&nbsp;count;&nbsp;i++)</p><p><span class="ln">14</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(chairs[i].IsOld(thisYear))&nbsp;c++;</p><p><span class="ln">15</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;c;</p><p><span class="ln">16</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">17</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><p>הכלה של הרבה עצמים: מערך ומונה.</p><p>שורה 7 יוצרת רק את המערך. הכיסאות עצמם נוספים אחר כך, אחד אחד.</p><p class="rule">הלולאה רצה עד count, לא עד Length.</p></div></div><aside>בתאים שעוד לא מילאנו יש null. אם רצים עד chairs.Length, הקריאה chairs[i].IsOld נופלת עם NullReferenceException. סיבוכיות CountOld: O(n), כאשר n הוא מספר הכיסאות.</aside></section>
+<section id="s012" class="" dir="rtl" lang="he">
+<p class="eyebrow">טעויות נפוצות</p>
+<h2>ארבע טעויות בהכלה</h2>
+<div class="tbl "><div class="trow th"><div class="tc" style="flex:0 0 600px"><p>הטעות</p></div><div class="tc" style="flex:1"><p>מה קורה</p></div></div><div class="trow"><div class="tc" style="flex:0 0 600px"><p>Chair יורשת מ-Date</p></div><div class="tc" style="flex:1"><p>כיסא הוא לא תאריך. צריך תכונה מסוג Date</p></div></div><div class="trow"><div class="tc" style="flex:0 0 600px"><p>bought.year בתוך Chair</p></div><div class="tc" style="flex:1"><p>שגיאת הידור: year היא private. משתמשים ב-GetYear</p></div></div><div class="trow"><div class="tc" style="flex:0 0 600px"><p>שוכחים ליצור את העצם המוכל</p></div><div class="tc" style="flex:1"><p>התכונה נשארת null, והקריאה לפעולה שלה נופלת בזמן ריצה</p></div></div><div class="trow"><div class="tc" style="flex:0 0 600px"><p>לולאה עד chairs.Length</p></div><div class="tc" style="flex:1"><p>מגיעים לתאים ריקים, ושוב נופלים על null</p></div></div></div><aside>את שלוש הראשונות בדקנו בהרצה: CS0122 ו-NullReferenceException.</aside></section>
+<section id="s013" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">סיכום</p>
+<h2>הכלה</h2>
+<p class="big">"יש לו" היא תכונה שהטיפוס שלה הוא מחלקה. אין ירושה ואין base.</p>
+<ul class="bl"><li>בזיכרון יש שני עצמים, והכיסא מחזיק הפניה לתאריך.</li><li>המחלקה המכילה משתמשת רק בפעולות public של המוכלת.</li><li>כמה עצמים יכולים להצביע על אותו עצם מוכל.</li><li>הרבה עצמים מוכלים: מערך ומונה, ולולאה עד המונה.</li></ul></section>
+<section id="s014" class="exit" dir="rtl" lang="he">
+<p class="eyebrow">כרטיס יציאה</p>
+<h2>טלפון וסוללה</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p><span class="ln">1</span>&nbsp;&nbsp;Battery&nbsp;bt&nbsp;=&nbsp;new&nbsp;Battery(4000,&nbsp;80);</p><p><span class="ln">2</span>&nbsp;&nbsp;Phone&nbsp;p1&nbsp;=&nbsp;new&nbsp;Phone("A",&nbsp;bt);</p><p><span class="ln">3</span>&nbsp;&nbsp;Phone&nbsp;p2&nbsp;=&nbsp;new&nbsp;Phone("B",&nbsp;bt);</p><p><span class="ln">4</span>&nbsp;&nbsp;p1.GetBattery().Use(30);</p><p><span class="ln">5</span>&nbsp;&nbsp;Console.WriteLine(p2.GetBattery().GetPercent());</p></div></div>
+<div class="col qs"><p>1. Use מורידה אחוזים מהסוללה. מה יודפס?</p><p>2. כתבו את התכונות ואת הבנאי של Phone.</p></div></div><aside>1) 50: שני הטלפונים מחזיקים את אותה סוללה. 2) private string model; private Battery battery; ובנאי Phone(string model, Battery battery) שמציב את שתיהן. הרצנו.</aside></section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

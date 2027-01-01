@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תור – שיעור 2: בניית תור חדש והכנסה ממוינת</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style></style></head>
+<body>
+<div id="vbar"><a href="../../cs-12/05-queue/index.html">→ חזרה</a><span class="t">תור – שיעור 2: בניית תור חדש והכנסה ממוינת</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" style="background:#1f2a44;color:#f7f5ef;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-size:40px;color:#e07a2f;font-weight:700">תור · שיעור 2</p>
+<h1 style="font-size:104px;font-weight:800;line-height:1.1">בניית תור חדש והכנסה ממוינת</h1>
+<p style="font-size:44px;color:#c9d3e6">מחזירים תור חדש, ושומרים על התור המקורי</p>
+</section>
+<section id="goal" style="background:#f7f5ef;color:#1f2a44;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:64px;font-weight:800">מה נלמד היום</h2>
+<div style="display:flex;gap:32px">
+<div style="flex:1;background:#ffffff;padding:40px;border:1px solid #d9d6cc;border-radius:16px"><h3 style="font-size:44px;font-weight:700;color:#2f7d8c">תור חדש</h3><p style="font-size:36px;line-height:1.5">פעולה שמחזירה תור חדש, והתור המקורי נשאר כמו שהיה</p></div>
+<div style="flex:1;background:#ffffff;padding:40px;border:1px solid #d9d6cc;border-radius:16px"><h3 style="font-size:44px;font-weight:700;color:#e07a2f">הכנסה ממוינת</h3><p style="font-size:36px;line-height:1.5">להכניס איבר למקום הנכון בתור ממוין</p></div>
+<div style="flex:1;background:#ffffff;padding:40px;border:1px solid #d9d6cc;border-radius:16px"><h3 style="font-size:44px;font-weight:700;color:#2f7d8c">סיכום בתור</h3><p style="font-size:36px;line-height:1.5">מקסימום, מינימום וספירה, בלי לאבד איברים</p></div>
+</div>
+<p style="font-size:40px;font-weight:700">הכלי: מה שלמדנו בשיעור הקודם, תור עזר</p>
+</section>
+<section id="newq" style="background:#e9f1f2;color:#1f2a44;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-size:56px;font-weight:800">GreaterThan: מחזירים תור חדש של הגדולים מ-x</h2>
+<div style="direction:ltr;background:#1f2a44;padding:28px 36px;border-radius:16px;display:flex;flex-direction:column">
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">public static Queue&lt;int&gt; GreaterThan(Queue&lt;int&gt; q, int x)</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">{</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;Queue&lt;int&gt; res = new Queue&lt;int&gt;();&nbsp;&nbsp;<span style="color:#f2b27f">// מה שמחזירים</span></p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();&nbsp;&nbsp;<span style="color:#f2b27f">// לשחזור q</span></p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;while (!q.IsEmpty())</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;{</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;int v = q.Remove();</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;if (v &gt; x) res.Insert(v);</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;tmp.Insert(v);</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;}</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;while (!tmp.IsEmpty()) q.Insert(tmp.Remove());</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;return res;</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">}</p>
+</div>
+</section>
+<section id="rule" style="background:#f7f5ef;color:#1f2a44;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:64px;font-weight:800">שני תורים, שני תפקידים</h2>
+<div style="display:flex;gap:32px">
+<div style="flex:1;background:#ffffff;padding:40px;border:1px solid #d9d6cc;border-radius:16px"><h3 style="font-size:44px;font-weight:700;color:#e07a2f">res</h3><p style="font-size:36px;line-height:1.5">התוצאה. הוא מה שהפעולה מחזירה. מכניסים אליו רק איברים שעונים על התנאי</p></div>
+<div style="flex:1;background:#ffffff;padding:40px;border:1px solid #d9d6cc;border-radius:16px"><h3 style="font-size:44px;font-weight:700;color:#2f7d8c">tmp</h3><p style="font-size:36px;line-height:1.5">השחזור. מכניסים אליו כל איבר שהוצאנו, ובסוף מחזירים הכל ל-q</p></div>
+</div>
+<p style="font-size:40px;font-weight:700">שתי שאלות לפני שכותבים: מה מחזירים? האם צריך לשמור על התור המקורי?</p>
+</section>
+<section id="sorted" style="background:#e9f1f2;color:#1f2a44;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-size:56px;font-weight:800">InsertSorted: הכנסת x לתור ממוין</h2>
+<div style="direction:ltr;background:#1f2a44;padding:28px 36px;border-radius:16px;display:flex;flex-direction:column">
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">public static void InsertSorted(Queue&lt;int&gt; q, int x)</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">{</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;bool done = false;&nbsp;&nbsp;<span style="color:#f2b27f">// האם x כבר הוכנס</span></p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;while (!q.IsEmpty())</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;{</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;if (!done &amp;&amp; q.Head() &gt; x)</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;{ tmp.Insert(x); done = true; }</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;tmp.Insert(q.Remove());</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;}</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;if (!done) tmp.Insert(x);&nbsp;&nbsp;<span style="color:#f2b27f">// x הכי גדול</span></p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;while (!tmp.IsEmpty()) q.Insert(tmp.Remove());</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">}</p>
+</div>
+</section>
+<section id="trace" style="background:#f7f5ef;color:#1f2a44;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<h2 style="font-size:64px;font-weight:800">מעקב: q = 2, 5, 8, 11 ו-x = 6</h2>
+<table style="font-size:36px;width:100%">
+<tr><th style="width:25%">Head</th><th style="width:40%">האם מכניסים את x עכשיו?</th><th style="width:35%">tmp אחרי הצעד</th></tr>
+<tr><td>2</td><td>לא, 2 קטן מ-6</td><td>2</td></tr>
+<tr><td>5</td><td>לא, 5 קטן מ-6</td><td>2, 5</td></tr>
+<tr><td>8</td><td>כן, 8 גדול מ-6</td><td>2, 5, 6, 8</td></tr>
+<tr><td>11</td><td>לא, done כבר true</td><td>2, 5, 6, 8, 11</td></tr>
+</table>
+<p style="font-size:40px;font-weight:700">מה קורה אם x = 20? ומה אם התור ריק?</p>
+</section>
+<section id="maxq" style="background:#e9f1f2;color:#1f2a44;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-size:56px;font-weight:800">Max: האיבר הגדול ביותר, והתור נשמר</h2>
+<div style="direction:ltr;background:#1f2a44;padding:28px 36px;border-radius:16px;display:flex;flex-direction:column">
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">public static int Max(Queue&lt;int&gt; q)</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">{</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;int max = q.Head();&nbsp;&nbsp;<span style="color:#f2b27f">// לא 0: התור לא ריק</span></p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;while (!q.IsEmpty())</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;{</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;int v = q.Remove();</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;if (v &gt; max) max = v;</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;&nbsp;&nbsp;tmp.Insert(v);</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;}</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;while (!tmp.IsEmpty()) q.Insert(tmp.Remove());</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">&nbsp;&nbsp;return max;</p>
+<p style="font-family:'Courier New', monospace;text-align:left;font-size:32px;line-height:1.35;color:#f7f5ef">}</p>
+</div>
+<p style="font-size:38px;font-weight:700">אותה צורה גם ל-Min ול-Count: משנים רק את מה שעושים עם v</p>
+</section>
+<section id="practice" style="background:#f7f5ef;color:#1f2a44;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<h2 style="font-size:64px;font-weight:800">תרגול בזוגות על נייר</h2>
+<div style="display:flex;gap:32px">
+<div style="flex:1;background:#ffffff;padding:36px;border:1px solid #d9d6cc;border-radius:16px"><h3 style="font-size:40px;font-weight:700;color:#2f7d8c">תור חדש</h3><ul style="font-size:36px;line-height:1.5"><li>LessThan(q, x): תור חדש של הקטנים מ-x</li><li>Evens(q): תור חדש של הזוגיים</li></ul></div>
+<div style="flex:1;background:#ffffff;padding:36px;border:1px solid #d9d6cc;border-radius:16px"><h3 style="font-size:40px;font-weight:700;color:#e07a2f">ממוין וסיכום</h3><ul style="font-size:36px;line-height:1.5"><li>InsertSorted מהסוף: מה משתנה?</li><li>Min(q) ו-Count(q, x)</li></ul></div>
+</div>
+<p style="font-size:40px;font-weight:700">לכל פעולה: מה מחזירים, ואיך שומרים על q?</p>
+</section>
+<section id="wrap" style="background:#1f2a44;color:#f7f5ef;font-family:Heebo, Arial, sans-serif;direction:rtl;text-align:right;padding:128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:800">סיכום</h2>
+<ul style="font-size:42px;line-height:1.6"><li>תור חדש: res למה שמחזירים ו-tmp לשחזור</li><li>הכנסה ממוינת: דגל done, ובדיקה בסוף אם x לא הוכנס</li><li>מקסימום ומינימום: מאתחלים מ-Head ולא מ-0</li></ul>
+<p style="font-size:42px;color:#e07a2f;font-weight:700">בבית: שאלות 1 עד 6 בדף העבודה</p>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – שיעור 11: רקורסיה על שרשרת</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/06-linked-list/index.html">שרשרת חוליות</a></nav>
+<p class="dl">⬇ <a href="lesson-11-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-שיעור-11-רקורסיה-על-שרשרת">דף עבודה – שיעור 11: רקורסיה
+על שרשרת</h1>
+<h2 id="רמה-א-מעקב">רמה א' – מעקב</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static int Count(Node&lt;int&gt; p, int x)
+{
+    if (p == null)
+        return 0;
+    if (p.GetValue() &gt; x)
+        return 1 + Count(p.GetNext(), x);
+    return Count(p.GetNext(), x);
+}</code></pre>
+<p>א. עקבו אחרי Count(first, 4) עבור first → 5 → 2 → 8 → 3 → null. מלאו
+את הטבלה. מה מוחזר?</p>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 15%" />
+<col style="width: 39%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>p על</th>
+<th>p.GetValue() &gt; x?</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>ב. מה הפעולה עושה באופן כללי?</p>
+<p>ג. מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static void Print(Node&lt;int&gt; p)
+{
+    if (p != null)
+    {
+        Console.Write(p.GetValue() + &quot; &quot;);
+        Print(p.GetNext());
+        Console.Write(p.GetValue() + &quot; &quot;);
+    }
+}</code></pre>
+<p>א. מה יודפס עבור first → 1 → 2 → 3 → null?</p>
+<p>ב. מה יודפס עבור שרשרת עם חוליה אחת שהערך בה 7?</p>
+<p>ג. כמה פעמים מתבצעת הפקודה Console.Write עבור שרשרת של n חוליות?</p>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static int Last(Node&lt;int&gt; p)
+{
+    if (!p.HasNext())
+        return p.GetValue();
+    return Last(p.GetNext());
+}</code></pre>
+<p>א. מה מוחזר עבור first → 4 → 9 → 2 → null?</p>
+<p>ב. מה יקרה בקריאה Last(first) כש-first הוא null? הסבירו.</p>
+<p>ג. מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h2 id="רמה-ב-מה-הפעולה-עושה-זימון-ובאג">רמה ב' – "מה הפעולה עושה",
+זימון ובאג</h2>
+<h3 id="שאלה-4">שאלה 4</h3>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static bool Up(Node&lt;int&gt; p)
+{
+    if (p == null || !p.HasNext())
+        return true;
+    return p.GetValue() &lt; p.GetNext().GetValue() &amp;&amp; Up(p.GetNext());
+}</code></pre>
+<p>א. מה מוחזר עבור first → 1 → 4 → 6 → 9 → null, ומה עבור first → 1 → 4
+→ 3 → 9 → null? כמה פעמים נקראת Up בכל אחת מהקריאות?</p>
+<p>ב. מה הפעולה עושה באופן כללי?</p>
+<p>ג. הציגו שרשרת של 4 חוליות, עם ערכים בין 1 ל-9, שעבורה Up מחזירה true
+וסכום הערכים הוא הגדול ביותר האפשרי. מהו הסכום?</p>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static int Sum2(Node&lt;int&gt; p, int i)
+{
+    if (p == null)
+        return 0;
+    if (i % 2 == 0)
+        return p.GetValue() + Sum2(p.GetNext(), i + 1);
+    return Sum2(p.GetNext(), i + 1);
+}</code></pre>
+<p>נתונה השרשרת first → 3 → 8 → 1 → 6 → 4 → null.</p>
+<p>א. מה מחזירה הקריאה Sum2(first, 0)?</p>
+<p>ב. מה הפעולה מחזירה באופן כללי, כשהקריאה היא עם i = 0?</p>
+<p>ג. כתבו זימון אחד של Sum2 על השרשרת הזו שיחזיר 14.</p>
+<p>ד. מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h3 id="שאלה-6-מצאו-את-הבאג">שאלה 6 – מצאו את הבאג</h3>
+<p>הפעולה הבאה אמורה להחזיר את הערך הגדול ביותר בשרשרת לא ריקה:</p>
+<pre class="csharp"><code>public static int MaxBug(Node&lt;int&gt; p)
+{
+    if (p == null)
+        return 0;
+    int m = MaxBug(p.GetNext());
+    if (p.GetValue() &gt; m)
+        return p.GetValue();
+    return m;
+}</code></pre>
+<p>א. מה מוחזר עבור first → 3 → -1 → 7 → null, ומה עבור first → -5 → -2
+→ -9 → null?</p>
+<p>ב. עבור אילו שרשראות הפעולה מחזירה תשובה נכונה? נמקו.</p>
+<p>ג. תקנו את הפעולה, כך שתחזיר תשובה נכונה לכל שרשרת לא ריקה.</p>
+<h2 id="רמה-ג-בנוסח-בגרות">רמה ג' – בנוסח בגרות</h2>
+<h3 id="שאלה-7">שאלה 7</h3>
+<p>נתונות הפעולות:</p>
+<pre class="csharp"><code>public static int Sod(Node&lt;int&gt; p)
+{
+    if (p == null)
+        return 0;
+    return 1 + Sod(p.GetNext());
+}
+
+public static int Secret(Node&lt;int&gt; p)
+{
+    if (p == null)
+        return 0;
+    if (p.GetValue() == Sod(p))
+        return 1 + Secret(p.GetNext());
+    return Secret(p.GetNext());
+}</code></pre>
+<p><strong>א.</strong> עקבו אחרי Secret(first) עבור first → 4 → 3 → 5 →
+1 → null. מלאו טבלה עם העמודות: קריאה, p על, Sod(p), האם שווים, מוחזר.
+מה מוחזר?</p>
+<p><strong>ב.</strong> מה מחזירה Sod? מה מחזירה Secret באופן כללי?</p>
+<p><strong>ג.</strong> מהי סיבוכיות זמן הריצה של Secret? נמקו.</p>
+<p><strong>ד.</strong> הציגו שרשרת של 5 חוליות שעבורה Secret מחזירה את
+הערך הגבוה ביותר האפשרי. מהו הערך?</p>
+<p><strong>ה.</strong> הציגו שרשרת של 4 חוליות שהערך בראשה הוא 4,
+ושעבורה Secret מחזירה 2.</p>
+<p><strong>ו.</strong> כתבו פעולה לא רקורסיבית int
+SecretFast(Node&lt;int&gt; first) שמחזירה את אותו ערך כמו Secret(first),
+בסיבוכיות O(n). מותר להשתמש ב-Sod.</p>
+
+</main></body></html>

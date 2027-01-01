@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שרשרת מקוצרת, שיעורים 1–4 – דפים לתלמיד</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/06-linked-list/index.html">שרשרת חוליות</a></nav>
+<p class="dl">⬇ <a href="lesson-01-04-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="שרשרת-מקוצרת-שיעור-1-הסבר">שרשרת מקוצרת, שיעור 1 – הסבר</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>עד עכשיו הוספנו חוליות לשרשרת קיימת ומחקנו ממנה. עכשיו בונים
+<strong>שרשרת חדשה</strong> מתוך שרשרת קיימת, והמקורית לא משתנה.</p>
+<h2 id="התבנית-דמה-וtail">התבנית: דמה ו־tail</h2>
+<pre class="csharp"><code>1  public static Node&lt;int&gt; Evens(Node&lt;int&gt; first)
+2  {
+3      Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+4      Node&lt;int&gt; tail = dummy;
+5      Node&lt;int&gt; p = first;
+6      while (p != null)
+7      {
+8          if (p.GetValue() % 2 == 0)
+9          {
+10             tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+11             tail = tail.GetNext();
+12         }
+13         p = p.GetNext();
+14     }
+15     return dummy.GetNext();
+16 }</code></pre>
+<ol type="1">
+<li><p><strong>דמה:</strong> חוליה זמנית שעומדת לפני התוצאה (שורה 3).
+הערך שלה לא חשוב.</p></li>
+<li><p><strong>זנב (tail):</strong> מצביע תמיד על החוליה האחרונה בשרשרת
+החדשה (שורה 4).</p></li>
+<li><p><strong>מוסיפים:</strong> יוצרים חוליה חדשה, מחברים אותה אחרי
+tail, ומקדמים את tail אליה (שורות 10 ו־11).</p></li>
+<li><p><strong>מחזירים:</strong> dummy.GetNext(), כלומר בלי הדמה (שורה
+15).</p></li>
+</ol>
+<p>עבור first → 4 → 7 → 2 → 6 → null יודפס 4,2,6,.</p>
+<h2 id="לאן-מוסיפים">לאן מוסיפים?</h2>
+<table>
+<colgroup>
+<col style="width: 57%" />
+<col style="width: 13%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הקוד</th>
+<th>איפה</th>
+<th>הסדר בתוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>res = new Node&lt;int&gt;(x, res);</td>
+<td>בראש</td>
+<td>הפוך</td>
+</tr>
+<tr class="even">
+<td>tail.SetNext(new Node&lt;int&gt;(x)); tail = tail.GetNext();</td>
+<td>בסוף</td>
+<td>כמו במקור</td>
+</tr>
+</tbody>
+</table>
+<h2 id="סעיף-ב-שמשתמש-בסעיף-א">סעיף ב' שמשתמש בסעיף א'</h2>
+<p>הפעולה Unique מחזירה שרשרת חדשה, שבה כל ערך מופיע פעם אחת. לפני
+שמוסיפים, בודקים אם הערך כבר נמצא בשרשרת <strong>החדשה</strong>:</p>
+<pre class="csharp"><code>1  if (!Contains(dummy.GetNext(), p.GetValue()))
+2  {
+3      tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+4      tail = tail.GetNext();
+5  }</code></pre>
+<p>עבור first → 5 → 3 → 5 → 8 → 3 → null יודפס 5,3,8,.</p>
+<h2 id="סיבוכיות">סיבוכיות</h2>
+<ul>
+<li><p>הפעולה <strong>Evens:</strong> O(n). האות n היא מספר החוליות. יש
+מעבר אחד, ובכל סיבוב עבודה קבועה.</p></li>
+<li><p>הפעולה <strong>Unique:</strong> O(n²). יש n סיבובים, ובכל סיבוב
+Contains עוברת על עד n חוליות.</p></li>
+</ul>
+<h2 id="שימו-לב">שימו לב</h2>
+<ul>
+<li><p>לא כותבים tail.SetNext(p). כך מחברים את החוליות המקוריות, והשרשרת
+המקורית משתנה.</p></li>
+<li><p>לא שוכחים tail = tail.GetNext(). בלי השורה הזאת כל חוליה חדשה
+דורסת את הקודמת.</p></li>
+<li><p>מחזירים dummy.GetNext() ולא dummy.</p></li>
+<li><p>אם אף חוליה לא מתאימה, מוחזר null. לא צריך if מיוחד.</p></li>
+</ul>
+<p>את התבנית כדאי להעתיק לדף התבניות שלכם.</p>
+<h1 id="שרשרת-מקוצרת-שיעור-1-דף-עבודה">שרשרת מקוצרת, שיעור 1 – דף
+עבודה</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>אפשר להיעזר בדף ההסבר ובדף התבניות בכל התרגילים.</p>
+<h2 id="תרגילים-בכיתה">תרגילים בכיתה</h2>
+<h3 id="תרגיל-1">תרגיל 1 ▂</h3>
+<p>נתונה השרשרת first → 12 → 5 → 30 → 10 → null. השלימו את הטבלה.</p>
+<pre class="csharp"><code>1  Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+2  Node&lt;int&gt; tail = dummy;
+3  Node&lt;int&gt; p = first;
+4  while (p != null)
+5  {
+6      if (p.GetValue() &gt; 10)
+7      {
+8          tail.SetNext(new Node&lt;int&gt;(p.GetValue() - 10));
+9          tail = tail.GetNext();
+10     }
+11     p = p.GetNext();
+12 }
+13 Console.WriteLine(dummy.GetNext());</code></pre>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 32%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הערך של p</th>
+<th>נוספה חוליה?</th>
+<th>השרשרת שאחרי הדמה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>12</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>יודפס: ____________</p>
+<p>מה הקוד עושה, במשפט אחד:
+____________________________________________</p>
+<h3 id="תרגיל-2">תרגיל 2 ▂▄</h3>
+<p>הפעולה צריכה להחזיר העתק של השרשרת.</p>
+<pre class="csharp"><code>1  public static Node&lt;int&gt; Copy(Node&lt;int&gt; first)
+2  {
+3      Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+4      Node&lt;int&gt; tail = dummy;
+5      Node&lt;int&gt; p = first;
+6      while (p != null)
+7      {
+8          tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+9          p = p.GetNext();
+10     }
+11     return dummy.GetNext();
+12 }</code></pre>
+<p>מה יודפס עבור first → 3 → 8 → 5 → null? ____________</p>
+<p>מה היה צריך להיות מודפס? ____________</p>
+<p>התיקון: אחרי שורה ____ מוסיפים ______________________</p>
+<h3 id="תרגיל-3">תרגיל 3 ▂▄</h3>
+<p><strong>א.</strong> כתבו פעולה Node&lt;int&gt;
+InRange(Node&lt;int&gt; first, int low, int high) שמחזירה שרשרת
+<strong>חדשה</strong> עם הערכים שבין low ל־high, כולל שניהם, בסדר
+המקורי. השרשרת המקורית לא משתנה.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 60%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>השרשרת</th>
+<th>low</th>
+<th>high</th>
+<th>יודפס</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>first → 2 → 8 → 11 → 5 → 3 → null</td>
+<td>3</td>
+<td>8</td>
+<td>8,5,3,</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב.</strong> מהי סיבוכיות זמן הריצה? נמקו.</p>
+<p><strong>ג.</strong> כתבו שרשרת של 5 חוליות שעבורה InRange(first, 3,
+8) מחזירה בדיוק שתי חוליות: ______________________</p>
+<h3 id="אתגר">אתגר ▂▄▆</h3>
+<p>כתבו פעולה Node&lt;int&gt; Repeat(Node&lt;int&gt; first) שמחזירה
+שרשרת חדשה, שבה כל ערך v מופיע v פעמים ברצף. הניחו שכל הערכים גדולים
+מ־0.</p>
+<p>עבור first → 2 → 1 → 3 → null יודפס 2,2,1,3,3,3,.</p>
+<p>שימו לב לסיבוכיות: האם היא תלויה רק במספר החוליות?</p>
+<h2 id="כרטיס-יציאה">כרטיס יציאה</h2>
+<p>שאלה 1. פעולה מעתיקה את first → 6 → 2 → null, אבל בסוף כתוב return
+dummy;. הערך של הדמה הוא 0. מה יודפס? ____________</p>
+<p>שאלה 2. תלמיד כתב tail.SetNext(p); במקום ליצור חוליה חדשה. מה עלול
+לקרות לשרשרת המקורית? ______________________</p>
+<h2 id="תרגול-נוסף">תרגול נוסף</h2>
+<h3 id="תרגיל-4">תרגיל 4 ▂</h3>
+<p>הפעולה מחזירה שרשרת חדשה, שבה כל ערך מוכפל ב־2. השלימו את שלוש השורות
+החסרות.</p>
+<pre class="csharp"><code>1  public static Node&lt;int&gt; Doubled(Node&lt;int&gt; first)
+2  {
+3      Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+4      Node&lt;int&gt; tail = ____________;
+5      Node&lt;int&gt; p = first;
+6      while (p != null)
+7      {
+8          tail.SetNext(new Node&lt;int&gt;(____________));
+9          tail = tail.GetNext();
+10         p = p.GetNext();
+11     }
+12     return ____________;
+13 }</code></pre>
+<h3 id="תרגיל-5">תרגיל 5 ▂▄</h3>
+<p>נתונה המחלקה Student עם הפעולות GetName() ו־GetGrade().</p>
+<p><strong>א.</strong> כתבו פעולה Node&lt;string&gt;
+HighNames(Node&lt;Student&gt; first) שמחזירה שרשרת חדשה עם השמות של
+התלמידים שהציון שלהם 80 ומעלה.</p>
+<p><strong>ב.</strong> מה הטיפוס של הדמה? ____________ מה הטיפוס של p?
+____________</p>
+<h3 id="תרגיל-6">תרגיל 6 ▂▄</h3>
+<p>כתבו פעולה Node&lt;int&gt; Squeeze(Node&lt;int&gt; first) שמחזירה
+שרשרת חדשה, שבה כל רצף של ערכים שווים הופך לחוליה אחת.</p>
+<table>
+<colgroup>
+<col style="width: 77%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>השרשרת</th>
+<th>יודפס</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>first → 4 → 4 → 2 → 2 → 2 → 4 → null</td>
+<td>4,2,4,</td>
+</tr>
+<tr class="even">
+<td>first → 0 → 0 → 5 → null</td>
+<td>0,5,</td>
+</tr>
+</tbody>
+</table>
+<p>רמז: השוו את הערך של p לערך של tail. מה קורה בחוליה הראשונה, אם הערך
+שלה הוא 0?</p>
+<h3 id="תרגיל-7">תרגיל 7 ▂▄</h3>
+<p>כתבו פעולה Node&lt;int&gt; Digits(int num) שמקבלת מספר שלם שאינו
+שלילי, ומחזירה שרשרת של הספרות שלו לפי הסדר שבו הן כתובות. עבור 4071
+יודפס 4,0,7,1,, ועבור 0 יודפס 0,.</p>
+<p>רמז: באיזה סדר מקבלים את הספרות עם % 10? לאן כדאי להוסיף?</p>
+<h1 id="שרשרת-מקוצרת-שיעור-1-שיעורי-בית">שרשרת מקוצרת, שיעור 1 – שיעורי
+בית</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>אפשר להיעזר בדף ההסבר מהשיעור.</p>
+<h2 id="שאלה-1">שאלה 1 ▂▄</h2>
+<pre class="csharp"><code>1  public static Node&lt;int&gt; What(Node&lt;int&gt; first)
+2  {
+3      Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+4      Node&lt;int&gt; tail = dummy;
+5      Node&lt;int&gt; p = first;
+6      while (p.HasNext())
+7      {
+8          if (p.GetValue() &lt; p.GetNext().GetValue())
+9          {
+10             tail.SetNext(new Node&lt;int&gt;(p.GetNext().GetValue()));
+11             tail = tail.GetNext();
+12         }
+13         p = p.GetNext();
+14     }
+15     return dummy.GetNext();
+16 }</code></pre>
+<p><strong>א.</strong> השלימו את הטבלה עבור first → 3 → 8 → 5 → 9 →
+null.</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 19%" />
+<col style="width: 25%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הערך של p</th>
+<th>הערך הבא</th>
+<th>נוספה חוליה?</th>
+<th>השרשרת שאחרי הדמה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב.</strong> מה הפעולה מחזירה, באופן כללי?
+____________________________________________</p>
+<p><strong>ג.</strong> כתבו שרשרת של 4 חוליות שעבורה מוחזרת שרשרת ריקה:
+______________________</p>
+<p><strong>ד.</strong> מהו המספר הגדול ביותר של חוליות שיכול לחזור עבור
+שרשרת של 4 חוליות? ________</p>
+<h2 id="שאלה-2">שאלה 2 ▂▄</h2>
+<p><strong>א.</strong> כתבו פעולה Node&lt;int&gt; Bonus(Node&lt;int&gt;
+first) שמקבלת שרשרת ציונים, ומחזירה שרשרת חדשה שבה כל ציון גדל ב־5, אבל
+לא עולה על 100.</p>
+<table>
+<colgroup>
+<col style="width: 70%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>השרשרת</th>
+<th>יודפס</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>first → 70 → 98 → 55 → null</td>
+<td>75,100,60,</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב.</strong> מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h2 id="שאלה-3">שאלה 3 ▂</h2>
+<p>חזרה על שיעור המחיקה. הקוד צריך למחוק את כל החוליות עם הערך 3. בראש
+השרשרת אין 3.</p>
+<pre class="csharp"><code>1  Node&lt;int&gt; prev = first;
+2  while (prev != null &amp;&amp; prev.HasNext())
+3  {
+4      if (prev.GetNext().GetValue() == 3)
+5          prev.SetNext(prev.GetNext().GetNext());
+6      prev = prev.GetNext();
+7  }</code></pre>
+<p><strong>א.</strong> איך תיראה השרשרת first → 5 → 3 → 3 → 7 → null
+אחרי הקוד? ______________________</p>
+<p><strong>ב.</strong> תקנו את הקוד. מה מוסיפים, ולפני איזו שורה?
+______________________</p>
+<h1 id="שרשרת-מקוצרת-שיעור-2-הסבר">שרשרת מקוצרת, שיעור 2 – הסבר</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>בשאלות בגרות השרשרת נמצאת בדרך כלל <strong>בתוך מחלקה</strong>, ובכל
+חוליה יש <strong>עצם</strong>. כאן לקבוצת כדורגל (Team) יש שרשרת של
+שחקנים (Player).</p>
+<pre class="csharp"><code>1  public class Team
+2  {
+3      private Node&lt;Player&gt; players;
+4
+5      public Team()
+6      {
+7          players = null;
+8      }
+9      public void Add(Player x)
+10     {
+11         players = new Node&lt;Player&gt;(x, players);
+12     }
+13 }</code></pre>
+<p>לכל Player יש שם ומספר שערים, עם הפעולות GetName() ו־GetGoals().</p>
+<h2 id="מה-יש-בחוליה">מה יש בחוליה?</h2>
+<pre class="csharp"><code>players → Dan(7) → Noa(9) → Gal(3) → Omer(5) → null</code></pre>
+<table>
+<colgroup>
+<col style="width: 54%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ביטוי, כש־p על החוליה של Noa</th>
+<th>מה מקבלים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>p</td>
+<td>חוליה</td>
+</tr>
+<tr class="even">
+<td>p.GetValue()</td>
+<td>שחקן, עצם מטיפוס Player</td>
+</tr>
+<tr class="odd">
+<td>p.GetValue().GetGoals()</td>
+<td>המספר 9</td>
+</tr>
+</tbody>
+</table>
+<h2 id="מעבר-בלי-לשנות-את-הקבוצה">מעבר בלי לשנות את הקבוצה</h2>
+<pre class="csharp"><code>1  public int CountAbove(int g)
+2  {
+3      int count = 0;
+4      Node&lt;Player&gt; p = players;
+5      while (p != null)
+6      {
+7          if (p.GetValue().GetGoals() &gt; g)
+8              count++;
+9          p = p.GetNext();
+10     }
+11     return count;
+12 }</code></pre>
+<p>מקדמים את p, ולא את players. התכונה players שייכת לעצם. אם מקדמים
+אותה, הקבוצה נשארת ריקה.</p>
+<h2 id="מחיקה-לפי-שם">מחיקה לפי שם</h2>
+<pre class="csharp"><code>1  public bool Remove(string name)
+2  {
+3      if (players == null)
+4          return false;
+5      if (players.GetValue().GetName() == name)
+6      {
+7          players = players.GetNext();
+8          return true;
+9      }
+10     Node&lt;Player&gt; prev = players;
+11     while (prev.HasNext())
+12     {
+13         if (prev.GetNext().GetValue().GetName() == name)
+14         {
+15             prev.SetNext(prev.GetNext().GetNext());
+16             return true;
+17         }
+18         prev = prev.GetNext();
+19     }
+20     return false;
+21 }</code></pre>
+<p>כאן מותר לשנות את players (שורה 7), כי זו המטרה: למחוק את השחקן
+הראשון.</p>
+<h2 id="סעיף-ב-שמשתמש-בסעיף-א-1">סעיף ב' שמשתמש בסעיף א'</h2>
+<p>הפעולה Best מחזירה את השחקן עם הכי הרבה שערים. RemoveBest מוציאה אותו
+מהקבוצה ומחזירה אותו:</p>
+<pre class="csharp"><code>1  public Player RemoveBest()
+2  {
+3      Player best = Best();
+4      if (best != null)
+5          Remove(best.GetName());
+6      return best;
+7  }</code></pre>
+<p>קוראים לפעולות קיימות, ולא מעתיקים את הקוד שלהן. הסיבוכיות היא O(n),
+כי שתי הפעולות באות זו אחר זו: O(n) ועוד O(n).</p>
+<h2 id="שימו-לב-1">שימו לב</h2>
+<ul>
+<li><p>p.GetGoals() לא מתקמפל. קודם מוציאים את העצם:
+p.GetValue().GetGoals().</p></li>
+<li><p>הפעולה Add היא void, כי היא משנה את התכונה של העצם. פעולה סטטית
+שמשנה את הראש חייבת להחזיר אותו.</p></li>
+<li><p>לפני players.GetValue() בודקים ש־players אינו null.</p></li>
+<li><p>כשמחפשים את הגדול ביותר, שומרים את <strong>השחקן</strong> ולא רק
+את המספר.</p></li>
+</ul>
+<h1 id="שרשרת-מקוצרת-שיעור-2-דף-עבודה">שרשרת מקוצרת, שיעור 2 – דף
+עבודה</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>אפשר להיעזר בדף ההסבר ובדף התבניות בכל התרגילים.</p>
+<p>בכל התרגילים נתונה המחלקה Product (מוצר) עם הפעולות GetName()
+ו־GetPrice(). ההדפסה של מוצר היא השם שלו. נתונה גם המחלקה Cart (עגלת
+קניות):</p>
+<pre class="csharp"><code>1  public class Cart
+2  {
+3      private Node&lt;Product&gt; items;
+4
+5      public Cart()
+6      {
+7          items = null;
+8      }
+9      public void Add(Product x)
+10     {
+11         items = new Node&lt;Product&gt;(x, items);
+12     }
+13     public override string ToString()
+14     {
+15         if (items == null)
+16             return &quot;empty&quot;;
+17         return items.ToString();
+18     }
+19 }</code></pre>
+<h2 id="תרגילים-בכיתה-1">תרגילים בכיתה</h2>
+<h3 id="תרגיל-1-1">תרגיל 1 ▂</h3>
+<pre class="csharp"><code>1  Cart c = new Cart();
+2  c.Add(new Product(&quot;Milk&quot;, 7));
+3  c.Add(new Product(&quot;Bread&quot;, 12));
+4  c.Add(new Product(&quot;Rice&quot;, 9));
+5  Console.WriteLine(c);</code></pre>
+<p>ציירו את השרשרת items אחרי כל שורה.</p>
+<table>
+<colgroup>
+<col style="width: 71%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>אחרי שורה</th>
+<th>items</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>יודפס: ______________________</p>
+<h3 id="תרגיל-2-1">תרגיל 2 ▂▄</h3>
+<p>תלמיד כתב במחלקה Cart פעולה שמחזירה את סכום המחירים:</p>
+<pre class="csharp"><code>1  public int Total()
+2  {
+3      int sum = 0;
+4      while (items != null)
+5      {
+6          sum = sum + items.GetValue().GetPrice();
+7          items = items.GetNext();
+8      }
+9      return sum;
+10 }</code></pre>
+<p>קוראים לפעולה פעמיים על העגלה מתרגיל 1. מה מוחזר בכל פעם? ________ ,
+________</p>
+<p>מה יש בעגלה אחרי הקריאות? ____________</p>
+<p>תקנו את הפעולה:</p>
+<h3 id="תרגיל-3-1">תרגיל 3 ▂▄</h3>
+<p><strong>א.</strong> כתבו במחלקה Cart פעולה int PriceOf(string name)
+שמחזירה את המחיר של המוצר ששמו name. אם הוא לא בעגלה, מוחזר ‎-1.</p>
+<p><strong>ב.</strong> כתבו במחלקה Cart פעולה int
+TotalOf(Node&lt;string&gt; names) שמקבלת שרשרת של שמות, ומחזירה את סכום
+המחירים של המוצרים האלה. שם שלא נמצא בעגלה לא נספר. <strong>חובה להשתמש
+בפעולה מסעיף א'.</strong></p>
+<p>עבור העגלה מתרגיל 1:</p>
+<table>
+<colgroup>
+<col style="width: 78%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PriceOf("Bread")</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>PriceOf("Cola")</td>
+<td>‎-1</td>
+</tr>
+<tr class="odd">
+<td>TotalOf עם names → Milk → Cola → Rice → null</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ג.</strong> מהי סיבוכיות זמן הריצה של כל פעולה? נמקו. הגדירו
+מהו n ומהו m.</p>
+<h3 id="אתגר-1">אתגר ▂▄▆</h3>
+<p>המוצרים בעגלה ממוינים לפי מחיר, מהזול ליקר. כתבו פעולה void
+AddSorted(Product x) שמכניסה את x כך שהעגלה תישאר ממוינת. מוצר חדש נכנס
+אחרי מוצרים באותו מחיר.</p>
+<p>מעגלה ריקה, אחרי הוספה של Bread(12), Milk(7), Oil(20), Rice(9),
+Egg(12), בסדר הזה, יודפס Milk,Rice,Bread,Egg,Oil,.</p>
+<h2 id="כרטיס-יציאה-1">כרטיס יציאה</h2>
+<p>שאלה 1. במחלקה Cart יש פעולה שסופרת מוצרים. איזו שורה תרוקן את
+העגלה?</p>
+<pre class="csharp"><code>1  p = p.GetNext();
+2  items = items.GetNext();</code></pre>
+<p>שורה ____, כי ______________________</p>
+<p>שאלה 2. p עומד על חוליה בעגלה. כתבו ביטוי שמחזיר את המחיר של המוצר:
+______________________</p>
+<h2 id="תרגול-נוסף-1">תרגול נוסף</h2>
+<h3 id="תרגיל-4-1">תרגיל 4 ▂</h3>
+<p>העגלה היא items → Rice(9) → Bread(12) → Milk(7) → null. השלימו את
+הטבלה.</p>
+<table>
+<colgroup>
+<col style="width: 84%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ביטוי</th>
+<th>ערך</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>items.GetValue().GetName()</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>items.GetNext().GetValue().GetPrice()</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>items.GetNext().GetNext().HasNext()</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>items.GetNext().GetNext().GetNext() == null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-5-1">תרגיל 5 ▂▄</h3>
+<p>כתבו במחלקה Cart פעולה Product MostExpensive() שמחזירה את המוצר היקר
+ביותר. אם העגלה ריקה, מוחזר null.</p>
+<h3 id="תרגיל-6-1">תרגיל 6 ▂▄▆</h3>
+<p><strong>א.</strong> כתבו במחלקה Cart פעולה int RemoveAbove(int max)
+שמוחקת את כל המוצרים שהמחיר שלהם גדול מ־max, ומחזירה כמה נמחקו.</p>
+<p><strong>ב.</strong> כתבו עגלה של 4 מוצרים שעבורה RemoveAbove(10)
+מחזירה 3, והמוצר שנשאר לא היה הראשון בשרשרת: ______________________</p>
+<h3 id="תרגיל-7-1">תרגיל 7 ▂▄</h3>
+<p>כתבו במחלקה Cart פעולה Node&lt;string&gt; NamesUpTo(int max) שמחזירה
+שרשרת <strong>חדשה</strong> עם השמות של המוצרים שמחירם max או פחות.
+העגלה לא משתנה.</p>
+<h1 id="שרשרת-מקוצרת-שיעור-2-שיעורי-בית">שרשרת מקוצרת, שיעור 2 – שיעורי
+בית</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>אפשר להיעזר בדף ההסבר מהשיעור.</p>
+<p>נתונה המחלקה Song (שיר) עם הפעולות GetTitle() ו־GetSeconds(). למחלקה
+Playlist יש תכונה אחת:</p>
+<pre class="csharp"><code>1  private Node&lt;Song&gt; songs;</code></pre>
+<h2 id="שאלה-1-1">שאלה 1 ▂▄</h2>
+<p>הפעולה הבאה נמצאת במחלקה Playlist:</p>
+<pre class="csharp"><code>1  public int What()
+2  {
+3      int x = 0;
+4      Node&lt;Song&gt; p = songs;
+5      while (p != null &amp;&amp; p.HasNext())
+6      {
+7          if (p.GetValue().GetSeconds() &lt; p.GetNext().GetValue().GetSeconds())
+8              x++;
+9          p = p.GetNext();
+10     }
+11     return x;
+12 }</code></pre>
+<p><strong>א.</strong> השלימו את הטבלה עבור songs → A(200) → B(240) →
+C(180) → D(210) → null.</p>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 42%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>השיר ב־p</th>
+<th>השיר הבא</th>
+<th>x</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב.</strong> מה הפעולה מחזירה, באופן כללי?
+____________________________________________</p>
+<p><strong>ג.</strong> מהו הערך הגדול ביותר שיכול לחזור עבור 4 שירים?
+________ כתבו אורכים של 4 שירים שעבורם הוא יוחזר:
+______________________</p>
+<h2 id="שאלה-2-1">שאלה 2 ▂▄</h2>
+<p><strong>א.</strong> כתבו במחלקה Playlist פעולה int CountLonger(string
+title) שמחזירה כמה שירים ארוכים יותר מהשיר ששמו title. אם אין שיר כזה,
+מוחזר ‎-1. הניחו שאין שני שירים באותו שם.</p>
+<p>עבור השירים משאלה 1:</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 16%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>מוחזר</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CountLonger("C")</td>
+<td>3</td>
+<td>השיר C הוא הקצר ביותר</td>
+</tr>
+<tr class="even">
+<td>CountLonger("B")</td>
+<td>0</td>
+<td>השיר B הוא הארוך ביותר</td>
+</tr>
+<tr class="odd">
+<td>CountLonger("X")</td>
+<td>‎-1</td>
+<td>אין שיר כזה</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב.</strong> מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h2 id="שאלה-3-1">שאלה 3 ▂</h2>
+<p>חזרה על שיעור 1. הפעולה Titles במחלקה Playlist מחזירה שרשרת חדשה של
+שמות השירים. השלימו את החסר.</p>
+<pre class="csharp"><code>1  public Node&lt;string&gt; Titles()
+2  {
+3      Node&lt;string&gt; dummy = new Node&lt;string&gt;(&quot;&quot;);
+4      Node&lt;string&gt; tail = dummy;
+5      Node&lt;Song&gt; p = ____________;
+6      while (p != null)
+7      {
+8          tail.SetNext(new Node&lt;string&gt;(____________));
+9          ____________;
+10         p = p.GetNext();
+11     }
+12     return ____________;
+13 }</code></pre>
+<h1 id="שרשרת-מקוצרת-שיעור-3-הסבר">שרשרת מקוצרת, שיעור 3 – הסבר</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>כשיש שתי שרשראות עובדים עם שני מצביעים: p על הראשונה ו־q על השנייה.
+השאלה החשובה היא <strong>מה קורה כשאחת נגמרת לפני השנייה</strong>.</p>
+<h2 id="מעבר-במקביל-האם-הן-זהות">מעבר במקביל: האם הן זהות?</h2>
+<pre class="csharp"><code>1  public static bool Equal(Node&lt;int&gt; a, Node&lt;int&gt; b)
+2  {
+3      Node&lt;int&gt; p = a;
+4      Node&lt;int&gt; q = b;
+5      while (p != null &amp;&amp; q != null)
+6      {
+7          if (p.GetValue() != q.GetValue())
+8              return false;
+9          p = p.GetNext();
+10         q = q.GetNext();
+11     }
+12     return p == null &amp;&amp; q == null;
+13 }</code></pre>
+<p>הלולאה נעצרת כשאחת השרשראות נגמרת. השרשראות זהות רק אם
+<strong>שתיהן</strong> נגמרו (שורה 12).</p>
+<h2 id="ערכים-משותפים">ערכים משותפים</h2>
+<p><strong>לא ממוין:</strong> לכל חוליה של a בודקים עם Contains אם הערך
+נמצא ב־b. הסיבוכיות היא O(n·m).</p>
+<p><strong>ממוין:</strong> מספיק מעבר אחד. משווים, ומקדמים את מי שהערך
+שלו קטן יותר:</p>
+<pre class="csharp"><code>1  while (p != null &amp;&amp; q != null)
+2  {
+3      if (p.GetValue() &lt; q.GetValue())
+4          p = p.GetNext();
+5      else if (p.GetValue() &gt; q.GetValue())
+6          q = q.GetNext();
+7      else
+8      {
+9          tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+10         tail = tail.GetNext();
+11         p = p.GetNext();
+12         q = q.GetNext();
+13     }
+14 }</code></pre>
+<p>הסיבוכיות היא O(n+m), כי בכל סיבוב לפחות אחד המצביעים מתקדם.</p>
+<h2 id="מיזוג-של-שתי-שרשראות-ממוינות">מיזוג של שתי שרשראות ממוינות</h2>
+<pre class="csharp"><code>1  while (p != null &amp;&amp; q != null)
+2  {
+3      if (p.GetValue() &lt;= q.GetValue())
+4      {
+5          tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+6          p = p.GetNext();
+7      }
+8      else
+9      {
+10         tail.SetNext(new Node&lt;int&gt;(q.GetValue()));
+11         q = q.GetNext();
+12     }
+13     tail = tail.GetNext();
+14 }
+15 while (p != null)
+16 {
+17     tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+18     tail = tail.GetNext();
+19     p = p.GetNext();
+20 }
+21 while (q != null)
+22 {
+23     tail.SetNext(new Node&lt;int&gt;(q.GetValue()));
+24     tail = tail.GetNext();
+25     q = q.GetNext();
+26 }</code></pre>
+<p>עבור a → 1 → 4 → 7 → null ו־b → 2 → 4 → 9 → null יודפס 1,2,4,4,7,9,.
+בלי שורות 15 עד 26 הערך 9 נשכח.</p>
+<h2 id="מה-בוחרים">מה בוחרים?</h2>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 30%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>השאלה</th>
+<th>הלולאה</th>
+<th>אחרי הלולאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>האם הן זהות?</td>
+<td>p != null &amp;&amp; q != null</td>
+<td>בודקים ששתיהן נגמרו</td>
+</tr>
+<tr class="even">
+<td>משותפים, ממוין</td>
+<td>p != null &amp;&amp; q != null</td>
+<td>לא נשאר מה לבדוק</td>
+</tr>
+<tr class="odd">
+<td>מיזוג</td>
+<td>p != null &amp;&amp; q != null</td>
+<td>מוסיפים את מה שנשאר</td>
+</tr>
+<tr class="even">
+<td>ערכים של a, לא ממוין</td>
+<td>p != null</td>
+<td>לא נשאר מה לבדוק</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שימו-לב-2">שימו לב</h2>
+<ul>
+<li><p>בנימוק סיבוכיות מגדירים שני גדלים: n הוא האורך של a, ו־m הוא
+האורך של b.</p></li>
+<li><p>שיטת המעבר האחד עובדת רק אם שתי השרשראות ממוינות. בודקים שזה כתוב
+בשאלה.</p></li>
+<li><p>יוצרים חוליות חדשות, כדי לא לשנות את a ואת b.</p></li>
+</ul>
+<h1 id="שרשרת-מקוצרת-שיעור-3-דף-עבודה">שרשרת מקוצרת, שיעור 3 – דף
+עבודה</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>אפשר להיעזר בדף ההסבר ובדף התבניות. אין לשנות את השרשראות שהפעולות
+מקבלות. פעולת עזר כמו Contains כותבים בתשובה.</p>
+<h2 id="תרגילים-בכיתה-2">תרגילים בכיתה</h2>
+<h3 id="תרגיל-1-2">תרגיל 1 ▂</h3>
+<p>עקבו אחרי מציאת הערכים המשותפים במעבר אחד, מדף ההסבר. השרשראות
+ממוינות:</p>
+<pre class="csharp"><code>a → 2 → 5 → 7 → 9 → null
+b → 5 → 6 → 9 → null</code></pre>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 23%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הערך של p</th>
+<th>הערך של q</th>
+<th>מי מתקדם?</th>
+<th>נוספה חוליה?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>יודפס: ____________</p>
+<h3 id="תרגיל-2-2">תרגיל 2 ▂▄</h3>
+<p>הפעולה צריכה להחזיר true אם שתי השרשראות זהות.</p>
+<pre class="csharp"><code>1  public static bool Equal(Node&lt;int&gt; a, Node&lt;int&gt; b)
+2  {
+3      Node&lt;int&gt; p = a;
+4      Node&lt;int&gt; q = b;
+5      while (p != null &amp;&amp; q != null)
+6      {
+7          if (p.GetValue() != q.GetValue())
+8              return false;
+9          p = p.GetNext();
+10         q = q.GetNext();
+11     }
+12     return true;
+13 }</code></pre>
+<p>מה מוחזר עבור a → 1 → 4 → 7 → null ו־b → 1 → 4 → null?
+____________</p>
+<p>מה היה צריך לחזור? ____________</p>
+<p>התיקון, בשורה ____: ______________________</p>
+<h3 id="תרגיל-3-2">תרגיל 3 ▂▄</h3>
+<p><strong>א.</strong> כתבו פעולה Node&lt;int&gt;
+OnlyInA(Node&lt;int&gt; a, Node&lt;int&gt; b) שמחזירה שרשרת
+<strong>חדשה</strong> עם הערכים של a שלא נמצאים ב־b, בסדר המקורי.
+השרשראות לא ממוינות.</p>
+<table>
+<colgroup>
+<col style="width: 43%" />
+<col style="width: 35%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>a</th>
+<th>b</th>
+<th>יודפס</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>a → 5 → 3 → 8 → null</td>
+<td>b → 3 → 9 → null</td>
+<td>5,8,</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב.</strong> מהי סיבוכיות זמן הריצה? נמקו, והגדירו את n ואת
+m.</p>
+<p><strong>ג.</strong> כתבו שתי שרשראות, 3 חוליות בכל אחת, שעבורן מוחזרת
+חוליה אחת בלבד.</p>
+<p>a: ______________________   b: ______________________</p>
+<h3 id="אתגר-2">אתגר ▂▄▆</h3>
+<p>עכשיו שתי השרשראות ממוינות בסדר עולה ממש. כתבו את OnlyInA בסיבוכיות
+O(n+m), במעבר אחד.</p>
+<p>עבור a → 1 → 4 → 6 → 9 → null ו־b → 2 → 4 → 9 → null יודפס 1,6,.</p>
+<h2 id="כרטיס-יציאה-2">כרטיס יציאה</h2>
+<p>שאלה 1. תלמיד כתב מיזוג, ושכח את שתי הלולאות שאחרי הלולאה הראשית. מה
+יוחזר עבור a → 1 → 6 → null ו־b → 2 → 3 → null? ____________</p>
+<p>שאלה 2. שתי השרשראות ממוינות, ומחפשים ערכים משותפים. p על 4 ו־q על 9.
+את מי מקדמים, ולמה? ______________________</p>
+<h2 id="תרגול-נוסף-2">תרגול נוסף</h2>
+<h3 id="תרגיל-4-2">תרגיל 4 ▂</h3>
+<p>השלימו True או False.</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 36%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>p</th>
+<th>q</th>
+<th>p != null &amp;&amp; q != null</th>
+<th>p != null || q != null</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>חוליה</td>
+<td>חוליה</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>חוליה</td>
+<td>null</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>null</td>
+<td>null</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>איזה תנאי ממשיך עד ששתי השרשראות נגמרות? ____________</p>
+<h3 id="תרגיל-5-2">תרגיל 5 ▂▄</h3>
+<p>כתבו פעולה Node&lt;int&gt; Sum(Node&lt;int&gt; a, Node&lt;int&gt; b)
+שמחזירה שרשרת חדשה של סכומים: הראשון עם הראשון, השני עם השני וכן הלאה.
+אם שרשרת אחת קצרה יותר, מה שחסר בה נחשב 0.</p>
+<p>עבור a → 1 → 2 → 3 → null ו־b → 10 → 20 → null יודפס 11,22,3,.</p>
+<h3 id="תרגיל-6-2">תרגיל 6 ▂▄</h3>
+<p>כתבו פעולה bool InOrder(Node&lt;int&gt; a, Node&lt;int&gt; b) שמחזירה
+true אם כל הערכים של a מופיעים ב־b באותו סדר, לאו דווקא צמודים. כתבו
+במעבר אחד.</p>
+<p>עבור b → 4 → 7 → 2 → 1 → 9 → null:</p>
+<table>
+<colgroup>
+<col style="width: 66%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>a</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>a → 4 → 2 → 9 → null</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<td>a → 2 → 4 → null</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-7-2">תרגיל 7 ▂▄</h3>
+<p>שלוש שרשראות ממוינות בסדר עולה ממש. כתבו פעולה int
+CountCommon3(Node&lt;int&gt; a, Node&lt;int&gt; b, Node&lt;int&gt; c)
+שמחזירה כמה ערכים מופיעים בשלושתן. <strong>חובה להשתמש</strong> בפעולה
+CommonSorted(a, b), שמחזירה שרשרת חדשה של הערכים המשותפים לשתי שרשראות
+ממוינות.</p>
+<p>עבור השרשראות האלה מוחזר 2:</p>
+<pre class="csharp"><code>a → 1 → 3 → 5 → 8 → 9 → null
+b → 2 → 3 → 8 → 10 → null
+c → 3 → 4 → 8 → null</code></pre>
+<h1 id="שרשרת-מקוצרת-שיעור-3-שיעורי-בית">שרשרת מקוצרת, שיעור 3 – שיעורי
+בית</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>אפשר להיעזר בדף ההסבר מהשיעור.</p>
+<h2 id="שאלה-1-2">שאלה 1 ▂▄</h2>
+<pre class="csharp"><code>1  public static int What(Node&lt;int&gt; a, Node&lt;int&gt; b)
+2  {
+3      int x = 0;
+4      Node&lt;int&gt; p = a;
+5      Node&lt;int&gt; q = b;
+6      while (p != null &amp;&amp; q != null)
+7      {
+8          if (p.GetValue() &gt; q.GetValue())
+9              x++;
+10         p = p.GetNext();
+11         q = q.GetNext();
+12     }
+13     return x;
+14 }</code></pre>
+<p><strong>א.</strong> השלימו את הטבלה עבור השרשראות האלה. שורות מיותרות
+השאירו ריקות.</p>
+<pre class="csharp"><code>a → 4 → 9 → 2 → 6 → null
+b → 3 → 9 → 1 → null</code></pre>
+<table>
+<colgroup>
+<col style="width: 41%" />
+<col style="width: 41%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הערך של p</th>
+<th>הערך של q</th>
+<th>x</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב.</strong> מה הפעולה מחזירה, באופן כללי?
+____________________________________________</p>
+<p><strong>ג.</strong> ב־a יש 5 חוליות וב־b יש 3. מהו הערך הגדול ביותר
+שיכול לחזור? ________</p>
+<h2 id="שאלה-2-2">שאלה 2 ▂▄▆</h2>
+<p>שתי השרשראות ממוינות בסדר עולה ממש.</p>
+<p><strong>א.</strong> כתבו פעולה Node&lt;int&gt; Union(Node&lt;int&gt;
+a, Node&lt;int&gt; b) שמחזירה שרשרת חדשה וממוינת עם כל הערכים, וכל ערך
+מופיע <strong>פעם אחת</strong>. התחילו מהמיזוג שבדף ההסבר, ושנו רק את מה
+שצריך.</p>
+<table>
+<colgroup>
+<col style="width: 39%" />
+<col style="width: 39%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>a</th>
+<th>b</th>
+<th>יודפס</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>a → 1 → 4 → 7 → null</td>
+<td>b → 2 → 4 → 9 → null</td>
+<td>1,2,4,7,9,</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב.</strong> מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h2 id="שאלה-3-2">שאלה 3 ▂</h2>
+<p>חזרה: למה פעולה סטטית שמשנה את הראש חייבת להחזיר אותו?</p>
+<pre class="csharp"><code>1  public static void RemoveFirst(Node&lt;int&gt; first)
+2  {
+3      first = first.GetNext();
+4  }</code></pre>
+<p>ובתוך Main:</p>
+<pre class="csharp"><code>1  Node&lt;int&gt; chain = new Node&lt;int&gt;(5, new Node&lt;int&gt;(3));
+2  RemoveFirst(chain);
+3  Console.WriteLine(chain);</code></pre>
+<p><strong>א.</strong> מה יודפס? ____________</p>
+<p><strong>ב.</strong> תקנו את הפעולה ואת שורת הקריאה.</p>
+<h1 id="שרשרת-מקוצרת-שיעור-4-הסבר">שרשרת מקוצרת, שיעור 4 – הסבר</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>בשאלת בגרות סעיף א' מטפל בחוליה אחת, וסעיף ב' מפעיל אותו <strong>מכל
+חוליה</strong>. זה עובד, כי כל חוליה היא התחלה של שרשרת.</p>
+<h2 id="סעיף-א-מחוליה-אחת">סעיף א': מחוליה אחת</h2>
+<p>הפעולה מחזירה כמה ערכים שווים ברצף מתחילים בחוליה p:</p>
+<pre class="csharp"><code>1  public static int Run(Node&lt;int&gt; p)
+2  {
+3      int x = p.GetValue();
+4      int count = 0;
+5      while (p != null &amp;&amp; p.GetValue() == x)
+6      {
+7          count++;
+8          p = p.GetNext();
+9      }
+10     return count;
+11 }</code></pre>
+<p>בשורה 5 קודם בודקים p != null, ורק אחר כך את הערך. בסדר הפוך התוכנית
+קורסת בסוף השרשרת.</p>
+<h2 id="סעיף-ב-מכל-חוליה">סעיף ב': מכל חוליה</h2>
+<pre class="csharp"><code>1  public static int LongestRun(Node&lt;int&gt; first)
+2  {
+3      int max = 0;
+4      Node&lt;int&gt; p = first;
+5      while (p != null)
+6      {
+7          int r = Run(p);
+8          if (r &gt; max)
+9              max = r;
+10         p = p.GetNext();
+11     }
+12     return max;
+13 }</code></pre>
+<p>עבור first → 2 → 2 → 4 → 4 → 4 → 7 → null מוחזר 3.</p>
+<h2 id="מעקב-אחרי-רקורסיה">מעקב אחרי רקורסיה</h2>
+<pre class="csharp"><code>1  public static int Secret(Node&lt;int&gt; p)
+2  {
+3      if (p == null)
+4          return 0;
+5      if (p.GetValue() == Run(p))
+6          return 1 + Secret(p.GetNext());
+7      return Secret(p.GetNext());
+8  }</code></pre>
+<p>עבור first → 3 → 3 → 3 → 1 → 2 → null. ממלאים שלוש עמודות מלמעלה
+למטה, ואת העמודה האחרונה <strong>מלמטה למעלה</strong>:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 16%" />
+<col style="width: 26%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הערך של p</th>
+<th>Run(p)</th>
+<th>שווים?</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>3</td>
+<td>כן</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>2</td>
+<td>לא</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>1</td>
+<td>לא</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>כן</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>1</td>
+<td>לא</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>null</td>
+<td></td>
+<td></td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>מה הפעולה עושה?</strong> מחזירה את מספר החוליות שהערך שלהן
+שווה לאורך הרצף שמתחיל בהן. זו תשובה כללית, ולא תיאור של הדוגמה.</p>
+<h2 id="נימוק-סיבוכיות-בארבעה-חלקים">נימוק סיבוכיות בארבעה חלקים</h2>
+<p>דוגמה, עבור LongestRun:</p>
+<ol type="1">
+<li><p><strong>התשובה:</strong> O(n²).</p></li>
+<li><p><strong>מהו n:</strong> מספר החוליות בשרשרת.</p></li>
+<li><p><strong>הנימוק:</strong> לכל אחת מ־n החוליות נקראת Run,
+שסיבוכיותה O(n).</p></li>
+<li><p><strong>הסיכום:</strong> n כפול O(n) הם O(n²).</p></li>
+</ol>
+<p>גם Secret היא O(n²): יש n קריאות רקורסיביות, ובכל אחת קריאה אחת
+ל־Run.</p>
+<h2 id="רשימת-בדיקה-לפני-שמגישים">רשימת בדיקה לפני שמגישים</h2>
+<ul>
+<li><p>קיימתי כל "חובה" וכל "אין"?</p></li>
+<li><p>השתמשתי בפעולה מסעיף א', ולא העתקתי אותה?</p></li>
+<li><p>כל פעולת עזר כתובה במלואה?</p></li>
+<li><p>בדקתי שרשרת ריקה וחוליה אחת?</p></li>
+<li><p>בכל "נמקו" כתבתי מהו n?</p></li>
+</ul>
+<h1 id="שרשרת-מקוצרת-שיעור-4-דף-עבודה">שרשרת מקוצרת, שיעור 4 – דף
+עבודה</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>אפשר להיעזר בדף ההסבר ובדף התבניות בכל התרגילים.</p>
+<h2 id="תרגילים-בכיתה-3">תרגילים בכיתה</h2>
+<h3 id="תרגיל-1-3">תרגיל 1 ▂</h3>
+<pre class="csharp"><code>1  public static int Mystery(Node&lt;int&gt; p)
+2  {
+3      if (p == null || !p.HasNext())
+4          return 0;
+5      if (p.GetValue() + p.GetNext().GetValue() == 10)
+6          return 1 + Mystery(p.GetNext());
+7      return Mystery(p.GetNext());
+8  }</code></pre>
+<p><strong>א.</strong> השלימו את הטבלה עבור first → 4 → 6 → 4 → 1 → 9 →
+null.</p>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 27%" />
+<col style="width: 26%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הערך של p</th>
+<th>הערך הבא</th>
+<th>הסכום 10?</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4</td>
+<td>6</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>אין</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב.</strong> מה הפעולה מחזירה, באופן כללי?
+____________________________________________</p>
+<p><strong>ג.</strong> מהו הערך הגדול ביותר שיכול לחזור עבור 5 חוליות?
+________ כתבו שרשרת כזאת: ______________________</p>
+<h3 id="תרגיל-2-3">תרגיל 2 ▂▄</h3>
+<p>הפעולה צריכה להחזיר כמה ערכים בשרשרת גדולים מ־5.</p>
+<pre class="csharp"><code>1  public static int CountBig(Node&lt;int&gt; p)
+2  {
+3      if (p == null)
+4          return 0;
+5      int c = 0;
+6      if (p.GetValue() &gt; 5)
+7          c++;
+8      CountBig(p.GetNext());
+9      return c;
+10 }</code></pre>
+<p>מה מוחזר עבור first → 8 → 9 → 2 → null? ________ מה היה צריך לחזור?
+________</p>
+<p>התיקון, בשורה ____: ______________________</p>
+<h3 id="תרגיל-3-שאלת-בגרות-25-נק">תרגיל 3 – שאלת בגרות (25 נק') ▂▄▆</h3>
+<p>בשאלה זו אין להשתמש במערך, ואין לשנות את השרשרת. בכל חוליה יש
+טמפרטורה של יום אחד, לפי סדר הימים:</p>
+<pre class="csharp"><code>first → 12 → 15 → 19 → 14 → 16 → 10 → null</code></pre>
+<p><strong>א.</strong> (8 נק') כתבו פעולה int UpFrom(Node&lt;int&gt; p)
+שמקבלת חוליה (לא null), ומחזירה את אורך רצף ההתחממות שמתחיל בה: כמה
+חוליות ברצף, כולל p, שבהן כל טמפרטורה גבוהה מקודמתה.</p>
+<table>
+<colgroup>
+<col style="width: 53%" />
+<col style="width: 23%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה בדוגמה</th>
+<th>מוחזר</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UpFrom(first)</td>
+<td>3</td>
+<td>12, 15, 19</td>
+</tr>
+<tr class="even">
+<td>UpFrom(first.GetNext())</td>
+<td>2</td>
+<td>15, 19</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב.</strong> (8 נק') כתבו פעולה int LongestUp(Node&lt;int&gt;
+first) שמחזירה את אורך רצף ההתחממות הארוך ביותר בשרשרת. אם השרשרת ריקה,
+מוחזר 0. <strong>חובה להשתמש בפעולה מסעיף א'.</strong> בדוגמה מוחזר
+3.</p>
+<p><strong>ג.</strong> (5 נק') מהי סיבוכיות זמן הריצה של כל אחת
+מהפעולות? נמקו.</p>
+<p><strong>ד.</strong> (4 נק') נתונה שרשרת של 6 חוליות. מהו הערך הקטן
+ביותר ומהו הערך הגדול ביותר ש־LongestUp יכולה להחזיר? כתבו שרשרת לכל
+מקרה.</p>
+<h3 id="אתגר-3">אתגר ▂▄▆</h3>
+<p>כתבו את LongestUp בסיבוכיות O(n), במעבר אחד ובלי UpFrom.</p>
+<h2 id="כרטיס-יציאה-3">כרטיס יציאה</h2>
+<p>שאלה 1. לולאה עוברת על n חוליות, ובכל סיבוב קוראת לפעולה שסיבוכיותה
+O(n). מהי הסיבוכיות? ________ למה? ______________________</p>
+<p>שאלה 2. תקנו את התנאי:</p>
+<pre class="csharp"><code>1  while (p.GetValue() &gt; 5 &amp;&amp; p != null)</code></pre>
+<p>התנאי הנכון: ____________________________________________</p>
+<h2 id="תרגול-נוסף-3">תרגול נוסף</h2>
+<h3 id="תרגיל-4-3">תרגיל 4 ▂</h3>
+<p>נתונה השרשרת first → 5 → 5 → 1 → 1 → 1 → null. הפעולות Run
+ו־LongestRun הן מדף ההסבר.</p>
+<table>
+<colgroup>
+<col style="width: 74%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Run(first)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Run(first.GetNext())</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Run(first.GetNext().GetNext())</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>LongestRun(first)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-5-3">תרגיל 5 ▂▄</h3>
+<p>כתבו פעולה bool HasRepeat(Node&lt;int&gt; first) שמחזירה true אם יש
+בשרשרת ערך שמופיע פעמיים או יותר. השתמשו בפעולה Contains(p, x), וכתבו גם
+אותה. עבור first → 3 → 8 → 1 → 8 → null מוחזר True.</p>
+<h3 id="תרגיל-6-3">תרגיל 6 ▂▄</h3>
+<p>הערך x מופיע בשרשרת בדיוק פעמיים. כתבו פעולה int
+SumBetween(Node&lt;int&gt; first, int x) שמחזירה את סכום הערכים שבין שני
+המופעים. עבור first → 4 → 7 → 1 → 2 → 7 → 3 → null ו־x שווה 7 מוחזר
+3.</p>
+<h3 id="תרגיל-7-שאלת-בגרות-25-נק">תרגיל 7 – שאלת בגרות (25 נק') ▂▄▆</h3>
+<p>למחלקה Trip (מסלול אוטובוס) יש שם ושרשרת של תחנות. נתונות הפעולות
+GetName() ו־GetStops(), שמחזירה Node&lt;string&gt;. באותו מסלול כל תחנה
+מופיעה פעם אחת.</p>
+<p><strong>א.</strong> (5 נק') כתבו במחלקה Trip פעולה bool
+StopsAt(string s) שמחזירה true אם המסלול עוצר בתחנה s.</p>
+<p><strong>ב.</strong> (7 נק') כתבו פעולה חיצונית Node&lt;string&gt;
+Shared(Trip a, Trip b) שמחזירה שרשרת חדשה של התחנות המשותפות, לפי הסדר
+ב־a. חובה להשתמש בסעיף א'.</p>
+<p><strong>ג.</strong> (8 נק') כתבו פעולה חיצונית Trip
+BestMatch(Node&lt;Trip&gt; trips, Trip t) שמחזירה את המסלול בשרשרת trips
+שיש לו הכי הרבה תחנות משותפות עם t. אם יש כמה, מוחזר הראשון. אם trips
+ריקה, מוחזר null. חובה להשתמש בסעיף ב'.</p>
+<p><strong>ד.</strong> (5 נק') יש n מסלולים, ובכל אחד לכל היותר m תחנות.
+מהי סיבוכיות זמן הריצה של BestMatch? נמקו.</p>
+<h1 id="שרשרת-מקוצרת-שיעור-4-שיעורי-בית">שרשרת מקוצרת, שיעור 4 – שיעורי
+בית</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>אפשר להיעזר בדף ההסבר מהשיעור.</p>
+<h2 id="שאלה-1-3">שאלה 1 ▂▄</h2>
+<pre class="csharp"><code>1  public static int Sod(Node&lt;int&gt; p, int x)
+2  {
+3      if (p == null)
+4          return 0;
+5      if (p.GetValue() == x)
+6          return 1 + Sod(p.GetNext(), x + 1);
+7      return Sod(p.GetNext(), x);
+8  }</code></pre>
+<p><strong>א.</strong> השלימו את הטבלה עבור Sod(first, 1) ו־first → 3 →
+1 → 2 → 5 → 3 → null.</p>
+<table>
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 13%" />
+<col style="width: 27%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הערך של p</th>
+<th>x</th>
+<th>שווים?</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>null</td>
+<td></td>
+<td></td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב.</strong> כתבו שרשרת של 5 חוליות שעבורה Sod(first, 1)
+מחזירה 5: ______________________</p>
+<p><strong>ג.</strong> כתבו שרשרת של 5 חוליות שיש בה גם 1, גם 2 וגם 3,
+ושעבורה Sod(first, 1) מחזירה 1: ______________________</p>
+<p><strong>ד.</strong> מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h2 id="שאלה-2-3">שאלה 2 ▂▄▆</h2>
+<p>אין להשתמש במערך, ואין לשנות את השרשרת.</p>
+<p><strong>א.</strong> כתבו פעולה int CountFrom(Node&lt;int&gt; p, int
+x) שמחזירה כמה פעמים x מופיע, מהחוליה p ועד סוף השרשרת. אם p הוא null,
+מוחזר 0.</p>
+<p><strong>ב.</strong> כתבו פעולה int Pairs10(Node&lt;int&gt; first)
+שמחזירה כמה זוגות של חוליות יש בשרשרת שסכום הערכים שלהן 10. <strong>חובה
+להשתמש בפעולה מסעיף א'.</strong></p>
+<table>
+<colgroup>
+<col style="width: 41%" />
+<col style="width: 14%" />
+<col style="width: 44%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>השרשרת</th>
+<th>מוחזר</th>
+<th>הזוגות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>first → 4 → 6 → 5 → 6 → 5 → null</td>
+<td>3</td>
+<td>4 עם כל אחת מה־6, ו־5 עם 5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ג.</strong> מהי סיבוכיות זמן הריצה של כל פעולה? נמקו בארבעה
+חלקים, כמו בדף ההסבר.</p>
+
+</main></body></html>

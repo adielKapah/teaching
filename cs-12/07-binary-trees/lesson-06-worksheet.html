@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עצים בינאריים, שיעור 6 – דף עבודה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/07-binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="lesson-06-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="עצים-בינאריים-שיעור-6-דף-עבודה">עצים בינאריים, שיעור 6 – דף
+עבודה</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>אפשר להיעזר בדף ההסבר בכל התרגילים. העצים t1 ו־t2 מצוירים בדף ההסבר
+של שיעור 1. בכל פעולה שכותבים, הפרמטר הראשון הוא BinNode&lt;int&gt; t,
+והשורש נמצא ברמה 0.</p>
+<h2 id="תרגילים-בכיתה">תרגילים בכיתה</h2>
+<h3 id="תרגיל-1">תרגיל 1 ▂</h3>
+<p>כמה צמתים יש בכל רמה של t2? מה מחזירה CountAtLevel(t2, 3)?</p>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רמה</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>צמתים</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-2">תרגיל 2 ▂▄</h3>
+<p>הפעולה אמורה להדפיס את רמה k. מה היא מדפיסה עבור t1 ו־k שווה 2? מצאו
+את השגיאה ותקנו אותה.</p>
+<pre class="csharp"><code>1  static void PrintLevel(BinNode&lt;int&gt; t, int k)
+2  {
+3      if (t == null)
+4          return;
+5      if (k == 0)
+6      {
+7          Console.Write(t.GetValue() + &quot; &quot;);
+8          return;
+9      }
+10     PrintLevel(t.GetLeft(), k);
+11     PrintLevel(t.GetRight(), k);
+12 }</code></pre>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 69%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עץ</th>
+<th>k</th>
+<th>פלט אחרי התיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>t1</td>
+<td>2</td>
+<td>4 7 6</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-3">תרגיל 3 ▂▄</h3>
+<p>כתבו פעולה SumAtLevel(t, k) שמחזירה את סכום הערכים ברמה k.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עץ</th>
+<th>k</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>t1</td>
+<td>1</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>t1</td>
+<td>2</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>t2</td>
+<td>2</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<h3 id="אתגר">אתגר ▂▄▆</h3>
+<p>כתבו פעולה Widest(t) שמחזירה את מספר הרמה שיש בה הכי הרבה צמתים. אם
+יש כמה כאלה, מחזירים את הראשונה. מותר להשתמש בפעולות Height
+ו־CountAtLevel.</p>
+<table>
+<colgroup>
+<col style="width: 60%" />
+<col style="width: 39%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עץ</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>t1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>t2</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>העץ השרוך</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>מה הסיבוכיות של הפתרון שלכם?</p>
+<h2 id="כרטיס-יציאה">כרטיס יציאה</h2>
+<pre class="csharp"><code>1  static int Mys(BinNode&lt;int&gt; t, int d)
+2  {
+3      if (t == null)
+4          return 0;
+5      if (!t.HasLeft() &amp;&amp; !t.HasRight())
+6          return d;
+7      return Mys(t.GetLeft(), d + 1) + Mys(t.GetRight(), d + 1);
+8  }</code></pre>
+<ol type="1">
+<li><p>מה מחזירה הקריאה Mys(t1, 0)? ______________________</p></li>
+<li><p>מה הפעולה מחשבת, במשפט אחד? ______________________</p></li>
+</ol>
+<h2 id="תרגול-נוסף">תרגול נוסף</h2>
+<h3 id="תרגיל-4">תרגיל 4 ▂</h3>
+<p>כתבו פעולה CountDeeper(t, k, depth) שמחזירה כמה צמתים נמצאים ברמה
+גדולה מ־k. הקריאה הראשונה היא עם depth שווה 0.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עץ</th>
+<th>k</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>t1</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>t2</td>
+<td>1</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-5">תרגיל 5 ▂▄</h3>
+<p>כתבו פעולה שמדפיסה את רמה k מימין לשמאל.</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 30%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עץ</th>
+<th>k</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>t1</td>
+<td>2</td>
+<td>6 7 4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-6">תרגיל 6 ▂▄</h3>
+<p>כתבו פעולה AllLeavesAt(t, k) שבודקת אם כל העלים בעץ נמצאים ברמה
+k.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עץ</th>
+<th>k</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>t1</td>
+<td>2</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td>t2</td>
+<td>2</td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-7">תרגיל 7 ▂▄▆</h3>
+<p>כתבו פעולה PathTo(t, x, path) שמדפיסה את המסלול מהשורש עד הצומת עם
+הערך x, ומחזירה true אם הוא נמצא. הקריאה הראשונה היא עם מחרוזת ריקה.</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 37%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עץ</th>
+<th>x</th>
+<th>פלט</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>t1</td>
+<td>1</td>
+<td>5 9 7 1</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<td>t2</td>
+<td>4</td>
+<td>3 5 4</td>
+<td>True</td>
+</tr>
+<tr class="odd">
+<td>t1</td>
+<td>3</td>
+<td>אין פלט</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+
+</main></body></html>

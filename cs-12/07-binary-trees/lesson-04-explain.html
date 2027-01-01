@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עצים בינאריים, שיעור 4 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/07-binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="lesson-04-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="עצים-בינאריים-שיעור-4-הסבר">עצים בינאריים, שיעור 4 – הסבר</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>בשיעור הקודם חיברנו את התשובות של שני הבנים. היום בוחרים את הגדולה או
+את הקטנה מהן, בעזרת Math.Max או Math.Min.</p>
+<h2 id="גובה">גובה</h2>
+<p>גובה העץ הוא מספר הקשתות במסלול הארוך ביותר מהשורש לעלה. לעלה גובה 0,
+ולעץ ריק נותנים גובה מינוס 1, כדי שעלה יקבל 1 ועוד מינוס 1, כלומר 0.</p>
+<pre class="csharp"><code>1  static int Height(BinNode&lt;int&gt; t)
+2  {
+3      if (t == null)
+4          return -1;
+5      return 1 + Math.Max(Height(t.GetLeft()), Height(t.GetRight()));
+6  }</code></pre>
+<p>הגובה של t1 הוא 3, במסלול 5, 9, 7, 1. הגובה של t2 הוא 2.</p>
+<h2 id="מקסימום-בעץ-שאינו-ריק">מקסימום בעץ שאינו ריק</h2>
+<p>לעץ ריק אין ערך גדול ביותר, ולכן הפעולה מניחה שהעץ לא ריק. מתחילים
+מהערך של הצומת, ומשווים לבן רק אם הוא קיים.</p>
+<pre class="csharp"><code>1  static int Max(BinNode&lt;int&gt; t)
+2  {
+3      int max = t.GetValue();
+4      if (t.HasLeft())
+5          max = Math.Max(max, Max(t.GetLeft()));
+6      if (t.HasRight())
+7          max = Math.Max(max, Max(t.GetRight()));
+8      return max;
+9  }</code></pre>
+<p>בלי הבדיקות HasLeft ו־HasRight הקריאה מגיעה ל־null, ושורה 3
+נופלת.</p>
+<h2 id="צומת-עם-בן-אחד">צומת עם בן אחד</h2>
+<p>כשמחפשים את המסלול הקצר ביותר לעלה, צומת עם בן אחד אינו עלה. אם
+כותבים Math.Min על שני הבנים, הצד הריק "מנצח" ומקבלים תשובה קטנה מדי.
+לכן בודקים קודם אם יש רק בן אחד, והולכים רק אליו.</p>
+<h2 id="שימו-לב">שימו לב</h2>
+<ul>
+<li><p><strong>גובה</strong> סופר קשתות, ולא צמתים. פעולה שמחזירה 0 לעץ
+ריק ומוסיפה 1 בכל צומת סופרת צמתים במסלול, והתשובה שלה גדולה ב־1
+מהגובה.</p></li>
+<li><p><strong>מקסימום ומינימום</strong> נכתבים לעץ שאינו ריק. מקרה
+הבסיס הוא הצומת עצמו.</p></li>
+<li><p><strong>סיבוכיות:</strong> קריאה אחת לכל צומת, ולכן
+O(n).</p></li>
+</ul>
+
+</main></body></html>

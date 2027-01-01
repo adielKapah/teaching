@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP ג&#x27;, שיעור 4 – דף עבודה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/10-oop-c/index.html">OOP ג&#x27;: static, מופשטות, שאלות הסקה</a></nav>
+<p class="dl">⬇ <a href="lesson-04-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="oop-ג-שיעור-4-דף-עבודה-בנאים-מתרשים-עצמים">OOP ג', שיעור 4 – דף
+עבודה: בנאים מתרשים עצמים</h1>
+<p>שם: ____________  כיתה: ______</p>
+<p>אפשר להיעזר בדף ההסבר. בתרגילים 1–3, באתגר, בכרטיס היציאה ובתרגילים
+5–6 משתמשים במחלקות האלה:</p>
+<pre class="csharp"><code>1  class Author
+2  {
+3      private string name;
+4      private int born;
+5      public Author(string name, int born) { this.name = name; this.born = born; }
+6      public string GetName() { return name; }
+7      public int GetBorn() { return born; }
+8      public void SetName(string name) { this.name = name; }
+9  }
+10 class Book
+11 {
+12     private string title;
+13     private Author author;
+14     public Book(string title, Author author) { this.title = title; this.author = author; }
+15     public string GetTitle() { return title; }
+16     public Author GetAuthor() { return author; }
+17 }
+18 class Shelf
+19 {
+20     private Book[] books;
+21     private int count;
+22     public Shelf(int size) { books = new Book[size]; count = 0; }
+23     public void Add(Book b) { if (count &lt; books.Length) { books[count] = b; count++; } }
+24     public int GetCount() { return count; }
+25     public Book GetBook(int i) { return books[i]; }
+26 }</code></pre>
+<h2 id="תרגילים-בכיתה">תרגילים בכיתה</h2>
+<h3 id="תרגיל-1">תרגיל 1 ▂</h3>
+<p>כתבו את הקוד שיוצר את התרשים.</p>
+<pre class="csharp"><code>b1 : Book
+  title  = &quot;Dune&quot;
+  author ──► a1 : Author
+               name = &quot;Frank&quot;
+               born = 1920</code></pre>
+<h3 id="תרגיל-2">תרגיל 2 ▂▄</h3>
+<pre class="csharp"><code>1  Author a = new Author(&quot;Leah&quot;, 1950);
+2  Book x = new Book(&quot;Sea&quot;, a);
+3  Book y = new Book(&quot;Sky&quot;, a);
+4  Book z = new Book(&quot;Sun&quot;, new Author(&quot;Leah&quot;, 1950));</code></pre>
+<p>א. ציירו את תרשים העצמים אחרי שורה 4.</p>
+<p>ב. כמה עצמים של Author יש בזיכרון?</p>
+<p>ג. מה יודפס?</p>
+<pre class="csharp"><code>1  Console.WriteLine((x.GetAuthor() == y.GetAuthor()) + &quot; &quot; + (x.GetAuthor() == z.GetAuthor()));</code></pre>
+<h3 id="תרגיל-3">תרגיל 3 ▂▄</h3>
+<p>כתבו את הקוד שיוצר את התרשים, בעזרת הפעולה Add.</p>
+<pre class="csharp"><code>s : Shelf
+  books ──► [ ●  , ●  , null ]
+              │    │
+              │    └──► b2 : Book  title = &quot;Emma&quot;
+              │                    author ──► a2 : Author  name = &quot;Jane&quot;, born = 1775
+              └──► b1 : Book  title = &quot;Dune&quot;
+                              author ──► a1 : Author  name = &quot;Frank&quot;, born = 1920
+  count = 2</code></pre>
+<table>
+<colgroup>
+<col style="width: 84%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>s.GetCount() + “ “ + s.GetBook(1).GetAuthor().GetName()</td>
+<td>2 Jane</td>
+</tr>
+</tbody>
+</table>
+<h3 id="אתגר">אתגר ▂▄▆</h3>
+<p>הוסיפו למחלקה Shelf שתי פעולות:</p>
+<ol type="1">
+<li><p>CountBy מקבלת עצם של Author ומחזירה כמה ספרים על המדף שייכים
+בדיוק לעצם הזה.</p></li>
+<li><p>CountByName מקבלת שם ומחזירה כמה ספרים על המדף נכתבו על ידי סופר
+בשם הזה.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 83%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מדף עם x, y, z מתרגיל 2. CountBy(a) ו־CountByName("Leah")</td>
+<td>2 ו־3</td>
+</tr>
+</tbody>
+</table>
+<p>הסבירו למה התוצאות שונות.</p>
+<h2 id="כרטיס-יציאה">כרטיס יציאה</h2>
+<pre class="csharp"><code>1  Author t = new Author(&quot;Tom&quot;, 1980);
+2  Book o1 = new Book(&quot;One&quot;, t);
+3  Book o2 = new Book(&quot;Two&quot;, t);
+4  t.SetName(&quot;Tim&quot;);
+5  Console.WriteLine(o1.GetAuthor().GetName() + &quot; &quot; + o2.GetAuthor().GetName());</code></pre>
+<ol type="1">
+<li><p>מה יודפס?</p></li>
+<li><p>כמה עצמים של Author יש בזיכרון?</p></li>
+</ol>
+<h2 id="תרגול-נוסף">תרגול נוסף</h2>
+<h3 id="תרגיל-4">תרגיל 4 ▂</h3>
+<p>נכון או לא נכון? נמקו במשפט.</p>
+<ol type="1">
+<li><p>כל new יוצר עצם חדש.</p></li>
+<li><p>השמה של משתנה עצם למשתנה אחר מעתיקה את העצם.</p></li>
+<li><p>תכונה מטיפוס של מחלקה יכולה להיות null.</p></li>
+<li><p>שני עצמים עם אותם ערכים שווים בהשוואה עם סימן השוויון
+הכפול.</p></li>
+</ol>
+<h3 id="תרגיל-5">תרגיל 5 ▂▄</h3>
+<p>מה יודפס? ציירו את התרשים אחרי כל שורה.</p>
+<pre class="csharp"><code>1  Book b = new Book(&quot;A&quot;, new Author(&quot;X&quot;, 1));
+2  Author q = b.GetAuthor();
+3  q.SetName(&quot;Y&quot;);
+4  b = new Book(&quot;B&quot;, q);
+5  Console.WriteLine(b.GetTitle() + &quot; &quot; + b.GetAuthor().GetName());</code></pre>
+<h3 id="תרגיל-6">תרגיל 6 ▂▄</h3>
+<p>כתבו קוד שיוצר מדף בגודל 2, ששני התאים שלו מצביעים על אותו ספר: Dune
+של Frank, שנולד ב־1920. מה תחזיר ההשוואה של GetBook(0) עם
+GetBook(1)?</p>
+<h3 id="תרגיל-7-שאלת-בגרות">תרגיל 7 ▂▄▆ (שאלת בגרות)</h3>
+<pre class="csharp"><code>1  class Room
+2  {
+3      private int number;
+4      private int beds;
+5      public Room(int number, int beds) { this.number = number; this.beds = beds; }
+6      public int GetNumber() { return number; }
+7      public int GetBeds() { return beds; }
+8      public void SetBeds(int beds) { this.beds = beds; }
+9  }</code></pre>
+<p>למחלקה Hotel יש שם ומערך של חדרים.</p>
+<pre class="csharp"><code>h : Hotel
+  name  = &quot;Sea&quot;
+  rooms ──► [ ●  , ●  , ●  ]
+              │    │    │
+              ▼    ▼    ▼
+          101,2  102,4  103,2</code></pre>
+<p>א. כתבו את הבנאי של Hotel: הוא מקבל שם ומספר חדרים, ויוצר חדרים
+שמספריהם מתחילים ב־101, עם שתי מיטות בכל חדר.</p>
+<p>ב. כתבו את הקוד שיוצר את התרשים: קריאה אחת לבנאי, ושורה שמשנה את החדר
+האמצעי.</p>
+<p>ג. כתבו פעולה TotalBeds שמחזירה את מספר המיטות בכל המלון. מה היא
+תחזיר על התרשים?</p>
+
+</main></body></html>

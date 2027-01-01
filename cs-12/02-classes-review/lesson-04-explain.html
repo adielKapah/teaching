@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חזרה על מחלקות, שיעור 4 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/02-classes-review/index.html">חזרה על מחלקות</a></nav>
+<p class="dl">⬇ <a href="lesson-04-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="חזרה-על-מחלקות-שיעור-4-הסבר">חזרה על מחלקות, שיעור 4 – הסבר</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>בבגרות כתוב תמיד איפה לכתוב את הפעולה: <strong>פעולה פנימית</strong>
+במחלקה, או <strong>פעולה חיצונית</strong> שמקבלת עצם או מערך של עצמים.
+ההבדל הוא למה מותר לגשת.</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 34%" />
+<col style="width: 37%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>פעולה פנימית</th>
+<th>פעולה חיצונית</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>איפה כותבים</td>
+<td>בתוך המחלקה Box</td>
+<td>מחוץ למחלקה, עם static</td>
+</tr>
+<tr class="even">
+<td>איך מקבלים את העצם</td>
+<td>העצם שעליו קראו לה</td>
+<td>פרמטר</td>
+</tr>
+<tr class="odd">
+<td>גישה לתכונות</td>
+<td>ישירות, כמו cubes ו־count</td>
+<td>רק דרך פעולות ציבוריות, כמו GetCount</td>
+</tr>
+<tr class="even">
+<td>איך קוראים לה</td>
+<td>b.TotalSize()</td>
+<td>TotalSizeOut(b)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="אותה-פעולה-בשתי-הדרכים">אותה פעולה בשתי הדרכים</h2>
+<pre class="csharp"><code>1  // inner, written in class Box
+2  public int TotalSize()
+3  {
+4      int sum = 0;
+5      for (int i = 0; i &lt; count; i++)
+6          sum += cubes[i].GetSize();
+7      return sum;
+8  }
+9
+10 // external, written in class Program
+11 static int TotalSizeOut(Box b)
+12 {
+13     int sum = 0;
+14     for (int i = 0; i &lt; b.GetCount(); i++)
+15         sum += b.GetCube(i).GetSize();
+16     return sum;
+17 }</code></pre>
+<p>בשורה 14 אי אפשר לכתוב b.count, כי count פרטית. המהדר עוצר בשגיאה
+CS0122.</p>
+<h2 id="פעולה-חיצונית-על-מערך-של-עצמים">פעולה חיצונית על מערך של
+עצמים</h2>
+<pre class="csharp"><code>1  static Box Heaviest(Box[] boxes)
+2  {
+3      Box best = boxes[0];
+4      for (int i = 1; i &lt; boxes.Length; i++)
+5          if (boxes[i].TotalSize() &gt; best.TotalSize())
+6              best = boxes[i];
+7      return best;
+8  }</code></pre>
+<p>הפעולה החיצונית משתמשת בפעולה הפנימית TotalSize של כל קופסה. כך בנויה
+רוב שאלת הבגרות: סעיף א פעולה פנימית, וסעיף ב פעולה חיצונית שמשתמשת
+בה.</p>
+<h2 id="שימו-לב">שימו לב</h2>
+<ul>
+<li><p><strong>במערך של עצמים שמגיע מבחוץ</strong> הלולאה עוצרת
+ב־Length, כי כל התאים מלאים. בתוך המחלקה היא עוצרת ב־count.</p></li>
+<li><p><strong>פעולה חיצונית שמחזירה עצם</strong> יכולה להחזיר עצם קיים
+מהמערך, או ליצור עצם חדש עם new.</p></li>
+<li><p><strong>בתשובה בבגרות</strong> כותבים את הכותרת המלאה של הפעולה,
+עם static, הטיפוס המוחזר והפרמטרים.</p></li>
+</ul>
+
+</main></body></html>

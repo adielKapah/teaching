@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – שיעור 8: שרשרת כתכונה במחלקה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/06-linked-list/index.html">שרשרת חוליות</a></nav>
+<p class="dl">⬇ <a href="lesson-08-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-שיעור-8-שרשרת-כתכונה-במחלקה">דף עבודה – שיעור 8: שרשרת
+כתכונה במחלקה</h1>
+<h2 id="רמה-א-שרשרת-בתוך-מחלקה">רמה א' – שרשרת בתוך מחלקה</h2>
+<p>בשאלות 1–6 נתונות המחלקות הבאות. כל הפעולות שתכתבו הן פעולות של
+המחלקה Library.</p>
+<pre class="csharp"><code>public class Book
+{
+    private string name;
+    private string author;
+    private int year;
+
+    public Book(string name, string author, int year)
+    {
+        this.name = name;
+        this.author = author;
+        this.year = year;
+    }
+    public string GetName() { return name; }
+    public string GetAuthor() { return author; }
+    public int GetYear() { return year; }
+    public override string ToString() { return name; }
+}
+
+public class Library
+{
+    private Node&lt;Book&gt; books;
+
+    public Library()
+    {
+        books = null;
+    }
+    public void Add(Book b)
+    {
+        books = new Node&lt;Book&gt;(b, books);
+    }
+    public override string ToString()
+    {
+        if (books == null)
+            return &quot;&quot;;
+        return books.ToString();
+    }
+}</code></pre>
+<p>בכמה שאלות מופיעה <strong>הספרייה לדוגמה</strong>. לכל ספר כתובים השם
+(מחבר, שנה):</p>
+<pre class="csharp"><code>books → A(Oz, 1985) → B(Lea, 2020) → C(Oz, 2001) → D(Amos, 1990) → E(Oz, 2015) → null</code></pre>
+<h3 id="שאלה-1">שאלה 1</h3>
+<pre class="csharp"><code>Library lib = new Library();
+lib.Add(new Book(&quot;Dune&quot;, &quot;Herbert&quot;, 1965));
+lib.Add(new Book(&quot;Matilda&quot;, &quot;Dahl&quot;, 1988));
+lib.Add(new Book(&quot;Holes&quot;, &quot;Sachar&quot;, 1998));
+Console.WriteLine(lib);</code></pre>
+<p>א. ציירו את השרשרת books אחרי הקטע. מה יודפס?</p>
+<p>ב. הפעולה Add משנה את ראש השרשרת, ובכל זאת היא void. הסבירו למה זה
+עובד, ולמה AddFirst משיעור 5 הייתה צריכה להחזיר את הראש.</p>
+<p>ג. תלמיד רוצה שהספרים יישמרו בסדר ההוספה. הציעו שתי דרכים לשנות את
+המחלקה, וכתבו מה הסיבוכיות של Add בכל אחת.</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>כתבו פעולה int CountBefore(int year) שמחזירה כמה ספרים בספרייה יצאו
+לפני השנה year.</p>
+<table>
+<colgroup>
+<col style="width: 78%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זימון על הספרייה לדוגמה</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CountBefore(2000)</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>CountBefore(1985)</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>כתבו פעולה Book Oldest() שמחזירה את הספר הישן ביותר בספרייה. אם יש
+כמה ספרים מאותה שנה, מוחזר הראשון מביניהם בשרשרת. אם הספרייה ריקה, מוחזר
+null. עבור הספרייה לדוגמה מוחזר הספר A.</p>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. מה הטיפוס של המשתנה ששומר את התוצאה שנמצאה עד עכשיו? איך משווים
+בין שני ספרים?</p>
+<p>ג. מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h2 id="רמה-ב-מחיקה-הכנסה-ממוינת-ובאג">רמה ב' – מחיקה, הכנסה ממוינת
+ובאג</h2>
+<h3 id="שאלה-4">שאלה 4</h3>
+<p>כתבו פעולה int RemoveBefore(int year) שמוחקת מהספרייה את כל הספרים
+שיצאו לפני השנה year, ומחזירה כמה ספרים נמחקו.</p>
+<table>
+<colgroup>
+<col style="width: 52%" />
+<col style="width: 14%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זימון על הספרייה לדוגמה</th>
+<th>מוחזר</th>
+<th>הספרייה אחרי הזימון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RemoveBefore(2000)</td>
+<td>2</td>
+<td>B,C,E,</td>
+</tr>
+<tr class="even">
+<td>RemoveBefore(3000)</td>
+<td>5</td>
+<td>ריקה</td>
+</tr>
+</tbody>
+</table>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. בפעולה הזו מותר לכתוב books = books.GetNext(). למה כאן זה נכון,
+ובפעולה משאלה 2 זה היה באג?</p>
+<p>ג. מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p>הספרייה מנוהלת עכשיו כשהספרים ממוינים לפי שנה, מהישן לחדש. כתבו פעולה
+void AddSorted(Book b) שמכניסה את b כך שהשרשרת תישאר ממוינת. ספר חדש
+נכנס <strong>אחרי</strong> כל הספרים מאותה שנה.</p>
+<p>לדוגמה, אם מתחילים מספרייה ריקה ומזמנים את AddSorted עם C(2001),
+A(1990), E(2020), D(2001), B(1990), בסדר הזה, הספרייה תהיה:</p>
+<pre class="csharp"><code>books → A → B → C → D → E → null</code></pre>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. מהי הסיבוכיות של זימון אחד של AddSorted? ומהי הסיבוכיות של בניית
+ספרייה של n ספרים ב-n זימונים שלה? נמקו.</p>
+<h3 id="שאלה-6-מצאו-את-הבאג">שאלה 6 – מצאו את הבאג</h3>
+<p>תלמיד כתב במחלקה Library:</p>
+<pre class="csharp"><code>public int CountByAuthor(string author)
+{
+    int count = 0;
+    while (books != null)
+    {
+        if (books.GetValue().GetAuthor() == author)
+            count++;
+        books = books.GetNext();
+    }
+    return count;
+}</code></pre>
+<p>א. מה ידפיס הקטע הבא, כש-lib היא הספרייה לדוגמה?</p>
+<pre class="csharp"><code>Console.WriteLine(lib.CountByAuthor(&quot;Oz&quot;));
+Console.WriteLine(lib.CountByAuthor(&quot;Oz&quot;));
+Console.WriteLine(lib);</code></pre>
+<p>ב. הסבירו מה קרה לספרייה.</p>
+<p>ג. תלמיד אחר כתב את אותו קוד בפעולה static שמקבלת Node&lt;Book&gt;
+books כפרמטר. שם השרשרת לא נפגעה. מה ההבדל?</p>
+<p>ד. תקנו את הפעולה.</p>
+<h2 id="רמה-ג-בנוסח-בגרות">רמה ג' – בנוסח בגרות</h2>
+<h3 id="שאלה-7">שאלה 7</h3>
+<p>בשאלה זו אין להשתמש במערך. אין לשנות את רשימת השירים.</p>
+<p>נתונה המחלקה Song (שיר) עם הפעולות GetTitle(), GetArtist()
+ו-GetSeconds() (אורך השיר בשניות). נתונה גם המחלקה Playlist (רשימת
+השמעה), שהתכונה שלה היא שרשרת השירים:</p>
+<pre class="csharp"><code>private Node&lt;Song&gt; songs;</code></pre>
+<p>רשימת שמעה לדוגמה (לכל שיר: השם, הזמר והאורך בשניות):</p>
+<pre class="csharp"><code>songs → s1(Noa, 200) → s2(Ido, 300) → s3(Noa, 150) → s4(Ido, 50) → s5(Gil, 340) → null</code></pre>
+<p><strong>א.</strong> כתבו במחלקה Playlist פעולה int TotalTime(string
+artist) שמחזירה את סכום הזמן, בשניות, של כל השירים של הזמר artist
+ברשימה. אם אין לו שירים, מוחזר 0. בדוגמה: Noa – 350, Ido – 350, Gil –
+340.</p>
+<p><strong>ב.</strong> כתבו במחלקה Playlist פעולה string TopArtist()
+שמחזירה את שם הזמר שסכום הזמן של שיריו הוא הגדול ביותר. אם יש כמה זמרים
+כאלה, מוחזר הזמר ששיר שלו מופיע ראשון ברשימה. אם הרשימה ריקה, מוחזר
+null. חובה להשתמש בפעולה מסעיף א'. בדוגמה מוחזר "Noa".</p>
+<p><strong>ג.</strong> מהי סיבוכיות זמן הריצה של כל אחת מהפעולות בסעיפים
+א' ו-ב'? נמקו.</p>
+<p><strong>ד.</strong> הציגו רשימת שמעה עם 5 שירים, שבה לאחד הזמרים יש 4
+שירים, ובכל זאת TopArtist מחזירה זמר שיש לו שיר אחד בלבד.</p>
+
+</main></body></html>

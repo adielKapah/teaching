@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – שיעור 7: פרמטר שיורד ברקורסיה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/07-binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="lesson-07-worksheet-2.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-שיעור-7-פרמטר-שיורד-ברקורסיה">דף עבודה – שיעור 7: פרמטר
+שיורד ברקורסיה</h1>
+<h2 id="רמה-א-רמה-k">רמה א' – רמה k</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>בכל הדף משתמשים בשלושת העצים הקבועים t1, t2 ו-t3. השורש ברמה 0, ובניו
+ברמה 1.</p>
+<p><img src="media/image1.png" style="width:6in;height:1.70845in"
+alt="העצים t1, t2, t3" /></p>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static int CountAtLevel(BinNode&lt;int&gt; t, int k)
+{
+    if (t == null)
+        return 0;
+    if (k == 0)
+        return 1;
+    return CountAtLevel(t.GetLeft(), k - 1) + CountAtLevel(t.GetRight(), k - 1);
+}</code></pre>
+<p>א. מה מחזירות הקריאות CountAtLevel(t1, 0), CountAtLevel(t1, 2),
+CountAtLevel(t1, 3), CountAtLevel(t1, 5) ו-CountAtLevel(t2, 2)?</p>
+<p>ב. השלימו את טבלת המעקב עבור הקריאה CountAtLevel(t2, 1). השורות
+מסודרות לפי הסדר שבו הקריאות מתחילות.</p>
+<table>
+<colgroup>
+<col style="width: 58%" />
+<col style="width: 13%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הקריאה על הצומת</th>
+<th>k</th>
+<th>מחזירה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>ג. למה בקריאה על הצומת 8 הפעולה לא ממשיכה לבנים של 8?</p>
+<p>ד. מה תחזיר הקריאה CountAtLevel(t1, -1)? נמקו.</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>כתבו פעולה int SumAtLevel(BinNode&lt;int&gt; t, int k) שמחזירה את
+סכום הערכים של הצמתים ברמה k.</p>
+<table>
+<colgroup>
+<col style="width: 63%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SumAtLevel(t1, 1)</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>SumAtLevel(t1, 2)</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>SumAtLevel(t2, 2)</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>SumAtLevel(t3, 3)</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>SumAtLevel(t1, 4)</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. מהי סיבוכיות זמן הריצה במקרה הגרוע? נמקו. האם הפעולה מבקרת בצמתים
+שמתחת לרמה k?</p>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>כתבו פעולה void PrintLevel(BinNode&lt;int&gt; t, int k) שמדפיסה את
+הערכים של הצמתים ברמה k, משמאל לימין. למשל PrintLevel(t1, 2) מדפיסה 4 7
+6, ו-PrintLevel(t2, 2) מדפיסה 2 1 4.</p>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. תלמיד רוצה להדפיס את כל העץ רמה אחרי רמה. הוא מזמן את PrintLevel
+בלולאה, עם k מ-0 ועד הגובה של העץ. מהי הסיבוכיות של הלולאה כולה עבור עץ
+שהוא שרוך עם n צמתים? נמקו.</p>
+<h2 id="רמה-ב-באג-פרמטר-שעולה-ושאלות-הפוכות">רמה ב' – באג, פרמטר שעולה
+ושאלות הפוכות</h2>
+<h3 id="שאלה-4-מצאו-את-הבאג">שאלה 4 – מצאו את הבאג</h3>
+<p>תלמיד החליף את הסדר של שני התנאים בפעולה משאלה 1:</p>
+<pre class="csharp"><code>public static int CountAtLevel(BinNode&lt;int&gt; t, int k)
+{
+    if (k == 0)
+        return 1;
+    if (t == null)
+        return 0;
+    return CountAtLevel(t.GetLeft(), k - 1) + CountAtLevel(t.GetRight(), k - 1);
+}</code></pre>
+<p>א. מה מחזירה הפעולה של התלמיד עבור (t1, 1), (t1, 2), (t1, 3) ו-(null,
+0)?</p>
+<p>ב. מה הפעולה סופרת בפועל? תארו במילים.</p>
+<p>ג. האם יש עץ שעבורו הפעולה של התלמיד מחזירה תמיד את התשובה הנכונה,
+לכל k קטן מהגובה או שווה לו? נמקו.</p>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p>עכשיו הפרמטר <strong>עולה</strong> בדרך למטה. כתבו פעולה int
+SumTimesLevel(BinNode&lt;int&gt; t, int level) שמחזירה את הסכום של (ערך
+הצומת × הרמה שלו) על כל הצמתים בעץ. הזימון מבחוץ הוא SumTimesLevel(t,
+0), והפרמטר level הוא הרמה של הצומת t.</p>
+<p>למשל SumTimesLevel(t1, 0) מחזירה 48: 0·5 + 1·(9+2) + 2·(4+7+6) +
+3·1.</p>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. מה תחזיר הקריאה SumTimesLevel(t1, 1)? נמקו בלי להריץ. רמז: סכום כל
+הערכים ב-t1 הוא 34.</p>
+<h3 id="שאלה-6-שאלות-הפוכות">שאלה 6 – שאלות הפוכות</h3>
+<p>א. כתבו זימון של CountAtLevel על t1 שיחזיר 0, וזימון שיחזיר 3.</p>
+<p>ב. ציירו עץ עם 7 צמתים שעבורו CountAtLevel(t, 2) מחזירה את הערך הגדול
+ביותר האפשרי. מהו הערך?</p>
+<p>ג. מהו ה-k הגדול ביותר שעבורו CountAtLevel(t, k) יכולה להחזיר 1 עבור
+עץ עם 7 צמתים? ציירו עץ מתאים.</p>
+<h2 id="רמה-ג-בנוסח-בגרות">רמה ג' – בנוסח בגרות</h2>
+<h3 id="שאלה-7">שאלה 7</h3>
+<p>עץ בינארי שאינו ריק נקרא <strong>k-עמוק</strong> אם כל העלים שלו
+נמצאים ברמה k או ברמה עמוקה יותר (מספר הרמה גדול מ-k או שווה לו). השורש
+ברמה 0.</p>
+<p>למשל t3 הוא 3-עמוק: יש בו עלה אחד, 4, והוא ברמה 3.</p>
+<p><strong>א.</strong> (4 נק') אילו מבין העצים t1, t2 ו-t3 הם 2-עמוקים?
+אילו מהם 3-עמוקים? נמקו.</p>
+<p><strong>ב.</strong> (4 נק') ציירו עץ עם 5 צמתים ושני עלים שהוא
+3-עמוק.</p>
+<p><strong>ג.</strong> (8 נק') כתבו פעולה bool IsDeep(BinNode&lt;int&gt;
+t, int k) שמחזירה true אם העץ t הוא k-עמוק, ו-false אחרת. הניחו שהעץ
+אינו ריק ושהערך k אינו שלילי. שימו לב לצומת שיש לו בן אחד בלבד: הוא אינו
+עלה.</p>
+<p><strong>ד.</strong> (3 נק') מהי סיבוכיות זמן הריצה של הפעולה שכתבתם?
+נמקו.</p>
+<p><strong>ה.</strong> (6 נק')</p>
+<ol type="1">
+<li><p>מהו ה-k הגדול ביותר שעבורו t1 הוא k-עמוק? נסחו כלל: איך מוצאים את
+ה-k הגדול ביותר לעץ כלשהו?</p></li>
+<li><p>מהו ה-k הגדול ביותר שעבורו עץ עם 7 צמתים יכול להיות k-עמוק? ציירו
+עץ מתאים.</p></li>
+<li><p>מהו ה-k הגדול ביותר שעבורו עץ עם 7 צמתים <strong>ו-4
+עלים</strong> יכול להיות k-עמוק? ציירו עץ מתאים.</p></li>
+</ol>
+
+</main></body></html>

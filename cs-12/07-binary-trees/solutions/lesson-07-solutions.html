@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרונות – שיעור 7: פרמטר שיורד ברקורסיה</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/07-binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="lesson-07-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="פתרונות-שיעור-7-פרמטר-שיורד-ברקורסיה">פתרונות – שיעור 7: פרמטר
+שיורד ברקורסיה</h1>
+<p>כל התשובות נבדקו בהרצה ב-C# על העצים הקבועים:</p>
+<p><img src="media/image1.png" style="width:6in;height:1.70845in"
+alt="העצים t1, t2, t3" /></p>
+<h2 id="רמה-א">רמה א'</h2>
+<h3 id="שאלה-1-countatlevel">שאלה 1 – CountAtLevel</h3>
+<p><strong>א.</strong></p>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 18%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>מוחזר</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CountAtLevel(t1, 0)</td>
+<td>1</td>
+<td>רק השורש ברמה 0</td>
+</tr>
+<tr class="even">
+<td>CountAtLevel(t1, 2)</td>
+<td>3</td>
+<td>הצמתים 4, 7, 6</td>
+</tr>
+<tr class="odd">
+<td>CountAtLevel(t1, 3)</td>
+<td>1</td>
+<td>הצומת 1</td>
+</tr>
+<tr class="even">
+<td>CountAtLevel(t1, 5)</td>
+<td>0</td>
+<td>אין צמתים ברמה 5</td>
+</tr>
+<tr class="odd">
+<td>CountAtLevel(t2, 2)</td>
+<td>3</td>
+<td>הצמתים 2, 1, 4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב.</strong></p>
+<table>
+<colgroup>
+<col style="width: 58%" />
+<col style="width: 13%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הקריאה על הצומת</th>
+<th>k</th>
+<th>מחזירה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ג.</strong> בקריאה על 8 הפרמטר k כבר 0: הגענו לרמה המבוקשת.
+הפעולה מחזירה 1 מיד, והצמתים שמתחת ל-8 נמצאים ברמה עמוקה יותר ולא
+נספרים.</p>
+<p><strong>ד.</strong> מוחזר 0. הפרמטר רק קטן בדרך למטה (‎-2, ‎-3, ...),
+ולכן אף קריאה לא מגיעה ל-k == 0. כל מסלול מסתיים בקריאה על null שמחזירה
+0.</p>
+<h3 id="שאלה-2-sumatlevel">שאלה 2 – SumAtLevel</h3>
+<p><strong>א.</strong></p>
+<pre class="csharp"><code>public static int SumAtLevel(BinNode&lt;int&gt; t, int k)
+{
+    if (t == null)
+        return 0;
+    if (k == 0)
+        return t.GetValue();
+    return SumAtLevel(t.GetLeft(), k - 1) + SumAtLevel(t.GetRight(), k - 1);
+}</code></pre>
+<p>ההבדל היחיד מ-CountAtLevel: ברמה k מחזירים את הערך ולא 1.</p>
+<p><strong>ב.</strong> במקרה הגרוע O(n): כש-k שווה לגובה העץ (או גדול
+ממנו) הפעולה עוברת על כל הצמתים. הפעולה לא יורדת מתחת לרמה k: בקריאה עם
+k == 0 היא מחזירה ערך ולא קוראת לבנים.</p>
+<h3 id="שאלה-3-printlevel">שאלה 3 – PrintLevel</h3>
+<p><strong>א.</strong></p>
+<pre class="csharp"><code>public static void PrintLevel(BinNode&lt;int&gt; t, int k)
+{
+    if (t == null)
+        return;
+    if (k == 0)
+    {
+        Console.Write(t.GetValue() + &quot; &quot;);
+        return;
+    }
+    PrintLevel(t.GetLeft(), k - 1);
+    PrintLevel(t.GetRight(), k - 1);
+}</code></pre>
+<p>הקריאה לבן השמאלי לפני הימני היא מה שמבטיח הדפסה משמאל לימין.</p>
+<p><strong>ב.</strong> O(n²). בשרוך הגובה הוא n-1, ולכן הלולאה מזמנת את
+PrintLevel n פעמים. הזימון עם k עובר על k+1 צמתים, ולכן בסך הכול 1 + 2 +
+... + n צעדים, כלומר n(n+1)/2. בשיעור 9 נראה סריקה לפי רמות עם תור,
+ב-O(n).</p>
+<h2 id="רמה-ב">רמה ב'</h2>
+<h3 id="שאלה-4-מצאו-את-הבאג">שאלה 4 – מצאו את הבאג</h3>
+<p><strong>א.</strong> הפעולה של התלמיד מחזירה 2 עבור (t1, 1) (נכון), 4
+עבור (t1, 2) (צריך 3), 6 עבור (t1, 3) (צריך 1), ו-1 עבור (null, 0) (צריך
+0).</p>
+<p><strong>ב.</strong> הפעולה סופרת <strong>מקומות</strong> ברמה k: את
+הצמתים ברמה k, ועוד כל מקום ריק ברמה k, כלומר כל בן חסר של צומת ברמה
+k-1. למשל ב-t1 ברמה 2 יש שלושה צמתים, ועוד מקום ריק אחד: הבן השמאלי של
+2.</p>
+<p><strong>ג.</strong> כן. אם לכל הצמתים ברמות 0 עד k-1 יש שני בנים, אין
+מקומות ריקים עד רמה k, והפעולה נכונה. כדי שזה יתקיים לכל k עד הגובה, כל
+הרמות שמעל הרמה האחרונה צריכות להיות מלאות, למשל העץ עם 7 צמתים ו-3 רמות
+מלאות (שאלה 6 ב).</p>
+<h3 id="שאלה-5-sumtimeslevel">שאלה 5 – SumTimesLevel</h3>
+<p><strong>א.</strong></p>
+<pre class="csharp"><code>public static int SumTimesLevel(BinNode&lt;int&gt; t, int level)
+{
+    if (t == null)
+        return 0;
+    return t.GetValue() * level
+           + SumTimesLevel(t.GetLeft(), level + 1)
+           + SumTimesLevel(t.GetRight(), level + 1);
+}</code></pre>
+<p><strong>ב.</strong> מוחזר 82. כשמתחילים מ-1 כל צומת מוכפל ברמה שלו
+ועוד 1, ולכן לתוצאה מתווסף פעם אחת כל ערך: 48 + 34 = 82.</p>
+<h3 id="שאלה-6-שאלות-הפוכות">שאלה 6 – שאלות הפוכות</h3>
+<p><strong>א.</strong> למשל CountAtLevel(t1, 4) מחזירה 0 (וגם כל k גדול
+מ-3 או שלילי), ו-CountAtLevel(t1, 2) מחזירה 3.</p>
+<p><strong>ב.</strong> הערך הגדול ביותר הוא 4: ברמה 2 יש לכל היותר 4
+מקומות. עם 7 צמתים אפשר למלא את שלוש הרמות 0, 1, 2 עד הסוף (1 + 2 +
+4):</p>
+<p><img src="media/image2.png" style="width:6in;height:3.37241in"
+alt="עץ עם 7 צמתים ושלוש רמות מלאות" /></p>
+<p><strong>ג.</strong> k = 6. בשרוך של 7 צמתים כל צומת ברמה אחרת, והעמוק
+ביותר ברמה 6. אין עץ עם 7 צמתים שיש בו צומת ברמה 7, כי צריך צומת בכל אחת
+מהרמות 0 עד 7, כלומר 8 צמתים.</p>
+<p><img src="media/image3.png" style="width:6in;height:7.17931in"
+alt="שרוך של 7 צמתים" /></p>
+<h2 id="רמה-ג">רמה ג'</h2>
+<h3 id="שאלה-7-עץ-k-עמוק">שאלה 7 – עץ k-עמוק</h3>
+<p><strong>א.</strong> כל שלושת העצים הם 2-עמוקים: ב-t1 העלים ברמות 2,
+3, 2; ב-t2 כל העלים ברמה 2; ב-t3 העלה ברמה 3. רק t3 הוא 3-עמוק: ב-t1
+וב-t2 יש עלים ברמה 2.</p>
+<p><strong>ב.</strong> למשל שרוך של ארבעה צמתים (רמות 0 עד 3) שבו לצומת
+ברמה 2 יש שני בנים. שני העלים ברמה 3:</p>
+<p><img src="media/image4.png" style="width:6in;height:5.91509in"
+alt="עץ 3-עמוק עם 5 צמתים ושני עלים" /></p>
+<p><strong>ג.</strong> (8 נק')</p>
+<pre class="csharp"><code>public static bool IsDeep(BinNode&lt;int&gt; t, int k)
+{
+    if (t == null)
+        return true;
+    if (!t.HasLeft() &amp;&amp; !t.HasRight())
+        return k &lt;= 0;
+    return IsDeep(t.GetLeft(), k - 1) &amp;&amp; IsDeep(t.GetRight(), k - 1);
+}</code></pre>
+<p>הפרמטר k אומר כמה רמות עוד חסרות עד הרמה המינימלית. עלה תקין אם לא
+חסרה אף רמה (k &lt;= 0). בן חסר (null) אינו עלה, ולכן הוא מחזיר true ולא
+משפיע על התוצאה.</p>
+<p>מחוון: זיהוי עלה ובדיקת k בעלה (3), קריאה על שני הבנים עם k-1 (2),
+&amp;&amp; בין התוצאות (1), טיפול נכון בבן חסר: null מחזיר true ולא
+false (2). מי שבודק k == 0 במקום k &lt;= 0 – מוריד 2 (עלה עמוק יותר
+נכשל).</p>
+<p><strong>ד.</strong> O(n): כל צומת מבוקר פעם אחת לכל היותר, ובכל צומת
+עבודה של O(1).</p>
+<p><strong>ה.</strong></p>
+<ol type="1">
+<li><p>k = 2. ה-k הגדול ביותר שווה לרמה של העלה הרדוד ביותר
+בעץ.</p></li>
+<li><p>k = 6: השרוך של 7 צמתים משאלה 6 ג. יש בו עלה אחד, ברמה
+6.</p></li>
+<li><p>k = 2: העץ עם שלוש הרמות המלאות משאלה 6 ב. עם 4 עלים יש 3 צמתים
+פנימיים, וכדי שכל עלה יהיה ברמה 3 לפחות צריך לכל עלה שלושה אבות. שלושה
+צמתים פנימיים בשרשרת נותנים לכל היותר 2 עלים ברמה 3, וכל פיצול מוקדם
+יותר יוצר עלה ברמה נמוכה יותר. (נבדק בהרצה על כל העצים עם 7
+צמתים.)</p></li>
+</ol>
+
+</main></body></html>

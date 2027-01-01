@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרונות – OOP א&#x27; שיעור 4: הכלה</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/08-oop-a/index.html">OOP א&#x27;: ירושה, בנאים, תכנון היררכייה</a></nav>
+<p class="dl">⬇ <a href="lesson-04-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="פתרונות-oop-א-שיעור-4-הכלה">פתרונות – OOP א' שיעור 4: הכלה</h1>
+<h2 id="רמה-א">רמה א'</h2>
+<h3 id="שאלה-1-ירושה-או-הכלה">שאלה 1 – ירושה או הכלה?</h3>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 39%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זוג</th>
+<th>יחס</th>
+<th>השורה בקוד</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Car ו-Engine</td>
+<td>הכלה: למכונית יש מנוע</td>
+<td>private Engine engine; ב-Car</td>
+</tr>
+<tr class="even">
+<td>Teacher ו-Person</td>
+<td>ירושה: מורה הוא אדם</td>
+<td>public class Teacher : Person</td>
+</tr>
+<tr class="odd">
+<td>School ו-Teacher</td>
+<td>הכלה של הרבה: בבית ספר יש מורים</td>
+<td>private Teacher[] teachers; ומונה ב-School</td>
+</tr>
+<tr class="even">
+<td>Dog ו-Animal</td>
+<td>ירושה: כלב הוא חיה</td>
+<td>public class Dog : Animal</td>
+</tr>
+<tr class="odd">
+<td>Order ו-Date</td>
+<td>הכלה: להזמנה יש תאריך</td>
+<td>private Date date; ב-Order</td>
+</tr>
+<tr class="even">
+<td>Laptop ו-Computer</td>
+<td>ירושה: מחשב נייד הוא מחשב</td>
+<td>public class Laptop : Computer</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-2-מה-יודפס">שאלה 2 – מה יודפס?</h3>
+<p>א.</p>
+<pre class="csharp"><code>True False
+10/5/2018</code></pre>
+<p>ב. שני עצמים: אחד נוצר בשורה 1, והשני בשורה 3.</p>
+<p>ג. d ו-a.bought מצביעים על אותו עצם Date, שבו השנה כבר 2018.
+ל-b.bought יש עצם Date נפרד עם 10/5/2021. לכן הכיסא a בן 6 שנים בשנת
+2024, והכיסא b בן 3. (הרצנו.)</p>
+<h2 id="רמה-ב">רמה ב'</h2>
+<h3 id="שאלה-3-יתקמפל">שאלה 3 – יתקמפל?</h3>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 84%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קטע</th>
+<th>תשובה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>א</td>
+<td>לא מתקמפל: year היא private ב-Date, ו-Chair לא רואה אותה (CS0122).
+צריך bought.GetYear()</td>
+</tr>
+<tr class="even">
+<td>ב</td>
+<td>מתקמפל ומדפיס 2020</td>
+</tr>
+<tr class="odd">
+<td>ג</td>
+<td>לא מתקמפל: d הוא משתנה מקומי שלא קיבל ערך (CS0165)</td>
+</tr>
+<tr class="even">
+<td>ד</td>
+<td>מתקמפל, ונופל בזמן ריצה עם NullReferenceException: bought הוא null,
+ו-IsOld קוראת ל-bought.GetYear()</td>
+</tr>
+<tr class="odd">
+<td>ה</td>
+<td>לא מתקמפל: הבנאי של Chair לא קורא ל-base, ול-Date אין בנאי בלי
+פרמטרים. וגם בלי השגיאה, זה תכנון שגוי: כיסא הוא לא תאריך</td>
+</tr>
+</tbody>
+</table>
+<p>(הרצנו את כל החמישה. בסעיף ה, ב-Visual Studio השגיאה היא CS7036,
+וב-mono היא CS1729.)</p>
+<h3 id="שאלה-4-כלי-רכב-וחוזה">שאלה 4 – כלי רכב וחוזה</h3>
+<p>א–ב.</p>
+<pre class="csharp"><code> 1  public class Vehicle
+2  {
+3      protected string plate;
+4      protected Contract contract;
+5      public Vehicle(string plate, Contract contract)
+6      {
+7          this.plate = plate;
+8          this.contract = contract;
+9      }
+10      public double Payment() { return contract.Total(); }
+11  }
+12  public class Truck : Vehicle
+13  {
+14      private double maxLoad;
+15      public Truck(string plate, Contract contract, double maxLoad) : base(plate, contract)
+16      {
+17          this.maxLoad = maxLoad;
+18      }
+19      public double GetMaxLoad() { return maxLoad; }
+20  }</code></pre>
+<p>ג.</p>
+<pre class="csharp"><code>1  Truck t = new Truck(&quot;98-765-43&quot;, new Contract(&quot;Avi&quot;, 2500.5, 6), 8.5);
+2  Console.WriteLine(t.Payment() + &quot; &quot; + t.GetMaxLoad());</code></pre>
+<p>יודפס 15003 8.5. (הרצנו.)</p>
+<p>ד. Payment היא O(1): היא קוראת פעם אחת ל-Total, שגם בה אין לולאה.</p>
+<h3 id="שאלה-5-כיתה-עם-כיסאות">שאלה 5 – כיתה עם כיסאות</h3>
+<p>א–ב.</p>
+<pre class="csharp"><code> 1  public bool Add(Chair c)
+2  {
+3      if (count == chairs.Length) return false;
+4      chairs[count] = c;
+5      count++;
+6      return true;
+7  }
+8  public int CountOld(int thisYear)
+9  {
+10      int c = 0;
+11      for (int i = 0; i &lt; count; i++)
+12          if (chairs[i].IsOld(thisYear)) c++;
+13      return c;
+14  }</code></pre>
+<p>ג. בתאים שעוד לא מילאנו יש null. כשהלולאה מגיעה אליהם, הקריאה ל-IsOld
+נופלת עם NullReferenceException.</p>
+<p>ד. Add היא O(1). CountOld היא O(n), כאשר n הוא מספר הכיסאות בכיתה:
+הלולאה עוברת פעם אחת על כל כיסא, ו-IsOld היא O(1).</p>
+<p>בדיקה (הרצנו): כיתה עם 3 מקומות, ובה כיסאות מ-2015, 2022 ו-2019. כיסא
+רביעי לא נכנס (Add מחזירה False), ו-CountOld של 2024 מחזירה 2.</p>
+<h2 id="רמה-ג">רמה ג'</h2>
+<h3 id="שאלה-6-מלון-25-נק">שאלה 6 – מלון (25 נק')</h3>
+<p>א. (6 נק')</p>
+<pre class="csharp"><code> 1  public class Guest
+2  {
+3      private string name;
+4      private string phone;
+5      public Guest(string name, string phone)
+6      {
+7          this.name = name;
+8          this.phone = phone;
+9      }
+10      public string GetName() { return name; }
+11  }
+12  public class Room
+13  {
+14      private int number;
+15      private int beds;
+16      private Guest guest;
+17      public Room(int number, int beds)
+18      {
+19          this.number = number;
+20          this.beds = beds;
+21          guest = null;
+22      }
+23      public int GetNumber() { return number; }
+24      public Guest GetGuest() { return guest; }</code></pre>
+<p>ניקוד: Guest, עם תכונות, בנאי ו-GetName – 2. תכונות Room, כולל guest
+מסוג Guest – 2. בנאי Room שמשאיר את החדר פנוי – 1. הפעולות Get – 1.</p>
+<p>ב. (5 נק') ממשיכים את המחלקה Room:</p>
+<pre class="csharp"><code>25      public bool IsFree() { return guest == null; }
+26      public bool CheckIn(Guest g)
+27      {
+28          if (!IsFree()) return false;
+29          guest = g;
+30          return true;
+31      }
+32  }</code></pre>
+<p>ניקוד: IsFree – 2. CheckIn עם בדיקה שהחדר פנוי והחזרת false – 3.</p>
+<p>ג. (5 נק')</p>
+<pre class="csharp"><code> 1  public class Hotel
+2  {
+3      private Room[] rooms;
+4      public Hotel(int n)
+5      {
+6          rooms = new Room[n];
+7          for (int i = 0; i &lt; n; i++)
+8              rooms[i] = new Room(i + 1, 2);
+9      }
+10      public Room GetRoom(int number) { return rooms[number - 1]; }</code></pre>
+<p>ניקוד: יצירת המערך – 1. לולאה שיוצרת חדר בכל תא, עם המספר i + 1 – 3.
+GetRoom עם התא number - 1 – 1.</p>
+<p>ד. (9 נק') ממשיכים את המחלקה Hotel:</p>
+<pre class="csharp"><code>11      public int CountFree()
+12      {
+13          int c = 0;
+14          for (int i = 0; i &lt; rooms.Length; i++)
+15              if (rooms[i].IsFree()) c++;
+16          return c;
+17      }
+18      public int FindGuest(string name)
+19      {
+20          for (int i = 0; i &lt; rooms.Length; i++)
+21              if (!rooms[i].IsFree() &amp;&amp; rooms[i].GetGuest().GetName() == name)
+22                  return rooms[i].GetNumber();
+23          return -1;
+24      }
+25  }</code></pre>
+<p>ניקוד: CountFree – 3. FindGuest – 4, מתוכם 1 על הבדיקה שהחדר תפוס
+לפני הקריאה ל-GetGuest: בחדר פנוי GetGuest מחזירה null, ו-GetName עליו
+נופלת. סיבוכיות ונימוק – 2.</p>
+<p>סיבוכיות: שתי הפעולות O(n), כאשר n הוא מספר החדרים במלון. בכל אחת יש
+לולאה אחת על כל החדרים, ובכל מעבר מספר קבוע של פעולות.</p>
+<p>בדוגמה (הרצנו): CheckIn מחזירה True, False ו-True. CountFree מחזירה
+2, FindGuest של Omer מחזירה 4, ושל Lior מחזירה -1.</p>
+
+</main></body></html>

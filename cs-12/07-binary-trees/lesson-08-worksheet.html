@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עצים בינאריים, שיעור 8 – דף עבודה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/07-binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="lesson-08-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="עצים-בינאריים-שיעור-8-דף-עבודה">עצים בינאריים, שיעור 8 – דף
+עבודה</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>אפשר להיעזר בדף ההסבר בכל התרגילים. העצים t1 ו־t2 מצוירים בדף ההסבר
+של שיעור 1. בתרגילי הכתיבה משתמשים בתור ולא ברקורסיה, והעץ אינו ריק.</p>
+<h2 id="תרגילים-בכיתה">תרגילים בכיתה</h2>
+<h3 id="תרגיל-1">תרגיל 1 ▂</h3>
+<p>עקבו אחרי LevelOrder(t1). כתבו אחרי כל צומת שיוצא מה מחכה בתור.</p>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 71%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>יצא</th>
+<th>מחכים בתור</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-2">תרגיל 2 ▂▄</h3>
+<p>מה קורה כשמריצים את הפעולה על t2? מצאו את השגיאה ותקנו אותה.</p>
+<pre class="csharp"><code>1  static void BadLevelOrder(BinNode&lt;int&gt; t)
+2  {
+3      Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+4      q.Insert(t);
+5      while (!q.IsEmpty())
+6      {
+7          BinNode&lt;int&gt; p = q.Remove();
+8          Console.Write(p.GetValue() + &quot; &quot;);
+9          q.Insert(p.GetLeft());
+10         q.Insert(p.GetRight());
+11     }
+12 }</code></pre>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 81%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עץ</th>
+<th>פלט אחרי התיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>t2</td>
+<td>3 8 5 2 1 4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-3">תרגיל 3 ▂▄</h3>
+<p>כתבו פעולה CountLeaves(t) שמחזירה את מספר העלים בעזרת תור.</p>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 64%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עץ</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>t1</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>t2</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="אתגר">אתגר ▂▄▆</h3>
+<p>כתבו פעולה RightView(t) שמדפיסה את הצומת האחרון בכל רמה. רמז: השתמשו
+בסימן סוף רמה, ובפעולה Head של התור.</p>
+<table>
+<colgroup>
+<col style="width: 68%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עץ</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>t1</td>
+<td>5 2 6 1</td>
+</tr>
+<tr class="even">
+<td>t2</td>
+<td>3 5 4</td>
+</tr>
+<tr class="odd">
+<td>העץ השרוך</td>
+<td>1 2 3 4</td>
+</tr>
+</tbody>
+</table>
+<h2 id="כרטיס-יציאה">כרטיס יציאה</h2>
+<pre class="csharp"><code>1  static int Mys(BinNode&lt;int&gt; t)
+2  {
+3      Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+4      q.Insert(t);
+5      int last = 0;
+6      while (!q.IsEmpty())
+7      {
+8          BinNode&lt;int&gt; p = q.Remove();
+9          last = p.GetValue();
+10         if (p.HasLeft())
+11             q.Insert(p.GetLeft());
+12         if (p.HasRight())
+13             q.Insert(p.GetRight());
+14     }
+15     return last;
+16 }</code></pre>
+<ol type="1">
+<li><p>מה מחזירה Mys(t2)? ______________________</p></li>
+<li><p>מה הפעולה מחזירה, במשפט אחד? ______________________</p></li>
+</ol>
+<h2 id="תרגול-נוסף">תרגול נוסף</h2>
+<h3 id="תרגיל-4">תרגיל 4 ▂</h3>
+<p>כתבו פעולה MaxWithQueue(t) שמחזירה את הערך הגדול ביותר.</p>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 64%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עץ</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>t1</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>t2</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-5">תרגיל 5 ▂▄</h3>
+<p>כתבו פעולה שמדפיסה את העץ לפי רמות, ובכל רמה מימין לשמאל.</p>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עץ</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>t1</td>
+<td>5 2 9 6 7 4 1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-6">תרגיל 6 ▂▄</h3>
+<p>כתבו פעולה FirstEven(t) שמחזירה את הערך הזוגי הראשון בסריקה לפי רמות,
+או מינוס 1 אם אין. הפעולה עוצרת ברגע שהיא מוצאת.</p>
+<table>
+<colgroup>
+<col style="width: 75%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עץ</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>t1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>t2</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>השורש 1 עם הבנים 3 ו־5</td>
+<td>-1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-7">תרגיל 7 ▂▄▆</h3>
+<p>כתבו פעולה שמדפיסה כל רמה בשורה נפרדת, עם מספר הרמה בתחילת השורה.</p>
+<pre class="csharp"><code>level 0: 3
+level 1: 8 5
+level 2: 2 1 4</code></pre>
+
+</main></body></html>

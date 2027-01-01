@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – שיעור 6: קיים ולכל</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/07-binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="lesson-06-worksheet-2.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-שיעור-6-קיים-ולכל">דף עבודה – שיעור 6: קיים ולכל</h1>
+<h2 id="רמה-א-קיים-ולכל">רמה א' – קיים ולכל</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>בכל הדף משתמשים בשלושת העצים הקבועים t1, t2 ו-t3:</p>
+<p><img src="media/image1.png" style="width:6in;height:1.70845in"
+alt="העצים t1, t2, t3" /></p>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static bool Exists(BinNode&lt;int&gt; t, int x)
+{
+    if (t == null)
+        return false;
+    if (t.GetValue() == x)
+        return true;
+    return Exists(t.GetLeft(), x) || Exists(t.GetRight(), x);
+}</code></pre>
+<p>א. מה מחזירות הקריאות Exists(t1, 7), Exists(t1, 8) ו-Exists(null,
+5)?</p>
+<p>ב. בקריאה Exists(t2, 1): את הערכים של אילו צמתים הפעולה בודקת, ובאיזה
+סדר? לאילו צמתים היא לא מגיעה בכלל, ולמה?</p>
+<p>ג. כמה קריאות לפעולה מתבצעות בקריאה Exists(t2, 8), וכמה בקריאה
+Exists(t2, 7)? ספרו גם את הקריאה הראשונה וגם קריאות על null.</p>
+<p>ד. למה עבור עץ ריק הפעולה מחזירה false?</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static bool AllPositive(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return true;
+    if (t.GetValue() &lt;= 0)
+        return false;
+    return AllPositive(t.GetLeft()) &amp;&amp; AllPositive(t.GetRight());
+}</code></pre>
+<p>א. מה מחזירות הקריאות AllPositive(t1) ו-AllPositive(null)? למה עבור
+עץ ריק הפעולה מחזירה true?</p>
+<p>ב. כתבו פעולה bool AllLess(BinNode&lt;int&gt; t, int x) שמחזירה true
+אם כל הערכים בעץ קטנים מ-x, ו-false אחרת.</p>
+<table>
+<colgroup>
+<col style="width: 61%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AllLess(t1, 10)</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<td>AllLess(t1, 9)</td>
+<td>false</td>
+</tr>
+<tr class="odd">
+<td>AllLess(t2, 9)</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<td>AllLess(null, 0)</td>
+<td>true</td>
+</tr>
+</tbody>
+</table>
+<p>ג. מהי סיבוכיות זמן הריצה של AllLess במקרה הגרוע? נמקו. מתי הפעולה
+מסתיימת אחרי בדיקה של צומת אחד בלבד?</p>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>עץ בינארי נקרא <strong>מלא</strong> אם לכל צומת בו יש 0 בנים או 2
+בנים. עץ ריק ועץ עם צומת אחד הם עצים מלאים.</p>
+<p>כתבו פעולה bool IsFull(BinNode&lt;int&gt; t) שמחזירה true אם העץ מלא,
+ו-false אחרת.</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 17%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>מוחזר</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IsFull(t1)</td>
+<td>false</td>
+<td>ל-7 ול-2 יש בן אחד</td>
+</tr>
+<tr class="even">
+<td>IsFull(t2)</td>
+<td>false</td>
+<td>ל-5 יש בן אחד</td>
+</tr>
+<tr class="odd">
+<td>IsFull(t3)</td>
+<td>false</td>
+<td>לכל צומת פנימי יש בן אחד</td>
+</tr>
+<tr class="even">
+<td>IsFull(null)</td>
+<td>true</td>
+<td>עץ ריק</td>
+</tr>
+</tbody>
+</table>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. האם זו תבנית "קיים" או תבנית "לכל"? נמקו.</p>
+<p>ג. מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h2 id="רמה-ב-באג-ושאלות-הפוכות">רמה ב' – באג ושאלות הפוכות</h2>
+<h3 id="שאלה-4-מצאו-את-הבאג">שאלה 4 – מצאו את הבאג</h3>
+<p>הפעולה אמורה להחזיר true אם כל הערכים בעץ חיוביים:</p>
+<pre class="csharp"><code>public static bool AllPositive(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return true;
+    if (t.GetValue() &gt; 0)
+        return true;
+    return AllPositive(t.GetLeft()) &amp;&amp; AllPositive(t.GetRight());
+}</code></pre>
+<p>א. מה מחזירה הפעולה עבור t1? ומה היא מחזירה עבור עץ עם שלושה צמתים,
+שבשורש שלו ‎-3 ובניו ‎-1 ו-‎-4?</p>
+<p>ב. הראו שהפעולה מחזירה true עבור כל עץ. רמז: אילו ערכים יכולה להחזיר
+כל אחת משלוש שורות ה-return?</p>
+<p>ג. תקנו את הפעולה. מספיק לשנות שתי שורות.</p>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p>כתבו פעולה bool ParentBigger(BinNode&lt;int&gt; t) שמחזירה true אם
+הערך בכל צומת גדול מהערכים של הבנים שלו, ו-false אחרת. עבור עץ ריק
+הפעולה מחזירה true.</p>
+<p>עבור t1, t2 ו-t3 הפעולה מחזירה false. עבור העץ הבא היא מחזירה
+true:</p>
+<p><img src="media/image2.png" style="width:6in;height:3.89641in"
+alt="עץ שעבורו ParentBigger מחזירה true" /></p>
+<p>א. כתבו את הפעולה. שימו לב: לא לכל צומת יש שני בנים.</p>
+<p>ב. מהי סיבוכיות זמן הריצה? נמקו.</p>
+<p>ג. תלמיד טען שמספיק לבדוק שהשורש גדול משני הבנים שלו. הציגו עץ שעבורו
+הבדיקה של התלמיד מצליחה, אבל ParentBigger מחזירה false.</p>
+<h3 id="שאלה-6-שאלות-הפוכות">שאלה 6 – שאלות הפוכות</h3>
+<p>בשאלה זו משתמשים בפעולה IsFull משאלה 3.</p>
+<p>א. הציגו עץ עם יותר מ-3 צמתים שעבורו IsFull מחזירה false בגלל צומת
+אחד בלבד: לכל שאר הצמתים יש 0 בנים או 2 בנים.</p>
+<p>ב. הוסיפו לעץ מסעיף א צומת אחד, כך ש-IsFull תחזיר true.</p>
+<p>ג. האם יש עץ מלא עם 6 צמתים? נמקו. רמז: בעץ מלא, מה הקשר בין מספר
+העלים למספר הצמתים הפנימיים?</p>
+<h2 id="רמה-ג-בנוסח-בגרות">רמה ג' – בנוסח בגרות</h2>
+<h3 id="שאלה-7">שאלה 7</h3>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static int Tilt(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return 0;
+    int s = Tilt(t.GetLeft()) + Tilt(t.GetRight());
+    if (t.HasLeft() &amp;&amp; !t.HasRight())
+        return s + 1;
+    if (!t.HasLeft() &amp;&amp; t.HasRight())
+        return s - 1;
+    return s;
+}</code></pre>
+<p><strong>א.</strong> (5 נק') מה יחזירו הקריאות Tilt(t1), Tilt(t2)
+ו-Tilt(t3)?</p>
+<p><strong>ב.</strong> (3 נק') מה מחזירה הפעולה Tilt עבור עץ כלשהו? תארו
+באופן כללי, ולא על דוגמה.</p>
+<p><strong>ג.</strong> (7 נק') עץ נקרא <strong>נוטה שמאלה</strong> אם
+לכל צומת בו שיש לו בן יחיד, הבן היחיד הוא בן שמאלי. כתבו פעולה bool
+AllLeaning(BinNode&lt;int&gt; t) שמחזירה true אם העץ נוטה שמאלה, ו-false
+אחרת. עבור t2 יוחזר true, ועבור t1 ו-t3 יוחזר false.</p>
+<p><strong>ד.</strong> (4 נק') מהו הערך הגדול ביותר ש-Tilt יכולה להחזיר
+עבור עץ עם 6 צמתים? הציגו עץ שעבורו הוא מוחזר. מה מחזירה AllLeaning עבור
+העץ שהצגתם?</p>
+<p><strong>ה.</strong> (3 נק') הציגו עץ עם יותר מ-3 צמתים, שונה מ-t1,
+שעבורו Tilt מחזירה 0 ו-AllLeaning מחזירה false.</p>
+<p><strong>ו.</strong> (3 נק') מהי סיבוכיות זמן הריצה של Tilt ושל הפעולה
+שכתבתם בסעיף ג? נמקו.</p>
+
+</main></body></html>

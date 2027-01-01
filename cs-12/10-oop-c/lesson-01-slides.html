@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP ג&#x27; – שיעור 1: תכונות ופעולות static</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style>
+:root{--dark:#14213D;--light:#F7F5EF;--ink:#1C2430;--soft:#4A5568;--acc:#B4521A;--acc2:#1F6F7F;--ans:#E9F2F1;--code:#1E2433;--codeink:#E8EDF5;--exit:#F2C14E;}
+body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;background:var(--light);direction:rtl;text-align:right;display:flex;flex-direction:column;gap:28px;font-family:'Rubik',Arial,sans-serif;}
+section.dark{background:var(--dark);color:#F2F4F8;}
+section.ans{background:var(--ans);}
+section.exit{background:var(--exit);}
+section.cover{background:var(--dark);color:#F2F4F8;justify-content:center;}
+h1{font-size:96px;font-weight:700;line-height:1.1;}
+h2{font-size:56px;font-weight:700;line-height:1.15;color:var(--dark);}
+section.dark h2,section.cover h2{color:#F2F4F8;}
+h3{font-size:36px;font-weight:600;line-height:1.2;color:var(--dark);}
+p{font-size:36px;line-height:1.45;}
+.eyebrow{font-size:26px;font-weight:600;color:var(--acc);letter-spacing:1px;}
+section.ans .eyebrow{color:var(--acc2);}
+section.dark .eyebrow,section.cover .eyebrow{color:#F2C14E;}
+section.exit .eyebrow{color:#5A3A00;}
+.sub{font-size:36px;color:#BFD8D5;}
+.big{font-size:46px;font-weight:600;line-height:1.3;}
+.muted{color:var(--soft);font-size:30px;}
+.ic{color:#1F5F99;}
+section.dark .ic,section.cover .ic{color:#9CC9FF;}
+ul.bl{font-size:36px;line-height:1.5;padding-right:44px;}
+ul.bl li{margin-bottom:12px;}
+.code{direction:ltr;text-align:left;background:var(--code);border-radius:14px;padding:24px 32px;align-self:flex-start;}
+.code p{white-space:nowrap;font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.5;color:var(--codeink);direction:ltr;text-align:left;}
+.code.sm p{font-size:24px;line-height:1.4;}
+.code.xs p{line-height:1.3;}
+.code .cm{color:#8FA3BF;}
+.codelbl{font-size:26px;font-weight:600;color:var(--soft);}
+.out{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:6px 18px;color:var(--ink);}
+.rowline{display:flex;flex-direction:row;align-items:center;gap:20px;}
+.cols{display:flex;flex-direction:row;gap:56px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.colnar{display:flex;flex-direction:column;gap:20px;}
+.card{background:#FFFFFF;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc2);}
+section.ans .card{background:#FBFDFD;}
+.chain{direction:ltr;display:flex;flex-direction:row;align-items:flex-start;gap:14px;align-self:flex-start;}
+.ncol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.hv{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;font-weight:700;color:var(--acc2);padding:14px 4px;}
+.node{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;font-weight:700;background:#FFFFFF;border:3px solid var(--dark);border-radius:12px;padding:10px 26px;color:var(--ink);text-align:center;}
+.node.lost{border:3px dashed #A0AEC0;color:#8A94A6;background:#EEF0F3;}
+.node.hl{background:#FDE7C8;}
+.arr{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;color:var(--dark);padding:12px 0;}
+.nul{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;color:var(--soft);padding:14px 0;}
+.plab{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;font-weight:700;color:var(--acc);text-align:center;}
+.trow{display:flex;flex-direction:row;gap:0;border-bottom:2px solid #D5DCE3;align-items:stretch;}
+.trow.th{border-bottom:3px solid var(--dark);}
+.tc{padding:10px 16px;font-size:30px;line-height:1.35;}
+.trow.th .tc{font-weight:700;color:var(--dark);}
+.tc.l{direction:ltr;text-align:left;font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tbl{display:flex;flex-direction:column;align-self:stretch;}
+.pill{font-size:28px;font-weight:600;background:var(--dark);color:#F2F4F8;border-radius:40px;padding:6px 22px;align-self:flex-start;}
+.rule{font-size:44px;font-weight:700;color:var(--dark);background:#FFFFFF;border-right:12px solid var(--acc);padding:24px 32px;border-radius:8px;}
+.code.tiny p{font-size:20px;line-height:1.28;}
+.tc.c{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tree{direction:ltr;align-self:flex-start;}
+.trees{display:flex;flex-direction:row;gap:56px;align-items:flex-end;direction:rtl;align-self:flex-start;}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.tlab{font-family:'Rubik',Arial,sans-serif;font-size:28px;font-weight:600;color:var(--acc2);text-align:center;direction:rtl;}
+
+.small{font-size:30px;line-height:1.4;}
+.tc p{font-size:inherit;line-height:inherit;}
+.steps{display:flex;flex-direction:row;gap:28px;align-self:stretch;}
+.step{flex:1;background:#FFFFFF;border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--acc);}
+.step .num{font-family:'JetBrains Mono','Courier New',monospace;font-size:56px;font-weight:700;color:var(--acc);}
+.step p{font-size:32px;line-height:1.4;}
+.verdict{font-size:40px;font-weight:700;color:var(--acc2);}
+.code .ln{color:#6B7A90;}
+.objrow{display:flex;flex-direction:row;gap:28px;align-items:stretch;align-self:flex-start;}
+.obj{background:#FFFFFF;border:3px solid var(--dark);border-radius:14px;padding:18px 28px;display:flex;flex-direction:column;gap:6px;}
+.obj.cls{background:var(--dark);border-color:var(--dark);}
+.obj .on{font-size:28px;font-weight:600;color:var(--acc2);}
+.obj.cls .on{color:#F2C14E;}
+.obj .ov{font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;font-weight:700;color:var(--ink);direction:ltr;text-align:left;}
+.obj.cls .ov{color:#F2F4F8;}
+.ok{color:#1F6F4A;font-weight:700;}
+.bad{color:#A3361A;font-weight:700;}
+section.dark .card p{color:var(--ink);}
+section.dark .card .ic{color:#1F5F99;}
+.tc.n{text-align:center;direction:ltr;font-family:'JetBrains Mono','Courier New',monospace;}
+.tc.hc{text-align:center;}
+</style></head>
+<body>
+<div id="vbar"><a href="../../cs-12/10-oop-c/index.html">→ חזרה</a><span class="t">OOP ג&#x27; – שיעור 1: תכונות ופעולות static</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s001" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">OOP ג' · י"ב</p>
+<h1>שיעור 1 – תכונות ופעולות static</h1>
+<p class="sub">תכונה אחת לכל המחלקה: מונים, מספרים רצים ומעקב</p>
+</section>
+<section id="s002" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">שיעור 1</p>
+<h2>מה היום</h2>
+<ul class="bl"><li>חזרה: virtual מול הסתרה</li><li>תכונה של עצם מול תכונה של מחלקה</li><li>מונה בבנאי ומספר רץ</li><li>static וירושה: בנאי האב סופר גם את הבנים</li><li>מה מתקמפל ומה לא</li><li>כרטיס יציאה</li></ul>
+</section>
+<section id="s003" class="" dir="rtl" lang="he">
+<p class="eyebrow">חזרה · 10 דקות</p>
+<h2>מה יודפס?</h2>
+<div class="code "><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public class A</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public virtual void Show() { Console.Write("A1 "); }</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public void Print() { Console.Write("A2 "); }</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;public class B : A</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public override void Show() { Console.Write("B1 "); }</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public new void Print() { Console.Write("B2 "); }</p><p><span class="ln">10</span>&nbsp;&nbsp;}</p></div>
+<div class="rowline"><div class="code "><p><span class="ln">11</span>&nbsp;&nbsp;A x = new B();</p><p><span class="ln">12</span>&nbsp;&nbsp;x.Show();</p><p><span class="ln">13</span>&nbsp;&nbsp;x.Print();</p><p><span class="ln">14</span>&nbsp;&nbsp;((B)x).Print();</p></div><p class="muted">x מטיפוס A, והעצם מטיפוס B</p></div>
+<aside>חזרה מרווחת מ-OOP ב'. לתת 3 דקות לבד, ואז לשאול מי כתב A2 בשורה 13 ולמה.</aside></section>
+<section id="s004" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">חזרה · תשובה</p>
+<h2 style="direction:ltr;text-align:right">B1 A2 B2</h2>
+<div class="tbl"><div class="trow th"><div class="tc" style="flex:1"><p>שורה</p></div><div class="tc" style="flex:1"><p>מה נבחר</p></div><div class="tc" style="flex:5"><p>למה</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>12</p></div><div class="tc" style="flex:1"><p>B1</p></div><div class="tc" style="flex:5"><p>Show היא virtual ונדרסה, ולכן נבחרת הגרסה של העצם</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>13</p></div><div class="tc" style="flex:1"><p>A2</p></div><div class="tc" style="flex:5"><p>Print בלי virtual: הסתרה. נבחרת לפי טיפוס ההפניה, A</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>14</p></div><div class="tc" style="flex:1"><p>B2</p></div><div class="tc" style="flex:5"><p>אחרי ההסבה ההפניה מטיפוס B</p></div></div></div>
+<p class="rule">virtual – לפי העצם. בלי virtual – לפי טיפוס ההפניה.</p>
+</section>
+<section id="s005" class="" dir="rtl" lang="he">
+<p class="eyebrow">בעיה</p>
+<h2>כמה מכוניות נוצרו?</h2>
+<div class="cols"><div class="colnar"><div class="code "><p><span class="ln">1</span>&nbsp;&nbsp;public class Car</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private int count = 0;</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public Car() { count++; }</p><p><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public int GetCount() { return count; }</p><p><span class="ln">6</span>&nbsp;&nbsp;}</p></div><div class="code "><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;Car a = new Car();</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;Car b = new Car();</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;Car c = new Car();</p><p><span class="ln">10</span>&nbsp;&nbsp;Console.WriteLine(c.GetCount());</p></div></div>
+<div class="col"><p class="codelbl">פלט</p><p class="out">1</p>
+<p>לכל עצם יש עותק משלו של count.</p><p>כל בנאי מגדיל את העותק של העצם החדש, מ-0 ל-1. אף עצם לא יודע על האחרים.</p></div></div>
+<aside>לשאול קודם מה הם מצפים שיודפס. רוב הכיתה תגיד 3.</aside></section>
+<section id="s006" class="" dir="rtl" lang="he">
+<p class="eyebrow">הפתרון</p>
+<h2>static: עותק אחד לכל המחלקה</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public class Car</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private static int count = 0;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private int id;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public Car()</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;count++;</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;id = count;</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public int GetId() { return id; }</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public static int GetCount() { return count; }</p><p><span class="ln">12</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><div class="code sm"><p><span class="ln">13</span>&nbsp;&nbsp;Car a = new Car();</p><p><span class="ln">14</span>&nbsp;&nbsp;Car b = new Car();</p><p><span class="ln">15</span>&nbsp;&nbsp;Car c = new Car();</p><p><span class="ln">16</span>&nbsp;&nbsp;Console.WriteLine(Car.GetCount());&nbsp;  <span class="cm">// 3</span></p><p><span class="ln">17</span>&nbsp;&nbsp;Console.WriteLine(b.GetId());&nbsp; &nbsp; &nbsp; &nbsp; <span class="cm">// 2</span></p></div>
+<p>count שייכת למחלקה, לא לעצם. כל הבנאים מגדילים את אותו משתנה.</p>
+<p>id היא תכונה רגילה: כל עצם שומר בה את המספר שקיבל.</p></div></div>
+</section>
+<section id="s007" class="" dir="rtl" lang="he">
+<p class="eyebrow">בזיכרון</p>
+<h2>מחלקה אחת, שלושה עצמים</h2>
+<div class="objrow">
+<div class="obj cls"><p class="on">המחלקה Car</p><p class="ov">count = 3</p></div>
+<div class="obj"><p class="on">העצם a</p><p class="ov">id = 1</p></div>
+<div class="obj"><p class="on">העצם b</p><p class="ov">id = 2</p></div>
+<div class="obj"><p class="on">העצם c</p><p class="ov">id = 3</p></div>
+</div>
+<ul class="bl"><li>count נוצרת פעם אחת, לפני העצם הראשון, ולא בכל new</li><li>כל העצמים רואים את אותה count</li><li>לכל עצם id משלו, ואחרי הבנייה היא לא משתנה</li></ul>
+<aside>לצייר את זה על הלוח בכל שאלת מעקב עם static: ריבוע למחלקה, ריבוע לכל עצם.</aside></section>
+<section id="s008" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">הכלל</p>
+<h2>שני סוגי תכונות</h2>
+<div class="cards" style="display:flex;flex-direction:row;gap:40px;">
+<div class="card" style="flex:1"><h3>תכונת מופע</h3><p>עותק לכל עצם. ניגשים דרך עצם: <span class="ic">&lrm;b.GetId()&lrm;</span></p></div>
+<div class="card" style="flex:1"><h3>תכונת static</h3><p>עותק אחד למחלקה. ניגשים דרך שם המחלקה: <span class="ic">&lrm;Car.GetCount()&lrm;</span></p></div>
+</div>
+<p class="big">פעולת static לא שייכת לאף עצם, ולכן היא רואה רק static.</p>
+</section>
+<section id="s009" class="" dir="rtl" lang="he">
+<p class="eyebrow">תבנית: מספר רץ</p>
+<h2>מעקב: עמודה ל-static, שורה לכל new</h2>
+<div class="tbl"><div class="trow th"><div class="tc" style="flex:3"><p>שורה</p></div><div class="tc hc" style="flex:2"><p>Car.count</p></div><div class="tc hc" style="flex:1"><p>a.id</p></div><div class="tc hc" style="flex:1"><p>b.id</p></div><div class="tc hc" style="flex:1"><p>c.id</p></div></div><div class="trow"><div class="tc" style="flex:3"><p>שורה 13: <span class="ic">&lrm;a = new Car()&lrm;</span></p></div><div class="tc n" style="flex:2"><p>1</p></div><div class="tc n" style="flex:1"><p>1</p></div><div class="tc n" style="flex:1"><p></p></div><div class="tc n" style="flex:1"><p></p></div></div><div class="trow"><div class="tc" style="flex:3"><p>שורה 14: <span class="ic">&lrm;b = new Car()&lrm;</span></p></div><div class="tc n" style="flex:2"><p>2</p></div><div class="tc n" style="flex:1"><p>1</p></div><div class="tc n" style="flex:1"><p>2</p></div><div class="tc n" style="flex:1"><p></p></div></div><div class="trow"><div class="tc" style="flex:3"><p>שורה 15: <span class="ic">&lrm;c = new Car()&lrm;</span></p></div><div class="tc n" style="flex:2"><p>3</p></div><div class="tc n" style="flex:1"><p>1</p></div><div class="tc n" style="flex:1"><p>2</p></div><div class="tc n" style="flex:1"><p>3</p></div></div></div>
+<p>התבנית <span class="ic">&lrm;count++; id = count;&lrm;</span> נותנת לכל עצם מספר משלו. הסדר חשוב: קודם מגדילים, אחר כך מעתיקים, ולכן המספור מתחיל ב-1.</p>
+</section>
+<section id="s010" class="" dir="rtl" lang="he">
+<p class="eyebrow">נסו בעצמכם · 5 דקות בזוגות</p>
+<h2>מה יודפס?</h2>
+<div class="code "><p><span class="ln">1</span>&nbsp;&nbsp;public class One</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private static int count = 0;</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private int num;</p><p><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public One(int x) { count++; num = x * count; }</p><p><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public One() : this(5) { count++; }</p><p><span class="ln">7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public override string ToString() { return num + "/" + count; }</p><p><span class="ln">8</span>&nbsp;&nbsp;}</p></div>
+<div class="code "><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;One a = new One(3);</p><p><span class="ln">10</span>&nbsp;&nbsp;One b = new One();</p><p><span class="ln">11</span>&nbsp;&nbsp;One c = new One(2);</p><p><span class="ln">12</span>&nbsp;&nbsp;Console.WriteLine(a + " " + b + " " + c);</p></div>
+<p class="muted">טבלת מעקב: count, ו-num של כל עצם. שימו לב לשורה 6.</p>
+</section>
+<section id="s011" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">תשובה</p>
+<h2 style="direction:ltr;text-align:right">3/4 10/4 8/4</h2>
+<div class="tbl"><div class="trow th"><div class="tc" style="flex:3"><p>שלב</p></div><div class="tc hc" style="flex:1"><p>count</p></div><div class="tc hc" style="flex:2"><p>num של העצם החדש</p></div></div><div class="trow"><div class="tc" style="flex:3"><p><span class="ic">&lrm;a = new One(3)&lrm;</span></p></div><div class="tc n" style="flex:1"><p>1</p></div><div class="tc n" style="flex:2"><p>3 · 1 = 3</p></div></div><div class="trow"><div class="tc" style="flex:3"><p>b: קודם <span class="ic">&lrm;this(5)&lrm;</span></p></div><div class="tc n" style="flex:1"><p>2</p></div><div class="tc n" style="flex:2"><p>5 · 2 = 10</p></div></div><div class="trow"><div class="tc" style="flex:3"><p>b: אחר כך הגוף של <span class="ic">&lrm;One()&lrm;</span></p></div><div class="tc n" style="flex:1"><p>3</p></div><div class="tc n" style="flex:2"><p>לא משתנה</p></div></div><div class="trow"><div class="tc" style="flex:3"><p><span class="ic">&lrm;c = new One(2)&lrm;</span></p></div><div class="tc n" style="flex:1"><p>4</p></div><div class="tc n" style="flex:2"><p>2 · 4 = 8</p></div></div></div>
+<p>num נקבעת בזמן הבנייה. count נקראת בזמן ההדפסה, ואז היא כבר 4 אצל כולם.</p>
+</section>
+<section id="s012" class="" dir="rtl" lang="he">
+<p class="eyebrow">static וירושה</p>
+<h2>מה יודפס? ומה ערכי st ו-sons בסוף?</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public class Father</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected static int st = 0;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public Father()</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;st++;</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.Write("F" + st + " ");</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;public class Son : Father</p><p><span class="ln">11</span>&nbsp;&nbsp;{</p><p><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private static int sons = 0;</p><p><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public Son()</p><p><span class="ln">14</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">15</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sons++;</p><p><span class="ln">16</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.Write("S" + sons + " ");</p><p><span class="ln">17</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">18</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><div class="code sm"><p><span class="ln">19</span>&nbsp;&nbsp;new Father();</p><p><span class="ln">20</span>&nbsp;&nbsp;new Son();</p><p><span class="ln">21</span>&nbsp;&nbsp;new Son();</p></div><p>רמז: מה קורה בבנאי של Son לפני השורה הראשונה שלו?</p></div></div>
+</section>
+<section id="s013" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">תשובה</p>
+<h2 style="direction:ltr;text-align:right">F1 F2 S1 F3 S2</h2>
+<div class="tbl"><div class="trow th"><div class="tc hc" style="flex:1"><p>שורה</p></div><div class="tc" style="flex:3"><p>מה רץ</p></div><div class="tc hc" style="flex:2"><p>פלט</p></div><div class="tc hc" style="flex:1"><p>st</p></div><div class="tc hc" style="flex:1"><p>sons</p></div></div><div class="trow"><div class="tc n" style="flex:1"><p>19</p></div><div class="tc" style="flex:3"><p><span class="ic">&lrm;Father()&lrm;</span></p></div><div class="tc n" style="flex:2"><p>F1</p></div><div class="tc n" style="flex:1"><p>1</p></div><div class="tc n" style="flex:1"><p>0</p></div></div><div class="trow"><div class="tc n" style="flex:1"><p>20</p></div><div class="tc" style="flex:3"><p><span class="ic">&lrm;Father()&lrm;</span> ואז <span class="ic">&lrm;Son()&lrm;</span></p></div><div class="tc n" style="flex:2"><p>F2 S1</p></div><div class="tc n" style="flex:1"><p>2</p></div><div class="tc n" style="flex:1"><p>1</p></div></div><div class="trow"><div class="tc n" style="flex:1"><p>21</p></div><div class="tc" style="flex:3"><p><span class="ic">&lrm;Father()&lrm;</span> ואז <span class="ic">&lrm;Son()&lrm;</span></p></div><div class="tc n" style="flex:2"><p>F3 S2</p></div><div class="tc n" style="flex:1"><p>3</p></div><div class="tc n" style="flex:1"><p>2</p></div></div></div>
+<ul class="bl"><li>בנאי הבן תמיד מריץ קודם בנאי של האב, גם כשלא כתוב <span class="ic">&lrm;base()&lrm;</span></li><li>st אחת משותפת לאב ולבן: היא סופרת את כל העצמים, גם בנים</li><li>sons שייכת ל-Son ונספרת רק בבנאי שלו</li></ul>
+</section>
+<section id="s014" class="" dir="rtl" lang="he">
+<p class="eyebrow">מה מתקמפל?</p>
+<h2>כל שורה לבד: מתקמפלת או שגיאת הידור?</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p><span class="ln">1</span>&nbsp;&nbsp;public class Counter</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private static int all = 0;</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private int mine = 0;</p><p><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public void Inc() { mine++; all++; }</p><p><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public static int GetAll() { return all; }</p><p><span class="ln">7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public int GetMine() { return mine; }</p><p><span class="ln">8</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><div class="tbl"><div class="trow th"><div class="tc" style="flex:1"><p>#</p></div><div class="tc" style="flex:8"><p>השורה</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>1</p></div><div class="tc l" style="flex:8"><p>c.Inc();</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>2</p></div><div class="tc l" style="flex:8"><p>Counter.GetAll()</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>3</p></div><div class="tc l" style="flex:8"><p>c.GetAll()</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>4</p></div><div class="tc l" style="flex:8"><p>Counter.GetMine()</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>5</p></div><div class="tc l" style="flex:8"><p>static void Zero() { mine = 0; }</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>6</p></div><div class="tc l" style="flex:8"><p>void Reset() { all = 0; }</p></div></div></div>
+<p class="muted">c הוא עצם מטיפוס Counter. שורות 5–6 נוספות למחלקה.</p></div></div>
+</section>
+<section id="s015" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">תשובה</p>
+<h2>static רואה רק static</h2>
+<div class="tbl"><div class="trow th"><div class="tc" style="flex:1"><p>#</p></div><div class="tc" style="flex:3"><p>תוצאה</p></div><div class="tc" style="flex:9"><p>למה</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>1</p></div><div class="tc" style="flex:3"><p><span class="ok">מתקמפלת</span></p></div><div class="tc" style="flex:9"><p>פעולת מופע דרך עצם</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>2</p></div><div class="tc" style="flex:3"><p><span class="ok">מתקמפלת</span></p></div><div class="tc" style="flex:9"><p>פעולת static דרך שם המחלקה</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>3</p></div><div class="tc" style="flex:3"><p><span class="bad">שגיאת הידור</span></p></div><div class="tc" style="flex:9"><p>ב-C# אסור לזמן static דרך עצם (ב-Java מותר)</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>4</p></div><div class="tc" style="flex:3"><p><span class="bad">שגיאת הידור</span></p></div><div class="tc" style="flex:9"><p>פעולת מופע צריכה עצם</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>5</p></div><div class="tc" style="flex:3"><p><span class="bad">שגיאת הידור</span></p></div><div class="tc" style="flex:9"><p>לפעולת static אין עצם, ולכן אין לה mine</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>6</p></div><div class="tc" style="flex:3"><p><span class="ok">מתקמפלת</span></p></div><div class="tc" style="flex:9"><p>פעולת מופע רואה גם את תכונות המחלקה</p></div></div></div>
+<aside>שורה 3 היא ההבדל מ-Java. בבגרות בגרסת C# זו שגיאת הידור.</aside></section>
+<section id="s016" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">לבגרות</p>
+<h2>מעקב עם static: ארבעה דברים לזכור</h2>
+<ul class="bl"><li>בטבלה: עמודה לכל תכונת static, שורה לכל new</li><li>new לבן: קודם בנאי האב. <span class="ic">&lrm;: this(...)&lrm;</span>: קודם הבנאי השני</li><li>פעולה שקוראת static מחזירה את הערך בזמן הקריאה, לא בזמן הבנייה</li><li>"מה מתקמפל": static רואה רק static, מופע רואה הכול</li></ul>
+</section>
+<section id="s017" class="exit" dir="rtl" lang="he">
+<p class="eyebrow">כרטיס יציאה</p>
+<h2>שתי שאלות, על דף</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p><span class="ln">1</span>&nbsp;&nbsp;public class Pen</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private static int n = 0;</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private int k;</p><p><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public Pen() { n += 2; k = n; }</p><p><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public int GetK() { return k; }</p><p><span class="ln">7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public static int GetN() { return n; }</p><p><span class="ln">8</span>&nbsp;&nbsp;}</p></div><div class="code sm"><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;Pen p1 = new Pen();</p><p><span class="ln">10</span>&nbsp;&nbsp;Pen p2 = new Pen();</p><p><span class="ln">11</span>&nbsp;&nbsp;Pen p3 = new Pen();</p><p><span class="ln">12</span>&nbsp;&nbsp;Console.WriteLine(p1.GetK() + " " + p3.GetK() + " " + Pen.GetN());</p></div></div>
+<div class="col"><p>1. מה יודפס?</p><p>2. מוחקים את המילה static משורה 3 בלבד. למה הקוד כבר לא מתקמפל? ציינו את מספר השורה.</p></div></div>
+<aside>תשובות: 1) 2 6 6. 2) שורה 7: פעולת static ניגשת לתכונת מופע. התשובות בפתיחה של שיעור 2.</aside></section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

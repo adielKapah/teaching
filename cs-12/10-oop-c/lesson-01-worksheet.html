@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP ג&#x27;, שיעור 1 – דף עבודה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/10-oop-c/index.html">OOP ג&#x27;: static, מופשטות, שאלות הסקה</a></nav>
+<p class="dl">⬇ <a href="lesson-01-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="oop-ג-שיעור-1-דף-עבודה-static">OOP ג', שיעור 1 – דף עבודה:
+static</h1>
+<p>שם: ____________  כיתה: ______</p>
+<p>אפשר להיעזר בדף ההסבר. בתרגילים 1–3, באתגר, בכרטיס היציאה ובתרגיל 5
+משתמשים במחלקה הזאת:</p>
+<pre class="csharp"><code>1  class Ticket
+2  {
+3      private static int sold = 0;
+4      private static int next = 1;
+5      private int number;
+6      private int price;
+7
+8      public Ticket(int price)
+9      {
+10         this.price = price;
+11         number = next;
+12         next = next + 2;
+13         sold++;
+14     }
+15
+16     public static int GetSold() { return sold; }
+17     public int GetNumber() { return number; }
+18     public int GetPrice() { return price; }
+19
+20     public static int Total(Ticket[] arr)
+21     {
+22         int sum = 0;
+23         for (int i = 0; i &lt; arr.Length; i++)
+24             sum = sum + arr[i].price;
+25         return sum;
+26     }
+27 }</code></pre>
+<h2 id="תרגילים-בכיתה">תרגילים בכיתה</h2>
+<h3 id="תרגיל-1">תרגיל 1 ▂</h3>
+<p>בתחילת התוכנית נוצרים שלושה כרטיסים, במחירים 50, 80 ו־30. מה מספר כל
+כרטיס, ומה מחזירה Ticket.GetSold()?</p>
+<h3 id="תרגיל-2">תרגיל 2 ▂▄</h3>
+<p>לכל חבר במחלקה כתבו אם הוא static או של עצם, והסבירו במשפט למה.</p>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 46%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>החבר</th>
+<th>static או של עצם</th>
+<th>למה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>sold</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>next</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>price</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>GetSold()</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Total(Ticket[] arr)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-3">תרגיל 3 ▂▄</h3>
+<p>בכל שורה יש שגיאת הידור. הסבירו אותה ותקנו.</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 57%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>השורה</th>
+<th>ההסבר והתיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>בתוך המחלקה: public static int GetSold() { return price; }</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Ticket t = new Ticket(5); Console.WriteLine(t.GetSold());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Console.WriteLine(Ticket.GetNumber());</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="אתגר">אתגר ▂▄▆</h3>
+<p>הוסיפו למחלקה תכונה static בשם maxPrice, שתמיד שומרת את המחיר הגבוה
+ביותר מבין הכרטיסים שנוצרו, ופעולה static בשם GetMaxPrice. אילו שורות
+צריך לשנות בבנאי?</p>
+<table>
+<colgroup>
+<col style="width: 51%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>כרטיסים במחירים 50, 80, 30</td>
+<td>Ticket.GetMaxPrice() מחזירה 80</td>
+</tr>
+</tbody>
+</table>
+<h2 id="כרטיס-יציאה">כרטיס יציאה</h2>
+<pre class="csharp"><code>1  new Ticket(40);
+2  new Ticket(60);
+3  Ticket t = new Ticket(10);
+4  Console.WriteLine(t.GetNumber() + &quot; &quot; + Ticket.GetSold());</code></pre>
+<ol type="1">
+<li><p>מה יודפס? (אלה הכרטיסים הראשונים בתוכנית.)</p></li>
+<li><p>למה המספר של t הוא לא 3?</p></li>
+</ol>
+<h2 id="תרגול-נוסף">תרגול נוסף</h2>
+<h3 id="תרגיל-4">תרגיל 4 ▂</h3>
+<pre class="csharp"><code>1  class A
+2  {
+3      public static int s = 0;
+4      public int x = 0;
+5      public A() { s++; x++; }
+6  }</code></pre>
+<p>בתוכנית נוצרים שלושה עצמים: a1, a2 ו־a3. מה הערך של a3.x, ומה הערך של
+A.s?</p>
+<h3 id="תרגיל-5">תרגיל 5 ▂▄</h3>
+<p>כתבו במחלקה Ticket פעולה static בשם Average, שמקבלת מערך של כרטיסים
+ומחזירה את המחיר הממוצע (double). היעזרו בפעולה Total.</p>
+<table>
+<colgroup>
+<col style="width: 83%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>כרטיסים במחירים 40, 60, 80</td>
+<td>60</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-6">תרגיל 6 ▂▄</h3>
+<pre class="csharp"><code>1  class Counter
+2  {
+3      private static int total = 0;
+4      private int mine = 0;
+5      public void Click() { mine++; total++; }
+6      public int GetMine() { return mine; }
+7      public static int GetTotal() { return total; }
+8  }</code></pre>
+<p>נוצרים שני עצמים, c1 ו־c2. לוחצים על c1 פעמיים ועל c2 פעם אחת. מה
+יחזירו c1.GetMine(), c2.GetMine() ו־Counter.GetTotal()?</p>
+<h3 id="תרגיל-7-שאלת-בגרות">תרגיל 7 ▂▄▆ (שאלת בגרות)</h3>
+<pre class="csharp"><code>1  class Item
+2  {
+3      private static int count = 0;
+4      private static Item[] all = new Item[100];
+5      private string name;
+6
+7      public Item(string name)
+8      {
+9          this.name = name;
+10         all[count] = this;
+11         count++;
+12     }
+13
+14     public static string Names()
+15     {
+16         string s = &quot;&quot;;
+17         for (int i = 0; i &lt; count; i++)
+18         {
+19             s = s + all[i].name;
+20             if (i &lt; count - 1)
+21                 s = s + &quot; &quot;;
+22         }
+23         return s;
+24     }
+25 }</code></pre>
+<p>א. בתוכנית נכתב new Item("pen") ואחריו new Item("cup"). מה תחזיר
+Item.Names()?</p>
+<p>ב. מה המשמעות של this בשורה 10?</p>
+<p>ג. למה המערך all חייב להיות static? מה היה קורה אילו הוא היה תכונה של
+עצם?</p>
+
+</main></body></html>

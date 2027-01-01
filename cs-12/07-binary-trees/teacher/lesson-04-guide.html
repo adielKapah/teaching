@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עצים בינאריים, שיעור 4 עם קוד חי – מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/07-binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="lesson-04-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="עצים-בינאריים-שיעור-4-עם-קוד-חי-מדריך-למורה">עצים בינאריים,
+שיעור 4 עם קוד חי – מדריך למורה</h1>
+<p>שיעור על בחירה בין שתי התשובות של הבנים: גובה, מקסימום ומינימום.
+החידוש הוא Math.Max ו־Math.Min במקום חיבור, ומקרה הבסיס של עץ שאינו
+ריק.</p>
+<h2 id="עם-מה-התלמיד-יוצא-מהשיעור">עם מה התלמיד יוצא מהשיעור</h2>
+<ol type="1">
+<li><p><strong>חובה:</strong> כותב את Height עם מינוס 1 לעץ ריק, ומסביר
+למה עלה מקבל 0.</p></li>
+<li><p><strong>חובה:</strong> כותב מקסימום או מינימום לעץ שאינו ריק, עם
+בדיקות HasLeft ו־HasRight.</p></li>
+<li><p>מזהה שצומת עם בן אחד אינו עלה, ושלא בוחרים בו את הצד
+הריק.</p></li>
+<li><p>מבחין בין פעולה שסופרת קשתות במסלול לבין פעולה שסופרת
+צמתים.</p></li>
+</ol>
+<p><strong>מה חוזר:</strong> תבנית הצבירה משיעור 3, ועמודת "מוחזר"
+במעקב.</p>
+<h2 id="מהלך-השיעור">מהלך השיעור</h2>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 71%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זמן</th>
+<th>מה עושים</th>
+<th>שקף</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5 דק'</td>
+<td>חימום: המסלול הארוך ביותר ב־t1</td>
+<td>22–23</td>
+</tr>
+<tr class="even">
+<td>15 דק'</td>
+<td>קוד חי: חמש הדגמות</td>
+<td>24–26</td>
+</tr>
+<tr class="odd">
+<td>20 דק'</td>
+<td>תרגול בדף העבודה</td>
+<td>27</td>
+</tr>
+<tr class="even">
+<td>5 דק'</td>
+<td>כרטיס יציאה</td>
+<td>28</td>
+</tr>
+</tbody>
+</table>
+<h2 id="לפני-השיעור">לפני השיעור</h2>
+<ul>
+<li><p><a href="../lesson-01-10-live-code/index.html">דף
+הקוד החי</a>, שיעור 4: מורידים את הפרויקט Trees4.</p></li>
+<li><p><a
+href="../lesson-01-10-slides.html">המצגת</a>,
+שקפים 22–28.</p></li>
+<li><p><a href="../lesson-04-explain.html">דף
+ההסבר</a>, <a
+href="../lesson-04-worksheet.html">דף העבודה</a>
+ו<a href="../lesson-04-homework.html">שיעורי
+הבית</a>.</p></li>
+</ul>
+<h2 id="חימום">חימום</h2>
+<p>שקף 23. שואלים כמה קשתות יש במסלול הארוך ביותר מהשורש לעלה ב־t1.
+התשובה 3, במסלול 5, 9, 7, 1. אחר כך שואלים: מה השורש צריך לדעת מהבנים
+כדי לענות?</p>
+<p><strong>משפט המעבר:</strong> "הפעם השורש לא מחבר את התשובות של הבנים.
+הוא לוקח את הגדולה מביניהן, ומוסיף קשת אחת."</p>
+<h2 id="קוד-חי">קוד חי</h2>
+<h3 id="הדגמה-1-גובה">הדגמה 1: גובה</h3>
+<p>Height מדפיסה 3 2 3 0 עבור t1, t2, העץ השרוך ועלה בודד.</p>
+<ul>
+<li><p><strong>שואלים:</strong> למה עץ ריק מחזיר מינוס 1 ולא 0?
+<strong>תשובה:</strong> כדי שעלה יקבל 1 ועוד מינוס 1, כלומר 0, כמו
+בהגדרה שהגובה סופר קשתות.</p></li>
+<li><p><strong>מדגישים:</strong> מחליפים את הפלוס בין הבנים
+ב־Math.Max.</p></li>
+</ul>
+<p>אחרי ההדגמה עוברים לשקף 24.</p>
+<h3 id="הדגמה-2-מקסימום">הדגמה 2: מקסימום</h3>
+<p>Max מדפיסה 9 8 4.</p>
+<ul>
+<li><p><strong>שואלים:</strong> מה מחזירים לעץ ריק?
+<strong>תשובה:</strong> אין ערך מתאים, ולכן הפעולה מניחה שהעץ לא ריק
+ובודקת כל בן לפני שקוראים לו.</p></li>
+<li><p><strong>מדגישים:</strong> מתחילים מהערך של הצומת, ולא מ־0, כי בעץ
+יכולים להיות ערכים שליליים.</p></li>
+</ul>
+<h3 id="הדגמה-3-מינימום">הדגמה 3: מינימום</h3>
+<p>Min מדפיסה 1 1 1. מעתיקים את Max ומחליפים ל־Math.Min.</p>
+<ul>
+<li><p><strong>שואלים:</strong> מה עוד צריך לשנות מלבד Math.Min?
+<strong>תשובה:</strong> רק את שם המשתנה, כדי שהקוד יהיה קריא.</p></li>
+<li><p><strong>מדגישים:</strong> זו אותה תבנית, ובדף התבניות היא נכתבת
+פעם אחת.</p></li>
+</ul>
+<p>אחרי ההדגמה עוברים לשקף 25.</p>
+<h3 id="הדגמה-4-הסכום-הגדול-ביותר-במסלול">הדגמה 4: הסכום הגדול ביותר
+במסלול</h3>
+<p>MaxPathSum מדפיסה 22 13 10.</p>
+<ul>
+<li><p><strong>שואלים:</strong> למה מקרה הבסיס הוא עלה ולא עץ ריק?
+<strong>תשובה:</strong> מסלול מסתיים בעלה. אם צומת עם בן אחד יבחר את הצד
+הריק, נקבל מסלול שלא מגיע לעלה.</p></li>
+<li><p><strong>מדגישים:</strong> ב־t1 המסלול הוא 5, 9, 7, 1.</p></li>
+</ul>
+<h3 id="הדגמה-5-המסלול-הקצר-ביותר-לעלה">הדגמה 5: המסלול הקצר ביותר
+לעלה</h3>
+<p>MinDepth מדפיסה 2 2 3. הגרסה השגויה, עם Math.Min על שני הבנים ומינוס
+1 לעץ ריק, מדפיסה 1 1 0.</p>
+<ul>
+<li><p><strong>שואלים:</strong> למה הגרסה השגויה נותנת 0 לעץ השרוך?
+<strong>תשובה:</strong> לשורש אין בן שמאלי, הצד הריק מחזיר מינוס 1
+ו"מנצח" במינימום.</p></li>
+<li><p><strong>מדגישים:</strong> במקסימום הצד הריק אף פעם לא מנצח,
+ובמינימום הוא תמיד מנצח. לכן במינימום בודקים בנפרד צומת עם בן
+אחד.</p></li>
+</ul>
+<p>אחרי ההדגמה עוברים לשקף 26, ואחריו לשקף הסיכום 27.</p>
+<h2 id="תרגול">תרגול</h2>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 12%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תרגיל</th>
+<th>רמה</th>
+<th>מה מתרגלים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>▂</td>
+<td>מעקב אחרי Height עם עמודת מוחזר</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>▂▄</td>
+<td>מצא את השגיאה: מקסימום בלי בדיקת בנים</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>▂▄</td>
+<td>מקסימום רק על העלים</td>
+</tr>
+<tr class="even">
+<td>אתגר</td>
+<td>▂▄▆</td>
+<td>הסכום הקטן ביותר במסלול לעלה</td>
+</tr>
+</tbody>
+</table>
+<h3 id="פתרונות">פתרונות</h3>
+<p><strong>תרגיל 1:</strong> 2 מחזיר 0, 1 מחזיר 0, 8 מחזיר 1, 4 מחזיר 0,
+5 מחזיר 1, 3 מחזיר 2.</p>
+<p><strong>תרגיל 2:</strong> הקריאה מגיעה לבן השמאלי של 4, שהוא null,
+ושורה 3 נופלת. מוסיפים לפני כל קריאה את הבדיקה HasLeft או HasRight. אחרי
+התיקון: 9 ו־8.</p>
+<p><strong>תרגיל 3:</strong></p>
+<pre class="csharp"><code>1  static int MaxLeaf(BinNode&lt;int&gt; t)
+2  {
+3      if (!t.HasLeft() &amp;&amp; !t.HasRight())
+4          return t.GetValue();
+5      int best = int.MinValue;
+6      if (t.HasLeft())
+7          best = Math.Max(best, MaxLeaf(t.GetLeft()));
+8      if (t.HasRight())
+9          best = Math.Max(best, MaxLeaf(t.GetRight()));
+10     return best;
+11 }</code></pre>
+<p><strong>אתגר:</strong> כמו MaxPathSum, עם int.MaxValue ו־Math.Min. על
+t1 מוחזר 13, ועל t2 מוחזר 12. מי שכתב Math.Min על שני הבנים בלי לבדוק
+אותם נופל או מקבל מסלול שלא מגיע לעלה.</p>
+<h3 id="טעויות-נפוצות">טעויות נפוצות</h3>
+<ul>
+<li><p>מחזירים 0 לעץ ריק בגובה, ומקבלים תשובה גדולה ב־1.</p></li>
+<li><p>מתחילים מקסימום מ־0 במקום מהערך של הצומת.</p></li>
+<li><p>כותבים Math.Min על שני הבנים, והצד הריק נבחר.</p></li>
+</ul>
+<h2 id="כרטיס-יציאה">כרטיס יציאה</h2>
+<p>שקף 28.</p>
+<ol type="1">
+<li><p>4.</p></li>
+<li><p>Mys מחזירה את הגובה ועוד 1, כי היא סופרת צמתים במסלול ולא
+קשתות.</p></li>
+</ol>
+<p><strong>מה עושים עם התוצאות:</strong> מי שכתב 3 בלבל בין צמתים
+לקשתות. בשיעור הבא מבקשים ממנו לעקוב על עלה בודד בשתי הפעולות.</p>
+<h2 id="פתרון-שיעורי-הבית">פתרון שיעורי הבית</h2>
+<p><strong>שאלה 1:</strong> 2 מחזיר 2, 1 מחזיר 1, 8 מחזיר 8, 4 מחזיר 4,
+5 מחזיר 5, 3 מחזיר 8.</p>
+<p><strong>שאלה 2:</strong> כמו Max בדף ההסבר, עם Math.Min. על שני העצים
+מוחזר 1.</p>
+<p><strong>שאלה 3:</strong></p>
+<pre class="csharp"><code>1  static int CountLeftLeaves(BinNode&lt;int&gt; t)
+2  {
+3      if (t == null)
+4          return 0;
+5      int me = 0;
+6      if (t.HasLeft() &amp;&amp; !t.GetLeft().HasLeft() &amp;&amp; !t.GetLeft().HasRight())
+7          me = 1;
+8      return me + CountLeftLeaves(t.GetLeft()) + CountLeftLeaves(t.GetRight());
+9  }</code></pre>
+<p>על שני העצים מוחזר 2.</p>
+<h2 id="פתרון-התרגול-הנוסף">פתרון התרגול הנוסף</h2>
+<p><strong>תרגיל 4:</strong> מחזירים את Max(t) פחות Min(t). על t1 מוחזר
+8, ועל t2 מוחזר 7.</p>
+<p><strong>תרגיל 5:</strong> הכי הרבה 15 צמתים, בעץ מלא עם 4 רמות. הכי
+מעט 4 צמתים, בעץ שרוך.</p>
+<p><strong>תרגיל 6:</strong></p>
+<pre class="csharp"><code>1  static int LeftHeight(BinNode&lt;int&gt; t)
+2  {
+3      if (!t.HasLeft())
+4          return 0;
+5      return 1 + LeftHeight(t.GetLeft());
+6  }</code></pre>
+<p><strong>תרגיל 7:</strong> פעולת עזר Find מחזירה את הצומת עם הערך x,
+או null. אחר כך מחזירים את Height של הצומת שנמצא. Height של null מחזירה
+מינוס 1, ולכן אין צורך בבדיקה נוספת. על t1: עבור 9 מוחזר 2, עבור 2 מוחזר
+1, ועבור 3 מוחזר מינוס 1.</p>
+<pre class="csharp"><code>1  static BinNode&lt;int&gt; Find(BinNode&lt;int&gt; t, int x)
+2  {
+3      if (t == null)
+4          return null;
+5      if (t.GetValue() == x)
+6          return t;
+7      BinNode&lt;int&gt; left = Find(t.GetLeft(), x);
+8      if (left != null)
+9          return left;
+10     return Find(t.GetRight(), x);
+11 }</code></pre>
+<h2 id="שעת-תרגול-אחרי-השיעור">שעת תרגול אחרי השיעור</h2>
+<ul>
+<li><p>מתחילים מתרגילים 4–5, ואז 6–7.</p></li>
+<li><p>תלמיד שסיים: כותב את MinDepth בעצמו, ובודק אותו על העץ
+השרוך.</p></li>
+<li><p>תלמיד שמתקשה: עוקב אחרי Height על עלה בודד ועל עץ של שני צמתים,
+וכותב ליד כל קריאה מה היא מחזירה.</p></li>
+</ul>
+
+</main></body></html>

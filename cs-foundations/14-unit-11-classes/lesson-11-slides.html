@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 11 – מחלקות: מצגת</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style>:root {
+  --ink: #1B2A41;
+  --paper: #F7F5F0;
+  --paper2: #ECE8DF;
+  --accent: #E07A2E;
+  --soft: #4A5568;
+  --codebg: #1E2433;
+  --codefg: #E6E9EF;
+  --lnum: #7D89A0;
+  --kw: #F2A65A;
+  --str: #9FD3A0;
+}
+body { font-family: 'Rubik', Arial, sans-serif; color: var(--ink); }
+section { padding: 128px; direction: rtl; text-align: right; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; gap: 36px; }
+section.alt { background: var(--paper2); }
+section.dark { background: var(--ink); color: var(--paper); justify-content: center; }
+section.ticket { background: var(--accent); color: var(--ink); }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.1; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.15; }
+h3 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.45; }
+.eyebrow { font-size: 28px; font-weight: 600; color: var(--accent); letter-spacing: 1px; }
+section.dark .eyebrow { color: var(--kw); }
+section.ticket .eyebrow { color: var(--ink); }
+.sub { font-size: 40px; color: #C9D3E0; line-height: 1.35; }
+.lead { font-size: 34px; color: var(--soft); line-height: 1.4; }
+.cols { display: flex; flex-direction: row-reverse; gap: 56px; align-items: flex-start; }
+.cols3 { display: flex; flex-direction: row-reverse; gap: 40px; align-items: stretch; }
+.cols > div, .cols3 > div { flex: 1; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 24px; }
+.code { direction: ltr; text-align: left; background: var(--codebg); border-radius: 16px; padding: 28px 36px; display: flex; flex-direction: column; }
+.code p { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 26px; line-height: 1.45; color: var(--codefg); white-space: nowrap; }
+.code .ln { color: var(--lnum); }
+.code .kw { color: var(--kw); }
+.code .st { color: var(--str); }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; direction: ltr; text-align: left; }
+.card { background: #FBFBF8; border-radius: 16px; padding: 32px; border-top: 8px solid var(--accent); display: flex; flex-direction: column; gap: 12px; }
+.card p { font-size: 30px; color: var(--soft); }
+.answer { background: var(--ink); color: var(--paper); border-radius: 16px; padding: 24px 36px; font-size: 34px; font-weight: 600; }
+section.ticket .answer { background: var(--paper); color: var(--ink); }
+.warn { background: #FBE3D0; border-right: 10px solid var(--accent); border-radius: 12px; padding: 24px 32px; font-size: 32px; }
+table { font-size: 28px; color: var(--ink); }
+tr.head { background: var(--ink); color: var(--paper); }
+.ltr-table { direction: ltr; }
+.steps { display: flex; flex-direction: column; gap: 20px; }
+.step { display: flex; flex-direction: row-reverse; gap: 28px; align-items: center; }
+.step .n { background: var(--accent); color: #FBFBF8; font-size: 30px; font-weight: 700; width: 60px; height: 60px; border-radius: 30px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.step .t { font-size: 30px; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 400ms ease; }
+.grid { direction: ltr; border-collapse: collapse; font-family: 'JetBrains Mono', 'Courier New', monospace; }
+.grid td, .grid th { width: 110px; height: 76px; text-align: center; font-size: 30px; border: 3px solid var(--ink); background: #FBFBF8; }
+.grid th { background: transparent; border: none; color: var(--soft); font-size: 26px; }
+.grid td.hl { background: var(--accent); color: var(--ink); font-weight: 700; }
+.grid td.hl2 { background: #9DB8D9; color: var(--ink); font-weight: 700; }
+.grid td.both { background: var(--ink); color: var(--paper); font-weight: 700; }
+.grid td.dim { color: #A0A8B5; }
+.grid.small td { width: 92px; height: 64px; font-size: 26px; }
+.note { font-size: 28px; color: var(--soft); }
+.code .cm { color: var(--lnum); }
+.dgrid { direction: ltr; display: grid; gap: 4px; align-self: flex-start; }
+.dgrid .c { background: #FBFBF8; border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; padding: 8px 14px; }
+.dgrid .c p { font-size: 26px; text-align: center; }
+.dgrid .h { background: var(--ink); border: 2px solid var(--ink); }
+.dgrid .h p { color: var(--paper); font-weight: 600; }
+.dgrid .hl { background: var(--accent); }
+.dgrid .hl p { font-weight: 700; }
+.dgrid .hl2 { background: #9DB8D9; }
+.dgrid .dim { background: var(--paper2); }
+.dgrid .dim p { color: #8A93A3; }
+.dgrid .bare { background: transparent; border: 2px solid transparent; }
+.dgrid .bare p { color: var(--soft); }
+.obj { direction: ltr; background: #FBFBF8; border: 3px solid var(--ink); border-radius: 16px; padding: 20px 28px; display: flex; flex-direction: column; gap: 6px; }
+.obj .t { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 700; color: var(--accent); text-align: left; }
+.obj p.mono { font-size: 26px; }
+.obj.acc { border-color: var(--accent); }
+.var { direction: ltr; background: var(--ink); border-radius: 12px; padding: 14px 24px; }
+.var p { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; color: var(--paper); text-align: left; }
+.arrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 40px; color: var(--accent); direction: ltr; text-align: center; }
+.row { display: flex; flex-direction: row; gap: 24px; align-items: center; direction: ltr; }
+</style></head>
+<body>
+<div id="vbar"><a href="../../cs-foundations/14-unit-11-classes/index.html">→ חזרה</a><span class="t">יחידה 11 – מחלקות: מצגת</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="dark">
+<p class="eyebrow">⁧מדעי המחשב · ⁦C#⁩‎ · הכנה לבגרות⁩</p>
+<h1>⁧מחלקות⁩</h1>
+<p class="sub">⁧תשעה שיעורים: מחלקה ובנאי, פעולות, ⁦get⁩ ו־⁦set⁩, ⁦ToString⁩, השוואה לעצם אחר, מחלקה מורכבת, ומערך של עצמים.⁩</p>
+<aside>שער היחידה. 9 שיעורי הקניה מתוך 26 שעות. בכל שיעור יש שקף מה יודפס וכרטיס יציאה. החוברת כוללת 54 תרגילים ו־3 שאלות בסגנון בגרות. בניית מערך עצמים עם new אינה במיקוד ולא נלמדת.</aside>
+</section>
+<section id="l1-open" class="dark">
+<p class="eyebrow">⁧שיעור ⁦1⁩⁩</p>
+<h1>⁧תבנית ועצמים⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לכתוב מחלקה עם תכונות ובנאי, ליצור עצמים עם ⁦new⁩ ולקרוא לפעולה שלהם.⁩</p>
+<aside>חימום (5 דקות) מיחידה 10: מה יודפס? int[,] m = {{1,2},{3,4}}; Console.WriteLine(m[1,0] + m.GetLength(1)); התשובה: 5.</aside>
+</section>
+<section id="l1-idea" class="alt">
+<h2>⁧מחלקה מול עצם⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧מחלקה היא תבנית: אילו נתונים יש לכל ספר.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧עצם הוא ספר אחד שנבנה לפי התבנית.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧לכל עצם יש עותק משלו של התכונות.⁩</p></div>
+<div class="step"><div class="n">4</div><p class="t">⁧יוצרים עצם חדש בעזרת ⁦new⁩.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="stack">
+<div class="obj">
+<p class="t">class Book</p>
+<p class="mono">title</p>
+<p class="mono">pages</p>
+</div>
+<p class="arrow">↓ new ↓</p>
+<div class="row">
+<div class="obj acc">
+<p class="t">b1</p>
+<p class="mono">title = "Dune"</p>
+<p class="mono">pages = 412</p>
+</div>
+<div class="obj acc">
+<p class="t">b2</p>
+<p class="mono">title = "Matilda"</p>
+<p class="mono">pages = 240</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<aside>התבנית למעלה, ושני עצמים שנבנו ממנה למטה. לכל עצם ערכים משלו. דוגמה מהחיים: טופס הרשמה ריק הוא המחלקה, וכל טופס ממולא הוא עצם.</aside>
+</section>
+<section id="l1-class">
+<h2>⁧כותבים מחלקה⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧התכונות: ⁦private⁩, טיפוס ושם.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧הבנאי: שמו כשם המחלקה, ואין לו טיפוס מוחזר.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧בבנאי, ⁦this.title⁩ היא התכונה, ו־⁦title⁩ לבדו הוא הפרמטר.⁩</p></div>
+<div class="step"><div class="n">4</div><p class="t">⁧פעולה של המחלקה רואה את התכונות של העצם.⁩</p></div>
+</div>
+</div>
+<div class="stack" style="flex:1.75">
+<div class="code" data-w="1">
+<p style="font-size:23px"><span class="ln">1&#160;&#160;</span><span class="kw">class</span> Book</p>
+<p style="font-size:23px"><span class="ln">2&#160;&#160;</span>{</p>
+<p style="font-size:23px"><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">private</span> <span class="kw">string</span> title;</p>
+<p style="font-size:23px"><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">private</span> <span class="kw">int</span> pages;</p>
+<p style="font-size:23px"><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">public</span> Book(<span class="kw">string</span> title, <span class="kw">int</span> pages)</p>
+<p style="font-size:23px"><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;{</p>
+<p style="font-size:23px"><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">this</span>.title = title;</p>
+<p style="font-size:23px"><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">this</span>.pages = pages;</p>
+<p style="font-size:23px"><span class="ln">9&#160;&#160;</span>&#160;&#160;&#160;&#160;}</p>
+<p style="font-size:23px"><span class="ln">10&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">public</span> <span class="kw">void</span> Print()</p>
+<p style="font-size:23px"><span class="ln">11&#160;</span>&#160;&#160;&#160;&#160;{</p>
+<p style="font-size:23px"><span class="ln">12&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Console.WriteLine(title + <span class="st">": "</span> + pages + <span class="st">" pages"</span>);</p>
+<p style="font-size:23px"><span class="ln">13&#160;</span>&#160;&#160;&#160;&#160;}</p>
+<p style="font-size:23px"><span class="ln">14&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>עברו שורה אחר שורה. שאלו: מה היה קורה בלי this בשורה 7? התשובה בשקף הטעויות. תרגיל 1 בחוברת.</aside>
+</section>
+<section id="l1-new" class="alt">
+<h2>⁧יוצרים עצמים וקוראים לפעולה⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧המילה ⁦new⁩ בונה עצם חדש ומפעיל את הבנאי. הנקודה אחרי שם המשתנה קוראת לפעולה של העצם הזה.⁩</p>
+<p class="answer">⁧שורה ⁦3⁩ מדפיסה ⁦Matilda: 240 pages⁩⁩</p>
+<p class="answer">⁧שורה ⁦4⁩ מדפיסה ⁦Dune: 412 pages⁩⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span>Book b1 = <span class="kw">new</span> Book(<span class="st">"Dune"</span>, 412);</p>
+<p><span class="ln">2&#160;&#160;</span>Book b2 = <span class="kw">new</span> Book(<span class="st">"Matilda"</span>, 240);</p>
+<p><span class="ln">3&#160;&#160;</span>b2.Print();</p>
+<p><span class="ln">4&#160;&#160;</span>b1.Print();</p>
+</div>
+</div>
+</div>
+<aside>זה תרגיל 2 בחוברת. הדגישו שסדר ההדפסה נקבע לפי סדר הקריאות, לא לפי סדר היצירה.</aside>
+</section>
+<section id="l1-traps" class="alt">
+<h2>⁧שלוש טעויות של מתחילים⁩</h2>
+<div class="cols3">
+<div class="card">
+<h3>title = title</h3>
+<p>⁧בלי ⁦this⁩ הפרמטר מושם לעצמו. התכונה נשארת ריקה, והקוד עובר קומפילציה.⁩</p>
+</div>
+<div class="card">
+<h3>⁧חסר ⁦new⁩⁩</h3>
+<p>⁧קריאה לבנאי בלי המילה ⁦new⁩ היא שגיאת קומפילציה.⁩</p>
+</div>
+<div class="card">
+<h3>b.pages</h3>
+<p>⁧התכונה ⁦private⁩, ולכן מחוץ למחלקה אי אפשר לגשת אליה. בשיעור ⁦3⁩ נכתוב פעולות ⁦Get⁩.⁩</p>
+</div>
+</div>
+<p class="warn">⁧שאלה קבועה בכל בנאי: האם כל תכונה קיבלה ערך?⁩</p>
+<aside>תרגיל 3 בחוברת מכיל את שלוש הטעויות. הריצו את הגרסה עם title = title והראו שהפלט הוא נקודתיים ו־0 pages.</aside>
+</section>
+<section id="l1-what" class="alt">
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦4 4⁩: הסכום ⁦4⁩ גדול מהמכפלה ⁦3⁩, ולכן ⁦b⁩ מקבל ⁦4⁩.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p style="font-size:24px"><span class="ln">1&#160;&#160;</span><span class="kw">class</span> Box</p>
+<p style="font-size:24px"><span class="ln">2&#160;&#160;</span>{</p>
+<p style="font-size:24px"><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">private</span> <span class="kw">int</span> a;</p>
+<p style="font-size:24px"><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">private</span> <span class="kw">int</span> b;</p>
+<p style="font-size:24px"><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">public</span> Box(<span class="kw">int</span> x, <span class="kw">int</span> y)</p>
+<p style="font-size:24px"><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;{</p>
+<p style="font-size:24px"><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;a = x + y;</p>
+<p style="font-size:24px"><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;b = x * y;</p>
+<p style="font-size:24px"><span class="ln">9&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> (a &gt; b)</p>
+<p style="font-size:24px"><span class="ln">10&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;b = a;</p>
+<p style="font-size:24px"><span class="ln">11&#160;</span>&#160;&#160;&#160;&#160;}</p>
+<p style="font-size:24px"><span class="ln">12&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">public</span> <span class="kw">void</span> Print()</p>
+<p style="font-size:24px"><span class="ln">13&#160;</span>&#160;&#160;&#160;&#160;{</p>
+<p style="font-size:24px"><span class="ln">14&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Console.WriteLine(a + <span class="st">" "</span> + b);</p>
+<p style="font-size:24px"><span class="ln">15&#160;</span>&#160;&#160;&#160;&#160;}</p>
+<p style="font-size:24px"><span class="ln">16&#160;</span>}</p>
+<p style="font-size:24px"><span class="ln">17&#160;</span><span class="cm">// in Main</span></p>
+<p style="font-size:24px"><span class="ln">18&#160;</span><span class="kw">new</span> Box(3, 1).Print();</p>
+</div>
+</div>
+</div>
+<aside>תרגיל 6 בחוברת ממשיך את אותה מחלקה עם שלושה עצמים.</aside>
+</section>
+<section id="l1-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור ⁦1⁩⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦Go: 50 pages⁩, כי לכל עצם יש תכונות משלו.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span>Book a = <span class="kw">new</span> Book(<span class="st">"Up"</span>, 30);</p>
+<p><span class="ln">2&#160;&#160;</span>Book b = <span class="kw">new</span> Book(<span class="st">"Go"</span>, 50);</p>
+<p><span class="ln">3&#160;&#160;</span>b.Print();</p>
+</div>
+</div>
+</div>
+<aside>מי שענה Up חשב שיש רק ספר אחד בזיכרון.</aside>
+</section>
+<section id="l2-open" class="dark">
+<p class="eyebrow">⁧שיעור ⁦2⁩⁩</p>
+<h1>⁧עצם שמשתנה⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לכתוב פעולה שמשנה את התכונות, פעולה שמחזירה ערך, ולעקוב אחרי מצב של עצם.⁩</p>
+<aside>חימום (5 דקות) מיחידה 1: מה מדפיס Book עם title = title בבנאי? התשובה: נקודתיים ו־0 pages.</aside>
+</section>
+<section id="l2-methods">
+<h2>⁧פעולה משנה, פעולה מחזירה⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧הפעולה ⁦Deposit⁩ משנה את ⁦balance⁩ ולא מחזירה כלום, ולכן היא ⁦void⁩.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧הפעולה ⁦Withdraw⁩ משנה רק אם יש מספיק כסף.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧היא מחזירה ⁦true⁩ או ⁦false⁩: האם המשיכה הצליחה.⁩</p></div>
+<div class="step"><div class="n">4</div><p class="t">⁧את הערך המוחזר אפשר להדפיס או לבדוק ב־⁦if⁩.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">public</span> <span class="kw">void</span> Deposit(<span class="kw">int</span> amount)</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;balance += amount;</p>
+<p><span class="ln">4&#160;&#160;</span>}</p>
+<p><span class="ln">5&#160;&#160;</span><span class="kw">public</span> <span class="kw">bool</span> Withdraw(<span class="kw">int</span> amount)</p>
+<p><span class="ln">6&#160;&#160;</span>{</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (amount &lt;= balance)</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">9&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;balance -= amount;</p>
+<p><span class="ln">10&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="kw">true</span>;</p>
+<p><span class="ln">11&#160;</span>&#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">12&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="kw">false</span>;</p>
+<p><span class="ln">13&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>המחלקה Account המלאה בחוברת, שיעור 2. שאלו: מה יקרה בלי return false בסוף? התשובה: שגיאת קומפילציה.</aside>
+</section>
+<section id="l2-trace" class="alt">
+<h2>⁧מעקב אחרי עצם⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧העצם נוצר עם יתרה ⁦40⁩. בכל שורה רואים את הקריאה, את הערך שחזר ואת היתרה אחריה.⁩</p>
+<p class="warn">⁧משיכה של בדיוק כל היתרה מצליחה, כי התנאי כולל שוויון.⁩</p>
+</div>
+<div class="stack">
+<div class="dgrid" style="grid-template-columns:300px 160px 150px">
+<div class="c h"><p>⁧קריאה⁩</p></div>
+<div class="c h"><p>⁧מוחזר⁩</p></div>
+<div class="c h"><p class="mono">balance</p></div>
+<div class="c"><p class="mono">Withdraw(50)</p></div>
+<div class="c hl"><p class="mono">false</p></div>
+<div class="c"><p class="mono">40</p></div>
+<div class="c"><p class="mono">Deposit(30)</p></div>
+<div class="c"><p class="mono">—</p></div>
+<div class="c"><p class="mono">70</p></div>
+<div class="c"><p class="mono">Withdraw(50)</p></div>
+<div class="c"><p class="mono">true</p></div>
+<div class="c"><p class="mono">20</p></div>
+<div class="c"><p class="mono">Withdraw(20)</p></div>
+<div class="c"><p class="mono">true</p></div>
+<div class="c hl2"><p class="mono">0</p></div>
+<div class="c"><p class="mono">Deposit(5)</p></div>
+<div class="c"><p class="mono">—</p></div>
+<div class="c"><p class="mono">5</p></div>
+</div>
+</div>
+</div>
+<aside>זה תרגיל 2 בחוברת. השורה הכתומה היא המשיכה שנכשלה, והכחולה היא המשיכה של כל היתרה. מקף פירושו פעולת void, בלי ערך מוחזר.</aside>
+</section>
+<section id="l2-ref">
+<h2>⁧שני משתנים, עצם אחד⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧משתנה מסוג ⁦Account⁩ מחזיק הפניה לעצם, לא את העצם.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧אחרי ⁦b = a⁩ שני המשתנים מפנים לאותו עצם.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧שינוי דרך ⁦b⁩ נראה גם דרך ⁦a⁩.⁩</p></div>
+<div class="step"><div class="n">4</div><p class="t">⁧המשתנה ⁦c⁩ נבנה עם ⁦new⁩, ולכן הוא עצם אחר.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="stack">
+<div class="row">
+<div class="var"><p>a</p></div>
+<p class="arrow">→</p>
+<div class="obj acc">
+<p class="t">Account</p>
+<p class="mono">owner = "Lior"</p>
+<p class="mono">balance = 150</p>
+</div>
+<p class="arrow">←</p>
+<div class="var"><p>b</p></div>
+</div>
+<div class="row">
+<div class="var"><p>c</p></div>
+<p class="arrow">→</p>
+<div class="obj">
+<p class="t">Account</p>
+<p class="mono">owner = "Lior"</p>
+<p class="mono">balance = 70</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<aside>תרגיל 3 בחוברת. a ו־b מצביעים על העצם הכתום. ציירו את זה על הלוח לפני שמריצים.</aside>
+</section>
+<section id="l2-traps" class="alt">
+<h2>⁧טעויות נפוצות⁩</h2>
+<div class="cols3">
+<div class="card">
+<h3>⁧ערך מוחזר שנזרק⁩</h3>
+<p>⁧קריאה ל־⁦Withdraw⁩ בלי לבדוק מה חזר. המשיכה אולי נכשלה, והתוכנית ממשיכה כאילו הצליחה.⁩</p>
+</div>
+<div class="card">
+<h3>⁧⁦return⁩ חסר⁩</h3>
+<p>⁧פעולה ⁦bool⁩ שאין לה ⁦return⁩ בכל מסלול היא שגיאת קומפילציה.⁩</p>
+</div>
+<div class="card">
+<h3>b = a</h3>
+<p>⁧זו לא העתקה של העצם. נוצרה עוד הפניה לאותו עצם.⁩</p>
+</div>
+</div>
+<p class="warn">⁧לפני כל מעקב: כמה עצמים נבנו עם ⁦new⁩? רק אותם מציירים.⁩</p>
+<aside>שאלת הבדיקה: כמה פעמים כתוב new? זה מספר העצמים.</aside>
+</section>
+<section id="l2-what" class="alt">
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦Ido 35⁩: יש עצם אחד, ושתי הפעולות שינו אותו.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span>Account a = <span class="kw">new</span> Account(<span class="st">"Ido"</span>, 50);</p>
+<p><span class="ln">2&#160;&#160;</span>Account b = a;</p>
+<p><span class="ln">3&#160;&#160;</span>b.Withdraw(20);</p>
+<p><span class="ln">4&#160;&#160;</span>a.Deposit(5);</p>
+<p><span class="ln">5&#160;&#160;</span>a.Print();</p>
+</div>
+</div>
+</div>
+<aside>מי שענה Ido 55 חשב ש־b הוא עותק.</aside>
+</section>
+<section id="l2-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור ⁦2⁩⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦ON 5⁩: מספר אי־זוגי של לחיצות, והמנורה התחילה כבויה.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span>Lamp l = <span class="kw">new</span> Lamp();</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; 5; i++)</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;l.Toggle();</p>
+<p><span class="ln">4&#160;&#160;</span>l.Print();</p>
+</div>
+</div>
+</div>
+<aside>המחלקה Lamp מתרגיל 4 בחוברת.</aside>
+</section>
+<section id="l3-open" class="dark">
+<p class="eyebrow">⁧שיעור ⁦3⁩⁩</p>
+<h1>⁧שומרים על התכונות⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לכתוב פעולות ⁦Get⁩ ו־⁦Set⁩, לבדוק תקינות בבנאי ולכתוב בנאי עם ערכי ברירת מחדל.⁩</p>
+<aside>חימום (5 דקות) משיעור 2: מה מחזירה Withdraw(200) כשהיתרה 80? התשובה: false, והיתרה לא משתנה.</aside>
+</section>
+<section id="l3-getset">
+<h2>⁧⁦Get⁩ ו־⁦Set⁩⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧התכונות ⁦private⁩, ולכן מבחוץ ניגשים רק דרך פעולות.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧פעולת ⁦Get⁩ מחזירה את הערך של תכונה.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧פעולת ⁦Set⁩ מקבלת ערך חדש ומשנה את התכונה.⁩</p></div>
+<div class="step"><div class="n">4</div><p class="t">⁧פעולת ⁦Set⁩ יכולה לסרב לערך לא חוקי.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">private</span> <span class="kw">int</span> level;&#160;&#160; <span class="cm">// 1 to 10</span></p>
+<p><span class="ln">2&#160;&#160;</span></p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">public</span> <span class="kw">int</span> GetLevel()</p>
+<p><span class="ln">4&#160;&#160;</span>{</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> level;</p>
+<p><span class="ln">6&#160;&#160;</span>}</p>
+<p><span class="ln">7&#160;&#160;</span><span class="kw">public</span> <span class="kw">void</span> SetLevel(<span class="kw">int</span> level)</p>
+<p><span class="ln">8&#160;&#160;</span>{</p>
+<p><span class="ln">9&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (level &gt;= 1 &amp;&amp; level &lt;= 10)</p>
+<p><span class="ln">10&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">this</span>.level = level;</p>
+<p><span class="ln">11&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>השם GetLevel עם G גדולה הוא המוסכמה בבגרות. תרגיל 2 בחוברת: Get ו־Set למחלקה Product.</aside>
+</section>
+<section id="l3-valid" class="alt">
+<h2>⁧בדיקת תקינות בבנאי⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧הבנאי בודק את הערך לפני ששומר אותו.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧ערך לא חוקי מוחלף בערך שנקבע בשאלה.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧כך אין עצם עם שלב ⁦12⁩ או מחיר שלילי.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">public</span> Player(<span class="kw">string</span> name, <span class="kw">int</span> level)</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">this</span>.name = name;</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (level &gt;= 1 &amp;&amp; level &lt;= 10)</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">this</span>.level = level;</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">else</span></p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">this</span>.level = 1;</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">this</span>.score = 0;</p>
+<p><span class="ln">9&#160;&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>בבגרות מופיע לפעמים: אם הערך אינו חוקי, יישמר הערך... הדגישו לקרוא בדיוק מה נשמר. בשאלה 2 המסכמת משקל לא חיובי נשמר כ־1.</aside>
+</section>
+<section id="l3-default">
+<h2>⁧שני בנאים⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧אפשר לכתוב כמה בנאים באותו שם, עם פרמטרים שונים. ⁦new⁩ בוחר את הבנאי לפי הערכים שנשלחו.⁩</p>
+<p class="answer">⁧הקריאה ⁦new Player("Gal")⁩ מפעילה את הבנאי השני, והשלב ⁦1⁩.⁩</p>
+</div>
+<div class="stack" style="flex:1.75">
+<div class="code" data-w="1">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">public</span> Player(<span class="kw">string</span> name, <span class="kw">int</span> level)</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="cm">// with validation, as before</span></p>
+<p><span class="ln">4&#160;&#160;</span>}</p>
+<p><span class="ln">5&#160;&#160;</span></p>
+<p><span class="ln">6&#160;&#160;</span><span class="kw">public</span> Player(<span class="kw">string</span> name)&#160;&#160;&#160;&#160;<span class="cm">// default values</span></p>
+<p><span class="ln">7&#160;&#160;</span>{</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">this</span>.name = name;</p>
+<p><span class="ln">9&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">this</span>.level = 1;</p>
+<p><span class="ln">10&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">this</span>.score = 0;</p>
+<p><span class="ln">11&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>ערכי ברירת מחדל הם הערכים שהבנאי הקצר נותן לבד. תרגילים 5 ו־6 בחוברת.</aside>
+</section>
+<section id="l3-traps" class="alt">
+<h2>⁧שלוש טעויות⁩</h2>
+<div class="cols3">
+<div class="card">
+<h3>⁧⁦Get⁩ שמדפיסה⁩</h3>
+<p>⁧פעולה שמחזירה ⁦int⁩ בלי ⁦return⁩ היא שגיאת קומפילציה, גם אם היא מדפיסה.⁩</p>
+</div>
+<div class="card">
+<h3>⁧⁦Set⁩ הפוכה⁩</h3>
+<p>⁧השורה ⁦name = this.name⁩ משנה את הפרמטר ולא את התכונה. הקוד עובר, והעצם לא משתנה.⁩</p>
+</div>
+<div class="card">
+<h3>p.level = 3</h3>
+<p>⁧גישה ישירה לתכונה ⁦private⁩ מחוץ למחלקה. משתמשים ב־⁦SetLevel⁩.⁩</p>
+</div>
+</div>
+<p class="warn">⁧ב־⁦Set⁩ התכונה תמיד משמאל לסימן השווה.⁩</p>
+<aside>תרגיל 3 בחוברת מכיל את שלוש הטעויות.</aside>
+</section>
+<section id="l3-what" class="alt">
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦4⁩: הבנאי שם ⁦1⁩, השלב ⁦4⁩ חוקי, והשלב ⁦40⁩ נדחה.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span>Player p = <span class="kw">new</span> Player(<span class="st">"Max"</span>, 11);</p>
+<p><span class="ln">2&#160;&#160;</span>p.SetLevel(4);</p>
+<p><span class="ln">3&#160;&#160;</span>p.SetLevel(40);</p>
+<p><span class="ln">4&#160;&#160;</span>Console.WriteLine(p.GetLevel());</p>
+</div>
+</div>
+</div>
+<aside>מי שענה 40 שכח את הבדיקה ב־SetLevel.</aside>
+</section>
+<section id="l3-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור ⁦3⁩⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦23⁩: הערך ⁦15⁩ מחוץ לטווח, ולכן נשמר ⁦22⁩, ואז עולה במעלה אחת.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span>Thermostat t = <span class="kw">new</span> Thermostat(15);</p>
+<p><span class="ln">2&#160;&#160;</span>t.Up();</p>
+<p><span class="ln">3&#160;&#160;</span>Console.WriteLine(t.GetTemp());</p>
+</div>
+</div>
+</div>
+<aside>המחלקה Thermostat מתרגיל 5 בחוברת: טווח חוקי 16 עד 30, ברירת מחדל 22.</aside>
+</section>
+<section id="l4-open" class="dark">
+<p class="eyebrow">⁧שיעור ⁦4⁩⁩</p>
+<h1>⁧עצם שמתאר את עצמו⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לכתוב ⁦ToString⁩ שמחזירה מחרוזת, ולהשתמש בה בהדפסה ובחיבור מחרוזות.⁩</p>
+<aside>חימום (5 דקות) מיחידה 8: מה יודפס? Console.WriteLine("Hello".Substring(1, 3)); התשובה: ell.</aside>
+</section>
+<section id="l4-tostring">
+<h2>⁧⁦ToString⁩⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧הפעולה ⁦ToString⁩ מחזירה מחרוזת ולא מדפיסה.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧המילה ⁦override⁩ אומרת שמחליפים את ⁦ToString⁩ הקיימת.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧הדפסה של עצם קוראת ל־⁦ToString⁩ לבד.⁩</p></div>
+<div class="step"><div class="n">4</div><p class="t">⁧גם חיבור עצם למחרוזת קורא לה.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="code">
+<p style="font-size:24px"><span class="ln">1&#160;&#160;</span><span class="kw">public</span> <span class="kw">override</span> <span class="kw">string</span> ToString()</p>
+<p style="font-size:24px"><span class="ln">2&#160;&#160;</span>{</p>
+<p style="font-size:24px"><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> name + <span class="st">" L"</span> + level + <span class="st">" "</span> + score;</p>
+<p style="font-size:24px"><span class="ln">4&#160;&#160;</span>}</p>
+<p style="font-size:24px"><span class="ln">5&#160;&#160;</span></p>
+<p style="font-size:24px"><span class="ln">6&#160;&#160;</span><span class="cm">// in Main</span></p>
+<p style="font-size:24px"><span class="ln">7&#160;&#160;</span>Player p = <span class="kw">new</span> Player(<span class="st">"Gal"</span>, 2);</p>
+<p style="font-size:24px"><span class="ln">8&#160;&#160;</span>Console.WriteLine(p);&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="cm">// Gal L2 0</span></p>
+<p style="font-size:24px"><span class="ln">9&#160;&#160;</span><span class="kw">string</span> s = <span class="st">"Hi "</span> + p;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="cm">// Hi Gal L2 0</span></p>
+</div>
+</div>
+</div>
+<aside>השוו ל־Print משיעור 1: Print מדפיסה, ToString מחזירה. בבגרות מבקשים ToString.</aside>
+</section>
+<section id="l4-auto" class="alt">
+<h2>⁧מתי ⁦ToString⁩ נקראת?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="warn">⁧בלי ⁦ToString⁩ משלנו, הדפסת עצם מדפיסה את שם המחלקה בלבד.⁩</p>
+</div>
+<div class="stack">
+<div class="dgrid" style="grid-template-columns:400px 330px">
+<div class="c h"><p>⁧הקוד⁩</p></div>
+<div class="c h"><p>⁧הפלט⁩</p></div>
+<div class="c"><p class="mono">Console.WriteLine(p);</p></div>
+<div class="c"><p class="mono">Gal L2 0</p></div>
+<div class="c"><p class="mono">"Hi " + p</p></div>
+<div class="c"><p class="mono">Hi Gal L2 0</p></div>
+<div class="c"><p class="mono">p.ToString().Length</p></div>
+<div class="c"><p class="mono">8</p></div>
+<div class="c"><p class="mono">Console.WriteLine(b);</p></div>
+<div class="c hl"><p class="mono">Book</p></div>
+</div>
+</div>
+</div>
+<aside>השורה האחרונה: b הוא עצם Book משיעור 1, שאין לו ToString. התא הכתום הוא המלכודת. האורך 8 נבדק: Gal L2 0 הם 8 תווים.</aside>
+</section>
+<section id="l4-time">
+<h2>⁧⁦ToString⁩ עם אפס מוביל⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧הופכים כל מספר למחרוזת.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧אם המספר קטן מ־⁦10⁩, מוסיפים לפניו אפס כמחרוזת.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧מחזירים את שני החלקים עם נקודתיים ביניהם.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">public</span> <span class="kw">override</span> <span class="kw">string</span> ToString()</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">string</span> h = <span class="st">""</span> + hour;</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">string</span> m = <span class="st">""</span> + minute;</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (hour &lt; 10) h = <span class="st">"0"</span> + h;</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (minute &lt; 10) m = <span class="st">"0"</span> + m;</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> h + <span class="st">":"</span> + m;</p>
+<p><span class="ln">8&#160;&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>Time(9, 5) מחזירה 09:05. תרגיל 5 בחוברת. מי שכותב 0 + hour בלי מרכאות מקבל חיבור של מספרים.</aside>
+</section>
+<section id="l4-traps" class="alt">
+<h2>⁧טעויות ב־⁦ToString⁩⁩</h2>
+<div class="cols3">
+<div class="card">
+<h3>Console.WriteLine בפנים</h3>
+<p>⁧פעולה שמוגדרת כמחזירה ⁦string⁩ ואין בה ⁦return⁩ היא שגיאת קומפילציה.⁩</p>
+</div>
+<div class="card">
+<h3>return num</h3>
+<p>⁧מספר אינו מחרוזת. כותבים ⁦"" + num⁩.⁩</p>
+</div>
+<div class="card">
+<h3>⁧שכחו ⁦override⁩⁩</h3>
+<p>⁧הפעולה לא מחליפה את הקיימת, וההדפסה לא תשתמש בה.⁩</p>
+</div>
+</div>
+<p class="warn">⁧הפעולה ⁦ToString⁩ מחזירה. מי שמדפיס הוא הקוד שקורא לה.⁩</p>
+<aside>תרגילים 3 ו־6 בחוברת.</aside>
+</section>
+<section id="l4-what" class="alt">
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦Start 07:30⁩: החיבור למחרוזת קורא ל־⁦ToString⁩.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span>Time t = <span class="kw">new</span> Time(7, 30);</p>
+<p><span class="ln">2&#160;&#160;</span>Console.WriteLine(<span class="st">"Start "</span> + t);</p>
+</div>
+</div>
+</div>
+<aside>מי שענה Start 7:30 שכח את האפס המוביל.</aside>
+</section>
+<section id="l4-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור ⁦4⁩⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦6⁩ וסימן קריאה: המכנה ⁦1⁩, ולכן ⁦ToString⁩ מחזירה רק את המונה.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span>Fraction f = <span class="kw">new</span> Fraction(6, 1);</p>
+<p><span class="ln">2&#160;&#160;</span>Console.WriteLine(f + <span class="st">"!"</span>);</p>
+</div>
+</div>
+</div>
+<aside>המחלקה Fraction מתרגיל 6 בחוברת.</aside>
+</section>
+<section id="l5-open" class="dark">
+<p class="eyebrow">⁧שיעור ⁦5⁩⁩</p>
+<h1>⁧עצם מול עצם⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לכתוב פעולה שמקבלת עצם ⁦other⁩ מאותה מחלקה ומשווה אותו לעצם הנוכחי.⁩</p>
+<aside>חימום (5 דקות) מיחידה 4: איך מאתחלים משתנה מקסימום? התשובה: מהאיבר הראשון, ולא מאפס.</aside>
+</section>
+<section id="l5-other">
+<h2>⁧הפרמטר ⁦other⁩⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧הפעולה מקבלת עצם נוסף מאותה מחלקה.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧התכונה ⁦price⁩ לבדה שייכת לעצם שעליו קראו.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧התכונה ⁦other.price⁩ שייכת לעצם השני.⁩</p></div>
+<div class="step"><div class="n">4</div><p class="t">⁧בתוך המחלקה מותר לגשת לתכונות של ⁦other⁩, גם ⁦private⁩.⁩</p></div>
+</div>
+</div>
+<div class="stack" style="flex:1.75">
+<div class="code" data-w="1">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">public</span> <span class="kw">bool</span> IsCheaperThan(Product other)</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> price &lt; other.price;</p>
+<p><span class="ln">4&#160;&#160;</span>}</p>
+<p><span class="ln">5&#160;&#160;</span></p>
+<p><span class="ln">6&#160;&#160;</span><span class="cm">// in Main</span></p>
+<p><span class="ln">7&#160;&#160;</span>Product a = <span class="kw">new</span> Product(<span class="st">"Milk"</span>, 6.5);</p>
+<p><span class="ln">8&#160;&#160;</span>Product c = <span class="kw">new</span> Product(<span class="st">"Cola"</span>, 7);</p>
+<p><span class="ln">9&#160;&#160;</span>Console.WriteLine(a.IsCheaperThan(c));&#160;&#160; <span class="cm">// True</span></p>
+</div>
+</div>
+</div>
+<aside>שאלו: מי this ומי other בשורה 9? a הוא העצם הנוכחי ו־c הוא other.</aside>
+</section>
+<section id="l5-eq" class="alt">
+<h2>⁧שווה בערכים, לא אותו עצם⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧סימן השוויון הכפול בין עצמים בודק אם זה אותו עצם.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧לשני עצמים עם אותם ערכים הבדיקה הזו מחזירה ⁦False⁩.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧כדי להשוות ערכים כותבים פעולה כמו ⁦SameAs⁩.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="stack">
+<div class="row">
+<div class="var"><p>a</p></div>
+<p class="arrow">→</p>
+<div class="obj">
+<p class="t">Product</p>
+<p class="mono">name = "Milk"</p>
+<p class="mono">price = 6.5</p>
+</div>
+</div>
+<div class="row">
+<div class="var"><p>b</p></div>
+<p class="arrow">→</p>
+<div class="obj">
+<p class="t">Product</p>
+<p class="mono">name = "Milk"</p>
+<p class="mono">price = 6.5</p>
+</div>
+</div>
+<div class="code">
+<p style="font-size:25px"><span class="ln">1&#160;&#160;</span>Console.WriteLine(a == b);&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="cm">// False</span></p>
+<p style="font-size:25px"><span class="ln">2&#160;&#160;</span>Console.WriteLine(a.SameAs(b));&#160;&#160; <span class="cm">// True</span></p>
+</div>
+</div>
+</div>
+</div>
+<aside>תרגיל 1 בחוברת. אותה מלכודת חוזרת בשיעור 7 עם תאריכים.</aside>
+</section>
+<section id="l5-this">
+<h2>⁧מחזירים את העצם עצמו⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧המילה ⁦this⁩ היא העצם שעליו קראו לפעולה.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧הפעולה ⁦Cheaper⁩ מחזירה את המוצר הזול מבין השניים.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧במחיר שווה מוחזר ⁦this⁩, בגלל הסימן קטן או שווה.⁩</p></div>
+</div>
+</div>
+<div class="stack" style="flex:1.75">
+<div class="code" data-w="1">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">public</span> Product Cheaper(Product other)</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (price &lt;= other.price)</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="kw">this</span>;</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> other;</p>
+<p><span class="ln">6&#160;&#160;</span>}</p>
+<p><span class="ln">7&#160;&#160;</span></p>
+<p><span class="ln">8&#160;&#160;</span><span class="cm">// Gum costs 4, Egg costs 4</span></p>
+<p><span class="ln">9&#160;&#160;</span>Console.WriteLine(gum.Cheaper(egg));&#160;&#160; <span class="cm">// Gum: 4</span></p>
+<p><span class="ln">10&#160;</span>Console.WriteLine(egg.Cheaper(gum));&#160;&#160; <span class="cm">// Egg: 4</span></p>
+</div>
+</div>
+</div>
+<aside>תרגיל 4 בחוברת. בשוויון התוצאה תלויה בסדר הקריאה.</aside>
+</section>
+<section id="l5-pattern" class="alt">
+<h2>⁧תבנית ההשוואה לדף התבניות⁩</h2>
+<div class="dgrid" style="grid-template-columns:620px 520px 480px">
+<div class="c h"><p>⁧הפעולה⁩</p></div>
+<div class="c h"><p>⁧מה משווים⁩</p></div>
+<div class="c h"><p>⁧שימוש⁩</p></div>
+<div class="c"><p class="mono">IsCheaperThan(other)</p></div>
+<div class="c"><p class="mono">price &lt; other.price</p></div>
+<div class="c"><p>⁧מי זול יותר⁩</p></div>
+<div class="c"><p class="mono">SameAs(other)</p></div>
+<div class="c"><p class="mono">name == other.name &amp;&amp; ...</p></div>
+<div class="c"><p>⁧אותם ערכים⁩</p></div>
+<div class="c"><p class="mono">Beats(other)</p></div>
+<div class="c"><p>⁧לפי ⁦score⁩ ואז ⁦level⁩⁩</p></div>
+<div class="c"><p>⁧מי מנצח⁩</p></div>
+<div class="c"><p class="mono">FasterThan(other)</p></div>
+<div class="c"><p class="mono">TotalSeconds()</p></div>
+<div class="c"><p>⁧מי מהיר יותר⁩</p></div>
+</div>
+<p class="warn">⁧משנים רק את שם הפעולה ואת התנאי. המבנה נשאר.⁩</p>
+<aside>העמודה השמאלית היא שם הפעולה, האמצעית התנאי והימנית המשמעות. כדאי להעתיק לדף התבניות.</aside>
+</section>
+<section id="l5-what" class="alt">
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦False True⁩: אלה שני עצמים שונים עם אותם ערכים.⁩</p>
+</div>
+<div class="stack" style="flex:1.75">
+<div class="code" data-w="1">
+<p><span class="ln">1&#160;&#160;</span>Product a = <span class="kw">new</span> Product(<span class="st">"Gum"</span>, 4);</p>
+<p><span class="ln">2&#160;&#160;</span>Product b = <span class="kw">new</span> Product(<span class="st">"Gum"</span>, 4);</p>
+<p><span class="ln">3&#160;&#160;</span>Console.WriteLine((a == b) + <span class="st">" "</span> + a.SameAs(b));</p>
+</div>
+</div>
+</div>
+<aside>חוזר על הרעיון של שקף 32.</aside>
+</section>
+<section id="l5-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור ⁦5⁩⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦Egg: 3⁩, כי ⁦9⁩ גדול מ־⁦3⁩ ולכן מוחזר ⁦other⁩.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span>Product tea = <span class="kw">new</span> Product(<span class="st">"Tea"</span>, 9);</p>
+<p><span class="ln">2&#160;&#160;</span>Product egg = <span class="kw">new</span> Product(<span class="st">"Egg"</span>, 3);</p>
+<p><span class="ln">3&#160;&#160;</span>Console.WriteLine(tea.Cheaper(egg));</p>
+</div>
+</div>
+</div>
+<aside>מי שענה Tea: 9 התבלבל בין this ל־other.</aside>
+</section>
+<section id="l6-open" class="dark">
+<p class="eyebrow">⁧שיעור ⁦6⁩⁩</p>
+<h1>⁧עצם בתוך עצם⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לכתוב מחלקה שאחת התכונות שלה היא עצם, ולקרוא לפעולות שלו בשרשרת.⁩</p>
+<aside>חימום (5 דקות) מיחידה 7: כמה פעמים איבר גדול מהקודם לו במערך 3, 5, 5, 8? התשובה: 2.</aside>
+</section>
+<section id="l6-composite" class="alt">
+<h2>⁧מחלקה מורכבת⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧למנוי יש שם, תאריך הצטרפות ומספר ביקורים.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧התאריך הוא עצם של המחלקה ⁦Date⁩.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧התכונה ⁦join⁩ מחזיקה הפניה לעצם התאריך.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="obj acc">
+<p class="t">Member</p>
+<p class="mono">name = "Ron"</p>
+<p class="mono">visits = 2</p>
+<p class="mono">join =</p>
+<div class="obj">
+<p class="t">Date</p>
+<p class="mono">day = 3</p>
+<p class="mono">month = 5</p>
+<p class="mono">year = 2023</p>
+</div>
+</div>
+</div>
+</div>
+<aside>המחלקה Date והמחלקה Member המלאות בחוברת, שיעור 6. ToString של Member קוראת ל־ToString של Date.</aside>
+</section>
+<section id="l6-chain">
+<h2>⁧קריאה בשרשרת⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧הפעולה ⁦GetJoin⁩ מחזירה את עצם התאריך.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧על התאריך שחזר קוראים ל־⁦GetYear⁩.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧קוראים משמאל לימין, פעולה אחרי פעולה.⁩</p></div>
+<div class="step"><div class="n">4</div><p class="t">⁧בתוך ⁦Member⁩ אסור לכתוב ⁦join.year⁩, כי ⁦year⁩ שייכת ל־⁦Date⁩.⁩</p></div>
+</div>
+</div>
+<div class="stack" style="flex:1.75">
+<div class="code" data-w="1">
+<p><span class="ln">1&#160;&#160;</span>Date d = <span class="kw">new</span> Date(3, 5, 2023);</p>
+<p><span class="ln">2&#160;&#160;</span>Member m = <span class="kw">new</span> Member(<span class="st">"Ron"</span>, d, 0);</p>
+<p><span class="ln">3&#160;&#160;</span>m.Visit();</p>
+<p><span class="ln">4&#160;&#160;</span>m.Visit();</p>
+<p><span class="ln">5&#160;&#160;</span>Console.WriteLine(m.GetJoin().GetYear());&#160;&#160; <span class="cm">// 2023</span></p>
+<p><span class="ln">6&#160;&#160;</span>Console.WriteLine(m);&#160;&#160; <span class="cm">// Ron (3/5/2023) 2</span></p>
+</div>
+</div>
+</div>
+<aside>תרגיל 1 בחוברת. בקשו מהתלמידים לומר בקול מה מחזירה כל פעולה בשרשרת.</aside>
+</section>
+<section id="l6-before" class="alt">
+<h2>⁧מי קודם?⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧אם השנים שונות, השנה מכריעה.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧אחרת, אם החודשים שונים, החודש מכריע.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧אחרת היום מכריע.⁩</p></div>
+<div class="step"><div class="n">4</div><p class="t">⁧בתאריכים זהים מוחזר ⁦false⁩.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">public</span> <span class="kw">bool</span> IsBefore(Date other)</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (year != other.year)</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> year &lt; other.year;</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (month != other.month)</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> month &lt; other.month;</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> day &lt; other.day;</p>
+<p><span class="ln">8&#160;&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>תרגיל 2 בחוברת. תרגיל 3 מציג גרסה שגויה בשורה אחת, שטועה בתאריך 1/8/2025 מול 20/2/2024.</aside>
+</section>
+<section id="l6-alias">
+<h2>⁧תאריך משותף⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧שני המנויים קיבלו את אותו עצם ⁦d⁩.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧שינוי של ⁦d⁩ משנה את שניהם.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧התיקון: הבנאי בונה עותק חדש של התאריך.⁩</p></div>
+</div>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">this</span>.join = <span class="kw">new</span> Date(join.GetDay(),</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;join.GetMonth(),</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;join.GetYear());</p>
+</div>
+</div>
+<div class="stack">
+<div class="stack">
+<div class="row">
+<div class="var"><p>Avi</p></div>
+<p class="arrow">→</p>
+<div class="obj acc">
+<p class="t">Date</p>
+<p class="mono">1/9/2020</p>
+</div>
+<p class="arrow">←</p>
+<div class="var"><p>Bat</p></div>
+</div>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span>Date d = <span class="kw">new</span> Date(1, 9, 2024);</p>
+<p><span class="ln">2&#160;&#160;</span>Member a = <span class="kw">new</span> Member(<span class="st">"Avi"</span>, d, 0);</p>
+<p><span class="ln">3&#160;&#160;</span>Member b = <span class="kw">new</span> Member(<span class="st">"Bat"</span>, d, 0);</p>
+<p><span class="ln">4&#160;&#160;</span>d.SetYear(2020);</p>
+</div>
+</div>
+</div>
+</div>
+<aside>תרגיל 4 בחוברת. שני המנויים מדפיסים 1/9/2020. זו גם שאלה שאוהבים לשאול במעקב.</aside>
+</section>
+<section id="l6-what" class="alt">
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦1/7/2024⁩: אחרי היום ה־⁦30⁩ עוברים לחודש הבא.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span>Date d = <span class="kw">new</span> Date(30, 6, 2024);</p>
+<p><span class="ln">2&#160;&#160;</span>d.NextDay();</p>
+<p><span class="ln">3&#160;&#160;</span>Console.WriteLine(d);</p>
+</div>
+</div>
+</div>
+<aside>NextDay מתרגיל 6 בחוברת, עם 30 ימים בכל חודש.</aside>
+</section>
+<section id="l6-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור ⁦6⁩⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦2030⁩: המנוי מחזיק הפניה לאותו עצם ⁦d⁩.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span>Date d = <span class="kw">new</span> Date(1, 1, 2025);</p>
+<p><span class="ln">2&#160;&#160;</span>Member m = <span class="kw">new</span> Member(<span class="st">"Noa"</span>, d, 0);</p>
+<p><span class="ln">3&#160;&#160;</span>d.SetYear(2030);</p>
+<p><span class="ln">4&#160;&#160;</span>Console.WriteLine(m.GetJoin().GetYear());</p>
+</div>
+</div>
+</div>
+<aside>מי שענה 2025 חשב שהבנאי מעתיק את התאריך.</aside>
+</section>
+<section id="l7-open" class="dark">
+<p class="eyebrow">⁧שיעור ⁦7⁩⁩</p>
+<h1>⁧כמה עצמים בפנים⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לכתוב מחלקה שמכילה כמה עצמים, ולעבוד איתם רק דרך הפעולות שלהם.⁩</p>
+<aside>חימום (5 דקות) משיעור 6: מה מחזירה IsBefore עבור 1/2/2024 מול 30/1/2024? התשובה: false, כי חודש 2 אחרי חודש 1.</aside>
+</section>
+<section id="l7-order">
+<h2>⁧הזמנה: מוצר ותאריך⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧המחלקה ⁦Order⁩ מכילה עצם ⁦Product⁩ ועצם ⁦Date⁩.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧הפעולה ⁦Total⁩ מחשבת בעזרת ⁦GetPrice⁩ של המוצר.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧הפעולה ⁦ToString⁩ משתמשת ב־⁦GetName⁩ של המוצר.⁩</p></div>
+</div>
+</div>
+<div class="stack" style="flex:1.75">
+<div class="code" data-w="1">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">class</span> Order</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">private</span> <span class="kw">string</span> customer;</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">private</span> Product product;</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">private</span> <span class="kw">int</span> quantity;</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">private</span> Date date;</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">public</span> <span class="kw">double</span> Total()</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">9&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> quantity * product.GetPrice();</p>
+<p><span class="ln">10&#160;</span>&#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">11&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">public</span> <span class="kw">override</span> <span class="kw">string</span> ToString()</p>
+<p><span class="ln">12&#160;</span>&#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">13&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> customer + <span class="st">": "</span> + quantity + <span class="st">" x "</span></p>
+<p><span class="ln">14&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;+ product.GetName() + <span class="st">" = "</span> + Total();</p>
+<p><span class="ln">15&#160;</span>&#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">16&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>הבנאי וה־Get בחוברת, שיעור 7. הדגימו: Pen ב־2.5, כמות 4, Total מחזירה 10.</aside>
+</section>
+<section id="l7-access" class="alt">
+<h2>⁧למה מותר לגשת?⁩</h2>
+<div class="dgrid" style="grid-template-columns:560px 420px 560px">
+<div class="c h"><p>⁧הקוד⁩</p></div>
+<div class="c h"><p>⁧איפה הוא כתוב⁩</p></div>
+<div class="c h"><p>⁧מותר?⁩</p></div>
+<div class="c"><p class="mono">other.price</p></div>
+<div class="c"><p>⁧בתוך ⁦Product⁩⁩</p></div>
+<div class="c"><p>⁧כן, אותה מחלקה⁩</p></div>
+<div class="c"><p class="mono">product.price</p></div>
+<div class="c"><p>⁧בתוך ⁦Order⁩⁩</p></div>
+<div class="c hl"><p>⁧לא, שגיאת קומפילציה⁩</p></div>
+<div class="c"><p class="mono">product.GetPrice()</p></div>
+<div class="c"><p>⁧בתוך ⁦Order⁩⁩</p></div>
+<div class="c"><p>⁧כן, דרך פעולה⁩</p></div>
+<div class="c"><p class="mono">date.SameAs(other.date)</p></div>
+<div class="c"><p>⁧בתוך ⁦Order⁩⁩</p></div>
+<div class="c"><p>⁧כן⁩</p></div>
+<div class="c"><p class="mono">date.SameAs(other)</p></div>
+<div class="c"><p>⁧בתוך ⁦Order⁩⁩</p></div>
+<div class="c hl"><p>⁧לא, ⁦other⁩ הוא ⁦Order⁩⁩</p></div>
+</div>
+<p class="warn">⁧המילה ⁦private⁩ פירושה פרטי למחלקה, לא לעצם.⁩</p>
+<aside>התאים הכתומים הם שתי השגיאות של תרגיל 3 בחוברת.</aside>
+</section>
+<section id="l7-eq">
+<h2>⁧תאריכים שווים⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧הפעולה ⁦SameAs⁩ משווה יום, חודש ושנה.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧שוויון כפול בין שני עצמי ⁦Date⁩ בודק אם זה אותו עצם.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧לכן להשוואת ערכים תמיד קוראים לפעולה.⁩</p></div>
+</div>
+</div>
+<div class="stack" style="flex:1.75">
+<div class="code" data-w="1">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">public</span> <span class="kw">bool</span> SameAs(Date other)</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> day == other.day &amp;&amp; month == other.month</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&amp;&amp; year == other.year;</p>
+<p><span class="ln">5&#160;&#160;</span>}</p>
+<p><span class="ln">6&#160;&#160;</span></p>
+<p><span class="ln">7&#160;&#160;</span><span class="cm">// two different Date objects, both 12/3/2024</span></p>
+<p><span class="ln">8&#160;&#160;</span>Console.WriteLine(d1.SameAs(d2));&#160;&#160; <span class="cm">// True</span></p>
+<p><span class="ln">9&#160;&#160;</span>Console.WriteLine(d1 == d2);&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="cm">// False</span></p>
+</div>
+</div>
+</div>
+<aside>תרגיל 4 בחוברת, השורה האחרונה בטבלה.</aside>
+</section>
+<section id="l7-period" class="alt">
+<h2>⁧תאריך בתוך תקופה⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧התאריך ⁦d⁩ בתוך התקופה אם הוא לא לפני ⁦start⁩.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧וגם ⁦end⁩ לא לפני ⁦d⁩.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧כך גם ימי הקצה נכללים.⁩</p></div>
+<div class="step"><div class="n">4</div><p class="t">⁧סימן הקריאה הופך את התשובה של ⁦IsBefore⁩.⁩</p></div>
+</div>
+</div>
+<div class="stack" style="flex:1.75">
+<div class="code" data-w="1">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">public</span> <span class="kw">bool</span> Contains(Date d)</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> !d.IsBefore(start) &amp;&amp; !end.IsBefore(d);</p>
+<p><span class="ln">4&#160;&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>תרגיל 6 בחוברת. התקופה 1/3 עד 10/3 מכילה את 5/3 ולא את 11/3.</aside>
+</section>
+<section id="l7-what" class="alt">
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦Gal: 2 x Cup = 7⁩, כי ⁦2⁩ כפול ⁦3.5⁩ הוא ⁦7⁩.⁩</p>
+</div>
+<div class="stack" style="flex:1.75">
+<div class="code" data-w="1">
+<p style="font-size:25px"><span class="ln">1&#160;&#160;</span>Order o = <span class="kw">new</span> Order(<span class="st">"Gal"</span>, <span class="kw">new</span> Product(<span class="st">"Cup"</span>, 3.5), 2,</p>
+<p style="font-size:25px"><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">new</span> Date(1, 2, 2024));</p>
+<p style="font-size:25px"><span class="ln">3&#160;&#160;</span>Console.WriteLine(o);</p>
+</div>
+</div>
+</div>
+<aside>התוצאה 7 ולא 7.0, כי double שלם מודפס בלי נקודה.</aside>
+</section>
+<section id="l7-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור ⁦7⁩⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦4.5⁩: המחיר ⁦3.5⁩ ועוד היום ⁦1⁩.⁩</p>
+</div>
+<div class="stack" style="flex:1.75">
+<div class="code" data-w="1">
+<p style="font-size:25px"><span class="ln">1&#160;&#160;</span>Order o = <span class="kw">new</span> Order(<span class="st">"Gal"</span>, <span class="kw">new</span> Product(<span class="st">"Cup"</span>, 3.5), 2,</p>
+<p style="font-size:25px"><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">new</span> Date(1, 2, 2024));</p>
+<p style="font-size:25px"><span class="ln">3&#160;&#160;</span><span class="kw">double</span> price = o.GetProduct().GetPrice();</p>
+<p style="font-size:25px"><span class="ln">4&#160;&#160;</span><span class="kw">int</span> day = o.GetDate().GetDay();</p>
+<p style="font-size:25px"><span class="ln">5&#160;&#160;</span>Console.WriteLine(price + day);</p>
+</div>
+</div>
+</div>
+<aside>שתי שרשראות קריאה בשורה אחת.</aside>
+</section>
+<section id="l8-open" class="dark">
+<p class="eyebrow">⁧שיעור ⁦8⁩⁩</p>
+<h1>⁧מערך של עצמים⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לכתוב פעולה חיצונית שעוברת על מערך עצמים, כולל לולאה מקוננת שמשווה כל זוג.⁩</p>
+<aside>חימום (5 דקות) מיחידה 9: האם 3 נמצא במערך 7, 3, 9? כתבו חיפוש עם דגל. התשובה: True.</aside>
+</section>
+<section id="l8-array" class="alt">
+<h2>⁧המערך ⁦members⁩⁩</h2>
+<div class="dgrid" style="grid-template-columns:170px 300px 330px 300px">
+<div class="c h"><p>⁧אינדקס⁩</p></div>
+<div class="c h"><p class="mono">GetName()</p></div>
+<div class="c h"><p class="mono">GetJoin()</p></div>
+<div class="c h"><p class="mono">GetVisits()</p></div>
+<div class="c bare"><p class="mono">0</p></div>
+<div class="c"><p class="mono">Ron</p></div>
+<div class="c"><p class="mono">3/5/2023</p></div>
+<div class="c"><p class="mono">12</p></div>
+<div class="c bare"><p class="mono">1</p></div>
+<div class="c"><p class="mono">Mia</p></div>
+<div class="c"><p class="mono">15/1/2024</p></div>
+<div class="c hl"><p class="mono">30</p></div>
+<div class="c bare"><p class="mono">2</p></div>
+<div class="c"><p class="mono">Tom</p></div>
+<div class="c"><p class="mono">20/5/2023</p></div>
+<div class="c"><p class="mono">7</p></div>
+<div class="c bare"><p class="mono">3</p></div>
+<div class="c"><p class="mono">Ella</p></div>
+<div class="c"><p class="mono">2/9/2022</p></div>
+<div class="c hl"><p class="mono">30</p></div>
+<div class="c bare"><p class="mono">4</p></div>
+<div class="c"><p class="mono">Gil</p></div>
+<div class="c"><p class="mono">8/1/2024</p></div>
+<div class="c"><p class="mono">5</p></div>
+</div>
+<p class="warn">⁧כל תא במערך הוא עצם, ולכן קוראים לפעולה שלו דרך התא.⁩</p>
+<aside>המערך כבר קיים ומגיע כפרמטר. לא בונים מערך עצמים עם new, זה לא במיקוד. התאים הכתומים: שני מנויים עם 30 ביקורים.</aside>
+</section>
+<section id="l8-loop">
+<h2>⁧פעולה חיצונית⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧נכתבת מחוץ למחלקות, עם ⁦static⁩.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧מקבלת את המערך כפרמטר.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧בכל סיבוב פונים לעצם שבתא ⁦i⁩ ולפעולות שלו.⁩</p></div>
+<div class="step"><div class="n">4</div><p class="t">⁧אותה תבנית מונה מיחידה ⁦4⁩.⁩</p></div>
+</div>
+</div>
+<div class="stack" style="flex:1.75">
+<div class="code" data-w="1">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">static</span> <span class="kw">int</span> CountJoinedIn(Member[] arr, <span class="kw">int</span> year)</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> count = 0;</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; arr.Length; i++)</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> (arr[i].GetJoin().GetYear() == year)</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count++;</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> count;</p>
+<p><span class="ln">8&#160;&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>תרגיל 2 בחוברת. עבור 2023 הפעולה מחזירה 2.</aside>
+</section>
+<section id="l8-ij" class="alt">
+<h2>⁧כל זוג, בלי עצם מול עצמו⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧הלולאה החיצונית בוחרת עצם אחד.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧הפנימית עוברת על כל השאר.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧התנאי שהאינדקסים שונים מדלג על האלכסון האפור.⁩</p></div>
+<div class="step"><div class="n">4</div><p class="t">⁧בלי התנאי כל מנוי שווה לעצמו.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="dgrid" style="grid-template-columns:110px 110px 110px 110px 110px 110px">
+<div class="c bare"><p class="mono"></p></div>
+<div class="c bare"><p class="mono">j=0</p></div>
+<div class="c bare"><p class="mono">j=1</p></div>
+<div class="c bare"><p class="mono">j=2</p></div>
+<div class="c bare"><p class="mono">j=3</p></div>
+<div class="c bare"><p class="mono">j=4</p></div>
+<div class="c bare"><p class="mono">i=0</p></div>
+<div class="c dim"><p class="mono">i = j</p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c bare"><p class="mono">i=1</p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c dim"><p class="mono">i = j</p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c hl"><p>⁧שווה⁩</p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c bare"><p class="mono">i=2</p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c dim"><p class="mono">i = j</p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c bare"><p class="mono">i=3</p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c hl"><p>⁧שווה⁩</p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c dim"><p class="mono">i = j</p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c bare"><p class="mono">i=4</p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c"><p class="mono"></p></div>
+<div class="c dim"><p class="mono">i = j</p></div>
+</div>
+</div>
+</div>
+<aside>הטבלה משווה מספר ביקורים. שני התאים הכתומים הם Mia מול Ella ו־Ella מול Mia, ולכן What מתרגיל 3 מחזירה 2. בלי i != j נוספים חמשת תאי האלכסון והתוצאה 7.</aside>
+</section>
+<section id="l8-flag">
+<h2>⁧אין אף אחד אחר ש...⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧לכל ⁦i⁩ מאתחלים דגל מחדש.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧הלולאה הפנימית מחפשת עצם אחר שמתאים.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧אחרי הלולאה הפנימית בודקים את הדגל.⁩</p></div>
+<div class="step"><div class="n">4</div><p class="t">⁧חובה להשתמש בפעולה מהמחלקה, כאן ⁦SameMonth⁩.⁩</p></div>
+</div>
+</div>
+<div class="stack" style="flex:1.75">
+<div class="code" data-w="1">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">static</span> <span class="kw">void</span> PrintLonely(Member[] arr)</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; arr.Length; i++)</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">bool</span> found = <span class="kw">false</span>;</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> j = 0; j &lt; arr.Length; j++)</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> (i != j &amp;&amp; arr[i].SameMonth(arr[j]))</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;found = <span class="kw">true</span>;</p>
+<p><span class="ln">9&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> (!found)</p>
+<p><span class="ln">10&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Console.Write(arr[i].GetName() + <span class="st">" "</span>);</p>
+<p><span class="ln">11&#160;</span>&#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">12&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>תרגיל 6 בחוברת. הפלט Ella. זו התבנית של Uniques בבגרות 2026.</aside>
+</section>
+<section id="l8-what" class="alt">
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦5⁩: אחד ל־⁦12⁩, ושניים לכל אחד מה־⁦30⁩. כאן לא צריך לבדוק שהאינדקסים שונים, כי עצם אינו גדול מעצמו.⁩</p>
+</div>
+<div class="stack" style="flex:1.75">
+<div class="code" data-w="1">
+<p><span class="ln">1&#160;&#160;</span><span class="cm">// visits: 12, 30, 7, 30</span></p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">int</span> c = 0;</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; arr.Length; i++)</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> j = 0; j &lt; arr.Length; j++)</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> (arr[i].GetVisits() &gt; arr[j].GetVisits())</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;c++;</p>
+<p><span class="ln">7&#160;&#160;</span>Console.WriteLine(c);</p>
+</div>
+</div>
+</div>
+<aside>שאלו: למה כאן הקוד נכון גם בלי i != j?</aside>
+</section>
+<section id="l8-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור ⁦8⁩⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦2⁩: הזוג של שני ה־⁦30⁩, פעם בכל כיוון.⁩</p>
+</div>
+<div class="stack" style="flex:1.75">
+<div class="code" data-w="1">
+<p><span class="ln">1&#160;&#160;</span><span class="cm">// visits: 12, 30, 7, 30</span></p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">int</span> c = 0;</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; arr.Length; i++)</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> j = 0; j &lt; arr.Length; j++)</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> (i != j &amp;&amp;</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;arr[i].GetVisits() == arr[j].GetVisits())</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;c++;</p>
+<p><span class="ln">8&#160;&#160;</span>Console.WriteLine(c);</p>
+</div>
+</div>
+</div>
+<aside>בלי i != j התשובה הייתה 6.</aside>
+</section>
+<section id="l9-open" class="dark">
+<p class="eyebrow">⁧שיעור ⁦9⁩⁩</p>
+<h1>⁧מי הכי?⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו למצוא במערך עצמים את העצם המקסימלי, גם לפי פעולת השוואה של המחלקה.⁩</p>
+<aside>חימום (5 דקות) מיחידה 4: באיזה אינדקס נמצא המקסימום הראשון במערך 4, 9, 2, 9? התשובה: 1.</aside>
+</section>
+<section id="l9-max">
+<h2>⁧מקסימום של עצמים⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧שומרים עצם, לא מספר.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧מאתחלים מהעצם הראשון.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧משווים בעזרת פעולה של המחלקה.⁩</p></div>
+<div class="step"><div class="n">4</div><p class="t">⁧בשוויון נשאר הראשון, כי ההשוואה גדול מ.⁩</p></div>
+</div>
+</div>
+<div class="stack" style="flex:1.75">
+<div class="code" data-w="1">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">static</span> Member MostVisits(Member[] arr)</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;Member max = arr[0];</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt; arr.Length; i++)</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> (arr[i].GetVisits() &gt; max.GetVisits())</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;max = arr[i];</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> max;</p>
+<p><span class="ln">8&#160;&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>תרגיל 1 בחוברת: הפעולה מחזירה את Mia. עם גדול או שווה היא מחזירה את Ella.</aside>
+</section>
+<section id="l9-cmp" class="alt">
+<h2>⁧מקסימום לפי פעולת השוואה⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧הפעולה ⁦JoinedBefore⁩ היא ההשוואה.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧המשתנה ⁦first⁩ מתעדכן כשמוצאים מנוי שהצטרף לפניו.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧בבגרות: חובה להשתמש בפעולה מהסעיף הקודם.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="code">
+<p style="font-size:24px"><span class="ln">1&#160;&#160;</span>Member first = arr[0];</p>
+<p style="font-size:24px"><span class="ln">2&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt; arr.Length; i++)</p>
+<p style="font-size:24px"><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (arr[i].JoinedBefore(first))</p>
+<p style="font-size:24px"><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;first = arr[i];</p>
+<p style="font-size:24px"><span class="ln">5&#160;&#160;</span>Console.WriteLine(first.GetName());&#160;&#160; <span class="cm">// Ella</span></p>
+</div>
+</div>
+</div>
+<aside>תרגיל 2 בחוברת. אותה תבנית עם IsCheaperThan בתרגיל 4 ועם FasterThan בתרגיל 6.</aside>
+</section>
+<section id="l9-none">
+<h2>⁧כשאולי אין מתאים⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="t">⁧אי אפשר לאתחל מהתא הראשון, כי אולי הוא לא מתאים.⁩</p></div>
+<div class="step"><div class="n">2</div><p class="t">⁧שומרים אינדקס, ומתחילים ממינוס אחד.⁩</p></div>
+<div class="step"><div class="n">3</div><p class="t">⁧מינוס אחד פירושו עוד לא נמצא.⁩</p></div>
+<div class="step"><div class="n">4</div><p class="t">⁧החלק הראשון של התנאי מגן על הגישה למערך.⁩</p></div>
+</div>
+</div>
+<div class="stack" style="flex:1.75">
+<div class="code" data-w="1">
+<p style="font-size:23px"><span class="ln">1&#160;&#160;</span><span class="kw">static</span> <span class="kw">string</span> TopBefore(Member[] arr, Date d)</p>
+<p style="font-size:23px"><span class="ln">2&#160;&#160;</span>{</p>
+<p style="font-size:23px"><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> best = -1;</p>
+<p style="font-size:23px"><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; arr.Length; i++)</p>
+<p style="font-size:23px"><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> (arr[i].GetJoin().IsBefore(d))</p>
+<p style="font-size:23px"><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> (best == -1 ||</p>
+<p style="font-size:23px"><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;arr[i].GetVisits() &gt; arr[best].GetVisits())</p>
+<p style="font-size:23px"><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;best = i;</p>
+<p style="font-size:23px"><span class="ln">9&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (best == -1)</p>
+<p style="font-size:23px"><span class="ln">10&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">"none"</span>;</p>
+<p style="font-size:23px"><span class="ln">11&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">return</span> arr[best].GetName();</p>
+<p style="font-size:23px"><span class="ln">12&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>תרגיל 5 בחוברת. אותה תבנית בשאלה 2 המסכמת, HeaviestTo.</aside>
+</section>
+<section id="l9-bagrut" class="alt">
+<p class="eyebrow">⁧שאלה ⁦3⁩ בחוברת⁩</p>
+<h2>⁧ככה נראית שאלת בגרות⁩</h2>
+<div class="cols3">
+<div class="card">
+<h3>⁧סעיף א⁩</h3>
+<p>⁧במחלקה ⁦Time⁩: הפעולה ⁦ToMinutes⁩ מחזירה כמה דקות עברו מחצות.⁩</p>
+</div>
+<div class="card">
+<h3>⁧סעיף ב⁩</h3>
+<p>⁧במחלקה ⁦Flight⁩: הפעולה ⁦Conflict⁩ בודקת אותו יעד והפרש של פחות משעה.⁩</p>
+</div>
+<div class="card">
+<h3>⁧סעיף ג⁩</h3>
+<p>⁧פעולה חיצונית ⁦PrintAlone⁩ מדפיסה טיסות שאינן מתנגשות באף טיסה אחרת.⁩</p>
+</div>
+</div>
+<p class="warn">⁧כל סעיף משתמש בקודם: ג קורא ל־⁦Conflict⁩, ו־⁦Conflict⁩ קוראת ל־⁦ToMinutes⁩.⁩</p>
+<aside>פתרו את סעיפים א ו־ב יחד, ואת סעיף ג בזוגות. המחוון בלשונית הפתרונות.</aside>
+</section>
+<section id="l9-what" class="alt">
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦Ella⁩: עם גדול או שווה, האחרונה מבין השוות מנצחת.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p style="font-size:24px"><span class="ln">1&#160;&#160;</span><span class="cm">// visits: Ron 12, Mia 30, Tom 7, Ella 30</span></p>
+<p style="font-size:24px"><span class="ln">2&#160;&#160;</span>Member mx = arr[0];</p>
+<p style="font-size:24px"><span class="ln">3&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt; arr.Length; i++)</p>
+<p style="font-size:24px"><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (arr[i].GetVisits() &gt;= mx.GetVisits())</p>
+<p style="font-size:24px"><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;mx = arr[i];</p>
+<p style="font-size:24px"><span class="ln">6&#160;&#160;</span>Console.WriteLine(mx.GetName());</p>
+</div>
+</div>
+</div>
+<aside>השוו לשקף 59, שם ההשוואה גדול מ, והתשובה Mia.</aside>
+</section>
+<section id="l9-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור ⁦9⁩⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="answer fragment">⁧יודפס ⁦Tom⁩: הוא הצטרף יום אחד לפני ⁦Ron⁩.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p style="font-size:25px"><span class="ln">1&#160;&#160;</span><span class="cm">// Ron 5/5/2023, Mia 1/1/2024, Tom 4/5/2023</span></p>
+<p style="font-size:25px"><span class="ln">2&#160;&#160;</span>Member first = arr[0];</p>
+<p style="font-size:25px"><span class="ln">3&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt; arr.Length; i++)</p>
+<p style="font-size:25px"><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (arr[i].JoinedBefore(first))</p>
+<p style="font-size:25px"><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;first = arr[i];</p>
+<p style="font-size:25px"><span class="ln">6&#160;&#160;</span>Console.WriteLine(first.GetName());</p>
+</div>
+</div>
+</div>
+<aside>מי שענה Ron השווה רק את השנה והחודש.</aside>
+</section>
+<section id="summary" class="alt">
+<p class="eyebrow">⁧סיכום היחידה⁩</p>
+<h2>⁧מה מכניסים לדף התבניות⁩</h2>
+<div class="dgrid" style="grid-template-columns:760px 340px 500px">
+<div class="c h"><p>⁧שורת המפתח⁩</p></div>
+<div class="c h"><p>⁧תבנית⁩</p></div>
+<div class="c h"><p>⁧מתי⁩</p></div>
+<div class="c"><p class="mono">this.x = x;</p></div>
+<div class="c"><p>⁧בנאי⁩</p></div>
+<div class="c"><p>⁧כל תכונה מקבלת ערך⁩</p></div>
+<div class="c"><p class="mono">public int GetX() { return x; }</p></div>
+<div class="c"><p>⁧⁦Get⁩ ו־⁦Set⁩⁩</p></div>
+<div class="c"><p>⁧גישה מבחוץ⁩</p></div>
+<div class="c"><p class="mono">public override string ToString()</p></div>
+<div class="c"><p class="mono">ToString</p></div>
+<div class="c"><p>⁧מחזירה, לא מדפיסה⁩</p></div>
+<div class="c"><p class="mono">return x &lt; other.x;</p></div>
+<div class="c"><p>⁧השוואה ל־⁦other⁩⁩</p></div>
+<div class="c"><p>⁧מי קודם, מי זול⁩</p></div>
+<div class="c"><p class="mono">a.GetB().GetC()</p></div>
+<div class="c"><p>⁧שרשרת⁩</p></div>
+<div class="c"><p>⁧מחלקה מורכבת⁩</p></div>
+<div class="c"><p class="mono">if (i != j &amp;&amp; ...)</p></div>
+<div class="c"><p>⁧כל זוג⁩</p></div>
+<div class="c"><p>⁧אין אף אחד אחר ש⁩</p></div>
+<div class="c"><p class="mono">if (arr[i].Better(best))</p></div>
+<div class="c"><p>⁧מקסימום⁩</p></div>
+<div class="c"><p>⁧לפי פעולת השוואה⁩</p></div>
+</div>
+<aside>חלקו את הדף כתוספת לדף התבניות. אחרי היחידה: מבחן שלב 3, ואז חזרה לבגרות.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

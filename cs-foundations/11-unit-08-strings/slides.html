@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מחרוזות ב-C# – מצגת היחידה</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style>:root {
+  --dark: #1B2440;
+  --light: #F7F5EF;
+  --paper: #EFEBE1;
+  --accent: #E8A33D;
+  --accent-ink: #9A5B00;
+  --ink: #1B2440;
+  --body: #46506A;
+  --codebg: #1E2433;
+  --codeink: #E6E9F0;
+  --codenum: #7D869C;
+}
+body { font-family: 'Heebo', Arial, sans-serif; color: var(--ink); }
+section {
+  padding: 128px;
+  background: var(--light);
+  direction: rtl;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+h1, h2, h3 { font-family: 'Rubik', Arial, sans-serif; }
+h2 { font-size: 64px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+h3 { font-size: 36px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+.eyebrow { font-family: 'Rubik', Arial, sans-serif; font-size: 28px; font-weight: 600; color: var(--accent-ink); letter-spacing: 1px; margin-bottom: -24px; }
+.body { font-size: 32px; line-height: 1.45; color: var(--body); }
+.small { font-size: 26px; color: var(--body); }
+.note { font-size: 30px; line-height: 1.45; color: var(--body); border-right: 6px solid var(--accent); padding-right: 24px; }
+.k { color: var(--accent-ink); font-weight: 600; }
+
+/* code */
+.code { direction: ltr; text-align: left; background: var(--codebg); border-radius: 16px; padding: 28px 36px; display: flex; flex-direction: column; gap: 4px; }
+.code .cl { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 30px; line-height: 1.4; color: var(--codeink); white-space: nowrap; }
+.code .ln { color: var(--codenum); }
+.code.sm { padding: 20px 28px; }
+.code.sm .cl { font-size: 28px; }
+.code1 { direction: ltr; text-align: left; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 32px; color: var(--ink); }
+
+/* cell strip */
+.strip { direction: ltr; display: flex; gap: 10px; justify-content: center; }
+.cell { width: 104px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cell .ch { width: 104px; height: 104px; box-sizing: border-box; border: 3px solid var(--ink); border-radius: 12px; background: #FBFAF6; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 52px; font-weight: 600; color: var(--ink); display: flex; align-items: center; justify-content: center; }
+.cell .ix { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; color: var(--body); text-align: center; }
+.cell.hi .ch { background: var(--accent); }
+
+/* cards */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px; }
+.card { background: var(--paper); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 18px; }
+.card.hi { background: var(--accent); }
+.big2 { font-family: 'Rubik', Arial, sans-serif; font-size: 56px; font-weight: 700; color: var(--ink); }
+.list { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; line-height: 1.6; color: var(--ink); direction: ltr; text-align: left; }
+
+/* facts row */
+.facts { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px; }
+.fact { background: var(--paper); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.fact .fv { font-family: 'Rubik', Arial, sans-serif; font-size: 56px; font-weight: 700; color: var(--ink); }
+.fact .fl { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; color: var(--body); direction: ltr; }
+.fact.warn { background: #F6DCD3; }
+
+/* rules */
+.rule { background: var(--paper); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 16px; }
+.rn { font-family: 'Rubik', Arial, sans-serif; font-size: 64px; font-weight: 700; color: var(--accent-ink); }
+.rt { font-size: 30px; line-height: 1.45; color: var(--ink); }
+
+/* tables */
+.tbl { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; color: var(--ink); width: 100%; direction: ltr; text-align: left; }
+.codetxt { direction: ltr; text-align: right; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; color: var(--ink); }
+.answer.ansltr { direction: ltr; text-align: left; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 34px; line-height: 1.5; display: block; }
+.tbl.narrow { width: 60%; }
+
+/* flow */
+.flow { display: flex; gap: 24px; align-items: center; }
+.flow .card { flex: 1; }
+.arrowbox { width: 72px; display: flex; justify-content: center; }
+.arr { font-size: 64px; color: var(--accent-ink); }
+
+/* reveal */
+.reveal { background: var(--paper); border-radius: 20px; padding: 32px 40px; display: flex; flex-direction: column; gap: 12px; }
+.big { font-family: 'Rubik', Arial, sans-serif; font-size: 96px; font-weight: 700; color: var(--accent-ink); }
+.fragment { opacity: 0; transition: opacity 400ms ease; }
+.fragment.visible { opacity: 1; }
+
+/* dark & divider & cover */
+section.dark { background: var(--dark); justify-content: center; }
+section.dark .eyebrow { color: var(--accent); margin-bottom: 0; }
+.dtitle { font-size: 120px; font-weight: 700; color: var(--light); line-height: 1.05; }
+.dsub { font-size: 40px; color: #C9CFDE; direction: rtl; }
+.ctitle { font-size: 160px; font-weight: 700; color: var(--light); line-height: 1; }
+.csub { font-size: 44px; color: #C9CFDE; }
+.cfoot { font-size: 30px; color: #C9CFDE; }
+section.cover .strip { justify-content: flex-end; }
+section.cover .cell .ch { background: #26304F; border-color: var(--accent); color: var(--light); }
+section.cover .cell .ix { color: #C9CFDE; }
+
+/* accent statement (exit tickets) */
+section.accent { background: var(--accent); justify-content: center; }
+section.accent .eyebrow { color: var(--dark); }
+.xq { font-size: 64px; color: var(--dark); }
+section.accent .k { color: var(--dark); text-decoration: underline; }
+section.accent .code1 { color: var(--dark); }
+section.accent .cell .ch { background: #FBFAF6; }
+section.accent .cell .ix { color: var(--dark); }
+.answer { font-size: 40px; font-weight: 600; color: var(--dark); background: #FBFAF6; border-radius: 16px; padding: 20px 32px; align-self: flex-start; }
+</style></head>
+<body>
+<div id="vbar"><a href="../../cs-foundations/11-unit-08-strings/index.html">→ חזרה</a><span class="t">מחרוזות ב-C# – מצגת היחידה</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="dark cover" data-transition="fade">
+<p class="eyebrow">מדעי המחשב · י״א · C#&#8206;</p>
+<h1 class="ctitle">מחרוזות</h1>
+<p class="csub">string – מהתו הבודד ועד שאלת בגרות</p>
+<div class="strip"><div class="cell"><p class="ch">s</p><p class="ix">0</p></div><div class="cell"><p class="ch">t</p><p class="ix">1</p></div><div class="cell"><p class="ch">r</p><p class="ix">2</p></div><div class="cell"><p class="ch">i</p><p class="ix">3</p></div><div class="cell"><p class="ch">n</p><p class="ix">4</p></div><div class="cell"><p class="ch">g</p><p class="ix">5</p></div></div>
+<p class="cfoot">יחידת הוראה · 4 שיעורים</p>
+<aside>פתיחת היחידה. ארבעה שיעורים: מה זו מחרוזת, מעבר בלולאה, חיפוש וחיתוך, ופעולות שמחזירות מחרוזת חדשה.</aside>
+</section>
+<section id="l1" class="dark divider" data-transition="fade">
+<p class="eyebrow">שיעור 1</p>
+<h1 class="dtitle">מה זו מחרוזת?</h1>
+<p class="dsub">string, קלט, שרשור, Length ו-s[i]</p>
+<aside>שיעור 1. מטרה: לראות מחרוזת כרצועת תאים ממוספרת מ-0.</aside>
+</section>
+<section id="charstr" class="" data-transition="fade">
+<p class="eyebrow">מושגי יסוד</p><h2>תו מול מחרוזת</h2>
+<div class="two">
+<div class="card"><h3>char – תו אחד</h3><p class="body">גרש בודד. תמיד בדיוק תו אחד.</p><div class="code sm">
+<p class="cl"><span class="ln">1&#160;&#160;</span>char c = 'a';</p>
+<p class="cl"><span class="ln">2&#160;&#160;</span>char d = '7';</p>
+</div></div>
+<div class="card"><h3>string – רצף תווים</h3><p class="body">מרכאות כפולות. אפשר גם 0 תווים.</p><div class="code sm">
+<p class="cl"><span class="ln">1&#160;&#160;</span>string s = "abc";</p>
+<p class="cl"><span class="ln">2&#160;&#160;</span>string e = "";</p>
+</div></div>
+</div>
+<p class="note">מחרוזת היא רצף של תווים. בלבול בין גרש בודד למרכאות כפולות הוא שגיאת קומפילציה נפוצה.</p>
+<aside>שאלו: מה ההבדל בין 'a' ל-"a"? הדגישו שמחרוזת ריקה היא מחרוזת חוקית באורך 0.</aside>
+</section>
+<section id="stripslide" class="" data-transition="fade">
+<p class="eyebrow">האינדקס מתחיל מ-0</p><h2>מחרוזת היא רצועת תאים</h2>
+<p class="code1">string s = "computer";</p>
+<div class="strip"><div class="cell hi"><p class="ch">c</p><p class="ix">0</p></div><div class="cell"><p class="ch">o</p><p class="ix">1</p></div><div class="cell"><p class="ch">m</p><p class="ix">2</p></div><div class="cell"><p class="ch">p</p><p class="ix">3</p></div><div class="cell"><p class="ch">u</p><p class="ix">4</p></div><div class="cell"><p class="ch">t</p><p class="ix">5</p></div><div class="cell"><p class="ch">e</p><p class="ix">6</p></div><div class="cell hi"><p class="ch">r</p><p class="ix">7</p></div></div>
+<div class="facts">
+<div class="fact"><p class="fv">8</p><p class="fl">s.Length</p></div>
+<div class="fact"><p class="fv">'c'</p><p class="fl">s[0]</p></div>
+<div class="fact"><p class="fv">'r'</p><p class="fl">s[s.Length - 1]</p></div>
+<div class="fact warn"><p class="fv">שגיאה</p><p class="fl">s[s.Length]</p></div>
+</div>
+<aside>פעילות: 8 תלמידים עומדים בשורה עם כרטיסי אותיות ומדבקות אינדקס. מי s[3]? מי s[8]? אף אחד – זו השגיאה.</aside>
+</section>
+<section id="concat" class="" data-transition="fade">
+<p class="eyebrow">האופרטור +</p><h2>קלט ושרשור</h2><div class="code">
+<p class="cl"><span class="ln">1&#160;&#160;</span>string name = Console.ReadLine();</p>
+<p class="cl"><span class="ln">2&#160;&#160;</span>Console.WriteLine("Hello " + name);</p>
+</div>
+<table class="tbl">
+<tr><th style="width:55%">ביטוי</th><th>תוצאה</th></tr>
+<tr><td>"Hi" + " " + "Dan"</td><td>Hi Dan</td></tr>
+<tr><td>"Hi" + 1 + 2</td><td>Hi12</td></tr>
+<tr><td>1 + 2 + "Hi"</td><td>3Hi</td></tr>
+<tr><td>"Hi" + "Dan".Length</td><td>Hi3</td></tr>
+</table>
+<p class="note">החישוב משמאל לימין: מספרים מתחברים כמספרים עד שפוגשים מחרוזת.</p>
+<aside>בקשו מהתלמידים לנחש בכתב את התוצאות לפני שחושפים. השורה 1+2+"Hi" מפתיעה רבים.</aside>
+</section>
+<section id="rules" class="" data-transition="fade">
+<p class="eyebrow">לזכור בעל פה</p><h2>Length ו-s[i]: ארבעה כללים</h2>
+<div class="grid4">
+<div class="rule"><p class="rn">1</p><p class="rt">כותבים <span class="k">s.Length</span> בלי סוגריים. זו תכונה, לא פעולה.</p></div>
+<div class="rule"><p class="rn">2</p><p class="rt">האינדקס הראשון הוא 0, והאחרון הוא <span class="k">s.Length - 1</span> תמיד.</p></div>
+<div class="rule"><p class="rn">3</p><p class="rt">התו <span class="k">s[i]</span> הוא מטיפוס char. אפשר לקרוא אותו, אי אפשר לשנות אותו.</p></div>
+<div class="rule"><p class="rn">4</p><p class="rt">גישה ל-<span class="k">s[s.Length]</span> או לאינדקס שלילי זורקת שגיאת זמן ריצה.</p></div>
+</div>
+<aside>כלל 3 יחזור בשיעור 4: מחרוזת לא משתנה.</aside>
+</section>
+<section id="trap" class="" data-transition="fade">
+<p class="eyebrow">מלכודת</p><h2>מה יודפס?</h2><div class="code">
+<p class="cl"><span class="ln">1&#160;&#160;</span>string a = "Hi";</p>
+<p class="cl"><span class="ln">2&#160;&#160;</span>string b = "Dan";</p>
+<p class="cl"><span class="ln">3&#160;&#160;</span>Console.WriteLine(a[0] + b[0]);</p>
+</div>
+<div class="reveal fragment"><p class="big">140</p><p class="body">חיבור של שני תווים הוא חיבור של הקודים שלהם: 72 ועוד 68. התיקון:</p><div class="code sm">
+<p class="cl"><span class="ln">1&#160;&#160;</span>Console.WriteLine("" + a[0] + b[0]);   // HD</p>
+</div></div>
+<aside>תנו לנחש. רוב הכיתה תגיד HD. חשפו בלחיצה. זה מכין את השוואת התווים בשיעור 2.</aside>
+</section>
+<section id="exit1" class="accent" data-transition="fade">
+<p class="eyebrow">כרטיס יציאה · שיעור 1</p>
+<h2 class="xq">מה הערך של <span class="k">w[w.Length - 2]</span>?</h2>
+<p class="code1">string w = "school";</p>
+<div class="strip"><div class="cell"><p class="ch">s</p><p class="ix">0</p></div><div class="cell"><p class="ch">c</p><p class="ix">1</p></div><div class="cell"><p class="ch">h</p><p class="ix">2</p></div><div class="cell"><p class="ch">o</p><p class="ix">3</p></div><div class="cell"><p class="ch">o</p><p class="ix">4</p></div><div class="cell"><p class="ch">l</p><p class="ix">5</p></div></div>
+<p class="answer fragment">תשובה: 'o' (אינדקס 4)</p>
+<aside>כרטיס יציאה. אפשר לבקש לכתוב על פתק ולאסוף.</aside>
+</section>
+<section id="l2" class="dark divider" data-transition="fade">
+<p class="eyebrow">שיעור 2</p>
+<h1 class="dtitle">מעבר על מחרוזת בלולאה</h1>
+<p class="dsub">ספירה, בניית מחרוזת, Equals ו-CompareTo</p>
+<aside>שיעור 2. מטרה: לעבור על המחרוזת תו אחר תו ולהשוות.</aside>
+</section>
+<section id="loop" class="" data-transition="fade">
+<p class="eyebrow">זו התבנית שתחזור בכל שאלה</p><h2>תבנית המעבר</h2><div class="code">
+<p class="cl"><span class="ln">1&#160;&#160;</span>for (int i = 0; i &lt; s.Length; i++)</p>
+<p class="cl"><span class="ln">2&#160;&#160;</span>{</p>
+<p class="cl"><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;// s[i] is the current char</p>
+<p class="cl"><span class="ln">4&#160;&#160;</span>}</p>
+</div>
+<div class="two">
+<div class="card"><h3>מתחילים ב-0</h3><p class="body">התו הראשון.</p></div>
+<div class="card"><h3>עוצרים לפני Length</h3><p class="body">משתמשים בקטן ולא בקטן-שווה, אחרת חורגים מהרצועה.</p></div>
+</div>
+<aside>הקריאה בקול: לכל i מ-0 ועד לפני Length.</aside>
+</section>
+<section id="cmpchar" class="" data-transition="fade">
+<p class="eyebrow">לכל תו יש קוד מספרי</p><h2>השוואת תווים</h2>
+<table class="tbl">
+<tr><th style="width:58%">תנאי</th><th>בודק</th></tr>
+<tr><td>s[i] == 'a'</td><td>שוויון לתו</td></tr>
+<tr><td>s[i] &gt;= '0' &amp;&amp; s[i] &lt;= '9'</td><td>ספרה</td></tr>
+<tr><td>s[i] &gt;= 'A' &amp;&amp; s[i] &lt;= 'Z'</td><td>אות גדולה</td></tr>
+<tr><td>s[i] &gt;= 'a' &amp;&amp; s[i] &lt;= 'z'</td><td>אות קטנה</td></tr>
+</table>
+<p class="note">הקוד של 0 הוא 48, של A הוא 65 ושל a הוא 97. הקודים רצופים, ולכן אפשר לבדוק טווח.</p>
+<aside>חברו לתרגיל 1.7: אם char הוא מספר, אפשר להשוות אותו עם &lt; ו-&gt;.</aside>
+</section>
+<section id="build" class="" data-transition="fade">
+<p class="eyebrow">הסדר משנה</p><h2>בניית מחרוזת חדשה</h2>
+<div class="two">
+<div class="card"><h3>מוסיפים בסוף</h3><div class="code sm">
+<p class="cl"><span class="ln">1&#160;&#160;</span>res = res + s[i];</p>
+</div><p class="codetxt">"abc" → "abc"</p><p class="small">העתקה</p></div>
+<div class="card"><h3>מוסיפים בהתחלה</h3><div class="code sm">
+<p class="cl"><span class="ln">1&#160;&#160;</span>res = s[i] + res;</p>
+</div><p class="codetxt">"abc" → "cba"</p><p class="small">היפוך</p></div>
+</div>
+<table class="tbl narrow">
+<tr><th>i</th><th>s[i]</th><th>res = s[i] + res</th></tr>
+<tr><td>0</td><td>a</td><td>a</td></tr>
+<tr><td>1</td><td>b</td><td>ba</td></tr>
+<tr><td>2</td><td>c</td><td>cba</td></tr>
+</table>
+<aside>עשו את המעקב יחד על הלוח. זה תרגיל 2.2.</aside>
+</section>
+<section id="equals" class="" data-transition="fade">
+<p class="eyebrow">האם שתי מחרוזות זהות?</p><h2>השוואת מחרוזות: Equals ו-==</h2><div class="code">
+<p class="cl"><span class="ln">1&#160;&#160;</span>string a = "cat", b = "car", c = "cat";</p>
+<p class="cl"><span class="ln">2&#160;&#160;</span>Console.WriteLine(a.Equals(c));   // True</p>
+<p class="cl"><span class="ln">3&#160;&#160;</span>Console.WriteLine(a == c);        // True</p>
+<p class="cl"><span class="ln">4&#160;&#160;</span>Console.WriteLine(a.Equals(b));   // False</p>
+</div><p class="note">ב-C# שתי הדרכים משוות תוכן, תו אחר תו. גם אותיות גדולות וקטנות נחשבות שונות.</p>
+<aside>אם יש תלמידים שמכירים Java: שם == לא עובד על מחרוזות. ב-C# כן.</aside>
+</section>
+<section id="compareto" class="" data-transition="fade">
+<p class="eyebrow">סדר מילוני (לקסיקוגרפי)</p><h2>CompareTo: מי קודם במילון?</h2>
+<div class="three">
+<div class="card"><p class="big2">שלילי</p><p class="codetxt">"car".CompareTo("cat")</p><p class="small">car קודמת</p></div>
+<div class="card"><p class="big2">0</p><p class="codetxt">"cat".CompareTo("cat")</p><p class="small">שוות</p></div>
+<div class="card"><p class="big2">חיובי</p><p class="codetxt">"cat".CompareTo("car")</p><p class="small">cat אחרי</p></div>
+</div>
+<p class="note">משווים תו אחר תו עד ההבדל הראשון. מחרוזת שהיא תחילית של מחרוזת ארוכה יותר קודמת לה, למשל abc לפני abcd. בודקים רק אם התוצאה שלילית, אפס או חיובית.</p>
+<aside>השוו למילון: איפה תמצאו cat ואיפה car?</aside>
+</section>
+<section id="exit2" class="accent" data-transition="fade">
+<p class="eyebrow">כרטיס יציאה · שיעור 2</p>
+<h2 class="xq">כתבו לולאה שסופרת כמה רווחים יש במחרוזת s</h2>
+<div class="fragment"><div class="code">
+<p class="cl"><span class="ln">1&#160;&#160;</span>int count = 0;</p>
+<p class="cl"><span class="ln">2&#160;&#160;</span>for (int i = 0; i &lt; s.Length; i++)</p>
+<p class="cl"><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;if (s[i] == ' ')</p>
+<p class="cl"><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count++;</p>
+</div></div>
+<aside>בדקו שהתלמידים כתבו ' ' עם גרש ולא " ".</aside>
+</section>
+<section id="l3" class="dark divider" data-transition="fade">
+<p class="eyebrow">שיעור 3</p>
+<h1 class="dtitle">חיפוש וחיתוך</h1>
+<p class="dsub">IndexOf, LastIndexOf, Substring</p>
+<aside>שיעור 3. פתיחה: איך Gmail יודע מה שם המשתמש בכתובת?</aside>
+</section>
+<section id="indexof" class="" data-transition="fade">
+<p class="eyebrow">איפה זה נמצא?</p><h2>IndexOf ו-LastIndexOf</h2><p class="code1">string s = "banana";</p>
+<div class="strip"><div class="cell"><p class="ch">b</p><p class="ix">0</p></div><div class="cell hi"><p class="ch">a</p><p class="ix">1</p></div><div class="cell"><p class="ch">n</p><p class="ix">2</p></div><div class="cell"><p class="ch">a</p><p class="ix">3</p></div><div class="cell"><p class="ch">n</p><p class="ix">4</p></div><div class="cell hi"><p class="ch">a</p><p class="ix">5</p></div></div>
+<table class="tbl">
+<tr><th style="width:42%">קריאה</th><th style="width:16%">תוצאה</th><th>הסבר</th></tr>
+<tr><td>s.IndexOf('a')</td><td>1</td><td>המופע הראשון</td></tr>
+<tr><td>s.LastIndexOf('a')</td><td>5</td><td>המופע האחרון</td></tr>
+<tr><td>s.IndexOf("na")</td><td>2</td><td>גם תת-מחרוזת</td></tr>
+<tr><td>s.IndexOf('x')</td><td>-1</td><td>לא נמצא</td></tr>
+</table>
+<aside>הדגישו את -1. זה הבסיס לכל בדיקת האם קיים.</aside>
+</section>
+<section id="substring" class="" data-transition="fade">
+<p class="eyebrow">שני פרמטרים: מאיפה וכמה</p><h2>Substring: מספריים</h2><p class="code1">string s = "programming";</p>
+<div class="strip"><div class="cell"><p class="ch">p</p><p class="ix">0</p></div><div class="cell"><p class="ch">r</p><p class="ix">1</p></div><div class="cell"><p class="ch">o</p><p class="ix">2</p></div><div class="cell hi"><p class="ch">g</p><p class="ix">3</p></div><div class="cell hi"><p class="ch">r</p><p class="ix">4</p></div><div class="cell hi"><p class="ch">a</p><p class="ix">5</p></div><div class="cell hi"><p class="ch">m</p><p class="ix">6</p></div><div class="cell"><p class="ch">m</p><p class="ix">7</p></div><div class="cell"><p class="ch">i</p><p class="ix">8</p></div><div class="cell"><p class="ch">n</p><p class="ix">9</p></div><div class="cell"><p class="ch">g</p><p class="ix">10</p></div></div>
+<table class="tbl">
+<tr><th style="width:36%">קריאה</th><th style="width:26%">תוצאה</th><th>הסבר</th></tr>
+<tr><td>s.Substring(3)</td><td>gramming</td><td>מ-3 עד הסוף</td></tr>
+<tr><td>s.Substring(3, 4)</td><td>gram</td><td>4 תווים מ-3</td></tr>
+<tr><td>s.Substring(0, 3)</td><td>pro</td><td>3 תווים מ-0</td></tr>
+</table>
+<aside>הפרמטר השני הוא אורך, לא מקום סיום. כלל אצבע: מ-a עד לפני b זה Substring(a, b - a).</aside>
+</section>
+<section id="email" class="" data-transition="fade">
+<p class="eyebrow">IndexOf + Substring</p><h2>דוגמה: פיצול כתובת מייל</h2><div class="code">
+<p class="cl"><span class="ln">1&#160;&#160;</span>string email = "dana@gmail.com";</p>
+<p class="cl"><span class="ln">2&#160;&#160;</span>int at = email.IndexOf('@');           // 4</p>
+<p class="cl"><span class="ln">3&#160;&#160;</span>string user = email.Substring(0, at);    // "dana"</p>
+<p class="cl"><span class="ln">4&#160;&#160;</span>string domain = email.Substring(at + 1); // "gmail.com"</p>
+</div><p class="note">אם התו לא נמצא, IndexOf מחזירה מינוס 1 והחיתוך נכשל. שואלים תמיד: ומה אם לא נמצא?</p>
+<aside>Substring(0, at) עובד כי מספר התווים לפני ה-@ שווה למיקום שלו.</aside>
+</section>
+<section id="exit3" class="accent" data-transition="fade">
+<p class="eyebrow">כרטיס יציאה · שיעור 3</p>
+<h2 class="xq">איך מוציאים את השנה ואת החודש?</h2>
+<p class="code1">string d = "2026-11-30";</p>
+<div class="strip"><div class="cell"><p class="ch">2</p><p class="ix">0</p></div><div class="cell"><p class="ch">0</p><p class="ix">1</p></div><div class="cell"><p class="ch">2</p><p class="ix">2</p></div><div class="cell"><p class="ch">6</p><p class="ix">3</p></div><div class="cell"><p class="ch">-</p><p class="ix">4</p></div><div class="cell"><p class="ch">1</p><p class="ix">5</p></div><div class="cell"><p class="ch">1</p><p class="ix">6</p></div><div class="cell"><p class="ch">-</p><p class="ix">7</p></div><div class="cell"><p class="ch">3</p><p class="ix">8</p></div><div class="cell"><p class="ch">0</p><p class="ix">9</p></div></div>
+<p class="answer ansltr fragment">d.Substring(0, 4) → "2026"<br>d.Substring(5, 2) → "11"</p>
+
+</section>
+<section id="l4" class="dark divider" data-transition="fade">
+<p class="eyebrow">שיעור 4</p>
+<h1 class="dtitle">פעולות שמחזירות מחרוזת חדשה</h1>
+<p class="dsub">Replace, Insert, Remove, ToUpper, ToLower</p>
+<aside>שיעור 4. פתחו בבאג בשקף הבא.</aside>
+</section>
+<section id="bug" class="" data-transition="fade">
+<p class="eyebrow">באג</p><h2>למה לא הודפס DANA?</h2><div class="code">
+<p class="cl"><span class="ln">1&#160;&#160;</span>string name = "dana";</p>
+<p class="cl"><span class="ln">2&#160;&#160;</span>name.ToUpper();</p>
+<p class="cl"><span class="ln">3&#160;&#160;</span>Console.WriteLine(name);   // dana</p>
+</div><div class="reveal fragment"><p class="body">הפעולה ToUpper לא משנה את name. היא מחזירה מחרוזת <b>חדשה</b>, והתוצאה נזרקה. התיקון:</p><div class="code sm">
+<p class="cl"><span class="ln">1&#160;&#160;</span>name = name.ToUpper();</p>
+</div></div>
+<aside>תנו לכיתה לנחש לפני החשיפה.</aside>
+</section>
+<section id="immutable" class="" data-transition="fade">
+<p class="eyebrow">כמו מכונת צילום</p><h2>מחרוזת לא משתנה</h2>
+<div class="flow">
+<div class="card"><h3>המקור</h3><p class="codetxt">"hello"</p><p class="small">נשאר כמו שהיה</p></div>
+<div class="arrowbox"><p class="arr">←</p></div>
+<div class="card"><h3>הפעולה</h3><p class="codetxt">ToUpper()</p><p class="small">מכינה עותק משונה</p></div>
+<div class="arrowbox"><p class="arr">←</p></div>
+<div class="card hi"><h3>העותק</h3><p class="codetxt">"HELLO"</p><p class="small">צריך לשמור אותו</p></div>
+</div>
+<p class="note">הכלל: כל פעולה שמחזירה מחרוזת נכתבת עם השמה, כך:</p><div class="code sm">
+<p class="cl"><span class="ln">1&#160;&#160;</span>s = s.ToUpper();</p>
+</div>
+<aside>בכל שורה עם פעולה כזו התלמידים מסמנים חץ: לאן נכנסת התוצאה?</aside>
+</section>
+<section id="methods" class="" data-transition="fade">
+<p class="eyebrow">על אותה מחרוזת</p><h2>חמש הפעולות</h2>
+<p class="code1">string s = "hello world";</p>
+<table class="tbl">
+<tr><th style="width:42%">קריאה</th><th>תוצאה</th></tr>
+<tr><td>s.ToUpper()</td><td>HELLO WORLD</td></tr>
+<tr><td>s.Replace('o', '0')</td><td>hell0 w0rld</td></tr>
+<tr><td>s.Replace("world", "there")</td><td>hello there</td></tr>
+<tr><td>s.Insert(5, ",")</td><td>hello, world</td></tr>
+<tr><td>s.Remove(0, 6)</td><td>world</td></tr>
+<tr><td>s.Remove(5)</td><td>hello</td></tr>
+</table>
+<p class="note">ואחרי כל השורות האלה, s לא השתנתה בכלל.</p>
+<aside>Remove(מיקום, כמות). בדף הפקודות ההסבר הפוך – תקנו אותו עם התלמידים.</aside>
+</section>
+<section id="removeloop" class="" data-transition="fade">
+<p class="eyebrow">האורך משתנה תוך כדי</p><h2>מלכודת: Remove בתוך לולאה</h2><div class="code">
+<p class="cl"><span class="ln">1&#160;&#160;</span>string s = "a1b2c3";</p>
+<p class="cl"><span class="ln">2&#160;&#160;</span>int i = 0;</p>
+<p class="cl"><span class="ln">3&#160;&#160;</span>while (i &lt; s.Length)</p>
+<p class="cl"><span class="ln">4&#160;&#160;</span>{</p>
+<p class="cl"><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;if (s[i] &gt;= '0' &amp;&amp; s[i] &lt;= '9')</p>
+<p class="cl"><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;s = s.Remove(i, 1);   // no i++ here</p>
+<p class="cl"><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;else</p>
+<p class="cl"><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;i++;</p>
+<p class="cl"><span class="ln">9&#160;&#160;</span>}</p>
+</div><p class="note">אחרי Remove התו הבא זז למקום i. אם נקדם את i נדלג עליו. פלט: abc</p>
+<aside>זה תרגיל 4.6. מעקב חובה עם עמודת s.Length.</aside>
+</section>
+<section id="exit4" class="accent" data-transition="fade">
+<p class="eyebrow">כרטיס יציאה · שיעור 4</p>
+<h2 class="xq">מה הערך של s בסוף?</h2>
+<div class="code">
+<p class="cl"><span class="ln">1&#160;&#160;</span>string s = "abc";</p>
+<p class="cl"><span class="ln">2&#160;&#160;</span>s.Insert(1, "X");</p>
+<p class="cl"><span class="ln">3&#160;&#160;</span>s = s.Replace('a', 'b');</p>
+</div>
+<p class="answer fragment">התשובה היא bbc, כי התוצאה של Insert לא נשמרה</p>
+
+</section>
+<section id="summary" class="" data-transition="fade">
+<p class="eyebrow">סיכום היחידה</p><h2>כל הפקודות במקום אחד</h2>
+<div class="grid4">
+<div class="card"><h3>בסיס</h3><p class="list">string<br>ReadLine<br>+<br>Length<br>s[i]</p></div>
+<div class="card"><h3>השוואה</h3><p class="list">==<br>Equals<br>CompareTo</p></div>
+<div class="card"><h3>חיפוש וחיתוך</h3><p class="list">IndexOf<br>LastIndexOf<br>Substring</p></div>
+<div class="card"><h3>מחרוזת חדשה</h3><p class="list">Replace<br>Insert<br>Remove<br>ToUpper<br>ToLower</p></div>
+</div>
+<p class="note">ובבגרות: פעולה על מחרוזת שנשענת על פעולה מסעיף א.</p>
+<aside>מכאן לשאלות המסכמות בחוברת.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – OOP ב&#x27; שיעור 6: העמסה מול דריסה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/09-oop-b/index.html">OOP ב&#x27;: פולימורפיזם, הסבות, מעקב</a></nav>
+<p class="dl">⬇ <a href="lesson-06-worksheet-2.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-oop-ב-שיעור-6-העמסה-מול-דריסה">דף עבודה – OOP ב' שיעור
+6: העמסה מול דריסה</h1>
+<p>האלגוריתם לכל השאלות: (א) בזמן הידור, לפי טיפוסי ההפניה של המקבל ושל
+הארגומנטים, בוחרים חתימה. ב-C# מחפשים קודם בפעולות שהוגדרו לראשונה
+בטיפוס ההפניה (override לא נחשבת), ורק אם אין מתאימה עולים לאב. (ב) בזמן
+ריצה, אם החתימה virtual ונדרסה, רצה הדריסה הקרובה לעצם. (ג) base הולכת
+לגרסה של האב.</p>
+<h2 id="רמה-א-העמסה-פשוטה">רמה א' – העמסה פשוטה</h2>
+<h3 id="שאלה-1-העמסה-דריסה-או-שגיאה">שאלה 1 ▂ – העמסה, דריסה או
+שגיאה?</h3>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 70%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>הפעולות</th>
+<th>מה זה?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>באותה מחלקה: int Sum(int a, int b) ו-double Sum(double a, double
+b)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>באב public virtual void Print(), בבן public override void
+Print()</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>באב public void Print(), בבן public void Print(string s)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>באותה מחלקה: int Get() ו-double Get()</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>באב public virtual int Area(), בבן public override double
+Area()</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-2-איזו-f">שאלה 2 ▂ – איזו F?</h3>
+<pre class="csharp"><code>1  static string F(int x)         { return &quot;F(int)&quot;; }
+2  static string F(double x)      { return &quot;F(double)&quot;; }
+3  static string F(object x)      { return &quot;F(object)&quot;; }
+4  static string F(int x, int y)  { return &quot;F(int,int)&quot;; }</code></pre>
+<p>איזו גרסה נבחרת בכל קריאה?</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 53%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>הקריאה</th>
+<th>נבחרת</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>F(3)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>F(3.5)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>F("hi")</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>F(3, 4)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>F('a')</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>object o = 3; F(o)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>F(3, 'b')</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-3-וטרינר">שאלה 3 ▂ – וטרינר</h3>
+<pre class="csharp"><code>1  public class Animal { }
+2  public class Dog : Animal { }
+3  public class Puppy : Dog { }
+4  public class Vet
+5  {
+6      public string Treat(Animal a) { return &quot;animal&quot;; }
+7      public string Treat(Dog d) { return &quot;dog&quot;; }
+8  }</code></pre>
+<p>בתוכנית נכתב: Vet v = new Vet(); Animal a = new Dog(); Dog d = new
+Dog(); Puppy pp = new Puppy();. מה תחזיר כל קריאה?</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 51%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>הקריאה</th>
+<th>מחזירה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>v.Treat(a)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>v.Treat((Dog)a)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>v.Treat(new Dog())</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>v.Treat((Animal)d)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>v.Treat(pp)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="רמה-ב-שלושת-השלבים">רמה ב' – שלושת השלבים</h2>
+<h3 id="שאלה-4-p-ו-q">שאלה 4 ▂▄ – P ו-Q</h3>
+<pre class="csharp"><code>1  public class P
+2  {
+3      public virtual string Go(P p) { return &quot;P.Go(P)&quot;; }
+4  }
+5  public class Q : P
+6  {
+7      public override string Go(P p) { return &quot;Q.Go(P)&quot;; }
+8      public virtual string Go(Q q) { return &quot;Q.Go(Q)&quot;; }
+9  }</code></pre>
+<p>בתוכנית נכתב: P p1 = new P(); P p2 = new Q(); Q q1 = new Q();. השלימו
+את הטבלה.</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 18%" />
+<col style="width: 14%" />
+<col style="width: 19%" />
+<col style="width: 28%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>הקריאה</th>
+<th>הפניה</th>
+<th>ארגומנט</th>
+<th>חתימה (שלב א)</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>p1.Go(p2)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>p2.Go(p2)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>p2.Go(q1)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>q1.Go(p2)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>q1.Go(q1)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>q1.Go((Q)p2)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>p1.Go(q1)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-5-השלימו-את-הטיפוסים">שאלה 5 ▂▄ – השלימו את הטיפוסים</h3>
+<p>בשאלה הזו משתמשים במחלקות של שאלה 4.</p>
+<pre class="csharp"><code>1  ____ v = new Q();
+2  ____ g = new Q();
+3  Console.WriteLine(v.Go(g));</code></pre>
+<p>א. השלימו את שני הטיפוסים כך שיודפס Q.Go(Q).</p>
+<p>ב. השלימו כך שיודפס Q.Go(P). מצאו שתי דרכים שונות.</p>
+<p>ג. תלמידה רוצה שיודפס P.Go(P) בלי לשנות את שתי ה-new. האם זה אפשרי?
+הסבירו לפי האלגוריתם.</p>
+<h2 id="רמה-ג-בסגנון-בגרות">רמה ג' – בסגנון בגרות</h2>
+<p>לכל שאלה 40 דקות, בלי רמזים.</p>
+<h3 id="שאלה-6-מעקב-25-נק">שאלה 6 ▂▄▆ – מעקב (25 נק')</h3>
+<pre class="csharp"><code> 1  public class A
+2  {
+3      public virtual string Func(A a) { return &quot;A1&quot;; }
+4      public string Foo(object o) { return &quot;Ao&quot;; }
+5  }
+6  public class B : A
+7  {
+8      public override string Func(A a) { return &quot;B1&quot;; }
+9      public virtual string Func(B b) { return &quot;B2&quot;; }
+10      public string Foo(B b, int n) { return &quot;Bbn&quot; + n; }
+11  }
+12  public class C : B
+13  {
+14      public override string Func(B b) { return &quot;C2&quot; + base.Func(b); }
+15      public string Func(C c) { return &quot;C3&quot;; }
+16  }</code></pre>
+<p>בתוכנית הראשית נכתבו השורות:</p>
+<pre class="csharp"><code>A a = new A();
+A ab = new B();
+A ac = new C();
+B bc = new C();
+C c = new C();</code></pre>
+<p>א. (24 נק') לכל שורה כתבו מה תדפיס, או "שגיאת הידור" ולמה.</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 66%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>השורה</th>
+<th>תשובה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Console.WriteLine(ab.Func(a));</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Console.WriteLine(ac.Func(c));</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Console.WriteLine(bc.Func(bc));</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Console.WriteLine(bc.Func(ac));</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Console.WriteLine(c.Func(c));</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Console.WriteLine(c.Func(bc));</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Console.WriteLine(c.Func(a));</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Console.WriteLine(bc.Func(c));</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Console.WriteLine(c.Foo(c, 2));</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Console.WriteLine(c.Foo(c));</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Console.WriteLine(ab.Foo(c, 1));</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Console.WriteLine(a.Func(c));</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>ב. (1 נק') בשורה 8 העצם של bc ושל הארגומנט הוא C, ובכל זאת Func(C) לא
+רצה. הסבירו.</p>
+<h3 id="שאלה-7-ארנק-25-נק">שאלה 7 ▂▄▆ – ארנק (25 נק')</h3>
+<pre class="csharp"><code> 1  public class Wallet
+2  {
+3      protected double money;
+4      public Wallet(double money) { this.money = money; }
+5      public virtual string Pay(int x) { money -= x; return &quot;int &quot; + money; }
+6      public string Pay(string code) { return &quot;code &quot; + code; }
+7  }
+8  public class SmartWallet : Wallet
+9  {
+10      public SmartWallet(double money) : base(money) { }
+11      public override string Pay(int x) { return &quot;smart &quot; + base.Pay(x + 1); }
+12      public string Pay(double x) { money -= x; return &quot;double &quot; + money; }
+13  }</code></pre>
+<p>בכל שורה נוצרים עצמים חדשים: Wallet w = new SmartWallet(100);
+ו-SmartWallet s = new SmartWallet(100);.</p>
+<p>א. (12 נק') מה תדפיס כל שורה, או "שגיאת הידור" ולמה?</p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 70%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>השורה</th>
+<th>תשובה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Console.WriteLine(w.Pay(10));</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Console.WriteLine(s.Pay(10));</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Console.WriteLine(s.Pay(2.5));</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Console.WriteLine(w.Pay(2.5));</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Console.WriteLine(s.Pay("A1"));</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Console.WriteLine(((Wallet)s).Pay(10));</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>ב. (5 נק') בשורה 2 העצם הוא SmartWallet והארגומנט הוא int, ובכל זאת
+לא רצה Pay(int). הסבירו לפי האלגוריתם של C#.</p>
+<p>ג. (4 נק') תלמיד טוען: "Pay(double) בשורה 12 דורסת את Pay(int)". האם
+הוא צודק? מה יקרה אם נכתוב override בשורה 12?</p>
+<p>ד. (4 נק') מה תדפיס השורה הבאה, כשהיא רצה על עצם חדש s?
+Console.WriteLine(s.Pay(10) + " | " + ((Wallet)s).Pay(10));</p>
+
+</main></body></html>

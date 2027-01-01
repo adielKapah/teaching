@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרונות ומחוון – OOP ב&#x27; שיעור 4: הסבות</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/09-oop-b/index.html">OOP ב&#x27;: פולימורפיזם, הסבות, מעקב</a></nav>
+<p class="dl">⬇ <a href="lesson-04-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="פתרונות-ומחוון-oop-ב-שיעור-4-הסבות">פתרונות ומחוון – OOP ב'
+שיעור 4: הסבות</h1>
+<p>כל הקוד והפלטים כאן הורצו במהדר C#.</p>
+<h2 id="רמה-א">רמה א'</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 27%" />
+<col style="width: 18%" />
+<col style="width: 26%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>השורה</th>
+<th>כיוון</th>
+<th>מתקמפלת?</th>
+<th>רצה?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Person p2 = new Teacher("Gil");</td>
+<td>למעלה</td>
+<td>כן</td>
+<td>כן</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Student s1 = (Student)p;</td>
+<td>למטה</td>
+<td>כן</td>
+<td>כן, העצם הוא Student</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Teacher t = (Teacher)p;</td>
+<td>למטה</td>
+<td>כן, אדם יכול להיות מורה</td>
+<td>לא: InvalidCastException, העצם הוא Student</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Student s2 = p;</td>
+<td>למטה בלי סוגריים</td>
+<td>לא: CS0266, חסרה הסבה</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Teacher t2 = (Teacher)s;</td>
+<td>בין אחים</td>
+<td>לא: CS0030, תלמיד אף פעם לא מורה</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>object o = s;</td>
+<td>למעלה</td>
+<td>כן</td>
+<td>כן</td>
+</tr>
+</tbody>
+</table>
+<p>ניקוד: 6 נק', אחת לכל שורה. שורה 3 נכונה רק אם כתוב שהיא מתקמפלת
+ונופלת בריצה.</p>
+<p>טעויות נפוצות: "שורה 3 לא מתקמפלת". הקומפיילר רואה רק Person, ואדם
+יכול להיות מורה.</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<pre class="csharp"><code>True
+True
+False
+True
+False</code></pre>
+<p>(הרצנו.) שורה 4: o היא הפניה מטיפוס object, אבל is בודק את העצם, שהוא
+Student, ולכן True. שורה 5: אדם סתם הוא לא תלמיד.</p>
+<p>ניקוד: 5 נק', אחת לכל שורה.</p>
+<h3 id="שאלה-3">שאלה 3</h3>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 87%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>תשובה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Ami studies</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>שגיאת הידור CS1061: הנקודה קודמת להסבה, ול-Person אין Study</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>student: Role היא virtual, וההסבה לא משנה את העצם</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Ami: WriteLine קוראת ל-ToString, שנדרסה ב-Person</td>
+</tr>
+</tbody>
+</table>
+<p>(הרצנו את 1, 3 ו-4, ובדקנו את 2 בהידור.)</p>
+<p>ניקוד: 4 נק'.</p>
+<h2 id="רמה-ב">רמה ב'</h2>
+<h3 id="שאלה-4">שאלה 4</h3>
+<p>א. (הרצנו)</p>
+<pre class="csharp"><code>Ami studies
+Ben studies
+2</code></pre>
+<p>ב. הקוד מתקמפל, כי Person יכול להיות Student. בריצה תא 0 מודפס (Ami
+studies), ובתא 1 יש מורה: InvalidCastException, והתוכנית נעצרת. השורה של
+n לא מודפסת.</p>
+<p>ניקוד: א – 3 נק'. ב – 3 נק': מתקמפל (1), Ami studies לפני העצירה (1),
+InvalidCastException בתא של Gil (1).</p>
+<h3 id="שאלה-5">שאלה 5</h3>
+<pre class="csharp"><code>1  public static int CountStudentsAbove(Person[] arr, int g)
+2  {
+3      int c = 0;
+4      for (int i = 0; i &lt; arr.Length; i++)
+5          if (arr[i] is Student &amp;&amp; ((Student)arr[i]).GetGrade() &gt; g)
+6              c++;
+7      return c;
+8  }</code></pre>
+<p>עבור g = 11 הפעולה מחזירה 1 (רק Ben, 12). עבור g = 10 היא מחזירה 2.
+(הרצנו.)</p>
+<p>בשורה 5 הסדר חשוב: &amp;&amp; לא בודקת את הצד הימני כשהשמאלי false,
+ולכן אין הסבה של מורה.</p>
+<p>ניקוד: לולאה ומונה (2), is לפני ההסבה (3), הסבה וקריאה ל-GetGrade
+(2), תשובות (2). מי שמוסיף GetGrade ל-Person: עד 4 נק'.</p>
+<h2 id="רמה-ג">רמה ג'</h2>
+<h3 id="שאלה-6">שאלה 6</h3>
+<p>א. (הרצנו את כל השורות שמתקמפלות, ובדקנו את השגיאות בהידור.)</p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 39%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>תשובה</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>C50 SC120</td>
+<td>Sports מכפילה את המהירות: 60·2 = 120. Info של Sports מוסיפה S לפני
+Info של Car</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>5</td>
+<td>העצם Sports הוא Car</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>שגיאת ריצה InvalidCastException</td>
+<td>העצם v1 הוא Car, לא Sports</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>שגיאת הידור CS1061</td>
+<td>ל-Vehicle אין Load</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>4000</td>
+<td>40·100</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>שגיאת הידור CS0030</td>
+<td>Car ו-Truck אחים</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>True</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>False</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>SC60</td>
+<td>Info היא virtual: 30·2 = 60</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>turbo60</td>
+<td>Speed מחזירה 60</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>5</td>
+<td>as הצליחה, העצם Sports</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>True</td>
+<td>משאית היא לא מכונית, as מחזירה null</td>
+</tr>
+</tbody>
+</table>
+<p>ב. הקומפיילר בודק רק אם ההסבה אפשרית לפי טיפוסי ההפניה. בשורה 3,
+Vehicle יכול להיות Sports, ולכן ההסבה עוברת, והריצה מגלה שהעצם הוא Car.
+בשורה 6, Car ו-Truck אחים, ואין עצם שהוא גם וגם, ולכן הקומפיילר עוצר
+מיד.</p>
+<p>ניקוד: א – 2 נק' לכל שורה (24). ב – 1 נק'.</p>
+<p>טעויות נפוצות: בשורה 1 כותבים SC60 (שוכחים את ההכפלה בבנאי). בשורה 9
+כותבים C60 (חושבים שההסבה ל-Vehicle משנה את Info).</p>
+<h3 id="שאלה-7">שאלה 7</h3>
+<p>א. בכל תא שאינו משאית ההסבה (Truck)vs[i] זורקת InvalidCastException
+בזמן ריצה, והתוכנית נעצרת. במוסך של סעיף ד: משאית ראשונה עוברת, ובתא 1
+(Car) התוכנית נופלת. (הרצנו.)</p>
+<p>ב.</p>
+<pre class="csharp"><code>1  public int TotalLoad()
+2  {
+3      int sum = 0;
+4      for (int i = 0; i &lt; count; i++)
+5          if (vs[i] is Truck)
+6              sum += ((Truck)vs[i]).Load();
+7      return sum;
+8  }</code></pre>
+<p>ג.</p>
+<pre class="csharp"><code> 1  public Car FastestCar()
+2  {
+3      Car best = null;
+4      for (int i = 0; i &lt; count; i++)
+5          if (vs[i] is Car &amp;&amp; (best == null || vs[i].Speed() &gt; best.Speed()))
+6              best = (Car)vs[i];
+7      return best;
+8  }</code></pre>
+<p>Speed מוגדרת ב-Vehicle, ולכן אין צורך בהסבה כדי להשוות. ההסבה נדרשת
+רק בשמירה ל-best. Sports נספרת כי is Car מחזיר true גם עבורה.</p>
+<p>ד. TotalLoad מחזירה 6500: 4000 + 2500. FastestCar מחזירה את המכונית
+הספורט, שמהירותה 100 (50·2), ולכן מודפס SC100. הרכב עם מהירות 120 הוא
+Vehicle ולא Car, ולכן לא נבחר. (הרצנו.)</p>
+<p>ה. O(n), כש-n הוא count: מעבר אחד על המערך, ובכל תא מספר קבוע של
+פעולות.</p>
+<p>ניקוד: א – 5 נק': InvalidCastException (3), באיזה תא (2). ב – 6 נק':
+is (3), הסבה וסכום (3). ג – 8 נק': is Car (2), טיפול ב-null בפעם הראשונה
+(2), השוואה (2), הסבה והחזרה (2). ד – 4 נק'. ה – 2 נק'.</p>
+<p>טעויות נפוצות: בסעיף ג מחפשים רק vs[i] is Car ושוכחים שמשתנה best
+מתחיל ב-null, וגורמים ל-NullReferenceException. בסעיף ד בוחרים את הרכב
+של 120.</p>
+
+</main></body></html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP ב&#x27;, שיעור 3 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/09-oop-b/index.html">OOP ב&#x27;: פולימורפיזם, הסבות, מעקב</a></nav>
+<p class="dl">⬇ <a href="lesson-03-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="oop-ב-שיעור-3-הסבר">OOP ב', שיעור 3 – הסבר</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>נושא השיעור: ההבדל בין הטיפוס של המשתנה לבין הטיפוס של העצם.</p>
+<h2 id="שני-טיפוסים-בשורה-אחת">שני טיפוסים בשורה אחת</h2>
+<pre class="csharp"><code>1  Animal a = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);</code></pre>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 16%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה</th>
+<th>הטיפוס</th>
+<th>מה הוא קובע</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>המשתנה a (טיפוס סטטי)</td>
+<td>Animal</td>
+<td>לאילו פעולות מותר לקרוא. נבדק בקומפילציה.</td>
+</tr>
+<tr class="even">
+<td>העצם (טיפוס דינמי)</td>
+<td>Dog</td>
+<td>איזו גרסה של פעולה וירטואלית רצה. נקבע בזמן ריצה.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="מה-מותר-ומה-אסור">מה מותר ומה אסור</h2>
+<pre class="csharp"><code>1  Animal a = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+2  a.Speak();      // OK: Animal has Speak, and Dog&#39;s version runs
+3  a.Fetch();      // error: Animal has no Fetch
+4  Dog d = a;      // error: an Animal is not always a Dog</code></pre>
+<ul>
+<li><p><strong>שורה 2:</strong> לפעולה Speak יש גרסה במחלקה Animal, ולכן
+מותר לקרוא לה. רצה הגרסה של הכלב.</p></li>
+<li><p><strong>שורה 3:</strong> הפעולה Fetch קיימת רק במחלקה Dog. המהדר
+מסתכל על סוג המשתנה, ולכן זו שגיאה (CS1061).</p></li>
+<li><p><strong>שורה 4:</strong> כל כלב הוא חיה, אבל לא כל חיה היא כלב.
+זו שגיאה (CS0266). בשיעור 4 נלמד איך ממירים.</p></li>
+</ul>
+<h2 id="שני-משתנים-עצם-אחד">שני משתנים, עצם אחד</h2>
+<pre class="csharp"><code>1  Dog d = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+2  Animal a = d;
+3  d.SetBreed(&quot;Mix&quot;);
+4  Console.WriteLine(a);   // Rex (4 legs), Mix</code></pre>
+<p>בשורה 2 לא נוצר עצם חדש. שני המשתנים מפנים לאותו כלב, וסימן השוויון
+הכפול ביניהם מחזיר True. זה מה שראינו בשיעור 7 של OOP א', עכשיו עם שני
+טיפוסים שונים.</p>
+<h2 id="כלל-האצבע-למעקב">כלל האצבע למעקב</h2>
+<ol type="1">
+<li><p><strong>האם זה עובר קומפילציה?</strong> מסתכלים על הטיפוס של
+המשתנה.</p></li>
+<li><p><strong>איזו גרסה רצה?</strong> מסתכלים על הטיפוס של העצם, זה
+שנבנה ב־new.</p></li>
+</ol>
+
+</main></body></html>

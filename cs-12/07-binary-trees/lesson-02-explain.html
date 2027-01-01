@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עצים בינאריים, שיעור 2 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/07-binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="lesson-02-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="עצים-בינאריים-שיעור-2-הסבר">עצים בינאריים, שיעור 2 – הסבר</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>סריקה עוברת על כל הצמתים של העץ. כל בן הוא שורש של עץ קטן יותר, ולכן
+הסריקה רקורסיבית: מטפלים בצומת, וקוראים לאותה פעולה על שני הבנים. עץ ריק
+הוא מקרה הבסיס.</p>
+<h2 id="סריקה-תחילית">סריקה תחילית</h2>
+<pre class="csharp"><code>1  static void PreOrder(BinNode&lt;int&gt; t)
+2  {
+3      if (t == null)
+4          return;
+5      Console.Write(t.GetValue() + &quot; &quot;);
+6      PreOrder(t.GetLeft());
+7      PreOrder(t.GetRight());
+8  }</code></pre>
+<h2 id="שלוש-הסריקות">שלוש הסריקות</h2>
+<p>ההבדל היחיד בין שלוש הסריקות הוא איפה נמצאת שורת ההדפסה.</p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 48%" />
+<col style="width: 15%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סריקה</th>
+<th>מתי מדפיסים את הצומת</th>
+<th>t2</th>
+<th>t1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>תחילית</td>
+<td>לפני שני הבנים</td>
+<td>3 8 2 1 5 4</td>
+<td>5 9 4 7 1 2 6</td>
+</tr>
+<tr class="even">
+<td>תוכית</td>
+<td>בין הבן השמאלי לימני</td>
+<td>2 8 1 3 4 5</td>
+<td>4 9 1 7 5 2 6</td>
+</tr>
+<tr class="odd">
+<td>סופית</td>
+<td>אחרי שני הבנים</td>
+<td>2 1 8 4 5 3</td>
+<td>4 1 7 9 6 2 5</td>
+</tr>
+</tbody>
+</table>
+<p>בסריקה תחילית השורש תמיד ראשון, ובסריקה סופית הוא תמיד אחרון.</p>
+<h2 id="סיבוכיות">סיבוכיות</h2>
+<p>על כל צומת יש קריאה אחת שעושה עבודה קבועה, ועל כל null יש קריאה
+שחוזרת מיד. בעץ עם n צמתים יש n+1 הפניות null, ולכן 2n+1 קריאות. ב־t1 יש
+7 צמתים ו־15 קריאות. הסריקה היא O(n).</p>
+<h2 id="שימו-לב">שימו לב</h2>
+<ul>
+<li><p><strong>בלי מקרה בסיס</strong> הפעולה קוראת לעצמה על null
+ונופלת.</p></li>
+<li><p><strong>הפעולה PrintTree</strong> מדפיסה את העץ על הצד: קודם הבן
+הימני, אחר כך הצומת, ואז הבן השמאלי. זו סריקה תוכית מימין
+לשמאל.</p></li>
+<li><p><strong>שחזור עץ:</strong> מהסריקה התחילית יודעים מי השורש,
+ומהסריקה התוכית יודעים מי משמאלו ומי מימינו.</p></li>
+</ul>
+
+</main></body></html>

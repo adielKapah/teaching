@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>רקורסיה, שיעור 6 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/03-recursion/index.html">רקורסיה</a></nav>
+<p class="dl">⬇ <a href="lesson-06-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="רקורסיה-שיעור-6-הסבר">רקורסיה, שיעור 6 – הסבר</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>בבגרות של י"ב הרקורסיה מופיעה יחד עם נושאים אחרים: תור, מערך של
+עצמים, ופעולת עזר. בכל המקרים התבנית זהה: תנאי עצירה, צעד אחד, וקריאה על
+בעיה קטנה יותר. מה שמשתנה הוא מה נחשב "קטן יותר".</p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 27%" />
+<col style="width: 39%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>על מה הרקורסיה</th>
+<th>תנאי העצירה</th>
+<th>מה קטן בכל קריאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>תור</td>
+<td>התור ריק</td>
+<td>מוציאים איבר אחד מהתור</td>
+</tr>
+<tr class="even">
+<td>מערך של עצמים</td>
+<td>האינדקס הגיע לאורך</td>
+<td>האינדקס גדל באחד</td>
+</tr>
+<tr class="odd">
+<td>חצי מערך</td>
+<td>נשאר תא אחד</td>
+<td>הטווח מתחלק לשניים</td>
+</tr>
+</tbody>
+</table>
+<h2 id="רקורסיה-על-תור">רקורסיה על תור</h2>
+<pre class="csharp"><code>1  static int SumQ(Queue&lt;int&gt; q)
+2  {
+3      if (q.IsEmpty())
+4          return 0;
+5      int x = q.Remove();
+6      return x + SumQ(q);
+7  }</code></pre>
+<p>הפעולה מחזירה את סכום האיברים, אבל בסוף התור ריק. בבגרות כותבים
+בתשובה אם התור נשמר, כי זה חלק מהשאלה.</p>
+<h2 id="הכנסה-אחרי-הקריאה-הופכת-את-התור">הכנסה אחרי הקריאה הופכת את
+התור</h2>
+<pre class="csharp"><code>1  static void Rev(Queue&lt;int&gt; q)
+2  {
+3      if (!q.IsEmpty())
+4      {
+5          int x = q.Remove();
+6          Rev(q);
+7          q.Insert(x);
+8      }
+9  }</code></pre>
+<p>האיבר הראשון שהוצא מוכנס אחרון, כי ההכנסה מחכה עד שכל הקריאות חוזרות.
+התור 1, 2, 3 הופך ל־3, 2, 1.</p>
+<h2 id="חצי-מערך">חצי מערך</h2>
+<p>קוראים פעמיים: פעם על החצי השמאלי ופעם על החצי הימני, ומשלבים את שתי
+התשובות. בפעולה MaxHalf משלבים בעזרת מקסימום.</p>
+<h2 id="שימו-לב">שימו לב</h2>
+<ul>
+<li><p><strong>מוציאים לפני הקריאה.</strong> אם קוראים לפעולה על התור
+בלי להוציא איבר, התור לא קטן והקריאות לא נגמרות.</p></li>
+<li><p><strong>פעולת עזר כותבים בתשובה.</strong> אם סעיף ב' משתמש בפעולה
+מסעיף א', אין צורך לכתוב אותה שוב.</p></li>
+<li><p><strong>על עצם קוראים פעולה.</strong> בתא של מערך עצמים ניגשים
+לתכונה דרך פעולה, כמו GetSize.</p></li>
+</ul>
+
+</main></body></html>

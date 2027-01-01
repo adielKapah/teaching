@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרונות – OOP ג&#x27; שיעור 1: תכונות ופעולות static</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/10-oop-c/index.html">OOP ג&#x27;: static, מופשטות, שאלות הסקה</a></nav>
+<p class="dl">⬇ <a href="lesson-01-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="פתרונות-oop-ג-שיעור-1-תכונות-ופעולות-static">פתרונות – OOP ג'
+שיעור 1: תכונות ופעולות static</h1>
+<p>כל הפלטים והשגיאות נבדקו בהרצה ב-C# (.NET 8).</p>
+<h2 id="רמה-א">רמה א'</h2>
+<h3 id="שאלה-1-box">שאלה 1 – Box</h3>
+<p><strong>א.</strong> בשורה 11 רץ קודם this() (שורה 5), ורק אחר כך הגוף
+של שורה 6 מוסיף 7.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 17%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שלב</th>
+<th>Box.total</th>
+<th>b1.num</th>
+<th>b2.num</th>
+<th>b3.num</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>שורה 10</td>
+<td>1</td>
+<td>10</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>שורה 11: this()</td>
+<td>2</td>
+<td>10</td>
+<td>20</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>שורה 11: הגוף</td>
+<td>2</td>
+<td>10</td>
+<td>27</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>שורה 12</td>
+<td>3</td>
+<td>10</td>
+<td>27</td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<p>פלט:</p>
+<pre class="csharp"><code>10 27 30
+3</code></pre>
+<p><strong>ב.</strong> שגיאת הידור בשורה 8: GetTotal היא פעולת static,
+ואין לה עצם, ולכן היא לא יכולה לגשת לתכונת המופע total.</p>
+<p><strong>ג.</strong> עכשיו לכל קופסה יש total משלה, שמתחילה ב-0 ועולה
+ל-1 בבנאי. כל קופסה מקבלת num = 10, ו-b2 מוסיפה 7. b3.GetTotal() מחזירה
+את ה-total של b3, שהיא 1.</p>
+<pre class="csharp"><code>10 17 10
+1</code></pre>
+<h3 id="שאלה-2-counter">שאלה 2 – Counter</h3>
+<p><strong>א.</strong></p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 28%" />
+<col style="width: 18%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>השורה</th>
+<th>תוצאה</th>
+<th>נימוק</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>c.Inc();</td>
+<td>מתקמפלת</td>
+<td>פעולת מופע דרך עצם</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Counter.GetAll()</td>
+<td>מתקמפלת</td>
+<td>פעולת static דרך שם המחלקה</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>c.GetAll()</td>
+<td>שגיאת הידור</td>
+<td>ב-C# ניגשים ל-static רק דרך שם המחלקה (ב-Java זה מותר)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Counter.GetMine()</td>
+<td>שגיאת הידור</td>
+<td>GetMine היא פעולת מופע וצריכה עצם</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>static void Zero() { mine = 0; }</td>
+<td>שגיאת הידור</td>
+<td>לפעולת static אין עצם, ולכן אין לה mine</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>static void ZeroAll() { all = 0; }</td>
+<td>מתקמפלת</td>
+<td>static ניגשת לתכונת static</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>static int Twice() { return GetAll() * 2; }</td>
+<td>מתקמפלת</td>
+<td>static מזמנת פעולת static</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>static int Both() { return GetMine() + all; }</td>
+<td>שגיאת הידור</td>
+<td>static מזמנת פעולת מופע בלי עצם</td>
+</tr>
+</tbody>
+</table>
+<p>הכלל: פעולת static רואה רק static. פעולת מופע רואה הכול.</p>
+<p><strong>ב.</strong> mine נפרדת לכל עצם, all משותפת:</p>
+<pre class="csharp"><code>2 1 3</code></pre>
+<h2 id="רמה-ב">רמה ב'</h2>
+<h3 id="שאלה-3-אב-ובן-סופרים">שאלה 3 – אב ובן סופרים</h3>
+<p><strong>א.</strong> Father(int) לא נוגעת ב-st. f2 היא הפניה מטיפוס
+Father לעצם Son, ו-ToString דרוסה, ולכן רצה הגרסה של Son.</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 30%" />
+<col style="width: 7%" />
+<col style="width: 8%" />
+<col style="width: 7%" />
+<col style="width: 12%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>מה רץ</th>
+<th>st</th>
+<th>count</th>
+<th>code</th>
+<th>num</th>
+<th>העצם מודפס</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>17</td>
+<td>Father()</td>
+<td>1</td>
+<td>0</td>
+<td>100</td>
+<td></td>
+<td>F100</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Father() ואז Son()</td>
+<td>2</td>
+<td>1</td>
+<td>200</td>
+<td>1</td>
+<td>F200S1</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Father(7) ואז Son(7)</td>
+<td>2</td>
+<td>3</td>
+<td>7</td>
+<td>3 + 2 = 5</td>
+<td>F7S5</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Father() ואז Son()</td>
+<td>3</td>
+<td>4</td>
+<td>300</td>
+<td>4</td>
+<td>F300S4</td>
+</tr>
+</tbody>
+</table>
+<pre class="csharp"><code>F100 F200S1 F7S5 F300S4</code></pre>
+<p><strong>ב.</strong> בנאי של Father רץ 4 פעמים: 3 פעמים Father() ופעם
+אחת Father(int). בסוף st = 3, כי רק Father() מגדילה אותה.</p>
+<p><strong>ג.</strong> 4 שורות, למשל:</p>
+<pre class="csharp"><code>1  new Son();
+2  new Son();
+3  new Son();
+4  new Son();
+5  Console.WriteLine(new Son(1));</code></pre>
+<p>נימוק: new Son(1) מגדילה את count ב-2, לא משנה את st, ונותנת num =
+count + st. כדי לקבל 10 צריך count + st = 8 לפני השורה. כל שורה מוסיפה
+לסכום הזה 2 לכל היותר (new Son() מוסיפה 1 ל-count ו-1 ל-st, new Son(x)
+מוסיפה 2 ל-count, new Father() מוסיפה 1 ל-st), ולכן צריך לפחות 4 שורות.
+גם 4 פעמים new Son(5) עובד.</p>
+<h3 id="שאלה-4-כרטיסים-להופעה">שאלה 4 – כרטיסים להופעה</h3>
+<p><strong>א.</strong></p>
+<pre class="csharp"><code> 1  public class Ticket
+2  {
+3      private static int count = 0;
+4      private int serial;
+5      private double price;
+6      public Ticket(double price)
+7      {
+8          count++;
+9          serial = 1000 + count;
+10          this.price = price;
+11      }
+12      public int GetSerial() { return serial; }
+13      public double GetPrice() { return price; }
+14      public static int GetCount() { return count; }
+15  }</code></pre>
+<p><strong>ב.</strong></p>
+<pre class="csharp"><code> 1  public double Income()
+2  {
+3      double sum = 0;
+4      for (int i = 0; i &lt; n; i++)
+5          sum += tickets[i].GetPrice();
+6      return sum;
+7  }
+8  
+9  public Ticket Find(int serial)
+10  {
+11      for (int i = 0; i &lt; n; i++)
+12          if (tickets[i].GetSerial() == serial)
+13              return tickets[i];
+14      return null;
+15  }</code></pre>
+<p>סיבוכיות: שתי הפעולות O(n). לולאה אחת על n הכרטיסים שנמכרו, ובכל
+איטרציה פעולה O(1). ב-Find במקרה הגרוע הכרטיס לא נמצא ועוברים על
+כולם.</p>
+<p><strong>ג.</strong> לא. count משותפת לכל עצמי Ticket בתוכנית, ולכן
+היא סופרת את הכרטיסים של שתי ההופעות יחד. למספר הכרטיסים בהופעה אחת יש
+כבר את n במחלקה Show: מוסיפים ל-Show פעולה int GetN() { return n; }.</p>
+<h3 id="שאלה-5-מצאו-את-הבאג">שאלה 5 – מצאו את הבאג</h3>
+<p><strong>א.</strong> מודפס 1 2 2 2. היה צריך להיות מודפס 1 2 3 3.</p>
+<p><strong>ב.</strong> הבנאי המעתיק (שורה 7) לא מגדיל את count, ולכן p3
+מקבל את המספר של השחקן האחרון שנוצר (2), והספירה נשארת 2.</p>
+<p><strong>ג.</strong></p>
+<pre class="csharp"><code>7  public Player(Player other) : this(other.name) { }</code></pre>
+<p>הבנאי המעתיק מפעיל את הבנאי הראשון עם השם של other, וכך כל הספירה
+נעשית במקום אחד. מותר לגשת ל-other.name למרות שהיא private, כי זו אותה
+מחלקה. אחרי התיקון מודפס 1 2 3 3.</p>
+<h2 id="רמה-ג-שאלה-6-כרטיסי-מועדון">רמה ג' – שאלה 6: כרטיסי מועדון</h2>
+<p><strong>א. (6 נק')</strong> כרטיס זהב: הבנאי של Card נותן מספר ומאפס
+נקודות, ואז הבנאי של GoldCard קובע 500. Discount היא virtual, ולכן ל-c2
+רצה הגרסה של GoldCard גם דרך הפניה מטיפוס Card.</p>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 15%" />
+<col style="width: 19%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>כרטיס</th>
+<th>id</th>
+<th>points</th>
+<th>Discount</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>c1</td>
+<td>1</td>
+<td>250</td>
+<td>250 / 100 = 2</td>
+</tr>
+<tr class="even">
+<td>c2</td>
+<td>2</td>
+<td>500</td>
+<td>5 + 5 = 10</td>
+</tr>
+<tr class="odd">
+<td>c3</td>
+<td>3</td>
+<td>620</td>
+<td>6 + 5 = 11</td>
+</tr>
+</tbody>
+</table>
+<pre class="csharp"><code>1 2 3
+2 10 11
+4 2</code></pre>
+<p>מחוון: שורה ראשונה 1 נק', שורה שנייה 3 נק' (1 לכל ערך; c2 = 5 מעיד על
+אי-הבנת virtual), שורה שלישית 2 נק' (next = 4 ולא 3).</p>
+<p><strong>ב. (4 נק', 1 לכל שורה)</strong></p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 39%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>תוצאה</th>
+<th>נימוק</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>מתקמפלת, מדפיסה 4</td>
+<td>פעולת static של האב זמינה גם דרך שם מחלקת הבן</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>שגיאת הידור</td>
+<td>ב-C# אסור לזמן static דרך עצם</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>שגיאת הידור</td>
+<td>הסבה מהאב לבן חייבת להיות מפורשת: (GoldCard)c2</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>מתקמפלת, שגיאת ריצה</td>
+<td>ההסבה מפורשת, אבל c1 הוא עצם Card ולא GoldCard
+(InvalidCastException)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ג1. (4 נק')</strong></p>
+<pre class="csharp"><code> 1  public void Join(bool gold)
+2  {
+3      if (n &lt; cards.Length)
+4      {
+5          if (gold)
+6              cards[n] = new GoldCard();
+7          else
+8              cards[n] = new Card();
+9          n++;
+10      }
+11  }</code></pre>
+<p>מחוון: בדיקת מקום 1, יצירת הסוג הנכון 2, הוספה במקום n והגדלת n 1.
+המספר המזהה נקבע בבנאי, ואין לטפל בו כאן.</p>
+<p><strong>ג2. (3 נק')</strong></p>
+<pre class="csharp"><code> 1  public int MaxDiscountId()
+2  {
+3      if (n == 0)
+4          return -1;
+5      int best = 0;
+6      for (int i = 1; i &lt; n; i++)
+7          if (cards[i].Discount() &gt; cards[best].Discount())
+8              best = i;
+9      return cards[best].GetId();
+10  }</code></pre>
+<p>מחוון: מקרה ריק 1, מקסימום עם &gt; (הראשון נשמר כשיש שוויון) 1, החזרת
+id ולא אינדקס 1.</p>
+<p><strong>ד. (3 נק')</strong> Join היא O(1): בדיקה, בנאי והשמה, בלי
+לולאה. MaxDiscountId היא O(n): מעבר אחד על n הכרטיסים, ו-Discount היא
+O(1). מחוון: 1 לכל סיבוכיות, 1 לנימוק.</p>
+<p><strong>ה. (5 נק')</strong></p>
+<pre class="csharp"><code>1  Card a = new Card();
+2  a.AddPoints(700);
+3  new Card();
+4  new Card();
+5  new GoldCard();
+6  new GoldCard();</code></pre>
+<p>נוצרו 5 כרטיסים, ולכן next = 6. שניים מהם כרטיסי זהב. הכרטיס a מקבל
+700 / 100 = 7. אי אפשר פחות מ-5 עצמים, כי כל new מגדיל את next ב-1
+בדיוק.</p>
+<p>למה לא כרטיס זהב: כרטיס זהב מתחיל ב-500 נקודות, ומוסיפים רק מספרים
+חיוביים, ולכן ההנחה שלו לפחות 500 / 100 + 5 = 10.</p>
+<p>מחוון: מספר העצמים 2, ההנחה 7 בכרטיס רגיל (700–799 נקודות) 1, הנימוק
+על כרטיס זהב 2.</p>
+
+</main></body></html>

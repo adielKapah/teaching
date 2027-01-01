@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עצים בינאריים, שיעור 7 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/07-binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="lesson-07-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="עצים-בינאריים-שיעור-7-הסבר">עצים בינאריים, שיעור 7 – הסבר</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>היום הפעולות מחזירות צומת, ולא מספר. עם הצומת אפשר להמשיך לעבוד:
+לקרוא את הבנים שלו, לחפש מתחתיו, או לשנות את העץ.</p>
+<h2 id="מציאת-צומת">מציאת צומת</h2>
+<p>אם הערך לא בעץ, מחזירים null. שומרים את התשובה משמאל במשתנה, ומחפשים
+מימין רק אם משמאל לא נמצא.</p>
+<pre class="csharp"><code>1  static BinNode&lt;int&gt; Find(BinNode&lt;int&gt; t, int x)
+2  {
+3      if (t == null)
+4          return null;
+5      if (t.GetValue() == x)
+6          return t;
+7      BinNode&lt;int&gt; left = Find(t.GetLeft(), x);
+8      if (left != null)
+9          return left;
+10     return Find(t.GetRight(), x);
+11 }</code></pre>
+<h2 id="מציאת-ההורה">מציאת ההורה</h2>
+<p>צומת לא יודע מי ההורה שלו. לכן ההורה מסתכל למטה, על הבנים שלו. לפני
+שקוראים את הערך של בן, בודקים שהוא קיים.</p>
+<pre class="csharp"><code>1  if (t.HasLeft() &amp;&amp; t.GetLeft().GetValue() == x)
+2      return t;
+3  if (t.HasRight() &amp;&amp; t.GetRight().GetValue() == x)
+4      return t;</code></pre>
+<p>ב־t1 ההורה של 1 הוא 7, וההורה של 6 הוא 2. לשורש אין הורה, והפעולה
+מחזירה null.</p>
+<h2 id="פעולות-שמשתמשות-בצומת-שנמצא">פעולות שמשתמשות בצומת שנמצא</h2>
+<ul>
+<li><p><strong>צאצא:</strong> מוצאים את הצומת a, ומחפשים את b רק
+מתחתיו.</p></li>
+<li><p><strong>אחים:</strong> מוצאים את ההורה של a, ובודקים שהבן השני
+שלו הוא b.</p></li>
+<li><p><strong>מחיקת עלה:</strong> מוצאים את ההורה, ומשנים את הבן המתאים
+ל־null בעזרת SetLeft או SetRight.</p></li>
+</ul>
+<h2 id="שימו-לב">שימו לב</h2>
+<ul>
+<li><p><strong>לפני שמשתמשים בצומת</strong> שהוחזר, בודקים שהוא לא
+null.</p></li>
+<li><p><strong>סיבוכיות:</strong> חיפוש צומת או הורה הוא O(n). פעולה
+שמוצאת צומת ואז מחפשת מתחתיו עדיין O(n), כי שתי הפעולות רצות זו אחרי
+זו.</p></li>
+</ul>
+
+</main></body></html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שרשרת חוליות – יסודות, שיעור 3 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/06-linked-list/index.html">שרשרת חוליות</a></nav>
+<p class="dl">⬇ <a href="lesson-03-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="שרשרת-חוליות-יסודות-שיעור-3-הסבר">שרשרת חוליות – יסודות, שיעור 3
+– הסבר</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>הוספת חוליה היא שני צעדים: יוצרים חוליה חדשה, ומחברים אותה. הסדר
+חשוב. קודם החוליה החדשה מצביעה על ההמשך, ורק אחר כך מחברים אליה את
+החוליה שלפניה.</p>
+<h2 id="ארבעה-מקומות-להוספה">ארבעה מקומות להוספה</h2>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 35%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>איפה</th>
+<th>מה כותבים</th>
+<th>האם first משתנה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>בהתחלה</td>
+<td>first = new Node&lt;int&gt;(x, first)</td>
+<td>כן</td>
+</tr>
+<tr class="even">
+<td>אחרי החוליה p</td>
+<td>p.SetNext(new Node&lt;int&gt;(x, p.GetNext()))</td>
+<td>לא</td>
+</tr>
+<tr class="odd">
+<td>בסוף</td>
+<td>מגיעים לחוליה האחרונה, ומחברים אליה</td>
+<td>רק בשרשרת ריקה</td>
+</tr>
+<tr class="even">
+<td>בשרשרת ממוינת</td>
+<td>מחפשים את החוליה שלפני המקום</td>
+<td>אם x הקטן ביותר</td>
+</tr>
+</tbody>
+</table>
+<p>פעולה שעלולה לשנות את first מחזירה את first החדש, ומי שקורא לה כותב
+first = AddFirst(first, x).</p>
+<h2 id="הוספה-אחרי-חוליה">הוספה אחרי חוליה</h2>
+<pre class="csharp"><code>1  static void AddAfter(Node&lt;int&gt; p, int x)
+2  {
+3      Node&lt;int&gt; n = new Node&lt;int&gt;(x, p.GetNext());
+4      p.SetNext(n);
+5  }</code></pre>
+<p>בשרשרת first → 3 → 8 → 1 → null, הוספה של 5 אחרי החוליה 8 נותנת first
+→ 3 → 8 → 5 → 1 → null.</p>
+<h2 id="הוספה-בסוף">הוספה בסוף</h2>
+<pre class="csharp"><code>1  static Node&lt;int&gt; AddLast(Node&lt;int&gt; first, int x)
+2  {
+3      Node&lt;int&gt; n = new Node&lt;int&gt;(x);
+4      if (first == null)
+5          return n;
+6      Node&lt;int&gt; p = first;
+7      while (p.HasNext())
+8          p = p.GetNext();
+9      p.SetNext(n);
+10     return first;
+11 }</code></pre>
+<h2 id="בנייה-עם-מצביע-לאחרונה">בנייה עם מצביע לאחרונה</h2>
+<p>כשבונים שרשרת לפי הסדר, שומרים מצביע last לחוליה האחרונה. כך כל הוספה
+בסוף היא צעד אחד, ולא מעבר על כל השרשרת.</p>
+<h2 id="שימו-לב">שימו לב</h2>
+<ul>
+<li><p><strong>הסדר בהוספה:</strong> אם מחברים קודם את p לחוליה החדשה,
+הקריאה p.GetNext() כבר מחזירה את החוליה החדשה, והמשך השרשרת
+אובד.</p></li>
+<li><p><strong>שרשרת ריקה:</strong> בהוספה בסוף ובשרשרת ממוינת בודקים
+אותה ראשונה.</p></li>
+<li><p><strong>ההחזרה:</strong> אם שוכחים לכתוב first = לפני הקריאה,
+ההוספה בהתחלה הולכת לאיבוד.</p></li>
+</ul>
+
+</main></body></html>

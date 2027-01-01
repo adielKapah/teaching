@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עצים בינאריים, שיעורים 1–10 עם קוד חי – מצגת</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #14213D; }
+section { padding: 128px 128px 160px; direction: rtl; text-align: right; background: #FBFBF8; color: #14213D; counter-increment: page; display: flex; flex-direction: column; gap: 36px; }
+section::after { content: counter(page); position: absolute; bottom: 64px; left: 128px; width: 120px; font-size: 24px; color: #6B7488; direction: ltr; text-align: left; }
+h1 { font-family: 'Rubik', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.1; }
+h2 { font-family: 'Rubik', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.15; color: #14213D; }
+h3 { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.45; color: #3D4760; }
+li { font-size: 32px; line-height: 1.45; color: #3D4760; }
+.eyebrow { font-size: 28px; font-weight: 700; color: #B86E0B; letter-spacing: 1px; }
+.lead { font-size: 44px; line-height: 1.35; color: #14213D; }
+
+/* dark opener */
+.dark { background: #14213D; color: #FBFBF8; justify-content: center; }
+.dark h1, .dark h2 { color: #FBFBF8; }
+.dark p { color: #C9D3E6; }
+.dark .eyebrow { color: #F2A541; }
+.dark .lead { color: #FBFBF8; }
+.dark::after { color: #8D9AB5; }
+.goal { font-size: 28px; color: #C9D3E6; border-top: 2px solid #3A4A6B; padding-top: 24px; }
+
+/* accent exit ticket */
+.accent { background: #F2A541; color: #14213D; }
+.accent h2 { color: #14213D; }
+.accent p { color: #14213D; }
+.accent .eyebrow { color: #14213D; }
+.accent::after { color: #14213D; }
+
+/* code */
+.code { direction: ltr; text-align: left; background: #1E2A44; border-radius: 16px; padding: 28px 40px; display: flex; flex-direction: column; }
+.code p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 26px; line-height: 1.5; color: #E8EDF5; direction: ltr; text-align: left; white-space: nowrap; }
+.code .ln { color: #7C8BA6; }
+.code .cm { color: #F2A541; }
+.code-sm p { font-size: 24px; }
+
+/* layout */
+.row { display: flex; flex-direction: row; gap: 56px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.col-code { flex: 1.6; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.card { background: #EEF1F6; border-radius: 16px; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+.card h3 { color: #14213D; }
+.card p { font-size: 30px; }
+.warn { background: #FCEBD3; }
+.ok { background: #DDEFE9; }
+
+/* cells diagram */
+.cells { direction: ltr; display: flex; flex-direction: row; gap: 12px; }
+.cell { width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cell .box { width: 150px; height: 110px; border: 4px solid #14213D; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; box-sizing: border-box; }
+.cell .box p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; font-weight: 700; }
+.cell .idx { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 28px; color: #B86E0B; }
+.cell.hl .box { background: #F2A541; }
+
+/* answer reveal */
+.answer { background: #14213D; color: #FBFBF8; border-radius: 16px; padding: 24px 36px; font-size: 36px; font-weight: 700; }
+.accent .answer { background: #14213D; color: #FBFBF8; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.35s ease; }
+
+/* table */
+.tbl { font-size: 30px; color: #14213D; width: 100%; }
+.tbl-ltr { direction: ltr; }
+
+/* map */
+.lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+.lesson { display: flex; flex-direction: row; gap: 24px; align-items: center; border-bottom: 2px solid #D9DEE8; padding-bottom: 14px; }
+.lesson .num { font-family: 'Rubik', Arial, sans-serif; font-size: 44px; font-weight: 800; color: #B86E0B; width: 56px; }
+.lesson p { font-size: 30px; color: #14213D; }
+.out { direction: ltr; text-align: left; font-family: 'Source Code Pro', 'Courier New', monospace; }
+
+/* lesson 2 deck: layout that does not depend on direction */
+section { direction: ltr; }
+.row { flex-direction: row-reverse; }
+.trio { display: flex; flex-direction: row-reverse; gap: 32px; }
+.trio .card { flex: 1; }
+.cell { width: 200px; }
+.cell .box { width: 200px; }
+.cell .name { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 30px; color: #14213D; }
+.cells { justify-content: center; }
+.answer { text-align: right; }
+.answer.out { text-align: left; }
+.tbl th, .tbl td { text-align: left; vertical-align: middle; }
+.tbl td { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 32px; background: #FFFFFF; }
+.tbl th { background: #14213D; color: #FBFBF8; font-size: 32px; }
+.tbl .he { font-family: 'Heebo', Arial, sans-serif; text-align: right; font-size: 36px; }
+
+/* lesson 3 deck */
+.side { text-align: right; color: #14213D; }
+.cap { text-align: right; font-size: 32px; color: #14213D; }
+.tbl b { color: #B86E0B; }
+
+.mono { font-family: 'Source Code Pro', 'Courier New', monospace; }
+/* loops decks */
+.tbl .c { text-align: center; }
+.big { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; }
+
+.sgrid { display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; margin: 16px 0 40px; }
+.sgrid .sg { border: 2px solid #14213D; background: #FBFBF8; padding: 16px 24px; box-sizing: border-box; }
+.sgrid .sg p { font-size: 32px; color: #14213D; text-align: right; margin: 0; }
+.sgrid .sg.head { background: #14213D; }
+.sgrid .sg.head p { color: #FBFBF8; font-weight: 700; }
+</style></head>
+<body>
+<div id="vbar"><a href="../../cs-12/07-binary-trees/index.html">→ חזרה</a><span class="t">עצים בינאריים, שיעורים 1–10 עם קוד חי – מצגת</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="t1-open" class="dark">
+<p class="eyebrow">⁧עצים בינאריים · שיעור 1⁩</p>
+<h1>⁧חוליה עם שני חצים⁩</h1>
+<p class="lead">⁧כל צומת שומר ערך, בן שמאלי ובן ימני.⁩</p>
+<p class="goal">⁧בסוף השיעור: בונים עץ בקוד, מתרגמים בין ציור לקוד, ומגיעים לכל צומת בבטחה.⁩</p>
+<aside>מתחילים מהשרשרת על הלוח: מוחקים חץ אחד ומציירים במקומו שניים. כך נולד t1.</aside>
+</section><section id="t1-problem">
+<p class="eyebrow">⁧שיעור 1 · חימום⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;5</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;/   \</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;&#160;9     2</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;/ \     \</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;4   7     6</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;/</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;1</p>
+</div>
+<p class="answer out fragment">1</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> BinNode&lt;int&gt; t1 = T1();</p>
+<p><span class="ln">2 </span> Console.WriteLine(</p>
+<p><span class="ln">3 </span> &#160;&#160;t1.GetLeft().GetRight().GetLeft().GetValue());</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧מה יקרה אם נלך במסלול שאין בו צומת?⁩</p></div>
+<aside>שמאלה ל־9, ימינה ל־7, שמאלה ל־1. כל קריאה ל־GetLeft או GetRight היא צעד אחד במסלול.</aside>
+</section><section id="t1-build">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 2⁩</p>
+<h2>⁧שתי דרכים לבנות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מלמטה למעלה⁩</h3><p>⁧הבנאי מקבל את הבנים, ולכן העלים נבנים ראשונים.⁩</p></div>
+<div class="card warn"><h3>⁧מלמעלה למטה⁩</h3><p>⁧קודם השורש, ואז מחברים בנים. ההורה חייב להיות קיים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // leaves first</p>
+<p><span class="ln">2 </span> BinNode&lt;int&gt; a = new BinNode&lt;int&gt;(4);</p>
+<p><span class="ln">3 </span> <span class="cm">BinNode&lt;int&gt; c = new BinNode&lt;int&gt;(a, 9, b);</span></p>
+<p><span class="ln">4 </span> </p>
+<p><span class="ln">5 </span> // root first</p>
+<p><span class="ln">6 </span> BinNode&lt;int&gt; r = new BinNode&lt;int&gt;(3);</p>
+<p><span class="ln">7 </span> r.SetLeft(new BinNode&lt;int&gt;(8));</p>
+<p><span class="ln">8 </span> <span class="cm">r.GetLeft().SetLeft(new BinNode&lt;int&gt;(2));</span></p>
+</div>
+</div>
+</div>
+<aside>אם מחליפים את שתי השורות האחרונות, r.GetLeft() עוד null והתוכנית קורסת.</aside>
+</section><section id="t1-path">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 3⁩</p>
+<h2>⁧t2 והמסלולים שבו⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;3</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;/   \</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;&#160;8     5</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;/ \   /</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;2   1 4</p>
+</div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> t2.GetRight().GetLeft().GetValue()   // 4</p>
+<p><span class="ln">2 </span> t2.GetLeft().GetRight().GetValue()   // 1</p>
+<p><span class="ln">3 </span> t2.GetRight().HasRight()             // False</p>
+<p><span class="ln">4 </span> <span class="cm">t2.GetRight().GetRight().GetValue()  // crash</span></p>
+</div>
+</div>
+</div>
+<aside>הקריאה HasRight עובדת, כי היא נקראת על 5, שקיים. רק GetValue על null נופלת.</aside>
+</section><section id="t1-check">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 4⁩</p>
+<h2>⁧בודקים לפני שניגשים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧למה זה חשוב⁩</h3><p>⁧לצומת יכולים להיות שני בנים, אחד או אף אחד.⁩</p></div>
+<div class="card warn"><h3>⁧הכלל⁩</h3><p>⁧לפני GetValue של בן, שואלים אם הבן קיים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int LeftValue(BinNode&lt;int&gt; t)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;if (t.HasLeft())</span></p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return t.GetLeft().GetValue();</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;return -1;</p>
+<p><span class="ln">6 </span> }</p>
+<p><span class="ln">7 </span> </p>
+<p><span class="ln">8 </span> // t1: 9    t1.GetRight(): -1</p>
+</div>
+</div>
+</div>
+<aside>תרגיל 3 בדף מראה מה קורה בלי הבדיקה: הפעולה נופלת על הצומת 2.</aside>
+</section><section id="t1-summary">
+<p class="eyebrow">⁧שיעור 1 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧הפעולות של צומת⁩</h2>
+<table class="tbl">
+<tr><th style="width:52%">BinNode</th><th class="he" style="width:48%">⁧מה הפעולה עושה⁩</th></tr>
+<tr><td><span class="mono">new BinNode&lt;int&gt;(left, x, right)</span></td><td class="he">⁧צומת עם שני בנים נתונים⁩</td></tr>
+<tr><td><span class="mono">GetLeft(), GetRight()</span></td><td class="he">⁧הבן, או null⁩</td></tr>
+<tr><td><span class="mono">HasLeft(), HasRight()</span></td><td class="he">⁧בודקות אם יש בן⁩</td></tr>
+<tr><td><span class="mono">SetLeft(t), SetValue(x)</span></td><td class="he">⁧מחברת בן, או משנה ערך⁩</td></tr>
+</table>
+<aside>השקף נשאר מוקרן כל זמן התרגול. t1 ו־t2 מצוירים בדף ההסבר.</aside>
+</section><section id="t1-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 1⁩</p>
+<h2>⁧ציירו, ואז ענו⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> BinNode&lt;int&gt; x = new BinNode&lt;int&gt;(3);</p>
+<p><span class="ln">2 </span> BinNode&lt;int&gt; y = new BinNode&lt;int&gt;(x, 8, null);</p>
+<p><span class="ln">3 </span> BinNode&lt;int&gt; t = new BinNode&lt;int&gt;(</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;new BinNode&lt;int&gt;(1), 6, y);</p>
+<p><span class="ln">5 </span> y.SetRight(new BinNode&lt;int&gt;(4));</p>
+<p><span class="ln">6 </span> Console.WriteLine(</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;t.GetRight().GetLeft().GetValue());</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה יודפס?⁩</p>
+<p class="answer out fragment">3</p>
+<p class="lead">⁧2. האם השורה החמישית שינתה את t?⁩</p>
+<p class="answer fragment">⁧כן, כי y כבר בתוך העץ⁩</p>
+</div>
+</div>
+<aside>מי שלא צייר את 4 בעץ חושב ש־y הוא עותק. זה אותו רעיון של מצביעים מהשרשרת.</aside>
+</section><section id="t2-open" class="dark">
+<p class="eyebrow">⁧עצים בינאריים · שיעור 2⁩</p>
+<h1>⁧שלוש הסריקות⁩</h1>
+<p class="lead">⁧מטפלים בצומת, ושולחים את אותה שאלה לשני הבנים.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים סריקה תחילית, תוכית וסופית, עוקבים אחריהן ומנמקים סיבוכיות.⁩</p>
+<aside>זו הפעם הראשונה שרקורסיה פוגשת עץ. כל בן הוא שורש של עץ קטן יותר.</aside>
+</section><section id="t2-problem">
+<p class="eyebrow">⁧שיעור 2 · חימום⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;3</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;/   \</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;&#160;8     5</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;/ \   /</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;2   1 4</p>
+</div>
+<p class="answer out fragment">3 8 2 1 5 4</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static void PreOrder(BinNode&lt;int&gt; t)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return;</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;Console.Write(t.GetValue() + " ");</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;PreOrder(t.GetLeft());</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;PreOrder(t.GetRight());</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<aside>מציירים עץ קריאות על הלוח: מתחת לכל קריאה שתי קריאות, שמאל וימין.</aside>
+</section><section id="t2-three">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 2⁩</p>
+<h2>⁧מזיזים שורה אחת⁩</h2>
+<table class="tbl">
+<tr><th style="width:30%">t2</th><th class="he" style="width:40%">⁧מתי מדפיסים⁩</th><th class="he" style="width:30%">⁧סריקה⁩</th></tr>
+<tr><td><span class="mono">3 8 2 1 5 4</span></td><td class="he">⁧לפני שני הבנים⁩</td><td class="he">⁧תחילית⁩</td></tr>
+<tr><td><span class="mono">2 8 1 3 4 5</span></td><td class="he">⁧בין שני הבנים⁩</td><td class="he">⁧תוכית⁩</td></tr>
+<tr><td><span class="mono">2 1 8 4 5 3</span></td><td class="he">⁧אחרי שני הבנים⁩</td><td class="he">⁧סופית⁩</td></tr>
+</table>
+<aside>שואלים: באיזו סריקה השורש תמיד ראשון? באיזו תמיד אחרון?</aside>
+</section><section id="t2-t1">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 3⁩</p>
+<h2>⁧בודקים על t1⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧הטריק⁩</h3><p>⁧מקיפים את העץ נגד כיוון השעון, ומתחילים משמאל לשורש.⁩</p></div>
+<div class="card warn"><h3>⁧מתי מדפיסים⁩</h3><p>⁧תחילית משמאל לצומת, תוכית מתחתיו, סופית מימינו.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // pre:  5 9 4 7 1 2 6</p>
+<p><span class="ln">2 </span> // in:   4 9 1 7 5 2 6</p>
+<p><span class="ln">3 </span> // post: 4 1 7 9 6 2 5</p>
+</div>
+</div>
+</div>
+<aside>הטריק עוזר לבדוק תשובה, אבל בבגרות עוקבים אחרי הקוד עצמו.</aside>
+</section><section id="t2-calls">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 4⁩</p>
+<h2>⁧כמה קריאות יש?⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧קריאה לכל צומת⁩</h3><p>⁧ועוד קריאה לכל null שחוזרת מיד.⁩</p></div>
+<div class="card warn"><h3>⁧הסיבוכיות⁩</h3><p>⁧בעץ עם n צמתים יש 2n ועוד 1 קריאות, ולכן O(n).⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int calls = 0;</p>
+<p><span class="ln">2 </span> static void CountCalls(BinNode&lt;int&gt; t)</p>
+<p><span class="ln">3 </span> {</p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;calls++;</span></p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return;</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;CountCalls(t.GetLeft());</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;CountCalls(t.GetRight());</p>
+<p><span class="ln">9 </span> }</p>
+<p><span class="ln">10 </span> </p>
+<p><span class="ln">11 </span> // t1, 7 nodes: calls: 15</p>
+</div>
+</div>
+</div>
+<aside>לכל צומת יש שתי הפניות. n פחות 1 מהן מצביעות על צמתים, והשאר, n ועוד 1, הן null.</aside>
+</section><section id="t2-summary">
+<p class="eyebrow">⁧שיעור 2 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧תבנית הסריקה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧1. מקרה בסיס⁩</h3><p>⁧עץ ריק: חוזרים בלי לעשות כלום.⁩</p></div>
+<div class="card"><h3>⁧2. הצומת⁩</h3><p>⁧לפני הבנים, ביניהם, או אחריהם.⁩</p></div>
+<div class="card warn"><h3>⁧3. שני הבנים⁩</h3><p>⁧קריאה לשמאלי וקריאה לימני.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> if (t == null)</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;return;</p>
+<p><span class="ln">3 </span> // pre: print here</p>
+<p><span class="ln">4 </span> Go(t.GetLeft());</p>
+<p><span class="ln">5 </span> // in: print here</p>
+<p><span class="ln">6 </span> Go(t.GetRight());</p>
+<p><span class="ln">7 </span> // post: print here</p>
+</div>
+</div>
+</div>
+<aside>השקף נשאר מוקרן כל זמן התרגול.</aside>
+</section><section id="t2-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 2⁩</p>
+<h2>⁧סריקות על עץ חדש⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> &#160;&#160;&#160;&#160;&#160;&#160;7</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;/ \</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;2   4</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;\</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;9</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. הסריקה הסופית⁩</p>
+<p class="answer out fragment">2 9 4 7</p>
+<p class="lead">⁧2. באיזו סריקה השורש תמיד ראשון?⁩</p>
+<p class="answer fragment">⁧בסריקה התחילית⁩</p>
+</div>
+</div>
+<aside>מי שכתב 2 4 9 7 שכח ש־9 הוא בן ימני של 4, ולכן הוא מודפס לפני 4.</aside>
+</section><section id="t3-open" class="dark">
+<p class="eyebrow">⁧עצים בינאריים · שיעור 3⁩</p>
+<h1>⁧ספירה וסכום⁩</h1>
+<p class="lead">⁧במקום להדפיס, מחזירים, ומחברים את התשובות של הבנים.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים פעולה שסופרת או סוכמת על כל העץ, גם לפי תנאי.⁩</p>
+<aside>זו התבנית שתחזור בכל השיעורים הבאים: גובה, קיים, לכל, ורמות.</aside>
+</section><section id="t3-problem">
+<p class="eyebrow">⁧שיעור 3 · חימום⁩</p>
+<h2>⁧כמה צמתים יש בעץ?⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;3</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;/   \</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;&#160;8     5</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;/ \   /</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;2   1 4</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧בלי לספור אחד אחד. מה כל בן יכול לספר לשורש?⁩</p>
+<p class="answer fragment">⁧משמאל שלושה, מימין שניים, ועוד השורש: שישה.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: השורש לא סופר בעצמו. הוא שואל את שני הבנים כמה יש אצלם, ומוסיף את עצמו.</aside>
+</section><section id="t3-count">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 2⁩</p>
+<h2>⁧מחזירים ומחברים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧עץ ריק⁩</h3><p>⁧מחזירים אפס, בלי לגשת לשום דבר.⁩</p></div>
+<div class="card warn"><h3>⁧הצומת⁩</h3><p>⁧בספירה הוא תורם אחד. בסכום הוא תורם את הערך שלו.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int Count(BinNode&lt;int&gt; t)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;return 1 + Count(t.GetLeft())</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;+ Count(t.GetRight());</p>
+<p><span class="ln">7 </span> }</p>
+<p><span class="ln">8 </span> </p>
+<p><span class="ln">9 </span> // Sum: t.GetValue() instead of 1</p>
+<p><span class="ln">10 </span> // t1: 7 nodes, sum 34</p>
+</div>
+</div>
+</div>
+<aside>עוקבים על t2 עם עמודת מוחזר: 2, 1, 11, 4, 9, 23.</aside>
+</section><section id="t3-leaf">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 3⁩</p>
+<h2>⁧עלה הוא מקרה בסיס שני⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מהו עלה⁩</h3><p>⁧צומת שאין לו בן שמאלי ואין לו בן ימני.⁩</p></div>
+<div class="card warn"><h3>⁧הבדיקה של null נשארת⁩</h3><p>⁧לצומת עם בן אחד יש קריאה על הבן החסר.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int CountLeaves(BinNode&lt;int&gt; t)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;if (t == null)</span></p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;if (!t.HasLeft() &amp;&amp; !t.HasRight())</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 1;</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;return CountLeaves(t.GetLeft())</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;+ CountLeaves(t.GetRight());</p>
+<p><span class="ln">9 </span> }</p>
+<p><span class="ln">10 </span> </p>
+<p><span class="ln">11 </span> // t1: 3   t2: 3   chain: 1</p>
+</div>
+</div>
+</div>
+<aside>שואלים: מה קורה בלי שורות 3 ו־4? על t1 הקריאה מגיעה לבן הימני של 7 ונופלת.</aside>
+</section><section id="t3-cond">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 5⁩</p>
+<h2>⁧ספירה לפי תנאי⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧המשתנה me⁩</h3><p>⁧אפס, או אחד כשהצומת מתאים לתנאי.⁩</p></div>
+<div class="card warn"><h3>⁧הבנים נשאלים תמיד⁩</h3><p>⁧הקריאות לבנים מחוץ לתנאי, כי מתחת לצומת שלא מתאים יכולים להיות צמתים שכן.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> if (t == null)</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">3 </span> <span class="cm">int me = 0;</span></p>
+<p><span class="ln">4 </span> if (t.GetValue() % 2 == 0)</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;me = 1;</p>
+<p><span class="ln">6 </span> return me + CountEven(t.GetLeft())</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;+ CountEven(t.GetRight());</p>
+<p><span class="ln">8 </span> </p>
+<p><span class="ln">9 </span> // one child: HasLeft() != HasRight()</p>
+</div>
+</div>
+</div>
+<aside>CountEven מחזירה 3 על שני העצים. CountOneChild מחזירה 2, 1 ו־3 על העץ השרוך.</aside>
+</section><section id="t3-summary">
+<p class="eyebrow">⁧שיעור 3 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧תבנית הצבירה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧1. עץ ריק⁩</h3><p>⁧מחזירים אפס.⁩</p></div>
+<div class="card"><h3>⁧2. התרומה של הצומת⁩</h3><p>⁧אחד, הערך שלו, או אפס כשהוא לא מתאים.⁩</p></div>
+<div class="card warn"><h3>⁧3. מחברים⁩</h3><p>⁧התרומה ועוד התשובה משמאל ועוד התשובה מימין.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> if (t == null)</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">3 </span> int me = 0;</p>
+<p><span class="ln">4 </span> if (/* condition */)</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;me = 1; // or a value</p>
+<p><span class="ln">6 </span> return me + Go(t.GetLeft())</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;+ Go(t.GetRight());</p>
+</div>
+</div>
+</div>
+<aside>הסיבוכיות כמו בסריקה: קריאה אחת לכל צומת, ולכן O(n).</aside>
+</section><section id="t3-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 3⁩</p>
+<h2>⁧מה הפעולה מחשבת?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int Foo(BinNode&lt;int&gt; t)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;int me = 0;</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;if (t.HasLeft())</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;me = t.GetValue();</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;return me + Foo(t.GetLeft())</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;+ Foo(t.GetRight());</p>
+<p><span class="ln">10 </span> }</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה מחזירה הקריאה על t1?⁩</p>
+<p class="answer out fragment">21</p>
+<p class="lead">⁧2. מה הפעולה מחשבת, במשפט אחד?⁩</p>
+<p class="answer fragment">⁧את סכום הערכים של הצמתים שיש להם בן שמאלי.⁩</p>
+</div>
+</div>
+<aside>מי שכתב 34 התעלם מהתנאי. מבקשים ממנו לעקוב שוב עם עמודת me.</aside>
+</section><section id="t4-open" class="dark">
+<p class="eyebrow">⁧עצים בינאריים · שיעור 4⁩</p>
+<h1>⁧גובה, מקסימום ומינימום⁩</h1>
+<p class="lead">⁧במקום לחבר את התשובות של הבנים, בוחרים את הגדולה או את הקטנה.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים גובה, ומקסימום או מינימום בעץ שאינו ריק.⁩</p>
+<aside>אותה תבנית כמו בשיעור 3. רק הפלוס בין הבנים מתחלף.</aside>
+</section><section id="t4-problem">
+<p class="eyebrow">⁧שיעור 4 · חימום⁩</p>
+<h2>⁧המסלול הארוך ביותר⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;5</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;/   \</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;&#160;&#160;9     2</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;/ \     \</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;4   7     6</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;/</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;1</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧כמה קשתות יש במסלול הארוך ביותר מהשורש לעלה?⁩</p>
+<p class="answer fragment">⁧שלוש, במסלול דרך 9 ו־7 עד 1.⁩</p>
+<p class="lead">⁧מה השורש צריך לדעת משני הבנים כדי לענות?⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: הפעם השורש לא מחבר את התשובות של הבנים. הוא לוקח את הגדולה מביניהן, ומוסיף קשת אחת.</aside>
+</section><section id="t4-height">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 1⁩</p>
+<h2>⁧גובה סופר קשתות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧עלה⁩</h3><p>⁧גובה אפס. אין לו אף קשת למטה.⁩</p></div>
+<div class="card warn"><h3>⁧עץ ריק⁩</h3><p>⁧גובה מינוס אחת, כדי שעלה יקבל אחת ועוד מינוס אחת.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int Height(BinNode&lt;int&gt; t)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return -1;</span></p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;return 1 + Math.Max(Height(t.GetLeft()),</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Height(t.GetRight()));</p>
+<p><span class="ln">7 </span> }</p>
+<p><span class="ln">8 </span> </p>
+<p><span class="ln">9 </span> // t1: 3   t2: 2   chain: 3   leaf: 0</p>
+</div>
+</div>
+</div>
+<aside>פעולה שמחזירה 0 לעץ ריק סופרת צמתים במסלול, והתשובה שלה גדולה באחת מהגובה. זה כרטיס היציאה.</aside>
+</section><section id="t4-max">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 3⁩</p>
+<h2>⁧מקסימום בעץ שאינו ריק⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מתחילים מהצומת⁩</h3><p>⁧לא מאפס, כי בעץ יכולים להיות ערכים שליליים.⁩</p></div>
+<div class="card warn"><h3>⁧בודקים לפני שקוראים⁩</h3><p>⁧משווים לבן רק כשהוא קיים. בלי הבדיקה הקריאה מגיעה לעץ ריק ונופלת.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int Max(BinNode&lt;int&gt; t)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;int max = t.GetValue();</span></p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;if (t.HasLeft())</span></p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;max = Math.Max(max, Max(t.GetLeft()));</p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;if (t.HasRight())</span></p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;max = Math.Max(max, Max(t.GetRight()));</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;return max;</p>
+<p><span class="ln">9 </span> }</p>
+<p><span class="ln">10 </span> </p>
+<p><span class="ln">11 </span> // Min: the same with Math.Min</p>
+</div>
+</div>
+</div>
+<aside>Max מחזירה 9 ו־8, ו־Min מחזירה 1 על שלושת העצים.</aside>
+</section><section id="t4-min">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 5⁩</p>
+<h2>⁧צומת עם בן אחד אינו עלה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧במקסימום⁩</h3><p>⁧הצד הריק אף פעם לא מנצח.⁩</p></div>
+<div class="card warn"><h3>⁧במינימום⁩</h3><p>⁧הצד הריק תמיד מנצח, ולכן בודקים בנפרד צומת עם בן אחד והולכים רק אליו.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> if (!t.HasLeft() &amp;&amp; !t.HasRight())</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">3 </span> <span class="cm">if (!t.HasLeft())</span></p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;return 1 + MinDepth(t.GetRight());</p>
+<p><span class="ln">5 </span> <span class="cm">if (!t.HasRight())</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;return 1 + MinDepth(t.GetLeft());</p>
+<p><span class="ln">7 </span> return 1 + Math.Min(MinDepth(t.GetLeft()),</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;MinDepth(t.GetRight()));</p>
+<p><span class="ln">9 </span> </p>
+<p><span class="ln">10 </span> // right: 2 2 3   wrong: 1 1 0</p>
+</div>
+</div>
+</div>
+<aside>הגרסה השגויה נותנת 0 לעץ השרוך: לשורש אין בן שמאלי, והצד הריק מחזיר מינוס 1.</aside>
+</section><section id="t4-summary">
+<p class="eyebrow">⁧שיעור 4 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧שתי תבניות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧גובה⁩</h3><p>⁧עץ ריק מחזיר מינוס אחת, ואחרת אחת ועוד הגדול מבין הבנים.⁩</p></div>
+<div class="card warn"><h3>⁧מקסימום ומינימום⁩</h3><p>⁧מתחילים מהצומת, ומשווים לכל בן שקיים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> if (t == null)</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;return -1;</p>
+<p><span class="ln">3 </span> return 1 + Math.Max(H(t.GetLeft()),</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;H(t.GetRight()));</p>
+<p><span class="ln">5 </span> </p>
+<p><span class="ln">6 </span> int best = t.GetValue();</p>
+<p><span class="ln">7 </span> if (t.HasLeft())</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;best = Math.Max(best, M(t.GetLeft()));</p>
+<p><span class="ln">9 </span> if (t.HasRight())</p>
+<p><span class="ln">10 </span> &#160;&#160;&#160;&#160;best = Math.Max(best, M(t.GetRight()));</p>
+<p><span class="ln">11 </span> return best;</p>
+</div>
+</div>
+</div>
+<aside>הסיבוכיות של שתיהן O(n), קריאה אחת לכל צומת.</aside>
+</section><section id="t4-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 4⁩</p>
+<h2>⁧מה הפעולה מחזירה?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int Mys(BinNode&lt;int&gt; t)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;return 1 + Math.Max(Mys(t.GetLeft()),</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Mys(t.GetRight()));</p>
+<p><span class="ln">7 </span> }</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה מחזירה הקריאה על t1?⁩</p>
+<p class="answer out fragment">4</p>
+<p class="lead">⁧2. מה הקשר בינה לבין הגובה?⁩</p>
+<p class="answer fragment">⁧היא גדולה באחת מהגובה, כי היא סופרת צמתים ולא קשתות.⁩</p>
+</div>
+</div>
+<aside>מי שכתב 3 בלבל בין צמתים לקשתות.</aside>
+</section><section id="t5-open" class="dark">
+<p class="eyebrow">⁧עצים בינאריים · שיעור 5⁩</p>
+<h1>⁧קיים ולכל⁩</h1>
+<p class="lead">⁧פעולות שמחזירות אמת או שקר: האם יש צומת מתאים, והאם כולם מתאימים.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים פעולת קיים ופעולת לכל, עם מקרה הבסיס הנכון לכל אחת.⁩</p>
+<aside>הטעות הנפוצה בבגרות היא מקרה הבסיס ההפוך. חוזרים עליה בכל הדגמה.</aside>
+</section><section id="t5-problem">
+<p class="eyebrow">⁧שיעור 5 · חימום⁩</p>
+<h2>⁧האם יש 7 בעץ?⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;5</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;/   \</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;&#160;&#160;9     2</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;/ \     \</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;4   7     6</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;/</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;1</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧איך הייתם בודקים בעזרת ספירה משיעור 3?⁩</p>
+<p class="answer fragment">⁧סופרים כמה צמתים שווים לשבע, ובודקים שהתוצאה גדולה מאפס.⁩</p>
+<p class="lead">⁧למה להמשיך לספור אחרי שמצאנו?⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: כשמספיק לנו צומת אחד, אנחנו לא סופרים. אנחנו שואלים: אני, או השמאלי, או הימני.</aside>
+</section><section id="t5-two">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 2⁩</p>
+<h2>⁧שתי תבניות, הפוכות זו לזו⁩</h2>
+<table class="tbl">
+<tr><th class="he" style="width:44%">⁧הקוד⁩</th><th class="he" style="width:28%">⁧לכל⁩</th><th class="he" style="width:28%">⁧קיים⁩</th></tr>
+<tr><td><span class="mono">if (t == null)</span></td><td class="he">⁧מחזירים אמת⁩</td><td class="he">⁧מחזירים שקר⁩</td></tr>
+<tr><td><span class="mono">|| vs &amp;&amp;</span></td><td class="he">⁧וגם, וגם⁩</td><td class="he">⁧או, או⁩</td></tr>
+<tr><td><span class="mono">// short-circuit</span></td><td class="he">⁧נכשל בצומת הראשון שלא מתאים⁩</td><td class="he">⁧מצליח בצומת הראשון שמתאים⁩</td></tr>
+</table>
+<aside>שואלים: למה בעץ ריק כל הצמתים מתאימים? כי אין בו אף צומת שמפר את התנאי.</aside>
+</section><section id="t5-kids">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 3⁩</p>
+<h2>⁧תנאי על הבנים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧בודקים לפני הקריאות⁩</h3><p>⁧כשהצומת מפר את התנאי, מחזירים שקר מיד.⁩</p></div>
+<div class="card warn"><h3>⁧עץ מלא⁩</h3><p>⁧לכל צומת יש אפס או שני בנים. ב־t1 זה לא מתקיים בצמתים 7 ו־2.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static bool IsFull(BinNode&lt;int&gt; t)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return true;</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;if (t.HasLeft() != t.HasRight())</span></p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return false;</span></p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;return IsFull(t.GetLeft())</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&amp;&amp; IsFull(t.GetRight());</p>
+<p><span class="ln">9 </span> }</p>
+</div>
+</div>
+</div>
+<aside>IsFull מחזירה False על t1 ועל t2, ו־True על עץ של שלושה צמתים.</aside>
+</section><section id="t5-bug">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 5⁩</p>
+<h2>⁧אסור לעצור באמצע⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מה קרה⁩</h3><p>⁧הפעולה בדקה רק את השורש. חמש אי זוגי, ולכן היא החזירה אמת.⁩</p></div>
+<div class="card warn"><h3>⁧בפעולת לכל⁩</h3><p>⁧מחזירים אמת רק אחרי ששני הבנים החזירו אמת.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> <span class="cm">// bad: checks only the root</span></p>
+<p><span class="ln">2 </span> if (t.GetValue() % 2 != 0)</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;return true;</p>
+<p><span class="ln">4 </span> return false;</p>
+<p><span class="ln">5 </span> </p>
+<p><span class="ln">6 </span> // right</p>
+<p><span class="ln">7 </span> return t.GetValue() % 2 != 0</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;&amp;&amp; AllOdd(t.GetLeft())</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;&amp;&amp; AllOdd(t.GetRight());</p>
+<p><span class="ln">10 </span> </p>
+<p><span class="ln">11 </span> // t1, bad: True   right: False</p>
+</div>
+</div>
+</div>
+<aside>חיפוש 9 ב־t1 עוצר אחרי שתי קריאות, וחיפוש 3 עושה את כל 15 הקריאות. במקרה הגרוע O(n).</aside>
+</section><section id="t5-summary">
+<p class="eyebrow">⁧שיעור 5 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧קיים ולכל⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧קיים⁩</h3><p>⁧עץ ריק מחזיר שקר. אחרת הצומת, או השמאלי, או הימני.⁩</p></div>
+<div class="card warn"><h3>⁧לכל⁩</h3><p>⁧עץ ריק מחזיר אמת. אחרת הצומת, וגם השמאלי, וגם הימני.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // exists</p>
+<p><span class="ln">2 </span> if (t == null)</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;return false;</p>
+<p><span class="ln">4 </span> return Fits(t) || Ex(t.GetLeft())</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|| Ex(t.GetRight());</p>
+<p><span class="ln">6 </span> </p>
+<p><span class="ln">7 </span> // for all</p>
+<p><span class="ln">8 </span> if (t == null)</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;return true;</p>
+<p><span class="ln">10 </span> return Fits(t) &amp;&amp; All(t.GetLeft())</p>
+<p><span class="ln">11 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&amp;&amp; All(t.GetRight());</p>
+</div>
+</div>
+</div>
+<aside>תנאי על הבנים נבדק לפני הקריאות, עם HasLeft או HasRight.</aside>
+</section><section id="t5-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 5⁩</p>
+<h2>⁧מה הפעולה בודקת?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static bool Mys(BinNode&lt;int&gt; t)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return true;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;if (t.HasLeft() &amp;&amp; t.HasRight())</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return false;</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;return Mys(t.GetLeft())</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&amp;&amp; Mys(t.GetRight());</p>
+<p><span class="ln">9 </span> }</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה מחזירה הקריאה על t1, ומה על העץ השרוך?⁩</p>
+<p class="answer fragment">⁧שקר על t1, ואמת על העץ השרוך.⁩</p>
+<p class="lead">⁧2. מה הפעולה בודקת, במשפט אחד?⁩</p>
+<p class="answer fragment">⁧שאין בעץ אף צומת עם שני בנים.⁩</p>
+</div>
+</div>
+<aside>מי שענה שלכל צומת יש בן אחד שכח את העלים.</aside>
+</section><section id="t6-open" class="dark">
+<p class="eyebrow">⁧עצים בינאריים · שיעור 6⁩</p>
+<h1>⁧רמות ומסלולים⁩</h1>
+<p class="lead">⁧עד עכשיו מידע עלה למעלה. היום מידע יורד גם למטה, בפרמטר.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים פעולה על רמה, ופעולה שמקבלת עומק או מסלול בפרמטר.⁩</p>
+<aside>שאלות רמות נפוצות בבגרות. בשיעור 8 נפתור אותן גם עם תור.</aside>
+</section><section id="t6-problem">
+<p class="eyebrow">⁧שיעור 6 · חימום⁩</p>
+<h2>⁧מה נמצא ברמה 2?⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;5</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;/   \</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;&#160;&#160;9     2</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;/ \     \</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;4   7     6</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;/</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;1</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧השורש ברמה אפס. אילו צמתים נמצאים ברמה 2?⁩</p>
+<p class="answer fragment">⁧ארבע, שבע ושש.⁩</p>
+<p class="lead">⁧מה הבן 9 צריך לבקש מהבנים שלו?⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: רמה 2 של העץ היא רמה 1 של כל בן. בכל צעד למטה מבקשים רמה אחת פחות.</aside>
+</section><section id="t6-level">
+<p class="eyebrow">⁧שיעור 6 · אחרי הדגמה 1⁩</p>
+<h2>⁧בכל צעד למטה, רמה אחת פחות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧כשהרמה היא אפס⁩</h3><p>⁧הצומת הנוכחי נמצא ברמה המבוקשת. מדפיסים וחוזרים.⁩</p></div>
+<div class="card warn"><h3>⁧שוכחים להקטין⁩</h3><p>⁧אז הרמה אף פעם לא מגיעה לאפס, ושום דבר לא מודפס.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static void PrintLevel(BinNode&lt;int&gt; t, int k)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;if (k == 0)</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Console.Write(t.GetValue() + " ");</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return;</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">10 </span> <span class="cm">&#160;&#160;&#160;&#160;PrintLevel(t.GetLeft(), k - 1);</span></p>
+<p><span class="ln">11 </span> <span class="cm">&#160;&#160;&#160;&#160;PrintLevel(t.GetRight(), k - 1);</span></p>
+<p><span class="ln">12 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בלולאה על CountAtLevel ב־t1 מקבלים 1, 2, 3, 1 ואפס. הרמה האחרונה עם צמתים היא הגובה.</aside>
+</section><section id="t6-depth">
+<p class="eyebrow">⁧שיעור 6 · אחרי הדגמה 3⁩</p>
+<h2>⁧העומק יורד, התשובה עולה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מי קובע את העומק⁩</h3><p>⁧מי שקרא. השורש מקבל אפס, וכל בן מקבל את העומק של אביו ועוד אחת.⁩</p></div>
+<div class="card warn"><h3>⁧הסכום⁩</h3><p>⁧חוזר למעלה בערך המוחזר, כמו בשיעור 3.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int SumDepths(BinNode&lt;int&gt; t, int depth)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;return depth</p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;+ SumDepths(t.GetLeft(), depth + 1)</span></p>
+<p><span class="ln">7 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;+ SumDepths(t.GetRight(), depth + 1);</span></p>
+<p><span class="ln">8 </span> }</p>
+<p><span class="ln">9 </span> </p>
+<p><span class="ln">10 </span> // SumDepths(t1, 0): 11</p>
+</div>
+</div>
+</div>
+<aside>הקריאה הראשונה היא עם אפס. מי שמתחיל מאחת מקבל תשובה גדולה במספר הצמתים.</aside>
+</section><section id="t6-path">
+<p class="eyebrow">⁧שיעור 6 · אחרי הדגמה 5⁩</p>
+<h2>⁧מסלול שיורד בפרמטר⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧עותק לכל קריאה⁩</h3><p>⁧כל קריאה מקבלת את המסלול עד אביה, ומוסיפה את עצמה.⁩</p></div>
+<div class="card warn"><h3>⁧בעלה⁩</h3><p>⁧המסלול שלם, ומדפיסים אותו. ב־t1 יש שלושה מסלולים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static void PrintPaths(BinNode&lt;int&gt; t, string path)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return;</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;path = path + t.GetValue() + " ";</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;if (!t.HasLeft() &amp;&amp; !t.HasRight())</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Console.WriteLine(path);</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;PrintPaths(t.GetLeft(), path);</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;PrintPaths(t.GetRight(), path);</p>
+<p><span class="ln">10 </span> }</p>
+<p><span class="ln">11 </span> </p>
+<p><span class="ln">12 </span> // 5 9 4 / 5 9 7 1 / 5 2 6</p>
+</div>
+</div>
+</div>
+<aside>LevelOf מחזירה 2, 3 ומינוס 1 עבור 7, 1 ו־3. מינוס 1 מסמן שהערך לא נמצא.</aside>
+</section><section id="t6-summary">
+<p class="eyebrow">⁧שיעור 6 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧פרמטר שיורד⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧רמה k⁩</h3><p>⁧מקטינים באחת בכל קריאה, ופועלים כשמגיעים לאפס.⁩</p></div>
+<div class="card"><h3>⁧עומק⁩</h3><p>⁧מתחילים מאפס ומגדילים באחת בכל קריאה.⁩</p></div>
+<div class="card warn"><h3>⁧מסלול⁩</h3><p>⁧מוסיפים את הצומת למחרוזת, ומשתמשים בה בעלה.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> if (t == null)</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">3 </span> if (k == 0)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;return 1; // or the value</p>
+<p><span class="ln">5 </span> return Go(t.GetLeft(), k - 1)</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;+ Go(t.GetRight(), k - 1);</p>
+<p><span class="ln">7 </span> </p>
+<p><span class="ln">8 </span> // first call with depth: Go(t, 0)</p>
+</div>
+</div>
+</div>
+<aside>הסיבוכיות O(n), קריאה אחת לכל צומת.</aside>
+</section><section id="t6-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 6⁩</p>
+<h2>⁧מה הפעולה מחשבת?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int Mys(BinNode&lt;int&gt; t, int d)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;if (!t.HasLeft() &amp;&amp; !t.HasRight())</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return d;</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;return Mys(t.GetLeft(), d + 1)</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;+ Mys(t.GetRight(), d + 1);</p>
+<p><span class="ln">9 </span> }</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה מחזירה הקריאה על t1 עם אפס?⁩</p>
+<p class="answer out fragment">7</p>
+<p class="lead">⁧2. מה הפעולה מחשבת, במשפט אחד?⁩</p>
+<p class="answer fragment">⁧את סכום העומקים של העלים.⁩</p>
+</div>
+</div>
+<aside>מי שכתב 11 חיבר את העומק של כל הצמתים.</aside>
+</section><section id="t7-open" class="dark">
+<p class="eyebrow">⁧עצים בינאריים · שיעור 7⁩</p>
+<h1>⁧מציאת צומת והורה⁩</h1>
+<p class="lead">⁧פעולות שמחזירות צומת, כדי שנוכל להמשיך לעבוד איתו.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים מציאת צומת ומציאת הורה, ומשתמשים בהן כפעולות עזר.⁩</p>
+<aside>בבגרות אלה בעיקר פעולות עזר בתוך שאלה גדולה יותר.</aside>
+</section><section id="t7-problem">
+<p class="eyebrow">⁧שיעור 7 · חימום⁩</p>
+<h2>⁧מי ההורה של 1?⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;5</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;/   \</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;&#160;&#160;9     2</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;/ \     \</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;4   7     6</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;/</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;1</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧מי ההורה של הצומת 1? והאם הצומת 1 יכול לדעת זאת בעצמו?⁩</p>
+<p class="answer fragment">⁧ההורה הוא 7. הצומת 1 לא יכול לדעת, כי אין לו הפניה למעלה.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: בן לא יודע מי ההורה שלו. לכן ההורה מסתכל למטה ושואל: האם אחד מהבנים שלי הוא x?</aside>
+</section><section id="t7-find">
+<p class="eyebrow">⁧שיעור 7 · אחרי הדגמה 2⁩</p>
+<h2>⁧מחזירים צומת או null⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מציאת צומת⁩</h3><p>⁧שומרים את התשובה משמאל, ומחפשים מימין רק אם היא ריקה.⁩</p></div>
+<div class="card warn"><h3>⁧מציאת הורה⁩</h3><p>⁧ההורה בודק שיש בן לפני שהוא קורא את הערך שלו.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> if (t == null)</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;return null;</p>
+<p><span class="ln">3 </span> <span class="cm">if (t.HasLeft() &amp;&amp; t.GetLeft().GetValue() == x)</span></p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;return t;</p>
+<p><span class="ln">5 </span> <span class="cm">if (t.HasRight() &amp;&amp; t.GetRight().GetValue() == x)</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;return t;</p>
+<p><span class="ln">7 </span> BinNode&lt;int&gt; left = FindParent(t.GetLeft(), x);</p>
+<p><span class="ln">8 </span> if (left != null)</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;return left;</p>
+<p><span class="ln">10 </span> return FindParent(t.GetRight(), x);</p>
+</div>
+</div>
+</div>
+<aside>FindParent מחזירה 7 עבור 1, את 2 עבור 6, ו־null עבור השורש.</aside>
+</section><section id="t7-use">
+<p class="eyebrow">⁧שיעור 7 · אחרי הדגמה 3⁩</p>
+<h2>⁧משתמשים בצומת שנמצא⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧צאצא⁩</h3><p>⁧מוצאים את a, ומחפשים את b רק מתחתיו.⁩</p></div>
+<div class="card warn"><h3>⁧לפני שמשתמשים⁩</h3><p>⁧בודקים שהצומת שחזר אינו null.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static bool IsAncestor(BinNode&lt;int&gt; t, int a, int b)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;BinNode&lt;int&gt; p = Find(t, a);</p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;return p != null &amp;&amp; Exists(p, b);</span></p>
+<p><span class="ln">5 </span> }</p>
+<p><span class="ln">6 </span> </p>
+<p><span class="ln">7 </span> // (9, 1): True   (2, 1): False</p>
+</div>
+</div>
+</div>
+<aside>הסיבוכיות עדיין O(n): שתי הפעולות רצות זו אחרי זו, לא זו בתוך זו.</aside>
+</section><section id="t7-remove">
+<p class="eyebrow">⁧שיעור 7 · אחרי הדגמה 5⁩</p>
+<h2>⁧משנים עץ דרך ההורה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מחיקת עלה⁩</h3><p>⁧מוצאים את ההורה, ומשנים את הבן המתאים לריק.⁩</p></div>
+<div class="card warn"><h3>⁧אחים⁩</h3><p>⁧מוצאים את ההורה, ובודקים שיש לו שני בנים לפני שמשווים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> BinNode&lt;int&gt; p = FindParent(t, x);</p>
+<p><span class="ln">2 </span> if (p.HasLeft() &amp;&amp; p.GetLeft().GetValue() == x)</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;p.SetLeft(null);</span></p>
+<p><span class="ln">4 </span> else</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;p.SetRight(null);</span></p>
+</div>
+</div>
+</div>
+<aside>אחרי מחיקת 1 ו־6 מ־t1 נשארים 5, 9, 4, 7 ו־2.</aside>
+</section><section id="t7-summary">
+<p class="eyebrow">⁧שיעור 7 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧פעולות עזר שמחזירות צומת⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מציאה⁩</h3><p>⁧מחזירים את הצומת, או null כשאין.⁩</p></div>
+<div class="card"><h3>⁧הורה⁩</h3><p>⁧מסתכלים על הבנים, עם בדיקה שהם קיימים.⁩</p></div>
+<div class="card warn"><h3>⁧שימוש⁩</h3><p>⁧בודקים שהתשובה אינה null, ורק אז ממשיכים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> BinNode&lt;int&gt; left = Go(t.GetLeft(), x);</p>
+<p><span class="ln">2 </span> if (left != null)</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;return left;</p>
+<p><span class="ln">4 </span> return Go(t.GetRight(), x);</p>
+</div>
+</div>
+</div>
+<aside>הסיבוכיות של מציאה O(n).</aside>
+</section><section id="t7-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 7⁩</p>
+<h2>⁧מה הפעולה מחזירה?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int Mys(BinNode&lt;int&gt; t, int x)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;if (t.GetValue() == x)</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return Count(t);</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;return Mys(t.GetLeft(), x)</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;+ Mys(t.GetRight(), x);</p>
+<p><span class="ln">9 </span> }</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה מחזירה הקריאה על t1 עם 9?⁩</p>
+<p class="answer out fragment">4</p>
+<p class="lead">⁧2. מה הפעולה מחשבת, במשפט אחד?⁩</p>
+<p class="answer fragment">⁧את מספר הצמתים בתת־העץ שהשורש שלו הוא הערך המבוקש.⁩</p>
+</div>
+</div>
+<aside>מי שכתב 7 לא שם לב שהפעולה עוצרת כשהיא מוצאת את הערך.</aside>
+</section><section id="t8-open" class="dark">
+<p class="eyebrow">⁧עצים בינאריים · שיעור 8⁩</p>
+<h1>⁧סריקה לפי רמות עם תור⁩</h1>
+<p class="lead">⁧עוברים על העץ שורה אחר שורה, ובלולאה במקום ברקורסיה.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים סריקה לפי רמות, ועוקבים אחרי מה שמחכה בתור.⁩</p>
+<aside>הפרויקט כולל את Queue.cs מיחידת התור.</aside>
+</section><section id="t8-problem">
+<p class="eyebrow">⁧שיעור 8 · חימום⁩</p>
+<h2>⁧שורה אחר שורה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;5</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;/   \</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;&#160;&#160;9     2</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;/ \     \</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;4   7     6</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;/</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;1</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧כתבו את הערכים שורה אחר שורה, משמאל לימין.⁩</p>
+<p class="answer out fragment">5 9 2 4 7 6 1</p>
+<p class="lead">⁧האם אחת מהסריקות משיעור 2 נותנת את זה?⁩</p>
+<p class="answer fragment">⁧לא. כולן יורדות עמוק לצד אחד לפני הצד השני.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: כדי לעבור שורה אחר שורה, צריך לזכור מי מחכה. מי שנכנס ראשון יוצא ראשון, וזה תור.</aside>
+</section><section id="t8-loop">
+<p class="eyebrow">⁧שיעור 8 · אחרי הדגמה 2⁩</p>
+<h2>⁧מוציאים צומת, מכניסים את הבנים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧יצא 3⁩</h3><p class="mono">8 5</p></div>
+<div class="card"><h3>⁧יצא 8⁩</h3><p class="mono">5 2 1</p></div>
+<div class="card warn"><h3>⁧יצא 5⁩</h3><p class="mono">2 1 4</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();</p>
+<p><span class="ln">2 </span> q.Insert(t);</p>
+<p><span class="ln">3 </span> while (!q.IsEmpty())</p>
+<p><span class="ln">4 </span> {</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;BinNode&lt;int&gt; p = q.Remove();</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;Console.Write(p.GetValue() + " ");</p>
+<p><span class="ln">7 </span> <span class="cm">&#160;&#160;&#160;&#160;if (p.HasLeft())</span></p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;q.Insert(p.GetLeft());</p>
+<p><span class="ln">9 </span> <span class="cm">&#160;&#160;&#160;&#160;if (p.HasRight())</span></p>
+<p><span class="ln">10 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;q.Insert(p.GetRight());</p>
+<p><span class="ln">11 </span> }</p>
+</div>
+</div>
+</div>
+<aside>הבנים נכנסים לסוף התור, ולכן הם מחכים עד שכל הרמה הנוכחית תצא. על t2 מודפס 3 8 5 2 1 4.</aside>
+</section><section id="t8-count">
+<p class="eyebrow">⁧שיעור 8 · אחרי הדגמה 3⁩</p>
+<h2>⁧כל תבנית עובדת גם על הלולאה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מה משתנה⁩</h3><p>⁧רק השורה שמטפלת בצומת שיצא.⁩</p></div>
+<div class="card warn"><h3>⁧מה לא משתנה⁩</h3><p>⁧התור, הלולאה, והכנסת הבנים הקיימים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int count = 0;</p>
+<p><span class="ln">2 </span> // ... the same loop ...</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;BinNode&lt;int&gt; p = q.Remove();</p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;count++;</span></p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;// insert the children</p>
+<p><span class="ln">6 </span> return count;</p>
+<p><span class="ln">7 </span> </p>
+<p><span class="ln">8 </span> // t1: 7   t2: 6   chain: 4</p>
+</div>
+</div>
+</div>
+<aside>זו תבנית המונה מיסודות, על לולאה שעוברת על עץ. הסיבוכיות O(n).</aside>
+</section><section id="t8-levels">
+<p class="eyebrow">⁧שיעור 8 · אחרי הדגמה 5⁩</p>
+<h2>⁧סימן סוף רמה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧null בתור⁩</h3><p>⁧כשהסימן יוצא, כל הרמה הבאה כבר מחכה, ומכניסים סימן חדש אחריה.⁩</p></div>
+<div class="card warn"><h3>⁧רק אם התור לא ריק⁩</h3><p>⁧אחרת התור לא מתרוקן אף פעם, והלולאה לא נגמרת.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> q.Insert(t);</p>
+<p><span class="ln">2 </span> <span class="cm">q.Insert(null);</span></p>
+<p><span class="ln">3 </span> while (!q.IsEmpty())</p>
+<p><span class="ln">4 </span> {</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;BinNode&lt;int&gt; p = q.Remove();</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;if (p == null)</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Console.WriteLine();</p>
+<p><span class="ln">9 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (!q.IsEmpty())</span></p>
+<p><span class="ln">10 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;q.Insert(null);</p>
+<p><span class="ln">11 </span> &#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">12 </span> &#160;&#160;&#160;&#160;else ... // print, insert children</p>
+<p><span class="ln">13 </span> }</p>
+</div>
+</div>
+</div>
+<aside>LeftView מדפיסה את הצומת שיוצא מיד אחרי סימן: 5 9 4 1 ב־t1.</aside>
+</section><section id="t8-summary">
+<p class="eyebrow">⁧שיעור 8 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧תבנית התור⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧1. מתחילים⁩</h3><p>⁧מכניסים לתור את השורש.⁩</p></div>
+<div class="card"><h3>⁧2. כל עוד יש בתור⁩</h3><p>⁧מוציאים צומת ומטפלים בו.⁩</p></div>
+<div class="card warn"><h3>⁧3. הבנים⁩</h3><p>⁧מכניסים רק בנים שקיימים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> q.Insert(t);</p>
+<p><span class="ln">2 </span> while (!q.IsEmpty())</p>
+<p><span class="ln">3 </span> {</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;BinNode&lt;int&gt; p = q.Remove();</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;// handle p</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;if (p.HasLeft()) q.Insert(p.GetLeft());</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;if (p.HasRight()) q.Insert(p.GetRight());</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<aside>כל צומת נכנס ויוצא פעם אחת, ולכן O(n).</aside>
+</section><section id="t8-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 8⁩</p>
+<h2>⁧מה הפעולה מחזירה?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int last = 0;</p>
+<p><span class="ln">2 </span> q.Insert(t);</p>
+<p><span class="ln">3 </span> while (!q.IsEmpty())</p>
+<p><span class="ln">4 </span> {</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;BinNode&lt;int&gt; p = q.Remove();</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;last = p.GetValue();</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;if (p.HasLeft()) q.Insert(p.GetLeft());</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;if (p.HasRight()) q.Insert(p.GetRight());</p>
+<p><span class="ln">9 </span> }</p>
+<p><span class="ln">10 </span> return last;</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה מוחזר עבור t2?⁩</p>
+<p class="answer out fragment">4</p>
+<p class="lead">⁧2. מה הפעולה מחזירה, במשפט אחד?⁩</p>
+<p class="answer fragment">⁧את הערך האחרון בסריקה לפי רמות: הימני ביותר ברמה העמוקה ביותר.⁩</p>
+</div>
+</div>
+<aside>מי שכתב 5 עקב בסדר תחילי ולא לפי רמות.</aside>
+</section><section id="t9-open" class="dark">
+<p class="eyebrow">⁧עצים בינאריים · שיעור 9⁩</p>
+<h1>⁧רקורסיה בתוך רקורסיה⁩</h1>
+<p class="lead">⁧בכל צומת קוראים לפעולה רקורסיבית נוספת, ומשלמים על זה בזמן.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים תנאי על תתי העצים בכל צומת, ומנמקים למה הסיבוכיות ריבועית.⁩</p>
+<aside>בבגרות שואלים כאן כמעט תמיד גם מה הסיבוכיות.</aside>
+</section><section id="t9-problem">
+<p class="eyebrow">⁧שיעור 9 · חימום⁩</p>
+<h2>⁧האם העץ מאוזן?⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;5</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;/   \</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;&#160;&#160;9     2</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;/ \     \</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;4   7     6</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;/</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;1</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧עץ מאוזן אם בכל צומת הגבהים של שני תתי העצים שונים לכל היותר באחת.⁩</p>
+<p class="answer fragment">⁧בשורש הגבהים שתיים ואחת. אבל צריך לבדוק כל צומת, ובכל צומת לחשב שני גבהים.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: בכל צומת אנחנו צריכים משהו על כל תת־העץ שלו. אז בכל צומת קוראים לפעולה רקורסיבית נוספת.</aside>
+</section><section id="t9-balanced">
+<p class="eyebrow">⁧שיעור 9 · אחרי הדגמה 1⁩</p>
+<h2>⁧בודקים את הצומת, וממשיכים לבנים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧הצומת⁩</h3><p>⁧מחשבים את שני הגבהים ובודקים את ההפרש.⁩</p></div>
+<div class="card warn"><h3>⁧הבנים⁩</h3><p>⁧בלי הקריאות לבנים נבדק רק השורש. זו תבנית לכל משיעור 5.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static bool IsBalanced(BinNode&lt;int&gt; t)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return true;</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;int diff = Math.Abs(Height(t.GetLeft())</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;- Height(t.GetRight()));</p>
+<p><span class="ln">7 </span> <span class="cm">&#160;&#160;&#160;&#160;return diff &lt;= 1 &amp;&amp; IsBalanced(t.GetLeft())</span></p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&amp;&amp; IsBalanced(t.GetRight());</p>
+<p><span class="ln">9 </span> }</p>
+</div>
+</div>
+</div>
+<aside>t1 ו־t2 מאוזנים. העץ השרוך לא: בשורש מינוס 1 משמאל ו־2 מימין.</aside>
+</section><section id="t9-repeat">
+<p class="eyebrow">⁧שיעור 9 · אחרי הדגמה 3⁩</p>
+<h2>⁧אותה עבודה, שוב ושוב⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מי נספר⁩</h3><p>⁧כל צומת נספר שוב בכל אחד מהאבות שלו.⁩</p></div>
+<div class="card warn"><h3>⁧דוגמה⁩</h3><p>⁧העלה 2 ב־t2 נספר פעמיים: מהצומת 3 ומהצומת 8.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // Sizes(t2): left and right counts</p>
+<p><span class="ln">2 </span> 3: left 3, right 2</p>
+<p><span class="ln">3 </span> 8: left 1, right 1</p>
+<p><span class="ln">4 </span> 2: left 0, right 0</p>
+<p><span class="ln">5 </span> 1: left 0, right 0</p>
+<p><span class="ln">6 </span> 5: left 1, right 0</p>
+<p><span class="ln">7 </span> 4: left 0, right 0</p>
+</div>
+</div>
+</div>
+<aside>LeftHeavy, שסופרת צמתים שהסכום משמאל גדול מהסכום מימין, מחזירה 2 ב־t1 ו־3 ב־t2.</aside>
+</section><section id="t9-cost">
+<p class="eyebrow">⁧שיעור 9 · אחרי הדגמה 5⁩</p>
+<h2>⁧כמה זה עולה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧בשרוך⁩</h3><p>⁧כשמכפילים את מספר הצמתים, מספר הקריאות גדל בערך פי ארבע.⁩</p></div>
+<div class="card warn"><h3>⁧הסיבוכיות⁩</h3><p>⁧במקרה הגרוע ריבועית. בעץ מלא העבודה קטנה יותר, כי לכל צומת יש מעט אבות.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // Sum calls in LeftHeavy</p>
+<p><span class="ln">2 </span> chain of 10:  110</p>
+<p><span class="ln">3 </span> chain of 20:  420</p>
+<p><span class="ln">4 </span> chain of 40: 1640</p>
+<p><span class="ln">5 </span> </p>
+<p><span class="ln">6 </span> full tree of 15:  98</p>
+<p><span class="ln">7 </span> chain of 15:     240</p>
+</div>
+</div>
+</div>
+<aside>בבגרות עונים על המקרה הגרוע: O(n²).</aside>
+</section><section id="t9-summary">
+<p class="eyebrow">⁧שיעור 9 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧תנאי על תתי העצים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧1. בצומת⁩</h3><p>⁧קוראים לפעולת עזר על הבן השמאלי ועל הימני.⁩</p></div>
+<div class="card"><h3>⁧2. בבנים⁩</h3><p>⁧ממשיכים את הפעולה הראשית לשני הבנים.⁩</p></div>
+<div class="card warn"><h3>⁧3. סיבוכיות⁩</h3><p>⁧במקרה הגרוע ריבועית.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> if (t == null)</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">3 </span> int me = 0;</p>
+<p><span class="ln">4 </span> <span class="cm">if (Help(t.GetLeft()) &gt; Help(t.GetRight()))</span></p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;me = 1;</p>
+<p><span class="ln">6 </span> return me + Go(t.GetLeft())</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;+ Go(t.GetRight());</p>
+</div>
+</div>
+</div>
+<aside>האתגר מראה איך מגיעים לסיבוכיות לינארית: פעולה אחת שמחזירה גובה, או סימן מיוחד כשנמצא צומת לא מאוזן.</aside>
+</section><section id="t9-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 9⁩</p>
+<h2>⁧מה מוחזר, ומה הסיבוכיות?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int Mys(BinNode&lt;int&gt; t)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;int c = 0;</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;if (Count(t.GetLeft()) == Count(t.GetRight()))</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;c = 1;</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;return c + Mys(t.GetLeft()) + Mys(t.GetRight());</p>
+<p><span class="ln">9 </span> }</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה מחזירה הקריאה על t1?⁩</p>
+<p class="answer out fragment">3</p>
+<p class="lead">⁧2. מה הסיבוכיות בעץ שרוך?⁩</p>
+<p class="answer out fragment">O(n²)</p>
+</div>
+</div>
+<aside>הצמתים שנספרים הם העלים 4, 1 ו־6.</aside>
+</section><section id="t10-open" class="dark">
+<p class="eyebrow">⁧עצים בינאריים · שיעור 10⁩</p>
+<h1>⁧שאלה הפוכה ושאלת בגרות⁩</h1>
+<p class="lead">⁧משחזרים עץ מסריקות, בונים עץ חדש, ופותרים שאלה עם סעיפים שבנויים זה על זה.⁩</p>
+<p class="goal">⁧בסוף השיעור: משחזרים עץ מתחילית ותוכית, וכותבים פעולה שמחזירה עץ חדש.⁩</p>
+<aside>שיעור הסיכום של היחידה. כל התבניות חוזרות כאן.</aside>
+</section><section id="t10-problem">
+<p class="eyebrow">⁧שיעור 10 · חימום⁩</p>
+<h2>⁧איזה עץ זה?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // preorder</p>
+<p><span class="ln">2 </span> 1 2 3</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧נתונה רק הסריקה התחילית. ציירו עץ שמתאים לה.⁩</p>
+<p class="answer fragment">⁧יש חמישה עצים שמתאימים. סריקה אחת אומרת מי השורש, אבל לא מי משמאל ומי מימין.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: בשביל לדעת מי משמאל ומי מימין צריך עוד סריקה, התוכית.</aside>
+</section><section id="t10-rebuild">
+<p class="eyebrow">⁧שיעור 10 · אחרי הדגמה 2⁩</p>
+<h2>⁧משחזרים עץ משתי סריקות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧1. השורש⁩</h3><p>⁧האיבר הראשון בתחילית.⁩</p></div>
+<div class="card"><h3>⁧2. החלוקה⁩</h3><p>⁧בתוכית, מה שמשמאל לשורש שייך לתת־העץ השמאלי, ומה שמימינו לימני.⁩</p></div>
+<div class="card warn"><h3>⁧3. חוזרים⁩</h3><p>⁧עושים אותו דבר לכל תת־עץ.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> pre: 3 8 2 1 5 4</p>
+<p><span class="ln">2 </span> in:  2 8 1 3 4 5</p>
+<p><span class="ln">3 </span> </p>
+<p><span class="ln">4 </span> <span class="cm">root 3</span></p>
+<p><span class="ln">5 </span> left  in: 2 8 1</p>
+<p><span class="ln">6 </span> right in: 4 5</p>
+<p><span class="ln">7 </span> </p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;3</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;&#160;&#160;/   \</p>
+<p><span class="ln">10 </span> &#160;&#160;&#160;&#160;&#160;8     5</p>
+<p><span class="ln">11 </span> &#160;&#160;&#160;&#160;/ \   /</p>
+<p><span class="ln">12 </span> &#160;&#160;&#160;2   1 4</p>
+</div>
+</div>
+</div>
+<aside>מקבלים את t2. בבגרות משחזרים ביד, בציור.</aside>
+</section><section id="t10-graded">
+<p class="eyebrow">⁧שיעור 10 · אחרי הדגמה 4⁩</p>
+<h2>⁧שאלת בגרות: עץ מדורג⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧ההגדרה⁩</h3><p>⁧בכל צומת, הערך שווה למספר הצמתים בתת־העץ שלו.⁩</p></div>
+<div class="card warn"><h3>⁧סעיפים⁩</h3><p>⁧מותר להשתמש בפעולה מסעיף קודם, גם אם לא פתרתם אותו.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static bool IsGraded(BinNode&lt;int&gt; t)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return true;</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;return t.GetValue() == Count(t)</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&amp;&amp; IsGraded(t.GetLeft())</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&amp;&amp; IsGraded(t.GetRight());</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<aside>הסיבוכיות במקרה הגרוע ריבועית, כי Count נקראת בכל צומת. הגרסה בהדגמה 4 לינארית.</aside>
+</section><section id="t10-mirror">
+<p class="eyebrow">⁧שיעור 10 · אחרי הדגמה 5⁩</p>
+<h2>⁧פעולה שמחזירה עץ חדש⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧קודם הבנים⁩</h3><p>⁧בונים את שני תתי העצים בקריאות רקורסיביות.⁩</p></div>
+<div class="card warn"><h3>⁧אחר כך הצומת⁩</h3><p>⁧יוצרים צומת חדש שמחבר אותם. העץ המקורי לא משתנה.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static BinNode&lt;int&gt; Mirror(BinNode&lt;int&gt; t)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return null;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;BinNode&lt;int&gt; l = Mirror(t.GetRight());</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;BinNode&lt;int&gt; r = Mirror(t.GetLeft());</p>
+<p><span class="ln">7 </span> <span class="cm">&#160;&#160;&#160;&#160;return new BinNode&lt;int&gt;(l, t.GetValue(), r);</span></p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<aside>התחילית של המראה של t2 היא 3 5 4 8 1 2. התחילית של t2 עצמו נשארת 3 8 2 1 5 4.</aside>
+</section><section id="t10-summary">
+<p class="eyebrow">⁧שיעור 10 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧שתי תבניות חדשות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧עץ חדש⁩</h3><p>⁧בונים את הבנים, ואז יוצרים צומת עם new.⁩</p></div>
+<div class="card"><h3>⁧שני עצים⁩</h3><p>⁧בודקים ששניהם ריקים, ואז שרק אחד ריק, ואז ממשיכים במקביל.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> if (a == null &amp;&amp; b == null)</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;return true;</p>
+<p><span class="ln">3 </span> <span class="cm">if (a == null || b == null)</span></p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;return false;</p>
+<p><span class="ln">5 </span> return a.GetValue() == b.GetValue()</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&amp;&amp; Go(a.GetLeft(), b.GetLeft())</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&amp;&amp; Go(a.GetRight(), b.GetRight());</p>
+</div>
+</div>
+</div>
+<aside>באתגר משווים בהצלבה: השמאלי של העץ הראשון מול הימני של השני.</aside>
+</section><section id="t10-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 10⁩</p>
+<h2>⁧מה מחזירה הפעולה?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static BinNode&lt;int&gt; Mys(BinNode&lt;int&gt; t)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (t == null)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return null;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;return new BinNode&lt;int&gt;(Mys(t.GetLeft()),</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;t.GetValue() * 2, Mys(t.GetRight()));</p>
+<p><span class="ln">7 </span> }</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה התחילית של העץ שמוחזר מהקריאה על t2?⁩</p>
+<p class="answer out fragment">6 16 4 2 10 8</p>
+<p class="lead">⁧2. מה הפעולה עושה, במשפט אחד?⁩</p>
+<p class="answer fragment">⁧מחזירה עץ חדש באותה צורה, שבו כל ערך כפול 2.⁩</p>
+</div>
+</div>
+<aside>מי שכתב שהפעולה משנה את t2 מקבל הסבר קצר על ההבדל בין new לבין SetValue.</aside>
+</section></div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חזרה על מחלקות, שיעור 4 עם קוד חי – מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/02-classes-review/index.html">חזרה על מחלקות</a></nav>
+<p class="dl">⬇ <a href="lesson-04-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="חזרה-על-מחלקות-שיעור-4-עם-קוד-חי-מדריך-למורה">חזרה על מחלקות,
+שיעור 4 עם קוד חי – מדריך למורה</h1>
+<p>שיעור על ההבדל בין פעולה פנימית במחלקה לבין פעולה חיצונית עם static.
+זה המבנה של רוב שאלות המחלקות בבגרות: סעיף א בתוך המחלקה, וסעיף ב מבחוץ
+על מערך של עצמים.</p>
+<h2 id="עם-מה-התלמיד-יוצא-מהשיעור">עם מה התלמיד יוצא מהשיעור</h2>
+<ol type="1">
+<li><p><strong>חובה:</strong> מחליט נכון אם משימה נכתבת כפעולה פנימית או
+כפעולה חיצונית.</p></li>
+<li><p><strong>חובה:</strong> כותב פעולה חיצונית על מערך של עצמים,
+שקוראת לפעולה פנימית ולא ניגשת לתכונות פרטיות.</p></li>
+<li><p>מזהה שגיאת קומפילציה של גישה לתכונה פרטית ומתקן אותה בעזרת פעולת
+Get.</p></li>
+<li><p>כותב פעולה חיצונית שבונה עצם חדש בקיבולת מדויקת.</p></li>
+</ol>
+<p><strong>מה חוזר:</strong> המחלקה Box מקוביות משיעור 2, והעתק מול
+הפניה משיעור 3. בתרגיל 3 משתמשים ב־HasColor שהתלמידים כתבו בשיעור 2.</p>
+<h2 id="מהלך-השיעור">מהלך השיעור</h2>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 71%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זמן</th>
+<th>מה עושים</th>
+<th>שקף</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5 דק'</td>
+<td>חימום: למה הקוד לא מתקמפל</td>
+<td>22–23</td>
+</tr>
+<tr class="even">
+<td>15 דק'</td>
+<td>קוד חי: חמש הדגמות</td>
+<td>24–26</td>
+</tr>
+<tr class="odd">
+<td>20 דק'</td>
+<td>תרגול בדף העבודה</td>
+<td>27</td>
+</tr>
+<tr class="even">
+<td>5 דק'</td>
+<td>כרטיס יציאה</td>
+<td>28</td>
+</tr>
+</tbody>
+</table>
+<h2 id="לפני-השיעור">לפני השיעור</h2>
+<ul>
+<li><p><a href="../live-code/index.html">דף
+הקוד החי</a>, שיעור 4: מורידים את הפרויקט ClassesLesson4, עם הקבצים
+Cube.cs ו־Box.cs. לקופסה נוספה הפעולה GetCube(i).</p></li>
+<li><p><a
+href="../lesson-01-04-slides.html">המצגת</a>,
+שקפים 22–28.</p></li>
+<li><p><a href="../lesson-04-explain.html">דף
+ההסבר</a>, <a
+href="../lesson-04-worksheet.html">דף העבודה</a>
+ו<a href="../lesson-04-homework.html">שיעורי
+הבית</a>.</p></li>
+</ul>
+<h2 id="חימום">חימום</h2>
+<p>שקף 23. פעולה חיצונית מחזירה b.count, והמהדר עוצר בשגיאה CS0122.
+שואלים למה, ומבקשים תיקון בלי לשנות את המחלקה Box. התיקון:
+b.GetCount().</p>
+<p><strong>משפט המעבר:</strong> "מבחוץ רואים רק את מה שהמחלקה בחרה
+להראות. היום נכתוב פעולות בשני הצדדים ונראה מתי בוחרים כל צד."</p>
+<h2 id="קוד-חי">קוד חי</h2>
+<h3 id="הדגמה-1-אותה-פעולה-בפנים-ובחוץ">הדגמה 1: אותה פעולה בפנים
+ובחוץ</h3>
+<pre class="csharp"><code>1  Box b = MakeBox(&quot;red&quot;, 3, &quot;blue&quot;, 9);
+2  Console.WriteLine(b.TotalSize());    // inner method
+3  Console.WriteLine(TotalSizeOut(b));  // external method</code></pre>
+<p>פלט: 12 ו־12.</p>
+<ul>
+<li><p><strong>שואלים:</strong> במה שונה הלולאה בפעולה החיצונית?
+<strong>תשובה:</strong> היא עוצרת ב־b.GetCount() ומגיעה לקובייה דרך
+b.GetCube(i).</p></li>
+<li><p><strong>מדגישים:</strong> הפעולה החיצונית מקבלת את הקופסה כפרמטר,
+והפנימית נקראת על הקופסה.</p></li>
+</ul>
+<p>אחרי ההדגמה עוברים לשקף 24.</p>
+<h3 id="הדגמה-2-פעולה-חיצונית-על-מערך-קוביות">הדגמה 2: פעולה חיצונית על
+מערך קוביות</h3>
+<p>CountRed על red1, blue2, red5 מחזירה 2.</p>
+<ul>
+<li><p><strong>שואלים:</strong> למה הלולאה כאן עוצרת ב־Length ולא
+ב־count? <strong>תשובה:</strong> המערך מגיע מבחוץ מלא, ואין לו
+מונה.</p></li>
+<li><p><strong>מדגישים:</strong> בתוך Box עוצרים ב־count, ובמערך שמגיע
+כפרמטר עוצרים ב־Length.</p></li>
+</ul>
+<h3 id="הדגמה-3-פעולה-חיצונית-על-מערך-קופסאות">הדגמה 3: פעולה חיצונית על
+מערך קופסאות</h3>
+<p>Heaviest מקבלת שלוש קופסאות, עם סכומים 12, 14 ו־3, ומחזירה
+Box[green8,red6].</p>
+<ul>
+<li><p><strong>שואלים:</strong> למה לא לכתוב כאן לולאה שסוכמת את
+הקוביות? <strong>תשובה:</strong> הפעולה הפנימית TotalSize כבר עושה את
+זה. בבגרות סעיף ב משתמש בסעיף א.</p></li>
+<li><p><strong>מדגישים:</strong> מחזירים את הקופסה עצמה, לא את
+הסכום.</p></li>
+</ul>
+<p>אחרי ההדגמה עוברים לשקף 25.</p>
+<h3 id="הדגמה-4-גישה-לתכונה-פרטית">הדגמה 4: גישה לתכונה פרטית</h3>
+<p>מורידים את ההערה מהשורה Console.WriteLine(b.count) ומריצים. המהדר
+עוצר בשגיאה CS0122. מחזירים את ההערה, ומודפס 2.</p>
+<ul>
+<li><p><strong>שואלים:</strong> האם אפשר להפוך את count לציבורית ולגמור
+עם זה? <strong>תשובה:</strong> בבגרות לא משנים את המחלקה הנתונה, ובכל
+מקרה זה פוגע בהסתרת המידע.</p></li>
+<li><p><strong>מדגישים:</strong> כשכותבים פעולה חיצונית בבגרות, בודקים
+בממשק אילו פעולות ציבוריות יש.</p></li>
+</ul>
+<h3 id="הדגמה-5-פעולה-חיצונית-שבונה-קופסה-חדשה">הדגמה 5: פעולה חיצונית
+שבונה קופסה חדשה</h3>
+<pre class="csharp"><code>1  Box a = MakeBox(&quot;red&quot;, 3, &quot;blue&quot;, 9);
+2  Box b = MakeBox(&quot;green&quot;, 8, &quot;red&quot;, 6);
+3  Box c = Join(a, b);
+4  Console.WriteLine(c + &quot; &quot; + c.GetCount());
+5  Console.WriteLine(a);</code></pre>
+<p>פלט: Box[red3,blue9,green8,red6] 4, ואחר כך Box[red3,blue9].</p>
+<ul>
+<li><p><strong>שואלים:</strong> כמה עצמים מסוג Cube יש בתוכנית?
+<strong>תשובה:</strong> ארבעה. הקופסה c מפנה לאותן קוביות כמו a ו־b, כמו
+בשיעור 3.</p></li>
+<li><p><strong>מדגישים:</strong> הקיבולת של הקופסה החדשה מחושבת לפני
+ה־new.</p></li>
+</ul>
+<p>אחרי ההדגמה עוברים לשקף 26, ואז לשקף הסיכום 27.</p>
+<h2 id="תרגול">תרגול</h2>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 12%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תרגיל</th>
+<th>רמה</th>
+<th>מה מתרגלים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>▂</td>
+<td>בחירה בין פנימית לחיצונית</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>▂▄</td>
+<td>מצא את השגיאה: גישה לתכונה פרטית</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>▂▄</td>
+<td>פעולה חיצונית על מערך שמשתמשת בפעולה פנימית</td>
+</tr>
+<tr class="even">
+<td>אתגר</td>
+<td>▂▄▆</td>
+<td>קופסה חדשה בקיבולת מדויקת מכמה קופסאות</td>
+</tr>
+</tbody>
+</table>
+<h3 id="פתרונות">פתרונות</h3>
+<p><strong>תרגיל 1:</strong> קוביות כחולות בקופסה: פנימית, כי זו משימה
+על קופסה אחת. הקופסה הכבדה במערך: חיצונית, כי זה מערך של קופסאות. מקום
+פנוי: פנימית, כי צריך את count ואת Length של המערך. ממוצע במערך קוביות:
+חיצונית, כי זה מערך שמגיע מבחוץ. תשובה שאומרת ש־CountColor יכולה להיות
+גם חיצונית, דרך GetCube, נכונה.</p>
+<p><strong>תרגיל 2:</strong> count פרטית, והפעולה כתובה מחוץ למחלקה.
+התיקון: return b.GetCount();</p>
+<p><strong>תרגיל 3:</strong></p>
+<pre class="csharp"><code>1  static int CountWithColor(Box[] boxes, string color)
+2  {
+3      int c = 0;
+4      for (int i = 0; i &lt; boxes.Length; i++)
+5          if (boxes[i].HasColor(color))
+6              c++;
+7      return c;
+8  }</code></pre>
+<p>בדוגמה red מחזיר 2, blue מחזיר 2, ו־pink מחזיר 0.</p>
+<p><strong>אתגר:</strong></p>
+<pre class="csharp"><code>1  static Box AllColor(Box[] boxes, string color)
+2  {
+3      int n = 0;
+4      for (int i = 0; i &lt; boxes.Length; i++)
+5          n += boxes[i].CountColor(color);
+6      Box res = new Box(n);
+7      for (int i = 0; i &lt; boxes.Length; i++)
+8          for (int j = 0; j &lt; boxes[i].GetCount(); j++)
+9              if (boxes[i].GetCube(j).GetColor() == color)
+10                 res.Add(boxes[i].GetCube(j));
+11     return res;
+12 }</code></pre>
+<h3 id="טעויות-נפוצות">טעויות נפוצות</h3>
+<ul>
+<li><p>גישה ל־cubes או ל־count מתוך פעולה חיצונית.</p></li>
+<li><p>שוכחים static בכותרת של פעולה חיצונית.</p></li>
+<li><p>לולאה עד count על מערך שמגיע מבחוץ, או עד Length בתוך
+Box.</p></li>
+<li><p>באתגר: יוצרים קופסה בקיבולת קבועה, או מוסיפים לקופסה לפני שחושב
+הגודל.</p></li>
+</ul>
+<h2 id="כרטיס-יציאה">כרטיס יציאה</h2>
+<p>שקף 28.</p>
+<ol type="1">
+<li><p>מוחזר 1. ההשוואה חזקה, ולכן נשאר המקום הראשון של הגודל הקטן
+ביותר.</p></li>
+<li><p>התכונה size פרטית, והפעולה כתובה מחוץ למחלקה Cube. משתמשים
+ב־GetSize.</p></li>
+</ol>
+<p><strong>מה עושים עם התוצאות:</strong> מי שענה 3 עובר על ההבדל בין
+השוואה חזקה לחלשה בטבלת מעקב קצרה. מי שלא ידע להסביר את השאלה השנייה
+מקבל את תרגיל 2 שוב בשעת התרגול.</p>
+<h2 id="פתרון-שיעורי-הבית">פתרון שיעורי הבית</h2>
+<p><strong>שאלה 1:</strong> מוחזר 1. לשנייה ולשלישית יש שלוש קוביות,
+וההשוואה חזקה, ולכן נשאר המקום של הראשונה מהן. הפעולה מחזירה את המקום של
+הקופסה עם הכי הרבה קוביות, ובתיקו את הראשונה.</p>
+<p><strong>שאלה 2:</strong></p>
+<pre class="csharp"><code>1  static Cube[] AllCubes(Box[] boxes)
+2  {
+3      int n = 0;
+4      for (int i = 0; i &lt; boxes.Length; i++)
+5          n += boxes[i].GetCount();
+6      Cube[] res = new Cube[n];
+7      int k = 0;
+8      for (int i = 0; i &lt; boxes.Length; i++)
+9          for (int j = 0; j &lt; boxes[i].GetCount(); j++)
+10         {
+11             res[k] = boxes[i].GetCube(j);
+12             k++;
+13         }
+14     return res;
+15 }</code></pre>
+<p><strong>שאלה 3:</strong></p>
+<pre class="csharp"><code>1  public Cube(Cube other)
+2  {
+3      this.color = other.color;
+4      this.size = other.size;
+5  }</code></pre>
+<h2 id="פתרון-התרגול-הנוסף">פתרון התרגול הנוסף</h2>
+<p><strong>תרגיל 4:</strong></p>
+<pre class="csharp"><code>1  static double AvgSize(Cube[] arr)
+2  {
+3      int s = 0;
+4      for (int i = 0; i &lt; arr.Length; i++)
+5          s += arr[i].GetSize();
+6      return (double)s / arr.Length;
+7  }</code></pre>
+<p><strong>תרגיל 5:</strong></p>
+<pre class="csharp"><code>1  static int TotalAll(Box[] boxes)
+2  {
+3      int s = 0;
+4      for (int i = 0; i &lt; boxes.Length; i++)
+5          s += boxes[i].TotalSize();
+6      return s;
+7  }</code></pre>
+<p><strong>תרגיל 6:</strong> הפעולה Biggest מחזירה null לקופסה ריקה,
+ולכן בודקים לפני ההשוואה.</p>
+<pre class="csharp"><code>1  static Cube BiggestOfAll(Box[] boxes)
+2  {
+3      Cube best = null;
+4      for (int i = 0; i &lt; boxes.Length; i++)
+5      {
+6          Cube c = boxes[i].Biggest();
+7          if (c != null &amp;&amp; (best == null || c.GetSize() &gt; best.GetSize()))
+8              best = c;
+9      }
+10     return best;
+11 }</code></pre>
+<p><strong>תרגיל 7:</strong></p>
+<pre class="csharp"><code>1  static bool SameColors(Box a, Box b)
+2  {
+3      for (int i = 0; i &lt; a.GetCount(); i++)
+4          if (b.CountColor(a.GetCube(i).GetColor()) == 0)
+5              return false;
+6      return true;
+7  }</code></pre>
+<p>לקופסה ריקה מוחזר true, כי אין בה צבע שחסר ב־b.</p>
+<h2 id="שעת-תרגול-אחרי-השיעור">שעת תרגול אחרי השיעור</h2>
+<ul>
+<li><p>מתחילים מתרגילים 4–5, ואז 6–7.</p></li>
+<li><p>תלמיד שסיים: כותב פעולה חיצונית שמקבלת מערך קופסאות ומחזירה את
+הקופסה עם הכי הרבה צבעים שונים.</p></li>
+<li><p>תלמיד שמתקשה: לפני כל פעולה כותב בשורה אחת אם היא פנימית או
+חיצונית, ומה הפרמטר שלה.</p></li>
+</ul>
+
+</main></body></html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרונות – OOP ג&#x27; שיעור 3: ממשקים</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/10-oop-c/index.html">OOP ג&#x27;: static, מופשטות, שאלות הסקה</a></nav>
+<p class="dl">⬇ <a href="lesson-03-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="פתרונות-oop-ג-שיעור-3-ממשקים">פתרונות – OOP ג' שיעור 3:
+ממשקים</h1>
+<h2 id="רמה-א">רמה א'</h2>
+<h3 id="שאלה-1-מה-מתקמפל">שאלה 1 – מה מתקמפל</h3>
+<p>א. הכלל: הקומפיילר בודק רק את טיפוס ההפניה. בזמן ריצה נבדק העצם
+עצמו.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 29%" />
+<col style="width: 57%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>תשובה</th>
+<th>נימוק</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>31</td>
+<td>תקינה</td>
+<td>a מטיפוס IShippable, ובממשק יש Weight</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>שגיאת הידור</td>
+<td>b מטיפוס Item, וב-Item אין Weight</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>שגיאת הידור</td>
+<td>בממשק IShippable אין GetName</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>שגיאת הידור</td>
+<td>Item לא מממשת את הממשק, ולכן צריך הסבה מפורשת</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>תקינה</td>
+<td>הסבה מפורשת, והעצם הוא Book, שמממש את הממשק</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>שגיאת ריצה</td>
+<td>הסבה מממשק למחלקה עוברת הידור, אבל העצם הוא Laptop ולא Letter</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td>שגיאת הידור</td>
+<td>Letter לא יורשת מ-Item</td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td>תקינה</td>
+<td>מערך של הפניות מטיפוס הממשק</td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td>שגיאת ריצה</td>
+<td>GiftCard יורשת מ-Item, לכן ההסבה עוברת הידור. העצם הוא Book</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>שגיאת הידור</td>
+<td>GiftCard לא מממשת את IShippable</td>
+</tr>
+</tbody>
+</table>
+<p>ב. w1 = 1500. ((IShippable)b).Weight() מחזירה 250 × 2 = 500.</p>
+<p>ג. שורה 32: int w2 = ((IShippable)b).Weight(); או ((Book)b).Weight().
+שורה 33: string s = ((Laptop)a).GetName(); (גם ((Item)a) מתקמפל).</p>
+<p>ד. אף עצם. נוצר מערך של 3 הפניות, וכולן null. אי אפשר ליצור עצם
+מטיפוס ממשק, אבל אפשר מערך של הפניות.</p>
+<h3 id="שאלה-2-מעקב">שאלה 2 – מעקב</h3>
+<p>א.</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 29%" />
+<col style="width: 18%" />
+<col style="width: 15%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>i</th>
+<th>מחלקת העצם</th>
+<th>IShippable?</th>
+<th>IFragile?</th>
+<th>cnt</th>
+<th>w</th>
+<th>fee</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>Book</td>
+<td>כן</td>
+<td>לא</td>
+<td>1</td>
+<td>600</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>GiftCard</td>
+<td>לא</td>
+<td>לא</td>
+<td>1</td>
+<td>600</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>Glass</td>
+<td>כן</td>
+<td>כן</td>
+<td>2</td>
+<td>1100</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>Laptop</td>
+<td>כן</td>
+<td>לא</td>
+<td>3</td>
+<td>2900</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<p>ב. יודפס 3 2900 15.</p>
+<p>ג. הקוד מתקמפל: Weight נשארת פעולה רגילה של Glass. אבל Glass כבר לא
+מממשת את IShippable, ולכן בשורה 13 התנאי שקרי עבורה. יודפס 2 2400
+15.</p>
+<p>ד. ממחלקה אחת בלבד (Item), וכמה ממשקים שרוצים.</p>
+<h2 id="רמה-ב">רמה ב'</h2>
+<h3 id="שאלה-3-ספרייה">שאלה 3 – ספרייה</h3>
+<p>א–ב. הממשק, המחלקה המופשטת ושלוש המחלקות:</p>
+<pre class="csharp"><code> 1  public interface IRentable
+2  {
+3      int LateFee(int days);
+4  }
+5  public abstract class LibItem
+6  {
+7      private string title;
+8      public LibItem(string title) { this.title = title; }
+9      public string GetTitle() { return title; }
+10  }
+11  public class Book : LibItem, IRentable
+12  {
+13      public Book(string title) : base(title) { }
+14      public int LateFee(int days) { return days; }
+15  }
+16  public class Dvd : LibItem, IRentable
+17  {
+18      public Dvd(string title) : base(title) { }
+19      public int LateFee(int days)
+20      {
+21          if (days * 5 &gt; 50)
+22              return 50;
+23          return days * 5;
+24      }
+25  }
+26  public class Encyclopedia : LibItem
+27  {
+28      public Encyclopedia(string title) : base(title) { }
+29  }</code></pre>
+<p>ג. בתוך Library:</p>
+<pre class="csharp"><code> 1  public int TotalFees(int days)
+2  {
+3      int sum = 0;
+4      for (int i = 0; i &lt; count; i++)
+5          if (items[i] is IRentable)
+6              sum += ((IRentable)items[i]).LateFee(days);
+7      return sum;
+8  }
+9  public int CountRentable()
+10  {
+11      int c = 0;
+12      for (int i = 0; i &lt; count; i++)
+13          if (items[i] is IRentable)
+14              c++;
+15      return c;
+16  }</code></pre>
+<p>סיבוכיות: בשתי הפעולות לולאה אחת שעוברת על count הפריטים, ובכל
+איטרציה עבודה קבועה (בדיקת is ו-LateFee שהיא O(1)). לכן O(n), כאשר n =
+count.</p>
+<p>ד. TotalFees(4) = 4 (ספר) + 20 (תקליטור) = 24. TotalFees(12) = 12 +
+50 = 62 (בתקליטור 60 &gt; 50, לכן 50). האנציקלופדיה לא נספרת.</p>
+<h3 id="שאלה-4-ממשק-או-מחלקה-מופשטת">שאלה 4 – ממשק או מחלקה מופשטת</h3>
+<p>א.</p>
+<ol type="1">
+<li><p>מחלקה מופשטת Shape: יש תכונה משותפת (צבע) ופעולה Area
+מופשטת.</p></li>
+<li><p>ממשק IFlyable: יכולת משותפת לעצמים ממשפחות שונות, בלי תכונות
+משותפות.</p></li>
+<li><p>מחלקה מופשטת Employee: שם ותעודת זהות משותפים, Salary
+מופשטת.</p></li>
+<li><p>ממשק: Box ו-Student לא קשורים זה לזה, ורק היכולת "להחזיר גודל"
+משותפת.</p></li>
+</ol>
+<p>ב.</p>
+<ul>
+<li><p>שורה 3: בממשק אסור להגדיר תכונות.</p></li>
+<li><p>שורה 4: לממשק אין בנאי.</p></li>
+<li><p>שורה 10: מממשים פעולת ממשק בלי override, כי אין פעולה וירטואלית
+לדרוס.</p></li>
+<li><p>שורה 15: המימוש חייב להיות public. בלי public הפעולה private,
+ו-Tally לא מממשת את Add.</p></li>
+</ul>
+<p>תיקון: להשאיר בממשק רק את שורה 5, ובשתי המחלקות לכתוב public void
+Add() { n++; }.</p>
+<h2 id="רמה-ג-שאלה-5-חנות-מקוונת">רמה ג' – שאלה 5: חנות מקוונת</h2>
+<p><strong>א.</strong> (6 נק')</p>
+<pre class="csharp"><code> 1  public interface IShippable
+2  {
+3      int Weight();
+4  }
+5  public abstract class Product
+6  {
+7      private string name;
+8      private int price;
+9      public Product(string name, int price) { this.name = name; this.price = price; }
+10      public string GetName() { return name; }
+11      public int GetPrice() { return price; }
+12  }
+13  public class PBook : Product, IShippable
+14  {
+15      private int pages;
+16      public PBook(string name, int price, int pages) : base(name, price) { this.pages = pages; }
+17      public int Weight() { return pages * 2; }
+18  }
+19  public class Laptop : Product, IShippable
+20  {
+21      private int grams;
+22      public Laptop(string name, int price, int grams) : base(name, price) { this.grams = grams; }
+23      public int Weight() { return grams; }
+24  }
+25  public class EBook : Product
+26  {
+27      private string format;
+28      public EBook(string name, int price, string format) : base(name, price) { this.format = format; }
+29  }
+30  public class Voucher : IShippable
+31  {
+32      private int amount;
+33      public Voucher(int amount) { this.amount = amount; }
+34      public int Weight() { return 10; }
+35  }</code></pre>
+<p>ניקוד: ממשק תקין – 1. Product מופשטת עם שם ומחיר – 1. כותרות נכונות
+(אב קודם, אחר כך ממשק; EBook בלי ממשק; Voucher בלי אב) – 2. בנאים עם
+base – 1. Weight עם public ובלי override – 1.</p>
+<p><strong>ב.</strong> (8 נק') בתוך Cart:</p>
+<pre class="csharp"><code> 1  public int ShippingCost()
+2  {
+3      int grams = 0;
+4      for (int i = 0; i &lt; count; i++)
+5          if (items[i] is IShippable)
+6              grams += ((IShippable)items[i]).Weight();
+7      int kg = grams / 1000;
+8      if (grams % 1000 != 0)
+9          kg++;
+10      return kg * 10;
+11  }</code></pre>
+<p>בדיקה: ספר של 300 עמודים (600 גרם) עולה 10 ₪. עם מחשב של 1,800 גרם
+(2,400 גרם) – 30 ₪. עם עוד מחשב של 600 גרם (3,000 גרם בדיוק) – 30 ₪.
+עגלה ריקה, או עגלה עם EBook בלבד – 0.</p>
+<p>ניקוד: מעבר על count ולא על items.Length (אחרת יש null) – 2. בדיקת is
+– 2. הסבה לממשק לפני Weight – 2. עיגול כלפי מעלה נכון, כולל 3,000 בדיוק
+ו-0 – 2. טעות נפוצה: grams / 1000 + 1 נותן 40 ₪ על 3,000 גרם ו-10 ₪ על
+עגלה ריקה (מורידים 2).</p>
+<p><strong>ג.</strong> (4 נק') O(n), כאשר n = count. הלולאה רצה count
+פעמים, ובכל פעם is, הסבה ו-Weight הן O(1). החישוב אחרי הלולאה O(1).
+(תשובה בלי נימוק – 1 נק'.)</p>
+<p><strong>ד.</strong> (4 נק') מעבירים את השאלה "כמה אתה שוקל?" לתוך
+ההיררכייה: כל מוצר עונה, ומוצר שלא נשלח עונה 0.</p>
+<pre class="csharp"><code> 1  // ב-Product:
+2  public virtual int Weight() { return 0; }
+3  // ב-PBook וב-Laptop:
+4  public override int Weight() { return pages * 2; }   // ב-Laptop: return grams;
+5  // ב-Cart:
+6  public int ShippingCost()
+7  {
+8      int grams = 0;
+9      for (int i = 0; i &lt; count; i++)
+10          grams += items[i].Weight();
+11      int kg = grams / 1000;
+12      if (grams % 1000 != 0)
+13          kg++;
+14      return kg * 10;
+15  }</code></pre>
+<p>EBook לא משתנה ומקבלת 0 מ-Product. אפשר להשאיר את IShippable בכותרות
+של PBook ו-Laptop: פעולת override ציבורית מממשת את הממשק. ניקוד: virtual
+באב שמחזירה 0 – 2. override בבנים – 1. לולאה בלי is – 1.</p>
+<p><strong>ה.</strong> (3 נק') לא. items הוא מערך מטיפוס Product,
+ו-Voucher אינו Product: השמה שלו לתא במערך היא שגיאת הידור. שינוי אפשרי
+אחד מספיק: להוסיף ל-Cart מערך נוסף IShippable[] extras ולסכם גם אותו, או
+להפוך את Voucher למוצר (יורשת מ-Product, מחיר = הסכום). לא מספיק לשנות
+את items ל-IShippable[]: אז EBook לא תיכנס.</p>
+
+</main></body></html>

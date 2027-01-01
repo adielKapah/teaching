@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – שיעור 11: שאלות הפוכות ושאלת בגרות מלאה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/07-binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="lesson-11-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-שיעור-11-שאלות-הפוכות-ושאלת-בגרות-מלאה">דף עבודה –
+שיעור 11: שאלות הפוכות ושאלת בגרות מלאה</h1>
+<h2 id="רמה-א-מה-הצורה-מרשה">רמה א' – מה הצורה מרשה</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>בכל הדף משתמשים בשלושת העצים הקבועים t1, t2 ו-t3. בשאלה הפוכה עובדים
+בשלושה צעדים: מבינים מה הפעולה עושה, מוצאים מה מגביל את התוצאה, ובונים
+עץ קיצוני ובודקים אותו. תשובה מלאה כוללת ערך, עץ שמשיג אותו, ונימוק למה
+אי אפשר יותר (או פחות).</p>
+<p><img src="media/image1.png" style="width:6in;height:1.64516in"
+alt="העצים t1, t2, t3" /></p>
+<p>בעץ בינארי יש 6 צמתים.</p>
+<p>א. מה הגובה הגדול ביותר של העץ, ומה הגובה הקטן ביותר? ציירו עץ לכל
+אחד.</p>
+<p>ב. מה מספר העלים הגדול ביותר, ומה הקטן ביותר?</p>
+<p>ג. מה מספר הצמתים שיש להם בן יחיד, הגדול ביותר והקטן ביותר? הציגו עץ
+לכל אחד. למה אי אפשר לקבל 0?</p>
+<p>ד. ענו על סעיף ג גם לעץ עם 7 צמתים. מה השתנה, ולמה?</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static int OneSum(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return 0;
+    int s = OneSum(t.GetLeft()) + OneSum(t.GetRight());
+    if (t.HasLeft() != t.HasRight())
+        s += t.GetValue();
+    return s;
+}</code></pre>
+<p>א. מה מחזירות OneSum(t1), OneSum(t2) ו-OneSum(t3)?</p>
+<p>ב. מה מחזירה OneSum(t) עבור עץ כלשהו? תארו באופן כללי, לא על
+הדוגמה.</p>
+<p>ג. (שאלה הפוכה) בעץ עם 6 צמתים מופיעים הערכים 1 עד 6, כל ערך פעם אחת.
+מהו הערך הגדול ביותר ש-OneSum יכולה להחזיר, ומהו הקטן ביותר? הציגו עץ
+לכל אחד, ונמקו למה אי אפשר יותר או פחות. היעזרו בשאלה 1.</p>
+<p>ד. מהי סיבוכיות זמן הריצה של OneSum? נמקו.</p>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>נתונה הפעולה הבאה. בזימון מבחוץ מעבירים 100, למשל Up(t1, 100). כל
+הערכים בעץ חיוביים וקטנים מ-100.</p>
+<pre class="csharp"><code>public static int Up(BinNode&lt;int&gt; t, int p)
+{
+    if (t == null)
+        return 0;
+    int c = Up(t.GetLeft(), t.GetValue()) + Up(t.GetRight(), t.GetValue());
+    if (t.GetValue() &gt; p)
+        c++;
+    return c;
+}</code></pre>
+<p>א. מה מחזירות Up(t1, 100), Up(t2, 100) ו-Up(t3, 100)?</p>
+<p>ב. מה מחזירה Up(t, 100) עבור עץ כלשהו? מה ישתנה בתוצאה בזימון Up(t,
+0)?</p>
+<p>ג. (שאלה הפוכה) בעץ עם 6 צמתים מופיעים הערכים 1 עד 6, כל ערך פעם אחת.
+מהו הערך הגדול ביותר ש-Up(t, 100) יכולה להחזיר, ומהו הקטן ביותר? הציגו
+עץ לכל אחד. למה אי אפשר לקבל 6?</p>
+<p>ד. (שאלה הפוכה) הציגו עץ עם 6 צמתים והערכים 1 עד 6 שעבורו Up(t, 100)
+מחזירה בדיוק 3.</p>
+<p>ה. מהי סיבוכיות זמן הריצה של Up? נמקו.</p>
+<h2 id="רמה-ב-עץ-של-עצמים-באג-וכתיבה">רמה ב' – עץ של עצמים, באג
+וכתיבה</h2>
+<h3 id="שאלה-4-עץ-של-תלמידים">שאלה 4 – עץ של תלמידים</h3>
+<p>נתונה המחלקה Student (מוצגות רק הפעולות שצריך):</p>
+<pre class="csharp"><code>public class Student
+{
+    public Student(string name, int grade) { ... }
+    public string GetName() { ... }
+    public int GetGrade() { ... }
+}</code></pre>
+<p>בעץ ts מטיפוס BinNode&lt;Student&gt; בכל צומת יש תלמיד: השם למעלה
+והציון למטה.</p>
+<p><img src="media/image2.png" style="width:6in;height:2.36409in"
+alt="העץ ts" /></p>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static int Pass(BinNode&lt;Student&gt; t, int g)
+{
+    if (t == null)
+        return 0;
+    int c = Pass(t.GetLeft(), g) + Pass(t.GetRight(), g);
+    if (t.GetValue().GetGrade() &gt;= g)
+        c++;
+    return c;
+}</code></pre>
+<p>א. מה מחזירות Pass(ts, 80) ו-Pass(ts, 100)?</p>
+<p>ב. כתבו פעולה Student Best(BinNode&lt;Student&gt; t) שמחזירה את
+התלמיד עם הציון הגבוה ביותר בעץ. הניחו שהעץ אינו ריק ושאין שני ציונים
+זהים. מהי סיבוכיות זמן הריצה? נמקו.</p>
+<p>ג. (שאלה הפוכה) הציגו עץ של 4 תלמידים שעבורו Best(t) מחזירה תלמיד
+שנמצא בעלה, ו-Pass(t, 70) מחזירה 1.</p>
+<p>ד. (שאלה הפוכה) בעץ ts משנים את הציון של תלמיד אחד בלבד. של מי אפשר
+לשנות, ולאיזה ציון, כך ש-Pass(ts, 80) תחזיר 4 ו-Best(ts) תחזיר את אותו
+תלמיד כמו קודם? מצאו את כל האפשרויות.</p>
+<h3 id="שאלה-5-מצאו-את-הבאג">שאלה 5 – מצאו את הבאג</h3>
+<p>הפעולה הבאה אמורה להחזיר את הערך הגדול ביותר בעץ שאינו ריק:</p>
+<pre class="csharp"><code>public static int MaxV(BinNode&lt;int&gt; t)
+{
+    int m = t.GetValue();
+    if (t.HasLeft())
+        m = Math.Max(m, MaxV(t.GetLeft()));
+    else if (t.HasRight())
+        m = Math.Max(m, MaxV(t.GetRight()));
+    return m;
+}</code></pre>
+<p>א. מה מחזירות MaxV(t1), MaxV(t2) ו-MaxV(t3)? האם התשובות נכונות?</p>
+<p>ב. מצאו את הבאג והסבירו במשפט אחד מה הפעולה מחזירה בפועל.</p>
+<p>ג. (שאלה הפוכה) בעץ עם 5 צמתים מופיעים הערכים 1 עד 5, כל ערך פעם אחת.
+הציגו עץ שעבורו MaxV מחזירה תשובה שגויה. מהו הערך הקטן ביותר ש-MaxV
+יכולה להחזיר לעץ כזה? למה אי אפשר לקבל 1?</p>
+<p>ד. תקנו את הפעולה.</p>
+<h3 id="שאלה-6-כתבו-בעצמכם">שאלה 6 – כתבו בעצמכם</h3>
+<p>צומת נקרא <strong>אמצעי</strong> אם יש לו שני בנים, והערך שלו גדול
+מהערך של אחד הבנים וקטן מהערך של הבן השני.</p>
+<p>כתבו פעולה int CountMid(BinNode&lt;int&gt; t) שמחזירה את מספר הצמתים
+האמצעיים בעץ.</p>
+<table>
+<colgroup>
+<col style="width: 58%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CountMid(t1)</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>CountMid(t2)</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>CountMid(t3)</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>CountMid(null)</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. מהי סיבוכיות זמן הריצה? נמקו.</p>
+<p>ג. (שאלה הפוכה) בעץ עם 7 צמתים מופיעים הערכים 1 עד 7, כל ערך פעם אחת.
+מהו הערך הגדול ביותר ש-CountMid יכולה להחזיר? הציגו עץ, ונמקו למה אי
+אפשר יותר.</p>
+<h2 id="רמה-ג-שאלת-בגרות-מלאה-25-נק-40-דקות">רמה ג' – שאלת בגרות מלאה
+(25 נק', 40 דקות)</h2>
+<h3 id="שאלה-7">שאלה 7</h3>
+<p>בשאלה זו כל הערכים בעץ חיוביים. השורש ברמה 0. נתונות שתי פעולות:</p>
+<pre class="csharp"><code>public static int Sum(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return 0;
+    return t.GetValue() + Sum(t.GetLeft()) + Sum(t.GetRight());
+}
+
+public static int Heavy(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return 0;
+    int s = Heavy(t.GetLeft()) + Heavy(t.GetRight());
+    if (Sum(t.GetLeft()) &gt; Sum(t.GetRight()))
+        s += t.GetValue();
+    return s;
+}</code></pre>
+<p><strong>א.</strong> (4 נק') מה יחזירו הקריאות Heavy(t1), Heavy(t2)
+ו-Heavy(t3)?</p>
+<p><strong>ב.</strong> (3 נק') מה מחזירה Heavy(t) עבור עץ כלשהו t? תארו
+באופן כללי.</p>
+<p><strong>ג.</strong> (5 נק') בעץ עם 6 צמתים מופיעים הערכים 1 עד 6, כל
+ערך פעם אחת.</p>
+<ol type="1">
+<li><p>מהו הערך הגדול ביותר ש-Heavy(t) יכולה להחזיר? הציגו עץ מתאים,
+ונמקו למה אי אפשר לקבל ערך גדול יותר.</p></li>
+<li><p>הציגו עץ שעבורו Heavy(t) מחזירה 0.</p></li>
+</ol>
+<p><strong>ד.</strong> (4 נק') מהי סיבוכיות זמן הריצה של Heavy במקרה
+הגרוע? עבור איזה עץ זה קורה? נמקו.</p>
+<p><strong>ה.</strong> (9 נק') צומת נקרא <strong>כבד</strong> אם סכום
+הערכים בתת-העץ השמאלי שלו גדול מסכום הערכים בתת-העץ הימני שלו.</p>
+<ol type="1">
+<li><p>(6 נק') כתבו פעולה רקורסיבית int HeavyAt(BinNode&lt;int&gt; t,
+int k) שמחזירה את מספר הצמתים הכבדים ברמה k של העץ. מותר להשתמש בפעולה
+Sum בלי לכתוב אותה.</p></li>
+<li><p>(3 נק') מהי סיבוכיות זמן הריצה של הפעולה שכתבתם, במקרה הגרוע?
+נמקו.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 58%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HeavyAt(t1, 0)</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>HeavyAt(t1, 2)</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>HeavyAt(t2, 1)</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>HeavyAt(t3, 3)</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+
+</main></body></html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף תבניות – עצים בינאריים</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/07-binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="doc.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-תבניות-עצים-בינאריים">דף תבניות – עצים בינאריים</h1>
+<p>כל הפעולות בדף נבדקו בהרצה ב-C# על t1, t2, t3 ועל עץ ריק. בבגרות:
+מזהים את התבנית, מתאימים אותה להגבלות השאלה, וכותבים את כל הקוד בתשובה,
+גם פעולת עזר.</p>
+<h2 id="הגדרות">הגדרות</h2>
+<ul>
+<li><p><strong>רמה:</strong> השורש ברמה 0, הבנים שלו ברמה 1.</p></li>
+<li><p><strong>גובה:</strong> מספר הקשתות במסלול הארוך ביותר מהשורש
+לעלה. עץ עם צומת אחד: 0. עץ ריק: ‎-1.</p></li>
+<li><p><strong>עלה:</strong> !t.HasLeft() &amp;&amp;
+!t.HasRight().</p></li>
+<li><p><strong>שרוך:</strong> עץ שבו לכל צומת בן אחד לכל היותר. זה המקרה
+הגרוע בסיבוכיות של פעולה שקוראת לפעולה בכל צומת.</p></li>
+<li><p>בבגרות ההגדרה נתונה בשאלה. אם היא שונה מכאן, הולכים לפי
+השאלה.</p></li>
+</ul>
+<h2 id="סריקות">סריקות</h2>
+<p>ההבדל בין שלוש הסריקות הוא רק המקום של שורת ההדפסה. סיבוכיות
+O(n).</p>
+<pre class="csharp"><code>public static void PreOrder(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return;
+    Console.Write(t.GetValue() + &quot; &quot;);
+    PreOrder(t.GetLeft());
+    PreOrder(t.GetRight());
+}
+
+public static void InOrder(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return;
+    InOrder(t.GetLeft());
+    Console.Write(t.GetValue() + &quot; &quot;);
+    InOrder(t.GetRight());
+}
+
+public static void PostOrder(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return;
+    PostOrder(t.GetLeft());
+    PostOrder(t.GetRight());
+    Console.Write(t.GetValue() + &quot; &quot;);
+}</code></pre>
+<h2 id="תבנית-1-צבירה-ספירה-וסכום">תבנית 1: צבירה (ספירה וסכום)</h2>
+<p>מקרה בסיס: עץ ריק מחזיר 0. בכל צומת: התרומה של הצומת + שמאל + ימין.
+סיבוכיות O(n).</p>
+<pre class="csharp"><code>public static int Count(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return 0;
+    return 1 + Count(t.GetLeft()) + Count(t.GetRight());
+}
+
+public static int Sum(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return 0;
+    return t.GetValue() + Sum(t.GetLeft()) + Sum(t.GetRight());
+}
+
+public static int CountLeaves(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return 0;
+    if (!t.HasLeft() &amp;&amp; !t.HasRight())
+        return 1;
+    return CountLeaves(t.GetLeft()) + CountLeaves(t.GetRight());
+}</code></pre>
+<p>ספירה לפי תנאי: מחברים את שני הצדדים, ומוסיפים 1 רק אם הצומת עונה
+לתנאי.</p>
+<pre class="csharp"><code>public static int CountEven(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return 0;
+    int c = CountEven(t.GetLeft()) + CountEven(t.GetRight());
+    if (t.GetValue() % 2 == 0)
+        c++;
+    return c;
+}</code></pre>
+<h2 id="תבנית-2-גובה-ומקסימום">תבנית 2: גובה ומקסימום</h2>
+<p>בוחרים בין שתי תשובות (Math.Max) במקום לחבר אותן. סיבוכיות O(n).</p>
+<pre class="csharp"><code>public static int Height(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return -1;
+    return 1 + Math.Max(Height(t.GetLeft()), Height(t.GetRight()));
+}</code></pre>
+<p>מקסימום, כשהעץ אינו ריק: אין קריאה על null, ולכן בודקים HasLeft
+ו-HasRight.</p>
+<pre class="csharp"><code>public static int Max(BinNode&lt;int&gt; t)
+{
+    int m = t.GetValue();
+    if (t.HasLeft())
+        m = Math.Max(m, Max(t.GetLeft()));
+    if (t.HasRight())
+        m = Math.Max(m, Max(t.GetRight()));
+    return m;
+}</code></pre>
+<p>מקסימום עם ערך זקיף, כשהערכים בין ‎-100 ל-100: לעץ ריק מחזירים ערך
+שקטן מכל ערך אפשרי.</p>
+<pre class="csharp"><code>public static int MaxS(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return -101;
+    return Math.Max(t.GetValue(), Math.Max(MaxS(t.GetLeft()), MaxS(t.GetRight())));
+}</code></pre>
+<h2 id="תבנית-3-קיים-ולכל">תבנית 3: קיים ולכל</h2>
+<p>"קיים": עץ ריק מחזיר false, ומחברים ב-||. "לכל": עץ ריק מחזיר true,
+ומחברים ב-&amp;&amp;. סיבוכיות O(n) במקרה הגרוע.</p>
+<pre class="csharp"><code>public static bool Exists(BinNode&lt;int&gt; t, int x)
+{
+    if (t == null)
+        return false;
+    if (t.GetValue() == x)
+        return true;
+    return Exists(t.GetLeft(), x) || Exists(t.GetRight(), x);
+}
+
+public static bool AllPositive(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return true;
+    if (t.GetValue() &lt;= 0)
+        return false;
+    return AllPositive(t.GetLeft()) &amp;&amp; AllPositive(t.GetRight());
+}</code></pre>
+<p>זהירות: return על הצד השמאלי בלבד (למשל if (t.HasLeft()) return ...)
+מדלג על הצד הימני.</p>
+<h2 id="תבנית-4-פרמטר-שיורד">תבנית 4: פרמטר שיורד</h2>
+<p>הפרמטר משתנה בכל ירידה: k קטן ב-1, רמה גדלה ב-1, או סכום שמצטבר.
+סיבוכיות O(n).</p>
+<pre class="csharp"><code>public static int CountAtLevel(BinNode&lt;int&gt; t, int k)
+{
+    if (t == null)
+        return 0;
+    if (k == 0)
+        return 1;
+    return CountAtLevel(t.GetLeft(), k - 1) + CountAtLevel(t.GetRight(), k - 1);
+}</code></pre>
+<p>מסלול משורש לעלה: הסכום קטן בדרך, והבדיקה נעשית רק בעלה.</p>
+<pre class="csharp"><code>public static bool HasPathSum(BinNode&lt;int&gt; t, int s)
+{
+    if (t == null)
+        return false;
+    s = s - t.GetValue();
+    if (!t.HasLeft() &amp;&amp; !t.HasRight())
+        return s == 0;
+    return HasPathSum(t.GetLeft(), s) || HasPathSum(t.GetRight(), s);
+}</code></pre>
+<h2 id="פעולה-שמחזירה-צומת">פעולה שמחזירה צומת</h2>
+<p>מחזירה את ההורה של x, או null אם x בשורש או לא בעץ. משתמשים בתוצאה
+מהצד השמאלי לפני שעוברים לימני. סיבוכיות O(n).</p>
+<pre class="csharp"><code>public static BinNode&lt;int&gt; FindParent(BinNode&lt;int&gt; t, int x)
+{
+    if (t == null)
+        return null;
+    if (t.HasLeft() &amp;&amp; t.GetLeft().GetValue() == x)
+        return t;
+    if (t.HasRight() &amp;&amp; t.GetRight().GetValue() == x)
+        return t;
+    BinNode&lt;int&gt; p = FindParent(t.GetLeft(), x);
+    if (p != null)
+        return p;
+    return FindParent(t.GetRight(), x);
+}</code></pre>
+<h2 id="תבנית-5-סריקה-לפי-רמות-עם-תור">תבנית 5: סריקה לפי רמות עם
+תור</h2>
+<p>מוציאים צומת, מטפלים בו, ומכניסים רק בנים שקיימים. כל צומת נכנס לתור
+ויוצא ממנו פעם אחת: O(n).</p>
+<pre class="csharp"><code>public static void LevelOrder(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return;
+    Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+    q.Insert(t);
+    while (!q.IsEmpty())
+    {
+        BinNode&lt;int&gt; p = q.Remove();
+        Console.Write(p.GetValue() + &quot; &quot;);
+        if (p.HasLeft())
+            q.Insert(p.GetLeft());
+        if (p.HasRight())
+            q.Insert(p.GetRight());
+    }
+}</code></pre>
+<p>עבודה רמה אחרי רמה: סופרים כמה צמתים יש ברמה הנוכחית (count), ובזמן
+הטיפול בה סופרים כמה נכנסו לרמה הבאה (next).</p>
+<pre class="csharp"><code>public static void LevelSums(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return;
+    Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+    q.Insert(t);
+    int count = 1;
+    int level = 0;
+    while (!q.IsEmpty())
+    {
+        int sum = 0;
+        int next = 0;
+        for (int i = 0; i &lt; count; i++)
+        {
+            BinNode&lt;int&gt; p = q.Remove();
+            sum += p.GetValue();
+            if (p.HasLeft())
+            {
+                q.Insert(p.GetLeft());
+                next++;
+            }
+            if (p.HasRight())
+            {
+                q.Insert(p.GetRight());
+                next++;
+            }
+        }
+        Console.WriteLine(&quot;רמה &quot; + level + &quot;: &quot; + sum);
+        count = next;
+        level++;
+    }
+}</code></pre>
+<h2 id="תבנית-6-פעולה-שקוראת-לפעולה-בכל-צומת">תבנית 6: פעולה שקוראת
+לפעולה בכל צומת</h2>
+<p>פעולה רקורסיבית שבכל צומת קוראת לפעולה רקורסיבית שנייה (למשל Sum על
+תת-העץ). מבינים קודם את הפנימית, ואחר כך את החיצונית. נימוק הסיבוכיות:
+מספר הקריאות כפול העבודה בכל קריאה. בשרוך: n קריאות, וכל אחת O(n), כלומר
+O(n²).</p>
+<h2 id="סיכום">סיכום</h2>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 25%" />
+<col style="width: 31%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תבנית</th>
+<th>מקרה בסיס</th>
+<th>מה עושים בצומת</th>
+<th>סיבוכיות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>צבירה</td>
+<td>עץ ריק: 0</td>
+<td>תרומה + שמאל + ימין</td>
+<td>O(n)</td>
+</tr>
+<tr class="even">
+<td>גובה ומקסימום</td>
+<td>עץ ריק: ‎-1, זקיף, או הנחה שהעץ לא ריק</td>
+<td>Math.Max</td>
+<td>O(n)</td>
+</tr>
+<tr class="odd">
+<td>קיים / לכל</td>
+<td>false / true</td>
+<td>|| / &amp;&amp;</td>
+<td>O(n)</td>
+</tr>
+<tr class="even">
+<td>פרמטר שיורד</td>
+<td>עץ ריק, k == 0, או עלה</td>
+<td>קריאה לבנים עם פרמטר מעודכן</td>
+<td>O(n)</td>
+</tr>
+<tr class="odd">
+<td>לפי רמות</td>
+<td>תור ריק</td>
+<td>מוציאים, מכניסים בנים קיימים</td>
+<td>O(n)</td>
+</tr>
+<tr class="even">
+<td>פעולה בכל צומת</td>
+<td>לפי החיצונית</td>
+<td>קריאה לפעולה שנייה</td>
+<td>O(n²) בשרוך</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שאלה-הפוכה">שאלה הפוכה</h2>
+<ol type="1">
+<li><p>מה הפעולה עושה, במשפט כללי.</p></li>
+<li><p>מה מגביל את התוצאה: מי אף פעם לא נספר (שורש, עלה), כמה צמתים
+יכולים להיספר, אילו ערכים נכנסים.</p></li>
+<li><p>בונים עץ קיצוני (שרוך, עץ מלא, ערכים בקצוות) ועוקבים
+עליו.</p></li>
+</ol>
+<p>עובדות על צורה, לעץ עם n צמתים: הגובה הגדול ביותר הוא n − 1 (שרוך).
+מספר הצמתים עם שני בנים קטן ב-1 ממספר העלים. כש-n זוגי יש תמיד צומת עם
+בן יחיד.</p>
+
+</main></body></html>

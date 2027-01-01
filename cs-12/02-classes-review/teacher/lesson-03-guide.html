@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חזרה על מחלקות, שיעור 3 עם קוד חי – מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/02-classes-review/index.html">חזרה על מחלקות</a></nav>
+<p class="dl">⬇ <a href="lesson-03-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="חזרה-על-מחלקות-שיעור-3-עם-קוד-חי-מדריך-למורה">חזרה על מחלקות,
+שיעור 3 עם קוד חי – מדריך למורה</h1>
+<p>שיעור על בנאים, העמסה, בנאי מעתיק ו־ToString. הטעות המרכזית שהשיעור
+סוגר: השמה של הפניה, כמו b[2] = b[0], במקום העתק עם new BB(b[0]).</p>
+<h2 id="עם-מה-התלמיד-יוצא-מהשיעור">עם מה התלמיד יוצא מהשיעור</h2>
+<ol type="1">
+<li><p><strong>חובה:</strong> כותב בנאי מלא ובנאי נוסף עם פחות פרמטרים,
+ומשתמש ב־this כשיש שמות זהים.</p></li>
+<li><p><strong>חובה:</strong> מבחין בין b[2] = b[0] לבין b[2] = new
+BB(b[0]), וסופר נכון כמה עצמים נוצרו.</p></li>
+<li><p>כותב בנאי מעתיק ו־ToString למחלקה חדשה.</p></li>
+<li><p>מעתיק מערך של עצמים כך שכל תא מקבל עצם חדש.</p></li>
+</ol>
+<p><strong>מה חוזר:</strong> הפניות ותרשים עצמים משיעור 1, ומחלקה עם
+מערך ומונה משיעור 2.</p>
+<h2 id="מהלך-השיעור">מהלך השיעור</h2>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 69%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זמן</th>
+<th>מה עושים</th>
+<th>שקף</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5 דק'</td>
+<td>חימום: השמה במקום העתק</td>
+<td>15–16</td>
+</tr>
+<tr class="even">
+<td>15 דק'</td>
+<td>קוד חי: חמש הדגמות</td>
+<td>17–19</td>
+</tr>
+<tr class="odd">
+<td>20 דק'</td>
+<td>תרגול בדף העבודה</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>5 דק'</td>
+<td>כרטיס יציאה</td>
+<td>21</td>
+</tr>
+</tbody>
+</table>
+<h2 id="לפני-השיעור">לפני השיעור</h2>
+<ul>
+<li><p><a href="../live-code/index.html">דף
+הקוד החי</a>, שיעור 3: מורידים את הפרויקט ClassesLesson3, עם הקובץ
+BB.cs.</p></li>
+<li><p><a
+href="../lesson-01-04-slides.html">המצגת</a>,
+שקפים 15–21.</p></li>
+<li><p><a href="../lesson-03-explain.html">דף
+ההסבר</a>, <a
+href="../lesson-03-worksheet.html">דף העבודה</a>
+ו<a href="../lesson-03-homework.html">שיעורי
+הבית</a>.</p></li>
+</ul>
+<h2 id="חימום">חימום</h2>
+<p>שקף 16. משתנה c מקבל את a, מוסיפים לו 3 נקודות, ומדפיסים את a. הפלט
+הוא Dana:10. רוב הכיתה תזהה את זה משיעור 1. שואלים: איך היינו מקבלים
+עותק נפרד?</p>
+<p><strong>משפט המעבר:</strong> "כדי לקבל עותק צריך עצם חדש, ועצם חדש
+מקבלים רק מבנאי. היום נכתוב בנאי שמעתיק."</p>
+<h2 id="קוד-חי">קוד חי</h2>
+<h3 id="הדגמה-1-שני-בנאים">הדגמה 1: שני בנאים</h3>
+<pre class="csharp"><code>1  BB a = new BB(&quot;Dana&quot;, 7);
+2  BB b = new BB(&quot;Omer&quot;);
+3  Console.WriteLine(a);
+4  Console.WriteLine(b);</code></pre>
+<p>פלט: Dana:7 ואחר כך Omer:0.</p>
+<ul>
+<li><p><strong>שואלים:</strong> איך המהדר יודע איזה בנאי להפעיל?
+<strong>תשובה:</strong> לפי מספר הפרמטרים והטיפוסים שלהם.</p></li>
+<li><p><strong>מדגישים:</strong> מוחקים בהרצה את this מאחת השורות בבנאי,
+ומראים שהשם נשאר null.</p></li>
+</ul>
+<p>אחרי ההדגמה עוברים לשקף 17.</p>
+<h3 id="הדגמה-2-בנאי-מעתיק">הדגמה 2: בנאי מעתיק</h3>
+<pre class="csharp"><code>1  BB a = new BB(&quot;Dana&quot;, 7);
+2  BB c = new BB(a);
+3  c.AddScore(3);
+4  Console.WriteLine(a + &quot; &quot; + c);</code></pre>
+<p>פלט: Dana:7 Dana:10. זה החימום, אבל עם new.</p>
+<ul>
+<li><p><strong>שואלים:</strong> למה מותר לגשת ל־other.name אם התכונה
+פרטית? <strong>תשובה:</strong> הקוד כתוב בתוך המחלקה BB, ושם מותר לגשת
+לתכונות של כל עצם מסוג BB.</p></li>
+<li><p><strong>מדגישים:</strong> כאן נוצרו שני עצמים.</p></li>
+</ul>
+<h3 id="הדגמה-3-העתק-או-אותו-עצם">הדגמה 3: העתק או אותו עצם</h3>
+<pre class="csharp"><code>1  BB[] b = new BB[3];
+2  b[0] = new BB(&quot;Dana&quot;, 7);
+3  b[1] = b[0];
+4  b[2] = new BB(b[0]);
+5  b[0].AddScore(1);
+6  Console.WriteLine(b[0] + &quot; &quot; + b[1] + &quot; &quot; + b[2]);</code></pre>
+<p>פלט: Dana:8 Dana:8 Dana:7.</p>
+<ul>
+<li><p><strong>שואלים:</strong> לפני ההרצה, כמה עצמים יש?
+<strong>תשובה:</strong> שניים, כי new BB כתוב פעמיים.</p></li>
+<li><p><strong>מדגישים:</strong> מציירים על הלוח את שלושת התאים, שני
+חצים לאותו מלבן וחץ שלישי למלבן אחר.</p></li>
+</ul>
+<p>אחרי ההדגמה עוברים לשקף 18.</p>
+<h3 id="הדגמה-4-tostring-בשרשור">הדגמה 4: ToString בשרשור</h3>
+<p>מודפס Player Dana:7, ואחר כך 6, האורך של המחרוזת Dana:7.</p>
+<ul>
+<li><p><strong>שואלים:</strong> איפה קראנו ל־ToString?
+<strong>תשובה:</strong> בשום מקום, היא נקראת לבד כשמחברים עצם
+למחרוזת.</p></li>
+<li><p><strong>מדגישים:</strong> בלי override, ההדפסה היא שם המחלקה
+BB.</p></li>
+</ul>
+<h3 id="הדגמה-5-העתק-מלא-של-מערך">הדגמה 5: העתק מלא של מערך</h3>
+<pre class="csharp"><code>1  BB[] team = { new BB(&quot;Dana&quot;, 7), new BB(&quot;Omer&quot;, 4) };
+2  BB[] copy = new BB[team.Length];
+3  for (int i = 0; i &lt; team.Length; i++)
+4      copy[i] = new BB(team[i]);
+5  copy[0].AddScore(10);
+6  Console.WriteLine(team[0] + &quot; &quot; + copy[0]);</code></pre>
+<p>פלט: Dana:7 Dana:17.</p>
+<ul>
+<li><p><strong>שואלים:</strong> מה היה מודפס אם בשורה 4 היה כתוב copy[i]
+= team[i]? <strong>תשובה:</strong> Dana:17 Dana:17, כי המערך חדש אבל
+העצמים אותם עצמים.</p></li>
+<li><p><strong>מדגישים:</strong> מערך חדש לבד הוא לא העתק מלא.</p></li>
+</ul>
+<p>אחרי ההדגמה עוברים לשקף 19, ואז לשקף הסיכום 20.</p>
+<h2 id="תרגול">תרגול</h2>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 12%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תרגיל</th>
+<th>רמה</th>
+<th>מה מתרגלים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>▂</td>
+<td>מעקב: העתק מול הפניה</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>▂▄</td>
+<td>מצא את השגיאה: בנאי בלי this</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>▂▄</td>
+<td>כתיבת מחלקה עם שלושה בנאים ו־ToString</td>
+</tr>
+<tr class="even">
+<td>אתגר</td>
+<td>▂▄▆</td>
+<td>מערך חדש בגודל מדויק עם העתקים</td>
+</tr>
+</tbody>
+</table>
+<h3 id="פתרונות">פתרונות</h3>
+<p><strong>תרגיל 1:</strong> Noa:7 Noa:6 Noa:7. x ו־z מפנים לאותו עצם,
+ו־y הוא עצם נפרד.</p>
+<p><strong>תרגיל 2:</strong> בשורות 8 ו־9 הפרמטר מושם לעצמו, ולכן
+התכונות נשארות null ו־0. התיקון: this.title = title ו־this.pages =
+pages.</p>
+<p><strong>תרגיל 3:</strong></p>
+<pre class="csharp"><code>1  public class Song
+2  {
+3      private string name;
+4      private int seconds;
+5
+6      public Song(string name, int seconds)
+7      {
+8          this.name = name;
+9          this.seconds = seconds;
+10     }
+11
+12     public Song(string name)
+13     {
+14         this.name = name;
+15         this.seconds = 180;
+16     }
+17
+18     public Song(Song other)
+19     {
+20         this.name = other.name;
+21         this.seconds = other.seconds;
+22     }
+23
+24     public override string ToString()
+25     {
+26         int s = seconds % 60;
+27         if (s &lt; 10)
+28             return name + &quot; &quot; + (seconds / 60) + &quot;:0&quot; + s;
+29         return name + &quot; &quot; + (seconds / 60) + &quot;:&quot; + s;
+30     }
+31 }</code></pre>
+<p><strong>אתגר:</strong> קודם סופרים, אחר כך בונים מערך בגודל המדויק
+ומעתיקים.</p>
+<pre class="csharp"><code>1  static BB[] CopyBetter(BB[] arr, int min)
+2  {
+3      int c = 0;
+4      for (int i = 0; i &lt; arr.Length; i++)
+5          if (arr[i].GetScore() &gt;= min)
+6              c++;
+7      BB[] res = new BB[c];
+8      int k = 0;
+9      for (int i = 0; i &lt; arr.Length; i++)
+10         if (arr[i].GetScore() &gt;= min)
+11         {
+12             res[k] = new BB(arr[i]);
+13             k++;
+14         }
+15     return res;
+16 }</code></pre>
+<p>בדוגמה מוחזר מערך באורך 2 עם B:9 ו־C:5. בבדיקה הוספתי 100 נקודות
+ל־res[0], והמקור נשאר B:9.</p>
+<h3 id="טעויות-נפוצות">טעויות נפוצות</h3>
+<ul>
+<li><p>void לפני הבנאי, ואז זה כבר לא בנאי.</p></li>
+<li><p>בנאי מעתיק שכותב other = this או this = other במקום להעתיק כל
+תכונה.</p></li>
+<li><p>בהעתקת מערך: res[k] = arr[i] במקום new BB(arr[i]).</p></li>
+<li><p>ב־ToString של Song, חלוקה של seconds ב־60 נשכחת, או ששוכחים את
+האפס לפני שנייה חד־ספרתית.</p></li>
+</ul>
+<h2 id="כרטיס-יציאה">כרטיס יציאה</h2>
+<p>שקף 21.</p>
+<ol type="1">
+<li><p>Lior:7 Lior:2.</p></li>
+<li><p>שני עצמים, כי new BB כתוב פעמיים.</p></li>
+</ol>
+<p><strong>מה עושים עם התוצאות:</strong> מי שענה שלושה עצמים או Lior:7
+Lior:7 עובר שוב על הדגמה 3 בתחילת שיעור 4, עם ציור על הלוח.</p>
+<h2 id="פתרון-שיעורי-הבית">פתרון שיעורי הבית</h2>
+<p><strong>שאלה 1:</strong> Tal:5 Tal:5. בשורה 4 q מתחיל להפנות לעצם של
+p, והעצם שנבנה בשורה 2 כבר לא בשימוש.</p>
+<p><strong>שאלה 2:</strong></p>
+<pre class="csharp"><code>1  public class Clock
+2  {
+3      private int h;
+4      private int m;
+5
+6      public Clock(int h, int m) { this.h = h; this.m = m; }
+7      public Clock(int h) { this.h = h; this.m = 0; }
+8      public Clock(Clock other) { this.h = other.h; this.m = other.m; }
+9
+10     public override string ToString()
+11     {
+12         if (m &lt; 10)
+13             return h + &quot;:0&quot; + m;
+14         return h + &quot;:&quot; + m;
+15     }
+16 }</code></pre>
+<p><strong>שאלה 3:</strong></p>
+<pre class="csharp"><code>1  public int Total()
+2  {
+3      int s = 0;
+4      for (int i = 0; i &lt; count; i++)
+5          s += players[i].GetScore();
+6      return s;
+7  }</code></pre>
+<p>עבור Dana:7, Omer:4 מוחזר 11.</p>
+<h2 id="פתרון-התרגול-הנוסף">פתרון התרגול הנוסף</h2>
+<p><strong>תרגיל 4:</strong></p>
+<pre class="csharp"><code>1  public BB()
+2  {
+3      this.name = &quot;none&quot;;
+4      this.score = 0;
+5  }</code></pre>
+<p><strong>תרגיל 5:</strong> A:1B:0. שני העצמים מומרים למחרוזת דרך
+ToString, והמחרוזת הריקה באמצע רק מחברת ביניהם.</p>
+<p><strong>תרגיל 6:</strong></p>
+<pre class="csharp"><code>1  static BB Better(BB a, BB b)
+2  {
+3      if (b.GetScore() &gt; a.GetScore())
+4          return b;
+5      return a;
+6  }</code></pre>
+<p><strong>תרגיל 7:</strong></p>
+<pre class="csharp"><code>1  public Team(Team other)
+2  {
+3      players = new BB[other.players.Length];
+4      count = other.count;
+5      for (int i = 0; i &lt; count; i++)
+6          players[i] = new BB(other.players[i]);
+7  }</code></pre>
+<p>הלולאה עוצרת ב־count, כמו בשיעור 2. בבדיקה ההעתק הודפס
+Team[Dana:17,Omer:4] והמקור נשאר Team[Dana:7,Omer:4].</p>
+<h2 id="שעת-תרגול-אחרי-השיעור">שעת תרגול אחרי השיעור</h2>
+<ul>
+<li><p>מתחילים מתרגילים 4–5, ואז 6–7.</p></li>
+<li><p>תלמיד שסיים: מוסיף ל־Team פעולה שמחזירה העתק של השחקן עם הניקוד
+הגבוה ביותר, ולא את השחקן עצמו.</p></li>
+<li><p>תלמיד שמתקשה: מצייר תרשים עצמים בתרגיל 1 ובשאלה 1 של שיעורי הבית,
+ומסמן כל new בצבע.</p></li>
+</ul>
+
+</main></body></html>

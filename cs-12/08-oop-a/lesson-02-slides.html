@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP א&#x27; – שיעור 2: שרשור בנאים, base ו-this</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style>
+:root{--dark:#14213D;--light:#F7F5EF;--ink:#1C2430;--soft:#4A5568;--acc:#B4521A;--acc2:#1F6F7F;--ans:#E9F2F1;--code:#1E2433;--codeink:#E8EDF5;--exit:#F2C14E;}
+body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;background:var(--light);direction:rtl;text-align:right;display:flex;flex-direction:column;gap:28px;font-family:'Rubik',Arial,sans-serif;}
+section.dark{background:var(--dark);color:#F2F4F8;}
+section.ans{background:var(--ans);}
+section.exit{background:var(--exit);}
+section.cover{background:var(--dark);color:#F2F4F8;justify-content:center;}
+h1{font-size:96px;font-weight:700;line-height:1.1;}
+h2{font-size:56px;font-weight:700;line-height:1.15;color:var(--dark);}
+section.dark h2,section.cover h2{color:#F2F4F8;}
+h3{font-size:36px;font-weight:600;line-height:1.2;color:var(--dark);}
+p{font-size:36px;line-height:1.45;}
+.eyebrow{font-size:26px;font-weight:600;color:var(--acc);letter-spacing:1px;}
+section.ans .eyebrow{color:var(--acc2);}
+section.dark .eyebrow,section.cover .eyebrow{color:#F2C14E;}
+section.exit .eyebrow{color:#5A3A00;}
+.sub{font-size:36px;color:#BFD8D5;}
+.big{font-size:46px;font-weight:600;line-height:1.3;}
+.muted{color:var(--soft);font-size:30px;}
+.ic{color:#1F5F99;}
+section.dark .ic,section.cover .ic{color:#9CC9FF;}
+ul.bl{font-size:36px;line-height:1.5;padding-right:44px;}
+ul.bl li{margin-bottom:12px;}
+.code{direction:ltr;text-align:left;background:var(--code);border-radius:14px;padding:24px 32px;align-self:flex-start;}
+.code p{white-space:nowrap;font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.5;color:var(--codeink);direction:ltr;text-align:left;}
+.code.sm p{font-size:24px;line-height:1.4;}
+.code.xs p{line-height:1.3;}
+.code .cm{color:#8FA3BF;}
+.codelbl{font-size:26px;font-weight:600;color:var(--soft);}
+.out{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:6px 18px;color:var(--ink);}
+.rowline{display:flex;flex-direction:row;align-items:center;gap:20px;}
+.cols{display:flex;flex-direction:row;gap:56px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.colnar{display:flex;flex-direction:column;gap:20px;}
+.card{background:#FFFFFF;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc2);}
+section.ans .card{background:#FBFDFD;}
+.chain{direction:ltr;display:flex;flex-direction:row;align-items:flex-start;gap:14px;align-self:flex-start;}
+.ncol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.hv{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;font-weight:700;color:var(--acc2);padding:14px 4px;}
+.node{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;font-weight:700;background:#FFFFFF;border:3px solid var(--dark);border-radius:12px;padding:10px 26px;color:var(--ink);text-align:center;}
+.node.lost{border:3px dashed #A0AEC0;color:#8A94A6;background:#EEF0F3;}
+.node.hl{background:#FDE7C8;}
+.arr{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;color:var(--dark);padding:12px 0;}
+.nul{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;color:var(--soft);padding:14px 0;}
+.plab{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;font-weight:700;color:var(--acc);text-align:center;}
+.trow{display:flex;flex-direction:row;gap:0;border-bottom:2px solid #D5DCE3;align-items:stretch;}
+.trow.th{border-bottom:3px solid var(--dark);}
+.tc{padding:10px 16px;font-size:30px;line-height:1.35;}
+.trow.th .tc{font-weight:700;color:var(--dark);}
+.tc.l{direction:ltr;text-align:left;font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tbl{display:flex;flex-direction:column;align-self:stretch;}
+.pill{font-size:28px;font-weight:600;background:var(--dark);color:#F2F4F8;border-radius:40px;padding:6px 22px;align-self:flex-start;}
+.rule{font-size:44px;font-weight:700;color:var(--dark);background:#FFFFFF;border-right:12px solid var(--acc);padding:24px 32px;border-radius:8px;}
+.code.tiny p{font-size:20px;line-height:1.28;}
+.tc.c{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tree{direction:ltr;align-self:flex-start;}
+.trees{display:flex;flex-direction:row;gap:56px;align-items:flex-end;direction:rtl;align-self:flex-start;}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.tlab{font-family:'Rubik',Arial,sans-serif;font-size:28px;font-weight:600;color:var(--acc2);text-align:center;direction:rtl;}
+
+.small{font-size:30px;line-height:1.4;}
+.tc p{font-size:inherit;line-height:inherit;}
+.steps{display:flex;flex-direction:row;gap:28px;align-self:stretch;}
+.step{flex:1;background:#FFFFFF;border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--acc);}
+.step .num{font-family:'JetBrains Mono','Courier New',monospace;font-size:56px;font-weight:700;color:var(--acc);}
+.step p{font-size:32px;line-height:1.4;}
+.verdict{font-size:40px;font-weight:700;color:var(--acc2);}
+.code .ln{color:#6B7A90;}
+.objrow{display:flex;flex-direction:row;gap:28px;align-items:stretch;align-self:flex-start;}
+.obj{background:#FFFFFF;border:3px solid var(--dark);border-radius:14px;padding:18px 28px;display:flex;flex-direction:column;gap:6px;}
+.obj.cls{background:var(--dark);border-color:var(--dark);}
+.obj .on{font-size:28px;font-weight:600;color:var(--acc2);}
+.obj.cls .on{color:#F2C14E;}
+.obj .ov{font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;font-weight:700;color:var(--ink);direction:ltr;text-align:left;}
+.obj.cls .ov{color:#F2F4F8;}
+.ok{color:#1F6F4A;font-weight:700;}
+.bad{color:#A3361A;font-weight:700;}
+section.dark .card p{color:var(--ink);}
+section.dark .card .ic{color:#1F5F99;}
+.tc.n{text-align:center;direction:ltr;font-family:'JetBrains Mono','Courier New',monospace;}
+.tc.hc{text-align:center;}
+.fragment{opacity:0;}
+.fragment.visible{opacity:1;}
+.trow.hl{background:#FDE7C8;}
+.err{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:26px;color:#A3361A;background:#FBEDE8;border-radius:10px;padding:10px 18px;}
+.qs p{font-size:32px;line-height:1.4;}
+</style></head>
+<body>
+<div id="vbar"><a href="../../cs-12/08-oop-a/index.html">→ חזרה</a><span class="t">OOP א&#x27; – שיעור 2: שרשור בנאים, base ו-this</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s001" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">OOP א' · י"ב</p>
+<h1>שיעור 2 – שרשור בנאים</h1>
+<p class="sub">base, this, ומי מדפיס ראשון</p></section>
+<section id="s002" class="" dir="rtl" lang="he">
+<p class="eyebrow">חזרה מרווחת · 10 דקות</p>
+<h2>מהשיעור הקודם: מה עובר בירושה</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Animal</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;name;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;int&nbsp;legs;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Animal(string&nbsp;name,&nbsp;int&nbsp;legs)</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;this.name&nbsp;=&nbsp;name;&nbsp;this.legs&nbsp;=&nbsp;legs;&nbsp;}</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;GetName()&nbsp;{&nbsp;return&nbsp;name;&nbsp;}</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Dog&nbsp;:&nbsp;Animal</p><p><span class="ln">10</span>&nbsp;&nbsp;{</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Dog(string&nbsp;name)&nbsp;:&nbsp;base(name,&nbsp;4)&nbsp;{&nbsp;}</p><p><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;Show()&nbsp;{&nbsp;/*&nbsp;?&nbsp;*/&nbsp;}</p><p><span class="ln">13</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col qs"><p>מה מתקמפל? בסעיפים 1–2 הקוד נכנס לגוף של Show.</p>
+<p>1. <span class="ic">&lrm;return name;&lrm;</span></p><p>2. <span class="ic">&lrm;legs++; return GetName();&lrm;</span></p><p>3. ב-Main: <span class="ic">&lrm;Console.WriteLine(new Dog("Rex").legs);&lrm;</span></p></div></div><aside>1) לא: name פרטית ב-Animal. 2) כן: legs היא protected, ו-GetName ציבורית. 3) לא: מחוץ למחלקות protected מתנהגת כמו private.</aside></section>
+<section id="s003" class="" dir="rtl" lang="he">
+<p class="eyebrow">הבעיה מהשיעור הקודם</p>
+<h2>מי מאתחל את התכונות הפרטיות של האב?</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">1</span>&nbsp;&nbsp;public&nbsp;Student(string&nbsp;name,&nbsp;string&nbsp;phone,&nbsp;int&nbsp;grade)</p><p><span class="ln">2</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;base(name,&nbsp;phone)</p><p><span class="ln">3</span>&nbsp;&nbsp;{</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.grade&nbsp;=&nbsp;grade;</p><p><span class="ln">5</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><p>name ו-phone פרטיות ב-Person, ולכן הבנאי של Student לא יכול לכתוב <span class="ic">&lrm;this.name = name;&lrm;</span></p>
+<p>הפתרון: הבנאי של הבן קורא לבנאי של האב, ושולח לו את הערכים.</p>
+<p class="rule">base(...) נכתב אחרי הכותרת, לפני הסוגריים המסולסלים.</p></div></div><aside>להדגיש: base הוא לא שורה בגוף הבנאי. הוא חלק מהכותרת, ורץ לפני הגוף.</aside></section>
+<section id="s004" class="" dir="rtl" lang="he">
+<p class="eyebrow">סדר הביצוע</p>
+<h2>קודם האב, אחר כך הבן</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">1</span>&nbsp;&nbsp;class&nbsp;A&nbsp;{&nbsp;public&nbsp;A()&nbsp;{&nbsp;Console.Write("A&nbsp;");&nbsp;}&nbsp;}</p><p><span class="ln">2</span>&nbsp;&nbsp;class&nbsp;B&nbsp;:&nbsp;A&nbsp;{&nbsp;public&nbsp;B()&nbsp;{&nbsp;Console.Write("B&nbsp;");&nbsp;}&nbsp;}</p><p><span class="ln">3</span>&nbsp;&nbsp;class&nbsp;C&nbsp;:&nbsp;B&nbsp;{&nbsp;public&nbsp;C()&nbsp;{&nbsp;Console.Write("C&nbsp;");&nbsp;}&nbsp;}</p></div><div class="code sm"><p><span class="ln">4</span>&nbsp;&nbsp;new&nbsp;C();</p></div>
+<div class="fragment"><div class="out">A B C</div></div></div>
+<div class="col"><p>אין כאן base כתוב, ובכל זאת שלושת הבנאים רצים.</p>
+<p>כשלא כותבים base, C# מוסיף בעצמו קריאה לבנאי בלי פרמטרים של האב.</p>
+<p>הקריאות עולות מ-C ל-B ול-A, והגופים רצים מלמעלה למטה: A, אחר כך B, ובסוף C.</p></div></div><aside>לשאול לפני שחושפים: מה יודפס? רוב הכיתה תנחש C B A או רק C.</aside></section>
+<section id="s005" class="" dir="rtl" lang="he">
+<p class="eyebrow">השיטה למעקב</p>
+<h2>שלושה צעדים לכל new</h2>
+<div class="steps">
+<div class="step"><p class="num">1</p><h3>עולים</h3><p>כל בנאי קורא קודם ל-base או ל-this שלו. ממשיכים לעלות עד בנאי שאין מעליו אף אחד.</p></div>
+<div class="step"><p class="num">2</p><h3>רצים</h3><p>הגוף של הבנאי העליון רץ ראשון ומדפיס.</p></div>
+<div class="step"><p class="num">3</p><h3>חוזרים למטה</h3><p>אחריו רץ הגוף של מי שקרא לו, וכן הלאה, עד הבנאי שכתוב אחרי new.</p></div>
+</div>
+<p class="muted">בטבלת מעקב: עמודה לבנאי, עמודה למה שקורה, ועמודה להדפסה.</p><aside>לצייר על הלוח מדרגות: עולים בשמאל, יורדים בימין, וכותבים את ההדפסה רק בדרך למטה.</aside></section>
+<section id="s006" class="" dir="rtl" lang="he">
+<p class="eyebrow">שגיאת הידור נפוצה</p>
+<h2>לאב אין בנאי בלי פרמטרים</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Person</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;name;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Person(string&nbsp;name)&nbsp;{&nbsp;this.name&nbsp;=&nbsp;name;&nbsp;}</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Student&nbsp;:&nbsp;Person</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;grade;</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Student(int&nbsp;grade)&nbsp;{&nbsp;this.grade&nbsp;=&nbsp;grade;&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;}</p></div><div class="err">error CS7036</div></div>
+<div class="col"><p>בשורה 9 לא כתוב base, ולכן C# מוסיף base() בלי פרמטרים. אבל ל-Person יש רק בנאי שמקבל שם.</p>
+<div class="card"><h3>תיקון 1: לשלוח ערך</h3><p><span class="ic">&lrm;public Student(int grade) : base("none")&lrm;</span></p></div>
+<div class="card"><h3>תיקון 2: בנאי ריק באב</h3><p>מוסיפים ל-Person בנאי בלי פרמטרים.</p></div></div></div><aside>ב-Visual Studio השגיאה היא CS7036: חסר ארגומנט לפרמטר name של הבנאי של Person. אותה שגיאה מופיעה גם כשבבן אין בנאי בכלל, כי הבנאי שנוסף אוטומטית קורא ל-base().</aside></section>
+<section id="s007" class="" dir="rtl" lang="he">
+<p class="eyebrow">מה שולחים ב-base</p>
+<h2>כל ביטוי שמחושב מהפרמטרים</h2>
+<div class="tbl "><div class="trow th"><div class="tc" style="flex:0 0 760px"><p>הקריאה</p></div><div class="tc" style="flex:1"><p>מאיפה הערך</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 760px"><p>: base(name, 4)</p></div><div class="tc" style="flex:1"><p>קבוע: לכל כלב 4 רגליים, ולכן אין פרמטר legs</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 760px"><p>: base(s * s)</p></div><div class="tc" style="flex:1"><p>חישוב מפרמטר: השטח של ריבוע עם צלע s</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 760px"><p>: base(other.GetName(), other.GetPhone())</p></div><div class="tc" style="flex:1"><p>בנאי מעתיק: לוקחים את הערכים מהעצם האחר</p></div></div></div>
+<p class="muted">בתוך base אי אפשר להשתמש בתכונות של העצם החדש, כי הן עוד לא קיבלו ערך. מותר רק פרמטרים, קבועים וחישובים מהם.</p><aside>שאלה לכיתה: למה ב-Dog אין פרמטר legs? כי הערך ידוע מראש. זה טיפוס של שאלה בבגרות: תכונה של האב שבבן היא קבוע.</aside></section>
+<section id="s008" class="" dir="rtl" lang="he">
+<p class="eyebrow">this(...)</p>
+<h2>בנאי שקורא לבנאי אחר באותה מחלקה</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Point</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;x,&nbsp;y;</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Point(int&nbsp;x,&nbsp;int&nbsp;y)</p><p><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;this.x&nbsp;=&nbsp;x;&nbsp;this.y&nbsp;=&nbsp;y;&nbsp;Console.Write("xy&nbsp;");&nbsp;}</p><p><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Point()&nbsp;:&nbsp;this(0,&nbsp;0)&nbsp;{&nbsp;Console.Write("zero&nbsp;");&nbsp;}</p><p><span class="ln">7</span>&nbsp;&nbsp;}</p></div><div class="code sm"><p><span class="ln">8</span>&nbsp;&nbsp;new&nbsp;Point();</p></div>
+<div class="fragment"><div class="out">xy zero</div></div></div>
+<div class="col"><p>this(...) רץ לפני הגוף, בדיוק כמו base. כך לא כותבים את אותו קוד פעמיים.</p>
+<p class="rule">בבנאי כותבים base או this, לא את שניהם.</p>
+<p class="muted">בנאי עם this מגיע לאב דרך הבנאי שהוא קורא לו.</p></div></div><aside>אם כותבים גם this וגם base באותה כותרת, זו שגיאת תחביר.</aside></section>
+<section id="s009" class="" dir="rtl" lang="he">
+<p class="eyebrow">מעקב</p>
+<h2>שרשרת ארוכה: this ו-base יחד</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;class&nbsp;P</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;P()&nbsp;{&nbsp;Console.Write("P0&nbsp;");&nbsp;}</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;P(int&nbsp;x)&nbsp;{&nbsp;Console.Write("P"&nbsp;+&nbsp;x&nbsp;+&nbsp;"&nbsp;");&nbsp;}</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;class&nbsp;Q&nbsp;:&nbsp;P</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Q()&nbsp;:&nbsp;this(5)&nbsp;{&nbsp;Console.Write("Q0&nbsp;");&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Q(int&nbsp;x)&nbsp;:&nbsp;base(x&nbsp;+&nbsp;1)&nbsp;{&nbsp;Console.Write("Q"&nbsp;+&nbsp;x&nbsp;+&nbsp;"&nbsp;");&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;}</p><p><span class="ln">11</span>&nbsp;&nbsp;class&nbsp;R&nbsp;:&nbsp;Q</p><p><span class="ln">12</span>&nbsp;&nbsp;{</p><p><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;R()&nbsp;{&nbsp;Console.Write("R0&nbsp;");&nbsp;}</p><p><span class="ln">14</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;R(int&nbsp;x)&nbsp;:&nbsp;base()&nbsp;{&nbsp;Console.Write("R"&nbsp;+&nbsp;x&nbsp;+&nbsp;"&nbsp;");&nbsp;}</p><p><span class="ln">15</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col qs"><p>1. מה ידפיס <span class="ic">&lrm;new R(2)&lrm;</span>?</p><p>2. מה ידפיס <span class="ic">&lrm;new R()&lrm;</span>?</p><p>3. מה ידפיס <span class="ic">&lrm;new Q(1)&lrm;</span>?</p>
+<p class="muted">עקבו בטבלה לפי שלושת הצעדים.</p></div></div><aside>לתת 5 דקות לעבודה בזוגות, ואז לעבור לשקף הבא עם הטבלה.</aside></section>
+<section id="s010" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">פתרון המעקב</p>
+<h2><span class="ic">&lrm;new R(2)&lrm;</span> צעד אחר צעד</h2>
+<div class="cols"><div class="colnar"><div class="tbl "><div class="trow th"><div class="tc hc" style="flex:0 0 100px"><p>צעד</p></div><div class="tc" style="flex:0 0 160px"><p>בנאי</p></div><div class="tc" style="flex:0 0 420px"><p>מה קורה</p></div><div class="tc hc" style="flex:0 0 160px"><p>הדפסה</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 100px"><p>1</p></div><div class="tc" style="flex:0 0 160px"><p>R(2)</p></div><div class="tc" style="flex:0 0 420px"><p>קורא ל-Q() דרך base</p></div><div class="tc hc" style="flex:0 0 160px"><p>–</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 100px"><p>2</p></div><div class="tc" style="flex:0 0 160px"><p>Q()</p></div><div class="tc" style="flex:0 0 420px"><p>קורא ל-Q(5) דרך this</p></div><div class="tc hc" style="flex:0 0 160px"><p>–</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 100px"><p>3</p></div><div class="tc" style="flex:0 0 160px"><p>Q(5)</p></div><div class="tc" style="flex:0 0 420px"><p>קורא ל-P(6) דרך base</p></div><div class="tc hc" style="flex:0 0 160px"><p>–</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 100px"><p>4</p></div><div class="tc" style="flex:0 0 160px"><p>P(6)</p></div><div class="tc" style="flex:0 0 420px"><p>גוף</p></div><div class="tc hc" style="flex:0 0 160px"><p>P6</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 100px"><p>5</p></div><div class="tc" style="flex:0 0 160px"><p>Q(5)</p></div><div class="tc" style="flex:0 0 420px"><p>גוף</p></div><div class="tc hc" style="flex:0 0 160px"><p>Q5</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 100px"><p>6</p></div><div class="tc" style="flex:0 0 160px"><p>Q()</p></div><div class="tc" style="flex:0 0 420px"><p>גוף</p></div><div class="tc hc" style="flex:0 0 160px"><p>Q0</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 100px"><p>7</p></div><div class="tc" style="flex:0 0 160px"><p>R(2)</p></div><div class="tc" style="flex:0 0 420px"><p>גוף</p></div><div class="tc hc" style="flex:0 0 160px"><p>R2</p></div></div></div></div>
+<div class="col"><p>1.</p><div class="out">P6 Q5 Q0 R2</div><p>2. בבנאי R() אין base, ולכן נוסף base() אוטומטית. משם הכול כמו בסעיף 1.</p><div class="out">P6 Q5 Q0 R0</div><p>3.</p><div class="out">P2 Q1</div></div></div><aside>הרצנו את שלושת הסעיפים. הבנאי P() לא רץ באף אחד מהם, כי אף בנאי לא קורא לו.</aside></section>
+<section id="s011" class="" dir="rtl" lang="he">
+<p class="eyebrow">מה יודפס?</p>
+<h2>מה יודפס?</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;class&nbsp;Shape</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;int&nbsp;n;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Shape(int&nbsp;n)</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;this.n&nbsp;=&nbsp;n;&nbsp;Console.Write("Shape"&nbsp;+&nbsp;n&nbsp;+&nbsp;"&nbsp;");&nbsp;}</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;class&nbsp;Square&nbsp;:&nbsp;Shape</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Square(int&nbsp;s)&nbsp;:&nbsp;base(s&nbsp;*&nbsp;s)</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;Console.Write("Square"&nbsp;+&nbsp;n&nbsp;+&nbsp;"&nbsp;");&nbsp;}</p><p><span class="ln">11</span>&nbsp;&nbsp;}</p></div><div class="code sm"><p><span class="ln">12</span>&nbsp;&nbsp;new&nbsp;Square(3);</p></div></div>
+<div class="col"><div class="fragment"><div class="out">Shape9 Square9</div></div>
+<p class="fragment">הגוף של Shape רץ ראשון ונותן ל-n את הערך 9. כשהגוף של Square רץ, n כבר 9.</p></div></div><aside>הרצנו. תלמידים שעונים Square3 חושבים ש-n מקבל את s. להראות שב-base נשלח s כפול s.</aside></section>
+<section id="s012" class="" dir="rtl" lang="he">
+<p class="eyebrow">טעויות נפוצות</p>
+<h2>ארבע טעויות בבנאים</h2>
+<div class="tbl "><div class="trow th"><div class="tc" style="flex:0 0 720px"><p>הטעות</p></div><div class="tc" style="flex:1"><p>מה קורה</p></div></div><div class="trow"><div class="tc" style="flex:0 0 720px"><p>כותבים base(name) בתוך הגוף של הבנאי</p></div><div class="tc" style="flex:1"><p>שגיאת תחביר. base נכתב רק בכותרת, אחרי נקודתיים</p></div></div><div class="trow"><div class="tc" style="flex:0 0 720px"><p>שוכחים base כשלאב אין בנאי בלי פרמטרים</p></div><div class="tc" style="flex:1"><p>שגיאת הידור: C# מוסיף base() ולא מוצא בנאי כזה</p></div></div><div class="trow"><div class="tc" style="flex:0 0 720px"><p>כותבים גם this וגם base באותו בנאי</p></div><div class="tc" style="flex:1"><p>שגיאת תחביר. בוחרים אחד, ו-this מגיע לאב דרך הבנאי שהוא קורא לו</p></div></div><div class="trow"><div class="tc" style="flex:0 0 720px"><p>במעקב מדפיסים קודם את הבן</p></div><div class="tc" style="flex:1"><p>הגוף של הבן רץ אחרון. הקריאות עולות, וההדפסות יורדות</p></div></div></div></section>
+<section id="s013" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">סיכום</p>
+<h2>שרשור בנאים</h2>
+<p class="big">כל בנאי של הבן מתחיל בבנאי של האב.</p>
+<ul class="bl"><li>base(...) שולח ערכים לבנאי של האב, ו-this(...) לבנאי אחר באותה מחלקה.</li><li>בלי base כתוב, C# מוסיף base() בלי פרמטרים.</li><li>הקריאות עולות, והגופים רצים מהאב אל הבן.</li><li>בבנאי כותבים base או this, לא את שניהם.</li></ul></section>
+<section id="s014" class="exit" dir="rtl" lang="he">
+<p class="eyebrow">כרטיס יציאה</p>
+<h2>מה ידפיס כל ביטוי?</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;class&nbsp;K</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;K()&nbsp;{&nbsp;Console.Write("K&nbsp;");&nbsp;}</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;K(int&nbsp;a)&nbsp;:&nbsp;this()&nbsp;{&nbsp;Console.Write("K"&nbsp;+&nbsp;a&nbsp;+&nbsp;"&nbsp;");&nbsp;}</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;class&nbsp;M&nbsp;:&nbsp;K</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;M(int&nbsp;a)&nbsp;:&nbsp;base(a&nbsp;*&nbsp;10)&nbsp;{&nbsp;Console.Write("M"&nbsp;+&nbsp;a&nbsp;+&nbsp;"&nbsp;");&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;M()&nbsp;:&nbsp;this(2)&nbsp;{&nbsp;Console.Write("M&nbsp;");&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col qs"><p>1. <span class="ic">&lrm;new M()&lrm;</span></p><p>2. <span class="ic">&lrm;new M(1)&lrm;</span></p></div></div><aside>1) K K20 M2 M. 2) K K10 M1. הרצנו.</aside></section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

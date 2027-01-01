@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP ג&#x27;, שיעורים 1–5 עם קוד חי – מצגת</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #14213D; }
+section { padding: 128px 128px 160px; direction: rtl; text-align: right; background: #FBFBF8; color: #14213D; counter-increment: page; display: flex; flex-direction: column; gap: 36px; }
+section::after { content: counter(page); position: absolute; bottom: 64px; left: 128px; width: 120px; font-size: 24px; color: #6B7488; direction: ltr; text-align: left; }
+h1 { font-family: 'Rubik', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.1; }
+h2 { font-family: 'Rubik', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.15; color: #14213D; }
+h3 { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.45; color: #3D4760; }
+li { font-size: 32px; line-height: 1.45; color: #3D4760; }
+.eyebrow { font-size: 28px; font-weight: 700; color: #B86E0B; letter-spacing: 1px; }
+.lead { font-size: 44px; line-height: 1.35; color: #14213D; }
+
+/* dark opener */
+.dark { background: #14213D; color: #FBFBF8; justify-content: center; }
+.dark h1, .dark h2 { color: #FBFBF8; }
+.dark p { color: #C9D3E6; }
+.dark .eyebrow { color: #F2A541; }
+.dark .lead { color: #FBFBF8; }
+.dark::after { color: #8D9AB5; }
+.goal { font-size: 28px; color: #C9D3E6; border-top: 2px solid #3A4A6B; padding-top: 24px; }
+
+/* accent exit ticket */
+.accent { background: #F2A541; color: #14213D; }
+.accent h2 { color: #14213D; }
+.accent p { color: #14213D; }
+.accent .eyebrow { color: #14213D; }
+.accent::after { color: #14213D; }
+
+/* code */
+.code { direction: ltr; text-align: left; background: #1E2A44; border-radius: 16px; padding: 28px 40px; display: flex; flex-direction: column; }
+.code p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 26px; line-height: 1.5; color: #E8EDF5; direction: ltr; text-align: left; white-space: nowrap; }
+.code .ln { color: #7C8BA6; }
+.code .cm { color: #F2A541; }
+.code-sm p { font-size: 24px; }
+
+/* layout */
+.row { display: flex; flex-direction: row; gap: 56px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.col-code { flex: 1.6; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.card { background: #EEF1F6; border-radius: 16px; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+.card h3 { color: #14213D; }
+.card p { font-size: 30px; }
+.warn { background: #FCEBD3; }
+.ok { background: #DDEFE9; }
+
+/* cells diagram */
+.cells { direction: ltr; display: flex; flex-direction: row; gap: 12px; }
+.cell { width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cell .box { width: 150px; height: 110px; border: 4px solid #14213D; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; box-sizing: border-box; }
+.cell .box p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; font-weight: 700; }
+.cell .idx { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 28px; color: #B86E0B; }
+.cell.hl .box { background: #F2A541; }
+
+/* answer reveal */
+.answer { background: #14213D; color: #FBFBF8; border-radius: 16px; padding: 24px 36px; font-size: 36px; font-weight: 700; }
+.accent .answer { background: #14213D; color: #FBFBF8; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.35s ease; }
+
+/* table */
+.tbl { font-size: 30px; color: #14213D; width: 100%; }
+.tbl-ltr { direction: ltr; }
+
+/* map */
+.lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+.lesson { display: flex; flex-direction: row; gap: 24px; align-items: center; border-bottom: 2px solid #D9DEE8; padding-bottom: 14px; }
+.lesson .num { font-family: 'Rubik', Arial, sans-serif; font-size: 44px; font-weight: 800; color: #B86E0B; width: 56px; }
+.lesson p { font-size: 30px; color: #14213D; }
+.out { direction: ltr; text-align: left; font-family: 'Source Code Pro', 'Courier New', monospace; }
+
+/* lesson 2 deck: layout that does not depend on direction */
+section { direction: ltr; }
+.row { flex-direction: row-reverse; }
+.trio { display: flex; flex-direction: row-reverse; gap: 32px; }
+.trio .card { flex: 1; }
+.cell { width: 200px; }
+.cell .box { width: 200px; }
+.cell .name { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 30px; color: #14213D; }
+.cells { justify-content: center; }
+.answer { text-align: right; }
+.answer.out { text-align: left; }
+.tbl th, .tbl td { text-align: left; vertical-align: middle; }
+.tbl td { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 32px; background: #FFFFFF; }
+.tbl th { background: #14213D; color: #FBFBF8; font-size: 32px; }
+.tbl .he { font-family: 'Heebo', Arial, sans-serif; text-align: right; font-size: 36px; }
+
+/* lesson 3 deck */
+.side { text-align: right; color: #14213D; }
+.cap { text-align: right; font-size: 32px; color: #14213D; }
+.tbl b { color: #B86E0B; }
+
+.mono { font-family: 'Source Code Pro', 'Courier New', monospace; }
+/* loops decks */
+.tbl .c { text-align: center; }
+.big { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; }
+
+.sgrid { display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; margin: 16px 0 40px; }
+.sgrid .sg { border: 2px solid #14213D; background: #FBFBF8; padding: 16px 24px; box-sizing: border-box; }
+.sgrid .sg p { font-size: 32px; color: #14213D; text-align: right; margin: 0; }
+.sgrid .sg.head { background: #14213D; }
+.sgrid .sg.head p { color: #FBFBF8; font-weight: 700; }
+</style></head>
+<body>
+<div id="vbar"><a href="../../cs-12/10-oop-c/index.html">→ חזרה</a><span class="t">OOP ג&#x27;, שיעורים 1–5 עם קוד חי – מצגת</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="oc1-open" class="dark">
+<p class="eyebrow">⁧OOP ג' · שיעור 1⁩</p>
+<h1>⁧תכונות ופעולות static⁩</h1>
+<p class="lead">⁧מידע שייך למחלקה כולה, ולא לעצם אחד.⁩</p>
+<p class="goal">⁧בסוף השיעור: מחליטים מה static ומה של עצם, וכותבים מונה ומספר סידורי.⁩</p>
+<aside>בבגרות מופיעה כמעט תמיד תכונה שסופרת עצמים או נותנת מספר סידורי.</aside>
+</section><section id="oc1-problem">
+<p class="eyebrow">⁧שיעור 1 · חימום⁩</p>
+<h2>⁧כמה תלמידים נוצרו?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> class Student</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;private string name;</p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;private int count;   // ?</span></p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;...</p>
+<p><span class="ln">6 </span> }</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧רוצים לדעת כמה תלמידים נוצרו עד עכשיו. למה תכונה רגילה לא מתאימה?⁩</p>
+<p class="answer fragment">⁧לכל עצם יש עותק משלו, ואף עצם לא יודע על האחרים.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: צריך תכונה אחת לכל המחלקה. זה מה שהמילה static עושה.</aside>
+</section><section id="oc1-idea">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 2⁩</p>
+<h2>⁧עותק אחד לכל המחלקה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מספר סידורי⁩</h3><p>⁧כל תלמיד חדש מקבל את הערך הנוכחי, והבנאי מגדיל אותו.⁩</p></div>
+<div class="card"><h3>⁧לפני כל עצם⁩</h3><p>⁧התכונה קיימת מתחילת התוכנית, ולכן המונה מתחיל באפס.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> private static int count = 0;</p>
+<p><span class="ln">2 </span> private static int nextId = 100;</p>
+<p><span class="ln">3 </span> </p>
+<p><span class="ln">4 </span> public Student(string name, int grade)</p>
+<p><span class="ln">5 </span> {</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;...</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;id = nextId;</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;nextId++;</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;count++;</p>
+<p><span class="ln">10 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 1 יצאו המספרים 100, 101 ו־102, ובהדגמה 2 המונה עלה מאפס.</aside>
+</section><section id="oc1-rules">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 3⁩</p>
+<h2>⁧שני כללים לפעולה static⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card warn"><h3>⁧בלי תכונות של עצם⁩</h3><p>⁧לפעולה static אין עצם, ולכן אין לה שם של תלמיד.⁩</p></div>
+<div class="card"><h3>⁧דרך שם המחלקה⁩</h3><p>⁧קוראים לה דרך המחלקה, ולא דרך עצם.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public static string Who()</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;return name;     // error CS0120</span></p>
+<p><span class="ln">4 </span> }</p>
+<p><span class="ln">5 </span> </p>
+<p><span class="ln">6 </span> Student.GetCount()   // ok</p>
+<p><span class="ln">7 </span> <span class="cm">s1.GetCount()        // error CS0176</span></p>
+</div>
+</div>
+</div>
+<aside>את CS0176 נראה בהדגמה 5. גם Math.Max היא פעולה static.</aside>
+</section><section id="oc1-array">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 5⁩</p>
+<h2>⁧פעולה static שמקבלת עצמים⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧פעולה static יכולה לגעת בתכונות של עצמים שהיא מקבלת כפרמטר.⁩</p>
+<p class="answer out">Noa #102</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public static Student Best(Student[] arr)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;Student best = arr[0];</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;for (int i = 1; i &lt; arr.Length; i++)</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (arr[i].grade &gt; best.grade)</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;best = arr[i];</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;return best;</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<aside>הפעולה כתובה בתוך Student, ולכן מותר לה לקרוא את grade הפרטית של כל תלמיד.</aside>
+</section><section id="oc1-summary">
+<p class="eyebrow">⁧שיעור 1 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧static או של עצם?⁩</h2>
+<div class="sgrid" style="grid-template-columns:1.4fr 1.4fr 1.2fr;">
+<div class="sg head"><p>⁧של עצם⁩</p></div><div class="sg head"><p>static</p></div><div class="sg head"><p></p></div>
+<div class="sg"><p>⁧אחד בכל עצם⁩</p></div><div class="sg"><p>⁧אחד למחלקה⁩</p></div><div class="sg"><p>⁧כמה עותקים⁩</p></div>
+<div class="sg"><p>⁧כשהעצם נוצר⁩</p></div><div class="sg"><p>⁧מתחילת התוכנית⁩</p></div><div class="sg"><p>⁧מתי קיים⁩</p></div>
+<div class="sg"><p>⁧דרך עצם⁩</p></div><div class="sg"><p>⁧דרך המחלקה⁩</p></div><div class="sg"><p>⁧איך קוראים⁩</p></div>
+<div class="sg"><p>⁧כן⁩</p></div><div class="sg"><p>⁧לא⁩</p></div><div class="sg"><p>⁧תכונות של עצם⁩</p></div>
+</div>
+<aside>שאלה שעוזרת להחליט: אם יש שני עצמים, האם יש להם ערך אחד או שניים?</aside>
+</section><section id="oc1-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 1⁩</p>
+<h2>⁧מספר הכרטיס⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // number = next; next = next + 2; sold++;</p>
+<p><span class="ln">2 </span> new Ticket(40);</p>
+<p><span class="ln">3 </span> new Ticket(60);</p>
+<p><span class="ln">4 </span> Ticket t = new Ticket(10);</p>
+<p><span class="ln">5 </span> Console.WriteLine(t.GetNumber() + " "</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;+ Ticket.GetSold());</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה יודפס?⁩</p>
+<p class="answer out fragment">5 3</p>
+<p class="lead">⁧2. למה המספר של t הוא לא 3?⁩</p>
+<p class="answer fragment">⁧הערך המשותף עולה בשתיים בכל כרטיס: אחת, שלוש, חמש.⁩</p>
+</div>
+</div>
+<aside>המחלקה Ticket היא זו מדף העבודה.</aside>
+</section><section id="oc2-open" class="dark">
+<p class="eyebrow">⁧OOP ג' · שיעור 2⁩</p>
+<h1>⁧מחלקות ופעולות מופשטות⁩</h1>
+<p class="lead">⁧מחלקה שאין ממנה עצמים, ופעולה שכל בן חייב לכתוב בעצמו.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים מחלקה מופשטת עם פעולה מופשטת, ובנים שדורסים אותה.⁩</p>
+<aside>בבגרות מבקשים לכתוב כותרת של מחלקה מופשטת ולהסביר למה היא מופשטת.</aside>
+</section><section id="oc2-problem">
+<p class="eyebrow">⁧שיעור 2 · חימום⁩</p>
+<h2>⁧מה השטח של צורה?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> class Shape</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;public virtual double Area()</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return ???;</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">7 </span> }</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧לכל צורה יש שטח. מה הפעולה באב צריכה להחזיר?⁩</p>
+<p class="answer fragment">⁧אין תשובה נכונה. כל צורה מחשבת אחרת, ואין עצם שהוא רק צורה.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: כשאין תשובה באב, מסמנים את הפעולה כמופשטת, ומשאירים אותה לבנים.</aside>
+</section><section id="oc2-abstract">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 1⁩</p>
+<h2>⁧המילה abstract בשני מקומות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧על המחלקה⁩</h3><p>⁧אי אפשר ליצור ממנה עצם, אבל אפשר להצהיר על משתנה מהטיפוס שלה.⁩</p></div>
+<div class="card"><h3>⁧על הפעולה⁩</h3><p>⁧יש כותרת ואין גוף. נקודה ופסיק במקום הסוגריים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> <span class="cm">abstract class Shape</span></p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;private string name;</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;public Shape(string name) { ... }</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;public abstract double Area();</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;public string Describe()</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;{ return name + " " + Area(); }</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 1 השורה עם new Shape נתנה שגיאה CS0144.</aside>
+</section><section id="oc2-must">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 2⁩</p>
+<h2>⁧הבן חייב לדרוס⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card warn"><h3>⁧בלי דריסה⁩</h3><p>⁧מחלקה שיורשת ולא כותבת את השטח לא עוברת הידור.⁩</p></div>
+<div class="card ok"><h3>⁧עם דריסה⁩</h3><p>⁧כותבים override, בדיוק כמו בפעולה וירטואלית.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> class Circle : Shape { }</p>
+<p><span class="ln">2 </span> <span class="cm">// error CS0534</span></p>
+<p><span class="ln">3 </span> </p>
+<p><span class="ln">4 </span> class Rect : Shape</p>
+<p><span class="ln">5 </span> {</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;...</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;public override double Area()</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;{ return w * h; }</p>
+<p><span class="ln">9 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בן שגם הוא מופשט פטור מהדריסה, והבא אחריו חייב.</aside>
+</section><section id="oc2-array">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 4⁩</p>
+<h2>⁧מערך של צורות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧הדגמה 3⁩</h3><p>⁧בכל תא השטח נבחר לפי העצם. הסכום הוא עשרים וחמש.⁩</p></div>
+<div class="card"><h3>⁧הדגמה 4⁩</h3><p>⁧פעולה רגילה של האב קוראת לפעולה המופשטת, והקריאה הולכת לעצם.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Shape[] arr = { new Rect(2, 5),</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;new Triangle(4, 3),</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;new Square(3) };</p>
+<p><span class="ln">4 </span> // 10 + 6 + 9 = 25</p>
+<p><span class="ln">5 </span> </p>
+<p><span class="ln">6 </span> r.Bigger(t)   // True</p>
+<p><span class="ln">7 </span> t.Bigger(r)   // False</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 5 הריבוע קיבל את השטח מהמלבן, כי הוא יורש ממנו.</aside>
+</section><section id="oc2-summary">
+<p class="eyebrow">⁧שיעור 2 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧וירטואלית או מופשטת?⁩</h2>
+<div class="sgrid" style="grid-template-columns:1.4fr 1.4fr 1.2fr;">
+<div class="sg head"><p>abstract</p></div><div class="sg head"><p>virtual</p></div><div class="sg head"><p></p></div>
+<div class="sg"><p>⁧לא⁩</p></div><div class="sg"><p>⁧כן⁩</p></div><div class="sg"><p>⁧יש גוף באב⁩</p></div>
+<div class="sg"><p>⁧כן⁩</p></div><div class="sg"><p>⁧לא⁩</p></div><div class="sg"><p>⁧הבן חייב לדרוס⁩</p></div>
+<div class="sg"><p>⁧לא⁩</p></div><div class="sg"><p>⁧כן⁩</p></div><div class="sg"><p>⁧עצם של האב⁩</p></div>
+</div>
+<aside>מופשטת כשאין תשובה הגיונית אחת באב.</aside>
+</section><section id="oc2-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 2⁩</p>
+<h2>⁧אופניים דרך משתנה של רכב⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // Info: plate + Wheels() + Cost(1)</p>
+<p><span class="ln">2 </span> // Bike: 2 wheels, 30 a day</p>
+<p><span class="ln">3 </span> Vehicle v = new Bike("B7");</p>
+<p><span class="ln">4 </span> Console.WriteLine(v.Info() + " "</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;+ v.Cost(4));</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה יודפס?⁩</p>
+<p class="answer out fragment">B7 2 30 120</p>
+<p class="lead">⁧2. למה הפעולה של האב מחזירה את הגלגלים של האופניים?⁩</p>
+<p class="answer fragment">⁧הפעולה המופשטת תמיד דרוסה, ולכן הקריאה הולכת לעצם.⁩</p>
+</div>
+</div>
+<aside>המחלקות הן אלה מדף העבודה.</aside>
+</section><section id="oc3-open" class="dark">
+<p class="eyebrow">⁧OOP ג' · שיעור 3⁩</p>
+<h1>⁧ממשקים⁩</h1>
+<p class="lead">⁧חוזה של פעולות: מה העצם יודע לעשות, בלי לומר איך.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים ממשק, מחלקה שמממשת אותו, ומערך מהטיפוס שלו.⁩</p>
+<aside>בבגרות ממשק מופיע לעתים קרובות בשאלה על מחלקה ובשאלות הסקה.</aside>
+</section><section id="oc3-problem">
+<p class="eyebrow">⁧שיעור 3 · חימום⁩</p>
+<h2>⁧עובד וחשבונית במערך אחד⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> class Worker  { ... int Pay() ... }</p>
+<p><span class="ln">2 </span> class Invoice { ... int Pay() ... }</p>
+<p><span class="ln">3 </span> </p>
+<p><span class="ln">4 </span> <span class="cm">??? [] bills = { new Worker(...),</span></p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;new Invoice(...) };</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧לשתיהן יש פעולה שמחזירה כמה לשלם. מאיזה טיפוס יהיה המערך?⁩</p>
+<p class="answer fragment">⁧אב משותף לא מתאים, כי עובד הוא לא סוג של חשבונית. צריך משהו שאומר רק שאפשר לשלם.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: כשמחלקות שונות לגמרי חולקות יכולת אחת, כותבים ממשק.</aside>
+</section><section id="oc3-interface">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 2⁩</p>
+<h2>⁧ממשק ומחלקה שמממשת אותו⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧בממשק⁩</h3><p>⁧רק כותרות של פעולות, בלי תכונות ובלי גוף. אין ממנו עצמים.⁩</p></div>
+<div class="card warn"><h3>⁧במחלקה⁩</h3><p>⁧חייבים לכתוב כל פעולה, עם public ובלי override בכותרת.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> interface IPayable</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;int Pay();</span></p>
+<p><span class="ln">4 </span> }</p>
+<p><span class="ln">5 </span> </p>
+<p><span class="ln">6 </span> class Invoice : IPayable</p>
+<p><span class="ln">7 </span> {</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;...</p>
+<p><span class="ln">9 </span> <span class="cm">&#160;&#160;&#160;&#160;public int Pay() { return amount; }</span></p>
+<p><span class="ln">10 </span> }</p>
+</div>
+</div>
+</div>
+<aside>מחלקה שלא כותבת את Pay נותנת שגיאה CS0535.</aside>
+</section><section id="oc3-array">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 3⁩</p>
+<h2>⁧מערך מהטיפוס של הממשק⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧בכל תא נמצא עצם אחר, ובכל סיבוב רצה הפעולה של העצם שבתא.⁩</p>
+<p class="answer out fragment">1120</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> IPayable[] bills = {</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;new Worker("Dana", 10, 50),</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;new Invoice(7, 320),</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;new Worker("Avi", 5, 60) };</p>
+<p><span class="ln">5 </span> int total = 0;</p>
+<p><span class="ln">6 </span> for (int i = 0; i &lt; bills.Length; i++)</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;total = total + bills[i].Pay();</p>
+<p><span class="ln">8 </span> Console.WriteLine(total);</p>
+</div>
+</div>
+</div>
+<aside>חמש מאות ועוד שלוש מאות עשרים ועוד שלוש מאות.</aside>
+</section><section id="oc3-two">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 5⁩</p>
+<h2>⁧שני ממשקים, ובדיקה עם is⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧כמה ממשקים⁩</h3><p>⁧מחלקה יורשת מאב אחד בלבד, אבל מממשת כמה ממשקים שרוצים. האב כתוב ראשון.⁩</p></div>
+<div class="card"><h3>⁧המשתנה קובע⁩</h3><p>⁧דרך משתנה של ממשק אחד אי אפשר לקרוא לפעולה של הממשק השני.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> class Worker : IPayable, IPrintable</p>
+<p><span class="ln">2 </span> class Duck : Animal, ISwimmer, IFlyer</p>
+<p><span class="ln">3 </span> </p>
+<p><span class="ln">4 </span> if (bills[i] is IPrintable)</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;Console.WriteLine(</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;((IPrintable)bills[i]).Label());</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 4 הקריאה pr.Pay נתנה שגיאה CS1061.</aside>
+</section><section id="oc3-summary">
+<p class="eyebrow">⁧שיעור 3 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧ממשק או מחלקה מופשטת?⁩</h2>
+<div class="sgrid" style="grid-template-columns:1.3fr 1.3fr 1.4fr;">
+<div class="sg head"><p>⁧ממשק⁩</p></div><div class="sg head"><p>⁧מחלקה מופשטת⁩</p></div><div class="sg head"><p></p></div>
+<div class="sg"><p>⁧אין⁩</p></div><div class="sg"><p>⁧יש⁩</p></div><div class="sg"><p>⁧תכונות ובנאי⁩</p></div>
+<div class="sg"><p>⁧אין⁩</p></div><div class="sg"><p>⁧יש⁩</p></div><div class="sg"><p>⁧פעולות עם גוף⁩</p></div>
+<div class="sg"><p>⁧כמה שרוצים⁩</p></div><div class="sg"><p>⁧אחת⁩</p></div><div class="sg"><p>⁧כמה לכל מחלקה⁩</p></div>
+<div class="sg"><p>public</p></div><div class="sg"><p>override</p></div><div class="sg"><p>⁧המילה בפעולה של המחלקה⁩</p></div>
+</div>
+<aside>ממשק כשרק רוצים להבטיח יכולת, ומחלקה מופשטת כשיש גם נתונים וקוד משותפים.</aside>
+</section><section id="oc3-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 3⁩</p>
+<h2>⁧ברווז דרך משתנה של שחיין⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // Duck: swims 3, flies 20</p>
+<p><span class="ln">2 </span> ISwimmer s = new Duck("Don");</p>
+<p><span class="ln">3 </span> Console.WriteLine(s.SwimSpeed());</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה יודפס?⁩</p>
+<p class="answer out fragment">3</p>
+<p class="lead">⁧2. אפשר לקרוא דרך המשתנה הזה לפעולת התעופה?⁩</p>
+<p class="answer fragment">⁧לא. למשתנה יש רק את הפעולות של השחיין, אף שלעצם יש את שתיהן.⁩</p>
+</div>
+</div>
+<aside>המחלקות הן אלה מדף העבודה.</aside>
+</section><section id="oc4-open" class="dark">
+<p class="eyebrow">⁧OOP ג' · שיעור 4⁩</p>
+<h1>⁧בנאים מתרשים עצמים⁩</h1>
+<p class="lead">⁧מתרגמים תיבות וחצים לקוד, וקוד לתיבות וחצים.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים את הקוד שבונה תרשים נתון, וסופרים כמה עצמים יש בזיכרון.⁩</p>
+<aside>זו שאלה קבועה בבגרות, לרוב כסעיף ראשון בשאלה על מחלקות.</aside>
+</section><section id="oc4-problem">
+<p class="eyebrow">⁧שיעור 4 · חימום⁩</p>
+<h2>⁧כמה מאמנים יש כאן?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Coach c = new Coach("Ron", 5);</p>
+<p><span class="ln">2 </span> Team a = new Team("Lions", c, 3);</p>
+<p><span class="ln">3 </span> Team b = new Team("Bears", c, 3);</p>
+<p><span class="ln">4 </span> c.SetYears(6);</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧לשתי הקבוצות יש מאמן. כמה עצמים של מאמן נוצרו, ומה הוותק של המאמן של הקבוצה השנייה?⁩</p>
+<p class="answer fragment">⁧מאמן אחד, כי המילה new מופיעה פעם אחת. הוותק של שתי הקבוצות הוא שש.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: התרשים מראה מה באמת יש בזיכרון, והיום לומדים לקרוא ולכתוב אותו.</aside>
+</section><section id="oc4-order">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 2⁩</p>
+<h2>⁧מהפנים החוצה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧קודם התיבה הפנימית⁩</h3><p>⁧הבנאי של הקבוצה מקבל מאמן, ולכן המאמן נבנה לפני הקבוצה.⁩</p></div>
+<div class="card"><h3>⁧בלי משתנה⁩</h3><p>⁧אם אין לתיבה שם בתרשים, אפשר ליצור אותה בתוך הקריאה לבנאי.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // t : Team  name = "Lions"</p>
+<p><span class="ln">2 </span> //   coach --&gt; c : Coach  Ron, 5</p>
+<p><span class="ln">3 </span> Coach c = new Coach("Ron", 5);</p>
+<p><span class="ln">4 </span> Team t = new Team("Lions", c, 3);</p>
+<p><span class="ln">5 </span> </p>
+<p><span class="ln">6 </span> Team u = new Team("Tigers",</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;new Coach("Gil", 2), 2);</p>
+</div>
+</div>
+</div>
+<aside>המערך של השחקנים נוצר בתוך הבנאי, ולכן אין לו שורה משלו.</aside>
+</section><section id="oc4-shared">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 3⁩</p>
+<h2>⁧שני חצים לאותה תיבה⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧תיבה שיש אליה שני חצים נבנית פעם אחת ונשמרת במשתנה. שינוי דרך חץ אחד נראה מכל החצים.⁩</p>
+<p class="answer out fragment">6 6</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> a : Team --coach--+</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;v</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;c : Coach</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Ron, years = 6</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;^</p>
+<p><span class="ln">6 </span> b : Team --coach--+</p>
+</div>
+</div>
+</div>
+<aside>אם הייתה new נוספת, היו שתי תיבות ושני מאמנים נפרדים.</aside>
+</section><section id="oc4-same">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 5⁩</p>
+<h2>⁧מערך בתוך עצם, ואותו עצם⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧הדגמה 4⁩</h3><p>⁧כל הוספה ממלאת את התא הפנוי הבא. התאים שלא מולאו נשארים ריקים.⁩</p></div>
+<div class="card warn"><h3>⁧הדגמה 5⁩</h3><p>⁧סימן השוויון הכפול בודק אם זו אותה תיבה, ולא אם הערכים שווים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> players --&gt; [ o , o , null ]  count = 2</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|   |</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Avi  Dan</p>
+<p><span class="ln">4 </span> </p>
+<p><span class="ln">5 </span> Coach c  = new Coach("Ron", 5);</p>
+<p><span class="ln">6 </span> Coach c2 = new Coach("Ron", 5);</p>
+<p><span class="ln">7 </span> c == c2             // False</p>
+<p><span class="ln">8 </span> t.GetCoach() == c   // True</p>
+</div>
+</div>
+</div>
+<aside>השמה של משתנה עצם מעתיקה את החץ, לא את העצם.</aside>
+</section><section id="oc4-summary">
+<p class="eyebrow">⁧שיעור 4 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧סדר העבודה מול תרשים⁩</h2>
+<div class="lessons" style="grid-template-columns:1fr;">
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">1</p><p class="side">⁧סופרים תיבות מכל מחלקה: זה מספר הפעמים שהמילה new מופיעה.⁩</p></div>
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">2</p><p class="side">⁧בונים קודם תיבות שאין מהן חצים.⁩</p></div>
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">3</p><p class="side">⁧תיבה עם כמה חצים אליה שומרים במשתנה.⁩</p></div>
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">4</p><p class="side">⁧מערך שהבנאי יוצר לא כותבים שוב, אלא ממלאים בפעולה של המחלקה.⁩</p></div>
+</div>
+<aside>בציור: תכונה רגילה כתובה בתוך התיבה, ותכונה שהיא עצם היא חץ.</aside>
+</section><section id="oc4-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 4⁩</p>
+<h2>⁧סופר אחד ושני ספרים⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Author t = new Author("Tom", 1980);</p>
+<p><span class="ln">2 </span> Book o1 = new Book("One", t);</p>
+<p><span class="ln">3 </span> Book o2 = new Book("Two", t);</p>
+<p><span class="ln">4 </span> t.SetName("Tim");</p>
+<p><span class="ln">5 </span> Console.WriteLine(o1.GetAuthor().GetName()</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;+ " " + o2.GetAuthor().GetName());</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה יודפס?⁩</p>
+<p class="answer out fragment">Tim Tim</p>
+<p class="lead">⁧2. כמה עצמים של סופר יש בזיכרון?⁩</p>
+<p class="answer fragment">⁧אחד. שני הספרים מצביעים עליו.⁩</p>
+</div>
+</div>
+<aside>המחלקות הן אלה מדף העבודה.</aside>
+</section><section id="oc5-open" class="dark">
+<p class="eyebrow">⁧OOP ג' · שיעור 5⁩</p>
+<h1>⁧שאלות הסקה⁩</h1>
+<p class="lead">⁧עובר הידור, נופל בריצה, או מדפיס? שני כללים פותרים כמעט כל שורה.⁩</p>
+<p class="goal">⁧בסוף השיעור: עונים על טבלת שורות עם שגיאת הידור, שגיאת ריצה או פלט, ומנמקים.⁩</p>
+<aside>שאלה כזאת מופיעה כמעט בכל בגרות, לרוב עם היררכיה של שלוש מחלקות.</aside>
+</section><section id="oc5-problem">
+<p class="eyebrow">⁧שיעור 5 · חימום⁩</p>
+<h2>⁧שלוש שורות, שלוש תשובות שונות⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> A a = new C();</p>
+<p><span class="ln">2 </span> Console.WriteLine(a.F());   // ?</p>
+<p><span class="ln">3 </span> Console.WriteLine(a.K());   // ?</p>
+<p><span class="ln">4 </span> C c = (C)new B();           // ?</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧כל אחת מהשורות נגמרת אחרת. נסו לנחש לפני שמריצים.⁩</p>
+<p class="answer fragment">⁧השורה הראשונה מדפיסה, השנייה לא עוברת הידור, והשלישית נופלת בזמן ריצה.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: המהדר רואה רק את המשתנה, והריצה רואה את העצם.</aside>
+</section><section id="oc5-rules">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 2⁩</p>
+<h2>⁧שני הכללים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧המשתנה קובע מה מותר⁩</h3><p>⁧המהדר בודק את הטיפוס של המשתנה. פעולה שאין לו היא שגיאת הידור.⁩</p></div>
+<div class="card ok"><h3>⁧העצם קובע מה רץ⁩</h3><p>⁧בזמן ריצה, פעולה וירטואלית רצה בגרסה של העצם, גם מתוך פעולה של האב.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> A a = new C();</p>
+<p><span class="ln">2 </span> a.F()          // C.F</p>
+<p><span class="ln">3 </span> a.G()          // A.G C.F</p>
+<p><span class="ln">4 </span> a.K()          // error CS1061</p>
+<p><span class="ln">5 </span> ((B)a).K()     // B.K</p>
+</div>
+</div>
+</div>
+<aside>הפעולה G כתובה רק באב, אבל היא קוראת לגרסה של העצם.</aside>
+</section><section id="oc5-cast">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 3⁩</p>
+<h2>⁧המרה שעוברת הידור ונופלת בריצה⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧המרה למטה עוברת הידור אם הטיפוסים קשורים בירושה. בריצה היא מצליחה רק אם העצם באמת מהטיפוס הזה, או מבן שלו.⁩</p>
+<p class="answer fragment">⁧לכן בודקים קודם עם is.⁩</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> A a2 = new B();</p>
+<p><span class="ln">2 </span> <span class="cm">// C c = (C)a2;  // InvalidCastException</span></p>
+<p><span class="ln">3 </span> (a2 is C)      // False</p>
+<p><span class="ln">4 </span> (a2 is B)      // True</p>
+<p><span class="ln">5 </span> </p>
+<p><span class="ln">6 </span> <span class="cm">C x = new B();  // error CS0266</span></p>
+</div>
+</div>
+</div>
+<aside>עצם של האב לא נכנס למשתנה של הבן גם בלי המרה: זו כבר שגיאת הידור.</aside>
+</section><section id="oc5-chain">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 5⁩</p>
+<h2>⁧שרשרת עם base, וממשק בהיררכיה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧הדגמה 4⁩</h3><p>⁧הקריאה ל־base רצה בגרסה של האב הישיר, ולכן התוצאה שתיים משני המשתנים.⁩</p></div>
+<div class="card"><h3>⁧הדגמה 5⁩</h3><p>⁧רק אחד מהעצמים מממש את הממשק. דרך המרה לממשק קוראים לפעולה שלו.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // in C: H() { return base.H() + 1; }</p>
+<p><span class="ln">2 </span> C c = new C(); A a = c;</p>
+<p><span class="ln">3 </span> c.H() + " " + a.H()   // 2 2</p>
+<p><span class="ln">4 </span> </p>
+<p><span class="ln">5 </span> A[] arr = { new B(), new C(), new D() };</p>
+<p><span class="ln">6 </span> ((IX)arr[2]).X()      // D.X</p>
+</div>
+</div>
+</div>
+<aside>הכלל זהה לממשקים: המשתנה קובע מה מותר, והעצם קובע מה רץ.</aside>
+</section><section id="oc5-summary">
+<p class="eyebrow">⁧שיעור 5 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧שלוש שאלות לכל שורה⁩</h2>
+<div class="lessons" style="grid-template-columns:1fr;">
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">1</p><p class="side">⁧הידור: יש לטיפוס של המשתנה את הפעולה? ההשמה היא מבן לאב, או עם המרה מפורשת?⁩</p></div>
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">2</p><p class="side">⁧ריצה: אם יש המרה, העצם באמת מהטיפוס הזה או מבן שלו?⁩</p></div>
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">3</p><p class="side">⁧פלט: איזו גרסה רצה לפי העצם, ולאילו פעולות היא קוראת בדרך?⁩</p></div>
+</div>
+<aside>ליד כל שורה כותבים אחת משלוש תשובות, וכשיש שגיאה מנמקים במשפט.</aside>
+</section><section id="oc5-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 5⁩</p>
+<h2>⁧מנהל בכיר דרך משתנה של עובד⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // Emp: Bonus = salary / 10</p>
+<p><span class="ln">2 </span> // Mgr: Bonus = salary / 5,  Team() = 4</p>
+<p><span class="ln">3 </span> // Dir: Bonus = base.Bonus() + 100</p>
+<p><span class="ln">4 </span> // Info() = "Emp " + Bonus()</p>
+<p><span class="ln">5 </span> Emp e = new Dir(2000);</p>
+<p><span class="ln">6 </span> Console.WriteLine(e.Info());</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה יודפס?⁩</p>
+<p class="answer out fragment">Emp 500</p>
+<p class="lead">⁧2. אפשר לקרוא לפעולה שמחזירה את גודל הצוות דרך המשתנה הזה?⁩</p>
+<p class="answer fragment">⁧לא ישירות, כי לעובד אין אותה. עם המרה למנהל זה עובר ומחזיר ארבע.⁩</p>
+</div>
+</div>
+<aside>המחלקות הן אלה מדף העבודה.</aside>
+</section></div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

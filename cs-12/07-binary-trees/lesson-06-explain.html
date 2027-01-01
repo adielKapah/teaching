@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עצים בינאריים, שיעור 6 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/07-binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="lesson-06-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="עצים-בינאריים-שיעור-6-הסבר">עצים בינאריים, שיעור 6 – הסבר</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>עד עכשיו מידע זרם רק למעלה, מהבנים אל השורש, בערך המוחזר. היום מידע
+זורם גם למטה, בפרמטר: הרמה, העומק או המסלול עד עכשיו.</p>
+<h2 id="הדפסת-רמה">הדפסת רמה</h2>
+<p>השורש ברמה 0, הבנים שלו ברמה 1, וכן הלאה. כדי להדפיס את רמה k, מבקשים
+מכל בן את רמה k פחות 1. כש־k מגיע ל־0, הצומת הנוכחי נמצא ברמה
+המבוקשת.</p>
+<pre class="csharp"><code>1  static void PrintLevel(BinNode&lt;int&gt; t, int k)
+2  {
+3      if (t == null)
+4          return;
+5      if (k == 0)
+6      {
+7          Console.Write(t.GetValue() + &quot; &quot;);
+8          return;
+9      }
+10     PrintLevel(t.GetLeft(), k - 1);
+11     PrintLevel(t.GetRight(), k - 1);
+12 }</code></pre>
+<p>ברמה 2 של t1 נמצאים 4, 7 ו־6.</p>
+<h2 id="עומק-שיורד-בפרמטר">עומק שיורד בפרמטר</h2>
+<p>אפשר גם להעביר למטה את העומק עצמו, ולהתחיל מ־0. בכל קריאה לבן מעבירים
+את העומק ועוד 1.</p>
+<pre class="csharp"><code>1  static int SumDepths(BinNode&lt;int&gt; t, int depth)
+2  {
+3      if (t == null)
+4          return 0;
+5      return depth + SumDepths(t.GetLeft(), depth + 1) + SumDepths(t.GetRight(), depth + 1);
+6  }</code></pre>
+<p>הקריאה הראשונה היא SumDepths(t1, 0), והתשובה 11.</p>
+<h2 id="מסלול-שיורד-בפרמטר">מסלול שיורד בפרמטר</h2>
+<p>מחרוזת שמתארכת בכל צעד למטה שומרת את המסלול מהשורש. בכל עלה מדפיסים
+אותה. ב־t1 יש שלושה מסלולים: 5 9 4, 5 9 7 1 ו־5 2 6.</p>
+<h2 id="שימו-לב">שימו לב</h2>
+<ul>
+<li><p><strong>שתי דרכים:</strong> אפשר להוריד את k עד 0, או להעלות את
+העומק מ־0. בשתיהן הפרמטר משתנה בקריאה לבן, ולא במשתנה של הצומת.</p></li>
+<li><p><strong>טעות נפוצה:</strong> לשלוח לבן את אותו k. אז k אף פעם לא
+מגיע ל־0, ושום דבר לא מודפס.</p></li>
+<li><p><strong>סיבוכיות:</strong> קריאה אחת לכל צומת, ולכן
+O(n).</p></li>
+</ul>
+
+</main></body></html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שיעור 7 – בניית שרשרת חדשה</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style>
+:root{--dark:#14213D;--light:#F7F5EF;--ink:#1C2430;--soft:#4A5568;--acc:#B4521A;--acc2:#1F6F7F;--ans:#E9F2F1;--code:#1E2433;--codeink:#E8EDF5;--exit:#F2C14E;}
+body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;background:var(--light);direction:rtl;text-align:right;display:flex;flex-direction:column;gap:28px;font-family:'Rubik',Arial,sans-serif;}
+section.dark{background:var(--dark);color:#F2F4F8;}
+section.ans{background:var(--ans);}
+section.exit{background:var(--exit);}
+section.cover{background:var(--dark);color:#F2F4F8;justify-content:center;}
+h1{font-size:96px;font-weight:700;line-height:1.1;}
+h2{font-size:56px;font-weight:700;line-height:1.15;color:var(--dark);}
+section.dark h2,section.cover h2{color:#F2F4F8;}
+h3{font-size:36px;font-weight:600;line-height:1.2;color:var(--dark);}
+p{font-size:36px;line-height:1.45;}
+.eyebrow{font-size:26px;font-weight:600;color:var(--acc);letter-spacing:1px;}
+section.ans .eyebrow{color:var(--acc2);}
+section.dark .eyebrow,section.cover .eyebrow{color:#F2C14E;}
+section.exit .eyebrow{color:#5A3A00;}
+.sub{font-size:36px;color:#BFD8D5;}
+.big{font-size:46px;font-weight:600;line-height:1.3;}
+.muted{color:var(--soft);font-size:30px;}
+.ic{color:#1F5F99;}
+section.dark .ic,section.cover .ic{color:#9CC9FF;}
+ul.bl{font-size:36px;line-height:1.5;padding-right:44px;}
+ul.bl li{margin-bottom:12px;}
+.code{direction:ltr;text-align:left;background:var(--code);border-radius:14px;padding:24px 32px;align-self:flex-start;}
+.code p{white-space:nowrap;font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.5;color:var(--codeink);direction:ltr;text-align:left;}
+.code.sm p{font-size:24px;line-height:1.4;}
+.code.xs p{line-height:1.3;}
+.code .cm{color:#8FA3BF;}
+.codelbl{font-size:26px;font-weight:600;color:var(--soft);}
+.out{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:6px 18px;color:var(--ink);}
+.rowline{display:flex;flex-direction:row;align-items:center;gap:20px;}
+.cols{display:flex;flex-direction:row;gap:56px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.colnar{display:flex;flex-direction:column;gap:20px;}
+.card{background:#FFFFFF;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc2);}
+section.ans .card{background:#FBFDFD;}
+.chain{direction:ltr;display:flex;flex-direction:row;align-items:flex-start;gap:14px;align-self:flex-start;}
+.ncol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.hv{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;font-weight:700;color:var(--acc2);padding:14px 4px;}
+.node{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;font-weight:700;background:#FFFFFF;border:3px solid var(--dark);border-radius:12px;padding:10px 26px;color:var(--ink);text-align:center;}
+.node.lost{border:3px dashed #A0AEC0;color:#8A94A6;background:#EEF0F3;}
+.node.hl{background:#FDE7C8;}
+.arr{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;color:var(--dark);padding:12px 0;}
+.nul{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;color:var(--soft);padding:14px 0;}
+.plab{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;font-weight:700;color:var(--acc);text-align:center;}
+.trow{display:flex;flex-direction:row;gap:0;border-bottom:2px solid #D5DCE3;align-items:stretch;}
+.trow.th{border-bottom:3px solid var(--dark);}
+.tc{padding:10px 16px;font-size:30px;line-height:1.35;}
+.trow.th .tc{font-weight:700;color:var(--dark);}
+.tc.l{direction:ltr;text-align:left;font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tbl{display:flex;flex-direction:column;align-self:stretch;}
+.pill{font-size:28px;font-weight:600;background:var(--dark);color:#F2F4F8;border-radius:40px;padding:6px 22px;align-self:flex-start;}
+.rule{font-size:44px;font-weight:700;color:var(--dark);background:#FFFFFF;border-right:12px solid var(--acc);padding:24px 32px;border-radius:8px;}
+</style></head>
+<body>
+<div id="vbar"><a href="../../cs-12/06-linked-list/index.html">→ חזרה</a><span class="t">שיעור 7 – בניית שרשרת חדשה</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s001" class="cover">
+<p class="eyebrow">שרשרת חוליות · י"ב</p>
+<h1>שיעור 7 – בניית שרשרת חדשה</h1>
+<p class="sub">חוליית דמה ו-tail: סדר נכון, בלי מקרה מיוחד, ב-O(n)</p>
+</section>
+<section id="s002" class="dark">
+<p class="eyebrow">שיעור 7</p>
+<h2>מה נלמד היום</h2>
+<ul class="bl"><li>לבנות שרשרת <b>חדשה</b> בסדר המקורי, בלי לשנות את המקורית</li><li>מצביע <span class="ic">&#8206;tail&#8206;</span> לסוף: הוספה בסוף ב-O(1)</li><li>חוליית דמה: אין מקרה מיוחד לחוליה הראשונה</li><li>תמיד <span class="ic">&#8206;new&#160;Node&#8206;</span>, אף פעם לא החוליה המקורית</li></ul>
+</section>
+<section id="s003">
+<p class="eyebrow">חזרה · כרטיס היציאה משיעור 6</p>
+<h2>מה הודפס?</h2>
+<div class="code "><p>Node&lt;int&gt; chain = new Node&lt;int&gt;(5, new Node&lt;int&gt;(8, new Node&lt;int&gt;(5)));<br>RemoveAll(chain, 5);<br>Console.WriteLine(chain);</p></div><p>מי כתב <span class="ic">&#8206;8,&#8206;</span>? ומי כתב <span class="ic">&#8206;5,8,&#8206;</span>?</p>
+</section>
+<section id="s004" class="ans">
+<p class="eyebrow">תשובה · חזרה · כרטיס היציאה</p>
+<h2>מה הודפס, ולמה?</h2>
+<div class="rowline"><p>פלט:</p><p class="out">5,8,</p></div><p>הלולאה הראשונה הזיזה רק את <span class="ic">&#8206;first&#8206;</span> המקומי, ולכן ה-5 שבראש לא נמחקה עבור <span class="ic">&#8206;chain&#8206;</span>. הלולאה השנייה כן מחקה את ה-5 האחרונה.</p><p class="rule">פעולה שעלולה לשנות את הראש מחזירה אותו: <span class="ic">&#8206;chain&#160;=&#160;RemoveAll(chain,&#160;5);&#8206;</span></p>
+</section>
+<section id="s005">
+<p class="eyebrow">הבעיה של היום</p>
+<h2>שרשרת חדשה של הזוגיים</h2>
+<div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">4</p></div><p class="arr">→</p><div class="ncol"><p class="node">7</p></div><p class="arr">→</p><div class="ncol"><p class="node">2</p></div><p class="arr">→</p><div class="ncol"><p class="node">6</p></div><p class="arr">→</p><p class="nul">null</p></div><p>כתבו פעולה שמחזירה שרשרת <b>חדשה</b> עם הערכים הזוגיים, בסדר המקורי, בלי לשנות את המקורית.</p><p>רצוי: <span class="ic">&#8206;4,2,6,&#8206;</span></p>
+</section>
+<section id="s006">
+<p class="eyebrow">עם מה שכבר יודעים</p>
+<h2>ננסה עם AddFirst</h2>
+<div class="code sm"><p>public static Node&lt;int&gt; EvensReversed(Node&lt;int&gt; first)<br>{<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; result = null;<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; p = first;<br>&#160;&#160;&#160;&#160;while (p != null)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (p.GetValue() % 2 == 0)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;result = AddFirst(result, p.GetValue());<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return result;<br>}</p></div><p>מה יודפס עבור השרשרת מהשקף הקודם?</p>
+</section>
+<section id="s007" class="ans">
+<p class="eyebrow">תשובה · AddFirst</p>
+<h2>הערכים נכונים, הסדר הפוך</h2>
+<div class="rowline"><p>פלט:</p><p class="out">6,2,4,</p></div><p>כל ערך נכנס <b>לפני</b> הקודם.</p><p>ועם <span class="ic">&#8206;AddLast&#8206;</span>? הסדר נכון, אבל כל הוספה עוברת עד הסוף: n הוספות × O(n) = O(n²).</p><p class="rule">המטרה: סדר נכון ב-O(n).</p>
+</section>
+<section id="s008">
+<p class="eyebrow">מצביע לסוף</p>
+<h2>הרעיון: tail</h2>
+<div class="chain"><p class="hv">result</p><p class="arr">→</p><div class="ncol"><p class="node">4</p></div><p class="arr">→</p><div class="ncol"><p class="node">2</p><p class="plab">↑ tail</p></div><p class="arr">→</p><p class="nul">null</p></div><p>משתנה <span class="ic">&#8206;tail&#8206;</span> מצביע תמיד על החוליה <b>האחרונה</b> בשרשרת החדשה.</p><p>הוספה בסוף: מחברים אחרי <span class="ic">&#8206;tail&#8206;</span>, ו-<span class="ic">&#8206;tail&#8206;</span> מתקדם. בלי לולאה, O(1).</p>
+</section>
+<section id="s009">
+<p class="eyebrow">בלי דמה</p>
+<h2>מה עושים עם החוליה הראשונה?</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>Node&lt;int&gt; nn = new Node&lt;int&gt;(p.GetValue());<br>if (result == null)<br>{<br>&#160;&#160;&#160;&#160;result = nn;<br>&#160;&#160;&#160;&#160;tail = nn;<br>}<br>else<br>{<br>&#160;&#160;&#160;&#160;tail.SetNext(nn);<br>&#160;&#160;&#160;&#160;tail = nn;<br>}</p></div></div><div class="col"><p>זה גוף ה-<span class="ic">&#8206;if&#8206;</span> כשהערך זוגי.</p><p>בהתחלה <span class="ic">&#8206;result&#8206;</span> ו-<span class="ic">&#8206;tail&#8206;</span> הם <span class="ic">&#8206;null&#8206;</span>.</p><p><b>למה צריך את ה-<span class="ic">&#8206;if&#8206;</span> הפנימי?</b></p><p><b>מה מוחזר כשאין זוגיים?</b></p></div></div>
+</section>
+<section id="s010" class="ans">
+<p class="eyebrow">תשובה · בלי דמה</p>
+<h2>החוליה הראשונה היא מקרה מיוחד</h2>
+<p>כשהשרשרת החדשה ריקה, <span class="ic">&#8206;tail&#8206;</span> הוא <span class="ic">&#8206;null&#8206;</span>, ואי אפשר לקרוא ל-<span class="ic">&#8206;SetNext&#8206;</span> עליו.</p><p>בדיוק כמו הראש במחיקה: לחוליה הראשונה אין חוליה לפניה.</p><p>אין זוגיים: מוחזר <span class="ic">&#8206;null&#8206;</span>, כי <span class="ic">&#8206;result&#8206;</span> לא השתנה.</p><p class="rule">אפשר להיפטר מהמקרה המיוחד?</p>
+</section>
+<section id="s011">
+<p class="eyebrow">חוליית הדמה</p>
+<h2>חוליה "מזויפת" בהתחלה</h2>
+<div class="chain"><p class="hv">dummy</p><p class="arr">→</p><div class="ncol"><p class="node hl">0</p><p class="plab">↑ tail</p></div><p class="arr">→</p><p class="nul">null</p></div><p>הערך שלה לא חשוב. כך תמיד יש חוליה שאפשר לחבר אחריה, ואין מקרה מיוחד.</p><p>בסוף מחזירים את מה <b>שאחרי</b> הדמה: <span class="ic">&#8206;dummy.GetNext()&#8206;</span></p>
+</section>
+<section id="s012">
+<p class="eyebrow">חוליית הדמה</p>
+<h2>Evens</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>public static Node&lt;int&gt; Evens(Node&lt;int&gt; first)<br>{<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; tail = dummy;<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; p = first;<br>&#160;&#160;&#160;&#160;while (p != null)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (p.GetValue() % 2 == 0)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tail.SetNext(new Node&lt;int&gt;(p.GetValue()));<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tail = tail.GetNext();<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return dummy.GetNext();<br>}</p></div></div><div class="col"><p>יוצרים דמה, ו-<span class="ic">&#8206;tail&#8206;</span> מתחיל בה.</p><p>ערך זוגי: חוליה <b>חדשה</b> מתחברת אחרי <span class="ic">&#8206;tail&#8206;</span>, ו-<span class="ic">&#8206;tail&#8206;</span> מתקדם אליה.</p><p>מחזירים <span class="ic">&#8206;dummy.GetNext()&#8206;</span>.</p></div></div>
+</section>
+<section id="s013">
+<p class="eyebrow">מעקב</p>
+<h2>עקבו בטבלה</h2>
+<div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">4</p></div><p class="arr">→</p><div class="ncol"><p class="node">7</p></div><p class="arr">→</p><div class="ncol"><p class="node">2</p></div><p class="arr">→</p><div class="ncol"><p class="node">6</p></div><p class="arr">→</p><p class="nul">null</p></div><div class="tbl"><div class="trow th"><p class="tc" style="width:150px"><span class="ic">&#8206;p&#8206;</span></p><p class="tc" style="width:150px">זוגי?</p><p class="tc" style="width:724px">מה קורה</p><p class="tc" style="width:200px"><span class="ic">&#8206;tail&#8206;</span> על</p><p class="tc" style="width:300px">אחרי הדמה</p></div><div class="trow"><p class="tc" style="width:150px">4</p><p class="tc" style="width:150px"></p><p class="tc" style="width:724px"></p><p class="tc" style="width:200px"></p><p class="tc l" style="width:300px"></p></div><div class="trow"><p class="tc" style="width:150px">7</p><p class="tc" style="width:150px"></p><p class="tc" style="width:724px"></p><p class="tc" style="width:200px"></p><p class="tc l" style="width:300px"></p></div><div class="trow"><p class="tc" style="width:150px">2</p><p class="tc" style="width:150px"></p><p class="tc" style="width:724px"></p><p class="tc" style="width:200px"></p><p class="tc l" style="width:300px"></p></div><div class="trow"><p class="tc" style="width:150px">6</p><p class="tc" style="width:150px"></p><p class="tc" style="width:724px"></p><p class="tc" style="width:200px"></p><p class="tc l" style="width:300px"></p></div><div class="trow"><p class="tc" style="width:150px"><span class="ic">&#8206;null&#8206;</span></p><p class="tc" style="width:150px"></p><p class="tc" style="width:724px"></p><p class="tc" style="width:200px"></p><p class="tc l" style="width:300px"></p></div></div>
+</section>
+<section id="s014" class="ans">
+<p class="eyebrow">תשובה · מעקב</p>
+<h2>Evens על 4, 7, 2, 6</h2>
+<div class="tbl"><div class="trow th"><p class="tc" style="width:150px"><span class="ic">&#8206;p&#8206;</span></p><p class="tc" style="width:150px">זוגי?</p><p class="tc" style="width:724px">מה קורה</p><p class="tc" style="width:200px"><span class="ic">&#8206;tail&#8206;</span> על</p><p class="tc" style="width:300px">אחרי הדמה</p></div><div class="trow"><p class="tc" style="width:150px">4</p><p class="tc" style="width:150px">כן</p><p class="tc" style="width:724px">חוליה חדשה 4 מתחברת לדמה</p><p class="tc" style="width:200px">4</p><p class="tc l" style="width:300px">4</p></div><div class="trow"><p class="tc" style="width:150px">7</p><p class="tc" style="width:150px">לא</p><p class="tc" style="width:724px">–</p><p class="tc" style="width:200px">4</p><p class="tc l" style="width:300px">4</p></div><div class="trow"><p class="tc" style="width:150px">2</p><p class="tc" style="width:150px">כן</p><p class="tc" style="width:724px">חוליה חדשה 2 מתחברת ל-4</p><p class="tc" style="width:200px">2</p><p class="tc l" style="width:300px">4,2</p></div><div class="trow"><p class="tc" style="width:150px">6</p><p class="tc" style="width:150px">כן</p><p class="tc" style="width:724px">חוליה חדשה 6 מתחברת ל-2</p><p class="tc" style="width:200px">6</p><p class="tc l" style="width:300px">4,2,6</p></div><div class="trow"><p class="tc" style="width:150px"><span class="ic">&#8206;null&#8206;</span></p><p class="tc" style="width:150px">–</p><p class="tc" style="width:724px">הלולאה נעצרת, מחזירים <span class="ic">&#8206;dummy.GetNext()&#8206;</span></p><p class="tc" style="width:200px">6</p><p class="tc l" style="width:300px">4,2,6</p></div></div><p>והשרשרת המקורית? לא השתנתה: <span class="ic">&#8206;4,7,2,6,&#8206;</span></p>
+</section>
+<section id="s015">
+<p class="eyebrow">שלוש שאלות</p>
+<h2>חשבו</h2>
+<ul class="bl"><li>מה מוחזר כשאין אף זוגי?</li><li>מה יקרה אם נחזיר <span class="ic">&#8206;dummy&#8206;</span> ולא <span class="ic">&#8206;dummy.GetNext()&#8206;</span>?</li><li>האם הערך 0 בדמה משנה משהו?</li></ul>
+</section>
+<section id="s016" class="ans">
+<p class="eyebrow">תשובה · שלוש שאלות</p>
+<h2>תשובות</h2>
+<ul class="bl"><li><span class="ic">&#8206;dummy.GetNext()&#8206;</span> הוא <span class="ic">&#8206;null&#8206;</span>: שרשרת ריקה. לא צריך בדיקה נפרדת.</li><li>מודפס <span class="ic">&#8206;0,4,2,6,&#8206;</span>: הדמה נכנסת לתוצאה.</li><li>לא, כי הוא לא מוחזר. אבל אסור להשוות אליו כאילו הוא ערך אמיתי (שאלה 1 בדף).</li></ul>
+</section>
+<section id="s017" class="dark">
+<p class="eyebrow">התבנית</p>
+<h2>ארבע שורות לזכור</h2>
+<ul class="bl"><li>יוצרים דמה: <span class="ic">&#8206;Node&lt;int&gt;&#160;dummy&#160;=&#160;new&#160;Node&lt;int&gt;(0);&#8206;</span></li><li><span class="ic">&#8206;tail&#8206;</span> מתחיל בדמה</li><li>מחברים חוליה <b>חדשה</b> אחרי <span class="ic">&#8206;tail&#8206;</span> ומקדמים את <span class="ic">&#8206;tail&#8206;</span></li><li>מחזירים <span class="ic">&#8206;dummy.GetNext()&#8206;</span></li></ul><p>סיבוכיות: מעבר אחד, O(1) בכל סיבוב. בסך הכול O(n).</p>
+</section>
+<section id="s018">
+<p class="eyebrow">וריאציה · העתקה</p>
+<h2>Copy: אותה תבנית בלי תנאי</h2>
+<div class="code "><p>Node&lt;int&gt; chain = new Node&lt;int&gt;(3, new Node&lt;int&gt;(8, new Node&lt;int&gt;(5)));<br>Node&lt;int&gt; copy = Copy(chain);<br>Console.WriteLine(chain == copy);</p></div><p>מה יודפס? ומה יקרה ל-<span class="ic">&#8206;chain&#8206;</span> אם נשנה את <span class="ic">&#8206;copy&#8206;</span>?</p>
+</section>
+<section id="s019" class="ans">
+<p class="eyebrow">תשובה · העתקה</p>
+<h2>חוליות אחרות, אותם ערכים</h2>
+<div class="rowline"><p>פלט:</p><p class="out">False</p></div><p><span class="ic">&#8206;chain&#8206;</span> ו-<span class="ic">&#8206;copy&#8206;</span> מצביעים על חוליות שונות. שינוי ב-<span class="ic">&#8206;copy&#8206;</span> לא משנה את <span class="ic">&#8206;chain&#8206;</span>.</p><p class="muted">זו שאלה 2 בדף העבודה.</p>
+</section>
+<section id="s020">
+<p class="eyebrow">וריאציה · טיפוס אחר</p>
+<h2>מ-Node<Student> ל-Node<string></h2>
+<div class="code "><p>Node&lt;string&gt; dummy = new Node&lt;string&gt;("");<br>Node&lt;string&gt; tail = dummy;<br>Node&lt;Student&gt; p = first;</p></div><p>הטיפוס של <span class="ic">&#8206;dummy&#8206;</span> ושל <span class="ic">&#8206;tail&#8206;</span> הוא הטיפוס של השרשרת <b>החדשה</b>. רק <span class="ic">&#8206;p&#8206;</span> עובר על המקורית.</p><p class="muted">זו שאלה 4 בדף העבודה.</p>
+</section>
+<section id="s021">
+<p class="eyebrow">המלכודת</p>
+<h2>ומה אם נחבר את p עצמה?</h2>
+<div class="code "><p>if (p.GetValue() % 2 == 0)<br>{<br>&#160;&#160;&#160;&#160;tail.SetNext(p);<br>&#160;&#160;&#160;&#160;tail = p;<br>}</p></div><div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">4</p></div><p class="arr">→</p><div class="ncol"><p class="node">7</p></div><p class="arr">→</p><div class="ncol"><p class="node">2</p></div><p class="arr">→</p><div class="ncol"><p class="node">5</p></div><p class="arr">→</p><p class="nul">null</p></div><p>מה מוחזר? ומה קורה לשרשרת המקורית?</p>
+</section>
+<section id="s022" class="ans">
+<p class="eyebrow">תשובה · המלכודת</p>
+<h2>גם התוצאה וגם המקורית שגויות</h2>
+<div class="rowline"><p>מוחזר:</p><p class="out">4,2,5,</p></div><p>והמקורית אחרי הזימון:</p><div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">4</p></div><p class="arr">→</p><div class="ncol"><p class="node">2</p></div><p class="arr">→</p><div class="ncol"><p class="node">5</p></div><p class="arr">→</p><p class="nul">null</p></div><p>5 בתוצאה: החוליה 2 המקורית עדיין מצביעה עליה. 7 נעלמה: החוליה 4 המקורית שימשה כ-<span class="ic">&#8206;tail&#8206;</span>.</p><p class="rule">בבניית שרשרת חדשה תמיד <span class="ic">&#8206;new&#160;Node&#8206;</span>.</p>
+</section>
+<section id="s023">
+<p class="eyebrow">מתי לא צריך דמה</p>
+<h2>ספרות של מספר</h2>
+<p>עבור 4071 רוצים <span class="ic">&#8206;4,0,7,1,&#8206;</span>.</p><p><span class="ic">&#8206;%&#160;10&#8206;</span> נותן את הספרות מימין לשמאל: 1, 7, 0, 4.</p><p><b>מאיזה צד כדאי להוסיף?</b></p><p class="muted">זו שאלה 5 בדף העבודה.</p>
+</section>
+<section id="s024" class="ans">
+<p class="eyebrow">תשובה · ספרות</p>
+<h2>הוספה בראש נותנת את הסדר הנכון</h2>
+<p>כל ספרה נכנסת לפני הקודמת, ולכן מתקבל בדיוק <span class="ic">&#8206;4,0,7,1,&#8206;</span>.</p><p class="rule">בוחרים את צד ההוספה לפי הסדר שבו הערכים מגיעים.</p>
+</section>
+<section id="s025" class="exit">
+<p class="eyebrow">כרטיס יציאה</p>
+<h2>מה יודפס?</h2>
+<div class="code "><p>Node&lt;int&gt; chain = new Node&lt;int&gt;(1, new Node&lt;int&gt;(2, new Node&lt;int&gt;(3)));<br>Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);<br>Node&lt;int&gt; tail = dummy;<br>Node&lt;int&gt; p = chain;<br>while (p != null)<br>{<br>&#160;&#160;&#160;&#160;tail.SetNext(new Node&lt;int&gt;(p.GetValue() * 10));<br>&#160;&#160;&#160;&#160;p = p.GetNext();<br>}<br>Console.WriteLine(dummy.GetNext());</p></div>
+</section>
+<section id="s026" class="ans">
+<p class="eyebrow">תשובה · כרטיס היציאה</p>
+<h2>tail לא מתקדם</h2>
+<div class="rowline"><p>פלט:</p><p class="out">30,</p></div><p>כל חוליה חדשה מתחברת לדמה ומחליפה את הקודמת. נשארת רק האחרונה.</p><p class="muted">מי שכתב <span class="ic">&#8206;10,20,30,&#8206;</span> לא שם לב לשורה החסרה: <span class="ic">&#8206;tail&#160;=&#160;tail.GetNext();&#8206;</span></p>
+</section>
+<section id="s027" class="dark">
+<p class="eyebrow">שיעורי בית</p>
+<h2>לבית</h2>
+<ul class="bl"><li>שאלות 5–6 מדף העבודה, אם לא הספקתם</li><li>כתבו <span class="ic">&#8206;Node&lt;int&gt;&#160;Fib(int&#160;n)&#8206;</span> שבונה את n מספרי פיבונאצ'י הראשונים (n ≥ 2)</li></ul><p>עבור n=6: <span class="ic">&#8206;1,1,2,3,5,8,&#8206;</span></p><p>רמז: הערך הבא תלוי בשתי החוליות האחרונות.</p>
+</section>
+<section id="s028" class="cover">
+<p class="eyebrow">דף העבודה</p>
+<h1>תרגול</h1>
+<p class="sub">רמה א' · רמה ב' · רמה ג' בנוסח בגרות</p>
+</section>
+<section id="s029">
+<p class="eyebrow">דף העבודה · שאלה 1 · רמה א'</p>
+<h2>שאלה 1 – Mystery</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p>public static Node&lt;int&gt; Mystery(Node&lt;int&gt; first)<br>{<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; tail = dummy;<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; p = first;<br>&#160;&#160;&#160;&#160;while (p != null)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (tail == dummy || p.GetValue() &gt; tail.GetValue())<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tail.SetNext(new Node&lt;int&gt;(p.GetValue()));<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tail = tail.GetNext();<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return dummy.GetNext();<br>}</p></div></div><div class="col"><p>עבור:</p><div class="code sm"><p>first → 3 → 8 → 5 → 9 → 9 → 2 → null</p></div><p>א. עקבו בטבלה: לכל <span class="ic">&#8206;p&#8206;</span>, האם נוספה חוליה, על מה <span class="ic">&#8206;tail&#8206;</span> ומה אחרי הדמה. מה מוחזר?</p><p>ב. מה הפעולה עושה באופן כללי?</p></div></div>
+</section>
+<section id="s030" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 1</p>
+<h2>א–ב</h2>
+<div class="tbl"><div class="trow th"><p class="tc" style="width:150px"><span class="ic">&#8206;p&#8206;</span></p><p class="tc" style="width:500px">נוספה?</p><p class="tc" style="width:250px"><span class="ic">&#8206;tail&#8206;</span> על</p><p class="tc" style="width:300px">אחרי הדמה</p></div><div class="trow"><p class="tc" style="width:150px">3</p><p class="tc" style="width:500px">כן, <span class="ic">&#8206;tail&#8206;</span> עדיין הדמה</p><p class="tc" style="width:250px">3</p><p class="tc l" style="width:300px">3</p></div><div class="trow"><p class="tc" style="width:150px">8</p><p class="tc" style="width:500px">כן, 8 > 3</p><p class="tc" style="width:250px">8</p><p class="tc l" style="width:300px">3,8</p></div><div class="trow"><p class="tc" style="width:150px">5</p><p class="tc" style="width:500px">לא</p><p class="tc" style="width:250px">8</p><p class="tc l" style="width:300px">3,8</p></div><div class="trow"><p class="tc" style="width:150px">9</p><p class="tc" style="width:500px">כן, 9 > 8</p><p class="tc" style="width:250px">9</p><p class="tc l" style="width:300px">3,8,9</p></div><div class="trow"><p class="tc" style="width:150px">9</p><p class="tc" style="width:500px">לא, 9 לא גדול מ-9</p><p class="tc" style="width:250px">9</p><p class="tc l" style="width:300px">3,8,9</p></div><div class="trow"><p class="tc" style="width:150px">2</p><p class="tc" style="width:500px">לא</p><p class="tc" style="width:250px">9</p><p class="tc l" style="width:300px">3,8,9</p></div></div><div class="rowline"><p>מוחזר:</p><p class="out">3,8,9,</p></div><p>ב. מחזירה שרשרת חדשה של הערכים שגדולים מכל מה שלפניהם (שיאים), בסדר המקורי.</p>
+</section>
+<section id="s031">
+<p class="eyebrow">דף העבודה · שאלה 1 · רמה א'</p>
+<h2>שאלה 1 – ג, ד</h2>
+<p>ג. תלמיד מחק מהתנאי את <span class="ic">&#8206;tail&#160;==&#160;dummy&#160;||&#8206;</span>. תנו שרשרת שעבורה התוצאה תשתנה, והסבירו.</p><p>ד. מהי סיבוכיות זמן הריצה? נמקו.</p>
+</section>
+<section id="s032" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 1</p>
+<h2>ג, ד</h2>
+<p>ג. שרשרת שהערך הראשון בה ≤ 0, למשל:</p><div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">-3</p></div><p class="arr">→</p><div class="ncol"><p class="node">-1</p></div><p class="arr">→</p><div class="ncol"><p class="node">-5</p></div><p class="arr">→</p><p class="nul">null</p></div><p>עם הבדיקה: <span class="ic">&#8206;-3,-1,&#8206;</span>. בלי הבדיקה: שרשרת ריקה, כי הערך הראשון מושווה ל-0 של הדמה.</p><p>ד. O(n): מעבר אחד, O(1) בכל סיבוב.</p>
+</section>
+<section id="s033">
+<p class="eyebrow">דף העבודה · שאלה 2 · רמה א'</p>
+<h2>שאלה 2 – Copy</h2>
+<p>א. כתבו <span class="ic">&#8206;Node&lt;int&gt;&#160;Copy(Node&lt;int&gt;&#160;first)&#8206;</span>: שרשרת חדשה עם אותם ערכים באותו סדר.</p><p>ב. מה ידפיס?</p><div class="code sm"><p>Node&lt;int&gt; chain = new Node&lt;int&gt;(3, new Node&lt;int&gt;(8, new Node&lt;int&gt;(5)));<br>Node&lt;int&gt; copy = Copy(chain);<br>copy.SetValue(100);<br>Console.WriteLine(chain == copy);<br>Console.WriteLine(chain);<br>Console.WriteLine(copy);</p></div><p>ג. סיבוכיות?</p>
+</section>
+<section id="s034" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 2</p>
+<h2>Copy</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>public static Node&lt;int&gt; Copy(Node&lt;int&gt; first)<br>{<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; tail = dummy;<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; p = first;<br>&#160;&#160;&#160;&#160;while (p != null)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tail.SetNext(new Node&lt;int&gt;(p.GetValue()));<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tail = tail.GetNext();<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return dummy.GetNext();<br>}</p></div></div><div class="col"><p>ב. פלט:</p><div class="code sm"><p>False<br>3,8,5,<br>100,8,5,</p></div><p>השינוי רק בהעתק.</p><p>ג. O(n). עם <span class="ic">&#8206;AddLast&#8206;</span> בכל סיבוב היה O(n²).</p></div></div>
+</section>
+<section id="s035">
+<p class="eyebrow">דף העבודה · שאלה 3 · רמה א'</p>
+<h2>שאלה 3 – Range</h2>
+<p>כתבו <span class="ic">&#8206;Node&lt;int&gt;&#160;Range(int&#160;a,&#160;int&#160;b)&#8206;</span>: המספרים מ-a עד b, כולל, בסדר עולה. אם <span class="ic">&#8206;a&#160;&gt;&#160;b&#8206;</span>, שרשרת ריקה.</p><div class="tbl"><div class="trow th"><p class="tc" style="width:150px"><span class="ic">&#8206;a&#8206;</span></p><p class="tc" style="width:150px"><span class="ic">&#8206;b&#8206;</span></p><p class="tc" style="width:400px">פלט</p></div><div class="trow"><p class="tc" style="width:150px">3</p><p class="tc" style="width:150px">7</p><p class="tc l" style="width:400px">3,4,5,6,7,</p></div><div class="trow"><p class="tc" style="width:150px">5</p><p class="tc" style="width:150px">5</p><p class="tc l" style="width:400px">5,</p></div><div class="trow"><p class="tc" style="width:150px">7</p><p class="tc" style="width:150px">3</p><p class="tc l" style="width:400px">(ריקה)</p></div></div><p>ב. סיבוכיות כתלות ב-a וב-b?</p>
+</section>
+<section id="s036" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 3</p>
+<h2>Range</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>public static Node&lt;int&gt; Range(int a, int b)<br>{<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; tail = dummy;<br>&#160;&#160;&#160;&#160;for (int i = a; i &lt;= b; i++)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tail.SetNext(new Node&lt;int&gt;(i));<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tail = tail.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return dummy.GetNext();<br>}</p></div></div><div class="col"><p>הערכים מגיעים מלולאת <span class="ic">&#8206;for&#8206;</span>, התבנית זהה.</p><p>כש-<span class="ic">&#8206;a&#160;&gt;&#160;b&#8206;</span> הלולאה לא רצה, ומוחזר <span class="ic">&#8206;null&#8206;</span>.</p><p>ב. <span class="ic">&#8206;O(b&#160;−&#160;a&#160;+&#160;1)&#8206;</span>: פעם אחת לכל מספר בטווח.</p></div></div>
+</section>
+<section id="s037">
+<p class="eyebrow">דף העבודה · שאלה 4 · רמה ב'</p>
+<h2>שאלה 4 – HighNames</h2>
+<p>כתבו <span class="ic">&#8206;Node&lt;string&gt;&#160;HighNames(Node&lt;Student&gt;&#160;first)&#8206;</span>: שרשרת <b>חדשה</b> של שמות התלמידים עם ציון 80 ומעלה, בסדר המקורי.</p><div class="code sm"><p>first → Dana(85) → Avi(70) → Ron(80) → Maya(92) → null</p></div><div class="rowline"><p>יודפס:</p><p class="out">Dana,Ron,Maya,</p></div><p>ב. מה הטיפוס של הדמה ושל <span class="ic">&#8206;tail&#8206;</span>? למה? &#160; ג. סיבוכיות?</p>
+</section>
+<section id="s038" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 4</p>
+<h2>HighNames</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p>public static Node&lt;string&gt; HighNames(Node&lt;Student&gt; first)<br>{<br>&#160;&#160;&#160;&#160;Node&lt;string&gt; dummy = new Node&lt;string&gt;("");<br>&#160;&#160;&#160;&#160;Node&lt;string&gt; tail = dummy;<br>&#160;&#160;&#160;&#160;Node&lt;Student&gt; p = first;<br>&#160;&#160;&#160;&#160;while (p != null)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (p.GetValue().GetGrade() &gt;= 80)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tail.SetNext(new Node&lt;string&gt;(p.GetValue().GetName()));<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tail = tail.GetNext();<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return dummy.GetNext();<br>}</p></div></div><div class="col"><p>ב. <span class="ic">&#8206;Node&lt;string&gt;&#8206;</span>, כמו השרשרת שמוחזרת. רק <span class="ic">&#8206;p&#8206;</span> הוא <span class="ic">&#8206;Node&lt;Student&gt;&#8206;</span>.</p><p>ג. O(n).</p></div></div>
+</section>
+<section id="s039">
+<p class="eyebrow">דף העבודה · שאלה 5 · רמה ב'</p>
+<h2>שאלה 5 – Digits</h2>
+<p>כתבו <span class="ic">&#8206;Node&lt;int&gt;&#160;Digits(int&#160;num)&#8206;</span> (num ≥ 0): שרשרת הספרות לפי הסדר שבו הן כתובות.</p><div class="tbl"><div class="trow th"><p class="tc" style="width:200px"><span class="ic">&#8206;num&#8206;</span></p><p class="tc" style="width:400px">פלט</p></div><div class="trow"><p class="tc" style="width:200px">4071</p><p class="tc l" style="width:400px">4,0,7,1,</p></div><div class="trow"><p class="tc" style="width:200px">7</p><p class="tc l" style="width:400px">7,</p></div><div class="trow"><p class="tc" style="width:200px">0</p><p class="tc l" style="width:400px">0,</p></div></div><p>ב. האם צריך דמה ו-<span class="ic">&#8206;tail&#8206;</span>? &#160; ג. סיבוכיות כתלות במספר הספרות d?</p>
+</section>
+<section id="s040" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 5</p>
+<h2>Digits</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>public static Node&lt;int&gt; Digits(int num)<br>{<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; first = new Node&lt;int&gt;(num % 10);<br>&#160;&#160;&#160;&#160;num = num / 10;<br>&#160;&#160;&#160;&#160;while (num &gt; 0)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;first = new Node&lt;int&gt;(num % 10, first);<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;num = num / 10;<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return first;<br>}</p></div></div><div class="col"><p>החוליה הראשונה לפני הלולאה, כדי ש-0 יחזיר <span class="ic">&#8206;0,&#8206;</span>.</p><p>ב. לא. הספרות מגיעות מימין לשמאל, ולכן מוסיפים בראש.</p><p>ג. O(d).</p></div></div>
+</section>
+<section id="s041">
+<p class="eyebrow">דף העבודה · שאלה 6 · רמה ב'</p>
+<h2>שאלה 6 – מצאו את הבאג</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p>public static Node&lt;int&gt; EvensBug(Node&lt;int&gt; first)<br>{<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; tail = dummy;<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; p = first;<br>&#160;&#160;&#160;&#160;while (p != null)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (p.GetValue() % 2 == 0)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tail.SetNext(p);<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tail = p;<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return dummy.GetNext();<br>}</p></div></div><div class="col"><p>עבור:</p><div class="code sm"><p>first → 4 → 7 → 2 → 5 → null</p></div><p>א. מה מוחזר? מה ידפיס <span class="ic">&#8206;Console.WriteLine(first)&#8206;</span> אחרי הזימון?</p><p>ב. הסבירו את שתי הבעיות.</p><p>ג. תקנו בשינוי קטן ככל האפשר.</p></div></div>
+</section>
+<section id="s042" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 6</p>
+<h2>שתי בעיות, סיבה אחת</h2>
+<div class="rowline"><p>מוחזר:</p><p class="out">4,2,5,</p><p>וגם <span class="ic">&#8206;first&#8206;</span>:</p><p class="out">4,2,5,</p></div><ul class="bl"><li><b>התוצאה שגויה:</b> 2 המקורית עדיין מצביעה על 5.</li><li><b>המקורית השתנתה:</b> 4 המקורית שימשה כ-<span class="ic">&#8206;tail&#8206;</span> ודילגה על 7.</li></ul><p>ג. התיקון:</p><div class="code sm"><p>tail.SetNext(new Node&lt;int&gt;(p.GetValue()));<br>tail = tail.GetNext();</p></div>
+</section>
+<section id="s043">
+<p class="eyebrow">דף העבודה · שאלה 7 · רמה ג'</p>
+<h2>שאלה 7 – א, ב</h2>
+<p>אין להשתמש במערך. אין לשנות את השרשרת שהפעולות מקבלות.</p><p><b>א.</b> <span class="ic">&#8206;bool&#160;Contains(Node&lt;int&gt;&#160;first,&#160;int&#160;x)&#8206;</span>: האם x מופיע בשרשרת (ריקה: <span class="ic">&#8206;false&#8206;</span>).</p><p><b>ב.</b> <span class="ic">&#8206;Node&lt;int&gt;&#160;Unique(Node&lt;int&gt;&#160;first)&#8206;</span>: שרשרת <b>חדשה</b> שבה כל ערך מופיע פעם אחת, לפי סדר ההופעה הראשונה. חובה להשתמש בסעיף א'.</p><div class="code sm"><p>first → 5 → 3 → 5 → 8 → 3 → 5 → null</p></div><div class="rowline"><p>יודפס:</p><p class="out">5,3,8,</p></div>
+</section>
+<section id="s044" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 7</p>
+<h2>א, ב</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p>public static bool Contains(Node&lt;int&gt; first, int x)<br>{<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; p = first;<br>&#160;&#160;&#160;&#160;while (p != null)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (p.GetValue() == x)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return true;<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return false;<br>}</p></div></div><div class="colnar"><div class="code sm xs"><p>public static Node&lt;int&gt; Unique(Node&lt;int&gt; first)<br>{<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; tail = dummy;<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; p = first;<br>&#160;&#160;&#160;&#160;while (p != null)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (!Contains(dummy.GetNext(), p.GetValue()))<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tail.SetNext(new Node&lt;int&gt;(p.GetValue()));<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tail = tail.GetNext();<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return dummy.GetNext();<br>}</p></div></div></div>
+<aside>מעבירים ל-Contains את dummy.GetNext() ולא את dummy, כדי ש-0 של הדמה לא ייחשב. מחוון 8 נק': Contains על השרשרת החדשה 2, דמה ו-tail בסדר המקורי 2, חוליות חדשות בלי לשנות את המקורית 2, החזרת dummy.GetNext() ושרשרת ריקה 2.</aside>
+</section>
+<section id="s045">
+<p class="eyebrow">דף העבודה · שאלה 7 · רמה ג'</p>
+<h2>שאלה 7 – ג, ד</h2>
+<p><b>ג.</b> מהי סיבוכיות זמן הריצה של <span class="ic">&#8206;Contains&#8206;</span> ושל <span class="ic">&#8206;Unique&#8206;</span>? נמקו.</p><p><b>ד.</b> הציגו שרשרת עם 6 חוליות ש-<span class="ic">&#8206;Unique&#8206;</span> תחזיר עבורה חוליה אחת, ושרשרת עם 6 חוליות שעבורה תחזיר 6 חוליות. באיזו מהן יהיו פחות צעדים? נמקו.</p>
+</section>
+<section id="s046" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 7</p>
+<h2>ג, ד</h2>
+<p>ג. <span class="ic">&#8206;Contains&#8206;</span>: O(n). <span class="ic">&#8206;Unique&#8206;</span>: n סיבובים × <span class="ic">&#8206;Contains&#8206;</span> על שרשרת שגדלה עד n: O(n²).</p><p>ד. חוליה אחת: כל הערכים שווים.</p><div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">7</p></div><p class="arr">→</p><div class="ncol"><p class="node">7</p></div><p class="arr">→</p><div class="ncol"><p class="node">7</p></div><p class="arr">→</p><div class="ncol"><p class="node">7</p></div><p class="arr">→</p><div class="ncol"><p class="node">7</p></div><p class="arr">→</p><div class="ncol"><p class="node">7</p></div><p class="arr">→</p><p class="nul">null</p></div><p>6 חוליות: כל הערכים שונים.</p><div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">1</p></div><p class="arr">→</p><div class="ncol"><p class="node">2</p></div><p class="arr">→</p><div class="ncol"><p class="node">3</p></div><p class="arr">→</p><div class="ncol"><p class="node">4</p></div><p class="arr">→</p><div class="ncol"><p class="node">5</p></div><p class="arr">→</p><div class="ncol"><p class="node">6</p></div><p class="arr">→</p><p class="nul">null</p></div><p>פחות צעדים בשרשרת השווים: <span class="ic">&#8206;Contains&#8206;</span> מוצאת את הערך מיד, O(n) בסך הכול.</p>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

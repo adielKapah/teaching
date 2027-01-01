@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תקופת בגרויות – שיעור 3: מעבדת טעויות, פרק ראשון</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style>
+:root{--dark:#14213D;--light:#F7F5EF;--ink:#1C2430;--soft:#4A5568;--acc:#B4521A;--acc2:#1F6F7F;--ans:#E9F2F1;--code:#1E2433;--codeink:#E8EDF5;--exit:#F2C14E;}
+body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;background:var(--light);direction:rtl;text-align:right;display:flex;flex-direction:column;gap:28px;font-family:'Rubik',Arial,sans-serif;}
+section.dark{background:var(--dark);color:#F2F4F8;}
+section.ans{background:var(--ans);}
+section.exit{background:var(--exit);}
+section.cover{background:var(--dark);color:#F2F4F8;justify-content:center;}
+h1{font-size:96px;font-weight:700;line-height:1.1;}
+h2{font-size:56px;font-weight:700;line-height:1.15;color:var(--dark);}
+section.dark h2,section.cover h2{color:#F2F4F8;}
+h3{font-size:36px;font-weight:600;line-height:1.2;color:var(--dark);}
+p{font-size:36px;line-height:1.45;}
+.eyebrow{font-size:26px;font-weight:600;color:var(--acc);letter-spacing:1px;}
+section.ans .eyebrow{color:var(--acc2);}
+section.dark .eyebrow,section.cover .eyebrow{color:#F2C14E;}
+section.exit .eyebrow{color:#5A3A00;}
+.sub{font-size:36px;color:#BFD8D5;}
+.big{font-size:46px;font-weight:600;line-height:1.3;}
+.muted{color:var(--soft);font-size:30px;}
+.ic{color:#1F5F99;}
+section.dark .ic,section.cover .ic{color:#9CC9FF;}
+ul.bl{font-size:36px;line-height:1.5;padding-right:44px;}
+ul.bl li{margin-bottom:12px;}
+.code{direction:ltr;text-align:left;background:var(--code);border-radius:14px;padding:24px 32px;align-self:flex-start;}
+.code p{white-space:nowrap;font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.5;color:var(--codeink);direction:ltr;text-align:left;}
+.code.sm p{font-size:24px;line-height:1.4;}
+.code.xs p{line-height:1.3;}
+.code .cm{color:#8FA3BF;}
+.codelbl{font-size:26px;font-weight:600;color:var(--soft);}
+.out{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:6px 18px;color:var(--ink);}
+.rowline{display:flex;flex-direction:row;align-items:center;gap:20px;}
+.cols{display:flex;flex-direction:row;gap:56px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.colnar{display:flex;flex-direction:column;gap:20px;}
+.card{background:#FFFFFF;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc2);}
+section.ans .card{background:#FBFDFD;}
+.chain{direction:ltr;display:flex;flex-direction:row;align-items:flex-start;gap:14px;align-self:flex-start;}
+.ncol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.hv{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;font-weight:700;color:var(--acc2);padding:14px 4px;}
+.node{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;font-weight:700;background:#FFFFFF;border:3px solid var(--dark);border-radius:12px;padding:10px 26px;color:var(--ink);text-align:center;}
+.node.lost{border:3px dashed #A0AEC0;color:#8A94A6;background:#EEF0F3;}
+.node.hl{background:#FDE7C8;}
+.arr{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;color:var(--dark);padding:12px 0;}
+.nul{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;color:var(--soft);padding:14px 0;}
+.plab{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;font-weight:700;color:var(--acc);text-align:center;}
+.trow{display:flex;flex-direction:row;gap:0;border-bottom:2px solid #D5DCE3;align-items:stretch;}
+.trow.th{border-bottom:3px solid var(--dark);}
+.tc{padding:10px 16px;font-size:30px;line-height:1.35;}
+.trow.th .tc{font-weight:700;color:var(--dark);}
+.tc.l{direction:ltr;text-align:left;font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tbl{display:flex;flex-direction:column;align-self:stretch;}
+.pill{font-size:28px;font-weight:600;background:var(--dark);color:#F2F4F8;border-radius:40px;padding:6px 22px;align-self:flex-start;}
+.rule{font-size:44px;font-weight:700;color:var(--dark);background:#FFFFFF;border-right:12px solid var(--acc);padding:24px 32px;border-radius:8px;}
+.code.tiny p{font-size:20px;line-height:1.28;}
+.tc.c{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tree{direction:ltr;align-self:flex-start;}
+.trees{display:flex;flex-direction:row;gap:56px;align-items:flex-end;direction:rtl;align-self:flex-start;}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.tlab{font-family:'Rubik',Arial,sans-serif;font-size:28px;font-weight:600;color:var(--acc2);text-align:center;direction:rtl;}
+
+.small{font-size:30px;line-height:1.4;}
+.tc p{font-size:inherit;line-height:inherit;}
+.steps{display:flex;flex-direction:row;gap:28px;align-self:stretch;}
+.step{flex:1;background:#FFFFFF;border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--acc);}
+.step .num{font-family:'JetBrains Mono','Courier New',monospace;font-size:56px;font-weight:700;color:var(--acc);}
+.step p{font-size:32px;line-height:1.4;}
+.verdict{font-size:40px;font-weight:700;color:var(--acc2);}
+.code .ln{color:#6B7A90;}
+.objrow{display:flex;flex-direction:row;gap:28px;align-items:stretch;align-self:flex-start;}
+.obj{background:#FFFFFF;border:3px solid var(--dark);border-radius:14px;padding:18px 28px;display:flex;flex-direction:column;gap:6px;}
+.obj.cls{background:var(--dark);border-color:var(--dark);}
+.obj .on{font-size:28px;font-weight:600;color:var(--acc2);}
+.obj.cls .on{color:#F2C14E;}
+.obj .ov{font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;font-weight:700;color:var(--ink);direction:ltr;text-align:left;}
+.obj.cls .ov{color:#F2F4F8;}
+.ok{color:#1F6F4A;font-weight:700;}
+.bad{color:#A3361A;font-weight:700;}
+section.dark .card p{color:var(--ink);}
+section.dark .card .ic{color:#1F5F99;}
+.tc.n{text-align:center;direction:ltr;font-family:'JetBrains Mono','Courier New',monospace;}
+.tc.hc{text-align:center;}
+.outbox{direction:ltr;text-align:left;align-self:flex-start;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:14px 26px;display:flex;flex-direction:column;}
+.outbox p{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.4;color:var(--ink);white-space:nowrap;direction:ltr;text-align:left;}
+.dg{display:flex;flex-direction:row;gap:64px;align-items:flex-start;align-self:flex-start;}
+.dgc{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.tc.l p{direction:ltr;text-align:left;}
+.ic{direction:ltr;unicode-bidi:isolate;}
+.ltr{direction:ltr;unicode-bidi:isolate;}
+.timebar{display:flex;flex-direction:row;align-self:stretch;gap:0;border-radius:12px;overflow:hidden;}
+.tseg{display:flex;flex-direction:column;gap:6px;padding:22px 24px;color:#F2F4F8;}
+.tseg .tm{font-family:'JetBrains Mono','Courier New',monospace;font-size:44px;font-weight:700;}
+.tseg p{font-size:28px;line-height:1.3;}
+.chk{font-size:34px;line-height:1.45;}
+.slip{display:flex;flex-direction:column;align-self:stretch;}
+.code.pre p{white-space:pre;}
+.cols2{display:flex;flex-direction:row;gap:64px;align-items:flex-start;align-self:stretch;}
+.q{font-size:36px;font-weight:600;color:var(--acc);}
+.fixlbl{font-size:28px;font-weight:700;color:#1F6F4A;}
+</style></head>
+<body>
+<div id="vbar"><a href="../../cs-12/11-bagrut-period/index.html">→ חזרה</a><span class="t">תקופת בגרויות – שיעור 3: מעבדת טעויות, פרק ראשון</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s001" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">תקופת בגרויות · י"ב · שיעור 3</p>
+<h1>מעבדת טעויות – פרק ראשון</h1>
+<p class="sub">מה הפסדנו בחצי הבחינה, למה, ואיך לא להפסיד את זה בבגרות</p>
+<aside>מחזירים את המבחנים הבדוקים בתחילת השיעור, יחד עם דף העבודה. לפני השיעור: לבחור מהניקוד של הכיתה את שני הבאגים שהכי הרבה תלמידים עשו, ולהציג אותם ראשונים.</aside>
+</section>
+<section id="s002" class="" dir="rtl" lang="he">
+<p class="eyebrow">איך עובדת המעבדה</p>
+<h2>שלושה שלבים, בכל סעיף שהפסדתם בו</h2>
+<div class="steps"><div class="step"><p class="num">1</p><h3>משווים</h3><p>את ההערכה העצמית (V, ~, X) לניקוד שקיבלתם.</p></div><div class="step"><p class="num">2</p><h3>מסווגים</h3><p>כל נקודה שהלכה: איזה סוג טעות זה היה?</p></div><div class="step"><p class="num">3</p><h3>מתקנים</h3><p>פותרים שאלה מקבילה, בלי להציץ בפתרון של המבחן.</p></div></div>
+<p class="big">V בהערכה וניקוד נמוך? זו הטעות הכי חשובה: לא ראיתם אותה.</p>
+<aside>רמה א' בדף: 5 דקות לטבלת הניתוח העצמי. מי שסימן V וקיבל ניקוד נמוך – לשאול אותו מה בדק. בדרך כלל הוא בדק רק את הדוגמה מהשאלה.</aside>
+</section>
+<section id="s003" class="" dir="rtl" lang="he">
+<p class="eyebrow">סוגי טעויות</p>
+<h2>לכל נקודה שהלכה יש סיבה</h2>
+<div class="tbl"><div class="trow th"><div class="tc" style="flex:0.5;"><p>אות</p></div><div class="tc" style="flex:1.6;"><p>סוג</p></div><div class="tc" style="flex:4;"><p>דוגמה מהמבחן</p></div></div><div class="trow"><div class="tc" style="flex:0.5;"><p>ה</p></div><div class="tc" style="flex:1.6;"><p>הגבלה שלא נקראה</p></div><div class="tc" style="flex:4;"><p>מערך ב-Merge, אחרי "אין להשתמש בשום מבנה פרט לתור"</p></div></div><div class="trow"><div class="tc" style="flex:0.5;"><p>ק</p></div><div class="tc" style="flex:1.6;"><p>מקרה קצה</p></div><div class="tc" style="flex:4;"><p>מחיקת הראש ב-Take; בן יחיד ב-HasPath</p></div></div><div class="trow"><div class="tc" style="flex:0.5;"><p>ת</p></div><div class="tc" style="flex:1.6;"><p>תבנית לא מתאימה</p></div><div class="tc" style="flex:4;"><p>&& במקום || ב-HasPath: "לכל" במקום "קיים"</p></div></div><div class="trow"><div class="tc" style="flex:0.5;"><p>מ</p></div><div class="tc" style="flex:1.6;"><p>טעות מעקב</p></div><div class="tc" style="flex:4;"><p>Sod כסכום של כל תת-העץ, ולא של מסלול</p></div></div><div class="trow"><div class="tc" style="flex:0.5;"><p>ס</p></div><div class="tc" style="flex:1.6;"><p>סיבוכיות</p></div><div class="tc" style="flex:4;"><p>O(n) ל-Secret, בלי המחיר של Sod</p></div></div><div class="trow"><div class="tc" style="flex:0.5;"><p>ז</p></div><div class="tc" style="flex:1.6;"><p>זמן</p></div><div class="tc" style="flex:4;"><p>לא הגעתי לסעיף 2ה</p></div></div></div>
+<aside>לכתוב את האותיות על הלוח. כל תלמיד כותב בטבלה אות ליד כל סעיף שהפסיד בו. בסוף השיעור סופרים ידיים: איזו אות הכי נפוצה בכיתה. זה קובע את תחנות החיזוק בשיעורים 7–8.</aside>
+</section>
+<section id="s004" class="" dir="rtl" lang="he">
+<p class="eyebrow">באג 1 · מקרה קצה</p>
+<div class="cols2"><div class="colnar"><div class="code pre sm tiny"><p><span class="ln">1  </span>public int Take(string code, int qty)</p><p><span class="ln">2  </span>{</p><p><span class="ln">3  </span>    Node&lt;Item&gt; first = this.items;</p><p><span class="ln">4  </span>    Node&lt;Item&gt; prev = null;</p><p><span class="ln">5  </span>    Node&lt;Item&gt; p = first;</p><p><span class="ln">6  </span>    while (p != null &amp;&amp; p.GetValue().GetCode() != code)</p><p><span class="ln">7  </span>    {</p><p><span class="ln">8  </span>        prev = p;</p><p><span class="ln">9  </span>        p = p.GetNext();</p><p><span class="ln">10 </span>    }</p><p><span class="ln">11 </span>    if (p == null)</p><p><span class="ln">12 </span>        return 0;</p><p><span class="ln">13 </span>    Item it = p.GetValue();</p><p><span class="ln">14 </span>    int taken = Math.Min(qty, it.GetAmount());</p><p><span class="ln">15 </span>    it.SetAmount(it.GetAmount() - taken);</p><p><span class="ln">16 </span>    if (it.GetAmount() == 0)</p><p><span class="ln">17 </span>    {</p><p><span class="ln">18 </span>        if (prev == null)</p><p><span class="ln">19 </span>            first = p.GetNext();</p><p><span class="ln">20 </span>        else</p><p><span class="ln">21 </span>            prev.SetNext(p.GetNext());</p><p><span class="ln">22 </span>    }</p><p><span class="ln">23 </span>    return taken;</p><p><span class="ln">24 </span>}</p></div></div><div class="col"><h2>Take עובדת על B2. ועל A1?</h2><p class="out">⁦items → (A1,5) → (B2,3) → (C7,10) → null⁩</p><p class="q"><span class="ic">⁦Take("A1", 7)⁩</span>: מה מוחזר, ומה מצב המחסן אחרי הזימון?</p><p class="muted">שתי דקות בזוגות. כתבו את מספר השורה שבה הבאג.</p></div></div>
+<aside>לתת לזוגות לצייר את השרשרת. מי שאומר "מחזירה 5, זה נכון" – לשאול מה מצב המחסן. הבאג לא משפיע על ערך ההחזרה, ולכן הוא לא נראה בבדיקה של ההחזרה בלבד.</aside>
+</section>
+<section id="s005" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">באג 1 · תשובה</p>
+<h2>שורה 19 משנה משתנה מקומי</h2>
+<p class="codelbl">מה מתקבל: מוחזר 5, אבל A1 נשאר במחסן</p><p class="out">⁦items → (A1,0) → (B2,3) → (C7,10) → null⁩</p><p class="codelbl">מה צריך להתקבל</p><p class="out">⁦items → (B2,3) → (C7,10) → null⁩</p><div class="rule">ראש של שרשרת שהיא תכונה משנים דרך <span class="ic">⁦this.items⁩</span>, לא דרך משתנה מקומי.</div>
+<aside>התיקון: this.items = p.GetNext(); בשורה 19. למה מחיקה מהאמצע (שורה 21) כן עובדת? כי SetNext משנה חוליה שנמצאת בשרשרת. first הוא רק עותק של ההפניה.</aside>
+</section>
+<section id="s006" class="" dir="rtl" lang="he">
+<p class="eyebrow">באג 2 · תבנית</p>
+<h2>Process: Take כאן נכונה. מה לא נכון?</h2>
+<div class="code pre sm tiny"><p><span class="ln">1  </span>public Queue&lt;Order&gt; Process(Queue&lt;Order&gt; orders)</p><p><span class="ln">2  </span>{</p><p><span class="ln">3  </span>    Queue&lt;Order&gt; missing = new Queue&lt;Order&gt;();</p><p><span class="ln">4  </span>    while (!orders.IsEmpty())</p><p><span class="ln">5  </span>    {</p><p><span class="ln">6  </span>        Order o = orders.Remove();</p><p><span class="ln">7  </span>        if (this.Take(o.GetCode(), o.GetQty()) &lt; o.GetQty())</p><p><span class="ln">8  </span>            missing.Insert(new Order(o.GetCode(), o.GetQty() - this.Take(o.GetCode(), o.GetQty())));</p><p><span class="ln">9  </span>    }</p><p><span class="ln">10 </span>    return missing;</p><p><span class="ln">11 </span>}</p></div><div class="rowline"><p class="small">המחסן במצב ההתחלתי, והתור</p><p class="out">[(B2,2), (A1,7), (D4,1), (B2,4)]</p></div><p class="q">מה הפעולה מחזירה? מה היא הייתה צריכה להחזיר?</p>
+<aside>התשובה הנכונה מהמבחן: [(A1,2), (D4,1), (B2,3)]. לבקש מתלמיד לעקוב בקול על הלוח, הזמנה אחרי הזמנה, ולרשום כמה פעמים נקראה Take בכל סבב.</aside>
+</section>
+<section id="s007" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">באג 2 · תשובה</p>
+<h2>Take נקראת פעמיים, והשנייה מחזירה תמיד 0</h2>
+<div class="tbl"><div class="trow th"><div class="tc" style="flex:1;"><p>הזמנה</p></div><div class="tc" style="flex:1.4;"><p>Take בשורה 7</p></div><div class="tc" style="flex:1.2;"><p>Take בשורה 8</p></div><div class="tc" style="flex:1.2;"><p>נכנס לתור</p></div></div><div class="trow"><div class="tc l" style="flex:1;"><p>(B2,2)</p></div><div class="tc" style="flex:1.4;"><p>2</p></div><div class="tc" style="flex:1.2;"><p>לא נקראת</p></div><div class="tc l" style="flex:1.2;"><p>כלום</p></div></div><div class="trow"><div class="tc l" style="flex:1;"><p>(A1,7)</p></div><div class="tc" style="flex:1.4;"><p>5, A1 נמחק</p></div><div class="tc" style="flex:1.2;"><p>0</p></div><div class="tc l" style="flex:1.2;"><p>(A1,7)</p></div></div><div class="trow"><div class="tc l" style="flex:1;"><p>(D4,1)</p></div><div class="tc" style="flex:1.4;"><p>0</p></div><div class="tc" style="flex:1.2;"><p>0</p></div><div class="tc l" style="flex:1.2;"><p>(D4,1)</p></div></div><div class="trow"><div class="tc l" style="flex:1;"><p>(B2,4)</p></div><div class="tc" style="flex:1.4;"><p>1, B2 נמחק</p></div><div class="tc" style="flex:1.2;"><p>0</p></div><div class="tc l" style="flex:1.2;"><p>(B2,4)</p></div></div></div><p class="fixlbl">התיקון: קוראים פעם אחת ושומרים</p><div class="code pre sm"><p><span class="ln">1  </span>int got = this.Take(o.GetCode(), o.GetQty());</p><p><span class="ln">2  </span>if (got &lt; o.GetQty())</p><p><span class="ln">3  </span>    missing.Insert(new Order(o.GetCode(), o.GetQty() - got));</p></div>
+<aside>הכלל לכתוב על הלוח: פעולה שמשנה את המבנה – קוראים לה פעם אחת ושומרים את מה שהחזירה. אותו דבר עם Remove בתור: אף פעם לא q.Remove() פעמיים באותו תנאי.</aside>
+</section>
+<section id="s008" class="" dir="rtl" lang="he">
+<p class="eyebrow">באג 3 · מקרה קצה</p>
+<h2>HasPath קצרה מדי</h2>
+<div class="cols2"><div class="col"><div class="code pre sm"><p><span class="ln">1  </span>public static bool HasPath(BinNode&lt;int&gt; t, int k)</p><p><span class="ln">2  </span>{</p><p><span class="ln">3  </span>    if (t == null)</p><p><span class="ln">4  </span>        return k == 0;</p><p><span class="ln">5  </span>    return HasPath(t.GetLeft(), k - t.GetValue()) ||</p><p><span class="ln">6  </span>           HasPath(t.GetRight(), k - t.GetValue());</p><p><span class="ln">7  </span>}</p></div><p class="q"><span class="ic">⁦HasPath(t, 12)⁩</span> – מה מוחזר? מה צריך?</p></div><div class="colnar"><svg class="tree" width="520" height="300" viewBox="0 0 520 300" aria-label="העץ t מהמבחן: 8 בשורש, 3 ו-4 בניו, 6 ו-5 ילדי 3, ו-2 בן ימני של 4" xmlns="http://www.w3.org/2000/svg"><line x1="260" y1="50" x2="150" y2="140" stroke="#14213D" stroke-width="3"/><line x1="260" y1="50" x2="370" y2="140" stroke="#14213D" stroke-width="3"/><line x1="150" y1="140" x2="90" y2="240" stroke="#14213D" stroke-width="3"/><line x1="150" y1="140" x2="210" y2="240" stroke="#14213D" stroke-width="3"/><line x1="370" y1="140" x2="430" y2="240" stroke="#14213D" stroke-width="3"/><g><circle cx="260" cy="50" r="34" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><text x="260" y="62" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="34" font-weight="700" fill="#1C2430">8</text></g><g><circle cx="150" cy="140" r="34" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><text x="150" y="152" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="34" font-weight="700" fill="#1C2430">3</text></g><g><circle cx="370" cy="140" r="34" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><text x="370" y="152" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="34" font-weight="700" fill="#1C2430">4</text></g><g><circle cx="90" cy="240" r="34" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><text x="90" y="252" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="34" font-weight="700" fill="#1C2430">6</text></g><g><circle cx="210" cy="240" r="34" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><text x="210" y="252" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="34" font-weight="700" fill="#1C2430">5</text></g><g><circle cx="430" cy="240" r="34" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><text x="430" y="252" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="34" font-weight="700" fill="#1C2430">2</text></g></svg></div></div>
+<aside>רמז אם נתקעים: באיזה צומת בעץ יש בן אחד בלבד? מה קורה כשהרקורסיה יורדת לבן שלא קיים?</aside>
+</section>
+<section id="s009" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">באג 3 · תשובה</p>
+<h2>מוחזר true: המסלול 8, 4 ואז null</h2>
+<div class="cols2"><div class="colnar"><svg class="tree" width="520" height="300" viewBox="0 0 520 300" aria-label="העץ t, עם המסלול 8 ו-4 מסומן" xmlns="http://www.w3.org/2000/svg"><line x1="260" y1="50" x2="150" y2="140" stroke="#14213D" stroke-width="3"/><line x1="260" y1="50" x2="370" y2="140" stroke="#14213D" stroke-width="3"/><line x1="150" y1="140" x2="90" y2="240" stroke="#14213D" stroke-width="3"/><line x1="150" y1="140" x2="210" y2="240" stroke="#14213D" stroke-width="3"/><line x1="370" y1="140" x2="430" y2="240" stroke="#14213D" stroke-width="3"/><g><circle cx="260" cy="50" r="34" fill="#FDE7C8" stroke="#14213D" stroke-width="3"/><text x="260" y="62" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="34" font-weight="700" fill="#1C2430">8</text></g><g><circle cx="150" cy="140" r="34" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><text x="150" y="152" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="34" font-weight="700" fill="#1C2430">3</text></g><g><circle cx="370" cy="140" r="34" fill="#FDE7C8" stroke="#14213D" stroke-width="3"/><text x="370" y="152" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="34" font-weight="700" fill="#1C2430">4</text></g><g><circle cx="90" cy="240" r="34" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><text x="90" y="252" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="34" font-weight="700" fill="#1C2430">6</text></g><g><circle cx="210" cy="240" r="34" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><text x="210" y="252" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="34" font-weight="700" fill="#1C2430">5</text></g><g><circle cx="430" cy="240" r="34" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><text x="430" y="252" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="34" font-weight="700" fill="#1C2430">2</text></g></svg><p class="small"><span class="ic">⁦12 - 8 - 4 = 0⁩</span>, והבן השמאלי של 4 הוא null.</p></div><div class="col"><p class="fixlbl">התיקון: עוצרים בעלה, ולא יורדים לבן שלא קיים</p><div class="code pre sm"><p><span class="ln">3  </span>if (!t.HasLeft() &amp;&amp; !t.HasRight())</p><p><span class="ln">4  </span>    return t.GetValue() == k;</p><p><span class="ln">5  </span>if (t.HasLeft() &amp;&amp; HasPath(t.GetLeft(), k - t.GetValue()))</p><p><span class="ln">6  </span>    return true;</p><p><span class="ln">7  </span>if (t.HasRight() &amp;&amp; HasPath(t.GetRight(), k - t.GetValue()))</p><p><span class="ln">8  </span>    return true;</p><p><span class="ln">9  </span>return false;</p></div></div></div>
+<div class="rule">עלה הוא צומת ששני הבנים שלו null. null עצמו אינו עלה.</div>
+<aside>השוואה מהירה: בפעולות שסופרות או סוכמות (גובה, מספר צמתים) תנאי null כן מתאים. הבעיה מופיעה רק כשהשאלה מדברת על עלה או על מסלול לעלה.</aside>
+</section>
+<section id="s010" class="" dir="rtl" lang="he">
+<p class="eyebrow">באג 4 · מעקב וסיבוכיות</p>
+<h2>תלמיד מילא כך את סעיף 2א</h2>
+<div class="tbl"><div class="trow th"><div class="tc" style="flex:1.6;"><p>ערך הצומת</p></div><div class="tc" style="flex:1;"><p>8</p></div><div class="tc" style="flex:1;"><p>3</p></div><div class="tc" style="flex:1;"><p>4</p></div><div class="tc" style="flex:1;"><p>6</p></div><div class="tc" style="flex:1;"><p>5</p></div><div class="tc" style="flex:1;"><p>2</p></div></div><div class="trow"><div class="tc" style="flex:1.6;"><p>Sod של הצומת</p></div><div class="tc" style="flex:1;"><p>28</p></div><div class="tc" style="flex:1;"><p>14</p></div><div class="tc" style="flex:1;"><p>6</p></div><div class="tc" style="flex:1;"><p>6</p></div><div class="tc" style="flex:1;"><p>5</p></div><div class="tc" style="flex:1;"><p>2</p></div></div></div><p class="big">ובסעיף 2ד כתב: "Secret היא O(n), כי היא עוברת פעם אחת על כל צומת".</p><p class="q">שתי טעויות. מה כל אחת?</p>
+<aside>הטעות הראשונה היא טעות מעקב (מ): Sod מחזירה מקסימום של שני הבנים, לא סכום. השנייה היא טעות סיבוכיות (ס): הנימוק סופר קריאות ל-Secret ושוכח מה עולה כל קריאה.</aside>
+</section>
+<section id="s011" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">באג 4 · תשובה</p>
+<h2>Sod לוקחת מסלול אחד, והיא נקראת בכל צומת</h2>
+<div class="tbl"><div class="trow th"><div class="tc" style="flex:1.6;"><p>ערך הצומת</p></div><div class="tc" style="flex:1;"><p>8</p></div><div class="tc" style="flex:1;"><p>3</p></div><div class="tc" style="flex:1;"><p>4</p></div><div class="tc" style="flex:1;"><p>6</p></div><div class="tc" style="flex:1;"><p>5</p></div><div class="tc" style="flex:1;"><p>2</p></div></div><div class="trow"><div class="tc" style="flex:1.6;"><p>Sod נכון</p></div><div class="tc" style="flex:1;"><p>17</p></div><div class="tc" style="flex:1;"><p>9</p></div><div class="tc" style="flex:1;"><p>6</p></div><div class="tc" style="flex:1;"><p>6</p></div><div class="tc" style="flex:1;"><p>5</p></div><div class="tc" style="flex:1;"><p>2</p></div></div></div><p class="small"><span class="ic">⁦Sod(3) = 3 + Math.Max(6, 5) = 9⁩</span>. ב-4 יוצא 6 במקרה: <span class="ic">⁦4 + Math.Max(0, 2)⁩</span>.</p><div class="rule">רקורסיה בתוך רקורסיה: מספר הקריאות כפול העבודה בכל קריאה. בשרשרת: <span class="ic">⁦n + (n−1) + … + 1⁩</span>, כלומר <span class="ic">⁦O(n²)⁩</span>.</div>
+<aside>לחזור לנוסח הנימוק המלא: Secret נקראת n פעמים, ובכל קריאה Sod(t) עוברת על כל תת-העץ. במקרה הגרוע (שרשרת) זה n(n+1)/2.</aside>
+</section>
+<section id="s012" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">עבודה עצמית · 20 דקות</p>
+<h2>כל אחד מתקן את מה שהוא הפסיד</h2>
+<div class="cols"><div class="card" style="flex:1;"><h3>רמה א'</h3><p class="small">כולם: טבלת הניתוח העצמי וארבעת הבאגים מהשקפים, בכתב.</p></div><div class="card" style="flex:1;"><h3>רמה ב'</h3><p class="small">השאלה המקבילה לסעיף שבו הפסדתם הכי הרבה: ב1 ל-Take, ב2 ל-Process ו-Merge, ב3 ל-HasPath.</p></div><div class="card" style="flex:1;"><h3>רמה ג'</h3><p class="small">מי שקיבל 40 ומעלה בשאלה 2: Low ו-Heavy, שאלת בגרות מלאה.</p></div></div>
+<p class="sub">בודקים כל פתרון על הדוגמה ועל מקרה קצה אחד, לפני שקוראים למורה.</p>
+<aside>לעבור בין השולחנות עם המחוון. מי שסיים את ב' – עובר לשאלה המקבילה השנייה, לא ישר לג'. פתרונות מלאים בקובץ הפתרונות, לחלק רק בסוף.</aside>
+</section>
+<section id="s013" class="exit" dir="rtl" lang="he">
+<p class="eyebrow">לפני שיוצאים</p>
+<h2>הכלל שלי: משפט אחד, על גב הדף</h2>
+<p class="big">"בבגרות, לפני שאני מגיש סעיף של ___, אני בודק ש-___."</p>
+<p class="muted">דוגמה: לפני שאני מגיש מחיקה בשרשרת, אני בודק מה קורה כשהחוליה שנמחקת היא הראשונה.</p>
+<p class="big">בשיעור הבא: חצי בחינה – פרק שני (OOP).</p>
+<aside>לאסוף את הדפים. הכללים של התלמידים נכנסים לרשימת הבדיקה של הסימולציות בשיעורים 9–16.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

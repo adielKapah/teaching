@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שיעור 15 – פתרונות (תרגול המשך, פרק ראשון)</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/11-bagrut-period/index.html">תקופת בגרויות (חזרה וסימולציות)</a></nav>
+<p class="dl">⬇ <a href="lesson-15-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="שיעור-15-פתרונות">שיעור 15 – פתרונות</h1>
+<p>הפתרונות הורצו ב-C# מול המחלקות של הפיקוח, על הדוגמאות ועל מקרי קצה.
+פתרונות שאלות הסימולציה עצמן נמצאים במחוון.</p>
+<h2 id="רמה-א-מצאו-את-הטעות">רמה א' – מצאו את הטעות</h2>
+<h3 id="שאלה-1-priorityinsert-עם-שתי-טעויות">שאלה 1 – PriorityInsert עם
+שתי טעויות</h3>
+<p>א. הלולאה מעבירה רק את (11,5): ל-(12,4) הדחיפות 4, ו-4 &gt; 4 לא
+מתקיים. התור בסוף: [(11,5), (20,4), (12,4), (13,4), (14,2)]. היה צריך
+להיות [(11,5), (12,4), (13,4), (20,4), (14,2)]: מטופל חדש נכנס אחרון
+בקבוצה שלו.</p>
+<p>ב. (11,5) עובר ל-tmp, והתור מתרוקן. בבדיקה הבאה של שורה 4 מחושב קודם
+q.Head() על תור ריק, והתוכנית קורסת עם NullReferenceException. הבדיקה
+!q.IsEmpty() מגיעה מאוחר מדי.</p>
+<p>ג. שורה 4 המתוקנת: מחליפים את סדר התנאים, ו-&gt; הופך ל-&gt;=.</p>
+<pre class="csharp"><code>4       while (!q.IsEmpty() &amp;&amp; q.Head().GetUrgency() &gt;= p.GetUrgency())</code></pre>
+<h3 id="שאלה-2-removeruns-שמתקדמת-אחרי-מחיקה">שאלה 2 – RemoveRuns
+שמתקדמת אחרי מחיקה</h3>
+<p>א. מעקב, סיבוב אחר סיבוב (5a ו-5b הן שתי החוליות עם 5, וכך גם 1a
+ו-1b):</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 11%" />
+<col style="width: 7%" />
+<col style="width: 23%" />
+<col style="width: 24%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סיבוב</th>
+<th>הרצף</th>
+<th>c</th>
+<th>מה קורה</th>
+<th>השרשרת מהדמה</th>
+<th>prev בסוף</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>5a, 5b</td>
+<td>2</td>
+<td>dummy.SetNext(1a)</td>
+<td>dummy → 1 → 1 → 2 → null</td>
+<td>5b (חוליה שנמחקה!)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>1a, 1b</td>
+<td>2</td>
+<td>5b.SetNext(2): משנה חוליה שכבר לא בשרשרת</td>
+<td>dummy → 1 → 1 → 2 → null</td>
+<td>1b</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>נשאר</td>
+<td>dummy → 1 → 1 → 2 → null</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>מוחזר 1 → 1 → 2 → null, במקום 2 → null.</p>
+<p>ב. הקוד עובד נכון כשאין שני רצפים סמוכים שנמחקים שניהם: אחרי רצף
+שנשאר, prev שוב נכון. לדוגמה 5 → 5 → 1 → 2 → 2 עם k = 2 נותן 1 → null,
+כמו שצריך. לכן הטעות נעלמת בבדיקה על דוגמה אחת.</p>
+<p>ג. מוסיפים else לפני שורה 19:</p>
+<pre class="csharp"><code>17          if (c &gt;= k)
+18              prev.SetNext(p);
+19          else
+20              prev = last;</code></pre>
+<p>הדגש שהיה מונע את הטעות: "אחרי מחיקה לא מתקדמים". בדיקה עצמית על מקרה
+קצה של "מופעים ברצף" (שני רצפים שנמחקים זה אחרי זה) הייתה מגלה אותה.</p>
+<h2 id="רמה-ב-אותו-רעיון-מצב-אחר">רמה ב' – אותו רעיון, מצב אחר</h2>
+<h3 id="שאלה-3-removelevel">שאלה 3 – RemoveLevel</h3>
+<pre class="csharp"><code>1   public static int RemoveLevel(Queue&lt;Patient&gt; q, int u)
+2   {
+3       q.Insert(null);                  // זקיף
+4       int count = 0;
+5       while (q.Head() != null)
+6       {
+7           Patient p = q.Remove();
+8           if (p.GetUrgency() == u)
+9               count++;                 // לא מחזירים לתור
+10          else
+11              q.Insert(p);
+12      }
+13      q.Remove();                      // מוציאים את הזקיף
+14      return count;
+15  }</code></pre>
+<p>הזקיף עובד כי הוא מסמן מקום, לא מספר: מסיימים כשהוא מגיע לראש, ולא
+משנה כמה מטופלים נשארו בדרך. סיבוב לפי מספר עובד רק אם סופרים את הגודל
+המקורי לפני הלולאה ומשתמשים בו כמו שהוא: מי שמחשב מחדש את הגודל באמצע,
+או מוריד ממנו בכל הוצאה, מדלג על מטופלים. ובכל מקרה, כדי לספור בלי מבנה
+עזר צריך זקיף. תור ריק: הזקיף מיד בראש, ומוחזר 0.</p>
+<p>סיבוכיות: O(n). כל מטופל יוצא פעם אחת, ונכנס פעם אחת לכל היותר.</p>
+<h3 id="שאלה-4-pathcount">שאלה 4 – PathCount</h3>
+<pre class="csharp"><code>1   public static int PathCount(BinNode&lt;int&gt; t, int k)
+2   {
+3       if (t == null)
+4           return 0;
+5       int rest = k - t.GetValue();
+6       if (!t.HasLeft() &amp;&amp; !t.HasRight())   // עלה: סוף מסלול
+7       {
+8           if (rest == 0)
+9               return 1;
+10          return 0;
+11      }
+12      return PathCount(t.GetLeft(), rest) + PathCount(t.GetRight(), rest);
+13  }</code></pre>
+<p>הבדיקה נעשית רק בעלה. מי שבודק rest == 0 בכל צומת סופר גם את הצומת 2
+הימני (סכום 8, לא עלה). ומי שמחזיר 1 על t == null סופר פעמיים כל עלה,
+וסופר גם את הצד הריק של צומת עם בן אחד.</p>
+<p>א. המסלולים בעץ: 1-3-2 = 6, 1-3-4 = 8, 1-5-2 = 8, 1-5-2-1 = 9. לכן
+עבור k = 7 מוחזר 0, ועבור k = 9 מוחזר 1.</p>
+<p>ב. לדוגמה:</p>
+<pre class="csharp"><code>       1
+      / \
+     4   2
+          \
+           2</code></pre>
+<p>שני מסלולים: 1 + 4 = 5 ו-1 + 2 + 2 = 5.</p>
+<p>ג. <strong>4</strong>. כל מסלול נגמר בעלה אחר, ולכן התשובה לכל היותר
+מספר העלים. בעץ עם 7 צמתים יש לכל היותר 4 עלים (עץ מלא בשלוש רמות).
+לדוגמה: עץ מלא שכל הערכים בו 1, ו-k = 3.</p>
+<p>ד. O(n): זימון אחד לכל צומת, עבודה קבועה בכל זימון.</p>
+<h2 id="רמה-ג-שאלה-5">רמה ג' – שאלה 5</h2>
+<p><strong>סעיף א – Merge</strong></p>
+<pre class="csharp"><code>1   public static Node&lt;Run&gt; Merge(Node&lt;Run&gt; a, Node&lt;Run&gt; b)
+2   {
+3       Node&lt;Run&gt; dummy = new Node&lt;Run&gt;(null);
+4       Node&lt;Run&gt; tail = dummy;
+5       for (Node&lt;Run&gt; p = a; p != null; p = p.GetNext())
+6       {
+7           Run r = p.GetValue();
+8           tail.SetNext(new Node&lt;Run&gt;(new Run(r.GetVal(), r.GetCount())));
+9           tail = tail.GetNext();
+10      }
+11      Node&lt;Run&gt; q = b;
+12      if (q != null &amp;&amp; tail != dummy &amp;&amp; tail.GetValue().GetVal() == q.GetValue().GetVal())
+13      {
+14          Run last = tail.GetValue();
+15          tail.SetValue(new Run(last.GetVal(), last.GetCount() + q.GetValue().GetCount()));
+16          q = q.GetNext();
+17      }
+18      for (; q != null; q = q.GetNext())
+19      {
+20          Run r = q.GetValue();
+21          tail.SetNext(new Node&lt;Run&gt;(new Run(r.GetVal(), r.GetCount())));
+22          tail = tail.GetNext();
+23      }
+24      return dummy.GetNext();
+25  }</code></pre>
+<p>איחוד יכול לקרות רק בתפר: הרצף האחרון של a עם הראשון של b. בתוך כל
+שרשרת אין רצפים סמוכים עם אותו ערך, כי הן דחוסות. יוצרים Run חדש בכל
+חוליה, כדי לא לשתף עצמים עם a ו-b. באיחוד אי אפשר לשנות את ה-Run הקיים,
+כי אין לו Set: מחליפים את הערך של החוליה ב-SetValue. בדיקה: a ריקה (tail
+== dummy), b ריקה.</p>
+<p><strong>סעיף ב – AddValue</strong></p>
+<pre class="csharp"><code>1   public static Node&lt;Run&gt; AddValue(Node&lt;Run&gt; runs, int x)
+2   {
+3       if (runs == null)
+4           return new Node&lt;Run&gt;(new Run(x, 1));
+5       Node&lt;Run&gt; p = runs;
+6       while (p.HasNext())
+7           p = p.GetNext();
+8       if (p.GetValue().GetVal() == x)
+9           p.SetValue(new Run(x, p.GetValue().GetCount() + 1));
+10      else
+11          p.SetNext(new Node&lt;Run&gt;(new Run(x, 1)));
+12      return runs;
+13  }</code></pre>
+<p><strong>סעיף ג.</strong> O(n + m): עוברים פעם אחת על a ופעם אחת על b,
+וכל חוליה חדשה נוספת ב-O(1) בזכות tail.</p>
+<p><strong>סעיף ד.</strong> התוצאה נכונה: כל ערך מצטרף לרצף האחרון או
+פותח רצף חדש. אבל כל זימון של AddValue עובר על כל השרשרת הדחוסה עד סופה.
+במקרה הגרוע, כשכל הערכים שונים מהשכנים, השרשרת גדלה ב-1 בכל צעד,
+והמעברים הם 0 + 1 + 2 + … + (n−1), כלומר O(n²). Compress מהסימולציה היא
+O(n), כי היא שומרת את tail ולא מחפשת את הסוף מחדש בכל צעד.</p>
+
+</main></body></html>

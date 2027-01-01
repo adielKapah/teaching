@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חזרה על מחלקות, שיעור 3 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/02-classes-review/index.html">חזרה על מחלקות</a></nav>
+<p class="dl">⬇ <a href="lesson-03-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="חזרה-על-מחלקות-שיעור-3-הסבר">חזרה על מחלקות, שיעור 3 – הסבר</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p><strong>בנאי</strong> (constructor) הוא פעולה שרצה פעם אחת, ברגע
+שיוצרים עצם עם new. שמו כשם המחלקה, ואין לו טיפוס מוחזר. למחלקה יכולים
+להיות כמה בנאים, כל עוד רשימות הפרמטרים שלהם שונות. זו
+<strong>העמסה</strong> (overloading).</p>
+<pre class="csharp"><code>1  public class BB
+2  {
+3      private string name;
+4      private int score;
+5
+6      public BB(string name, int score)   // full constructor
+7      {
+8          this.name = name;
+9          this.score = score;
+10     }
+11
+12     public BB(string name)               // overload: score starts at 0
+13     {
+14         this.name = name;
+15         this.score = 0;
+16     }
+17
+18     public BB(BB other)                  // copy constructor
+19     {
+20         this.name = other.name;
+21         this.score = other.score;
+22     }
+23
+24     public override string ToString()
+25     {
+26         return name + &quot;:&quot; + score;
+27     }
+28 }</code></pre>
+<h2 id="המילה-this">המילה this</h2>
+<p>בשורה 8 יש שני משתנים בשם name: התכונה של העצם והפרמטר. this.name היא
+התכונה. בלי this, ההשמה name = name משימה את הפרמטר לעצמו, והתכונה נשארת
+בערך ברירת המחדל.</p>
+<h2 id="בנאי-מעתיק">בנאי מעתיק</h2>
+<p>הבנאי בשורה 18 מקבל עצם מאותה מחלקה ובונה <strong>עצם חדש</strong> עם
+אותם ערכים. בתוך המחלקה מותר לגשת לתכונות הפרטיות של other.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 38%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הקוד</th>
+<th>כמה עצמים</th>
+<th>מה קורה כשמשנים את b[2]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>b[2] = b[0];</td>
+<td>עצם אחד, שתי הפניות</td>
+<td>גם b[0] משתנה</td>
+</tr>
+<tr class="even">
+<td>b[2] = new BB(b[0]);</td>
+<td>שני עצמים נפרדים</td>
+<td>b[0] לא משתנה</td>
+</tr>
+</tbody>
+</table>
+<h2 id="הפעולה-tostring">הפעולה ToString</h2>
+<p>הפעולה ToString מחזירה מחרוזת שמתארת את העצם. היא נקראת לבד כשמדפיסים
+עצם, או כשמחברים אותו למחרוזת. המילה override אומרת שאנחנו מחליפים את
+ToString שיש לכל עצם ב־C#‏.</p>
+<h2 id="שימו-לב">שימו לב</h2>
+<ul>
+<li><p><strong>בנאי לא מחזיר ערך</strong>, וגם לא כותבים לפניו
+void.</p></li>
+<li><p><strong>בבנאי מעתיק בונים עצם חדש.</strong> השמה של הפניה איננה
+העתקה.</p></li>
+<li><p><strong>העתקה של מערך עצמים</strong> דורשת new BB לכל תא, לא רק
+מערך חדש.</p></li>
+</ul>
+
+</main></body></html>

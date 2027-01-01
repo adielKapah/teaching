@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – שיעור 10: מעקב על שתי פעולות רקורסיביות</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/07-binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="lesson-10-worksheet-2.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-שיעור-10-מעקב-על-שתי-פעולות-רקורסיביות">דף עבודה –
+שיעור 10: מעקב על שתי פעולות רקורסיביות</h1>
+<h2 id="רמה-א-פעולה-שקוראת-לפעולה-על-כל-צומת">רמה א' – פעולה שקוראת
+לפעולה על כל צומת</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>בכל הדף משתמשים בשלושת העצים הקבועים t1, t2 ו-t3. כשיש שתי פעולות,
+מבינים קודם מה עושה הפנימית, ורק אחר כך את החיצונית.</p>
+<p><img src="media/image1.png" style="width:6in;height:1.64516in"
+alt="העצים t1, t2, t3" /></p>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static int Tip(BinNode&lt;int&gt; t, int x)
+{
+    if (t == null)
+        return 0;
+    int c = Tip(t.GetLeft(), x) + Tip(t.GetRight(), x);
+    if (t.GetValue() &lt; x)
+        c++;
+    return c;
+}</code></pre>
+<p>א. מה מחזירות הקריאות Tip(t1, 6), Tip(t2, 4) ו-Tip(t3, 1)?</p>
+<p>ב. מה מחזירה Tip(t, x) עבור עץ כלשהו t ומספר x? תארו באופן כללי, לא
+על הדוגמה.</p>
+<p>ג. מהי סיבוכיות זמן הריצה של Tip? נמקו.</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>נתונה פעולה שקוראת ל-Tip על כל צומת:</p>
+<pre class="csharp"><code>public static int Top(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return 0;
+    int c = Top(t.GetLeft()) + Top(t.GetRight());
+    if (Tip(t, t.GetValue()) == 0)
+        c++;
+    return c;
+}</code></pre>
+<p>א. השלימו את הטבלה עבור Top(t1). בכל שורה: הקריאה ל-Tip שמתבצעת בצומת
+(על תת-העץ שהצומת הוא השורש שלו), והאם הצומת נספר.</p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 26%" />
+<col style="width: 34%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>צומת</th>
+<th>הקריאה</th>
+<th>מוחזר מ-Tip</th>
+<th>נספר?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5</td>
+<td>Tip(t1, 5)</td>
+<td>3</td>
+<td>לא</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>מה מחזירה Top(t1)? מה מחזירות Top(t2) ו-Top(t3)?</p>
+<p>ב. מה מחזירה Top(t) עבור עץ כלשהו? תארו באופן כללי.</p>
+<p>ג. (שאלה הפוכה) בעץ עם 6 צמתים מופיעים הערכים 1 עד 6, כל ערך פעם אחת.
+מהו הערך הגדול ביותר ש-Top יכולה להחזיר, ומהו הקטן ביותר? הציגו עץ לכל
+אחד. למה אי אפשר לקבל 0?</p>
+<h3 id="שאלה-3-סיבוכיות-של-זוג-פעולות">שאלה 3 – סיבוכיות של זוג
+פעולות</h3>
+<p>א. בזימון Top(t3) הפעולה Tip נקראת 4 פעמים, פעם בכל צומת. על כמה
+צמתים עוברת כל קריאה? כמה צמתים בסך הכול?</p>
+<p>ב. כמה צמתים בסך הכול יעברו הקריאות ל-Tip בזימון Top על שרוך עם n
+צמתים?</p>
+<p>ג. מהי סיבוכיות זמן הריצה של Top במקרה הגרוע? נמקו בנוסח בגרות: כמה
+פעמים נקראת הפעולה הפנימית, וכמה עולה כל קריאה.</p>
+<h2 id="רמה-ב-זוגות-נוספים-כתיבה-ושאלות-הפוכות">רמה ב' – זוגות נוספים,
+כתיבה ושאלות הפוכות</h2>
+<h3 id="שאלה-4">שאלה 4</h3>
+<p>נתונות שתי פעולות:</p>
+<pre class="csharp"><code>public static bool Zig(BinNode&lt;int&gt; t, int x)
+{
+    if (t == null)
+        return false;
+    if (t.GetValue() == x)
+        return true;
+    return Zig(t.GetLeft(), x) || Zig(t.GetRight(), x);
+}
+
+public static int Zag(BinNode&lt;int&gt; t, BinNode&lt;int&gt; root)
+{
+    if (t == null)
+        return 0;
+    int s = Zag(t.GetLeft(), root) + Zag(t.GetRight(), root);
+    if (Zig(root, 2 * t.GetValue()))
+        s += t.GetValue();
+    return s;
+}</code></pre>
+<p>בזימון מבחוץ מעבירים את אותו עץ פעמיים, למשל Zag(t1, t1).</p>
+<p>א. מה מחזירות Zag(t1, t1), Zag(t2, t2) ו-Zag(t3, t3)?</p>
+<p>ב. מה עושה Zig? מה מחזירה Zag(t, t)? תארו באופן כללי.</p>
+<p>ג. האם צורת העץ משפיעה על הערך ש-Zag(t, t) מחזירה? מה היא מחזירה עבור
+כל עץ שבו מופיעים הערכים 1 עד 6, כל ערך פעם אחת?</p>
+<p>ד. (שאלה הפוכה) הציגו עץ t שעבורו Zag(t, t) מחזירה 50.</p>
+<p>ה. מהי סיבוכיות זמן הריצה של Zag(t, t)? נמקו.</p>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p>נתונות שתי פעולות. Ra מניחה שהעץ אינו ריק.</p>
+<pre class="csharp"><code>public static int Ra(BinNode&lt;int&gt; t)
+{
+    int m = t.GetValue();
+    if (t.HasLeft())
+        m = Math.Max(m, Ra(t.GetLeft()));
+    if (t.HasRight())
+        m = Math.Max(m, Ra(t.GetRight()));
+    return m;
+}
+
+public static bool Mo(BinNode&lt;int&gt; t)
+{
+    if (t == null)
+        return true;
+    if (t.HasLeft() &amp;&amp; Ra(t.GetLeft()) &gt; t.GetValue())
+        return false;
+    return Mo(t.GetLeft()) &amp;&amp; Mo(t.GetRight());
+}</code></pre>
+<p>א. מה מחזירות Ra(t1), Mo(t1), Mo(t2) ו-Mo(t3)? לכל עץ שעבורו Mo
+מחזירה false, ציינו את הצומת שבגללו.</p>
+<p>ב. מה בודקת Mo? תארו באופן כללי.</p>
+<p>ג. (שאלה הפוכה) הציגו עץ עם יותר מ-3 צמתים שעבורו Mo מחזירה true. אחר
+כך שנו בו ערך אחד, כך ש-Mo תחזיר false בגלל צומת אחד בלבד.</p>
+<p>ד. עבור איזה עץ עם n צמתים Mo עושה הכי הרבה עבודה? מהי סיבוכיות זמן
+הריצה במקרה הגרוע? נמקו.</p>
+<h3 id="שאלה-6-כתבו-בעצמכם">שאלה 6 – כתבו בעצמכם</h3>
+<p>צומת נקרא <strong>מלך</strong> אם הערך שלו גדול מכל הערכים שמתחתיו,
+כלומר מכל הערכים בתת-העץ השמאלי ובתת-העץ הימני שלו. עלה הוא תמיד
+מלך.</p>
+<p>כתבו פעולה int CountKings(BinNode&lt;int&gt; t) שמחזירה את מספר
+המלכים בעץ. מותר להשתמש בפעולה Ra משאלה 5 בלי לכתוב אותה.</p>
+<table>
+<colgroup>
+<col style="width: 61%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CountKings(t1)</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>CountKings(t2)</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>CountKings(t3)</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>CountKings(null)</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. מהי סיבוכיות זמן הריצה במקרה הגרוע? נמקו.</p>
+<h2 id="רמה-ג-בנוסח-בגרות">רמה ג' – בנוסח בגרות</h2>
+<h3 id="שאלה-7">שאלה 7</h3>
+<p>בשאלה זו כל הערכים בעץ שונים זה מזה. השורש ברמה 0. נתונות שתי
+פעולות:</p>
+<pre class="csharp"><code>public static int Deep(BinNode&lt;int&gt; t, int x)
+{
+    if (t == null)
+        return -1;
+    if (t.GetValue() == x)
+        return 0;
+    int a = Deep(t.GetLeft(), x);
+    if (a != -1)
+        return a + 1;
+    int b = Deep(t.GetRight(), x);
+    if (b != -1)
+        return b + 1;
+    return -1;
+}
+
+public static int Wide(BinNode&lt;int&gt; t, BinNode&lt;int&gt; root)
+{
+    if (t == null)
+        return 0;
+    int s = Wide(t.GetLeft(), root) + Wide(t.GetRight(), root);
+    if (Deep(root, t.GetValue()) % 2 == 0)
+        s += t.GetValue();
+    return s;
+}</code></pre>
+<p><strong>א.</strong> (4 נק') מה יחזירו הקריאות Deep(t1, 7), Deep(t1,
+8), Wide(t1, t1) ו-Wide(t2, t2)?</p>
+<p><strong>ב.</strong> (3 נק') מה מחזירה Wide(t, t) עבור עץ כלשהו t?
+תארו באופן כללי.</p>
+<p><strong>ג.</strong> (4 נק') מהי סיבוכיות זמן הריצה של Wide(t, t)
+במקרה הגרוע? נמקו.</p>
+<p><strong>ד.</strong> (9 נק') כתבו פעולה רקורסיבית int
+Wide2(BinNode&lt;int&gt; t, int level) שמחזירה את אותה תוצאה כמו Wide(t,
+t), בסיבוכיות O(n) ובלי לקרוא ל-Deep. הפרמטר level הוא הרמה של t בעץ
+המקורי. כתבו גם את הזימון מבחוץ.</p>
+<p><strong>ה.</strong> (5 נק') בעץ עם 6 צמתים מופיעים הערכים 1 עד 6, כל
+ערך פעם אחת.</p>
+<ol type="1">
+<li><p>מהו הערך הגדול ביותר ש-Wide(t, t) יכולה להחזיר? הציגו עץ
+מתאים.</p></li>
+<li><p>מהו הערך הקטן ביותר ש-Wide(t, t) יכולה להחזיר? הציגו עץ
+מתאים.</p></li>
+</ol>
+
+</main></body></html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP א&#x27; – שיעור 1: ירושה, private מול protected</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style>
+:root{--dark:#14213D;--light:#F7F5EF;--ink:#1C2430;--soft:#4A5568;--acc:#B4521A;--acc2:#1F6F7F;--ans:#E9F2F1;--code:#1E2433;--codeink:#E8EDF5;--exit:#F2C14E;}
+body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;background:var(--light);direction:rtl;text-align:right;display:flex;flex-direction:column;gap:28px;font-family:'Rubik',Arial,sans-serif;}
+section.dark{background:var(--dark);color:#F2F4F8;}
+section.ans{background:var(--ans);}
+section.exit{background:var(--exit);}
+section.cover{background:var(--dark);color:#F2F4F8;justify-content:center;}
+h1{font-size:96px;font-weight:700;line-height:1.1;}
+h2{font-size:56px;font-weight:700;line-height:1.15;color:var(--dark);}
+section.dark h2,section.cover h2{color:#F2F4F8;}
+h3{font-size:36px;font-weight:600;line-height:1.2;color:var(--dark);}
+p{font-size:36px;line-height:1.45;}
+.eyebrow{font-size:26px;font-weight:600;color:var(--acc);letter-spacing:1px;}
+section.ans .eyebrow{color:var(--acc2);}
+section.dark .eyebrow,section.cover .eyebrow{color:#F2C14E;}
+section.exit .eyebrow{color:#5A3A00;}
+.sub{font-size:36px;color:#BFD8D5;}
+.big{font-size:46px;font-weight:600;line-height:1.3;}
+.muted{color:var(--soft);font-size:30px;}
+.ic{color:#1F5F99;}
+section.dark .ic,section.cover .ic{color:#9CC9FF;}
+ul.bl{font-size:36px;line-height:1.5;padding-right:44px;}
+ul.bl li{margin-bottom:12px;}
+.code{direction:ltr;text-align:left;background:var(--code);border-radius:14px;padding:24px 32px;align-self:flex-start;}
+.code p{white-space:nowrap;font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.5;color:var(--codeink);direction:ltr;text-align:left;}
+.code.sm p{font-size:24px;line-height:1.4;}
+.code.xs p{line-height:1.3;}
+.code .cm{color:#8FA3BF;}
+.codelbl{font-size:26px;font-weight:600;color:var(--soft);}
+.out{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:6px 18px;color:var(--ink);}
+.rowline{display:flex;flex-direction:row;align-items:center;gap:20px;}
+.cols{display:flex;flex-direction:row;gap:56px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.colnar{display:flex;flex-direction:column;gap:20px;}
+.card{background:#FFFFFF;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc2);}
+section.ans .card{background:#FBFDFD;}
+.chain{direction:ltr;display:flex;flex-direction:row;align-items:flex-start;gap:14px;align-self:flex-start;}
+.ncol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.hv{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;font-weight:700;color:var(--acc2);padding:14px 4px;}
+.node{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;font-weight:700;background:#FFFFFF;border:3px solid var(--dark);border-radius:12px;padding:10px 26px;color:var(--ink);text-align:center;}
+.node.lost{border:3px dashed #A0AEC0;color:#8A94A6;background:#EEF0F3;}
+.node.hl{background:#FDE7C8;}
+.arr{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;color:var(--dark);padding:12px 0;}
+.nul{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;color:var(--soft);padding:14px 0;}
+.plab{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;font-weight:700;color:var(--acc);text-align:center;}
+.trow{display:flex;flex-direction:row;gap:0;border-bottom:2px solid #D5DCE3;align-items:stretch;}
+.trow.th{border-bottom:3px solid var(--dark);}
+.tc{padding:10px 16px;font-size:30px;line-height:1.35;}
+.trow.th .tc{font-weight:700;color:var(--dark);}
+.tc.l{direction:ltr;text-align:left;font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tbl{display:flex;flex-direction:column;align-self:stretch;}
+.pill{font-size:28px;font-weight:600;background:var(--dark);color:#F2F4F8;border-radius:40px;padding:6px 22px;align-self:flex-start;}
+.rule{font-size:44px;font-weight:700;color:var(--dark);background:#FFFFFF;border-right:12px solid var(--acc);padding:24px 32px;border-radius:8px;}
+.code.tiny p{font-size:20px;line-height:1.28;}
+.tc.c{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tree{direction:ltr;align-self:flex-start;}
+.trees{display:flex;flex-direction:row;gap:56px;align-items:flex-end;direction:rtl;align-self:flex-start;}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.tlab{font-family:'Rubik',Arial,sans-serif;font-size:28px;font-weight:600;color:var(--acc2);text-align:center;direction:rtl;}
+
+.small{font-size:30px;line-height:1.4;}
+.tc p{font-size:inherit;line-height:inherit;}
+.steps{display:flex;flex-direction:row;gap:28px;align-self:stretch;}
+.step{flex:1;background:#FFFFFF;border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--acc);}
+.step .num{font-family:'JetBrains Mono','Courier New',monospace;font-size:56px;font-weight:700;color:var(--acc);}
+.step p{font-size:32px;line-height:1.4;}
+.verdict{font-size:40px;font-weight:700;color:var(--acc2);}
+.code .ln{color:#6B7A90;}
+.objrow{display:flex;flex-direction:row;gap:28px;align-items:stretch;align-self:flex-start;}
+.obj{background:#FFFFFF;border:3px solid var(--dark);border-radius:14px;padding:18px 28px;display:flex;flex-direction:column;gap:6px;}
+.obj.cls{background:var(--dark);border-color:var(--dark);}
+.obj .on{font-size:28px;font-weight:600;color:var(--acc2);}
+.obj.cls .on{color:#F2C14E;}
+.obj .ov{font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;font-weight:700;color:var(--ink);direction:ltr;text-align:left;}
+.obj.cls .ov{color:#F2F4F8;}
+.ok{color:#1F6F4A;font-weight:700;}
+.bad{color:#A3361A;font-weight:700;}
+section.dark .card p{color:var(--ink);}
+section.dark .card .ic{color:#1F5F99;}
+.tc.n{text-align:center;direction:ltr;font-family:'JetBrains Mono','Courier New',monospace;}
+.tc.hc{text-align:center;}
+.fragment{opacity:0;}
+.fragment.visible{opacity:1;}
+.trow.hl{background:#FDE7C8;}
+.err{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:26px;color:#A3361A;background:#FBEDE8;border-radius:10px;padding:10px 18px;}
+.qs p{font-size:32px;line-height:1.4;}
+</style></head>
+<body>
+<div id="vbar"><a href="../../cs-12/08-oop-a/index.html">→ חזרה</a><span class="t">OOP א&#x27; – שיעור 1: ירושה, private מול protected</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s001" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">OOP א' · י"ב</p>
+<h1>שיעור 1 – ירושה</h1>
+<p class="sub">כותבים פעם אחת את המשותף, ומוסיפים רק את מה שחדש</p></section>
+<section id="s002" class="" dir="rtl" lang="he">
+<p class="eyebrow">חזרה מרווחת · 10 דקות</p>
+<h2>מהשיעור הקודם: שרשרת חוליות</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;static&nbsp;int&nbsp;What(Node&lt;int&gt;&nbsp;p)</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;c&nbsp;=&nbsp;0;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while&nbsp;(p&nbsp;!=&nbsp;null&nbsp;&amp;&amp;&nbsp;p.HasNext())</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(p.GetValue()&nbsp;&lt;&nbsp;p.GetNext().GetValue())&nbsp;c++;</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;p&nbsp;=&nbsp;p.GetNext();</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;c;</p><p><span class="ln">10</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col qs"><p>השרשרת:</p><div class="out">first → 3 → 8 → 1 → 5 → null</div>
+<p>1. מה תחזיר <span class="ic">&lrm;What(first)&lrm;</span>?</p><p>2. מה הפעולה עושה, במילים כלליות?</p><p>3. מהי סיבוכיות זמן הריצה? נמקו.</p></div></div><aside>1) 2: הזוגות 3,8 ו-1,5 עולים. 2) סופרת כמה פעמים ערך קטן מהערך שבא אחריו (זוגות סמוכים עולים). 3) O(n): מעבר אחד על השרשרת ועבודה קבועה בכל חוליה. בשרשרת ריקה או עם חוליה אחת מוחזר 0.</aside></section>
+<section id="s003" class="" dir="rtl" lang="he">
+<p class="eyebrow">הבעיה</p>
+<h2>שתי מחלקות, אותו קוד פעמיים</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Student</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;name;</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;phone;</p><p><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;grade;</p><p><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;constructor,&nbsp;GetName,&nbsp;GetPhone&nbsp;...</p><p><span class="ln">7</span>&nbsp;&nbsp;}</p></div><div class="code sm xs"><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Teacher</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;{</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;name;</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;phone;</p><p><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;subject;</p><p><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;constructor,&nbsp;GetName,&nbsp;GetPhone&nbsp;...</p><p><span class="ln">14</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><p>שורות 3–4 ו-10–11 זהות. גם הבנאי והפעולות GetName ו-GetPhone כתובים פעמיים.</p>
+<p>כל תיקון באחת המחלקות צריך לזכור לעשות גם בשנייה.</p>
+<p class="rule">סטודנט הוא אדם. מורה הוא אדם.</p>
+<p>את מה שמשותף כותבים פעם אחת במחלקה Person, וכל מחלקה יורשת ממנה.</p></div></div><aside>לשאול את הכיתה: מה משותף? מה שונה? לכתוב על הלוח שתי עמודות. המשפט "סטודנט הוא אדם" הוא המבחן לירושה שנחזור אליו בהמשך השיעור.</aside></section>
+<section id="s004" class="" dir="rtl" lang="he">
+<p class="eyebrow">התחביר</p>
+<h2>המחלקה Student יורשת מ-Person</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Person</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;name;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;phone;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Person(string&nbsp;name,&nbsp;string&nbsp;phone)</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;this.name&nbsp;=&nbsp;name;&nbsp;this.phone&nbsp;=&nbsp;phone;&nbsp;}</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;GetName()&nbsp;{&nbsp;return&nbsp;name;&nbsp;}</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;GetPhone()&nbsp;{&nbsp;return&nbsp;phone;&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Student&nbsp;:&nbsp;Person</p><p><span class="ln">11</span>&nbsp;&nbsp;{</p><p><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;grade;</p><p><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Student(string&nbsp;name,&nbsp;string&nbsp;phone,&nbsp;int&nbsp;grade)</p><p><span class="ln">14</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;base(name,&nbsp;phone)</p><p><span class="ln">15</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;this.grade&nbsp;=&nbsp;grade;&nbsp;}</p><p><span class="ln">16</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;int&nbsp;GetGrade()&nbsp;{&nbsp;return&nbsp;grade;&nbsp;}</p><p><span class="ln">17</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><p>בשורה 10 הנקודתיים אומרות שהמחלקה Student יורשת מ-Person.</p>
+<p>המחלקה Person היא <b>מחלקת האב</b> (מחלקת הבסיס), ו-Student היא <b>מחלקת הבן</b>.</p>
+<p>בבן כותבים רק את מה שחדש: התכונה grade והפעולה GetGrade.</p>
+<p class="muted">שורה 14 מעבירה את השם והטלפון לבנאי של Person. נלמד אותה לעומק בשיעור הבא.</p></div></div><aside>לכתוב את הקוד חי ב-Visual Studio. להראות שאחרי הנקודה בעצם מסוג Student מופיעות גם GetName ו-GetPhone ברשימת ההשלמה.</aside></section>
+<section id="s005" class="" dir="rtl" lang="he">
+<p class="eyebrow">מה עובר בירושה</p>
+<h2>עצם של הבן יודע לעשות גם את מה שהאב יודע</h2>
+<div class="code sm"><p><span class="ln">1</span>&nbsp;&nbsp;Student&nbsp;s&nbsp;=&nbsp;new&nbsp;Student("Noa",&nbsp;"050-1",&nbsp;92);</p><p><span class="ln">2</span>&nbsp;&nbsp;Person&nbsp;p&nbsp;=&nbsp;new&nbsp;Person("Ran",&nbsp;"052-7");</p></div>
+<div class="tbl "><div class="trow th"><div class="tc" style="flex:0 0 380px"><p>קריאה</p></div><div class="tc" style="flex:0 0 220px"><p>מתקמפל?</p></div><div class="tc" style="flex:1"><p>למה</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 380px"><p>s.GetGrade()</p></div><div class="tc" style="flex:0 0 220px"><p><span class="ok">כן</span></p></div><div class="tc" style="flex:1"><p>פעולה של Student</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 380px"><p>s.GetName()</p></div><div class="tc" style="flex:0 0 220px"><p><span class="ok">כן</span></p></div><div class="tc" style="flex:1"><p>עברה בירושה מ-Person</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 380px"><p>p.GetName()</p></div><div class="tc" style="flex:0 0 220px"><p><span class="ok">כן</span></p></div><div class="tc" style="flex:1"><p>פעולה של Person</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 380px"><p>p.GetGrade()</p></div><div class="tc" style="flex:0 0 220px"><p><span class="bad">לא</span></p></div><div class="tc" style="flex:1"><p>לאב אין את מה שהבן הוסיף</p></div></div></div><aside>הירושה הולכת בכיוון אחד: הבן מקבל מהאב, והאב לא מקבל מהבן. אדם כללי לא חייב להיות תלמיד, ולכן אין לו ציון.</aside></section>
+<section id="s006" class="" dir="rtl" lang="he">
+<p class="eyebrow">בזיכרון</p>
+<h2>עצם אחד שמחזיק את כל התכונות</h2>
+<div class="cols"><div class="col"><div class="code sm"><p><span class="ln">1</span>&nbsp;&nbsp;Student&nbsp;s&nbsp;=&nbsp;new&nbsp;Student("Noa",&nbsp;"050-1",&nbsp;92);</p></div>
+<p>נוצר עצם אחד בלבד, כי יש new אחד.</p><p>יש בו שלוש תכונות: שתיים הגיעו מ-Person ואחת מ-Student.</p>
+<p>את name ו-phone מאתחל הבנאי של Person, דרך base.</p></div>
+<div class="colnar"><svg aria-label="עצם s מטיפוס Student: השורות name ו-phone הגיעו מ-Person, ואחריהן grade של Student" xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" style="align-self:center;width:640px;height:330px;"><defs><marker id="ah2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#B4521A"/></marker></defs><text x="320.0" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700" fill="#B4521A">s</text><line x1="320.0" y1="80" x2="320.0" y2="106" stroke="#B4521A" stroke-width="3" marker-end="url(#ah2)"/><rect x="110" y="110" width="420" height="190" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><rect x="113" y="162" width="414" height="92" fill="#E9F2F1"/><rect x="110" y="110" width="420" height="52" rx="12" fill="#14213D"/><rect x="110" y="148" width="420" height="14" fill="#14213D"/><text x="320.0" y="145" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700" fill="#F2F4F8">Student</text><text x="128" y="193" font-family="JetBrains Mono, monospace" font-size="26" fill="#1F6F7F">name</text><text x="512" y="193" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#1C2430">"Noa"</text><line x1="110" y1="208" x2="530" y2="208" stroke="#C9D3DD" stroke-width="2"/><text x="128" y="239" font-family="JetBrains Mono, monospace" font-size="26" fill="#1F6F7F">phone</text><text x="512" y="239" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#1C2430">"050-1"</text><line x1="110" y1="254" x2="530" y2="254" stroke="#C9D3DD" stroke-width="2"/><text x="128" y="285" font-family="JetBrains Mono, monospace" font-size="26" fill="#1F6F7F">grade</text><text x="512" y="285" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#1C2430">92</text></svg>
+<p class="small">בשורות המוצללות: התכונות שהגיעו מ-Person.</p></div></div><aside>טעות נפוצה: לצייר שני עצמים, אחד Person ואחד Student. בבגרות מציירים עצם אחד עם כל התכונות.</aside></section>
+<section id="s007" class="" dir="rtl" lang="he">
+<p class="eyebrow">private בירושה</p>
+<h2>הבן לא רואה את התכונות הפרטיות של האב</h2>
+<div class="cols"><div class="col"><div class="code sm xs"><p><span class="ln">1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Student&nbsp;:&nbsp;Person</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;...</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;Card()</p><p><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;name&nbsp;+&nbsp;"&nbsp;"&nbsp;+&nbsp;grade;</p><p><span class="ln">7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">8</span>&nbsp;&nbsp;}</p></div><div class="err">error CS0122: 'Person.name' is inaccessible due to its protection level</div></div>
+<div class="col"><p>התכונה name קיימת בעצם, אבל היא private ב-Person. רק קוד שכתוב בתוך Person ניגש אליה.</p>
+<div class="card"><h3>תיקון 1: דרך פעולה ציבורית</h3><p><span class="ic">&lrm;return GetName() + " " + grade;&lrm;</span></p></div>
+<div class="card"><h3>תיקון 2: protected באב</h3><p>ב-Person כותבים <span class="ic">&lrm;protected string name;&lrm;</span></p></div></div></div><aside>שורה 6 נכשלת בהידור. ההודעה ב-Visual Studio: CS0122. שני התיקונים תקינים. לשאול: איזה מהם משנה את Person ואיזה לא?</aside></section>
+<section id="s008" class="" dir="rtl" lang="he">
+<p class="eyebrow">שלוש רמות גישה</p>
+<h2>מי רואה את התכונה?</h2>
+<div class="tbl "><div class="trow th"><div class="tc" style="flex:0 0 300px"><p>הרשאה</p></div><div class="tc hc" style="flex:1"><p>בתוך המחלקה עצמה</p></div><div class="tc hc" style="flex:1"><p>במחלקה שיורשת ממנה</p></div><div class="tc hc" style="flex:1"><p>מחוץ למחלקות (Main)</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 300px"><p>private</p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div><div class="tc hc" style="flex:1"><p><span class="bad">לא</span></p></div><div class="tc hc" style="flex:1"><p><span class="bad">לא</span></p></div></div><div class="trow"><div class="tc l" style="flex:0 0 300px"><p>protected</p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div><div class="tc hc" style="flex:1"><p><span class="bad">לא</span></p></div></div><div class="trow"><div class="tc l" style="flex:0 0 300px"><p>public</p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div><div class="tc hc" style="flex:1"><p><span class="ok">כן</span></p></div></div></div>
+<p class="rule">protected: סגור לעולם, פתוח ליורשים.</p><aside>בתכונות כמעט לא משתמשים ב-public. פעולות Get הן public.</aside></section>
+<section id="s009" class="" dir="rtl" lang="he">
+<p class="eyebrow">protected בפעולה</p>
+<h2>עם protected הבן ניגש ישירות</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Person</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;string&nbsp;name;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;...</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Student&nbsp;:&nbsp;Person</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;...</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;Card()&nbsp;{&nbsp;return&nbsp;name&nbsp;+&nbsp;"&nbsp;"&nbsp;+&nbsp;grade;&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;}</p></div><div class="code sm"><p><span class="ln">11</span>&nbsp;&nbsp;Student&nbsp;s&nbsp;=&nbsp;new&nbsp;Student("Noa",&nbsp;"050-1",&nbsp;92);</p><p><span class="ln">12</span>&nbsp;&nbsp;Console.WriteLine(s.Card());</p><p><span class="ln">13</span>&nbsp;&nbsp;Console.WriteLine(s.name);</p></div></div>
+<div class="col"><p>שורה 9 מתקמפלת: הבן ניגש ל-name כי היא protected.</p>
+<p>שורה 12 מדפיסה <b>Noa 92</b>.</p>
+<p>שורה 13 לא מתקמפלת: מחוץ למחלקות protected מתנהגת כמו private.</p>
+<p class="muted">בשאלות תכנון היררכייה נוח לכתוב protected לתכונות של האב, כדי שהבן יוכל להשתמש בהן.</p></div></div><aside>שתי הדרכים מתקבלות בבגרות: private עם Get, או protected. מה שאסור: private בלי Get, ואז ניגשים מהבן.</aside></section>
+<section id="s010" class="" dir="rtl" lang="he">
+<p class="eyebrow">מתי יורשים?</p>
+<h2>מבחן המשפט: הבן הוא סוג של האב</h2>
+<div class="cols"><div class="col"><p>באילו זוגות מתאימה ירושה, ומי האב?</p>
+<ul class="bl"><li>כלב וחיה</li><li>מכונית ומנוע</li><li>ריבוע וצורה</li><li>כיתה ותלמיד</li></ul></div>
+<div class="col"><div class="card fragment"><h3>ירושה: כלב הוא חיה, ריבוע הוא צורה</h3><p>האב הוא המושג הכללי: חיה, צורה.</p></div>
+<div class="card fragment"><h3>לא ירושה: למכונית יש מנוע, בכיתה יש תלמידים</h3><p>"יש לו" זו הכלה: תכונה שהטיפוס שלה הוא מחלקה אחרת. נלמד אותה בשיעור 3.</p></div></div></div><aside>לבקש מהתלמידים לנסח כל זוג במשפט "X הוא Y". משפט שנשמע מוזר, כמו "מכונית היא מנוע", מסמן שאין כאן ירושה.</aside></section>
+<section id="s011" class="" dir="rtl" lang="he">
+<p class="eyebrow">מה יודפס?</p>
+<h2>מה יודפס?</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Teacher&nbsp;:&nbsp;Person</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;subject;</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Teacher(string&nbsp;name,&nbsp;string&nbsp;phone,&nbsp;string&nbsp;subject)</p><p><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;base(name,&nbsp;phone)</p><p><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;this.subject&nbsp;=&nbsp;subject;&nbsp;}</p><p><span class="ln">7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;Info()</p><p><span class="ln">8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;return&nbsp;GetName()&nbsp;+&nbsp;"&nbsp;teaches&nbsp;"&nbsp;+&nbsp;subject;&nbsp;}</p><p><span class="ln">9</span>&nbsp;&nbsp;}</p></div><div class="code sm"><p><span class="ln">10</span>&nbsp;&nbsp;Teacher&nbsp;t&nbsp;=&nbsp;new&nbsp;Teacher("Ran",&nbsp;"052-7",&nbsp;"math");</p><p><span class="ln">11</span>&nbsp;&nbsp;Console.WriteLine(t.Info());</p><p><span class="ln">12</span>&nbsp;&nbsp;Console.WriteLine(t.GetPhone()&nbsp;+&nbsp;"&nbsp;"&nbsp;+&nbsp;t.GetName().Length);</p></div></div>
+<div class="col"><p class="small">Person כמו בשקף 4: name ו-phone פרטיות, עם GetName ו-GetPhone.</p>
+<div class="fragment"><div class="out">Ran teaches math</div></div><div class="fragment"><div class="out">052-7 3</div></div>
+<p class="fragment">שורה 8 עוברת הידור כי היא קוראת ל-GetName ולא ניגשת ל-name. בשורה 12 שתי הפעולות עברו בירושה.</p></div></div><aside>הרצנו את הקוד. Length של "Ran" הוא 3.</aside></section>
+<section id="s012" class="" dir="rtl" lang="he">
+<p class="eyebrow">טעויות נפוצות</p>
+<h2>ארבע טעויות שכדאי לזהות</h2>
+<div class="tbl "><div class="trow th"><div class="tc" style="flex:0 0 640px"><p>הטעות</p></div><div class="tc" style="flex:1"><p>מה קורה</p></div></div><div class="trow"><div class="tc" style="flex:0 0 640px"><p>כותבים שוב את name במחלקה Student</p></div><div class="tc" style="flex:1"><p>נוצרת תכונה שנייה בשם name. הבנאי של האב ממלא את של האב, ושל הבן נשארת null</p></div></div><div class="trow"><div class="tc" style="flex:0 0 640px"><p>ניגשים מהבן לתכונה private של האב</p></div><div class="tc" style="flex:1"><p>שגיאת הידור. פותרים עם פעולת Get או עם protected</p></div></div><div class="trow"><div class="tc" style="flex:0 0 640px"><p>כותבים <span class="ic">&lrm;class Student extends Person&lrm;</span></p></div><div class="tc" style="flex:1"><p>זה התחביר של Java. ב-C# כותבים נקודתיים</p></div></div><div class="trow"><div class="tc" style="flex:0 0 640px"><p>מציירים שני עצמים בזיכרון</p></div><div class="tc" style="flex:1"><p>new אחד יוצר עצם אחד, ובו כל התכונות של האב ושל הבן</p></div></div></div><aside>הטעות הראשונה מתקמפלת, ולכן היא מסוכנת: הקוד רץ ומדפיס ערך ריק. נראה אותה בדף העבודה, שאלה 4.</aside></section>
+<section id="s013" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">סיכום</p>
+<h2>ירושה</h2>
+<p class="big">מחלקת הבן מקבלת את כל מה שיש באב, ומוסיפה רק את מה שחדש.</p>
+<ul class="bl"><li>הכותרת: class B : A</li><li>private של האב: הבן ניגש רק דרך פעולות ציבוריות.</li><li>protected: הבן ניגש ישירות, ומבחוץ אסור.</li><li>עצם של הבן הוא עצם אחד, ובו כל התכונות.</li><li>יורשים רק כשהבן הוא סוג של האב.</li></ul></section>
+<section id="s014" class="exit" dir="rtl" lang="he">
+<p class="eyebrow">כרטיס יציאה</p>
+<h2>כתבו את המחלקה Guard</h2>
+<div class="cols"><div class="col"><p>המחלקה Person מהשיעור: name ו-phone פרטיות, עם GetName ו-GetPhone.</p>
+<p>המחלקה Guard יורשת מ-Person, ויש לה תכונה shift מטיפוס string.</p>
+<p>כתבו כותרת, תכונה, בנאי, ופעולה Info שמחזירה מחרוזת כמו בדוגמה.</p></div>
+<div class="colnar"><div class="code sm"><p><span class="ln">1</span>&nbsp;&nbsp;Guard&nbsp;g&nbsp;=&nbsp;new&nbsp;Guard("Avi",&nbsp;"054-3",&nbsp;"night");</p><p><span class="ln">2</span>&nbsp;&nbsp;Console.WriteLine(g.Info());</p><p><span class="ln">3</span>&nbsp;&nbsp;//&nbsp;Avi&nbsp;works&nbsp;at&nbsp;night</p></div></div></div><aside>תשובה: public class Guard : Person { private string shift; public Guard(string name, string phone, string shift) : base(name, phone) { this.shift = shift; } public string Info() { return GetName() + " works at " + shift; } }. ב-Info צריך GetName, כי name פרטית ב-Person. הרצנו.</aside></section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

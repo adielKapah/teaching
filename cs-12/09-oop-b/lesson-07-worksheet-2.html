@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – OOP ב&#x27; שיעור 7: מעקב בסגנון בגרות</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/09-oop-b/index.html">OOP ב&#x27;: פולימורפיזם, הסבות, מעקב</a></nav>
+<p class="dl">⬇ <a href="lesson-07-worksheet-2.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-oop-ב-שיעור-7-מעקב-בסגנון-בגרות">דף עבודה – OOP ב'
+שיעור 7: מעקב בסגנון בגרות</h1>
+<p>שיטת העבודה לכל השאלות: קודם מפה של המחלקות. אחר כך, לכל קטע: הפניה,
+עצם, ערכי השדות אחרי הבנאי, שלב א (מה ההפניה מכירה), שלב ב (virtual
+ונדרסה, או הסבה שנופלת). כל קטע נבדק לבד.</p>
+<h2 id="רמה-א-מפה-וקטעים-ראשונים">רמה א' – מפה וקטעים ראשונים</h2>
+<h3 id="שאלה-1-מפה-של-המחלקות">שאלה 1 ▂ – מפה של המחלקות</h3>
+<pre class="csharp"><code> 1  public class M
+2  {
+3      protected int a;
+4      public M(int a) { this.a = a; }
+5      public virtual int F() { return a; }
+6      public int G() { return F() * 2; }
+7      public virtual string H() { return &quot;M&quot;; }
+8  }
+9  public class N : M
+10  {
+11      public N(int a) : base(a + 1) { }
+12      public override int F() { return a * 10; }
+13      public string Only() { return &quot;only&quot;; }
+14  }</code></pre>
+<p>השלימו את המפה. בכל תא כתבו: virtual, override, רגילה, או – אם הפעולה
+לא כתובה במחלקה.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 51%" />
+<col style="width: 24%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הפעולה</th>
+<th>ב-M</th>
+<th>ב-N</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F()</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>G()</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>H()</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Only()</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-2-ארבעה-קטעים">שאלה 2 ▂ – ארבעה קטעים</h3>
+<p>בכל הקטעים M m = new N(2);. מה תדפיס כל שורה? (רמז: מה הערך של
+a?)</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 72%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>השורה</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Console.WriteLine(m.F());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Console.WriteLine(m.G());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Console.WriteLine(m.H());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Console.WriteLine(((N)m).Only());</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="רמה-ב-שלושה-סוגי-תשובות">רמה ב' – שלושה סוגי תשובות</h2>
+<h3 id="שאלה-3-פלט-הידור-או-ריצה">שאלה 3 ▂▄ – פלט, הידור או ריצה</h3>
+<p>לכל קטע כתבו את הפלט, או "שגיאת הידור" או "שגיאת ריצה", ובמשפט אחד
+למה. המחלקות משאלה 1.</p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 70%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>הקטע</th>
+<th>תשובה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>M m = new N(2); Console.WriteLine(m.Only());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>N n = new M(2);</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>M m2 = new M(2); Console.WriteLine(((N)m2).Only());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>M m0 = new M(2); Console.WriteLine(m0.G());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>object o = new N(1); Console.WriteLine(((M)o).F());</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="רמה-ג-בסגנון-בגרות">רמה ג' – בסגנון בגרות</h2>
+<p>לשאלה 40 דקות, בלי רמזים.</p>
+<h3 id="שאלה-4-מעקב-25-נק">שאלה 4 ▂▄▆ – מעקב (25 נק')</h3>
+<pre class="csharp"><code> 1  public class R
+2  {
+3      protected string s;
+4      public R(string s) { this.s = s; }
+5      public virtual string Up() { return s.ToUpper(); }
+6      public string Twice() { return Up() + Up(); }
+7      public virtual int Len() { return s.Length; }
+8      public override string ToString() { return s + Len(); }
+9  }
+10  public class S : R
+11  {
+12      private int k;
+13      public S(string s, int k) : base(s + &quot;!&quot;) { this.k = k; }
+14      public override string Up() { return &quot;&lt;&quot; + base.Up() + &quot;&gt;&quot;; }
+15      public override int Len() { return base.Len() * k; }
+16      public int GetK() { return k; }
+17  }</code></pre>
+<p>בתוכנית הראשית נכתבו השורות:</p>
+<pre class="csharp"><code>R r1 = new R(&quot;ab&quot;);
+R r2 = new S(&quot;ab&quot;, 2);
+S s3 = new S(&quot;x&quot;, 3);</code></pre>
+<p>א. (24 נק') לכל קטע כתבו את הפלט, או את סוג השגיאה ולמה. כל קטע נבדק
+לבד.</p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 70%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>הקטע</th>
+<th>תשובה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Console.WriteLine(r1.Up() + r1.Len());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Console.WriteLine(r2.Up());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Console.WriteLine(r2.Twice());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Console.WriteLine(r2.Len());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Console.WriteLine(r2);</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Console.WriteLine(r2.GetK());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Console.WriteLine(((S)r2).GetK() + s3.Len());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>S s8 = (S)r1;</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Console.WriteLine(s3 + " " + s3.Twice());</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>ב. (1 נק') בקטע 3, Twice כתובה רק ב-R. הסבירו למה בכל זאת מופיעים
+בפלט הסימנים &lt; ו-&gt;.</p>
+
+</main></body></html>

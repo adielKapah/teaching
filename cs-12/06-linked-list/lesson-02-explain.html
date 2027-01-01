@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שרשרת חוליות – יסודות, שיעור 2 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/06-linked-list/index.html">שרשרת חוליות</a></nav>
+<p class="dl">⬇ <a href="lesson-02-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="שרשרת-חוליות-יסודות-שיעור-2-הסבר">שרשרת חוליות – יסודות, שיעור 2
+– הסבר</h1>
+<p>שם: ______________   כיתה: ________</p>
+<p>משתנה מסוג Node לא מחזיק חוליה. הוא מצביע על חוליה. כמה משתנים יכולים
+להצביע על אותה חוליה, ושינוי דרך אחד מהם נראה גם דרך האחרים.</p>
+<h2 id="בניית-שרשרת-ביד">בניית שרשרת ביד</h2>
+<pre class="csharp"><code>1  Node&lt;int&gt; n1 = new Node&lt;int&gt;(3);
+2  Node&lt;int&gt; n2 = new Node&lt;int&gt;(8);
+3  Node&lt;int&gt; n3 = new Node&lt;int&gt;(1);
+4  n1.SetNext(n2);
+5  n2.SetNext(n3);
+6  Node&lt;int&gt; n0 = new Node&lt;int&gt;(5, n1);</code></pre>
+<p>אחרי שורה 5 השרשרת היא n1 → 3 → 8 → 1 → null. בשורה 6 נוצרת חוליה
+חדשה שמצביעה על n1, ולכן n0 → 5 → 3 → 8 → 1 → null.</p>
+<h2 id="שני-סוגי-שינוי">שני סוגי שינוי</h2>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה כותבים</th>
+<th>מה משתנה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>q.SetValue(9)</td>
+<td>הערך שבחוליה. כל מי שמצביע עליה רואה את השינוי.</td>
+</tr>
+<tr class="even">
+<td>q = q.GetNext()</td>
+<td>רק המשתנה q. השרשרת לא משתנה.</td>
+</tr>
+<tr class="odd">
+<td>q.SetNext(null)</td>
+<td>החיבור. השרשרת נחתכת אחרי q.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="פרמטר-שזז-בתוך-פעולה">פרמטר שזז בתוך פעולה</h2>
+<p>כשמעבירים את first לפעולה, הפעולה מקבלת עותק של ההפניה. אם הפעולה
+מקדמת את הפרמטר, first של מי שקרא לה לא זז. אבל אם הפעולה משנה ערכים עם
+SetValue, השינוי נשאר בשרשרת.</p>
+<h2 id="שני-מצביעים">שני מצביעים</h2>
+<p>בפעולה Mystery מצביע אחד מתקדם חוליה אחת בכל סיבוב, והשני שתי חוליות.
+כשהמהיר מגיע לסוף, האיטי נמצא באמצע השרשרת.</p>
+<h2 id="שימו-לב">שימו לב</h2>
+<ul>
+<li><p><strong>מעקב אחרי מצביעים:</strong> מציירים קופסה לכל חוליה, וחץ
+לכל משתנה. בכל שורה מזיזים חץ אחד.</p></li>
+<li><p><strong>השמה אינה העתקה:</strong> אחרי Node&lt;int&gt; q = p לא
+נוצרת חוליה חדשה. יש שני חיצים לאותה קופסה.</p></li>
+<li><p><strong>לפני GetNext של GetNext</strong> בודקים שיש שתי חוליות
+קדימה.</p></li>
+</ul>
+
+</main></body></html>

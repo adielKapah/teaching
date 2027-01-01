@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>לולאת for – יחידת הוראה (בסיסי)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;family=Source+Code+Pro:wght@400;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;family=Source+Code+Pro:wght@400;700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style>:root {
+  --ink: #1B2A41;
+  --paper: #F7F5F0;
+  --paper2: #ECE8DF;
+  --accent: #E07A2E;
+  --soft: #4A5568;
+  --codebg: #1E2433;
+  --codefg: #E6E9EF;
+  --lnum: #7D89A0;
+  --kw: #F2A65A;
+  --str: #9FD3A0;
+  --good: #2F7D4F;
+}
+
+body { font-family: 'Rubik', Arial, sans-serif; color: var(--ink); }
+
+section {
+  padding: 128px;
+  direction: rtl;
+  text-align: right;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+section.alt { background: var(--paper2); }
+
+section.dark {
+  background: var(--ink);
+  color: var(--paper);
+  justify-content: center;
+}
+
+section.ticket {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+h1 { font-size: 120px; font-weight: 700; line-height: 1.1; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.15; }
+h3 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.45; }
+
+.eyebrow { font-size: 28px; font-weight: 600; color: var(--accent); letter-spacing: 1px; }
+section.dark .eyebrow { color: var(--kw); }
+section.ticket .eyebrow { color: var(--ink); }
+.sub { font-size: 40px; color: #C9D3E0; line-height: 1.35; }
+.lead { font-size: 36px; color: var(--soft); line-height: 1.4; }
+.small { font-size: 26px; color: var(--soft); }
+
+.cols { display: flex; flex-direction: row; gap: 64px; align-items: flex-start; }
+.cols3 { display: flex; flex-direction: row; gap: 40px; align-items: stretch; }
+.cols > div, .cols3 > div { flex: 1; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 24px; }
+
+.code {
+  direction: ltr;
+  text-align: left;
+  background: var(--codebg);
+  border-radius: 16px;
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+}
+.code p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 28px; line-height: 1.5; color: var(--codefg); white-space: nowrap; }
+.code .ln { color: var(--lnum); }
+.code .kw { color: var(--kw); }
+.code .st { color: var(--str); }
+
+.mono { font-family: 'Source Code Pro', 'Courier New', monospace; direction: ltr; text-align: left; }
+
+.card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 32px;
+  border-top: 8px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+section.alt .card { background: var(--paper); }
+.card p { font-size: 30px; color: var(--soft); }
+.card .big { font-size: 56px; font-weight: 700; color: var(--accent); }
+
+.answer {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 16px;
+  padding: 24px 36px;
+  font-size: 36px;
+  font-weight: 600;
+}
+section.ticket .answer { background: var(--paper); color: var(--ink); }
+
+.warn {
+  background: #FBE3D0;
+  border-right: 10px solid var(--accent);
+  border-radius: 12px;
+  padding: 24px 32px;
+  font-size: 32px;
+}
+
+table { font-size: 30px; color: var(--ink); }
+tr.head { background: var(--ink); color: var(--paper); }
+.ltr-table { direction: ltr; }
+
+.steps { display: flex; flex-direction: column; gap: 20px; }
+.step { display: flex; flex-direction: row; gap: 28px; align-items: center; }
+.step .n {
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 32px;
+  font-weight: 700;
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.step .t { font-size: 32px; }
+
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 400ms ease; }
+
+.rise { animation: rise 500ms ease both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+</style></head>
+<body>
+<div id="vbar"><a href="../../cs-foundations/07-unit-04-for-loop/index.html">→ חזרה</a><span class="t">לולאת for – יחידת הוראה (בסיסי)</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section lang="he" dir="rtl" id="cover" class="dark">
+<p class="eyebrow">⁧מדעי המחשב · C#&#8206; · הכנה לבגרות⁩</p>
+<h1>⁧לולאת for⁩</h1>
+<p class="sub">⁧חמישה שיעורים: מבנה הלולאה, מונה, צובר, מקסימום ומינימום, ושילוב תבניות.⁩</p>
+<aside>שער היחידה. היחידה כוללת 5 שיעורי הקניה. בכל שיעור יש שקף "מה יודפס?" וכרטיס יציאה.</aside>
+</section>
+<section lang="he" dir="rtl" id="l1-open" class="dark">
+<p class="eyebrow">⁧שיעור 1⁩</p>
+<h1>⁧מבנה לולאת for⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לכתוב לולאה שחוזרת מספר ידוע של פעמים, ולחשב כמה פעמים היא רצה.⁩</p>
+<aside>חימום (5 דקות): שאלה על פירוק ספרות מהיחידה הקודמת. כמה זה 473 % 10, וכמה זה 473 / 10? התשובות: 3 ו־47.</aside>
+</section>
+<section lang="he" dir="rtl" id="l1-why">
+<h2>⁧למה צריך לולאה?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧כדי להדפיס את המספרים 1 עד 5 בלי לולאה, כותבים חמש שורות כמעט זהות.⁩</p>
+<p class="lead">⁧ומה אם צריך להדפיס עד 1000? לולאה חוזרת על אותה פקודה, ורק המספר משתנה.⁩</p>
+<p class="answer fragment">⁧לולאת for מתאימה כשיודעים מראש כמה פעמים לחזור.⁩</p>
+</div>
+<div class="stack">
+<p class="small">⁧בלי לולאה:⁩</p>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span>Console.Write(1);</p>
+<p><span class="ln">2&#160;&#160;</span>Console.Write(2);</p>
+<p><span class="ln">3&#160;&#160;</span>Console.Write(3);</p>
+<p><span class="ln">4&#160;&#160;</span>Console.Write(4);</p>
+<p><span class="ln">5&#160;&#160;</span>Console.Write(5);</p>
+</div>
+<p class="small">⁧עם לולאה:⁩</p>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 5; i++)</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;Console.Write(i);</p>
+</div>
+</div>
+</div>
+<aside>שאלו את הכיתה: מה צריך לשנות בגרסה עם הלולאה כדי להגיע ל־1000? רק את המספר בתנאי.</aside>
+</section>
+<section lang="he" dir="rtl" id="l1-parts" class="alt">
+<h2>⁧שלושת החלקים של הלולאה⁩</h2>
+<div class="code">
+<p style="font-size:40px"><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 5; i++)</p>
+</div>
+<div class="cols3">
+<div class="card rise" style="--i:0">
+<h3>⁧1. התחלה⁩</h3>
+<p class="mono">int i = 1</p>
+<p>⁧מתבצעת פעם אחת בלבד, לפני הסיבוב הראשון.⁩</p>
+</div>
+<div class="card rise" style="--i:1">
+<h3>⁧2. תנאי⁩</h3>
+<p class="mono">i &lt;= 5</p>
+<p>⁧נבדק לפני כל סיבוב. כשהוא false, הלולאה נגמרת.⁩</p>
+</div>
+<div class="card rise" style="--i:2">
+<h3>⁧3. קידום⁩</h3>
+<p class="mono">i++</p>
+<p>⁧מתבצע בסוף כל סיבוב, ואז בודקים שוב את התנאי.⁩</p>
+</div>
+</div>
+<aside>המשתנה i נקרא משתנה הבקרה. הדגישו שהחלקים מופרדים בנקודה־פסיק, ושאחרי הסוגריים אין נקודה־פסיק.</aside>
+</section>
+<section lang="he" dir="rtl" id="l1-flow">
+<h2>⁧סדר הביצוע של הלולאה⁩</h2>
+<div class="cols">
+<div class="steps">
+<div class="step rise" style="--i:0"><p class="n">1</p><p class="t">⁧התחלה: המשתנה i מקבל ערך ראשון.⁩</p></div>
+<div class="step rise" style="--i:1"><p class="n">2</p><p class="t">⁧בודקים את התנאי. אם הוא false, יוצאים מהלולאה.⁩</p></div>
+<div class="step rise" style="--i:2"><p class="n">3</p><p class="t">⁧מבצעים את גוף הלולאה.⁩</p></div>
+<div class="step rise" style="--i:3"><p class="n">4</p><p class="t">⁧קידום: i משתנה.⁩</p></div>
+<div class="step rise" style="--i:4"><p class="n">5</p><p class="t">⁧חוזרים לשלב 2.⁩</p></div>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 3; i++)</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;Console.Write(i);</p>
+</div>
+<table class="ltr-table">
+<tr class="head"><th style="width:25%">⁦i⁩</th><th style="width:40%">⁦i &lt;= 3⁩</th><th style="width:35%">⁧פלט⁩</th></tr>
+<tr><td>⁦1⁩</td><td>⁦true⁩</td><td>⁦1⁩</td></tr>
+<tr><td>⁦2⁩</td><td>⁦true⁩</td><td>⁦2⁩</td></tr>
+<tr><td>⁦3⁩</td><td>⁦true⁩</td><td>⁦3⁩</td></tr>
+<tr><td>⁦4⁩</td><td>⁦false⁩</td><td>⁧סוף⁩</td></tr>
+</table>
+</div>
+</div>
+<aside>שימו לב לשורה האחרונה בטבלה: התנאי נבדק גם כש־i שווה 4, ורק אז הלולאה נגמרת. בסוף הלולאה i שווה 4, לא 3.</aside>
+</section>
+<section lang="he" dir="rtl" id="l1-vars" class="alt">
+<h2>⁧אפשר לשנות כל אחד מהחלקים⁩</h2>
+<table class="ltr-table">
+<tr class="head"><th style="width:46%">⁧קוד⁩</th><th style="width:24%">⁧פלט⁩</th><th style="width:30%">⁧הסבר⁩</th></tr>
+<tr><td>⁦for (int i = 10; i &gt;= 1; i--)⁩</td><td>⁦10 9 8 … 1⁩</td><td>⁧ספירה לאחור⁩</td></tr>
+<tr><td>⁦for (int i = 1; i &lt;= 9; i += 2)⁩</td><td>⁦1 3 5 7 9⁩</td><td>⁧קפיצות של 2⁩</td></tr>
+<tr><td>⁦for (int i = 1; i &lt;= 100; i *= 2)⁩</td><td>⁦1 2 4 8 16 32 64⁩</td><td>⁧כפל ב־2 בכל סיבוב⁩</td></tr>
+<tr><td>⁦for (int i = 5; i &lt; 5; i++)⁩</td><td>⁧אין פלט⁩</td><td>⁧התנאי false כבר בהתחלה⁩</td></tr>
+</table>
+<p class="warn">⁧כמה פעמים רצה לולאה? מונים את הערכים של i שמקיימים את התנאי.⁩</p>
+<aside>בכל שורה גוף הלולאה הוא Console.Write(i + " "). שאלו לפני שחושפים: למה בשורה השלישית אין 128?</aside>
+</section>
+<section lang="he" dir="rtl" id="l1-what">
+<p class="eyebrow">⁧שיעור 1 · בדיקת הבנה⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 20; i &gt;= 5; i -= 5)</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;Console.Write(i + <span class="st">" "</span>);</p>
+</div>
+<p class="lead">⁧כתבו את התשובה במחברת לפני שחושפים.⁩</p>
+<div class="answer fragment"><p class="mono" style="font-size:40px">20 15 10 5</p></div>
+<p class="lead fragment">⁧הלולאה רצה 4 פעמים. אחרי 5 הערך הבא הוא 0, והתנאי כבר לא מתקיים.⁩</p>
+<aside>טעות נפוצה: לכתוב גם 0. הדגישו שהתנאי נבדק לפני ההדפסה.</aside>
+</section>
+<section lang="he" dir="rtl" id="l1-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 1⁩</p>
+<h2>⁧כמה פעמים רצה הלולאה, ומה יודפס?⁩</h2>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; 12; i += 3)</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;Console.Write(i + <span class="st">" "</span>);</p>
+</div>
+<p class="answer fragment">⁧התשובה: 4 פעמים. הפלט הוא ⁦0 3 6 9⁩.⁩</p>
+<aside>אספו את הכרטיסים ביציאה. תלמיד שכתב 5 פעמים או הוסיף 12 לא הבין שהתנאי הוא קטן ממש.</aside>
+</section>
+<section lang="he" dir="rtl" id="l2-open" class="dark">
+<p class="eyebrow">⁧שיעור 2⁩</p>
+<h1>⁧קלט בלולאה ומונה⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לקלוט כמה ערכים בלולאה, ולספור כמה מהם מקיימים תנאי.⁩</p>
+<aside>חימום (5 דקות): כמה פעמים רצה הלולאה for (int i = 2; i &lt;= 10; i += 2)? התשובה: 5 פעמים.</aside>
+</section>
+<section lang="he" dir="rtl" id="l2-input">
+<h2>⁧קלט בתוך הלולאה⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧כשהקליטה נמצאת בתוך הלולאה, בכל סיבוב נקלט ערך חדש לאותו משתנה.⁩</p>
+<p class="lead">⁧הערך הקודם נמחק. לכן מטפלים בכל ערך באותו סיבוב שבו הוא נקלט.⁩</p>
+<p class="warn">⁧המשתנה i סופר סיבובים. המשתנה num מחזיק את הערך שנקלט.⁩</p>
+</div>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 5; i++)</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> num =</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;Console.WriteLine(num * 2);</p>
+<p><span class="ln">6&#160;&#160;</span>}</p>
+</div>
+</div>
+<aside>הריצו את הקוד בכיתה עם 5 מספרים. שאלו: אחרי הלולאה, איזה ערך נמצא ב־num? בעצם num לא קיים מחוץ ללולאה, כי הוגדר בתוכה.</aside>
+</section>
+<section lang="he" dir="rtl" id="l2-counter" class="alt">
+<h2>⁧תבנית המונה: שלושה מקומות בקוד⁩</h2>
+<div class="cols3">
+<div class="card rise" style="--i:0">
+<h3>⁧לפני הלולאה⁩</h3>
+<p class="mono">int count = 0;</p>
+<p>⁧מאתחלים פעם אחת בלבד.⁩</p>
+</div>
+<div class="card rise" style="--i:1">
+<h3>⁧בתוך הלולאה⁩</h3>
+<p class="mono">if (...) count++;</p>
+<p>⁧מגדילים ב־1 רק כשהתנאי מתקיים.⁩</p>
+</div>
+<div class="card rise" style="--i:2">
+<h3>⁧אחרי הלולאה⁩</h3>
+<p class="mono">Console.WriteLine(count);</p>
+<p>⁧מדפיסים פעם אחת, בסוף.⁩</p>
+</div>
+</div>
+<p class="warn">⁧הוסיפו את התבנית לדף התבניות שלכם. בבגרות מותר להיעזר בו.⁩</p>
+<aside>הדגישו את שלושת המקומות. רוב הטעויות של מונה הן מונה שנמצא במקום הלא נכון.</aside>
+</section>
+<section lang="he" dir="rtl" id="l2-example">
+<h2>⁧דוגמה: כמה מספרים זוגיים?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧התוכנית קולטת 10 מספרים שלמים ומדפיסה כמה מהם זוגיים.⁩</p>
+<p class="lead">⁧מספר זוגי הוא מספר שהשארית שלו בחלוקה ל־2 היא 0.⁩</p>
+<p class="answer fragment">⁧עבור הקלט 4, 7, 10, 3, 8, 1, 6, 9, 2, 5 יודפס 5.⁩</p>
+</div>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> count = 0;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 10; i++)</p>
+<p><span class="ln">3&#160;&#160;</span>{</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> num =</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (num % 2 == 0)</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count++;</p>
+<p><span class="ln">8&#160;&#160;</span>}</p>
+<p><span class="ln">9&#160;&#160;</span>Console.WriteLine(count);</p>
+</div>
+</div>
+<aside>הריצו עם הכיתה את הקלט שבשקף. שאלו: מה צריך לשנות כדי לספור את האי־זוגיים? התשובה: num % 2 != 0.</aside>
+</section>
+<section lang="he" dir="rtl" id="l2-mistakes" class="alt">
+<h2>⁧שתי טעויות נפוצות⁩</h2>
+<div class="cols">
+<div class="stack">
+<h3>⁧טעות 1: אתחול בתוך הלולאה⁩</h3>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 10; i++)</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> count = 0;</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;...</p>
+<p><span class="ln">5&#160;&#160;</span>}</p>
+</div>
+<p class="lead">⁧המונה מתאפס בכל סיבוב. בנוסף, אחרי הלולאה הוא לא קיים בכלל.⁩</p>
+</div>
+<div class="stack">
+<h3>⁧טעות 2: הדפסה בתוך הלולאה⁩</h3>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 10; i++)</p>
+<p><span class="ln">2&#160;&#160;</span>{</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;...</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;Console.WriteLine(count);</p>
+<p><span class="ln">5&#160;&#160;</span>}</p>
+</div>
+<p class="lead">⁧התוצאה מודפסת 10 פעמים, במקום פעם אחת בסוף.⁩</p>
+</div>
+</div>
+<aside>תרגיל 2.5 בחוברת מבוסס על הטעות הראשונה.</aside>
+</section>
+<section lang="he" dir="rtl" id="l2-what">
+<p class="eyebrow">⁧שיעור 2 · בדיקת הבנה⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> count = 0;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 20; i++)</p>
+<p><span class="ln">3&#160;&#160;</span>{</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (i % 4 == 0)</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count++;</p>
+<p><span class="ln">6&#160;&#160;</span>}</p>
+<p><span class="ln">7&#160;&#160;</span>Console.WriteLine(count);</p>
+</div>
+<p class="answer fragment">⁧יודפס 5. נספרו המספרים 4, 8, 12, 16, 20.⁩</p>
+<aside>שאלת המשך: מה יודפס אם התנאי בשורה 2 הוא i &lt; 20? התשובה: 4.</aside>
+</section>
+<section lang="he" dir="rtl" id="l2-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 2⁩</p>
+<h2>⁧כתבו תוכנית שקולטת 6 מחירים, ומדפיסה כמה מהם גבוהים מ־100.⁩</h2>
+<div class="code fragment">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> count = 0;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 6; i++)</p>
+<p><span class="ln">3&#160;&#160;</span>{</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">double</span> price = <span class="kw">double</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (price &gt; 100)</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count++;</p>
+<p><span class="ln">7&#160;&#160;</span>}</p>
+<p><span class="ln">8&#160;&#160;</span>Console.WriteLine(count);</p>
+</div>
+<aside>בדקו בכרטיסים: האם המונה מאותחל לפני הלולאה, והאם ההדפסה אחריה? אלה שני הדברים החשובים.</aside>
+</section>
+<section lang="he" dir="rtl" id="l3-open" class="dark">
+<p class="eyebrow">⁧שיעור 3⁩</p>
+<h1>⁧צובר: סכום, ממוצע ומכפלה⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לחשב סכום וממוצע של ערכים שנקלטים בלולאה, ולהימנע מחלוקת שלמים.⁩</p>
+<aside>חימום (5 דקות): באילו שלושה מקומות בקוד מופיעה תבנית המונה? התשובה: אתחול לפני הלולאה, הגדלה בתוך if, הדפסה אחרי הלולאה.</aside>
+</section>
+<section lang="he" dir="rtl" id="l3-acc">
+<h2>⁧תבנית הצובר: סכום⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧צובר הוא משתנה שמוסיפים לו את הערך שנקלט, בכל סיבוב.⁩</p>
+<p class="lead">⁧כמו מונה, מאתחלים אותו לפני הלולאה ומדפיסים אחריה. ההבדל: מוסיפים את הערך עצמו, ולא 1.⁩</p>
+<p class="answer fragment">⁧עבור הקלט 4, 7, 2, 10, 5 יודפס 28.⁩</p>
+</div>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> sum = 0;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 5; i++)</p>
+<p><span class="ln">3&#160;&#160;</span>{</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> num =</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;sum += num;</p>
+<p><span class="ln">7&#160;&#160;</span>}</p>
+<p><span class="ln">8&#160;&#160;</span>Console.WriteLine(sum);</p>
+</div>
+</div>
+<aside>הזכירו ש־sum += num זה קיצור של sum = sum + num. עשו מעקב קצר על הלוח עם הקלט שבשקף.</aside>
+</section>
+<section lang="he" dir="rtl" id="l3-avg" class="alt">
+<h2>⁧ממוצע: זהירות מחלוקת שלמים⁩</h2>
+<p class="lead">⁧ארבעה ציונים: 85, 90, 72, 80. הסכום הוא 327.⁩</p>
+<table class="ltr-table">
+<tr class="head"><th style="width:45%">⁧קוד⁩</th><th style="width:20%">⁧פלט⁩</th><th style="width:35%">⁧הסבר⁩</th></tr>
+<tr><td>⁦sum / 4⁩</td><td>⁦81⁩</td><td>⁧חלוקת שלמים, השארית נזרקת⁩</td></tr>
+<tr><td>⁦(double)sum / 4⁩</td><td>⁦81.75⁩</td><td>⁧נכון: ממירים לפני החלוקה⁩</td></tr>
+<tr><td>⁦(double)(sum / 4)⁩</td><td>⁦81⁩</td><td>⁧מאוחר מדי: החלוקה כבר נעשתה⁩</td></tr>
+</table>
+<p class="warn">⁧ממוצע = צובר חלקי מונה. כשמחשבים ממוצע של חלק מהערכים, מחלקים במונה ולא במספר הסיבובים.⁩</p>
+<aside>השורה השלישית היא מלכודת נפוצה בבגרות. בקשו מהתלמידים להסביר למה היא מדפיסה 81.</aside>
+</section>
+<section lang="he" dir="rtl" id="l3-product">
+<h2>⁧צובר של מכפלה מתחיל ב־1⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧עצרת של n היא המכפלה ⁦1·2·3·…·n⁩. למשל, עצרת של 5 היא 120.⁩</p>
+<p class="lead">⁧אם מאתחלים את הצובר ב־0, כל המכפלה תהיה 0.⁩</p>
+<p class="answer fragment">⁧כלל: סכום מתחיל ב־0, ומכפלה מתחילה ב־1.⁩</p>
+</div>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> n = <span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">int</span> fact = 1;</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= n; i++)</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;fact *= i;</p>
+<p><span class="ln">5&#160;&#160;</span>Console.WriteLine(fact);</p>
+</div>
+</div>
+<aside>כאן הצובר מצטבר מ־i עצמו, ולא מקלט. זה מראה שצובר יכול לצבור כל ערך.</aside>
+</section>
+<section lang="he" dir="rtl" id="l3-compare" class="alt">
+<h2>⁧מונה, צובר ומכפלה: מה ההבדל?⁩</h2>
+<table>
+<tr class="head"><th style="width:26%;text-align:right">⁧תבנית⁩</th><th style="width:16%;text-align:right">⁧אתחול⁩</th><th style="width:28%;text-align:right">⁧בתוך הלולאה⁩</th><th style="width:30%;text-align:right">⁧דוגמה⁩</th></tr>
+<tr><td>⁧מונה⁩</td><td>⁦0⁩</td><td>⁦count++⁩</td><td>⁧כמה ציונים מעל 90⁩</td></tr>
+<tr><td>⁧צובר סכום⁩</td><td>⁦0⁩</td><td>⁦sum += num⁩</td><td>⁧סכום הציונים⁩</td></tr>
+<tr><td>⁧צובר מכפלה⁩</td><td>⁦1⁩</td><td>⁦fact *= i⁩</td><td>⁧עצרת של n⁩</td></tr>
+</table>
+<p class="lead">⁧בכל שלוש התבניות: אתחול לפני הלולאה, עדכון בתוכה, הדפסה אחריה.⁩</p>
+<aside>קראו את הטבלה מימין לשמאל. בקשו מהתלמידים להוסיף את שלוש התבניות לדף התבניות שלהם.</aside>
+</section>
+<section lang="he" dir="rtl" id="l3-what">
+<p class="eyebrow">⁧שיעור 3 · בדיקת הבנה⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> sum = 0;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 4; i++)</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;sum += i * i;</p>
+<p><span class="ln">4&#160;&#160;</span>Console.WriteLine(sum);</p>
+</div>
+<p class="answer fragment">⁧יודפס 30, כי ⁦1 + 4 + 9 + 16 = 30⁩.⁩</p>
+<aside>אפשר לבקש טבלת מעקב קצרה עם העמודות i, i * i, sum.</aside>
+</section>
+<section lang="he" dir="rtl" id="l3-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 3⁩</p>
+<h2>⁧מה יודפס עבור הקלט 4? ומה יודפס אם בשורה 2 המשתנה fact יתחיל ב־0?⁩</h2>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> n = <span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">int</span> fact = 1;</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= n; i++)</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;fact *= i;</p>
+<p><span class="ln">5&#160;&#160;</span>Console.WriteLine(fact);</p>
+</div>
+<p class="answer fragment">⁧התשובה: 24. עם אתחול ל־0 יודפס 0.⁩</p>
+<aside>תלמיד שעונה 10 בלבל בין צובר סכום לצובר מכפלה.</aside>
+</section>
+<section lang="he" dir="rtl" id="l4-open" class="dark">
+<p class="eyebrow">⁧שיעור 4⁩</p>
+<h1>⁧מקסימום ומינימום⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו למצוא את הערך הגדול או הקטן ביותר, ואת המיקום שלו.⁩</p>
+<aside>חימום (5 דקות): מה יודפס? sum מתחיל ב־0 ומוסיפים לו את i עבור i מ־1 עד 5. התשובה: 15.</aside>
+</section>
+<section lang="he" dir="rtl" id="l4-idea">
+<h2>⁧הרעיון: האלוף הנוכחי⁩</h2>
+<div class="steps">
+<div class="step rise" style="--i:0"><p class="n">1</p><p class="t">⁧הערך הראשון שנקלט הוא האלוף הראשון.⁩</p></div>
+<div class="step rise" style="--i:1"><p class="n">2</p><p class="t">⁧כל ערך חדש מתמודד מול האלוף.⁩</p></div>
+<div class="step rise" style="--i:2"><p class="n">3</p><p class="t">⁧אם הערך החדש גדול יותר, הוא האלוף החדש.⁩</p></div>
+<div class="step rise" style="--i:3"><p class="n">4</p><p class="t">⁧בסוף הלולאה, האלוף הוא המקסימום.⁩</p></div>
+</div>
+<p class="warn">⁧מאתחלים את max מהערך הראשון, ולא מ־0 ולא ממספר שבחרנו.⁩</p>
+<aside>אפשר להמחיש עם התלמידים: כל אחד בתורו אומר את הגובה שלו, והמורה זוכר רק את הגבוה ביותר עד עכשיו.</aside>
+</section>
+<section lang="he" dir="rtl" id="l4-code" class="alt">
+<h2>⁧מקסימום בקוד⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧שורות 1–2 קולטות את הערך הראשון לפני הלולאה, ולכן הלולאה מתחילה מ־2.⁩</p>
+<p class="lead">⁧למינימום משנים רק את הסימן בשורה 7, מגדול לקטן.⁩</p>
+<p class="answer fragment">⁧עבור הקלט 5, 3, 17, 20, 8, 17, 0, 12, 1, 6 יודפס 20.⁩</p>
+</div>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> max =</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 2; i &lt;= 10; i++)</p>
+<p><span class="ln">4&#160;&#160;</span>{</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> num =</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (num &gt; max)</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;max = num;</p>
+<p><span class="ln">9&#160;&#160;</span>}</p>
+<p><span class="ln">10&#160;</span>Console.WriteLine(max);</p>
+</div>
+</div>
+<aside>הקליטה מפוצלת לשתי שורות רק כדי שתיכנס בשקף. בקוד אמיתי היא שורה אחת.</aside>
+</section>
+<section lang="he" dir="rtl" id="l4-pos">
+<h2>⁧מקסימום וגם המיקום שלו⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧שומרים משתנה נוסף, pos, ומעדכנים אותו יחד עם max באותו בלוק.⁩</p>
+<p class="lead">⁧הקלט הוא 4, 9, 2, 9, 7. הערך 9 מופיע פעמיים.⁩</p>
+<p class="answer fragment">⁧עם הסימן ⁦&gt;⁩ יודפס ⁦9 2⁩: המיקום הראשון.⁩</p>
+<p class="answer fragment">⁧עם הסימן ⁦&gt;=⁩ יודפס ⁦9 4⁩: המיקום האחרון.⁩</p>
+</div>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> max =</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">int</span> pos = 1;</p>
+<p><span class="ln">4&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 2; i &lt;= 5; i++)</p>
+<p><span class="ln">5&#160;&#160;</span>{</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> num =</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (num &gt; max)</p>
+<p><span class="ln">9&#160;&#160;</span>&#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">10&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;max = num;</p>
+<p><span class="ln">11&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;pos = i;</p>
+<p><span class="ln">12&#160;</span>&#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">13&#160;</span>}</p>
+<p><span class="ln">14&#160;</span>Console.WriteLine(max + <span class="st">" "</span> + pos);</p>
+</div>
+</div>
+<aside>תרגיל 4.5 בחוברת הוא כתיבת תוכנית לפי הקוד הזה: הציון הגבוה ומספר התלמיד. בבגרות כתוב בדרך כלל "הניחו שיש רק אחד", ואז אין הבדל.</aside>
+</section>
+<section lang="he" dir="rtl" id="l4-trap" class="alt">
+<h2>⁧מלכודת: אתחול ב־0⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧הקלט הוא 8−, 3−, 15−, 4−, 10−. המקסימום האמיתי הוא 3−.⁩</p>
+<p class="lead">⁧אבל אף מספר לא גדול מ־0, ולכן max לא מתעדכן אף פעם.⁩</p>
+<p class="answer fragment">⁧יודפס 0, מספר שבכלל לא נקלט.⁩</p>
+<p class="warn fragment">⁧הפתרון: לקלוט את הערך הראשון לתוך max לפני הלולאה.⁩</p>
+</div>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> max = 0;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 5; i++)</p>
+<p><span class="ln">3&#160;&#160;</span>{</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> num =</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (num &gt; max)</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;max = num;</p>
+<p><span class="ln">8&#160;&#160;</span>}</p>
+<p><span class="ln">9&#160;&#160;</span>Console.WriteLine(max);</p>
+</div>
+</div>
+<aside>זהו תרגיל 4.3 בחוברת. אותה בעיה קורית במינימום שמאותחל ל־0 כשכל הערכים חיוביים.</aside>
+</section>
+<section lang="he" dir="rtl" id="l4-what" style="gap:24px">
+<p class="eyebrow">⁧שיעור 4 · בדיקת הבנה⁩</p>
+<h2>⁧מה יודפס עבור הקלט 5, 2, 7, 2, 9?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧כתבו את התשובה במחברת לפני שחושפים.⁩</p>
+<p class="answer fragment">⁧יודפס ⁦2 2⁩.⁩</p>
+<p class="lead fragment">⁧הערך 2 השני לא קטן ממש מ־2, ולכן pos לא משתנה.⁩</p>
+</div>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> min =</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">int</span> pos = 1;</p>
+<p><span class="ln">4&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 2; i &lt;= 5; i++)</p>
+<p><span class="ln">5&#160;&#160;</span>{</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> num =</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (num &lt; min)</p>
+<p><span class="ln">9&#160;&#160;</span>&#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">10&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;min = num;</p>
+<p><span class="ln">11&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;pos = i;</p>
+<p><span class="ln">12&#160;</span>&#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">13&#160;</span>}</p>
+<p><span class="ln">14&#160;</span>Console.WriteLine(min + <span class="st">" "</span> + pos);</p>
+</div>
+</div>
+<aside>אם הזמן מאפשר, שאלו: מה יודפס אם בשורה 8 כתוב &lt;=? התשובה: 2 4.</aside>
+</section>
+<section lang="he" dir="rtl" id="l4-exit" class="ticket" style="gap:24px">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 4⁩</p>
+<h2>⁧הקוד אמור להדפיס את הטמפרטורה הנמוכה מתוך 7. מה הבעיה, ואיך מתקנים?⁩</h2>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">double</span> min = 0;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 7; i++)</p>
+<p><span class="ln">3&#160;&#160;</span>{</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">double</span> t = <span class="kw">double</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (t &lt; min)</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;min = t;</p>
+<p><span class="ln">7&#160;&#160;</span>}</p>
+<p><span class="ln">8&#160;&#160;</span>Console.WriteLine(min);</p>
+</div>
+<p class="answer fragment">⁧אם כל הטמפרטורות חיוביות, יודפס 0. מתקנים: קולטים את הטמפרטורה הראשונה לתוך min, והלולאה מתחילה מ־2.⁩</p>
+<aside>תלמיד שמציע לאתחל ל־100 צודק רק אם ידוע שכל הטמפרטורות קטנות מ־100. הפתרון הבטוח הוא תמיד הערך הראשון.</aside>
+</section>
+<section lang="he" dir="rtl" id="l5-open" class="dark">
+<p class="eyebrow">⁧שיעור 5⁩</p>
+<h1>⁧שילוב תבניות, מעקב והנדסה הפוכה⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לשלב כמה תבניות בלולאה אחת, לבנות טבלת מעקב ולמצוא קלט שנותן פלט מבוקש.⁩</p>
+<aside>חימום (5 דקות): למה לא מאתחלים max ל־0? התשובה: אם כל הערכים שליליים, יודפס 0.</aside>
+</section>
+<section lang="he" dir="rtl" id="l5-combine" style="gap:24px">
+<h2>⁧שלוש תבניות בלולאה אחת⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧התוכנית קולטת 8 ציונים, ובלולאה אחת מחשבת סכום, מקסימום ומספר נכשלים.⁩</p>
+<p class="lead">⁧כל תבנית שומרת על המבנה שלה: אתחול לפני, עדכון בפנים, הדפסה אחרי.⁩</p>
+<p class="answer fragment">⁧עבור 70, 45, 88, 92, 50, 61, 92, 77 יודפס 71.875, אחר כך 92, ואחר כך 2.⁩</p>
+</div>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> sum = 0, fail = 0, max = 0;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 8; i++)</p>
+<p><span class="ln">3&#160;&#160;</span>{</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> g =</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;sum += g;</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (i == 1 || g &gt; max)</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;max = g;</p>
+<p><span class="ln">9&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (g &lt; 55)</p>
+<p><span class="ln">10&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;fail++;</p>
+<p><span class="ln">11&#160;</span>}</p>
+<p><span class="ln">12&#160;</span>Console.WriteLine((<span class="kw">double</span>)sum / 8);</p>
+<p><span class="ln">13&#160;</span>Console.WriteLine(max);</p>
+<p><span class="ln">14&#160;</span>Console.WriteLine(fail);</p>
+</div>
+</div>
+<aside>שימו לב לשורה 7: התנאי i == 1 מאתחל את max מהציון הראשון בתוך הלולאה. זו דרך נוספת לאתחול מהערך הראשון.</aside>
+</section>
+<section lang="he" dir="rtl" id="l5-trace" class="alt">
+<h2>⁧איך בונים טבלת מעקב?⁩</h2>
+<div class="steps">
+<div class="step rise" style="--i:0"><p class="n">1</p><p class="t">⁧עמודה לכל משתנה שמשתנה, עמודה לתנאי ועמודה לפלט.⁩</p></div>
+<div class="step rise" style="--i:1"><p class="n">2</p><p class="t">⁧שורה ראשונה: הערכים ההתחלתיים, לפני הלולאה.⁩</p></div>
+<div class="step rise" style="--i:2"><p class="n">3</p><p class="t">⁧שורה חדשה בכל סיבוב. כותבים רק ערכים שהשתנו.⁩</p></div>
+<div class="step rise" style="--i:3"><p class="n">4</p><p class="t">⁧שורה אחרונה: התנאי שווה false, והלולאה נגמרת.⁩</p></div>
+<div class="step rise" style="--i:4"><p class="n">5</p><p class="t">⁧בעמודת הפלט כותבים בדיוק מה מודפס, כולל רווחים.⁩</p></div>
+</div>
+<p class="warn">⁧בבגרות, שאלה 1 היא תמיד שאלת מעקב. העמודות מוגדרות בשאלה, ולכן משתמשים בהן בדיוק.⁩</p>
+<aside>הזכירו את טבלאות המעקב בתרגילים 2.4 ו־3.4 בחוברת.</aside>
+</section>
+<section lang="he" dir="rtl" id="l5-reverse">
+<h2>⁧הנדסה הפוכה: מהפלט אל הקלט⁩</h2>
+<div class="cols">
+<div class="steps">
+<div class="step rise" style="--i:0"><p class="n">1</p><p class="t">⁧מבינים מה הקוד עושה, במשפט אחד.⁩</p></div>
+<div class="step rise" style="--i:1"><p class="n">2</p><p class="t">⁧מחליטים אילו ערכים צריכים לקיים את התנאי, ואילו לא.⁩</p></div>
+<div class="step rise" style="--i:2"><p class="n">3</p><p class="t">⁧בוחרים מספרים פשוטים שמתאימים.⁩</p></div>
+<div class="step rise" style="--i:3"><p class="n">4</p><p class="t">⁧בודקים את הקלט בטבלת מעקב קצרה.⁩</p></div>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> count = 0;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 3; i++)</p>
+<p><span class="ln">3&#160;&#160;</span>{</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> num =</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (num &gt; 10)</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count++;</p>
+<p><span class="ln">8&#160;&#160;</span>}</p>
+<p><span class="ln">9&#160;&#160;</span>Console.WriteLine(count);</p>
+</div>
+<p class="lead">⁧תנו קלט שעבורו יודפס 2.⁩</p>
+<p class="answer fragment">⁧לדוגמה: 20, 5, 30. שני מספרים גדולים מ־10, ואחד לא.⁩</p>
+</div>
+</div>
+<aside>הדגישו את ערך הגבול: הקלט 10 לא נספר, כי התנאי הוא גדול ממש.</aside>
+</section>
+<section lang="he" dir="rtl" id="l5-pattern" class="alt">
+<h2>⁧איזו תבנית מתאימה?⁩</h2>
+<div class="cols">
+<div class="card">
+<h3>⁧כמה תלמידים נכשלו במבחן?⁩</h3>
+<p class="fragment">⁧מונה. מתחיל ב־0, ותנאי: ציון קטן מ־55.⁩</p>
+</div>
+<div class="card">
+<h3>⁧מה סכום התרומות שנאספו?⁩</h3>
+<p class="fragment">⁧צובר. מתחיל ב־0, ומוסיפים כל תרומה.⁩</p>
+</div>
+</div>
+<div class="cols">
+<div class="card">
+<h3>⁧מה הזמן המהיר ביותר במרוץ?⁩</h3>
+<p class="fragment">⁧מינימום, ולא מקסימום: זמן מהיר הוא זמן קטן.⁩</p>
+</div>
+<div class="card">
+<h3>⁧באיזה יום היה הכי חם?⁩</h3>
+<p class="fragment">⁧מקסימום עם מיקום. שומרים גם את מספר היום.⁩</p>
+</div>
+</div>
+<aside>זהו תרגיל 5.2 בחוברת בגרסה מקוצרת. בקשו מהתלמידים לענות לפני כל לחיצה.</aside>
+</section>
+<section lang="he" dir="rtl" id="l5-what">
+<p class="eyebrow">⁧שיעור 5 · בדיקת הבנה⁩</p>
+<h2>⁧מה יודפס עבור הקלט 30, 45, 60, 7?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧בנו טבלת מעקב עם העמודות i, num, ⁦num % 10⁩, count, sum.⁩</p>
+<p class="answer fragment">⁧יודפס ⁦2 90⁩. נספרו 30 ו־60, שסכומם 90.⁩</p>
+</div>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> count = 0, sum = 0;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 1; i &lt;= 4; i++)</p>
+<p><span class="ln">3&#160;&#160;</span>{</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> num =</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (⁦num % 10⁩ == 0)</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count++;</p>
+<p><span class="ln">9&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;sum += num;</p>
+<p><span class="ln">10&#160;</span>&#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">11&#160;</span>}</p>
+<p><span class="ln">12&#160;</span>Console.WriteLine(count + <span class="st">" "</span> + sum);</p>
+</div>
+</div>
+<aside>מה מטרת הקוד? הוא סופר את המספרים שמתחלקים ב־10 ומחשב את סכומם.</aside>
+</section>
+<section lang="he" dir="rtl" id="l5-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 5⁩</p>
+<h2>⁧השתמשו בקוד מהשקף הקודם. תנו קלט של 4 מספרים שעבורו יודפס ⁦0 0⁩, וקלט שעבורו יודפס ⁦4 100⁩.⁩</h2>
+<p class="answer fragment">⁧לדוגמה: 1, 2, 3, 4 נותן ⁦0 0⁩.⁩</p>
+<p class="answer fragment">⁧לדוגמה: 10, 20, 30, 40 נותן ⁦4 100⁩.⁩</p>
+<aside>יש עוד תשובות נכונות. בדקו שבקלט השני כל ארבעת המספרים מתחלקים ב־10, ושסכומם 100.</aside>
+</section>
+<section lang="he" dir="rtl" id="summary" class="alt" style="gap:32px">
+<h2>⁧סיכום היחידה: לדף התבניות⁩</h2>
+<table>
+<tr class="head"><th style="width:20%;text-align:right">⁧תבנית⁩</th><th style="width:22%;text-align:right">⁧אתחול⁩</th><th style="width:24%;text-align:right">⁧בתוך הלולאה⁩</th><th style="width:34%;text-align:right">⁧שימו לב⁩</th></tr>
+<tr><td>⁧מונה⁩</td><td>⁦0⁩</td><td>⁦if (...) count++⁩</td><td>⁧הדפסה אחרי הלולאה⁩</td></tr>
+<tr><td>⁧צובר סכום⁩</td><td>⁦0⁩</td><td>⁦sum += num⁩</td><td>⁧ממוצע: להמיר ל־double⁩</td></tr>
+<tr><td>⁧צובר מכפלה⁩</td><td>⁦1⁩</td><td>⁦fact *= i⁩</td><td>⁧לא לאתחל ב־0⁩</td></tr>
+<tr><td>⁧מקסימום⁩</td><td>⁧הערך הראשון⁩</td><td>⁦if (num &gt; max)⁩</td><td>⁧הסימן ⁦&gt;⁩ שומר את הראשון⁩</td></tr>
+<tr><td>⁧מינימום⁩</td><td>⁧הערך הראשון⁩</td><td>⁦if (num &lt; min)⁩</td><td>⁧זמן מהיר הוא מינימום⁩</td></tr>
+</table>
+<p class="mono" style="font-size:36px">for (int i = 1; i &lt;= n; i++)</p>
+<p class="lead">⁧התחלה, תנאי, קידום. התנאי נבדק לפני כל סיבוב.⁩</p>
+<aside>זהו השקף לצילום או להדפסה. עודדו את התלמידים להעתיק אותו לדף התבניות שהם מכינים לבגרות.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף פתיחה – שינוי ערכים בשרשרת חוליות (פתרונות)</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/06-linked-list/index.html">שרשרת חוליות</a></nav>
+<p class="dl">⬇ <a href="solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-פתיחה-שינוי-ערכים-בשרשרת-חוליות-פתרונות">דף פתיחה – שינוי
+ערכים בשרשרת חוליות (פתרונות)</h1>
+<p>‏24 בנוב׳ 2026‏ · @adiel</p>
+<p>פתרונות לדף הפתיחה. כל המעקבים נבדקו בהרצה. הדפסת שרשרת
+ב־Console.WriteLine משתמשת ב־ToString של Node ומדפיסה בסגנון 5,3,8,.</p>
+<h2 id="רמה-א-בלי-לולאות">רמה א' – בלי לולאות</h2>
+<p><strong>שאלה 1 – בונים שרשרת.</strong></p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 49%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>מה קורה</th>
+<th>השרשרת (מ־ c)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>נוצרת חוליה a עם 4</td>
+<td>4 → null</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>b עם 7, מצביעה על a</td>
+<td>7 → 4</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>c עם 2, מצביעה על b</td>
+<td>2 → 7 → 4</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>a מקבלת 4×3</td>
+<td>2 → 7 → 12</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>b מקבלת 2+12</td>
+<td>2 → 14 → 12</td>
+</tr>
+</tbody>
+</table>
+<p>א. יודפס 2,14,12,</p>
+<p>ב. c היא הראש: אף חוליה לא מצביעה עליה. השרשרת נבנתה מהסוף להתחלה –
+החוליה שנוצרה ראשונה (a) היא האחרונה.</p>
+<p><strong>שאלה 2 – שתי הפניות לאותה חוליה.</strong></p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 30%" />
+<col style="width: 30%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>p מצביעה על</th>
+<th>q מצביעה על</th>
+<th>lst</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1–2</td>
+<td>חוליה 1</td>
+<td>חוליה 2</td>
+<td>5 → 8 → 3</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>חוליה 1</td>
+<td>חוליה 2</td>
+<td>10 → 8 → 3</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>חוליה 1</td>
+<td>חוליה 2</td>
+<td>10 → 18 → 3</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>חוליה 2</td>
+<td>חוליה 2</td>
+<td>10 → 18 → 3</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>חוליה 2</td>
+<td>חוליה 2</td>
+<td>10 → 17 → 3</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>חוליה 2</td>
+<td>חוליה 2</td>
+<td>10 → 17 → 17</td>
+</tr>
+</tbody>
+</table>
+<p>א. יודפס 10,17,17,</p>
+<p>ב. אף אחת. אין בקטע new – רק הפניות חדשות לחוליות קיימות.</p>
+<p>ג. שתיהן מצביעות על החוליה השנייה. לכן שינוי דרך p בשורה 6 נראה גם
+דרך q בשורה 7. זו הנקודה המרכזית של השאלה.</p>
+<p><strong>שאלה 3 – כותבים בלי לולאה.</strong></p>
+<p>א.</p>
+<pre class="csharp"><code>1  lst.GetNext().SetValue(0);</code></pre>
+<p>ב. צריך משתנה עזר – בלי temp הערך הראשון נדרס.</p>
+<pre class="csharp"><code>1  Node&lt;int&gt; third = lst.GetNext().GetNext();
+2  int temp = lst.GetValue();
+3  lst.SetValue(third.GetValue());
+4  third.SetValue(temp);</code></pre>
+<p>ג.</p>
+<pre class="csharp"><code>1  Node&lt;int&gt; third = lst.GetNext().GetNext();
+2  third.SetValue(lst.GetValue() + lst.GetNext().GetValue());</code></pre>
+<p>סיבוכיות בכל הסעיפים: O(1) – מספר קבוע של פעולות, לא תלוי באורך
+השרשרת.</p>
+<p><strong>שאלה 4 – מה באמת משנה את השרשרת?</strong></p>
+<ul>
+<li><p>קטע א – <strong>לא.</strong> x הוא עותק של המספר. משנים את העותק,
+החוליה לא משתנה.</p></li>
+<li><p>קטע ב – <strong>כן.</strong> p מצביעה על אותה חוליה כמו lst,
+ו־SetValue משנה את החוליה עצמה.</p></li>
+<li><p>קטע ג – <strong>לא.</strong> נוצרת חוליה חדשה עם הערך הנכון, אבל
+היא לא מחוברת לשרשרת. רק p עברה להצביע עליה; lst לא השתנתה.</p></li>
+<li><p>קטע ד – <strong>כן.</strong></p></li>
+</ul>
+<p>הכלל: כדי לשנות ערך בחוליה קוראים ל־SetValue על הפניה לחוליה. השמה
+למשתנה (=) משנה רק את המשתנה.</p>
+<h2 id="רמה-ב-לולאה-שעוברת-ומשנה">רמה ב' – לולאה שעוברת ומשנה</h2>
+<p><strong>שאלה 5 – AddToAll.</strong></p>
+<pre class="csharp"><code>1  public static void AddToAll(Node&lt;int&gt; lst, int k)
+2  {
+3      Node&lt;int&gt; p = lst;
+4      while (p != null)
+5      {
+6          p.SetValue(p.GetValue() + k);
+7          p = p.GetNext();
+8      }
+9  }</code></pre>
+<p>הפעולה לא מחזירה ראש כי היא לא משנה חיבורים – הראש נשאר אותה חוליה,
+והמזמן רואה את הערכים החדשים דרך ההפניה שלו. על שרשרת ריקה הלולאה לא
+מתבצעת.</p>
+<p>סיבוכיות: O(n) – מעבר אחד על n החוליות, ובכל חוליה עבודה קבועה.</p>
+<p><strong>שאלה 6 – Replace.</strong></p>
+<pre class="csharp"><code>1  public static int Replace(Node&lt;int&gt; lst, int x, int y)
+2  {
+3      int count = 0;
+4      Node&lt;int&gt; p = lst;
+5      while (p != null)
+6      {
+7          if (p.GetValue() == x)
+8          {
+9              p.SetValue(y);
+10             count++;
+11         }
+12         p = p.GetNext();
+13     }
+14     return count;
+15 }</code></pre>
+<p>סיבוכיות: O(n) – מעבר אחד על השרשרת.</p>
+<p><strong>שאלה 7 – מעקב על לולאה.</strong></p>
+<p>א.</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 38%" />
+<col style="width: 44%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סיבוב</th>
+<th>p בתחילת הסיבוב</th>
+<th>השרשרת אחרי שורה 4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>חוליה עם 1</td>
+<td>1 → 3 → 3 → 4</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>חוליה עם 3</td>
+<td>1 → 3 → 6 → 4</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>חוליה עם 6</td>
+<td>1 → 3 → 6 → 10</td>
+</tr>
+</tbody>
+</table>
+<p>אחרי סיבוב 3, p על החוליה האחרונה והלולאה נעצרת. בסוף: 1 → 3 → 6 →
+10.</p>
+<p>ב. כל חוליה מקבלת את סכום הערך שלה ושל כל החוליות שלפניה (סכומים
+מצטברים). זה עובד כי בכל סיבוב p כבר מחזיקה את הסכום עד אליה.</p>
+<p>ג. אם lst ריקה, p הוא null והקריאה p.HasNext() בשורה 2 זורקת
+NullReferenceException. תיקון: תנאי הלולאה p != null &amp;&amp;
+p.HasNext() (הסדר חשוב – קודם בודקים null).</p>
+<p>ד. O(n) – הלולאה רצה n−1 פעמים, ובכל סיבוב עבודה קבועה.</p>
+<p><strong>שאלה 8 – SwapPairs.</strong></p>
+<pre class="csharp"><code>1  public static void SwapPairs(Node&lt;int&gt; lst)
+2  {
+3      Node&lt;int&gt; p = lst;
+4      while (p != null &amp;&amp; p.HasNext())
+5      {
+6          Node&lt;int&gt; q = p.GetNext();
+7          int temp = p.GetValue();
+8          p.SetValue(q.GetValue());
+9          q.SetValue(temp);
+10         p = q.GetNext();
+11     }
+12 }</code></pre>
+<p>שורה 10 קופצת שתי חוליות קדימה. התנאי בשורה 4 מטפל בכל מקרי הקצה:
+שרשרת ריקה, חוליה אחת, וחוליה אחרונה בלי בן זוג באורך אי־זוגי. נבדק על 1
+→ 2 → 3 → 4 → 5 (מתקבל 2 → 1 → 4 → 3 → 5), על אורך זוגי ועל שרשרת
+ריקה.</p>
+<p>טעות נפוצה: p = p.GetNext() במקום שורה 10 – אז כל ערך מהראשון "זוחל"
+עד הסוף.</p>
+<p>סיבוכיות: O(n) – כל חוליה נבדקת פעם אחת.</p>
+<p><strong>שאלה 9 – FixNegatives.</strong></p>
+<pre class="csharp"><code>1  public static void FixNegatives(Node&lt;int&gt; lst)
+2  {
+3      if (lst == null)
+4          return;
+5      if (lst.GetValue() &lt; 0)
+6          lst.SetValue(0);
+7      Node&lt;int&gt; p = lst;
+8      while (p.HasNext())
+9      {
+10         Node&lt;int&gt; q = p.GetNext();
+11         if (q.GetValue() &lt; 0)
+12             q.SetValue(p.GetValue());
+13         p = q;
+14     }
+15 }</code></pre>
+<p>עובדים עם שתי הפניות: p (החוליה הקודמת) ו־q (הנוכחית), כי בשרשרת אין
+דרך לחזור אחורה. החוליה הראשונה היא מקרה מיוחד כי אין לה קודמת.</p>
+<p>האם יישאר ערך שלילי? לא. הראשון תמיד אינו שלילי אחרי שורות 5–6, וכל
+חוליה שלילית מקבלת את הערך החדש של הקודמת, שכבר תוקן. לכן בדוגמה הערך -7
+קיבל 5 ולא -2.</p>
+<p>סיבוכיות: O(n) – מעבר אחד.</p>
+<h2 id="רמה-ג-רמת-בגרות">רמה ג' – רמת בגרות</h2>
+<p><strong>שאלה 10 – פקטור.</strong></p>
+<p>א.</p>
+<pre class="csharp"><code>1  public void Factor(int f)
+2  {
+3      Node&lt;Student&gt; p = this.lst;
+4      while (p != null)
+5      {
+6          Student s = p.GetValue();
+7          int g = s.GetGrade() + f;
+8          if (g &gt; 100)
+9              g = 100;
+10         s.SetGrade(g);
+11         p = p.GetNext();
+12     }
+13 }</code></pre>
+<p>סיבוכיות: O(n) – n מספר התלמידים, מעבר אחד על השרשרת.</p>
+<p>ב.</p>
+<pre class="csharp"><code>1  public double Average()
+2  {
+3      int sum = 0;
+4      int count = 0;
+5      Node&lt;Student&gt; p = this.lst;
+6      while (p != null)
+7      {
+8          sum += p.GetValue().GetGrade();
+9          count++;
+10         p = p.GetNext();
+11     }
+12     return (double)sum / count;
+13 }</code></pre>
+<p>שימו לב ל־(double) בשורה 12 – בלעדיו מתבצע חילוק שלמים.</p>
+<p>ג.</p>
+<pre class="csharp"><code>1  public int FactorUntil(double target)
+2  {
+3      int total = 0;
+4      while (Average() &lt; target)
+5      {
+6          Factor(1);
+7          total++;
+8      }
+9      return total;
+10 }</code></pre>
+<p>סיבוכיות: O(n). בכל סיבוב קוראים ל־Average ול־Factor, כל אחת O(n).
+מספר הסיבובים לא תלוי ב־n: אחרי 100 סיבובים לכל התלמידים 100, הממוצע 100
+≥ target והלולאה נעצרת. לכן לכל היותר 100 × O(n) = O(n).</p>
+<p>טעות נפוצה: לענות O(n²) “כי יש לולאה בתוך לולאה”. כופלים במספר
+הסיבובים האמיתי של הלולאה החיצונית – כאן הוא קבוע.</p>
+<p>ד. בחוליה נמצאת הפניה לעצם Student, לא עותק שלו. s בשורה 6 מצביע על
+אותו עצם שהחוליה מצביעה עליו, ו־SetGrade משנה את העצם עצמו. SetValue של
+החוליה נחוץ רק כדי שהחוליה תצביע על עצם אחר. בשאלה 4 קטע א הערך הוא int,
+ולכן x היה עותק והשינוי לא הגיע לחוליה.</p>
+
+</main></body></html>

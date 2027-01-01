@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP ב&#x27; – שיעור 7: מעקב בסגנון בגרות</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style>
+:root{--dark:#14213D;--light:#F7F5EF;--ink:#1C2430;--soft:#4A5568;--acc:#B4521A;--acc2:#1F6F7F;--ans:#E9F2F1;--code:#1E2433;--codeink:#E8EDF5;--exit:#F2C14E;}
+body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;background:var(--light);direction:rtl;text-align:right;display:flex;flex-direction:column;gap:28px;font-family:'Rubik',Arial,sans-serif;}
+section.dark{background:var(--dark);color:#F2F4F8;}
+section.ans{background:var(--ans);}
+section.exit{background:var(--exit);}
+section.cover{background:var(--dark);color:#F2F4F8;justify-content:center;}
+h1{font-size:96px;font-weight:700;line-height:1.1;}
+h2{font-size:56px;font-weight:700;line-height:1.15;color:var(--dark);}
+section.dark h2,section.cover h2{color:#F2F4F8;}
+h3{font-size:36px;font-weight:600;line-height:1.2;color:var(--dark);}
+p{font-size:36px;line-height:1.45;}
+.eyebrow{font-size:26px;font-weight:600;color:var(--acc);letter-spacing:1px;}
+section.ans .eyebrow{color:var(--acc2);}
+section.dark .eyebrow,section.cover .eyebrow{color:#F2C14E;}
+section.exit .eyebrow{color:#5A3A00;}
+.sub{font-size:36px;color:#BFD8D5;}
+.big{font-size:46px;font-weight:600;line-height:1.3;}
+.muted{color:var(--soft);font-size:30px;}
+.ic{color:#1F5F99;}
+section.dark .ic,section.cover .ic{color:#9CC9FF;}
+ul.bl{font-size:36px;line-height:1.5;padding-right:44px;}
+ul.bl li{margin-bottom:12px;}
+.code{direction:ltr;text-align:left;background:var(--code);border-radius:14px;padding:24px 32px;align-self:flex-start;}
+.code p{white-space:nowrap;font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.5;color:var(--codeink);direction:ltr;text-align:left;}
+.code.sm p{font-size:24px;line-height:1.4;}
+.code.xs p{line-height:1.3;}
+.code .cm{color:#8FA3BF;}
+.codelbl{font-size:26px;font-weight:600;color:var(--soft);}
+.out{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:6px 18px;color:var(--ink);}
+.rowline{display:flex;flex-direction:row;align-items:center;gap:20px;}
+.cols{display:flex;flex-direction:row;gap:56px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.colnar{display:flex;flex-direction:column;gap:20px;}
+.card{background:#FFFFFF;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc2);}
+section.ans .card{background:#FBFDFD;}
+.chain{direction:ltr;display:flex;flex-direction:row;align-items:flex-start;gap:14px;align-self:flex-start;}
+.ncol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.hv{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;font-weight:700;color:var(--acc2);padding:14px 4px;}
+.node{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;font-weight:700;background:#FFFFFF;border:3px solid var(--dark);border-radius:12px;padding:10px 26px;color:var(--ink);text-align:center;}
+.node.lost{border:3px dashed #A0AEC0;color:#8A94A6;background:#EEF0F3;}
+.node.hl{background:#FDE7C8;}
+.arr{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;color:var(--dark);padding:12px 0;}
+.nul{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;color:var(--soft);padding:14px 0;}
+.plab{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;font-weight:700;color:var(--acc);text-align:center;}
+.trow{display:flex;flex-direction:row;gap:0;border-bottom:2px solid #D5DCE3;align-items:stretch;}
+.trow.th{border-bottom:3px solid var(--dark);}
+.tc{padding:10px 16px;font-size:30px;line-height:1.35;}
+.trow.th .tc{font-weight:700;color:var(--dark);}
+.tc.l{direction:ltr;text-align:left;font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tbl{display:flex;flex-direction:column;align-self:stretch;}
+.pill{font-size:28px;font-weight:600;background:var(--dark);color:#F2F4F8;border-radius:40px;padding:6px 22px;align-self:flex-start;}
+.rule{font-size:44px;font-weight:700;color:var(--dark);background:#FFFFFF;border-right:12px solid var(--acc);padding:24px 32px;border-radius:8px;}
+.code.tiny p{font-size:20px;line-height:1.28;}
+.tc.c{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tree{direction:ltr;align-self:flex-start;}
+.trees{display:flex;flex-direction:row;gap:56px;align-items:flex-end;direction:rtl;align-self:flex-start;}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.tlab{font-family:'Rubik',Arial,sans-serif;font-size:28px;font-weight:600;color:var(--acc2);text-align:center;direction:rtl;}
+
+.small{font-size:30px;line-height:1.4;}
+.tc p{font-size:inherit;line-height:inherit;}
+.steps{display:flex;flex-direction:row;gap:28px;align-self:stretch;}
+.step{flex:1;background:#FFFFFF;border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--acc);}
+.step .num{font-family:'JetBrains Mono','Courier New',monospace;font-size:56px;font-weight:700;color:var(--acc);}
+.step p{font-size:32px;line-height:1.4;}
+.verdict{font-size:40px;font-weight:700;color:var(--acc2);}
+.code .ln{color:#6B7A90;}
+.objrow{display:flex;flex-direction:row;gap:28px;align-items:stretch;align-self:flex-start;}
+.obj{background:#FFFFFF;border:3px solid var(--dark);border-radius:14px;padding:18px 28px;display:flex;flex-direction:column;gap:6px;}
+.obj.cls{background:var(--dark);border-color:var(--dark);}
+.obj .on{font-size:28px;font-weight:600;color:var(--acc2);}
+.obj.cls .on{color:#F2C14E;}
+.obj .ov{font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;font-weight:700;color:var(--ink);direction:ltr;text-align:left;}
+.obj.cls .ov{color:#F2F4F8;}
+.ok{color:#1F6F4A;font-weight:700;}
+.bad{color:#A3361A;font-weight:700;}
+section.dark .card p{color:var(--ink);}
+section.dark .card .ic{color:#1F5F99;}
+.tc.n{text-align:center;direction:ltr;font-family:'JetBrains Mono','Courier New',monospace;}
+.tc.hc{text-align:center;}
+.fragment{opacity:0;}
+.fragment.visible{opacity:1;}
+.trow.hl{background:#FDE7C8;}
+.err{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:26px;color:#A3361A;background:#FBEDE8;border-radius:10px;padding:10px 18px;}
+.qs p{font-size:32px;line-height:1.4;}
+</style></head>
+<body>
+<div id="vbar"><a href="../../cs-12/09-oop-b/index.html">→ חזרה</a><span class="t">OOP ב&#x27; – שיעור 7: מעקב בסגנון בגרות</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s001" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">OOP ב' · י"ב</p>
+<h1>שיעור 7 – מעקב בסגנון בגרות</h1>
+<p class="sub">שיטת עבודה לשאלת Y ו-Z</p></section>
+<section id="s002" class="" dir="rtl" lang="he">
+<p class="eyebrow">חזרה מרווחת · 10 דקות</p>
+<h2>משיעור 6: int או double?</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">1</span>&nbsp;&nbsp;class&nbsp;A0</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;virtual&nbsp;string&nbsp;F(int&nbsp;x)&nbsp;{&nbsp;return&nbsp;"A-int";&nbsp;}</p><p><span class="ln">4</span>&nbsp;&nbsp;}</p><p><span class="ln">5</span>&nbsp;&nbsp;class&nbsp;B0&nbsp;:&nbsp;A0</p><p><span class="ln">6</span>&nbsp;&nbsp;{</p><p><span class="ln">7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;F(int&nbsp;x)&nbsp;{&nbsp;return&nbsp;"B-int";&nbsp;}</p><p><span class="ln">8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;F(double&nbsp;x)&nbsp;{&nbsp;return&nbsp;"B-double";&nbsp;}</p><p><span class="ln">9</span>&nbsp;&nbsp;}</p></div><div class="code sm"><p>B0&nbsp;b&nbsp;=&nbsp;new&nbsp;B0();</p><p>A0&nbsp;a&nbsp;=&nbsp;b;</p><p>Console.WriteLine(b.F(2)&nbsp;+&nbsp;"&nbsp;"&nbsp;+&nbsp;a.F(2)&nbsp;+&nbsp;"&nbsp;"&nbsp;+&nbsp;b.F(2.5));</p></div></div>
+<div class="col qs"><p>1. מה יודפס?</p><p>2. למה b.F(2) לא מגיעה ל-F(int)?</p></div></div><aside>1) B-double B-int B-double. 2) ב-B0 הוגדרה לראשונה רק F(double), ו-2 עובר ל-double. override לא נחשבת הגדרה חדשה. הרצנו.</aside></section>
+<section id="s003" class="" dir="rtl" lang="he">
+<p class="eyebrow">השאלה</p>
+<h2>איך נראית שאלת המעקב</h2>
+<ul class="bl"><li>שתי מחלקות, אב ובן, עם פעולות virtual, override, new והעמסות.</li><li>רשימה של קטעי קוד קצרים. כל קטע נבדק לבד.</li><li>לכל קטע אחת משלוש תשובות: מה מודפס, שגיאת הידור, או שגיאת ריצה.</li></ul><p class="rule">בשלושת השיעורים הקרובים נפתור יחד 12 קטעים על אותן Y ו-Z.</p><aside>שיעור 7: קטעים 1–4, שיעור 8: 5–8, שיעור 9: 9–12. בכל שיעור הדף נותן זוג מחלקות אחר לתרגול.</aside></section>
+<section id="s004" class="" dir="rtl" lang="he">
+<p class="eyebrow">המחלקות</p>
+<h2>Y ו-Z</h2>
+<div class="code sm tiny"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;class&nbsp;Y</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;int&nbsp;num;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Y(int&nbsp;num)&nbsp;{&nbsp;this.num&nbsp;=&nbsp;num;&nbsp;}</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;virtual&nbsp;int&nbsp;Calc(int&nbsp;x)&nbsp;{&nbsp;return&nbsp;x&nbsp;+&nbsp;num;&nbsp;}</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;int&nbsp;Calc(Y&nbsp;other)&nbsp;{&nbsp;return&nbsp;num&nbsp;+&nbsp;other.num;&nbsp;}</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;virtual&nbsp;string&nbsp;Who()&nbsp;{&nbsp;return&nbsp;"Y"&nbsp;+&nbsp;num;&nbsp;}</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;Show()&nbsp;{&nbsp;return&nbsp;Who()&nbsp;+&nbsp;":"&nbsp;+&nbsp;Calc(1);&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;Kind()&nbsp;{&nbsp;return&nbsp;"y";&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;ToString()&nbsp;{&nbsp;return&nbsp;"["&nbsp;+&nbsp;Who()&nbsp;+&nbsp;"]";&nbsp;}</p><p><span class="ln">11</span>&nbsp;&nbsp;}</p><p><span class="ln">12</span>&nbsp;&nbsp;class&nbsp;Z&nbsp;:&nbsp;Y</p><p><span class="ln">13</span>&nbsp;&nbsp;{</p><p><span class="ln">14</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;extra;</p><p><span class="ln">15</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Z(int&nbsp;num,&nbsp;int&nbsp;extra)&nbsp;:&nbsp;base(num&nbsp;*&nbsp;2)&nbsp;{&nbsp;this.extra&nbsp;=&nbsp;extra;&nbsp;}</p><p><span class="ln">16</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;int&nbsp;Calc(int&nbsp;x)&nbsp;{&nbsp;return&nbsp;base.Calc(x)&nbsp;*&nbsp;extra;&nbsp;}</p><p><span class="ln">17</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;int&nbsp;Calc(Z&nbsp;other)&nbsp;{&nbsp;return&nbsp;extra&nbsp;+&nbsp;other.extra;&nbsp;}</p><p><span class="ln">18</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;Who()&nbsp;{&nbsp;return&nbsp;"Z"&nbsp;+&nbsp;num;&nbsp;}</p><p><span class="ln">19</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;new&nbsp;string&nbsp;Kind()&nbsp;{&nbsp;return&nbsp;"z";&nbsp;}</p><p><span class="ln">20</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;int&nbsp;GetExtra()&nbsp;{&nbsp;return&nbsp;extra;&nbsp;}</p><p><span class="ln">21</span>&nbsp;&nbsp;}</p></div><aside>כדאי לחלק את הקוד מודפס. שימו לב לבנאי של Z: הוא שולח לבנאי של Y את num כפול 2. זו מלכודת שחוזרת בכל הקטעים.</aside></section>
+<section id="s005" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">שלב 0</p>
+<h2>מפה של המחלקות, לפני כל קטע</h2>
+<div class="tbl "><div class="trow th"><div class="tc l" style="flex:0 0 260px"><p>הפעולה</p></div><div class="tc " style="flex:1"><p>ב-Y</p></div><div class="tc " style="flex:1"><p>ב-Z</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 260px"><p>Calc(int)</p></div><div class="tc " style="flex:1"><p>virtual</p></div><div class="tc " style="flex:1"><p>override</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 260px"><p>Calc(Y)</p></div><div class="tc " style="flex:1"><p>רגילה</p></div><div class="tc " style="flex:1"><p>–</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 260px"><p>Calc(Z)</p></div><div class="tc " style="flex:1"><p>–</p></div><div class="tc " style="flex:1"><p>חדשה: העמסה</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 260px"><p>Who()</p></div><div class="tc " style="flex:1"><p>virtual</p></div><div class="tc " style="flex:1"><p>override</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 260px"><p>Show()</p></div><div class="tc " style="flex:1"><p>רגילה, קוראת ל-Who ול-Calc</p></div><div class="tc " style="flex:1"><p>–</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 260px"><p>Kind()</p></div><div class="tc " style="flex:1"><p>רגילה</p></div><div class="tc " style="flex:1"><p>new: הסתרה</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 260px"><p>ToString()</p></div><div class="tc " style="flex:1"><p>override</p></div><div class="tc " style="flex:1"><p>–</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 260px"><p>GetExtra()</p></div><div class="tc " style="flex:1"><p>–</p></div><div class="tc " style="flex:1"><p>חדשה</p></div></div></div><aside>את המפה כותבים פעם אחת, בשוליים של הבחינה. היא חוסכת לקרוא שוב את הקוד בכל קטע.</aside></section>
+<section id="s006" class="" dir="rtl" lang="he">
+<p class="eyebrow">לכל קטע</p>
+<h2>שורה בטבלה, לפני שחושבים על הפלט</h2>
+<div class="steps"><div class="step"><p class="num">1</p><p><b>הפניה ועצם:</b> מה כתוב משמאל, ומה אחרי new. מה הערך של num אחרי הבנאי.</p></div><div class="step"><p class="num">2</p><p><b>שלב א:</b> איזו חתימה ההפניה מכירה. אין: שגיאת הידור.</p></div><div class="step"><p class="num">3</p><p><b>שלב ב:</b> virtual ונדרסה? הגרסה של העצם. הסבה לא מתאימה לעצם: שגיאת ריצה.</p></div></div><aside>שלושה סוגי תשובות, ולכל אחד מקום ברור: שגיאת הידור בשלב א, שגיאת ריצה בהסבה, ופלט בסוף.</aside></section>
+<section id="s007" class="" dir="rtl" lang="he">
+<p class="eyebrow">קטע 1</p>
+<h2>עצם Y רגיל</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>Y&nbsp;y1&nbsp;=&nbsp;new&nbsp;Y(3);</p><p>Console.WriteLine(y1.Calc(4)&nbsp;+&nbsp;"&nbsp;"&nbsp;+&nbsp;y1.Show());</p></div><div class="fragment"><div class="out">7 Y3:4</div></div></div>
+<div class="col"><div class="tbl "><div class="trow th"><div class="tc hc" style="flex:0 0 300px"><p>מה בודקים</p></div><div class="tc l" style="flex:1"><p>תשובה</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 300px"><p>הפניה / עצם</p></div><div class="tc l" style="flex:1"><p>Y / Y</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 300px"><p>num</p></div><div class="tc l" style="flex:1"><p>3</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 300px"><p>Calc(4)</p></div><div class="tc l" style="flex:1"><p>4 + 3 = 7</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 300px"><p>Show()</p></div><div class="tc l" style="flex:1"><p>Who: Y3, Calc(1): 4</p></div></div></div></div></div><aside>קטע חימום. כשהעצם וההפניה אותו טיפוס, אין הפתעות. הרצנו.</aside></section>
+<section id="s008" class="" dir="rtl" lang="he">
+<p class="eyebrow">קטע 2</p>
+<h2>Z בהפניה של Y</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>Y&nbsp;y2&nbsp;=&nbsp;new&nbsp;Z(3,&nbsp;2);</p><p>Console.WriteLine(y2.Calc(4)&nbsp;+&nbsp;"&nbsp;"&nbsp;+&nbsp;y2.Who());</p></div><div class="fragment"><div class="out">20 Z6</div></div></div>
+<div class="col"><div class="tbl "><div class="trow th"><div class="tc hc" style="flex:0 0 300px"><p>מה בודקים</p></div><div class="tc l" style="flex:1"><p>תשובה</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 300px"><p>הפניה / עצם</p></div><div class="tc l" style="flex:1"><p>Y / Z</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 300px"><p>num, extra</p></div><div class="tc l" style="flex:1"><p>6, 2 (הבנאי מכפיל)</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 300px"><p>Calc(4)</p></div><div class="tc l" style="flex:1"><p>override: (4 + 6) · 2 = 20</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 300px"><p>Who()</p></div><div class="tc l" style="flex:1"><p>override: Z6</p></div></div></div></div></div><aside>הרצנו. הטעות הנפוצה: num = 3, ואז 14 Z3. מי שכותב את num בשורה הראשונה של הטבלה לא נופל בזה.</aside></section>
+<section id="s009" class="" dir="rtl" lang="he">
+<p class="eyebrow">קטע 3</p>
+<h2>Show: פעולה של האב</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>Y&nbsp;y3&nbsp;=&nbsp;new&nbsp;Z(1,&nbsp;5);</p><p>Console.WriteLine(y3.Show());</p></div><div class="fragment"><div class="out">Z2:15</div></div></div>
+<div class="col"><p>Show כתובה רק ב-Y. בתוכה Who ו-Calc(1) הן virtual, ולכן רצות של Z.</p><div class="tbl "><div class="trow th"><div class="tc hc" style="flex:0 0 300px"><p>מה בודקים</p></div><div class="tc l" style="flex:1"><p>תשובה</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 300px"><p>num, extra</p></div><div class="tc l" style="flex:1"><p>2, 5</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 300px"><p>Who()</p></div><div class="tc l" style="flex:1"><p>Z2</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 300px"><p>Calc(1)</p></div><div class="tc l" style="flex:1"><p>(1 + 2) · 5 = 15</p></div></div></div></div></div><aside>הרצנו. זו המלכודת של שיעור 3: בתוך פעולה של האב, קריאה virtual הולכת לעצם.</aside></section>
+<section id="s010" class="" dir="rtl" lang="he">
+<p class="eyebrow">קטע 4</p>
+<h2>פעולה שיש רק לבן</h2>
+<div class="code sm"><p>Y&nbsp;y4&nbsp;=&nbsp;new&nbsp;Z(2,&nbsp;3);</p><p>Console.WriteLine(y4.GetExtra());</p></div><div class="fragment"><div class="err">error CS1061</div><p>שגיאת הידור: ההפניה Y לא מכירה את GetExtra. התשובה נעצרת בשלב א, ולא מחשבים כלום.</p></div><aside>בדקנו בהידור. בבגרות כותבים "שגיאת הידור" ואת הסיבה במשפט אחד. בלי הסיבה, התשובה לא מלאה.</aside></section>
+<section id="s011" class="" dir="rtl" lang="he">
+<p class="eyebrow">מה יודפס?</p>
+<h2>Show ו-ToString</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>Y&nbsp;e1&nbsp;=&nbsp;new&nbsp;Z(5,&nbsp;1);</p><p>Console.WriteLine(e1.Show()&nbsp;+&nbsp;"&nbsp;"&nbsp;+&nbsp;e1);</p></div></div>
+<div class="col"><div class="fragment"><div class="out">Z10:11 [Z10]</div><p class="small">num הוא 10. ToString כתובה ב-Y, וקוראת ל-Who של Z.</p></div></div></div><aside>הרצנו. e1 בתוך שרשור מחרוזת קורא ל-ToString, כמו WriteLine.</aside></section>
+<section id="s012" class="" dir="rtl" lang="he">
+<p class="eyebrow">איפה טועים</p>
+<h2>הטעויות הנפוצות</h2>
+<div class="tbl "><div class="trow th"><div class="tc " style="flex:0 0 960px"><p>הטעות</p></div><div class="tc " style="flex:1"><p>הנכון</p></div></div><div class="trow"><div class="tc " style="flex:0 0 960px"><p>שוכחים את base(num * 2)</p></div><div class="tc " style="flex:1"><p>כותבים את num בשורה הראשונה של הטבלה</p></div></div><div class="trow"><div class="tc " style="flex:0 0 960px"><p>שלב א לפי העצם</p></div><div class="tc " style="flex:1"><p>שלב א רק לפי ההפניה</p></div></div><div class="trow"><div class="tc " style="flex:0 0 960px"><p>"שגיאה" בלי סיבה</p></div><div class="tc " style="flex:1"><p>הידור או ריצה, ומשפט שמסביר</p></div></div><div class="trow"><div class="tc " style="flex:0 0 960px"><p>בתוך Show "הכול של Y"</p></div><div class="tc " style="flex:1"><p>Who ו-Calc(int) הן virtual</p></div></div><div class="trow"><div class="tc " style="flex:0 0 960px"><p>קוראים שוב את כל הקוד בכל קטע</p></div><div class="tc " style="flex:1"><p>מפה אחת של המחלקות בהתחלה</p></div></div></div></section>
+<section id="s013" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">סיכום</p>
+<h2>שיטת העבודה</h2>
+<p class="big">מפה אחת, ואז שורה בטבלה לכל קטע.</p><ul class="bl"><li>הפניה, עצם, ומה יש בשדות אחרי הבנאי.</li><li>שלב א: מה ההפניה מכירה.</li><li>שלב ב: virtual ונדרסה, או הסבה שנופלת.</li></ul></section>
+<section id="s014" class="exit" dir="rtl" lang="he">
+<p class="eyebrow">כרטיס יציאה</p>
+<h2>קטע אחד לבד</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>Y&nbsp;e&nbsp;=&nbsp;new&nbsp;Z(4,&nbsp;2);</p><p>Console.WriteLine(e.Calc(1)&nbsp;+&nbsp;"&nbsp;"&nbsp;+&nbsp;e.Who());</p></div></div>
+<div class="col qs"><p>מלאו שורה בטבלה: הפניה, עצם, num, שלב א, שלב ב, פלט.</p></div></div><aside>num = 8, extra = 2. Calc(1) = (1 + 8) · 2 = 18, Who = Z8. הפלט: 18 Z8. הרצנו.</aside></section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>
