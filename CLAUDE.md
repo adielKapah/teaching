@@ -15,7 +15,10 @@
 - באתר, במקום המבחן, שורה אחת: "🔒 המבחן והפתרון ב-Drive (למורה בלבד)" עם קישור לתת־התיקייה.
 - מבחן בתוך מסמך אחר (מצגת, מדריך, מסמך חומרים): מוציאים רק את חלק המבחן והפתרון שלו, גם מקובץ ה־Word, ושמים שם את אותה שורה.
 - דפי עבודה, שיעורי בית, דפי חזרה ודפי תבניות נשארים באתר עם הפתרונות שלהם.
-- תת־תיקיות קיימות: יסודות https://drive.google.com/drive/folders/16JsGNhXdWrZSVTv9QU4aJhmudHH6ZeeV · י"ב https://drive.google.com/drive/folders/1iaqC5GPDKZeZEZlIsaaRGSlzd5QBX7uO
+- בתוך כל תחום יש תת־תיקייה לכל נושא, באותו סדר ובאותו מספור כמו באתר. הקישור הנעול באתר מוביל לתיקיית הנושא של המבחן, לא לתיקייה הכללית.
+- י"ב (cs-12): 06 שרשרת חוליות https://drive.google.com/drive/folders/1QMJ927AWpmEyPIgqKhJnwyPI9fXbjkLh · 07 עצים בינאריים https://drive.google.com/drive/folders/1hSXus6Thawgue_txfQtyPJa6AQQn3jTj · 08 OOP א' https://drive.google.com/drive/folders/1zFza8OAlZcUwpARIa2jVrISt62SOP_tG · 09 OOP ב' https://drive.google.com/drive/folders/115JeBJhNTdj5mF3X1176QLAjFUUckNdR · 10 OOP ג' https://drive.google.com/drive/folders/1FCbEtN0eppyfkRrWPVGTUZh7J95mKHyO · 11 תקופת בגרויות https://drive.google.com/drive/folders/15vGIDPrPbStddpeLGNhjdM-7y6u-hcRW · 12 חזרה – מבחנים מסכמים https://drive.google.com/drive/folders/1ogyTDZf9B0mutCSHIy73yt_3lE4ZmMAy
+- יסודות (cs-foundations): 06 יחידה 3 – תנאים https://drive.google.com/drive/folders/1xAXuX5uUe9GHNq3he0RIWvo6rQvtgsW5 · 11 יחידה 8 – מחרוזות https://drive.google.com/drive/folders/1t6uHU-uG48t1wdV2Uh3n2LRySHMmbNCu · 15 חזרה לבגרות https://drive.google.com/drive/folders/1-1QrP3YtcwSRl9RbD0eWKkT3cTvD7vJT · 16 מבחנים לפי שלבים https://drive.google.com/drive/folders/1BbIzaRKFwNn8POnDtyXcfB_gTXBQn7Jq
+- נושא חדש: פותחים בדרייב תת־תיקייה חדשה בתחום, עם המספור של הנושא באתר.
 - בינתיים הכלל חל על יסודות ועל י"ב בלבד. המבחנים של מדעי הנתונים ושל ההשתלמויות עדיין באתר, עד שאדיאל יחליט.
 
 ## הוספת חומר חדש
