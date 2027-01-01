@@ -1,5 +1,5 @@
 // Network first: every page you open is saved, and shown from the saved copy when there is no internet.
-const CACHE = "teaching-v1";
+const CACHE = "teaching-v2";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./assets/style.css", "./offline.html"]))); });
 self.addEventListener("activate", e => { e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k); await self.clients.claim(); })()); });
 self.addEventListener("fetch", e => {
