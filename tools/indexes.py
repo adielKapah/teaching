@@ -1,0 +1,66 @@
+import json,os,html,collections,sys
+sys.path.insert(0,"/home/user/scripts")
+S="/home/user/stage"; OUT="/home/claude/teaching"
+items=json.load(open(f"{S}/built.json"))
+exec(open("/home/user/scripts/build.py").read().split("# ---------- assign paths")[0].split("items=json.load")[0])  # imports
+AREAS={"foundations":("cs-foundations","מדמ\"ח יסודות (י–י\"א)","C#: מבוא, תנאים, לולאות, מחרוזות, מערכים, פעולות ומחלקות"),
+ "cs12":("cs-12","מדמ\"ח י\"ב","מבני נתונים ו־OOP: רקורסיה, יעילות, תור, שרשרת חוליות, עצים ובגרות"),
+ "web":("web","תכנות בסביבת האינטרנט","צד לקוח, צד שרת, מסד נתונים ופרויקט"),
+ "data-science":("data-science","מבוא למדעי הנתונים ולמידת מכונה","pandas, EDA, KNN, מדדים, SVM, פרספטרון ותלקיט"),
+ "math-371":("math-371","מתמטיקה 371","שאלון 35371: דפי עבודה, שאלות ותשובות"),
+ "training":("training","השתלמויות וערכות הוראה","ערכה לכל השתלמות: סייבר, למידת מכונה, טלפונים חכמים, אפליקציות נתונים ועוד"),
+ "misc":("misc","שונות","חומרים שלא שויכו לקורס")}
+EXTRA={"data-science":'<p>מחברות Jupyter לכל בלוק נמצאות במאגר <a href="https://github.com/adielKapah/ds-course">ds-course</a>.</p>',
+       "web":'<p>קבצי הקוד של היחידות נמצאים במאגר <a href="https://github.com/adielKapah/web">web</a>.</p>'}
+ROLE_HE={"explain":"הסבר","worksheet":"דף עבודה","homework":"שיעורי בית","slides":"מצגת","live-code":"קוד חי","guide":"מדריך למורה","plan":"תכנון","solutions":"פתרונות","booklet":"חוברת","exam":"מבחן / בוחן","review":"חזרה","index":"אינדקס","doc":"מסמך"}
+ORDER=["index","plan","explain","slides","live-code","worksheet","booklet","homework","review","exam","solutions","guide","doc"]
+E=lambda s: html.escape(s,quote=True)
+def pg(title,body,up,crumb):
+  return f'''<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(title)}</title><link rel="stylesheet" href="{up}assets/style.css"></head>
+<body><main><nav class="crumbs">{crumb}</nav>
+{body}
+<footer>נבנה ומתעדכן עם Claude.</footer></main></body></html>
+'''
+def li(x,frm):
+  href=os.path.relpath(x["page"],os.path.dirname(frm))
+  tag=ROLE_HE.get(x["role"],"")
+  extra=""
+  if x["type"]=="Docs":
+    dl=os.path.relpath(f"{x['dir']}/{x['name']}.docx",os.path.dirname(frm))
+    if os.path.exists(f"{OUT}/{x['dir']}/{x['name']}.docx"): extra=f' · <a href="{E(dl)}" download>Word</a>'
+  return f'<li><a href="{E(href)}">{E(x["title"])}</a><span class="tag">{E(tag)}</span>{extra}</li>'
+by=collections.defaultdict(lambda: collections.defaultdict(list))
+for x in items:
+  if x["area"] in AREAS: by[x["area"]][x["topic"]].append(x)
+tnames={}
+for x in items: tnames[(x["area"],x["topic"])]=x["topic_name"]
+# topic pages
+for a,topics in by.items():
+  ad,an,ades=AREAS[a]
+  for t,xs in topics.items():
+    frm=f"{ad}/{t}/index.html"
+    groups=collections.defaultdict(list)
+    for x in xs: groups[tuple(x["lesson"]) if x["lesson"] else ()].append(x)
+    body=f"<h1>{E(tnames[(a,t)])}</h1><p>{len(xs)} חומרים. פתרונות ומדריכים למורה נמצאים בתיקיות solutions ו־teacher ליד השיעורים.</p>"
+    for k in sorted(groups,key=lambda k:(len(k)==0,k)):
+      g=sorted(groups[k],key=lambda x:(ORDER.index(x["role"]) if x["role"] in ORDER else 99,x["title"]))
+      label=("חומרים כלליים" if not k else ("שיעורים "+"–".join(map(str,k)) if len(k)>1 else f"שיעור / יחידה {k[0]}"))
+      body+=f"<h2>{E(label)}</h2><ul class='files'>"+"".join(li(x,frm) for x in g)+"</ul>"
+    os.makedirs(f"{OUT}/{ad}/{t}",exist_ok=True)
+    open(f"{OUT}/{frm}","w").write(pg(tnames[(a,t)],body,"../../",f'<a href="../../index.html">דף הבית</a> › <a href="../index.html">{E(an)}</a>'))
+  # area page
+  cards="".join(f'<a class="card" href="{t}/index.html"><b>{E(tnames[(a,t)])}</b><span>{len(xs)} חומרים</span></a>' for t,xs in sorted(topics.items(),key=lambda kv:(kv[0]=="general",tnames[(a,kv[0])])))
+  body=f"<h1>{E(an)}</h1><p>{E(ades)}</p>{EXTRA.get(a,'')}<div class='grid'>{cards}</div>"
+  open(f"{OUT}/{ad}/index.html","w").write(pg(an,body,"../",'<a href="../index.html">דף הבית</a>'))
+# home
+order=["foundations","cs12","web","data-science","math-371","training","misc"]
+cards="".join(f'<a class="card" href="{AREAS[a][0]}/index.html"><b>{E(AREAS[a][1])}</b><span>{E(AREAS[a][2])} · {sum(len(v) for v in by[a].values())} חומרים</span></a>' for a in order if a in by)
+n=sum(1 for x in items if x["area"] in AREAS)
+body=f'''<h1>חומרי הוראה</h1>
+<p>מדעי המחשב, מדעי הנתונים ומתמטיקה: {n} חומרים. לכל שיעור יש הסבר, דף עבודה, שיעורי בית ומצגת, ולידם פתרונות ומדריך למורה. כל מסמך אפשר להוריד גם כקובץ Word.</p>
+<div class="grid">{cards}</div>
+<h2>מאגרים נוספים</h2><ul class="files"><li><a href="https://github.com/adielKapah/ds-course">ds-course</a><span class="tag">מחברות מדעי הנתונים</span></li><li><a href="https://github.com/adielKapah/web">web</a><span class="tag">קוד לתכנות באינטרנט</span></li></ul>'''
+open(f"{OUT}/index.html","w").write(pg("חומרי הוראה",body,"","חומרי הוראה"))
+print("ok",n)
