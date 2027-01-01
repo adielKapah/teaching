@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מטלה: מצאו את הדליפות – בלוק 7</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block07/index.html">בלוק 7</a></nav>
+<p class="dl">⬇ <a href="lesson-07-doc.docx" download>הורדה כקובץ Word</a></p><h1 id="מטלה-מצאו-את-הדליפות-בלוק-7">מטלה: מצאו את הדליפות – בלוק 7</h1>
+<p><strong>שם:</strong> …………………… <strong>כיתה:</strong> ……</p>
+<p><strong>המטלה:</strong> במחברת 7_task_find_the_leaks_student.ipynb
+(בתיקייה data-science/block7) תלמיד בנה מודל לפינגווינים ודיווח דיוק של
+1.0 ל־KNN ו־0.994 ל־SVM. הקוד רץ בלי שגיאה, אבל יש בו <strong>ארבע בעיות
+מתודולוגיות</strong> שבגללן המספרים לא כנים. <strong>זמן:</strong> שיעור
+אחד במחשב ועוד חצי שיעור לבחינה בעל פה. <strong>משקל:</strong> 100
+נקודות במחברת, ועוד בחינה בעל פה קצרה שנכנסת לציון הבלוק.</p>
+<h2 id="מה-עושים">מה עושים</h2>
+<p><strong>חלק 1 – ארבע הבעיות (40 נק').</strong> קראו את התא של התלמיד
+(17 שורות ממוספרות). מצאו ארבע שורות בעייתיות. לכל אחת כתבו בתא
+טקסט:</p>
+<ul>
+<li><p>מה השורה עושה;</p></li>
+<li><p>למה זו דליפה או טעות;</p></li>
+<li><p>איך מתקנים.</p></li>
+</ul>
+<p><strong>חלק 2 – צנרת נכונה (40 נק').</strong> כתבו מחדש, נכון:</p>
+<ul>
+<li><p>ניקוי וקידוד;</p></li>
+<li><p>חלוקה ל־80% (X_tv) ו־20% test, עם stratify;</p></li>
+<li><p>Pipeline של סקיילר ומודל, ו־GridSearchCV עם 5 קיפולים על X_tv
+בלבד, ל־KNN (n_neighbors 1 עד 31) ול־SVM (C ב־0.1, 1, 10);</p></li>
+<li><p>ציון test <strong>אחד</strong> לכל מודל.</p></li>
+</ul>
+<p><strong>חלק 3 – סיכום (20 נק').</strong> פסקה של 4–6 משפטים, כמו
+בסיכום פרויקט: מה היה לא בסדר, מה עשיתם אחרת, מה נבחר, מה הציון הסופי,
+ולמה הוא יכול להיות נמוך ממה שהתלמיד דיווח.</p>
+<h2 id="בחינה-בעל-פה-3-דקות">בחינה בעל פה (3 דקות)</h2>
+<ul>
+<li><p>הצביעו על אחת הדליפות במחברת המקורית והסבירו אותה בלי להסתכל
+בתשובה שלכם.</p></li>
+<li><p>שינוי במקום: הוסיפו weights (uniform, distance) לרשת של KNN
+והריצו. מה נבחר?</p></li>
+</ul>
+<p><strong>שימו לב:</strong> בפינגווינים כל המודלים מקבלים ציון גבוה
+מאוד, ולכן הדליפות כמעט לא משנות את המספרים כאן. המטלה בודקת את
+<strong>השיטה</strong>: במאגר אחר (למשל שבץ, בלוק 5) אותן דליפות מנפחות
+את הציון מאוד.</p>
+<h1 id="מחוון-מטלת-הדליפות-בלוק-7">מחוון – מטלת הדליפות, בלוק 7</h1>
+<p>הפתרון נבדק בהרצה: מחברת 7_task_find_the_leaks_solution.ipynb.</p>
+<h2 id="חלק-1-ארבע-הבעיות-40-נק-10-לכל-אחת">חלק 1 – ארבע הבעיות (40 נק',
+10 לכל אחת)</h2>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 46%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>הבעיה</th>
+<th>תיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td>החציון של אורך המקור חושב על כל הנתונים, כולל test</td>
+<td>להשלים אחרי החלוקה, בחציון של train; או dropna, כי חסרות 2
+שורות</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>fit_transform של הסקיילר על כל הנתונים לפני החלוקה</td>
+<td>חלוקה קודם; סקיילר בתוך Pipeline או fit על train</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>K נבחר לפי test, ו־best_acc הוא המקסימום מתוך 16 ניסיונות</td>
+<td>בחירה לפי validation או CV; test פעם אחת</td>
+</tr>
+<tr class="even">
+<td>15</td>
+<td>GridSearchCV על כל X_s, כולל test, ו־best_score_ מדווח כציון
+סופי</td>
+<td>רשת על X_tv בלבד; ציון סופי מ־gs.score(X_test, y_test)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ניקוד לכל שורה:</strong> 4 על זיהוי השורה, 4 על הסבר נכון של
+הבעיה, 2 על תיקון. תלמיד שמזהה את שורה 3 (dropna) כבעיה – לא מקבל ניקוד
+עליה (זו לא דליפה), אבל גם לא יורדות נקודות אם הנימוק סביר.</p>
+<h2 id="חלק-2-צנרת-נכונה-40-נק">חלק 2 – צנרת נכונה (40 נק')</h2>
+<table>
+<colgroup>
+<col style="width: 86%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>נק'</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ניקוי וקידוד בלי שימוש במידע מ־test</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>חלוקה 80/20 עם stratify, לפני כל fit</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>Pipeline עם סקיילר ומודל, לשני המודלים</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>GridSearchCV עם cv=5 על X_tv בלבד</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>ציון test אחד לכל מודל, מדווח בנפרד מ־best_score_</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תוצאות לדוגמה (פתרון המורה):</strong> KNN – K = 1, CV 0.996,
+test 0.985. SVM – C = 1, CV 0.996, test 0.985. תלמיד שמקבל מספרים קצת
+אחרים בגלל החלטת ניקוי אחרת – לא יורדות נקודות, כל עוד השיטה נכונה.</p>
+<h2 id="חלק-3-סיכום-20-נק">חלק 3 – סיכום (20 נק')</h2>
+<table>
+<colgroup>
+<col style="width: 86%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>נק'</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מזכיר את ארבע הבעיות במשפט אחד</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>מסביר מה שונה בשיטה החדשה</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>מדווח פרמטרים נבחרים</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>מדווח ציון test סופי לכל מודל, ומבחין בינו לבין ציון CV</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>מסביר למה ציון כן יכול להיות נמוך יותר</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<h2 id="בחינה-בעל-פה">בחינה בעל פה</h2>
+<ul>
+<li><p><strong>הצבעה והסבר:</strong> מלא – מסביר בלשונו למה הבחירה לפי
+test מנפחת. חלקי – יודע שזו "טעות" אבל לא למה. אפס – לא מוצא את
+השורה.</p></li>
+<li><p><strong>שינוי במקום:</strong> הוספת
+"kneighborsclassifier__weights": ["uniform", "distance"] לרשת, הרצה
+והסבר של מה נבחר.</p></li>
+</ul>
+
+</main></body></html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מדריך למורה – בלוק 9: תמונות כנתונים</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../../data-science/block09/index.html">בלוק 9</a></nav>
+<p class="dl">⬇ <a href="lesson-09-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="מדריך-למורה-בלוק-9-תמונות-כנתונים">מדריך למורה – בלוק 9: תמונות
+כנתונים</h1>
+<h2 id="מפת-הבלוק">מפת הבלוק</h2>
+<p>פרק 12 (רשות, 0–3 שעות) ופרק 13: 2 שיעורי הקניה, והשאר תרגול מהחוברת,
+מהמחברות והמיני־השוואה. המטרה: להראות שתמונה היא עוד טבלה, ושכל התהליך
+שלמדו – חלוקה, CV, כוונון, השוואה – עובד עליה בלי שינוי. מתאים במיוחד
+לתלמידים שרוצים פרויקט על תמונות.</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 26%" />
+<col style="width: 14%" />
+<col style="width: 16%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שיעור</th>
+<th>נושא</th>
+<th>פקודות</th>
+<th>שקפים</th>
+<th>מחברת</th>
+<th>חוברת</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>9.1</td>
+<td>תמונה כמערך</td>
+<td>load_digits, imshow, reshape, mean(axis=...), load_sample_image</td>
+<td>2–12</td>
+<td>9.1_image_as_array</td>
+<td>פרק 9.1</td>
+</tr>
+<tr class="even">
+<td>9.2</td>
+<td>KNN מול SVM על ספרות</td>
+<td>GridSearchCV, ConfusionMatrixDisplay.from_estimator</td>
+<td>13–22</td>
+<td>9.2_digits_knn_vs_svm</td>
+<td>פרק 9.2</td>
+</tr>
+</tbody>
+</table>
+<p>שקף 23: סיכום הפקודות. <strong>הערכה:</strong> מיני־השוואה "3, 5 או
+8?" – חלק ביד (צורות, שכן קרוב על תמונות 2 על 2, נרמול, 30), מחברת (60)
+וסיכום (10). <strong>קשר למחוון:</strong> "אימון אלגוריתם", "כיוון
+היפר־פרמטרים" ו"בחינת ביצועים", ובסיכום – מסקנות על האלגוריתמים.</p>
+<p><strong>חומרים:</strong> המצגת "בלוק 9: תמונות כנתונים", "חוברת עבודה
+– בלוק 9", "מיני־השוואה – בלוק 9", מחברות בתיקייה data-science/block9
+(כולל 9_task_mini_compare). <strong>אין צורך בקבצי נתונים:</strong>
+load_digits ו־load_sample_image מגיעים עם sklearn.</p>
+<p><strong>מקור:</strong> המחברות MNIST with SVM, MNIST with KNN ו־MNIST
+with MLP של אריאל. כאן הוחלף MNIST (70,000 תמונות של 28 על 28)
+ב־load_digits (1,797 תמונות של 8 על 8): SVM רץ שם 54 דקות, וכאן כל
+המחברת רצה בשניות. plot_confusion_matrix מהמקור הוסר מ־sklearn, והוחלף
+ב־ConfusionMatrixDisplay.from_estimator. MLP לא נכלל – הוא שייך ליחידה
+הבאה.</p>
+<h2 id="שיעור-9.1-תמונה-כמערך">שיעור 9.1 – תמונה כמערך</h2>
+<p><strong>מטרה:</strong> התלמיד מסביר מה זה פיקסל וערוץ, פורש תמונה
+לשורה ומחזיר, ומבין למה מיקום הפיקסלים חשוב יותר מהבהירות הממוצעת.</p>
+<p><strong>שקפים:</strong> 2–12.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> שקף 3. "כמה מספרים יש בתמונה
+מהטלפון שלכם?"</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 4–9: 1,797 ספרות, הספרה
+הראשונה כמספרים וכתמונה, פרישה, הספרה הממוצעת, תמונה צבעונית, ומאפיין
+אחד מול 64.</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> מחברת 9.1, תרגילים 1–3; חוברת
+פרק 9.1 תרגילים 1–4. שקף 10 באמצע.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 12.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> למתקשים – דף משבצות 8 על 8, והתלמיד צובע לפי
+print(digits.images[0]) (חוברת, תרגיל 2, בגרסה קטנה). למתקדמים – תרגיל 5
+במחברת (שני מאפיינים) ותרגיל 6 בחוברת (מאפיינים משלהם).</p>
+<p><strong>דגש למורה:</strong> הנקודה המרכזית בשקף 9: בהירות ממוצעת לבד
+נותנת 0.12, כמעט ניחוש. כל הספרות צורכות בערך אותה כמות דיו; מה שמבדיל
+הוא <strong>איפה</strong>. זה גם מה שמכין לתרגיל 4 בחוברת (שתי תמונות
+שונות עם אותה בהירות). התמונה הצבעונית china.jpg היא תמונת דוגמה שמגיעה
+עם sklearn – לא צריך להוריד כלום.</p>
+<pre class="csharp"><code>digits = load_digits()
+print(digits.images.shape, digits.data.shape) # (1797, 8, 8) (1797, 64)
+first = digits.images[0]
+flat = first.reshape(64)
+print(np.array_equal(flat, digits.data[0])) # True
+mean3 = digits.images[digits.target == 3].mean(axis=0)
+img = load_sample_image(&quot;china.jpg&quot;)
+print(img.shape, img[0, 0]) # (427, 640, 3) [174 201 231]
+print(img[:, :, 0].mean().round(1)) # 144.7
+gray = img.mean(axis=2) # (427, 640)
+X, y = digits.data, digits.target
+mean_px = X.mean(axis=1).reshape(-1, 1)
+print(cross_val_score(KNeighborsClassifier(5), mean_px, y, cv=5).mean()) # 0.12
+print(cross_val_score(KNeighborsClassifier(5), X, y, cv=5).mean()) # 0.963</code></pre>
+<p><strong>פתרונות למחברת:</strong> פיקסל בשורה 2, עמודה 5: 11. הפיקסל
+הבהיר ביותר ב־3 הממוצע: (7, 3). צבע ממוצע של flower.jpg: [55.1, 73.6,
+57.0] – ירוק. חצי עליון וחצי תחתון: 0.26.</p>
+<p><strong>שינוי במקום (פתרון):</strong> בחוברת – ב־7 הממוצע, הפיקסל
+הבהיר ביותר ב־(4, 4), על האלכסון. במחברת – סטיית התקן של הפיקסלים במקום
+הממוצע: לבדוק בהרצה בכיתה, ולהשוות ל־0.12.</p>
+<h2 id="שיעור-9.2-knn-מול-svm-על-ספרות">שיעור 9.2 – KNN מול SVM על
+ספרות</h2>
+<p><strong>מטרה:</strong> התלמיד מריץ את כל התהליך על תמונות, מחליט עם
+CV אם לנרמל, ומפרש טעויות.</p>
+<p><strong>שקפים:</strong> 13–22.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> "בטיטאניק נרמול עזר מאוד. ניחוש:
+כאן הוא יעזור?" – הצבעה, ואז שקף 14.</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 14–19: נרמול שפוגע, מה
+למדנו מזה, כוונון, test, הטעויות של SVM, ועקומת הלמידה.</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> מחברת 9.2, תרגילים 1–4; חוברת
+פרק 9.2 תרגילים 1–4. שקף 20 באמצע.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 22.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> למתקשים – להדפיס את שלוש הטעויות (שקף 18)
+ולשאול "אתם הייתם מזהים?". למתקדמים – תרגיל 5 במחברת (עקומת למידה)
+ותרגיל 6 בחוברת (למה MNIST איטי).</p>
+<p><strong>דגש למורה:</strong> StandardScaler מוריד את KNN מ־0.987
+ל־0.975 – הפתעה טובה לכיתה. הסיבה: הפיקסלים כבר באותן יחידות, ופיקסלים
+בשוליים שכמעט תמיד 0 מקבלים משקל כמו פיקסלים במרכז. MinMax כמעט לא משנה
+(0.986). המסר לפרויקט: "נרמלתי כי בדקתי", לא "כי תמיד מנרמלים". K = 1
+נבחר, וזה לא overfitting כאן: CV 0.99 ו־test 0.986. זמני הריצה במחשבי
+הכיתה: רשת KNN פחות משנייה, רשת SVM כ־5 שניות.</p>
+<pre class="csharp"><code>X_tv, X_test, y_tv, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+for name, model in [(&quot;KNN&quot;, KNeighborsClassifier(5)), (&quot;SVM&quot;, SVC())]:
+raw = cross_val_score(model, X_tv, y_tv, cv=5).mean()
+std = cross_val_score(make_pipeline(StandardScaler(), model), X_tv, y_tv, cv=5).mean()
+print(name, round(raw, 3), round(std, 3))
+# KNN 0.987 0.975 SVM 0.988 0.983
+gk = GridSearchCV(KNeighborsClassifier(),
+{&quot;n_neighbors&quot;: [1, 3, 5, 7, 9], &quot;weights&quot;: [&quot;uniform&quot;, &quot;distance&quot;]}, cv=5).fit(X_tv, y_tv)
+gs = GridSearchCV(SVC(), {&quot;C&quot;: [0.1, 1, 10, 100], &quot;gamma&quot;: [&quot;scale&quot;, 0.0001, 0.001, 0.01]}, cv=5).fit(X_tv, y_tv)
+# KNN: K = 1, CV 0.99, test 0.986 (5 טעויות, שלוש מהן 8 שנחזה כ־1)
+# SVM: C = 10, gamma = 0.001, CV 0.99, test 0.992 (3 טעויות)
+ConfusionMatrixDisplay.from_estimator(gs, X_test, y_test, values_format=&quot;d&quot;)</code></pre>
+<p><strong>פתרונות למחברת:</strong> קו בסיס 0.103 (37 חלקי 360). MinMax
+עם KNN: 0.986. עקומת למידה: עם 50 דוגמאות KNN 0.744 ו־SVM 0.667; עם
+1,000 – 0.975 ו־0.986. זמני fit ו־predict תלויים במחשב; על הנתונים
+הקטנים כאן KNN מהיר בשניהם, וההבדל בחיזוי מורגש רק על מאגר גדול כמו
+MNIST.</p>
+<p><strong>שינוי במקום (פתרון):</strong> עם p ו־weights ברשת – K = 1, p
+= 2, uniform, CV 0.99. עם K = 1 אין הבדל בין uniform ל־distance.</p>
+<h2 id="המיניהשוואה">המיני־השוואה</h2>
+<p>רק הספרות 3, 5 ו־8 (539 תמונות). הנקודה החינוכית: <strong>ב־CV יש
+תיקו (0.995), וב־test KNN מקבל 1.0 ו־SVM 0.978</strong> – הבדל של 3
+תמונות מתוך 135. תלמיד שכותב "KNN ניצח" בלי להזכיר את ה־CV ואת גודל
+ההבדל מאבד נקודות. בחלק 2 התמונה של 8 פחות 3 מראה שההבדל בעמודה 2: 8
+סוגר את הצד השמאלי. המחוון בלשונית "מחוון".</p>
+<h2 id="טעויות-נפוצות">טעויות נפוצות</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 22%" />
+<col style="width: 18%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>טעות</th>
+<th>דוגמה</th>
+<th>מה קורה</th>
+<th>איך מונעים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>reshape למספר לא נכון</td>
+<td>reshape(8, 9) על 64 ערכים</td>
+<td>ValueError</td>
+<td>הכפולה חייבת להיות שווה למספר הערכים</td>
+</tr>
+<tr class="even">
+<td>imshow על שורה</td>
+<td>imshow(X[0])</td>
+<td>שגיאה, או פס</td>
+<td>קודם reshape(8, 8)</td>
+</tr>
+<tr class="odd">
+<td>נרמול אוטומטי</td>
+<td>Standard על פיקסלים</td>
+<td>דיוק יורד</td>
+<td>בודקים עם CV</td>
+</tr>
+<tr class="even">
+<td>plot_confusion_matrix</td>
+<td>העתקה מ־MNIST המקורי</td>
+<td>ImportError</td>
+<td>ConfusionMatrixDisplay.from_estimator</td>
+</tr>
+<tr class="odd">
+<td>MNIST מלא בכיתה</td>
+<td>SVM על 60,000</td>
+<td>שעה של ריצה</td>
+<td>תת־קבוצה, או load_digits</td>
+</tr>
+<tr class="even">
+<td>מסקנה מהבדל קטן</td>
+<td>"1.0 מול 0.978"</td>
+<td>מנצח שאינו מנצח</td>
+<td>לבדוק CV ולספור תמונות</td>
+</tr>
+</tbody>
+</table>
+<p><strong>לבחינה על הפרויקט:</strong> תלמיד עם פרויקט תמונות יישאל "איך
+התמונה נכנסה למודל?" (פרישה, כמה מאפיינים) ו־"נרמלת? למה?". שתי התשובות
+נמצאות בבלוק הזה.</p>
+
+</main></body></html>

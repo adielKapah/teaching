@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מדריך למורה – בלוק 8: פרספטרון ו־SVM</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../../data-science/block08/index.html">בלוק 8</a></nav>
+<p class="dl">⬇ <a href="lesson-08-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="מדריך-למורה-בלוק-8-פרספטרון-וsvm">מדריך למורה – בלוק 8: פרספטרון
+ו־SVM</h1>
+<h2 id="מפת-הבלוק">מפת הבלוק</h2>
+<p>פרק 13 בתוכנית (6 שעות): 4 שיעורי הקניה, והשאר תרגול מהחוברת,
+מהמחברות והמטלה. המטרה: שני אלגוריתמים "מודרניים" ברמת רעיון + sklearn,
+ובעיקר <strong>השוואה הוגנת</strong> בין אלגוריתמים – בדיוק מה שנכנס
+לסעיף הסיכום במחוון.</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 16%" />
+<col style="width: 23%" />
+<col style="width: 14%" />
+<col style="width: 16%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שיעור</th>
+<th>נושא</th>
+<th>פקודות</th>
+<th>שקפים</th>
+<th>מחברת</th>
+<th>חוברת</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8.1</td>
+<td>הפרספטרון</td>
+<td>לולאת אימון, w @ x + b</td>
+<td>2–12</td>
+<td>8.1_perceptron</td>
+<td>פרק 8.1</td>
+</tr>
+<tr class="even">
+<td>8.2</td>
+<td>שערים לוגיים</td>
+<td>np.dot, פונקציית neuron</td>
+<td>13–20</td>
+<td>8.2_logic_gates</td>
+<td>פרק 8.2</td>
+</tr>
+<tr class="odd">
+<td>8.3</td>
+<td>SVM</td>
+<td>SVC, coef_, support_vectors_, kernel, C, gamma</td>
+<td>21–29</td>
+<td>8.3_svm</td>
+<td>פרק 8.3</td>
+</tr>
+<tr class="even">
+<td>8.4</td>
+<td>השוואת אלגוריתמים</td>
+<td>cross_val_score בלולאה על מילון מודלים, Perceptron</td>
+<td>30–37</td>
+<td>8.4_comparing_algorithms</td>
+<td>פרק 8.4</td>
+</tr>
+</tbody>
+</table>
+<p>שקף 38: סיכום הפקודות. <strong>הערכה:</strong> מטלת "השוואת
+אלגוריתמים" – חלק ביד (צעד פרספטרון, טבלת אמת, מרווח SVM, 20), מחברת על
+tips (70) וסיכום (10). <strong>קשר למחוון:</strong> "אימון אלגוריתם אחד
+לפחות" ו"בחינת ביצועים" (30 נק'), "מסקנות לגבי האלגוריתמים" בסיכום (5
+נק'), ושאלות בעל פה על ההבדל בין אלגוריתמים.</p>
+<p><strong>חומרים:</strong> המצגת "בלוק 8: פרספטרון ו־SVM", "חוברת עבודה
+– בלוק 8", "מטלה – בלוק 8: השוואת אלגוריתמים", מחברות בתיקייה
+data-science/block8 (כולל 8_task_compare_algorithms). צריך iris.csv
+(גרסת seaborn), titanic.csv, penguins.csv ו־tips.csv בתיקייה data.</p>
+<p><strong>מקור:</strong> המחברות Perceptron, Perceptron gates, SVM
+Iris, SVM Margins ו־Perceptron and SVM של אריאל. ההבדלים: כאן Iris נטען
+מ־seaborn (העמודות sepal_length והערכים setosa, לא Iris-setosa),
+הפרספטרון מאומן גם על נתונים מנורמלים (במקור – בלי נרמול, ולכן מאות
+מעברים), ושיעור 8.4 חדש לגמרי.</p>
+<h2 id="שיעור-8.1-הפרספטרון">שיעור 8.1 – הפרספטרון</h2>
+<p><strong>מטרה:</strong> התלמיד מחשב ביד צעד עדכון, מסביר מתי הפרספטרון
+עוצר, ומזהה נתונים שאינם פרידים לינארית.</p>
+<p><strong>שקפים:</strong> 2–12.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> שקף 3. "KNN זוכר את כל הנקודות.
+מה אם נזכור רק שלושה מספרים?"</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 4–9: כלל הלמידה, הקוד,
+ההרצה (4 מעברים), הקו, ובלי נרמול (694 מעברים) ו־versicolor מול
+virginica (לא מתכנס).</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> מחברת 8.1, תרגילים 1–3; חוברת
+פרק 8.1 תרגילים 1–3. שקף 10 באמצע.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 12.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> למתקשים – מעקב בטבלה על הלוח (תרגיל 3
+בחוברת), עמודה לכל משתנה; "טעות = החיזוי פחות התווית" כתוב בפינה כל
+השיעור. למתקדמים – תרגיל 5 במחברת (גרף הטעויות) ותרגיל 6 בחוברת (שלושה
+מינים ב־sklearn).</p>
+<p><strong>דגש למורה:</strong> הכלל "גדול מאפס" חשוב: בצעד הראשון הסכום
+תמיד 0 והחיזוי 0. תלמידים מתבלבלים בסימן העדכון – הדרך לזכור: אם החיזוי
+0 והתווית 1 (טעות מינוס 1), מוסיפים את x כדי שהסכום יגדל. קצב הלמידה לא
+משנה כשמתחילים מאפס (4 מעברים עם 0.01, 0.1 ו־1) – כדאי לשאול "למה?" ולא
+לדלג.</p>
+<pre class="csharp"><code>def train(X, y, lr=0.1, epochs=1000):
+w = np.zeros(X.shape[1])
+b = 0.0
+errs = []
+for _ in range(epochs):
+m = 0
+for xi, yi in zip(X, y):
+p = 1 if w @ xi + b &gt; 0 else 0
+if p != yi:
+w = w - lr * (p - yi) * xi
+b = b - lr * (p - yi)
+m += 1
+errs.append(m)
+if m == 0:
+break
+return w, b, errs
+
+sub = iris[iris[&quot;species&quot;].isin([&quot;setosa&quot;, &quot;versicolor&quot;])]
+X = sub[[&quot;sepal_length&quot;, &quot;sepal_width&quot;]].to_numpy()
+y = (sub[&quot;species&quot;] == &quot;versicolor&quot;).astype(int).to_numpy()
+Xs = (X - X.mean(axis=0)) / X.std(axis=0)
+w, b, errs = train(Xs, y) # 4 מעברים, [2, 3, 2, 0]; w = [0.333, -0.168], b = 0.1
+_, _, e_raw = train(X, y) # 694 מעברים בלי נרמול
+# versicolor מול virginica, מנורמל: 1000 מעברים, 7 טעויות במעבר האחרון</code></pre>
+<p><strong>צעד ביד (שקף 10):</strong> w = (0, 0), b = 0, x = (2, 1), y =
+1: הסכום 0, חיזוי 0, w = (2, 1), b = 1. הצעד הבא, x = (1, 3), y = 0:
+הסכום 6, חיזוי 1, w = (1, −2), b = 0.</p>
+<p><strong>שינוי במקום (פתרון):</strong> בחוברת – אימון על X בלי נרמול:
+694 מעברים במקום 4.</p>
+<h2 id="שיעור-8.2-שערים-לוגיים">שיעור 8.2 – שערים לוגיים</h2>
+<p><strong>מטרה:</strong> התלמיד בונה טבלת אמת ממשקלים, מוצא משקלים
+לשער, ומסביר למה XOR צריך שתי שכבות.</p>
+<p><strong>שקפים:</strong> 13–20.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> שקף 14. "נוירון אחד עם משקלים
+קבועים – מחשב קטן."</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 15–17: טבלת האמת, XOR
+בגרף, שתי שכבות.</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> מחברת 8.2, תרגילים 1–4; חוברת
+פרק 8.2 תרגילים 1–4. שקף 18 באמצע.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 20.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> למתקשים – לצייר את ארבע הנקודות ולנסות להעביר
+סרגל; לגלות לבד שאי אפשר. למתקדמים – XNOR (תרגיל 5 במחברת ובחוברת) ושער
+רוב של שלושה קלטים (תרגיל 6 בחוברת).</p>
+<p><strong>דגש למורה:</strong> זה השיעור שבו "רשת נוירונים" מפסיקה להיות
+מילה מפחידה: XOR = AND(OR, NAND) היא רשת של שלושה נוירונים. MLP ביחידה
+הבאה הוא אותו רעיון עם משקלים שנלמדים.</p>
+<pre class="csharp"><code>def neuron(x, w, b):
+return 1 if np.dot(x, w) + b &gt; 0 else 0
+
+gates = {&quot;AND&quot;: ([1, 1], -1.5), &quot;OR&quot;: ([1, 1], -0.5), &quot;NAND&quot;: ([-1, -1], 1.5)}
+inputs = [(0, 0), (0, 1), (1, 0), (1, 1)]
+for name, (gw, gb) in gates.items():
+print(name, [neuron(x, gw, gb) for x in inputs])
+# AND [0, 0, 0, 1] OR [0, 1, 1, 1] NAND [1, 1, 1, 0]
+
+def xor(x):
+h1 = neuron(x, [1, 1], -0.5) # OR
+h2 = neuron(x, [-1, -1], 1.5) # NAND
+return neuron((h1, h2), [1, 1], -1.5) # AND
+print([xor(x) for x in inputs]) # [0, 1, 1, 0]</code></pre>
+<p>פרספטרון שמתאמן על XOR נשאר עם 4 טעויות אחרי 100 מעברים; על AND הוא
+מתכנס.</p>
+<p><strong>שינוי במקום (פתרון):</strong> שקף 19 – b של AND מ־−1.5 ל־−0.5
+נותן OR; כל b חיובי נותן שער שתמיד 1. בחוברת – b של NAND ל־0.5 נותן
+NOR.</p>
+<h2 id="שיעור-8.3-svm">שיעור 8.3 – SVM</h2>
+<p><strong>מטרה:</strong> התלמיד מסביר מרווח ווקטורי תמיכה, מחשב רוחב
+מרווח מ־w, ויודע מה C ו־gamma עושים.</p>
+<p><strong>שקפים:</strong> 21–29.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> שקף 22. "הפרספטרון עוצר בקו
+הראשון. איזה קו הייתם בוחרים אתם?"</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 23–26: SVM לינארי, המרווח
+בגרף, טבלת C, וחצאי ירח.</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> מחברת 8.3, תרגילים 1–3; חוברת
+פרק 8.3 תרגילים 1–4. שקף 27 באמצע.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 29.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> למתקשים – "כביש בין שני כפרים": SVM סולל את
+הכביש הרחב ביותר, והבתים על שולי הכביש הם וקטורי התמיכה. למתקדמים –
+תרגיל 5 במחברת (gamma) ותרגיל 6 בחוברת (rbf בלי נרמול).</p>
+<p><strong>דגש למורה:</strong> C גדול = "לא סובל טעויות" = מרווח צר; C
+קטן = מרווח רחב. gamma גדול = גבול מתעקם מאוד = overfitting, כמו K קטן
+ב־KNN. בטבלת gamma (חוברת, תרגיל 4) רואים את זה: gamma = 100 נותן 0.996
+על אימון ו־0.958 על בדיקה. הנקודה לפרויקט: את C ואת gamma בוחרים עם
+GridSearchCV, כמו בבלוק 7.</p>
+<pre class="csharp"><code>svm = SVC(kernel=&quot;linear&quot;, C=100).fit(X, y) # X בלי נרמול, setosa מול versicolor
+w_svm = svm.coef_[0] # [6.318, -5.265], b = -17.321
+print(len(svm.support_vectors_)) # 4
+print(round(2 / np.linalg.norm(w_svm), 3)) # 0.243
+
+for C in [100, 10, 1, 0.1]:
+m = SVC(kernel=&quot;linear&quot;, C=C).fit(X, y)
+print(C, len(m.support_vectors_), round(2 / np.linalg.norm(m.coef_[0]), 3))
+# 100: 4, 0.243 10: 7, 0.354 1: 16, 0.632 0.1: 50, 1.109
+
+Xm, ym = make_moons(n_samples=400, noise=0.2, random_state=42)
+Xm_tr, Xm_te, ym_tr, ym_te = train_test_split(Xm, ym, test_size=0.3, random_state=42)
+for kernel in [&quot;linear&quot;, &quot;rbf&quot;]:
+print(kernel, round(SVC(kernel=kernel).fit(Xm_tr, ym_tr).score(Xm_te, ym_te), 3))
+# linear 0.825 rbf 0.95</code></pre>
+<p><strong>הערה:</strong> SVM לינארי על ארבעת המאפיינים של Iris (שלושה
+מינים, חלוקה 0.2 עם stratify) מקבל 1.0 – אין טעויות. במחברת המקור של
+אריאל (חלוקה אחרת) יצא 0.933.</p>
+<p><strong>שינוי במקום (פתרון):</strong> C = 1 – 16 וקטורי תמיכה, מרווח
+0.632.</p>
+<h2 id="שיעור-8.4-השוואת-אלגוריתמים">שיעור 8.4 – השוואת אלגוריתמים</h2>
+<p><strong>מטרה:</strong> התלמיד משווה ארבעה מודלים בתנאים שווים, קורא
+ממוצע וסטיית תקן, וכותב מסקנה.</p>
+<p><strong>שקפים:</strong> 30–37.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> שקף 31. "SVM ניצח את KNN. מה צריך
+לבדוק לפני שמאמינים?"</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 32–34: לולאה על מילון
+מודלים, הגרף, ומה עוד משווים (בלי נרמול, recall, אחרי כוונון).</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> מחברת 8.4, תרגילים 1–3; חוברת
+פרק 8.4 תרגילים 1–4. שקף 35 באמצע.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 37.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> למתקשים – טבלה מודפסת עם הממוצעים וסטיות
+התקן, ושאלה אחת: "מי ניצח, ובכמה?". למתקדמים – תרגיל 5 במחברת (פסקת
+השוואה לפרויקט) ותרגיל 6 בחוברת.</p>
+<p><strong>דגש למורה:</strong> שלושת התנאים להשוואה הוגנת: אותם נתונים,
+אותו CV ומדד (בתוך Pipeline), וכל מודל מכוון. ההבדל בין SVM rbf (0.824)
+ל־KNN (0.807) קטן מסטיית התקן – זה משפט שכדאי שיופיע בסיכום של כל
+פרויקט. על פינגווינים כל המודלים 0.976–0.988, ואין מנצח אמיתי. שאלת הזמן
+במחברת: על 891 שורות KNN לא איטי יותר ב־predict – ההבדל מורגש רק על
+מאגרים גדולים (MNIST).</p>
+<pre class="csharp"><code>models = {&quot;KNN&quot;: KNeighborsClassifier(n_neighbors=5),
+&quot;SVM linear&quot;: SVC(kernel=&quot;linear&quot;),
+&quot;SVM rbf&quot;: SVC(kernel=&quot;rbf&quot;),
+&quot;Perceptron&quot;: Perceptron(random_state=0)}
+for name, model in models.items():
+s = cross_val_score(make_pipeline(StandardScaler(), model), X, y, cv=5)
+print(name, round(s.mean(), 3), round(s.std(), 3))
+# KNN 0.807 0.015 SVM linear 0.788 0.02 SVM rbf 0.824 0.022 Perceptron 0.758 0.055
+# בלי נרמול: KNN 0.685, SVM linear 0.788, SVM rbf 0.672, Perceptron 0.662
+# recall לשורדים: KNN 0.699, SVM linear 0.681, SVM rbf 0.669, Perceptron 0.705
+# אחרי כוונון: KNN עם K = 17 – 0.813; SVM rbf עם C = 1 – 0.824</code></pre>
+<p><strong>שינוי במקום (פתרון):</strong> SVC(kernel="poly") מקבל 0.815,
+מקום שני.</p>
+<h2 id="המטלה">המטלה</h2>
+<p>המחברת 8_task_compare_algorithms שואלת אם אפשר לנחש צהריים או ערב
+מתוך החשבון, הטיפ, מספר הסועדים, המין והעישון. הנקודה החינוכית:
+<strong>קו בסיס.</strong> מודל שתמיד עונה "ערב" מקבל 0.723, ו־SVM
+הלינארי מקבל 0.723 בדיוק – כי הוא עושה בדיוק את זה (f1 0.42). הטוב ביותר
+בלי היום הוא KNN עם K = 25 (CV 0.754, test 0.776). עם היום הדיוק קופץ
+ל־0.959, כי בשבת ובראשון יש רק ארוחות ערב. המחוון בלשונית "מחוון" של
+מסמך המטלה.</p>
+<h2 id="טעויות-נפוצות">טעויות נפוצות</h2>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>טעות</th>
+<th>דוגמה</th>
+<th>מה קורה</th>
+<th>איך מונעים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>סכום 0 נחשב חיובי</td>
+<td>חיזוי 1 כשהסכום 0</td>
+<td>כל הטבלה משתבשת</td>
+<td>"גדול מאפס" כתוב על הלוח</td>
+</tr>
+<tr class="even">
+<td>סימן הפוך בעדכון</td>
+<td>w + lr * (p - y) * x</td>
+<td>לא מתכנס</td>
+<td>בודקים צעד אחד ביד לפני ריצה</td>
+</tr>
+<tr class="odd">
+<td>פרספטרון בלי נרמול</td>
+<td>694 מעברים</td>
+<td>איטי, משקלים גדולים</td>
+<td>לנרמל, כמו ב־KNN</td>
+</tr>
+<tr class="even">
+<td>"C גדול תמיד טוב"</td>
+<td>בוחרים C = 100 לפי האימון</td>
+<td>overfitting על נתונים רועשים</td>
+<td>C נבחר ב־CV</td>
+</tr>
+<tr class="odd">
+<td>SVM rbf בלי נרמול</td>
+<td>0.672 במקום 0.824</td>
+<td>Fare משתלט</td>
+<td>Pipeline עם StandardScaler</td>
+</tr>
+<tr class="even">
+<td>השוואה לא הוגנת</td>
+<td>KNN ברירת מחדל מול SVM מכוון</td>
+<td>מסקנה שגויה</td>
+<td>שלושת התנאים</td>
+</tr>
+<tr class="odd">
+<td>דיוק בלי קו בסיס</td>
+<td>"0.72 זה טוב"</td>
+<td>מודל שלא למד כלום נראה טוב</td>
+<td>מחשבים קודם את קו הבסיס, ובודקים f1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>לבחינה על הפרויקט:</strong> "למה בחרת את האלגוריתם הזה?"
+ו־"האם ההבדל בין שני המודלים שלך משמעותי?" – תלמיד שמשווה שני מודלים עם
+ממוצע וסטיית תקן, ויודע להגיד מה זה קו בסיס, מוכן לשתיהן.</p>
+
+</main></body></html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בלוק 7: חלוקה משולשת וכוונון</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>/* Infographic theme – Intro to Data Science & ML. Copy this file as is for every deck in the unit. */
+:root {
+  --bg: #1D1464;
+  --bg2: #2A2180;
+  --teal: #00FFC5;
+  --pink: #EC008C;
+  --ink: #F4F2FF;
+  --soft: #CFCBF5;
+  --dim: #A9A3E6;
+  --dark: #120C45;
+}
+section {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Rubik', Arial, sans-serif;
+  padding: 112px 128px 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+  counter-increment: page;
+}
+section::after {
+  content: counter(page);
+  position: absolute;
+  left: 64px;
+  bottom: 40px;
+  font-size: 24px;
+  color: var(--dim);
+}
+/* corner marks */
+.d1 { position: absolute; right: 0; top: 0; width: 120px; height: 28px; background: var(--pink); }
+.d2 { position: absolute; left: 0; bottom: 0; width: 28px; height: 120px; background: var(--teal); }
+.tag { position: absolute; left: 128px; top: 40px; font-size: 24px; background: var(--pink); color: #FFF7FB; padding: 6px 20px; border-radius: 8px; font-weight: 500; }
+
+h2.t { font-size: 64px; color: var(--teal); text-align: center; font-weight: 700; line-height: 1.15; }
+p.body { font-size: 34px; line-height: 1.5; color: var(--soft); }
+p.big { font-size: 40px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+p.dim { color: var(--dim); }
+p.center { text-align: center; }
+p.lbl { font-size: 24px; color: var(--pink); font-weight: 700; }
+ul.list { font-size: 36px; line-height: 1.55; color: var(--soft); padding-right: 40px; }
+ul.list li { margin-bottom: 12px; }
+
+p.code, p.out {
+  font-family: 'Overpass Mono', 'Courier New', monospace;
+  font-size: 28px;
+  line-height: 1.5;
+  text-align: left;
+  border-radius: 14px;
+  padding: 24px 32px;
+}
+p.code { background: var(--bg2); color: var(--teal); }
+p.out { background: var(--dark); color: #FFFFFF; border: 2px solid var(--pink); }
+
+.cols { display: flex; gap: 64px; align-items: flex-start; flex: 1; }
+.cols .txt { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.cols .cc { flex: 1.25; display: flex; flex-direction: column; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+
+.cards { display: grid; gap: 28px; }
+.cards.g1 { grid-template-columns: 1fr; }
+.cards.g2 { grid-template-columns: 1fr 1fr; }
+.cards.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg2); border-radius: 20px; padding: 32px 36px; border-top: 8px solid var(--teal); }
+.card h3 { font-size: 40px; color: var(--teal); font-weight: 700; margin-bottom: 10px; }
+.card .cb { font-size: 32px; line-height: 1.45; color: var(--soft); }
+
+.steps { display: flex; gap: 24px; align-items: stretch; }
+.step { flex: 1; border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+.step.sa { background: var(--teal); color: var(--dark); }
+.step.sb { background: var(--pink); color: #FFF7FB; }
+.step .sn { font-size: 56px; font-weight: 700; line-height: 1; }
+.step h3 { font-size: 40px; font-weight: 700; }
+.step .sd { font-size: 28px; line-height: 1.4; }
+
+/* lesson opener */
+section.open { background: var(--bg2); justify-content: center; }
+.ob { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.onum { font-size: 180px; font-weight: 700; color: var(--teal); line-height: 1; }
+.oname { font-size: 88px; font-weight: 700; color: var(--ink); text-align: center; }
+.ogoal { font-size: 36px; color: var(--soft); text-align: center; }
+.opill { font-size: 28px; background: var(--pink); color: #FFF7FB; padding: 10px 32px; border-radius: 40px; }
+
+/* cover */
+section.cover { justify-content: center; }
+.cov { display: flex; flex-direction: column; gap: 32px; align-items: center; }
+.eyebrow { font-size: 32px; color: var(--pink); font-weight: 700; }
+.ct { font-size: 112px; color: var(--teal); font-weight: 700; text-align: center; line-height: 1.1; }
+.csub { font-size: 36px; color: var(--soft); text-align: center; }
+.cpills { display: flex; gap: 24px; }
+.pill { font-size: 30px; padding: 12px 36px; border-radius: 40px; font-weight: 500; }
+.pill.pa { background: var(--teal); color: var(--dark); }
+.pill.pb { background: var(--pink); color: #FFF7FB; }
+
+/* exit ticket */
+section.exit { background: var(--teal); color: var(--dark); }
+section.exit h2.t { color: var(--dark); }
+section.exit::after { color: var(--dark); }
+p.dark { color: var(--dark); }
+section.exit .lbl.dk { color: var(--dark); }
+p.ansdark { font-size: 36px; font-weight: 700; background: var(--dark); color: var(--teal); padding: 20px 32px; border-radius: 14px; }
+p.ans { font-size: 34px; font-weight: 700; background: var(--pink); color: #FFF7FB; padding: 18px 32px; border-radius: 14px; }
+
+.oralbox { background: var(--bg2); border-radius: 24px; padding: 40px 48px; border-right: 10px solid var(--pink); display: flex; flex-direction: column; gap: 24px; }
+
+/* grid tables */
+.grid3, .grid2 { display: flex; flex-direction: column; }
+.grow, .grow2 { display: grid; gap: 0; align-items: center; }
+.grow { grid-template-columns: 0.6fr 1.3fr 1fr; }
+.grow2 { grid-template-columns: 1fr 1.2fr; }
+.gh { background: var(--pink); }
+.gh .gc { color: #FFF7FB; font-weight: 700; }
+.gr1 { background: var(--bg2); }
+.gr2 { background: var(--bg); }
+.gc { font-size: 28px; padding: 12px 24px; color: var(--soft); }
+.gc.gcode { font-family: 'Overpass Mono', 'Courier New', monospace; color: var(--teal); text-align: left; font-size: 26px; }
+
+/* graph */
+.gimg { width: 820px; height: 474px; object-fit: contain; border-radius: 12px; }
+p.concl { font-size: 30px; line-height: 1.45; background: var(--pink); color: #FFF7FB; padding: 18px 28px; border-radius: 14px; }
+
+/* routes */
+.routes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.rcard { background: var(--bg2); border-radius: 20px; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; }
+.rcard.ra { border-top: 10px solid var(--teal); }
+.rcard.rb { border-top: 10px solid var(--pink); }
+.rcard > a { font-size: 40px; font-weight: 700; color: var(--teal); }
+.rsub { font-size: 24px; color: var(--dim); }
+ul.rl { font-size: 26px; line-height: 1.5; color: var(--soft); padding-right: 32px; }
+ul.rl a { color: var(--ink); }
+
+/* fragments */
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.3s; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block07/index.html">בלוק 7</a></nav>
+<h1>בלוק 7: חלוקה משולשת וכוונון</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="cover" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="cov"><p class="eyebrow">⁧מבוא למדעי הנתונים ולמידת מכונה⁩</p><h1 class="ct">⁧בלוק 7: חלוקה משולשת וכוונון⁩</h1><p class="csub">⁧איך בוחרים K, מודל וסקיילר בלי לרמות את עצמנו⁩</p><div class="cpills"><p class="pill pa">⁧3 שיעורים⁩</p><p class="pill pb">⁧שיעורים 7.1 עד 7.3⁩</p><p class="pill pa">⁧validation, CV, GridSearch⁩</p></div></div>
+<aside>המחוון דורש במפורש חלוקה לשלושה וכוונון היפר־פרמטרים. אף מחברת מקור לא עושה את שניהם יחד, ולכן הבלוק הזה הוא הגשר לפרויקט.</aside>
+</section>
+<section id="l1open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">7.1</p><h1 class="oname">⁧train, validation, test⁩</h1><p class="ogoal">⁧לבחור על validation, ולדווח מ־test פעם אחת⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 7.1. לבחור על validation, ולדווח מ־test פעם אחת</aside>
+</section>
+<section id="l1why" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה הבעיה?⁩</h2><div class="cards g2"><div class="card"><h3>⁧עד עכשיו⁩</h3><p class="cb">⁧בחרנו K לפי הציון על test⁩</p></div><div class="card"><h3>⁧הבעיה⁩</h3><p class="cb">⁧test כבר לא חדש: כיוונו את המודל אליו⁩</p></div></div><p class="body center dim">⁧הציון שנדווח יהיה אופטימי מדי.⁩</p>
+<aside>אנלוגיה: תלמיד שראה את הבחינה מראש וכתב פתרונות. הציון שלו לא אומר כמה הוא יודע.</aside>
+</section>
+<section id="l1three" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שלושה חלקים⁩</h2><div class="steps"><div class="step sa"><p class="sn">1</p><h3>⁧train, 60%⁩</h3><p class="sd">⁧המודל לומד⁩</p></div><div class="step sb"><p class="sn">2</p><h3>⁧validation, 20%⁩</h3><p class="sd">⁧בוחרים K, מודל וסקיילר⁩</p></div><div class="step sa"><p class="sn">3</p><h3>⁧test, 20%⁩</h3><p class="sd">⁧פעם אחת בסוף⁩</p></div></div><p class="body center dim">⁧זה בדיוק מה שמחוון הפרויקט דורש.⁩</p>
+</section>
+<section id="l1split" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שתי חלוקות⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קודם מפרידים את test.⁩</p><p class="body">⁧את השאר מחלקים שוב, 25% ממנו.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">X_tv,&#160;X_test,&#160;y_tv,&#160;y_test&#160;=&#160;train_test_split(<br>&#160;&#160;&#160;&#160;X,&#160;y,&#160;test_size=0.2,&#160;random_state=42,&#160;stratify=y)<br>X_train,&#160;X_val,&#160;y_train,&#160;y_val&#160;=&#160;train_test_split(<br>&#160;&#160;&#160;&#160;X_tv,&#160;y_tv,&#160;test_size=0.25,&#160;random_state=42,<br>&#160;&#160;&#160;&#160;stratify=y_tv)<br>print(len(X_train),&#160;len(X_val),&#160;len(X_test))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">534&#160;178&#160;179</p></div></div></div>
+<aside>25% מ־80% הם 20% מהכול.</aside>
+</section>
+<section id="l1graph" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧validation מול test⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-07-slides-img/24fc3eba7767707b84c4f53d2fdaa4d3" alt="Validation and test accuracy for K from 1 to 31; validation peaks at K 9 with 0.837 where test is 0.788; test peaks at K 3 with 0.821"><p class="concl">⁧מסקנה: לפי validation בוחרים K = 9, ועל test הוא מקבל 0.788. לפי test היינו בוחרים K = 3 ומדווחים 0.821, מספר יפה מדי.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">ks&#160;=&#160;list(range(1,&#160;32,&#160;2))<br>val_acc,&#160;test_acc&#160;=&#160;[],&#160;[]<br>for&#160;k&#160;in&#160;ks:<br>&#160;&#160;&#160;&#160;m&#160;=&#160;KNeighborsClassifier(n_neighbors=k)<br>&#160;&#160;&#160;&#160;m.fit(X_train_s,&#160;y_train)<br>&#160;&#160;&#160;&#160;val_acc.append(m.score(X_val_s,&#160;y_val))<br>&#160;&#160;&#160;&#160;test_acc.append(m.score(X_test_s,&#160;y_test))<br>plt.plot(ks,&#160;val_acc,&#160;marker="o",&#160;label="validation")<br>plt.plot(ks,&#160;test_acc,&#160;marker="s",&#160;label="test")<br>plt.xlabel("K")<br>plt.legend()<br>plt.show()</p></div></div></div>
+<aside>הסקיילר עשה fit על train בלבד, כמו בבלוק 6.</aside>
+</section>
+<section id="l1final" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧test, פעם אחת⁩</h2><div class="cols"><div class="txt"><p class="body">⁧בחרנו K = 9 לפי validation.⁩</p><p class="body">⁧עכשיו מדווחים את test.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">final&#160;=&#160;KNeighborsClassifier(n_neighbors=9)<br>final.fit(X_train_s,&#160;y_train)<br>print(round(final.score(X_val_s,&#160;y_val),&#160;3))<br>print(round(final.score(X_test_s,&#160;y_test),&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">0.837<br>0.788</p></div></div></div>
+<aside>0.837 על validation ו־0.788 על test. נורמלי: את K בחרנו כי הוא הטוב על validation.</aside>
+</section>
+<section id="l1wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: ואם test_size של השנייה היה 0.5?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">600&#160;200&#160;200</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">n&#160;=&#160;1000<br>test&#160;=&#160;int(n&#160;*&#160;0.2)<br>val&#160;=&#160;int((n&#160;-&#160;test)&#160;*&#160;0.25)<br>print(n&#160;-&#160;test&#160;-&#160;val,&#160;val,&#160;test)</p></div></div></div>
+<aside>תשובה: 600 200 200. עם 0.5: 400, 400, 200.</aside>
+</section>
+<section id="l1oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧הסבירו למה צריך שלושה חלקים ולא שניים, ולמה הציון על test נמוך מהציון על validation.⁩</p><ul class="list"><li>⁧על validation בוחרים⁩</li><li>⁧test רק פעם אחת⁩</li><li>⁧בחירה מנפחת את הציון של מה שבחרו עליו⁩</li></ul></div>
+<aside>כמעט בוודאות שאלה בבחינה על הפרויקט.</aside>
+</section>
+<section id="l1exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧תלמיד בחר K לפי test וכתב: הדיוק שלי 0.82. מה תגידו לו?⁩</p><div class="fragment"><p class="ansdark">⁧הציון מנופח: test כבר שימש לבחירה. בוחרים על validation ומדווחים מ־test פעם אחת.⁩</p></div>
+</section>
+<section id="l2open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">7.2</p><h1 class="oname">⁧Cross-validation⁩</h1><p class="ogoal">⁧ציון יציב במקום validation אחד עם מזל⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 7.2. ציון יציב במקום validation אחד עם מזל</aside>
+</section>
+<section id="l2steps" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧5 קיפולים⁩</h2><div class="steps"><div class="step sa"><p class="sn">1</p><h3>⁧חלוקה⁩</h3><p class="sd">⁧את נתוני האימון ל־5 חלקים⁩</p></div><div class="step sb"><p class="sn">2</p><h3>⁧5 סיבובים⁩</h3><p class="sd">⁧אימון על 4 ובדיקה על החמישי⁩</p></div><div class="step sa"><p class="sn">3</p><h3>⁧ממוצע⁩</h3><p class="sd">⁧של 5 הציונים⁩</p></div></div><p class="body center dim">⁧כל דוגמה משמשת פעם אחת כ־validation. test בצד.⁩</p>
+<aside>עם random_state אחר, הבחירה לפי validation אחד נתנה K = 5 במקום 9. CV מתקן את זה.</aside>
+</section>
+<section id="l2pipe" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧Pipeline⁩</h2><div class="cols"><div class="txt"><p class="body">⁧סקיילר ומודל ביחידה אחת.⁩</p><p class="body">⁧בכל קיפול fit רק על 4 החלקים.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">pipe&#160;=&#160;make_pipeline(StandardScaler(),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;KNeighborsClassifier(5))<br>scores&#160;=&#160;cross_val_score(pipe,&#160;X_tv,&#160;y_tv,&#160;cv=5)<br>print(scores.round(3))<br>print(round(scores.mean(),&#160;3),&#160;round(scores.std(),&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">[0.769&#160;0.804&#160;0.845&#160;0.824&#160;0.803]<br>0.809&#160;0.025</p></div></div></div>
+<aside>בלי Pipeline, נרמול של כל X_tv לפני CV הוא דליפה קטנה בתוך כל קיפול.</aside>
+</section>
+<section id="l2folds" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧חמישה ציונים⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-07-slides-img/5c674dd3eb4e67046680d15e46a26476" alt="Bar chart of five fold accuracies from 0.77 to 0.85 with a dashed line at the mean 0.81"><p class="concl">⁧מסקנה: הציונים נעים בין 0.77 ל־0.85. validation אחד היה יכול לתת כל אחד מהם.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">pipe&#160;=&#160;make_pipeline(StandardScaler(),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;KNeighborsClassifier(5))<br>scores&#160;=&#160;cross_val_score(pipe,&#160;X_tv,&#160;y_tv,&#160;cv=5)<br>plt.bar(range(1,&#160;6),&#160;scores)<br>plt.axhline(scores.mean(),&#160;color="black",<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;linestyle="--")<br>plt.ylim(0.7,&#160;0.9)<br>plt.xlabel("fold")<br>plt.show()</p></div></div></div>
+<aside>הממוצע 0.809 וסטיית התקן 0.025.</aside>
+</section>
+<section id="l2k" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧בחירת K עם CV⁩</h2><div class="cols"><div class="txt"><p class="body">⁧לולאה על K, עם ממוצע CV.⁩</p><p class="body">⁧test עדיין לא נגענו בו.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">ks&#160;=&#160;list(range(1,&#160;32,&#160;2))<br>cv_mean&#160;=&#160;[]<br>for&#160;k&#160;in&#160;ks:<br>&#160;&#160;&#160;&#160;p&#160;=&#160;make_pipeline(StandardScaler(),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;KNeighborsClassifier(k))<br>&#160;&#160;&#160;&#160;cv_mean.append(cross_val_score(p,&#160;X_tv,&#160;y_tv,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;cv=5).mean())<br>print(ks[int(np.argmax(cv_mean))],&#160;round(max(cv_mean),&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">9&#160;0.817</p></div></div></div>
+<aside>שוב K = 9. בסוף: fit על כל X_tv, ו־test פעם אחת: 0.804.</aside>
+</section>
+<section id="l2wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: מה היה ציון validation אחד?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">0.8<br>5</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">scores&#160;=&#160;np.array([0.8,&#160;0.7,&#160;0.9,&#160;0.8,&#160;0.8])<br>print(round(scores.mean(),&#160;2))<br>print(len(scores))</p></div></div></div>
+<aside>תשובה: 0.8 ואז 5. validation אחד היה יכול לתת 0.7 או 0.9.</aside>
+</section>
+<section id="l2change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧החליפו את KNN ב־SVC בתוך ה־Pipeline, והריצו CV. מה הממוצע?⁩</p><ul class="list"><li>⁧משנים רק את השלב השני⁩</li><li>⁧אותו cv=5⁩</li><li>⁧משווים לממוצע של KNN⁩</li></ul></div>
+<aside>התשובה: 0.827, יותר מ־KNN עם K = 5.</aside>
+</section>
+<section id="l2exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧למה CV עדיף על validation אחד?⁩</p><div class="fragment"><p class="ansdark">⁧כל דוגמה משמשת פעם אחת לבדיקה, ולכן הממוצע תלוי פחות במזל של חלוקה אחת.⁩</p></div>
+</section>
+<section id="l3open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">7.3</p><h1 class="oname">⁧GridSearchCV⁩</h1><p class="ogoal">⁧לבדוק כל צירוף של היפר־פרמטרים עם CV⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 7.3. לבדוק כל צירוף של היפר־פרמטרים עם CV</aside>
+</section>
+<section id="l3params" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧היפר־פרמטרים⁩</h2><div class="cards g2"><div class="card"><h3>⁧KNN⁩</h3><p class="cb">⁧n_neighbors, weights, p⁩</p></div><div class="card"><h3>⁧SVM⁩</h3><p class="cb">⁧C ו־gamma, ו־kernel⁩</p></div></div><p class="body center dim">⁧GridSearchCV בודק כל צירוף, עם CV לכל אחד.⁩</p>
+<aside>weights distance: שכן קרוב שווה יותר. p 1: מרחק מנהטן.</aside>
+</section>
+<section id="l3knn" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧רשת ל־KNN⁩</h2><div class="cols"><div class="txt"><p class="body">⁧שם השלב, שני קווים תחתונים, שם הפרמטר.⁩</p><p class="body">⁧16 כפול 2 כפול 2 צירופים.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">pipe&#160;=&#160;make_pipeline(StandardScaler(),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;KNeighborsClassifier())<br>grid&#160;=&#160;{'kneighborsclassifier__n_neighbors':<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;list(range(1,&#160;32,&#160;2)),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;'kneighborsclassifier__weights':<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;['uniform',&#160;'distance'],<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;'kneighborsclassifier__p':&#160;[1,&#160;2]}<br>gs&#160;=&#160;GridSearchCV(pipe,&#160;grid,&#160;cv=5).fit(X_tv,&#160;y_tv)<br>print(len(gs.cv_results_['params']),<br>&#160;&#160;&#160;&#160;&#160;&#160;round(gs.best_score_,&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">64&#160;0.823</p></div></div></div>
+<aside>הטוב: K = 9, uniform, p = 1. על test: 0.793.</aside>
+</section>
+<section id="l3grid" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧רשת ל־SVM⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-07-slides-img/9de3e87180164670da94931d904adc12" alt="Bar chart of mean CV accuracy for SVM by gamma and C; best is C 10 with gamma 0.1 at 0.83; C 0.1 with gamma 0.01 or 1 is lowest near 0.72 to 0.73"><p class="concl">⁧מסקנה: C = 0.1 חלש עם gamma קיצוני. הטוב C = 10 עם gamma = 0.1, אבל ההבדלים בין הטובים קטנים.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">gs&#160;=&#160;GridSearchCV(make_pipeline(StandardScaler(),&#160;SVC()),<br>&#160;&#160;&#160;&#160;{"svc__C":&#160;[0.1,&#160;1,&#160;10],<br>&#160;&#160;&#160;&#160;&#160;"svc__gamma":&#160;["scale",&#160;0.01,&#160;0.1,&#160;1]},&#160;cv=5)<br>gs.fit(X_tv,&#160;y_tv)<br>res&#160;=&#160;pd.DataFrame(gs.cv_results_)<br>res["gamma"]&#160;=&#160;res["param_svc__gamma"].astype(str)<br>sns.barplot(x="gamma",&#160;y="mean_test_score",<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;hue="param_svc__C",&#160;data=res)<br>plt.ylim(0.6,&#160;0.9)<br>plt.show()</p></div></div></div>
+<aside>cv_results_ היא טבלה עם שורה לכל צירוף. 12 צירופים כפול 5 קיפולים.</aside>
+</section>
+<section id="l3report" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה מדווחים בפרויקט⁩</h2><div class="cards g2"><div class="card"><h3>⁧ציון CV⁩</h3><p class="cb">⁧של המודל שנבחר: best_score_⁩</p></div><div class="card"><h3>⁧ציון test⁩</h3><p class="cb">⁧פעם אחת, בסוף⁩</p></div></div><p class="body center dim">⁧KNN: CV 0.823, test 0.793. SVM: CV 0.830, test 0.804.⁩</p>
+<aside>שני המספרים, וההסבר למה הם שונים. זה שווה נקודות בסעיף בחינת הביצועים.</aside>
+</section>
+<section id="l3wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: ועם gamma בשני ערכים?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">8&#160;40</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">grid&#160;=&#160;{'C':&#160;[0.1,&#160;1,&#160;10,&#160;100],<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;'kernel':&#160;['linear',&#160;'rbf']}<br>n&#160;=&#160;len(grid['C'])&#160;*&#160;len(grid['kernel'])<br>print(n,&#160;n&#160;*&#160;5)</p></div></div></div>
+<aside>תשובה: 8 40. עם gamma: 16 צירופים ו־80 אימונים.</aside>
+</section>
+<section id="l3oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧הסבירו מה עושה GridSearchCV, ולמה best_score_ הוא לא הציון הסופי שמדווחים.⁩</p><ul class="list"><li>⁧כל צירוף עם CV⁩</li><li>⁧best_score_ נבחר כי הוא הטוב⁩</li><li>⁧הציון הסופי מ־test⁩</li></ul></div>
+<aside>שאלת המשך אפשרית: למה kneighborsclassifier עם שני קווים תחתונים?</aside>
+</section>
+<section id="l3exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧רשת עם 3 ערכי C ו־4 ערכי gamma, cv=5. כמה אימונים?⁩</p><div class="fragment"><p class="ansdark">⁧3 כפול 4 הם 12 צירופים, כפול 5: 60 אימונים.⁩</p></div>
+</section>
+<section id="summary" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כל הפקודות של הבלוק⁩</h2><div class="grid2"><div class="grow2 gr2"><p class="gc">⁧חלוקה לשלושה⁩</p><p class="gc gcode" dir="ltr" lang="en">train_test_split פעמיים: 0.2 ואז 0.25</p></div><div class="grow2 gr1"><p class="gc">⁧בחירה⁩</p><p class="gc gcode" dir="ltr" lang="en">לפי validation, לא לפי test</p></div><div class="grow2 gr2"><p class="gc">⁧Pipeline⁩</p><p class="gc gcode" dir="ltr" lang="en">make_pipeline(StandardScaler(), KNN())</p></div><div class="grow2 gr1"><p class="gc">⁧CV⁩</p><p class="gc gcode" dir="ltr" lang="en">cross_val_score(pipe, X, y, cv=5)</p></div><div class="grow2 gr2"><p class="gc">⁧מדד אחר⁩</p><p class="gc gcode" dir="ltr" lang="en">scoring='f1_macro'</p></div><div class="grow2 gr1"><p class="gc">⁧רשת⁩</p><p class="gc gcode" dir="ltr" lang="en">GridSearchCV(pipe, grid, cv=5)</p></div><div class="grow2 gr2"><p class="gc">⁧שם פרמטר⁩</p><p class="gc gcode" dir="ltr" lang="en">kneighborsclassifier__n_neighbors</p></div><div class="grow2 gr1"><p class="gc">⁧תוצאות⁩</p><p class="gc gcode" dir="ltr" lang="en">best_params_, best_score_, cv_results_</p></div><div class="grow2 gr2"><p class="gc">⁧סוף⁩</p><p class="gc gcode" dir="ltr" lang="en">gs.score(X_test, y_test), פעם אחת</p></div></div>
+<aside>שקף לתלות בכיתה או להדפיס. בבוחן של הבלוק אפשר לשאול על כל שורה.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

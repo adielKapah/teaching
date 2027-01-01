@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בלוק 9: תמונות כנתונים</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>/* Infographic theme – Intro to Data Science & ML. Copy this file as is for every deck in the unit. */
+:root {
+  --bg: #1D1464;
+  --bg2: #2A2180;
+  --teal: #00FFC5;
+  --pink: #EC008C;
+  --ink: #F4F2FF;
+  --soft: #CFCBF5;
+  --dim: #A9A3E6;
+  --dark: #120C45;
+}
+section {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Rubik', Arial, sans-serif;
+  padding: 112px 128px 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+  counter-increment: page;
+}
+section::after {
+  content: counter(page);
+  position: absolute;
+  left: 64px;
+  bottom: 40px;
+  font-size: 24px;
+  color: var(--dim);
+}
+/* corner marks */
+.d1 { position: absolute; right: 0; top: 0; width: 120px; height: 28px; background: var(--pink); }
+.d2 { position: absolute; left: 0; bottom: 0; width: 28px; height: 120px; background: var(--teal); }
+.tag { position: absolute; left: 128px; top: 40px; font-size: 24px; background: var(--pink); color: #FFF7FB; padding: 6px 20px; border-radius: 8px; font-weight: 500; }
+
+h2.t { font-size: 64px; color: var(--teal); text-align: center; font-weight: 700; line-height: 1.15; }
+p.body { font-size: 34px; line-height: 1.5; color: var(--soft); }
+p.big { font-size: 40px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+p.dim { color: var(--dim); }
+p.center { text-align: center; }
+p.lbl { font-size: 24px; color: var(--pink); font-weight: 700; }
+ul.list { font-size: 36px; line-height: 1.55; color: var(--soft); padding-right: 40px; }
+ul.list li { margin-bottom: 12px; }
+
+p.code, p.out {
+  font-family: 'Overpass Mono', 'Courier New', monospace;
+  font-size: 28px;
+  line-height: 1.5;
+  text-align: left;
+  border-radius: 14px;
+  padding: 24px 32px;
+}
+p.code { background: var(--bg2); color: var(--teal); }
+p.out { background: var(--dark); color: #FFFFFF; border: 2px solid var(--pink); }
+
+.cols { display: flex; gap: 64px; align-items: flex-start; flex: 1; }
+.cols .txt { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.cols .cc { flex: 1.25; display: flex; flex-direction: column; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+
+.cards { display: grid; gap: 28px; }
+.cards.g1 { grid-template-columns: 1fr; }
+.cards.g2 { grid-template-columns: 1fr 1fr; }
+.cards.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg2); border-radius: 20px; padding: 32px 36px; border-top: 8px solid var(--teal); }
+.card h3 { font-size: 40px; color: var(--teal); font-weight: 700; margin-bottom: 10px; }
+.card .cb { font-size: 32px; line-height: 1.45; color: var(--soft); }
+
+.steps { display: flex; gap: 24px; align-items: stretch; }
+.step { flex: 1; border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+.step.sa { background: var(--teal); color: var(--dark); }
+.step.sb { background: var(--pink); color: #FFF7FB; }
+.step .sn { font-size: 56px; font-weight: 700; line-height: 1; }
+.step h3 { font-size: 40px; font-weight: 700; }
+.step .sd { font-size: 28px; line-height: 1.4; }
+
+/* lesson opener */
+section.open { background: var(--bg2); justify-content: center; }
+.ob { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.onum { font-size: 180px; font-weight: 700; color: var(--teal); line-height: 1; }
+.oname { font-size: 88px; font-weight: 700; color: var(--ink); text-align: center; }
+.ogoal { font-size: 36px; color: var(--soft); text-align: center; }
+.opill { font-size: 28px; background: var(--pink); color: #FFF7FB; padding: 10px 32px; border-radius: 40px; }
+
+/* cover */
+section.cover { justify-content: center; }
+.cov { display: flex; flex-direction: column; gap: 32px; align-items: center; }
+.eyebrow { font-size: 32px; color: var(--pink); font-weight: 700; }
+.ct { font-size: 112px; color: var(--teal); font-weight: 700; text-align: center; line-height: 1.1; }
+.csub { font-size: 36px; color: var(--soft); text-align: center; }
+.cpills { display: flex; gap: 24px; }
+.pill { font-size: 30px; padding: 12px 36px; border-radius: 40px; font-weight: 500; }
+.pill.pa { background: var(--teal); color: var(--dark); }
+.pill.pb { background: var(--pink); color: #FFF7FB; }
+
+/* exit ticket */
+section.exit { background: var(--teal); color: var(--dark); }
+section.exit h2.t { color: var(--dark); }
+section.exit::after { color: var(--dark); }
+p.dark { color: var(--dark); }
+section.exit .lbl.dk { color: var(--dark); }
+p.ansdark { font-size: 36px; font-weight: 700; background: var(--dark); color: var(--teal); padding: 20px 32px; border-radius: 14px; }
+p.ans { font-size: 34px; font-weight: 700; background: var(--pink); color: #FFF7FB; padding: 18px 32px; border-radius: 14px; }
+
+.oralbox { background: var(--bg2); border-radius: 24px; padding: 40px 48px; border-right: 10px solid var(--pink); display: flex; flex-direction: column; gap: 24px; }
+
+/* grid tables */
+.grid3, .grid2 { display: flex; flex-direction: column; }
+.grow, .grow2 { display: grid; gap: 0; align-items: center; }
+.grow { grid-template-columns: 0.6fr 1.3fr 1fr; }
+.grow2 { grid-template-columns: 1fr 1.2fr; }
+.gh { background: var(--pink); }
+.gh .gc { color: #FFF7FB; font-weight: 700; }
+.gr1 { background: var(--bg2); }
+.gr2 { background: var(--bg); }
+.gc { font-size: 28px; padding: 12px 24px; color: var(--soft); }
+.gc.gcode { font-family: 'Overpass Mono', 'Courier New', monospace; color: var(--teal); text-align: left; font-size: 26px; }
+
+/* graph */
+.gimg { width: 820px; height: 474px; object-fit: contain; border-radius: 12px; }
+p.concl { font-size: 30px; line-height: 1.45; background: var(--pink); color: #FFF7FB; padding: 18px 28px; border-radius: 14px; }
+
+/* routes */
+.routes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.rcard { background: var(--bg2); border-radius: 20px; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; }
+.rcard.ra { border-top: 10px solid var(--teal); }
+.rcard.rb { border-top: 10px solid var(--pink); }
+.rcard > a { font-size: 40px; font-weight: 700; color: var(--teal); }
+.rsub { font-size: 24px; color: var(--dim); }
+ul.rl { font-size: 26px; line-height: 1.5; color: var(--soft); padding-right: 32px; }
+ul.rl a { color: var(--ink); }
+
+/* fragments */
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.3s; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block09/index.html">בלוק 9</a></nav>
+<h1>בלוק 9: תמונות כנתונים</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="cover" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="cov"><p class="eyebrow">⁧מבוא למדעי הנתונים ולמידת מכונה⁩</p><h1 class="ct">⁧בלוק 9: תמונות כנתונים⁩</h1><p class="csub">⁧תמונה היא טבלה של מספרים, וכל מה שלמדנו עובד עליה⁩</p><div class="cpills"><p class="pill pa">⁧2 שיעורים⁩</p><p class="pill pb">⁧שיעורים 9.1 ו־9.2⁩</p><p class="pill pa">⁧פיקסלים, ספרות, KNN מול SVM⁩</p></div></div>
+<aside>פרק רשות בתוכנית. מתאים במיוחד לתלמידים שרוצים פרויקט על תמונות. הנתונים: load_digits, ספרות בכתב יד בגודל 8 על 8, במקום MNIST שרץ דקות ארוכות.</aside>
+</section>
+<section id="l1open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">9.1</p><h1 class="oname">⁧תמונה כמערך⁩</h1><p class="ogoal">⁧פיקסלים, פרישה, וצבע ממוצע כמאפיין⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 9.1. פיקסלים, פרישה, וצבע ממוצע כמאפיין</aside>
+</section>
+<section id="l1idea" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה זו תמונה?⁩</h2><div class="cards g2"><div class="card"><h3>⁧שחור־לבן⁩</h3><p class="cb">⁧טבלה: שורות ועמודות, בכל תא בהירות⁩</p></div><div class="card"><h3>⁧צבע⁩</h3><p class="cb">⁧שלוש טבלות: אדום, ירוק, כחול⁩</p></div></div><p class="body center dim">⁧כל תא כזה נקרא פיקסל. בספרות של sklearn: 8 על 8 פיקסלים, ערכים מ־0 עד 16.⁩</p>
+<aside>שאלה לכיתה: כמה מספרים יש בתמונה של טלפון, 3000 על 4000 בצבע? 36 מיליון.</aside>
+</section>
+<section id="l1load" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧1,797 ספרות⁩</h2><div class="cols"><div class="txt"><p class="body">⁧images: כל תמונה כטבלה.⁩</p><p class="body">⁧data: כל תמונה כשורה.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">print(digits.images.shape)<br>print(digits.data.shape)<br>print(digits.target[:10])</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">(1797,&#160;8,&#160;8)<br>(1797,&#160;64)<br>[0&#160;1&#160;2&#160;3&#160;4&#160;5&#160;6&#160;7&#160;8&#160;9]</p></div></div></div>
+</section>
+<section id="l1one" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הספרה הראשונה⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-09-slides-img/81ab8c6af372324d86c876b26fae801b" alt="An 8 by 8 grid of gray squares forming the digit zero, with a color bar from 0 to 15"><p class="concl">⁧מסקנה: הערכים הגבוהים יוצרים טבעת: זו הספרה 0. כהה הוא ערך גבוה.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">plt.imshow(digits.images[0],&#160;cmap="gray_r")<br>plt.grid(False)<br>plt.colorbar()<br>plt.show()</p></div></div></div>
+<aside>גם להדפיס את המערך עצמו: print(digits.images[0]). רואים את אותה טבעת במספרים.</aside>
+</section>
+<section id="l1flat" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧פרישה⁩</h2><div class="cols"><div class="txt"><p class="body">⁧8 על 8 הופך ל־64.⁩</p><p class="body">⁧וחוזר בחזרה.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">first&#160;=&#160;digits.images[0]<br>flat&#160;=&#160;first.reshape(64)<br>print(flat.shape)<br>print(np.array_equal(flat,&#160;X[0]))<br>print(flat.reshape(8,&#160;8).shape)</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">(64,)<br>True<br>(8,&#160;8)</p></div></div></div>
+<aside>שורה במטריצה X היא תמונה אחת. עמודה היא פיקסל אחד, באותו מקום בכל התמונות.</aside>
+</section>
+<section id="l1mean" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הספרה הממוצעת⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-09-slides-img/3dc505fc49c7f1511cbf96932f3fd1d9" alt="Ten small gray images, the pixel by pixel average of each digit from 0 to 9"><p class="concl">⁧מסקנה: כל ספרה מדליקה אזור אחר. לכן שתי תמונות של אותה ספרה קרובות זו לזו, ו־KNN עובד.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">fig,&#160;axes&#160;=&#160;plt.subplots(2,&#160;5,&#160;figsize=(9,&#160;5.6))<br>for&#160;d,&#160;ax&#160;in&#160;enumerate(axes.flat):<br>&#160;&#160;&#160;&#160;m&#160;=&#160;digits.images[y&#160;==&#160;d].mean(axis=0)<br>&#160;&#160;&#160;&#160;ax.imshow(m,&#160;cmap="gray_r")<br>&#160;&#160;&#160;&#160;ax.set_title(d)<br>&#160;&#160;&#160;&#160;ax.axis("off")<br>plt.show()</p></div></div></div>
+<aside>ממוצע לאורך axis 0: פיקסל אחרי פיקסל, על כל התמונות של אותה ספרה.</aside>
+</section>
+<section id="l1color" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧תמונה צבעונית⁩</h2><div class="cols"><div class="txt"><p class="body">⁧גובה, רוחב, 3 ערוצים.⁩</p><p class="body">⁧ממוצע ערוץ הוא מאפיין.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">img&#160;=&#160;load_sample_image('china.jpg')<br>print(img.shape)<br>print(img[0,&#160;0])<br>print(img[:,&#160;:,&#160;0].mean().round(1))<br>print(img.mean(axis=2).shape)</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">(427,&#160;640,&#160;3)<br>[174&#160;201&#160;231]<br>144.7<br>(427,&#160;640)</p></div></div></div>
+<aside>img.mean(axis=2) נותן תמונה באפור. חיתוך כמו iloc: img[100:200, 300:400].</aside>
+</section>
+<section id="l1feat" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מאפיין אחד מספיק?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧בהירות ממוצעת מול 64 פיקסלים.⁩</p><p class="body">⁧KNN עם K 5 ו־cv 5.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">mean_px&#160;=&#160;X.mean(axis=1).reshape(-1,&#160;1)<br>knn&#160;=&#160;KNeighborsClassifier(5)<br>print(round(cross_val_score(knn,&#160;mean_px,&#160;y,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;cv=5).mean(),&#160;3))<br>print(round(cross_val_score(knn,&#160;X,&#160;y,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;cv=5).mean(),&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">0.12<br>0.963</p></div></div></div>
+<aside>0.12 כמעט כמו ניחוש, כי יש 10 ספרות. מה שמבדיל ספרות הוא איפה הדיו, לא כמה.</aside>
+</section>
+<section id="l1wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: ומה עם reshape(4, 2)?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">(2,&#160;3)<br>(6,)<br>(3,&#160;2)</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">a&#160;=&#160;np.zeros((2,&#160;3))<br>print(a.shape)<br>print(a.reshape(6).shape)<br>print(a.reshape(3,&#160;2).shape)</p></div></div></div>
+<aside>תשובה: (2, 3), (6,), (3, 2). reshape(4, 2) נותן שגיאה: 6 מספרים לא נכנסים ל־8 מקומות.</aside>
+</section>
+<section id="l1oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧הסבירו מה ההבדל בין digits.images ל־digits.data, ולמה הבהירות הממוצעת לבד לא מזהה ספרה.⁩</p><ul class="list"><li>⁧טבלה מול שורה⁩</li><li>⁧64 מאפיינים⁩</li><li>⁧איפה, לא כמה⁩</li></ul></div>
+<aside>שאלת המשך: מה הצורה של תמונה צבעונית, ומה זה ערוץ?</aside>
+</section>
+<section id="l1exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧תמונה צבעונית בגודל 100 על 200. כמה מאפיינים אחרי פרישה?⁩</p><div class="fragment"><p class="ansdark">⁧100 כפול 200 כפול 3, כלומר 60,000.⁩</p></div>
+</section>
+<section id="l2open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">9.2</p><h1 class="oname">⁧KNN מול SVM על ספרות⁩</h1><p class="ogoal">⁧אותו תהליך, נתונים אחרים: חלוקה, CV, כוונון, test⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 9.2. אותו תהליך, נתונים אחרים: חלוקה, CV, כוונון, test</aside>
+</section>
+<section id="l2scale" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧לנרמל או לא?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧כל הפיקסלים כבר מ־0 עד 16.⁩</p><p class="body">⁧בודקים עם CV.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">for&#160;name,&#160;m&#160;in&#160;[('KNN',&#160;KNeighborsClassifier(5)),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;('SVM',&#160;SVC())]:<br>&#160;&#160;&#160;&#160;raw&#160;=&#160;cross_val_score(m,&#160;X_tv,&#160;y_tv,&#160;cv=5)<br>&#160;&#160;&#160;&#160;p&#160;=&#160;make_pipeline(StandardScaler(),&#160;m)<br>&#160;&#160;&#160;&#160;std&#160;=&#160;cross_val_score(p,&#160;X_tv,&#160;y_tv,&#160;cv=5)<br>&#160;&#160;&#160;&#160;print(name,&#160;round(raw.mean(),&#160;3),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;round(std.mean(),&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">KNN&#160;0.987&#160;0.975<br>SVM&#160;0.988&#160;0.983</p></div></div></div>
+<aside>Standard מוריד. פיקסל בשוליים שכמעט תמיד 0 מקבל משקל כמו פיקסל במרכז, והרעש שלו גדל.</aside>
+</section>
+<section id="l2lesson" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה למדנו מזה⁩</h2><div class="cards g2"><div class="card"><h3>⁧טיטאניק⁩</h3><p class="cb">⁧Age עד 80, Fare עד 512: נרמול עזר מאוד⁩</p></div><div class="card"><h3>⁧ספרות⁩</h3><p class="cb">⁧כל הפיקסלים באותן יחידות: נרמול פגע⁩</p></div></div><p class="body center dim">⁧נרמול הוא לא חוק. בודקים עם CV, ומסבירים בפרויקט.⁩</p>
+<aside>זו בדיוק שאלה טובה לבחינה בעל פה: למה נרמלת, או למה לא.</aside>
+</section>
+<section id="l2grid" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כוונון⁩</h2><div class="cols"><div class="txt"><p class="body">⁧10 צירופים ל־KNN, 16 ל־SVM.⁩</p><p class="body">⁧על X_tv בלבד.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">gk&#160;=&#160;GridSearchCV(KNeighborsClassifier(),<br>&#160;&#160;&#160;&#160;{'n_neighbors':&#160;[1,&#160;3,&#160;5,&#160;7,&#160;9]},<br>&#160;&#160;&#160;&#160;cv=5).fit(X_tv,&#160;y_tv)<br>gs&#160;=&#160;GridSearchCV(SVC(),<br>&#160;&#160;&#160;&#160;{'C':&#160;[0.1,&#160;1,&#160;10,&#160;100],<br>&#160;&#160;&#160;&#160;&#160;'gamma':&#160;['scale',&#160;0.0001,&#160;0.001,&#160;0.01]},<br>&#160;&#160;&#160;&#160;cv=5).fit(X_tv,&#160;y_tv)<br>print(gk.best_params_,&#160;round(gk.best_score_,&#160;3))<br>print(gs.best_params_,&#160;round(gs.best_score_,&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">{'n_neighbors':&#160;1}&#160;0.99<br>{'C':&#160;10,&#160;'gamma':&#160;0.001}&#160;0.99</p></div></div></div>
+<aside>במחברת יש גם weights לרשת של KNN, והתוצאה זהה. K שווה 1 מנצח: בתמונות נקיות השכן הקרוב כמעט תמיד צודק.</aside>
+</section>
+<section id="l2test" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧test, פעם אחת⁩</h2><div class="cols"><div class="txt"><p class="body">⁧שני המודלים על 360 תמונות.⁩</p><p class="body">⁧ההבדל קטן.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">print(round(gk.score(X_test,&#160;y_test),&#160;3))<br>print(round(gs.score(X_test,&#160;y_test),&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">0.986<br>0.992</p></div></div></div>
+<aside>KNN טעה ב־5 תמונות, SVM ב־3. במחברות של אריאל עם MNIST: SVM 0.986, KNN 0.974.</aside>
+</section>
+<section id="l2wrong" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧על מה SVM טעה⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-09-slides-img/1145cba179c857f57b84235530a2fc29" alt="Three misclassified 8 by 8 digit images: true 6 predicted 8, true 8 predicted 1, true 9 predicted 7"><p class="concl">⁧מסקנה: שלוש הטעויות קשות גם לעין: 6 סגור כמו 8, ו־8 דק כמו 1.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">svm&#160;=&#160;SVC(C=10,&#160;gamma=0.001).fit(X_tv,&#160;y_tv)<br>pred&#160;=&#160;svm.predict(X_test)<br>wrong&#160;=&#160;np.where(pred&#160;!=&#160;y_test)[0]<br>fig,&#160;axes&#160;=&#160;plt.subplots(1,&#160;3,&#160;figsize=(9,&#160;3.6))<br>for&#160;ax,&#160;i&#160;in&#160;zip(axes,&#160;wrong):<br>&#160;&#160;&#160;&#160;ax.imshow(X_test[i].reshape(8,&#160;8),&#160;cmap="gray_r")<br>&#160;&#160;&#160;&#160;ax.set_title(f"true&#160;{y_test[i]},&#160;pred&#160;{pred[i]}")<br>&#160;&#160;&#160;&#160;ax.axis("off")<br>plt.show()</p></div></div></div>
+<aside>הצגת טעויות עם הסבר היא סעיף חזק בסיכום פרויקט.</aside>
+</section>
+<section id="l2curve" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כמה דוגמאות צריך?⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-09-slides-img/0f76d04c973b338ab7e39652e14e97b1" alt="Line chart of test accuracy against 50 to 1000 training examples; KNN 0.744 at 50 and 0.975 at 1000; SVM 0.667 at 50 and 0.986 at 1000"><p class="concl">⁧מסקנה: עם 50 דוגמאות KNN טוב יותר. מ־100 ומעלה SVM מוביל, והפער נשמר.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">ns_&#160;=&#160;[50,&#160;100,&#160;200,&#160;500,&#160;1000]<br>knn&#160;=&#160;[0.744,&#160;0.869,&#160;0.914,&#160;0.956,&#160;0.975]<br>svm&#160;=&#160;[0.667,&#160;0.9,&#160;0.942,&#160;0.978,&#160;0.986]<br>plt.plot(ns_,&#160;knn,&#160;marker="o",&#160;label="KNN")<br>plt.plot(ns_,&#160;svm,&#160;marker="o",&#160;label="SVM")<br>plt.xlabel("training&#160;examples")<br>plt.ylabel("test&#160;accuracy")<br>plt.legend()<br>plt.show()</p></div></div></div>
+<aside>המספרים מתרגיל 5 במחברת 9.2.</aside>
+</section>
+<section id="l2wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: ומה ב־MNIST, 70,000 תמונות של 28 על 28?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">115008<br>(1797,&#160;64)</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">n_img,&#160;h,&#160;w&#160;=&#160;1797,&#160;8,&#160;8<br>print(n_img&#160;*&#160;h&#160;*&#160;w)<br>print((n_img,&#160;h&#160;*&#160;w))</p></div></div></div>
+<aside>תשובה: 115008 ואז (1797, 64). ב־MNIST: 784 מאפיינים ו־54,880,000 מספרים.</aside>
+</section>
+<section id="l2change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧הוסיפו weights distance לרשת של KNN. האם הפרמטרים הטובים השתנו? ואם מוסיפים p?⁩</p><ul class="list"><li>⁧מוסיפים מפתח למילון⁩</li><li>⁧מריצים שוב⁩</li><li>⁧משווים best_params_⁩</li></ul></div>
+<aside>התשובה: נשאר K שווה 1. עם K 1 אין הבדל בין uniform ל־distance, כי יש שכן אחד בלבד.</aside>
+</section>
+<section id="l2exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧למה StandardScaler פגע בספרות ועזר בטיטאניק?⁩</p><div class="fragment"><p class="ansdark">⁧בספרות כל המאפיינים באותן יחידות, 0 עד 16. בטיטאניק Fare ו־Age בסקאלות שונות מאוד.⁩</p></div>
+</section>
+<section id="summary" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כל הפקודות של הבלוק⁩</h2><div class="grid2"><div class="grow2 gr2"><p class="gc">⁧תמונה⁩</p><p class="gc gcode" dir="ltr" lang="en">digits.images[0], shape (8, 8)</p></div><div class="grow2 gr1"><p class="gc">⁧שורה⁩</p><p class="gc gcode" dir="ltr" lang="en">digits.data[0], shape (64,)</p></div><div class="grow2 gr2"><p class="gc">⁧פרישה⁩</p><p class="gc gcode" dir="ltr" lang="en">img.reshape(64)</p></div><div class="grow2 gr1"><p class="gc">⁧החזרה⁩</p><p class="gc gcode" dir="ltr" lang="en">row.reshape(8, 8)</p></div><div class="grow2 gr2"><p class="gc">⁧הצגה⁩</p><p class="gc gcode" dir="ltr" lang="en">plt.imshow(img, cmap='gray_r')</p></div><div class="grow2 gr1"><p class="gc">⁧צבע⁩</p><p class="gc gcode" dir="ltr" lang="en">img[:, :, 0].mean()</p></div><div class="grow2 gr2"><p class="gc">⁧אפור⁩</p><p class="gc gcode" dir="ltr" lang="en">img.mean(axis=2)</p></div><div class="grow2 gr1"><p class="gc">⁧ממוצע לספרה⁩</p><p class="gc gcode" dir="ltr" lang="en">digits.images[y == 3].mean(axis=0)</p></div><div class="grow2 gr2"><p class="gc">⁧מטריצה⁩</p><p class="gc gcode" dir="ltr" lang="en">ConfusionMatrixDisplay.from_estimator(m, X, y)</p></div></div>
+<aside>שקף לתלות בכיתה או להדפיס. בבוחן של הבלוק אפשר לשאול על כל שורה.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

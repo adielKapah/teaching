@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בלוק 1: מבוא למדעי הנתונים ופייתון</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>/* Infographic theme – Intro to Data Science & ML. Copy this file as is for every deck in the unit. */
+:root {
+  --bg: #1D1464;
+  --bg2: #2A2180;
+  --teal: #00FFC5;
+  --pink: #EC008C;
+  --ink: #F4F2FF;
+  --soft: #CFCBF5;
+  --dim: #A9A3E6;
+  --dark: #120C45;
+}
+section {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Rubik', Arial, sans-serif;
+  padding: 112px 128px 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+  counter-increment: page;
+}
+section::after {
+  content: counter(page);
+  position: absolute;
+  left: 64px;
+  bottom: 40px;
+  font-size: 24px;
+  color: var(--dim);
+}
+/* corner marks */
+.d1 { position: absolute; right: 0; top: 0; width: 120px; height: 28px; background: var(--pink); }
+.d2 { position: absolute; left: 0; bottom: 0; width: 28px; height: 120px; background: var(--teal); }
+.tag { position: absolute; left: 128px; top: 40px; font-size: 24px; background: var(--pink); color: #FFF7FB; padding: 6px 20px; border-radius: 8px; font-weight: 500; }
+
+h2.t { font-size: 64px; color: var(--teal); text-align: center; font-weight: 700; line-height: 1.15; }
+p.body { font-size: 34px; line-height: 1.5; color: var(--soft); }
+p.big { font-size: 40px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+p.dim { color: var(--dim); }
+p.center { text-align: center; }
+p.lbl { font-size: 24px; color: var(--pink); font-weight: 700; }
+ul.list { font-size: 36px; line-height: 1.55; color: var(--soft); padding-right: 40px; }
+ul.list li { margin-bottom: 12px; }
+
+p.code, p.out {
+  font-family: 'Overpass Mono', 'Courier New', monospace;
+  font-size: 28px;
+  line-height: 1.5;
+  text-align: left;
+  border-radius: 14px;
+  padding: 24px 32px;
+}
+p.code { background: var(--bg2); color: var(--teal); }
+p.out { background: var(--dark); color: #FFFFFF; border: 2px solid var(--pink); }
+
+.cols { display: flex; gap: 64px; align-items: flex-start; flex: 1; }
+.cols .txt { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.cols .cc { flex: 1.25; display: flex; flex-direction: column; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+
+.cards { display: grid; gap: 28px; }
+.cards.g1 { grid-template-columns: 1fr; }
+.cards.g2 { grid-template-columns: 1fr 1fr; }
+.cards.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg2); border-radius: 20px; padding: 32px 36px; border-top: 8px solid var(--teal); }
+.card h3 { font-size: 40px; color: var(--teal); font-weight: 700; margin-bottom: 10px; }
+.card .cb { font-size: 32px; line-height: 1.45; color: var(--soft); }
+
+.steps { display: flex; gap: 24px; align-items: stretch; }
+.step { flex: 1; border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+.step.sa { background: var(--teal); color: var(--dark); }
+.step.sb { background: var(--pink); color: #FFF7FB; }
+.step .sn { font-size: 56px; font-weight: 700; line-height: 1; }
+.step h3 { font-size: 40px; font-weight: 700; }
+.step .sd { font-size: 28px; line-height: 1.4; }
+
+/* lesson opener */
+section.open { background: var(--bg2); justify-content: center; }
+.ob { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.onum { font-size: 180px; font-weight: 700; color: var(--teal); line-height: 1; }
+.oname { font-size: 88px; font-weight: 700; color: var(--ink); text-align: center; }
+.ogoal { font-size: 36px; color: var(--soft); text-align: center; }
+.opill { font-size: 28px; background: var(--pink); color: #FFF7FB; padding: 10px 32px; border-radius: 40px; }
+
+/* cover */
+section.cover { justify-content: center; }
+.cov { display: flex; flex-direction: column; gap: 32px; align-items: center; }
+.eyebrow { font-size: 32px; color: var(--pink); font-weight: 700; }
+.ct { font-size: 112px; color: var(--teal); font-weight: 700; text-align: center; line-height: 1.1; }
+.csub { font-size: 36px; color: var(--soft); text-align: center; }
+.cpills { display: flex; gap: 24px; }
+.pill { font-size: 30px; padding: 12px 36px; border-radius: 40px; font-weight: 500; }
+.pill.pa { background: var(--teal); color: var(--dark); }
+.pill.pb { background: var(--pink); color: #FFF7FB; }
+
+/* exit ticket */
+section.exit { background: var(--teal); color: var(--dark); }
+section.exit h2.t { color: var(--dark); }
+section.exit::after { color: var(--dark); }
+p.dark { color: var(--dark); }
+section.exit .lbl.dk { color: var(--dark); }
+p.ansdark { font-size: 36px; font-weight: 700; background: var(--dark); color: var(--teal); padding: 20px 32px; border-radius: 14px; }
+p.ans { font-size: 34px; font-weight: 700; background: var(--pink); color: #FFF7FB; padding: 18px 32px; border-radius: 14px; }
+
+.oralbox { background: var(--bg2); border-radius: 24px; padding: 40px 48px; border-right: 10px solid var(--pink); display: flex; flex-direction: column; gap: 24px; }
+
+/* grid tables */
+.grid3, .grid2 { display: flex; flex-direction: column; }
+.grow, .grow2 { display: grid; gap: 0; align-items: center; }
+.grow { grid-template-columns: 0.6fr 1.3fr 1fr; }
+.grow2 { grid-template-columns: 1fr 1.2fr; }
+.gh { background: var(--pink); }
+.gh .gc { color: #FFF7FB; font-weight: 700; }
+.gr1 { background: var(--bg2); }
+.gr2 { background: var(--bg); }
+.gc { font-size: 28px; padding: 12px 24px; color: var(--soft); }
+.gc.gcode { font-family: 'Overpass Mono', 'Courier New', monospace; color: var(--teal); text-align: left; font-size: 26px; }
+
+/* graph */
+.gimg { width: 820px; height: 474px; object-fit: contain; border-radius: 12px; }
+p.concl { font-size: 30px; line-height: 1.45; background: var(--pink); color: #FFF7FB; padding: 18px 28px; border-radius: 14px; }
+
+/* routes */
+.routes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.rcard { background: var(--bg2); border-radius: 20px; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; }
+.rcard.ra { border-top: 10px solid var(--teal); }
+.rcard.rb { border-top: 10px solid var(--pink); }
+.rcard > a { font-size: 40px; font-weight: 700; color: var(--teal); }
+.rsub { font-size: 24px; color: var(--dim); }
+ul.rl { font-size: 26px; line-height: 1.5; color: var(--soft); padding-right: 32px; }
+ul.rl a { color: var(--ink); }
+
+/* fragments */
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.3s; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block01/index.html">בלוק 1</a></nav>
+<h1>בלוק 1: מבוא למדעי הנתונים ופייתון</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="cover" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="cov"><p class="eyebrow">⁧מבוא למדעי הנתונים ולמידת מכונה⁩</p><h1 class="ct">⁧בלוק 1: מבוא ופייתון⁩</h1><p class="csub">⁧מה זה מדעי נתונים, וכל הפייתון שצריך כדי להתחיל לעבוד עם נתונים⁩</p><div class="cpills"><p class="pill pa">⁧8 שיעורים⁩</p><p class="pill pb">⁧3 מסלולים⁩</p><p class="pill pa">⁧שיעורים 1.1 עד 1.8⁩</p></div></div>
+<aside>שער הבלוק. המצגת מכסה את כל שמונת המודולים. שקף 2 מראה איזה שקפים מציגים בכל מסלול.</aside>
+</section>
+<section id="routes" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מפת מסלולים⁩</h2><div class="routes"><div class="rcard ra"><a href="lesson-01-slides.html#slide-4"><span>⁧מלא · 24 שעות⁩</span></a><p class="rsub">⁧לא למדו ⁦C#⁩ מעבר לתנאים ולולאות⁩</p><ul class="rl"><li>⁧שיעור 1: ⁩<a href="lesson-01-slides.html#slide-4">שקפים 4 עד 11</a></li><li>⁧שיעור 2: ⁩<a href="lesson-01-slides.html#slide-12">שקפים 12 עד 19</a></li><li>⁧שיעור 3: ⁩<a href="lesson-01-slides.html#slide-20">שקפים 20 עד 27</a></li><li>⁧שיעור 4: ⁩<a href="lesson-01-slides.html#slide-28">שקפים 28 עד 34</a></li><li>⁧שיעור 5: ⁩<a href="lesson-01-slides.html#slide-35">שקפים 35 עד 41</a></li><li>⁧שיעור 6: ⁩<a href="lesson-01-slides.html#slide-42">שקפים 42 עד 47</a></li><li>⁧שיעור 7: ⁩<a href="lesson-01-slides.html#slide-48">שקפים 48 עד 55</a></li><li>⁧שיעור 8: ⁩<a href="lesson-01-slides.html#slide-56">שקפים 56 עד 62</a></li></ul></div><div class="rcard rb"><a href="lesson-01-slides.html#slide-4"><span>⁧ביניים · 16 שעות⁩</span></a><p class="rsub">⁧למדו עד פעולות, בלי מערכים⁩</p><ul class="rl"><li><a href="lesson-01-slides.html#slide-4">⁧שיעור 1: M1 ו־M8, שקפים 4 עד 11 ו־56 עד 62⁩</a></li><li><a href="lesson-01-slides.html#slide-3">⁧שיעור 2: M2 ו־M3, שקפים 3 ו־12 עד 27⁩</a></li><li><a href="lesson-01-slides.html#slide-28">⁧שיעור 3: M4, שקפים 28 עד 34⁩</a></li><li><a href="lesson-01-slides.html#slide-35">⁧שיעור 4: M5, שקפים 35 עד 41⁩</a></li><li><a href="lesson-01-slides.html#slide-42">⁧שיעור 5: M6, שקפים 42 עד 47⁩</a></li><li><a href="lesson-01-slides.html#slide-48">⁧שיעור 6: M7, שקפים 48 עד 55⁩</a></li></ul></div><div class="rcard ra"><a href="lesson-01-slides.html#slide-3"><span>⁧מהיר · 12 שעות⁩</span></a><p class="rsub">⁧למדו עד מערך חד־ממדי⁩</p><ul class="rl"><li><a href="lesson-01-slides.html#slide-4">⁧שיעור 1: M1 ו־M8, שקפים 4 עד 11 ו־56 עד 62⁩</a></li><li><a href="lesson-01-slides.html#slide-3">⁧שיעור 2: M2 ו־M3, שקפים 3, 12 עד 19 ו־25 עד 27⁩</a></li><li><a href="lesson-01-slides.html#slide-28">⁧שיעור 3: M4 ו־M5, שקפים 30, 32 עד 34 ו־35 עד 41⁩</a></li><li><a href="lesson-01-slides.html#slide-42">⁧שיעור 4: M6, שקפים 42 עד 47⁩</a></li><li><a href="lesson-01-slides.html#slide-48">⁧שיעור 5: M7, שקפים 48 עד 55⁩</a></li></ul></div></div><p class="body dim center">⁧במסלולים ביניים ומהיר מדלגים על שקפי רקע ומציגים את שקף 3. סיכום הפקודות: שקף 63.⁩</p>
+<aside>המסלול נקבע לפי בדיקת C# של 10 דקות בשיעור הראשון. כל שורה היא קישור לשקף הראשון של השיעור.</aside>
+</section>
+<section id="csharp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div><p class="tag">⁧מסלול מהיר וביניים⁩</p>
+<h2 class="t">⁧⁦C#⁩ מול פייתון⁩</h2><div class="grid3"><div class="grow gh"><p class="gc">⁧מושג⁩</p><p class="gc">⁧⁦C#⁩⁩</p><p class="gc">⁧Python⁩</p></div><div class="grow gr1"><p class="gc">⁧משתנה⁩</p><p class="gc gcode" dir="ltr" lang="en">int x = 5;</p><p class="gc gcode" dir="ltr" lang="en">x = 5</p></div><div class="grow gr2"><p class="gc">⁧הדפסה⁩</p><p class="gc gcode" dir="ltr" lang="en">Console.WriteLine(x);</p><p class="gc gcode" dir="ltr" lang="en">print(x)</p></div><div class="grow gr1"><p class="gc">⁧תנאי⁩</p><p class="gc gcode" dir="ltr" lang="en">if (x &gt; 5) { ... }</p><p class="gc gcode" dir="ltr" lang="en">if x &gt; 5:</p></div><div class="grow gr2"><p class="gc">⁧לולאה⁩</p><p class="gc gcode" dir="ltr" lang="en">for (int i = 0; i &lt; n; i++)</p><p class="gc gcode" dir="ltr" lang="en">for i in range(n):</p></div><div class="grow gr1"><p class="gc">⁧מערך⁩</p><p class="gc gcode" dir="ltr" lang="en">int[] a = {1, 2, 3};</p><p class="gc gcode" dir="ltr" lang="en">a = [1, 2, 3]</p></div><div class="grow gr2"><p class="gc">⁧פעולה⁩</p><p class="gc gcode" dir="ltr" lang="en">static int F(int a)</p><p class="gc gcode" dir="ltr" lang="en">def f(a):</p></div><div class="grow gr1"><p class="gc">⁧בלוק⁩</p><p class="gc" style="text-align:left">⁧סוגריים מסולסלים⁩</p><p class="gc" style="text-align:left">⁧הזחה של 4 רווחים⁩</p></div></div><p class="body dim">⁧בפייתון אין טיפוס בהצהרה, אין נקודה־פסיק, וההזחה היא חלק מהשפה.⁩</p>
+<aside>שקף למסלול המהיר והביניים: מחליף את שקפי הרקע. לעבור שורה שורה ולבקש מהתלמידים לתרגם בעל פה.</aside>
+</section>
+<section id="m1open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">1.1</p><h1 class="oname">⁧מה זה מדעי נתונים⁩</h1><p class="ogoal">⁧להבין מה עושים עם נתונים ואיך נראה תהליך העבודה⁩</p><p class="opill">⁧כל המסלולים · מודול M1⁩</p></div>
+<aside>פתיחת שיעור 1.1. להבין מה עושים עם נתונים ואיך נראה תהליך העבודה</aside>
+</section>
+<section id="m1what" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מנתונים להחלטה⁩</h2><div class="steps"><div class="step sa"><p class="sn">1</p><h3>⁧נתונים⁩</h3><p class="sd">⁧מספרים, טקסט ותמונות שנאספו⁩</p></div><div class="step sb"><p class="sn">2</p><h3>⁧ידע⁩</h3><p class="sd">⁧דפוסים שמגלים בנתונים⁩</p></div><div class="step sa"><p class="sn">3</p><h3>⁧החלטה⁩</h3><p class="sd">⁧פעולה שמבוססת על הידע⁩</p></div></div><p class="body center">⁧מדעי הנתונים הם הדרך להפוך נתונים גולמיים להחלטה טובה יותר, בעזרת סטטיסטיקה ותכנות.⁩</p>
+<aside>להדגיש: הנתונים לבדם לא שווים כלום. הערך הוא בהחלטה.</aside>
+</section>
+<section id="m1apps" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧איפה זה פוגש אתכם⁩</h2><div class="cards g2"><div class="card"><h3>⁧המלצות⁩</h3><p class="cb">⁧נטפליקס ויוטיוב בוחרים סרטון לפי מה שצפיתם⁩</p></div><div class="card"><h3>⁧רפואה⁩</h3><p class="cb">⁧זיהוי מחלה מתוך בדיקות דם או צילום⁩</p></div><div class="card"><h3>⁧ספאם⁩</h3><p class="cb">⁧תיבת הדואר מסננת הודעות זבל לבד⁩</p></div><div class="card"><h3>⁧ניווט⁩</h3><p class="cb">⁧וייז מחשבת זמן הגעה לפי נהגים אחרים⁩</p></div></div>
+<aside>לשאול את הכיתה: איפה עוד פגשתם מודל שמנחש משהו עליכם?</aside>
+</section>
+<section id="m1flow" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧תהליך העבודה בחמישה שלבים⁩</h2><div class="steps"><div class="step sa"><p class="sn">1</p><h3>⁧שאלה⁩</h3><p class="sd">⁧מה רוצים לדעת⁩</p></div><div class="step sb"><p class="sn">2</p><h3>⁧נתונים⁩</h3><p class="sd">⁧איפה הם ומי אסף⁩</p></div><div class="step sa"><p class="sn">3</p><h3>⁧חקר⁩</h3><p class="sd">⁧טבלאות וגרפים⁩</p></div><div class="step sb"><p class="sn">4</p><h3>⁧מודל⁩</h3><p class="sd">⁧אלגוריתם שלומד⁩</p></div><div class="step sa"><p class="sn">5</p><h3>⁧מסקנה⁩</h3><p class="sd">⁧מה למדנו ומה הלאה⁩</p></div></div><p class="body center dim">⁧זה גם המבנה של הפרויקט שלכם בסוף השנה.⁩</p>
+<aside>לקשר למחוון: שער ותיאור, חקר נתונים, למידת מכונה, סיכום.</aside>
+</section>
+<section id="m1titanic" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧דוגמה: טיטניק⁩</h2><div class="cards g3"><div class="card"><h3>⁧שאלה⁩</h3><p class="cb">⁧אילו נוסעים שרדו את הטביעה?⁩</p></div><div class="card"><h3>⁧נתונים⁩</h3><p class="cb">⁧891 נוסעים: גיל, מין, מחלקה, מחיר כרטיס⁩</p></div><div class="card"><h3>⁧חקר⁩</h3><p class="cb">⁧גרף: כמה נשים וכמה גברים שרדו⁩</p></div><div class="card"><h3>⁧מודל⁩</h3><p class="cb">⁧מנחש לנוסע חדש אם ישרוד⁩</p></div><div class="card"><h3>⁧מסקנה⁩</h3><p class="cb">⁧מין ומחלקה השפיעו יותר מגיל⁩</p></div></div>
+<aside>את הדאטה־סט הזה נטען כבר בשיעור הבא.</aside>
+</section>
+<section id="m1which" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧באיזה שלב אנחנו?⁩</h2><ul class="list"><li>⁧מורידים קובץ מאתר Kaggle⁩</li><li>⁧מציירים גרף של מחיר מול גודל⁩</li><li>⁧מגלים שהמודל טועה בעיקר בבתים יקרים⁩</li><li>⁧מחליטים לחזות אם לקוח יעזוב⁩</li></ul><div class="fragment"><p class="ans">⁧תשובות: נתונים, חקר, מסקנה, שאלה⁩</p></div>
+<aside>שקף במקום מה ידפיס, כי בשיעור הזה אין עדיין קוד.</aside>
+</section>
+<section id="m1oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧נסחו בזוגות שאלת מחקר על נושא שמעניין אתכם.⁩</p><ul class="list"><li>⁧מה רוצים לחזות?⁩</li><li>⁧אילו נתונים צריך בשביל זה?⁩</li><li>⁧מי ירוויח מהתשובה?⁩</li></ul></div>
+<aside>הכנה לבחינה בעל פה: התלמיד צריך להסביר את מטרת המחקר שלו במשפט אחד.</aside>
+</section>
+<section id="m1exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧כתבו את חמשת שלבי תהליך העבודה, לפי הסדר.⁩</p><div class="fragment"><p class="ansdark">⁧שאלה, נתונים, חקר, מודל, מסקנה⁩</p></div>
+
+</section>
+<section id="m2open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">1.2</p><h1 class="oname">⁧סביבת עבודה ומחברת ראשונה⁩</h1><p class="ogoal">⁧לפתוח מחברת, להריץ תאים ולטעון קובץ נתונים⁩</p><p class="opill">⁧כל המסלולים · מודול M2⁩</p></div>
+<aside>פתיחת שיעור 1.2. לפתוח מחברת, להריץ תאים ולטעון קובץ נתונים</aside>
+</section>
+<section id="m2env" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה צריך במחשב⁩</h2><div class="steps"><div class="step sa"><p class="sn">1</p><h3>⁧VS Code⁩</h3><p class="sd">⁧עורך חינמי, לא Visual Studio הסגול⁩</p></div><div class="step sb"><p class="sn">2</p><h3>⁧תוספים⁩</h3><p class="sd">⁧Python ו־Jupyter מתוך החנות של VS Code⁩</p></div><div class="step sa"><p class="sn">3</p><h3>⁧ספריות⁩</h3><p class="sd">⁧pandas, numpy, matplotlib ועוד⁩</p></div><div class="step sb"><p class="sn">4</p><h3>⁧Colab⁩</h3><p class="sd">⁧חלופה בדפדפן, בלי התקנה⁩</p></div></div><p class="code" dir="ltr" lang="en">pip&#160;install&#160;pandas&#160;numpy&#160;matplotlib&#160;seaborn&#160;scikit-learn</p>
+<aside>את ההתקנה עושים מראש עם רכז המחשוב. Colab מתאים גם לעבודה מהבית.</aside>
+</section>
+<section id="m2cells" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שני סוגי תאים⁩</h2><div class="cards g2"><div class="card"><h3>⁧תא קוד⁩</h3><p class="cb">⁧מריצים עם Shift ו־Enter. הפלט מופיע מתחת לתא.⁩</p></div><div class="card"><h3>⁧תא טקסט⁩</h3><p class="cb">⁧הסברים וכותרות בעברית. כאן כותבים מסקנות.⁩</p></div></div><p class="body center">⁧מחברת טובה מחליפה בין השניים: הסבר, קוד, פלט, מסקנה.⁩</p>
+<aside>בפרויקט, תאי הטקסט הם חלק מהציון: תיאור הנתונים, מסקנות ורפלקציה.</aside>
+</section>
+<section id="m2memory" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧המחברת זוכרת⁩</h2><div class="cols"><div class="txt"><ul class="list"><li>⁧כל תא שרץ משאיר את המשתנים שלו בזיכרון.⁩</li><li>⁧הסדר שבו הרצתם קובע, לא הסדר בדף.⁩</li><li>⁧תא שהורץ פעמיים משנה את הערך פעמיים.⁩</li><li>⁧כשמשהו מוזר: Restart ואז הרצת הכול מלמעלה.⁩</li></ul></div><div class="cc"><div class="stack"><p class="lbl">⁧תא 1⁩</p><p class="code" dir="ltr" lang="en">x&#160;=&#160;5</p><p class="lbl">⁧תא 2⁩</p><p class="code" dir="ltr" lang="en">x&#160;=&#160;x&#160;+&#160;1</p><p class="lbl">⁧תא 3⁩</p><p class="code" dir="ltr" lang="en">x&#160;=&#160;x&#160;*&#160;2<br>print(x)</p></div></div></div>
+<aside>להריץ את תא 2 פעמיים ולהראות שהתוצאה משתנה.</aside>
+</section>
+<section id="m2csv" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧טוענים קובץ נתונים⁩</h2><div class="cols"><div class="txt"><p class="body">⁧הספרייה pandas קוראת קובץ CSV לטבלה שנקראת DataFrame.⁩</p><p class="body">⁧הערך shape אומר כמה שורות וכמה עמודות יש בטבלה.⁩</p><p class="body dim">⁧הקובץ נמצא בתיקייה data ליד המחברת.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">import&#160;pandas&#160;as&#160;pd<br>&#160;<br>df&#160;=&#160;pd.read_csv("data/titanic.csv")<br>print(df.shape)<br>print(df.columns[:5].tolist())</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">(891,&#160;12)<br>['PassengerId',&#160;'Survived',&#160;'Pclass',&#160;'Name',&#160;'Sex']</p></div></div></div>
+<aside>891 שורות הן 891 נוסעים, ו־12 עמודות הן 12 מאפיינים.</aside>
+</section>
+<section id="m2wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: מה יודפס אם נריץ את התא הזה עוד פעם?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">12</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">x&#160;=&#160;5<br>x&#160;=&#160;x&#160;+&#160;1<br>x&#160;=&#160;x&#160;*&#160;2<br>print(x)</p></div></div></div>
+<aside>תשובה: 12. ואם מריצים את התא שוב? 24, ואז 48.</aside>
+</section>
+<section id="m2change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧בתא הטעינה, הוסיפו שורה שמדפיסה רק את מספר השורות.⁩</p><ul class="list"><li>⁧רמז: shape הוא זוג של שני מספרים⁩</li><li>⁧בדקו שהתוצאה היא 891⁩</li><li>⁧הסבירו מה ההבדל בין שני המספרים⁩</li></ul></div>
+<aside>פתרון: print(df.shape[0]). כך נראית שאלת שינוי במקום בבחינה על הפרויקט.</aside>
+</section>
+<section id="m2exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧מה מחזיר df.shape, ומה כל מספר אומר?⁩</p><div class="fragment"><p class="ansdark">⁧זוג מספרים: כמה שורות (רשומות) וכמה עמודות (מאפיינים)⁩</p></div>
+
+</section>
+<section id="m3open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">1.3</p><h1 class="oname">⁧משתנים ותנאים⁩</h1><p class="ogoal">⁧להכיר טיפוסים, פעולות חשבון ותנאים בפייתון⁩</p><p class="opill">⁧מלא · ביניים ומהיר בשיעור 2⁩</p></div>
+<aside>פתיחת שיעור 1.3. להכיר טיפוסים, פעולות חשבון ותנאים בפייתון</aside>
+</section>
+<section id="m3types" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div><p class="tag">⁧רקע⁩</p>
+<h2 class="t">⁧ארבעה טיפוסים בסיסיים⁩</h2><div class="cols"><div class="txt"><ul class="list"><li>⁧מספר שלם: int⁩</li><li>⁧מספר עשרוני: float⁩</li><li>⁧טקסט: str⁩</li><li>⁧אמת או שקר: bool⁩</li></ul><p class="body dim">⁧אין צורך להצהיר על הטיפוס. פייתון מחליט לבד לפי הערך.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">age&#160;=&#160;16<br>height&#160;=&#160;1.72<br>name&#160;=&#160;"Noa"<br>is_student&#160;=&#160;True<br>print(type(age),&#160;type(height))<br>print(f"{name}&#160;is&#160;{age}")</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">&lt;class&#160;'int'&gt;&#160;&lt;class&#160;'float'&gt;<br>Noa&#160;is&#160;16</p></div></div></div>
+<aside>f-string: אות f לפני המרכאות, ומשתנים בתוך סוגריים מסולסלים.</aside>
+</section>
+<section id="m3ops" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div><p class="tag">⁧רקע⁩</p>
+<h2 class="t">⁧חלוקה, חלוקה שלמה ושארית⁩</h2><div class="cols"><div class="txt"><div class="cards g1"><div class="card"><h3>⁧חלוקה רגילה⁩</h3><p class="cb">⁧תמיד מחזירה float⁩</p></div><div class="card"><h3>⁧חלוקה שלמה⁩</h3><p class="cb">⁧שני קווים נטויים, בלי השארית⁩</p></div><div class="card"><h3>⁧שארית⁩</h3><p class="cb">⁧סימן האחוז. שימושי לבדיקת זוגי⁩</p></div></div></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">print(7&#160;/&#160;2)<br>print(7&#160;//&#160;2)<br>print(7&#160;%&#160;2)</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">3.5<br>3<br>1</p></div></div></div>
+<aside>שונה מ־C#: שם 7/2 נותן 3 כששני המספרים שלמים.</aside>
+</section>
+<section id="m3if" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div><p class="tag">⁧רקע⁩</p>
+<h2 class="t">⁧תנאים: if, elif, else⁩</h2><div class="cols"><div class="txt"><ul class="list"><li>⁧נקודתיים בסוף שורת התנאי.⁩</li><li>⁧הגוף מוזח בארבעה רווחים.⁩</li><li>⁧elif בודק רק אם מה שלפניו נכשל.⁩</li><li>⁧else תופס את כל השאר.⁩</li></ul></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">grade&#160;=&#160;78<br>if&#160;grade&#160;&gt;=&#160;90:<br>&#160;&#160;&#160;&#160;print("excellent")<br>elif&#160;grade&#160;&gt;=&#160;70:<br>&#160;&#160;&#160;&#160;print("good")<br>else:<br>&#160;&#160;&#160;&#160;print("try&#160;again")</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">good</p></div></div></div>
+<aside>טעות נפוצה: לשכוח נקודתיים או הזחה. השגיאה תהיה IndentationError.</aside>
+</section>
+<section id="m3logic" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div><p class="tag">⁧רקע⁩</p>
+<h2 class="t">⁧and, or, not⁩</h2><div class="cols"><div class="txt"><p class="body">⁧בפייתון כותבים את המילים עצמן במקום סימנים.⁩</p><p class="body">⁧בבדיקת שוויון משתמשים בשני סימני שוויון.⁩</p><p class="body dim">⁧מחרוזות משווים בדיוק: אות גדולה וקטנה הן שונות.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">age&#160;=&#160;16<br>has_ticket&#160;=&#160;True<br>if&#160;age&#160;&gt;=&#160;12&#160;and&#160;has_ticket:<br>&#160;&#160;&#160;&#160;print("enter")<br>if&#160;not&#160;has_ticket:<br>&#160;&#160;&#160;&#160;print("buy&#160;a&#160;ticket")</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">enter</p></div></div></div>
+<aside>ב־pandas נשתמש בסימן &amp; במקום and. נגיע לזה בבלוק 2.</aside>
+</section>
+<section id="m3wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">3.5&#160;3&#160;1<br>odd</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">x&#160;=&#160;7<br>y&#160;=&#160;2<br>print(x&#160;/&#160;y,&#160;x&#160;//&#160;y,&#160;x&#160;%&#160;y)<br>if&#160;x&#160;%&#160;y&#160;==&#160;0:<br>&#160;&#160;&#160;&#160;print("even")<br>else:<br>&#160;&#160;&#160;&#160;print("odd")</p></div></div></div>
+<aside>7/2 נותן 3.5, 7//2 נותן 3, השארית 1 ולכן odd.</aside>
+</section>
+<section id="m3change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧בקוד הציונים, הוסיפו דרגה חדשה: ציון 55 ומעלה מדפיס pass.⁩</p><ul class="list"><li>⁧איפה בדיוק צריך להוסיף את התנאי?⁩</li><li>⁧מה יודפס לציון 60? ולציון 50?⁩</li><li>⁧מה יקרה אם תשימו את התנאי ראשון?⁩</li></ul></div>
+<aside>התנאי החדש נכנס כ־elif אחרי grade&gt;=70. אם שמים אותו ראשון, כל ציון מעל 55 ידפיס pass.</aside>
+</section>
+<section id="m3exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><div class="cols"><div class="txt"><p class="big dark">⁧מה יודפס?⁩</p><div class="fragment"><p class="lbl dk">⁧תשובה⁩</p><p class="out" dir="ltr" lang="en">&lt;class&#160;'float'&gt;<br>1</p></div></div><div class="cc"><p class="code" dir="ltr" lang="en">print(type(7&#160;/&#160;2))<br>print(10&#160;%&#160;3)</p></div></div>
+
+</section>
+<section id="m4open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">1.4</p><h1 class="oname">⁧לולאות⁩</h1><p class="ogoal">⁧לחזור על פעולה עם for ו־while, ולספור ולצבור⁩</p><p class="opill">⁧מלא · ביניים: שיעור 3 · מהיר: שיעור 3⁩</p></div>
+<aside>פתיחת שיעור 1.4. לחזור על פעולה עם for ו־while, ולספור ולצבור</aside>
+</section>
+<section id="m4for" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div><p class="tag">⁧רקע⁩</p>
+<h2 class="t">⁧for עם range⁩</h2><div class="cols"><div class="txt"><ul class="list"><li>⁧range עם מספר אחד: מאפס ועד המספר, לא כולל.⁩</li><li>⁧עם שניים: מההתחלה ועד הסוף, לא כולל.⁩</li><li>⁧עם שלושה: השלישי הוא הקפיצה.⁩</li></ul></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">for&#160;i&#160;in&#160;range(3):<br>&#160;&#160;&#160;&#160;print(i)<br>&#160;<br>for&#160;i&#160;in&#160;range(2,&#160;10,&#160;3):<br>&#160;&#160;&#160;&#160;print(i)</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">0<br>1<br>2<br>2<br>5<br>8</p></div></div></div>
+<aside>הסוף לא כולל, כמו בחיתוך רשימות בשיעור הבא.</aside>
+</section>
+<section id="m4acc" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מונה וצובר⁩</h2><div class="cols"><div class="txt"><div class="cards g1"><div class="card"><h3>⁧צובר⁩</h3><p class="cb">⁧מתחיל מאפס ומוסיף את הערך בכל סיבוב⁩</p></div><div class="card"><h3>⁧מונה⁩</h3><p class="cb">⁧מתחיל מאפס ומוסיף 1 רק כשהתנאי מתקיים⁩</p></div></div></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">total&#160;=&#160;0<br>count&#160;=&#160;0<br>for&#160;n&#160;in&#160;range(1,&#160;11):<br>&#160;&#160;&#160;&#160;total&#160;=&#160;total&#160;+&#160;n<br>&#160;&#160;&#160;&#160;if&#160;n&#160;%&#160;2&#160;==&#160;0:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count&#160;=&#160;count&#160;+&#160;1<br>print(total,&#160;count)</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">55&#160;5</p></div></div></div>
+<aside>שתי התבניות האלה יחזרו בכל בלוק: סכום, ממוצע, ספירת חולים, ספירת טעויות של מודל.</aside>
+</section>
+<section id="m4while" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div><p class="tag">⁧רקע⁩</p>
+<h2 class="t">⁧while: עד שהתנאי נכשל⁩</h2><div class="cols"><div class="txt"><p class="body">⁧משתמשים ב־while כשלא יודעים מראש כמה סיבובים יהיו.⁩</p><p class="body">⁧כאן: כמה שנים עד שהכסף מוכפל, כשהוא גדל בחצי כל שנה.⁩</p><p class="body dim">⁧צריך לוודא שמשהו בתוך הלולאה משנה את התנאי.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">money&#160;=&#160;100<br>years&#160;=&#160;0<br>while&#160;money&#160;&lt;&#160;200:<br>&#160;&#160;&#160;&#160;money&#160;=&#160;money&#160;*&#160;1.5<br>&#160;&#160;&#160;&#160;years&#160;=&#160;years&#160;+&#160;1<br>print(years,&#160;money)</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">2&#160;225.0</p></div></div></div>
+<aside>לעקוב בטבלה על הלוח: money ו־years בכל סיבוב.</aside>
+</section>
+<section id="m4wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧עקבו בטבלה: ערכי i ו־s בכל סיבוב.⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">30</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">s&#160;=&#160;0<br>for&#160;i&#160;in&#160;range(1,&#160;5):<br>&#160;&#160;&#160;&#160;s&#160;=&#160;s&#160;+&#160;i&#160;*&#160;i<br>print(s)</p></div></div></div>
+<aside>1+4+9+16 = 30.</aside>
+</section>
+<section id="m4oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧הסבירו לחבר מה ההבדל בין מונה לצובר.⁩</p><ul class="list"><li>⁧מה הערך ההתחלתי של כל אחד, ולמה?⁩</li><li>⁧מה מוסיפים בכל סיבוב?⁩</li><li>⁧תנו דוגמה מעולם הנתונים לכל אחד⁩</li></ul></div>
+<aside>דוגמאות: צובר, סכום מחירים. מונה, כמה נוסעים שרדו.</aside>
+</section>
+<section id="m4exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><div class="cols"><div class="txt"><p class="big dark">⁧מה תדפיס הלולאה?⁩</p><div class="fragment"><p class="lbl dk">⁧תשובה⁩</p><p class="out" dir="ltr" lang="en">5&#160;4&#160;3&#160;2&#160;1</p></div></div><div class="cc"><p class="code" dir="ltr" lang="en">for&#160;i&#160;in&#160;range(5,&#160;0,&#160;-1):<br>&#160;&#160;&#160;&#160;print(i,&#160;end="&#160;")</p></div></div>
+
+</section>
+<section id="m5open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">1.5</p><h1 class="oname">⁧רשימות⁩</h1><p class="ogoal">⁧לשמור הרבה ערכים במשתנה אחד ולעבור עליהם⁩</p><p class="opill">⁧מלא · ביניים: שיעור 4 · מהיר: שיעור 3⁩</p></div>
+<aside>פתיחת שיעור 1.5. לשמור הרבה ערכים במשתנה אחד ולעבור עליהם</aside>
+</section>
+<section id="m5basic" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧יצירה, גישה וחיתוך⁩</h2><div class="cols"><div class="txt"><ul class="list"><li>⁧האינדקס מתחיל מאפס.⁩</li><li>⁧אינדקס שלילי סופר מהסוף.⁩</li><li>⁧בחיתוך, הסוף לא כולל.⁩</li><li>⁧append מוסיף איבר בסוף.⁩</li></ul></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">grades&#160;=&#160;[85,&#160;92,&#160;78,&#160;64]<br>print(grades[0],&#160;grades[-1])<br>print(grades[1:3])<br>grades.append(100)<br>print(len(grades),&#160;sum(grades),&#160;max(grades))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">85&#160;64<br>[92,&#160;78]<br>5&#160;419&#160;100</p></div></div></div>
+<aside>רשימה בפייתון גדלה לבד, בניגוד למערך ב־C#.</aside>
+</section>
+<section id="m5zip" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מעבר על רשימה, ו־zip⁩</h2><div class="cols"><div class="txt"><p class="body">⁧הלולאה for עוברת ישר על האיברים, בלי אינדקס.⁩</p><p class="body">⁧הפעולה zip מחברת שתי רשימות, זוג אחרי זוג.⁩</p><p class="body dim">⁧כך נעבוד בהמשך עם שורה בטבלה: שם המאפיין והערך שלו.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">names&#160;=&#160;["Dan",&#160;"Maya",&#160;"Omer"]<br>ages&#160;=&#160;[16,&#160;17,&#160;15]<br>for&#160;name,&#160;age&#160;in&#160;zip(names,&#160;ages):<br>&#160;&#160;&#160;&#160;print(name,&#160;age)</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">Dan&#160;16<br>Maya&#160;17<br>Omer&#160;15</p></div></div></div>
+<aside>zip יחזור בבלוק 4, בחישוב מרחק בין שתי נקודות.</aside>
+</section>
+<section id="m5funcs" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧ממוצע בשתי דרכים⁩</h2><div class="cols"><div class="txt"><div class="cards g1"><div class="card"><h3>⁧בלולאה⁩</h3><p class="cb">⁧צובר ומונה, כמו בשיעור הקודם⁩</p></div><div class="card"><h3>⁧בפעולות מוכנות⁩</h3><p class="cb">⁧sum חלקי len, בשורה אחת⁩</p></div></div></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">grades&#160;=&#160;[85,&#160;92,&#160;78,&#160;64]<br>total&#160;=&#160;0<br>for&#160;g&#160;in&#160;grades:<br>&#160;&#160;&#160;&#160;total&#160;=&#160;total&#160;+&#160;g<br>print(total&#160;/&#160;len(grades))<br>print(sum(grades)&#160;/&#160;len(grades))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">79.75<br>79.75</p></div></div></div>
+<aside>בבחינה בעל פה התלמיד צריך להסביר את שתי הדרכים.</aside>
+</section>
+<section id="m5wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שימו לב לחיתוך האחרון: יש בו שני סימני נקודתיים.⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">[8,&#160;1,&#160;9]<br>[9,&#160;4]<br>[3,&#160;1,&#160;4]</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">a&#160;=&#160;[3,&#160;8,&#160;1,&#160;9,&#160;4]<br>print(a[1:4])<br>print(a[-2:])<br>print(a[::2])</p></div></div></div>
+<aside>שתיים נקודתיים בסוף: קפיצה של 2.</aside>
+</section>
+<section id="m5change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧בקוד של zip, הוסיפו רשימת ציונים והדפיסו רק תלמידים עם ציון מעל 80.⁩</p><ul class="list"><li>⁧איך מחברים שלוש רשימות ב־zip?⁩</li><li>⁧איפה נכנס התנאי?⁩</li><li>⁧מה יקרה אם רשימה אחת קצרה יותר?⁩</li></ul></div>
+<aside>zip עוצר ברשימה הקצרה ביותר, בלי שגיאה. שווה להראות.</aside>
+</section>
+<section id="m5exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><div class="cols"><div class="txt"><p class="big dark">⁧מה יודפס?⁩</p><div class="fragment"><p class="lbl dk">⁧תשובה⁩</p><p class="out" dir="ltr" lang="en">1&#160;4</p></div></div><div class="cc"><p class="code" dir="ltr" lang="en">a&#160;=&#160;[5,&#160;7,&#160;9]<br>a.append(1)<br>print(a[-1],&#160;len(a))</p></div></div>
+
+</section>
+<section id="m6open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">1.6</p><h1 class="oname">⁧פונקציות⁩</h1><p class="ogoal">⁧לכתוב פונקציה עם פרמטרים וערך מוחזר⁩</p><p class="opill">⁧מלא · ביניים: שיעור 5 · מהיר: שיעור 4⁩</p></div>
+<aside>פתיחת שיעור 1.6. לכתוב פונקציה עם פרמטרים וערך מוחזר</aside>
+</section>
+<section id="m6def" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧def ו־return⁩</h2><div class="cols"><div class="txt"><ul class="list"><li>⁧def, שם, פרמטרים בסוגריים ונקודתיים.⁩</li><li>⁧הגוף מוזח.⁩</li><li>⁧return מחזיר ערך למי שקרא.⁩</li><li>⁧אין טיפוס לפרמטרים ולערך.⁩</li></ul></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">def&#160;average(nums):<br>&#160;&#160;&#160;&#160;return&#160;sum(nums)&#160;/&#160;len(nums)<br>&#160;<br>print(average([80,&#160;90,&#160;100]))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">90.0</p></div></div></div>
+<aside>ב־C# זו פעולה static. כאן אין טיפוס ואין מילת static.</aside>
+</section>
+<section id="m6chain" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧פונקציה שקוראת לפונקציה⁩</h2><div class="cols"><div class="txt"><p class="body">⁧הפונקציה distance משתמשת ב־square פעמיים.⁩</p><p class="body">⁧זו נוסחת המרחק בין שתי נקודות. עליה בנוי האלגוריתם הראשון שנלמד, KNN.⁩</p><p class="body dim">⁧הפעולה round מעגלת למספר ספרות שבוחרים.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">def&#160;square(x):<br>&#160;&#160;&#160;&#160;return&#160;x&#160;*&#160;x<br>&#160;<br>def&#160;distance(x1,&#160;y1,&#160;x2,&#160;y2):<br>&#160;&#160;&#160;&#160;return&#160;(square(x2&#160;-&#160;x1)&#160;+&#160;square(y2&#160;-&#160;y1))&#160;**&#160;0.5<br>&#160;<br>print(distance(2,&#160;3,&#160;4,&#160;5))<br>print(round(distance(2,&#160;3,&#160;4,&#160;5),&#160;2))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">2.8284271247461903<br>2.83</p></div></div></div>
+<aside>המספר 2.83 יחזור בבלוק 4, כשנחשב מרחק ביד.</aside>
+</section>
+<section id="m6wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שימו לב: אחת הפונקציות מדפיסה, והשנייה מחזירה.⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">6<br>None&#160;6</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">def&#160;f(x):<br>&#160;&#160;&#160;&#160;print(x&#160;*&#160;2)<br>&#160;<br>def&#160;g(x):<br>&#160;&#160;&#160;&#160;return&#160;x&#160;*&#160;2<br>&#160;<br>a&#160;=&#160;f(3)<br>b&#160;=&#160;g(3)<br>print(a,&#160;b)</p></div></div></div>
+<aside>f מדפיסה 6 ומחזירה None. g לא מדפיסה, אבל מחזירה 6.</aside>
+</section>
+<section id="m6oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧למה עדיף שפונקציה תחזיר ערך ולא תדפיס אותו?⁩</p><ul class="list"><li>⁧מה אפשר לעשות עם ערך מוחזר?⁩</li><li>⁧מה קיבלנו ב־a בשקף הקודם?⁩</li><li>⁧מתי בכל זאת מדפיסים בתוך פונקציה?⁩</li></ul></div>
+<aside>ערך מוחזר אפשר לשמור, להשוות ולהעביר לפונקציה אחרת. הדפסה רק מציגה.</aside>
+</section>
+<section id="m6exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧כתבו פונקציה שמקבלת רשימה ומספר, ומחזירה כמה איברים גדולים ממנו.⁩</p><div class="fragment"><p class="lbl dk">⁧תשובה⁩</p><p class="out" dir="ltr" lang="en">def&#160;count_above(nums,&#160;t):<br>&#160;&#160;&#160;&#160;count&#160;=&#160;0<br>&#160;&#160;&#160;&#160;for&#160;n&#160;in&#160;nums:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;n&#160;&gt;&#160;t:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count&#160;=&#160;count&#160;+&#160;1<br>&#160;&#160;&#160;&#160;return&#160;count<br>&#160;<br>print(count_above([3,&#160;9,&#160;12,&#160;5],&#160;4))&#160;&#160;#&#160;3</p></div>
+
+</section>
+<section id="m7open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">1.7</p><h1 class="oname">⁧numpy⁩</h1><p class="ogoal">⁧לעבוד עם מערך שלם בפעולה אחת⁩</p><p class="opill">⁧מלא · ביניים: שיעור 6 · מהיר: שיעור 5⁩</p></div>
+<aside>פתיחת שיעור 1.7. לעבוד עם מערך שלם בפעולה אחת</aside>
+</section>
+<section id="m7why" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧למה צריך numpy⁩</h2><div class="cols"><div class="txt"><p class="body">⁧כפל של רשימה משכפל אותה.⁩</p><p class="body">⁧כפל של מערך numpy מכפיל כל איבר.⁩</p><p class="body dim">⁧כך עובדים עם אלפי מספרים בבת אחת, בלי לולאה, ומהר.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">import&#160;numpy&#160;as&#160;np<br>&#160;<br>print([1,&#160;2,&#160;3]&#160;*&#160;2)<br>print(np.array([1,&#160;2,&#160;3])&#160;*&#160;2)</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">[1,&#160;2,&#160;3,&#160;1,&#160;2,&#160;3]<br>[2&#160;4&#160;6]</p></div></div></div>
+<aside>pandas בנויה על numpy. כל עמודה בטבלה היא בעצם מערך.</aside>
+</section>
+<section id="m7arr" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧פעולות על כל המערך⁩</h2><div class="cols"><div class="txt"><ul class="list"><li>⁧חשבון עם מספר: על כל איבר.⁩</li><li>⁧חשבון בין שני מערכים: איבר מול איבר.⁩</li><li>⁧mean: ממוצע.⁩</li><li>⁧std: סטיית תקן, כמה הערכים מתפזרים.⁩</li></ul></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">import&#160;numpy&#160;as&#160;np<br>&#160;<br>a&#160;=&#160;np.array([10,&#160;20,&#160;30,&#160;40])<br>print(a&#160;*&#160;2)<br>print(a&#160;+&#160;np.array([1,&#160;2,&#160;3,&#160;4]))<br>print(a.mean(),&#160;round(a.std(),&#160;2))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">[20&#160;40&#160;60&#160;80]<br>[11&#160;22&#160;33&#160;44]<br>25.0&#160;11.18</p></div></div></div>
+<aside>סטיית תקן נלמד לעומק בבלוק 3. כאן רק הרעיון: פיזור סביב הממוצע.</aside>
+</section>
+<section id="m7bool" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧אינדקס בוליאני⁩</h2><div class="cols"><div class="txt"><p class="body">⁧השוואה על מערך מחזירה מערך של True ו־False.⁩</p><p class="body">⁧מערך כזה בתוך סוגריים מרובעים בוחר רק את האיברים המתאימים.⁩</p><p class="body dim">⁧sum על מערך בוליאני סופר כמה True יש. זה מונה בלי לולאה.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">import&#160;numpy&#160;as&#160;np<br>&#160;<br>h&#160;=&#160;np.array([158,&#160;171,&#160;165,&#160;180,&#160;176])<br>print(h&#160;&gt;&#160;170)<br>print(h[h&#160;&gt;&#160;170])<br>print((h&#160;&gt;&#160;170).sum())</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">[False&#160;&#160;True&#160;False&#160;&#160;True&#160;&#160;True]<br>[171&#160;180&#160;176]<br>3</p></div></div></div>
+<aside>זה הבסיס לסינון ב־pandas בבלוק 2.</aside>
+</section>
+<section id="m7graph" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הגרף הראשון⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-01-slides-img/5cc547d87d79e2f05e9194d156fb5cb1" alt="Histogram of 200 simulated student heights, centered near 170 cm, with a pink line at the mean"><p class="concl">⁧מסקנה: רוב התלמידים בין 160 ל־180 סנטימטר, הממוצע קרוב ל־170, ורק 16 מתוך 200 גבוהים מ־180.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">import&#160;numpy&#160;as&#160;np<br>import&#160;matplotlib.pyplot&#160;as&#160;plt<br>&#160;<br>rng&#160;=&#160;np.random.default_rng(42)<br>heights&#160;=&#160;rng.normal(170,&#160;8,&#160;200)<br>&#160;<br>plt.hist(heights,&#160;bins=15)<br>plt.axvline(heights.mean())<br>plt.xlabel("Height&#160;(cm)")<br>plt.show()</p></div></div></div>
+<aside>כלל לכל השנה: כל גרף מקבל משפט מסקנה. גרף בלי מסקנה לא מקבל ניקוד בפרויקט.</aside>
+</section>
+<section id="m7wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">[20&#160;40&#160;60]<br>3.0</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">import&#160;numpy&#160;as&#160;np<br>&#160;<br>a&#160;=&#160;np.array([1,&#160;2,&#160;3,&#160;4,&#160;5,&#160;6])<br>print(a[a&#160;%&#160;2&#160;==&#160;0]&#160;*&#160;10)<br>print(a[1:4].mean())</p></div></div></div>
+<aside>הזוגיים 2, 4, 6 כפול 10. החיתוך נותן 2, 3, 4 וממוצעם 3.0.</aside>
+</section>
+<section id="m7change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧בקוד הגרף, הוסיפו שורה שמדפיסה כמה תלמידים גבוהים מ־180.⁩</p><ul class="list"><li>⁧השתמשו באינדקס בוליאני ו־sum⁩</li><li>⁧בדקו שיצא 16⁩</li><li>⁧שנו את הסף ל־165 ונסחו מסקנה חדשה⁩</li></ul></div>
+<aside>פתרון: print((heights &gt; 180).sum()).</aside>
+</section>
+<section id="m7exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><div class="cols"><div class="txt"><p class="big dark">⁧מה יודפס?⁩</p><div class="fragment"><p class="lbl dk">⁧תשובה⁩</p><p class="out" dir="ltr" lang="en">180&#160;161.5</p></div></div><div class="cc"><p class="code" dir="ltr" lang="en">import&#160;numpy&#160;as&#160;np<br>h&#160;=&#160;np.array([158,&#160;171,&#160;165,&#160;180,&#160;176])<br>print(h.max(),&#160;h[h&#160;&lt;&#160;170].mean())</p></div></div>
+
+</section>
+<section id="m8open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">1.8</p><h1 class="oname">⁧מבוא ללמידת מכונה⁩</h1><p class="ogoal">⁧להבין איך מחשב לומד מדוגמאות, ולנסח בעיית סיווג⁩</p><p class="opill">⁧מלא · ביניים ומהיר בשיעור 1⁩</p></div>
+<aside>פתיחת שיעור 1.8. להבין איך מחשב לומד מדוגמאות, ולנסח בעיית סיווג</aside>
+</section>
+<section id="m8kinds" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שלושה סוגי למידה⁩</h2><div class="cards g3"><div class="card"><h3>⁧מונחית⁩</h3><p class="cb">⁧לומדים מדוגמאות עם תשובה ידועה. למשל: מיילים שסומנו ספאם.⁩</p></div><div class="card"><h3>⁧לא מונחית⁩</h3><p class="cb">⁧אין תשובות. מחפשים קבוצות דומות, למשל סוגי לקוחות.⁩</p></div><div class="card"><h3>⁧חיזוק⁩</h3><p class="cb">⁧לומדים מניסוי וטעייה עם פרס ועונש, למשל משחק.⁩</p></div></div><p class="body center dim">⁧השנה נעבוד בעיקר עם למידה מונחית.⁩</p>
+<aside>לשאול: מה צריך כדי שמחשב ילמד לזהות ספאם? דוגמאות שמישהו כבר סימן.</aside>
+</section>
+<section id="m8xy" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מאפיינים ותווית⁩</h2><div class="cols"><div class="txt"><div class="cards g1"><div class="card"><h3>⁧מאפיינים X⁩</h3><p class="cb">⁧העמודות שהמודל רואה: מחלקה, מין, גיל, מחיר⁩</p></div><div class="card"><h3>⁧תווית y⁩</h3><p class="cb">⁧מה שרוצים לחזות: האם שרד⁩</p></div></div></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">df[["Pclass",&#160;"Sex",&#160;"Age",<br>&#160;&#160;&#160;&#160;"Fare",&#160;"Survived"]].head(5)</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">&#160;&#160;&#160;Pclass&#160;&#160;&#160;&#160;&#160;Sex&#160;&#160;&#160;Age&#160;&#160;&#160;&#160;&#160;Fare&#160;&#160;Survived<br>0&#160;&#160;&#160;&#160;&#160;&#160;&#160;3&#160;&#160;&#160;&#160;male&#160;&#160;22.0&#160;&#160;&#160;7.2500&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;0<br>1&#160;&#160;&#160;&#160;&#160;&#160;&#160;1&#160;&#160;female&#160;&#160;38.0&#160;&#160;71.2833&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;1<br>2&#160;&#160;&#160;&#160;&#160;&#160;&#160;3&#160;&#160;female&#160;&#160;26.0&#160;&#160;&#160;7.9250&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;1<br>3&#160;&#160;&#160;&#160;&#160;&#160;&#160;1&#160;&#160;female&#160;&#160;35.0&#160;&#160;53.1000&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;1<br>4&#160;&#160;&#160;&#160;&#160;&#160;&#160;3&#160;&#160;&#160;&#160;male&#160;&#160;35.0&#160;&#160;&#160;8.0500&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;0</p></div></div></div>
+<aside>כל שורה היא דוגמה אחת. המודל לומד מהשורות שהתווית שלהן ידועה ומנחש לשורות חדשות.</aside>
+</section>
+<section id="m8cls" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧סיווג מול רגרסיה⁩</h2><div class="cards g2"><div class="card"><h3>⁧סיווג⁩</h3><p class="cb">⁧התווית היא קטגוריה: שרד או לא, ספאם או לא, סוג פרח.⁩</p></div><div class="card"><h3>⁧רגרסיה⁩</h3><p class="cb">⁧התווית היא מספר רציף: מחיר דירה, טמפרטורה מחר.⁩</p></div></div><p class="body center">⁧בפרויקט שלכם התווית תהיה קטגוריה, כלומר בעיית סיווג.⁩</p>
+<aside>מחיר יהלום אפשר להפוך לסיווג: זול, בינוני, יקר. כך עשו במחברת Diamonds.</aside>
+</section>
+<section id="m8quiz" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧סיווג או רגרסיה?⁩</h2><ul class="list"><li>⁧האם חולה ילקה בשבץ⁩</li><li>⁧כמה יעלה רכב יד שנייה⁩</li><li>⁧איזו ספרה מופיעה בתמונה⁩</li><li>⁧כמה מעלות יהיו מחר בתל אביב⁩</li></ul><div class="fragment"><p class="ans">⁧תשובות: סיווג, רגרסיה, סיווג, רגרסיה⁩</p></div>
+<aside>שקף במקום מה ידפיס: אין קוד חדש בשיעור הזה.</aside>
+</section>
+<section id="m8oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧בחרו את שאלת המחקר שניסחתם בשיעור הראשון.⁩</p><ul class="list"><li>⁧מה התווית? היא קטגוריה או מספר?⁩</li><li>⁧תנו שלושה מאפיינים אפשריים⁩</li><li>⁧סוג הלמידה: מונחית, לא מונחית או חיזוק?⁩</li></ul></div>
+<aside>זו בדיוק השאלה הראשונה בבחינה על הפרויקט: מה המטרה ומה התווית.</aside>
+</section>
+<section id="m8exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧בטבלת טיטניק: מה התווית, ותנו שני מאפיינים.⁩</p><div class="fragment"><p class="ansdark">⁧התווית היא Survived. מאפיינים: למשל Pclass, Sex, Age, Fare⁩</p></div>
+
+</section>
+<section id="summary" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כל הפקודות של הבלוק⁩</h2><div class="grid2"><div class="grow2 gr2"><p class="gc">⁧הדפסה, טיפוס, טקסט עם משתנים⁩</p><p class="gc gcode" dir="ltr" lang="en">print, type, f-string</p></div><div class="grow2 gr1"><p class="gc">⁧תנאים⁩</p><p class="gc gcode" dir="ltr" lang="en">if / elif / else</p></div><div class="grow2 gr2"><p class="gc">⁧לולאה במספר ידוע של סיבובים⁩</p><p class="gc gcode" dir="ltr" lang="en">for i in range(...)</p></div><div class="grow2 gr1"><p class="gc">⁧לולאה עד שהתנאי נכשל⁩</p><p class="gc gcode" dir="ltr" lang="en">while</p></div><div class="grow2 gr2"><p class="gc">⁧גישה, חיתוך והוספה ברשימה⁩</p><p class="gc gcode" dir="ltr" lang="en">a[0], a[-1], a[1:3], append</p></div><div class="grow2 gr1"><p class="gc">⁧פעולות מוכנות על רשימות⁩</p><p class="gc gcode" dir="ltr" lang="en">len, sum, max, zip</p></div><div class="grow2 gr2"><p class="gc">⁧פונקציה⁩</p><p class="gc gcode" dir="ltr" lang="en">def ... return</p></div><div class="grow2 gr1"><p class="gc">⁧מערך, מדדים, סינון⁩</p><p class="gc gcode" dir="ltr" lang="en">np.array, mean, std, a[a &gt; 5]</p></div><div class="grow2 gr2"><p class="gc">⁧טעינת טבלה וגודלה⁩</p><p class="gc gcode" dir="ltr" lang="en">pd.read_csv, df.shape</p></div></div>
+<aside>שקף לתלות בכיתה או להדפיס. בבוחן של הבלוק אפשר לשאול על כל שורה.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

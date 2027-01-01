@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מדריך למורה – בלוק 7</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../../data-science/block07/index.html">בלוק 7</a></nav>
+<p class="dl">⬇ <a href="lesson-07-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="מדריך-למורה-בלוק-7-חלוקה-משולשת-וכוונון">מדריך למורה – בלוק 7:
+חלוקה משולשת וכוונון</h1>
+<h2 id="מפת-הבלוק">מפת הבלוק</h2>
+<p>פרק 11 בתוכנית (3 שעות, ועוד שעות שמתפנות במסלול המהיר של בלוק 1): 3
+שיעורי הקניה, והשאר תרגול מהחוברת, מהמחברות והמטלה. זה הבלוק שהופך את מה
+שלמדו לפרויקט שעומד בדרישות המחוון: <strong>חלוקה לשלושה</strong>
+ו<strong>כיוון היפר־פרמטרים</strong>.</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 18%" />
+<col style="width: 22%" />
+<col style="width: 14%" />
+<col style="width: 16%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שיעור</th>
+<th>נושא</th>
+<th>פקודות</th>
+<th>שקפים</th>
+<th>מחברת</th>
+<th>חוברת</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7.1</td>
+<td>train, validation, test</td>
+<td>train_test_split פעמיים</td>
+<td>2–10</td>
+<td>7.1_train_validation_test</td>
+<td>פרק 7.1</td>
+</tr>
+<tr class="even">
+<td>7.2</td>
+<td>Cross-validation</td>
+<td>cross_val_score, make_pipeline</td>
+<td>11–18</td>
+<td>7.2_cross_validation</td>
+<td>פרק 7.2</td>
+</tr>
+<tr class="odd">
+<td>7.3</td>
+<td>GridSearchCV</td>
+<td>GridSearchCV, best_params_, cv_results_</td>
+<td>19–26</td>
+<td>7.3_grid_search</td>
+<td>פרק 7.3</td>
+</tr>
+</tbody>
+</table>
+<p>שקף 27: סיכום הפקודות. <strong>הערכה:</strong> מטלת "מצאו את הדליפות"
+– מחברת עם ארבע דליפות, צנרת נכונה עם GridSearchCV וסיכום (100), ועוד
+שאלה בעל פה. <strong>קשר למחוון:</strong> "חלוקה ל־3 חלקים", "כיוון
+היפר־פרמטרים" ו"בחינת ביצועים" בחלק למידת מכונה (30 נק'), ושאלות "למה לא
+לבחור לפי test" בבחינה בעל פה.</p>
+<p><strong>חומרים:</strong> המצגת "בלוק 7: חלוקה משולשת וכוונון", "חוברת
+עבודה – בלוק 7", "מטלה: מצאו את הדליפות – בלוק 7", מחברות בתיקייה
+data-science/block7 (כולל 7_task_find_the_leaks). צריך titanic.csv
+ו־penguins.csv בתיקייה data.</p>
+<p><strong>מקור:</strong> המחברות Titanic-Adv ו־MinMax vs Standard של
+אריאל. ב־Titanic-Adv יש GridSearchCV בלי validation נפרד ובאג השלמה של
+pandas 3 (תוקן בבלוק 6); ב־MinMax vs Standard יש חלוקה משולשת נכונה. כאן
+מחברים את שניהם.</p>
+<p><strong>הערה על זמני ריצה:</strong> רשת SVM עם kernel="linear" ו־C
+גדול איטית מאוד בטיטאניק (דקות). ברשתות בכיתה לא לכלול linear עם C =
+100.</p>
+<h2 id="שיעור-7.1-train-validation-test">שיעור 7.1 – train, validation,
+test</h2>
+<p><strong>מטרה:</strong> התלמיד מחלק לשלושה חלקים, בוחר K לפי
+validation, ומדווח test פעם אחת.</p>
+<p><strong>שקפים:</strong> 2–10.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> שקף 3. "תלמיד שראה את הבחינה מראש
+וקיבל 100 – מה הציון אומר?"</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 4–7: שלושה חלקים, שתי
+החלוקות, הגרף של validation מול test, והציון הסופי.</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> מחברת 7.1, תרגילים 1–4; חוברת
+פרק 7.1 תרגילים 1–3. שקף 8 באמצע.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 10.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> למתקשים – שלושה צבעים על הלוח (train ירוק,
+validation כתום, test אדום), וטבלת "מה עושים בכל צבע". למתקדמים – תרגיל
+5 במחברת (random_state אחר נותן K אחר) ותרגיל 6 בחוברת.</p>
+<p><strong>דגש למורה:</strong> הגרף בשקף 6 הוא הלב של השיעור: לפי
+validation נבחר K = 9 (0.837) והציון הכן על test הוא 0.788; לפי test היה
+נבחר K = 3 עם 0.821 "יפה". תלמידים מתאכזבים שהציון ירד – להסביר שזה
+בדיוק הציון האמיתי. עם random_state = 7 נבחר K = 5 – הקדמה ל־CV.</p>
+<pre class="csharp"><code>X_tv, X_test, y_tv, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+X_train, X_val, y_train, y_val = train_test_split(X_tv, y_tv, test_size=0.25, random_state=42, stratify=y_tv)
+# 534 / 178 / 179
+scaler = StandardScaler().fit(X_train)
+X_train_s, X_val_s, X_test_s = scaler.transform(X_train), scaler.transform(X_val), scaler.transform(X_test)
+ks = list(range(1, 32, 2))
+val_acc = [KNeighborsClassifier(n_neighbors=k).fit(X_train_s, y_train).score(X_val_s, y_val) for k in ks]
+best_k = ks[int(np.argmax(val_acc))] # 9, validation 0.837
+final = KNeighborsClassifier(n_neighbors=best_k).fit(X_train_s, y_train)
+print(final.score(X_test_s, y_test)) # 0.788</code></pre>
+<p><strong>שינוי במקום (פתרון):</strong> עם K עד 51, עדיין K = 9.</p>
+<h2 id="שיעור-7.2-cross-validation">שיעור 7.2 – Cross-validation</h2>
+<p><strong>מטרה:</strong> התלמיד מריץ CV עם Pipeline, בוחר K לפי ממוצע
+CV, ומבין למה הנרמול בתוך ה־Pipeline.</p>
+<p><strong>שקפים:</strong> 11–18.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> "אתמול random_state אחר נתן K
+אחר. על איזה K לסמוך?"</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 12–15: חמשת הקיפולים,
+Pipeline, הגרף של 5 הציונים, ובחירת K עם CV.</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> מחברת 7.2, תרגילים 1–4; חוברת
+פרק 7.2 תרגילים 1–4. שקף 16 באמצע.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 18.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> למתקשים – 5 כרטיסים בצבעים על הלוח; בכל סיבוב
+מזיזים את "כרטיס הבדיקה". למתקדמים – תרגיל 5 במחברת (CV מאפס עם
+np.array_split).</p>
+<p><strong>דגש למורה:</strong> Pipeline הוא מושג חדש. להסביר אותו כ"מודל
+אחד שבתוכו שני שלבים": fit מריץ fit של הסקיילר ואז של המודל, score מריץ
+transform ואז score. בלי Pipeline, נרמול של כל X_tv לפני CV הוא דליפה
+קטנה – בטיטאניק היא לא משנה את הממוצע (0.809), אבל זו טעות שבוחנים
+מחפשים.</p>
+<pre class="csharp"><code>pipe = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))
+scores = cross_val_score(pipe, X_tv, y_tv, cv=5) # [0.769 0.804 0.845 0.824 0.803], ממוצע 0.809
+cv_mean = [cross_val_score(make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k)), X_tv, y_tv, cv=5).mean() for k in ks]
+# הטוב: K = 9 עם 0.817; אחרי fit על כל X_tv, test: 0.804</code></pre>
+<p><strong>שינוי במקום (פתרון):</strong> SVC בתוך ה־Pipeline: ממוצע CV
+0.827.</p>
+<h2 id="שיעור-7.3-gridsearchcv">שיעור 7.3 – GridSearchCV</h2>
+<p><strong>מטרה:</strong> התלמיד בונה רשת היפר־פרמטרים ל־KNN ול־SVM,
+קורא את התוצאות, ומדווח CV ו־test בנפרד.</p>
+<p><strong>שקפים:</strong> 19–26.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> "ל־KNN יש עוד שני כפתורים חוץ
+מ־K. כמה צירופים יש?"</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 20–23: ההיפר־פרמטרים, רשת
+KNN, רשת SVM בגרף, ומה מדווחים.</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> מחברת 7.3, תרגילים 1–4; חוברת
+פרק 7.3 תרגילים 1–4. שקף 24 באמצע.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 26.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> למתקשים – טבלה מודפסת של הרשת (שורות C,
+עמודות gamma) למלא בציונים. למתקדמים – תרגיל 6 בחוברת (פסקת
+הפרויקט).</p>
+<p><strong>דגש למורה:</strong> השם kneighborsclassifier__n_neighbors
+מבלבל – זה שם השלב באותיות קטנות, שני קווים תחתונים ושם הפרמטר.
+best_score_ הוא ציון CV של הצירוף שנבחר, והוא מנופח בדיוק כמו validation
+בשיעור 7.1. הציון הסופי: gs.score(X_test, y_test).</p>
+<pre class="csharp"><code>grid = {&quot;kneighborsclassifier__n_neighbors&quot;: list(range(1, 32, 2)),
+&quot;kneighborsclassifier__weights&quot;: [&quot;uniform&quot;, &quot;distance&quot;],
+&quot;kneighborsclassifier__p&quot;: [1, 2]}
+gs = GridSearchCV(make_pipeline(StandardScaler(), KNeighborsClassifier()), grid, cv=5).fit(X_tv, y_tv)
+# 64 צירופים; הטוב K = 9, uniform, p = 1; CV 0.823; test 0.793
+gs_svm = GridSearchCV(make_pipeline(StandardScaler(), SVC()),
+{&quot;svc__C&quot;: [0.1, 1, 10], &quot;svc__gamma&quot;: [&quot;scale&quot;, 0.01, 0.1, 1]}, cv=5).fit(X_tv, y_tv)
+# הטוב C = 10, gamma = 0.1; CV 0.830; test 0.804</code></pre>
+<p><strong>שינוי במקום (פתרון):</strong> עם kernel rbf ו־poly – 24
+צירופים, והטוב נשאר C = 10, gamma = 0.1, rbf.</p>
+<h2 id="טעויות-נפוצות">טעויות נפוצות</h2>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 27%" />
+<col style="width: 22%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>טעות</th>
+<th>דוגמה</th>
+<th>מה קורה</th>
+<th>איך מונעים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>בחירה לפי test</td>
+<td>לולאה על K עם score(X_test, ...)</td>
+<td>ציון מנופח, לא כן</td>
+<td>בחירה על validation או CV בלבד</td>
+</tr>
+<tr class="even">
+<td>נרמול לפני CV</td>
+<td>fit_transform(X_tv) ואז cross_val_score</td>
+<td>דליפה בכל קיפול</td>
+<td>Pipeline</td>
+</tr>
+<tr class="odd">
+<td>רשת על כל הנתונים</td>
+<td>gs.fit(X, y)</td>
+<td>test בתוך הבחירה</td>
+<td>gs.fit(X_tv, y_tv)</td>
+</tr>
+<tr class="even">
+<td>best_score_ כציון סופי</td>
+<td>"הדיוק שלנו 0.83"</td>
+<td>מדווחים ציון נבחר</td>
+<td>מדווחים גם gs.score(X_test, y_test)</td>
+</tr>
+<tr class="odd">
+<td>שם פרמטר שגוי</td>
+<td>{"C": [...]} על Pipeline</td>
+<td>שגיאת ValueError</td>
+<td>שם השלב, שני קווים תחתונים</td>
+</tr>
+<tr class="even">
+<td>רשת ענקית</td>
+<td>5 פרמטרים × 10 ערכים</td>
+<td>רץ שעות</td>
+<td>מתחילים קטן, מרחיבים סביב הטוב</td>
+</tr>
+<tr class="odd">
+<td>חלוקה שנייה עם 0.2</td>
+<td>test_size=0.2 בחלוקה השנייה</td>
+<td>validation 16% ולא 20%</td>
+<td>0.25 מתוך 80%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>לבחינה על הפרויקט:</strong> "איפה ה־validation שלך? הראה לי
+שלא נגעת ב־test עד הסוף." ו־"למה הציון על test נמוך מהציון של
+GridSearch?" – שתי השאלות שהכי מבדילות בין פרויקט שנבנה נכון לבין העתקה
+של מחברת מקור.</p>
+
+</main></body></html>

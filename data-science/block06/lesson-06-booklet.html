@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חוברת עבודה – בלוק 6</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block06/index.html">בלוק 6</a></nav>
+<p class="dl">⬇ <a href="lesson-06-booklet.docx" download>הורדה כקובץ Word</a></p><h1 id="חוברת-עבודה-בלוק-6-הכנת-נתונים-וsvm">חוברת עבודה – בלוק 6: הכנת
+נתונים ו־SVM</h1>
+<p><strong>שם:</strong> …………………… <strong>כיתה:</strong> ……</p>
+<p><strong>הוראות.</strong> החוברת מלווה את שיעורים 6.1 עד 6.5. הרמה
+מסומנת אחרי מספר התרגיל: ▂ ליבה לכולם, ▂▄ בינוני, ▂▄▆ מאתגר. בתרגילי
+"ביד" עובדים על דף, עם מחשבון. בכל תרגיל שבו מחליטים משהו על הנתונים,
+<strong>ההסבר שווה יותר מהקוד</strong> – כך גם בבחינה על הפרויקט.</p>
+<h2 id="פרק-6.1-ערכים-חסרים-וחריגים">פרק 6.1 – ערכים חסרים וחריגים</h2>
+<p><strong>תרגיל 1 ▂ ביד.</strong> לעמודה יש הערכים 4, חסר, 6, 100, חסר,
+5. א. כמה חסרים? ב. מה החציון של הערכים הקיימים, ומה הממוצע? ג. במה
+תשלימו, ולמה?</p>
+<p><strong>תרגיל 2 ▂ מה עושים?</strong> לכל עמודה החליטו: מחיקת שורות,
+מחיקת עמודה, או השלמה (ובמה). נמקו במשפט.</p>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 46%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עמודה</th>
+<th>סוג</th>
+<th>אחוז חסרים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>גובה</td>
+<td>מספר</td>
+<td>2%</td>
+</tr>
+<tr class="even">
+<td>מספר דירה</td>
+<td>טקסט</td>
+<td>80%</td>
+</tr>
+<tr class="odd">
+<td>הכנסה חודשית</td>
+<td>מספר, עם כמה ערכים ענקיים</td>
+<td>25%</td>
+</tr>
+<tr class="even">
+<td>עיר</td>
+<td>קטגוריה</td>
+<td>4%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 3 ▂▄ IQR ביד.</strong> לערכים 2, 4, 4, 5, 6, 7, 8, 30:
+נתון Q1 = 4 ו־Q3 = 7.25. חשבו את ה־IQR ואת שני הגבולות. אילו ערכים
+חריגים? האם הייתם מוחקים אותם? (תלוי במה הם מודדים – כתבו דוגמה לכל
+מקרה.)</p>
+<p><strong>תרגיל 4 ▂▄ מצאו את הבאג.</strong> אחרי הקוד,
+df["Age"].isnull().sum() עדיין מחזיר 177. מה הבעיה, ואיך מתקנים?</p>
+<pre class="csharp"><code>df[&quot;Age&quot;].fillna(df[&quot;Age&quot;].median(), inplace=True)</code></pre>
+<p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> כתבו פונקציה missing_report(df)
+שמחזירה מילון מעמודה למספר החסרים, רק לעמודות שיש בהן חסרים.</p>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>טבלת טיטאניק</td>
+<td>{"Age": 177, "Cabin": 687, "Embarked": 2}</td>
+</tr>
+<tr class="even">
+<td>טבלה בלי חסרים</td>
+<td>{}</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 6 ▂▄▆ יהלומים בגודל אפס.</strong> במאגר היהלומים יש 20
+יהלומים שאחת המידות שלהם (x, y או z) היא 0. האם זה חסר, חריג או טעות? מה
+תעשו בהם, ולמה? כתבו את הקוד ואת ההסבר כפי שהייתם כותבים במחברת
+הפרויקט.</p>
+<p><strong>הסבר בעל פה.</strong> לכל עמודה עם חסרים בטיטאניק: מה עשיתם,
+ולמה.</p>
+<p><strong>שינוי במקום (5 דקות).</strong> השלימו את Age בממוצע במקום
+בחציון. מה החציון של העמודה אחרי ההשלמה?</p>
+<h2 id="פרק-6.2-קידוד">פרק 6.2 – קידוד</h2>
+<p><strong>תרגיל 1 ▂ ordinal או one-hot?</strong> לכל עמודה כתבו את הדרך
+ונמקו: א. מידת חולצה (S, M, L, XL). ב. ארץ לידה. ג. סוג דם. ד. רמת השכלה
+(תיכון, תואר ראשון, תואר שני). ה. מין (שני ערכים).</p>
+<p><strong>תרגיל 2 ▂ מה ידפיס?</strong></p>
+<pre class="csharp"><code>s = pd.Series([&quot;red&quot;, &quot;blue&quot;, &quot;red&quot;, &quot;green&quot;, &quot;blue&quot;])
+print(pd.get_dummies(s, dtype=int).shape)
+print(pd.get_dummies(s, dtype=int).sum().tolist())</code></pre>
+<p><strong>תרגיל 3 ▂▄ כתבו קוד.</strong> במאגר tips (טיפים במסעדה)
+קודדו: time (Lunch, Dinner) ו־smoker (No, Yes) ו־sex (Male, Female) עם
+map, ואת day עם get_dummies.</p>
+<table>
+<colgroup>
+<col style="width: 74%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה בודקים</th>
+<th>התוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>גודל הטבלה אחרי הקידוד</td>
+<td>(244, 10)</td>
+</tr>
+<tr class="even">
+<td>חסרים אחרי map</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 4 ▂▄ מצאו את הבאג.</strong> בפינגווינים, אחרי
+dropna:</p>
+<pre class="csharp"><code>p[&quot;sex&quot;] = p[&quot;sex&quot;].map({&quot;Male&quot;: 0, &quot;Female&quot;: 1})
+print(p[&quot;sex&quot;].isnull().sum()) # 333</code></pre>
+<p>למה כל העמודה הפכה ל־NaN? איך מגלים את זה לפני שכותבים את המילון?</p>
+<p><strong>תרגיל 5 ▂▄▆ למה זה מזיק?</strong> קודדו את Embarked כ־S = 0,
+C = 1, Q = 2. חשבו את "המרחק" בין S ל־C ובין S ל־Q בעמודה הזו בלבד. מה
+KNN "חושב" עכשיו על הנמלים? הראו במספרים מה one-hot נותן במקום (המרחק
+בין כל שני נמלים).</p>
+<p><strong>הסבר בעל פה.</strong> למה Embarked ב־one-hot ו־cut
+ב־ordinal?</p>
+<p><strong>שינוי במקום (5 דקות).</strong> קודדו את Sex הפוך (male = 1,
+female = 0). מה משתנה?</p>
+<h2 id="פרק-6.3-נרמול">פרק 6.3 – נרמול</h2>
+<p><strong>תרגיל 1 ▂ ביד.</strong> א. MinMax לערכים 3, 7, 11. ב.
+Standard לערכים 2, 4, 6 (סטיית תקן של אוכלוסייה: 1.633).</p>
+<p><strong>תרגיל 2 ▂ ביד.</strong> סקיילר MinMax למד מהאימון: מינימום
+20, מקסימום 70. מה יהיה הערך המנורמל של 45? של 20? של 80 (מהבדיקה)? האם
+80 הוא בעיה?</p>
+<p><strong>תרגיל 3 ▂▄ מה ידפיס?</strong></p>
+<pre class="csharp"><code>from sklearn.preprocessing import MinMaxScaler
+import numpy as np
+sc = MinMaxScaler().fit(np.array([[0], [4]]))
+print(sc.transform(np.array([[2], [8]])).ravel())</code></pre>
+<p><strong>תרגיל 4 ▂▄ מצאו את הבאג.</strong> בקוד יש טעות אחת שגורמת
+לבדיקה להיות מנורמלת אחרת מהאימון. איפה?</p>
+<pre class="csharp"><code>scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)
+X_test_s = scaler.fit_transform(X_test)</code></pre>
+<p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> נרמלו את ארבעת מאפייני
+הפינגווינים עם StandardScaler (fit על האימון בלבד) ואמנו KNN עם K =
+5.</p>
+<table>
+<colgroup>
+<col style="width: 66%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה בודקים</th>
+<th>התוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>דיוק בלי נרמול</td>
+<td>0.731</td>
+</tr>
+<tr class="even">
+<td>דיוק עם Standard</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 6 ▂▄▆ למה?</strong> שני פינגווינים: מקור 40 מ"מ ומשקל
+3,700 גרם, ומקור 50 מ"מ ומשקל 3,750 גרם. א. חשבו את המרחק ביניהם בלי
+נרמול. ב. נניח שבאימון המקור בין 32 ל־60 והמשקל בין 2,850 ל־6,300, חשבו
+שוב. ג. מה השתנה במשקל של כל מאפיין במרחק? ד. לאילו אלגוריתמים זה
+חשוב?</p>
+<p><strong>הסבר בעל פה.</strong> למה KNN צריך נרמול, ולמה fit רק על
+האימון?</p>
+<p><strong>שינוי במקום (5 דקות).</strong> החליפו MinMax ב־Standard במודל
+הפינגווינים עם שני מאפייני מקור בלבד. האם הדיוק השתנה?</p>
+<h2 id="פרק-6.4-מאפיינים-חדשים">פרק 6.4 – מאפיינים חדשים</h2>
+<p><strong>תרגיל 1 ▂ ביד.</strong> חשבו FamilySize ו־IsAlone לשלושה
+נוסעים:</p>
+<table>
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 11%" />
+<col style="width: 10%" />
+<col style="width: 18%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>נוסע</th>
+<th>SibSp</th>
+<th>Parch</th>
+<th>FamilySize</th>
+<th>IsAlone</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Braund, Mr. Owen Harris</td>
+<td>1</td>
+<td>0</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Cumings, Mrs. John Bradley</td>
+<td>1</td>
+<td>0</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Palsson, Master. Gosta Leonard</td>
+<td>3</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 2 ▂ מה ידפיס?</strong></p>
+<pre class="csharp"><code>name = &quot;Palsson, Master. Gosta Leonard&quot;
+print(name.split(&quot;, &quot;)[1])
+print(name.split(&quot;, &quot;)[1].split(&quot;.&quot;)[0])</code></pre>
+<p><strong>תרגיל 3 ▂▄ מה ידפיס?</strong></p>
+<pre class="csharp"><code>dt = pd.to_datetime(pd.Series([0, 86400]), unit=&quot;s&quot;)
+print(dt.dt.year.tolist(), dt.dt.day.tolist())</code></pre>
+<p><strong>תרגיל 4 ▂▄ כתבו קוד.</strong> ביהלומים (אחרי מחיקת היהלומים
+עם מידה 0), צרו עמודה volume. חשבו את המתאם שלה עם המחיר, והשוו למתאם של
+carat עם המחיר.</p>
+<table>
+<colgroup>
+<col style="width: 66%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה בודקים</th>
+<th>התוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מתאם volume ומחיר</td>
+<td>0.904</td>
+</tr>
+<tr class="even">
+<td>מתאם carat ומחיר</td>
+<td>0.922</td>
+</tr>
+</tbody>
+</table>
+<p>מה המסקנה? האם כדאי להוסיף את volume למודל שכבר יש בו carat?</p>
+<p><strong>תרגיל 5 ▂▄▆ מאפיין משלכם.</strong> במאגר tips, צרו מאפיין
+tip_pct – הטיפ באחוזים מהחשבון. מה הממוצע שלו? האם בארוחת ערב משאירים
+אחוז גבוה יותר מבצהריים? הציעו מאפיין חדש נוסף, ובדקו אותו בגרף.</p>
+<p><strong>הסבר בעל פה.</strong> איזה מאפיין חדש תוסיפו לפרויקט שלכם,
+ולמה?</p>
+<p><strong>שינוי במקום (5 דקות).</strong> הוסיפו עמודה quarter (רבעון
+בשנה) לטבלת השיחות במחברת 6.4.</p>
+<h2 id="פרק-6.5-צנרת-מלאה">פרק 6.5 – צנרת מלאה</h2>
+<p><strong>תרגיל 1 ▂ סדר נכון.</strong> סדרו: (א) נרמול, (ב) קידוד, (ג)
+חלוקה ל־train ו־test, (ד) טעינה, (ה) אימון, (ו) טיפול בחסרים, (ז) הערכה
+על test.</p>
+<p><strong>תרגיל 2 ▂▄ מצאו שני באגים.</strong></p>
+<pre class="csharp"><code>df[&quot;Age&quot;].fillna(df[&quot;Age&quot;].median(), inplace=True)
+X = df.drop(columns=[&quot;Survived&quot;])
+X_s = StandardScaler().fit_transform(X)
+X_train, X_test, y_train, y_test = train_test_split(X_s, df[&quot;Survived&quot;], test_size=0.2, random_state=42)</code></pre>
+<p><strong>תרגיל 3 ▂▄ כתבו קוד – פינגווינים מלא.</strong> קחו את כל
+עמודות הפינגווינים (אחרי dropna): קודדו את sex עם map ואת island עם
+get_dummies, חלקו (test_size=0.2, random_state=42, stratify), נרמלו עם
+Standard, ואמנו KNN (K = 5) ו־SVM (rbf).</p>
+<table>
+<colgroup>
+<col style="width: 69%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה בודקים</th>
+<th>התוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מספר מאפיינים</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>דיוק KNN</td>
+<td>0.985</td>
+</tr>
+<tr class="odd">
+<td>דיוק SVM</td>
+<td>0.985</td>
+</tr>
+<tr class="even">
+<td>דיוק KNN בלי נרמול</td>
+<td>0.731</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 4 ▂▄▆ השוואה ומסקנה.</strong> בטיטאניק, KNN ו־SVM rbf
+קיבלו שניהם 0.816. הסבירו: א. למה לא אומרים "הם שווים" ועוצרים? ב. איזה
+מדד שני תבדקו? ג. מה הבעיה בבחירת המודל לפי test? (רמז: בלוק 7.)</p>
+<p><strong>הסבר בעל פה.</strong> עברו על הצנרת שלכם תא אחר תא והסבירו כל
+החלטה.</p>
+<p><strong>שינוי במקום (5 דקות).</strong> במחברת 6.5, שנו את test_size
+ל־0.3. איזה מודל ניצח?</p>
+<h1 id="פתרונות-ומחוון-בלוק-6">פתרונות ומחוון – בלוק 6</h1>
+<p>הקוד והמספרים נבדקו בהרצה.</p>
+<h2 id="פרק-6.1">פרק 6.1</h2>
+<p><strong>תרגיל 1.</strong> א. 2. ב. הערכים הקיימים 4, 5, 6, 100:
+החציון 5.5, הממוצע 28.75. ג. בחציון: 100 מושך את הממוצע הרחק מרוב
+הערכים.</p>
+<p><strong>תרגיל 2.</strong> גובה – מחיקת שורות או השלמה בחציון (מעט
+חסרים). מספר דירה – מחיקת עמודה (רוב העמודה חסרה, וגם לא עוזר לחיזוי).
+הכנסה – השלמה בחציון (הרבה חסרים, אבל העמודה חשובה; חציון כי יש ערכים
+ענקיים). עיר – השלמה בערך הנפוץ, או מחיקת השורות.</p>
+<p><strong>תרגיל 3.</strong> IQR = 3.25. גבול תחתון 4 − 4.875 = −0.875,
+גבול עליון 7.25 + 4.875 = 12.125. החריג: 30. אם זה גיל של ילד בכיתה ב' –
+טעות, מוחקים או מתקנים. אם זה מחיר של יהלום – כנראה אמיתי, משאירים.</p>
+<p><strong>תרגיל 4.</strong> ב־pandas 3, inplace על עמודה לא משנה את
+הטבלה. מתקנים בהצבה: df["Age"] =
+df["Age"].fillna(df["Age"].median()).</p>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>def missing_report(df):
+m = df.isnull().sum()
+return m[m &gt; 0].to_dict()
+
+print(missing_report(t))</code></pre>
+<p><strong>תרגיל 6.</strong> מידה 0 היא טעות במאגר (אין יהלום ברוחב
+אפס), לא ערך חסר אמיתי ולא חריג אמיתי. 20 שורות מתוך 53,940 – מוחקים.
+במחברת כותבים: "מחקנו 20 יהלומים עם מידה 0, כי זו טעות מדידה, והם פחות
+מ־0.04% מהנתונים".</p>
+<pre class="csharp"><code>dia = dia[(dia[&quot;x&quot;] &gt; 0) &amp; (dia[&quot;y&quot;] &gt; 0) &amp; (dia[&quot;z&quot;] &gt; 0)]
+print(len(dia)) # 53920</code></pre>
+<p><strong>שינוי במקום.</strong> החציון עולה מ־28 ל־29.7: 177 הערכים
+שהושלמו כולם 29.7, והם מזיזים את האמצע.</p>
+<p><strong>טעויות נפוצות:</strong> inplace על עמודה; השלמה בממוצע כשיש
+חריגים; מחיקת עמודה חשובה רק כי יש בה חסרים; מחיקת חריגים אמיתיים.</p>
+<h2 id="פרק-6.2">פרק 6.2</h2>
+<p><strong>תרגיל 1.</strong> א. ordinal (יש סדר). ב. one-hot (אין סדר).
+ג. one-hot. ד. ordinal. ה. map ל־0 ו־1 (שני ערכים – אין בעיית סדר).</p>
+<p><strong>תרגיל 2.</strong> (5, 3) ואז [2, 1, 2] – העמודות בסדר
+אלפביתי: blue, green, red.</p>
+<p><strong>תרגיל 3.</strong></p>
+<pre class="csharp"><code>tt = tips.copy()
+tt[&quot;time&quot;] = tt[&quot;time&quot;].map({&quot;Lunch&quot;: 0, &quot;Dinner&quot;: 1})
+tt[&quot;smoker&quot;] = tt[&quot;smoker&quot;].map({&quot;No&quot;: 0, &quot;Yes&quot;: 1})
+tt[&quot;sex&quot;] = tt[&quot;sex&quot;].map({&quot;Male&quot;: 0, &quot;Female&quot;: 1})
+tt = pd.get_dummies(tt, columns=[&quot;day&quot;], dtype=int)
+print(tt.shape, tt.isnull().sum().sum()) # (244, 10) 0</code></pre>
+<p><strong>תרגיל 4.</strong> בפינגווינים הערכים כתובים באותיות גדולות:
+MALE ו־FEMALE. אף ערך לא נמצא במילון, ולכן הכול NaN. לפני שכותבים מילון
+בודקים p["sex"].unique().</p>
+<p><strong>תרגיל 5.</strong> S ל־C: 1. S ל־Q: 2. KNN "חושב" ש־Q רחוק פי
+שניים מ־S מאשר C, וש־C נמצא "בין" S ל־Q – סדר שלא קיים. ב־one-hot המרחק
+בין כל שני נמלים שווה: שורש 2, כ־1.414.</p>
+<p><strong>שינוי במקום.</strong> ממוצע השרידות לפי Sex מתהפך בתוויות (0
+הופך ל־1), אבל המודל לומד אותו דבר: עדיין שני ערכים בלבד, ולכן אין השפעה
+על הדיוק.</p>
+<p><strong>טעויות נפוצות:</strong> ordinal לעמודה בלי סדר; שגיאת כתיב או
+אותיות גדולות במילון; שכחה של dtype=int; one-hot לעמודה עם מאות
+ערכים.</p>
+<h2 id="פרק-6.3">פרק 6.3</h2>
+<p><strong>תרגיל 1.</strong> א. 0, 0.5, 1. ב. ממוצע 4: −1.225, 0,
+1.225.</p>
+<p><strong>תרגיל 2.</strong> 45 → 0.5. 20 → 0. 80 → 1.2. זו לא בעיה:
+הסקיילר לא ראה את הבדיקה, ולכן ערכים מחוץ לטווח 0 עד 1 אפשריים.</p>
+<p><strong>תרגיל 3.</strong> [0.5 2. ].</p>
+<p><strong>תרגיל 4.</strong> בשורה השלישית fit_transform על הבדיקה:
+הסקיילר לומד ממוצע וסטיית תקן חדשים מהבדיקה. צריך
+scaler.transform(X_test).</p>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>ss = StandardScaler().fit(X_train)
+m = KNeighborsClassifier(n_neighbors=5).fit(ss.transform(X_train), y_train)
+print(m.score(ss.transform(X_test), y_test)) # 1.0</code></pre>
+<p><strong>תרגיל 6.</strong> א. הפרשים 10 ו־50: המרחק 50.99 – המשקל קובע
+כמעט הכול. ב. הפרש המקור 10/28 = 0.357, הפרש המשקל 50/3,450 = 0.0145;
+המרחק 0.357. ג. לפני הנרמול המשקל קבע את המרחק; אחריו המקור קובע, וזה
+ההבדל החשוב בין הפינגווינים. ד. KNN, SVM, פרספטרון ורשתות נוירונים.</p>
+<p><strong>שינוי במקום.</strong> 0.97 בשני המקרים: שני מאפייני המקור כבר
+בסקאלה דומה.</p>
+<p><strong>טעויות נפוצות:</strong> fit על כל הנתונים; fit_transform על
+הבדיקה; נרמול של עמודת התווית; שכחה לנרמל נקודה חדשה לפני predict.</p>
+<h2 id="פרק-6.4">פרק 6.4</h2>
+<p><strong>תרגיל 1.</strong> Braund: 2, 0. Cumings: 2, 0. Palsson: 5,
+0.</p>
+<p><strong>תרגיל 2.</strong> Master. Gosta Leonard ואז Master.</p>
+<p><strong>תרגיל 3.</strong> [1970, 1970] [1, 2] – 86,400 שניות הן יום
+אחד.</p>
+<p><strong>תרגיל 4.</strong></p>
+<pre class="csharp"><code>dia = dia[(dia[&quot;x&quot;] &gt; 0) &amp; (dia[&quot;y&quot;] &gt; 0) &amp; (dia[&quot;z&quot;] &gt; 0)].copy()
+dia[&quot;volume&quot;] = dia[&quot;x&quot;] * dia[&quot;y&quot;] * dia[&quot;z&quot;]
+print(round(dia[&quot;volume&quot;].corr(dia[&quot;price&quot;]), 3), round(dia[&quot;carat&quot;].corr(dia[&quot;price&quot;]), 3))</code></pre>
+<p>מסקנה: נפח ומשקל (קראט) מודדים כמעט אותו דבר, ו־carat מתאים קצת יותר.
+כשכבר יש carat, volume כמעט לא מוסיף מידע.</p>
+<p><strong>תרגיל 5.</strong> הממוצע 16.08%. בצהריים 16.41% ובערב 15.95%
+– כמעט אין הבדל, ובצהריים אפילו קצת יותר. דוגמה למאפיין נוסף:
+bill_per_person = total_bill / size.</p>
+<p><strong>שינוי במקום.</strong> talks["quarter"] =
+talks["date"].dt.quarter.</p>
+<p><strong>טעויות נפוצות:</strong> מאפיין שמחושב מהתווית (למשל שרידות
+ממוצעת לפי משפחה על כל הנתונים) – זו דליפה; מאפיין חדש שלא נבדק אם
+עזר.</p>
+<h2 id="פרק-6.5">פרק 6.5</h2>
+<p><strong>תרגיל 1.</strong> ד, ו, ב, ג, א, ה, ז.</p>
+<p><strong>תרגיל 2.</strong> (1) inplace על עמודה – Age נשארת עם חסרים.
+(2) הנרמול לפני החלוקה – הסקיילר למד גם מהבדיקה. בנוסף: חסר stratify=y
+(לא באג, אבל מומלץ).</p>
+<p><strong>תרגיל 3.</strong></p>
+<pre class="csharp"><code>q = p.dropna().copy()
+q[&quot;sex&quot;] = q[&quot;sex&quot;].map({&quot;MALE&quot;: 0, &quot;FEMALE&quot;: 1})
+q = pd.get_dummies(q, columns=[&quot;island&quot;], dtype=int)
+X = q.drop(columns=[&quot;species&quot;])
+y = q[&quot;species&quot;]
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+ss = StandardScaler().fit(X_tr)
+for m in [KNeighborsClassifier(n_neighbors=5), SVC(kernel=&quot;rbf&quot;)]:
+print(round(m.fit(ss.transform(X_tr), y_tr).score(ss.transform(X_te), y_te), 3))</code></pre>
+<p><strong>תרגיל 4.</strong> א. דיוק הוא מדד אחד; ייתכן שאחד מוצא יותר
+שורדים. ב. recall של השורדים (KNN 0.696, SVM 0.623) או F1 macro. ג. אם
+בוחרים לפי test, test כבר לא מייצג נתונים חדשים. בוחרים לפי validation
+או cross-validation, ובודקים על test פעם אחת.</p>
+<p><strong>שינוי במקום.</strong> עם test_size = 0.3: KNN 0.791, SVM
+linear 0.776, SVM rbf 0.806 – SVM rbf מנצח. מסקנה: ההבדלים קטנים ותלויים
+בחלוקה, ולכן צריך cross-validation (בלוק 7).</p>
+
+</main></body></html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חוברת עבודה – בלוק 3: חקר נתונים (EDA)</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block03/index.html">בלוק 3</a></nav>
+<p class="dl">⬇ <a href="lesson-03-booklet.docx" download>הורדה כקובץ Word</a></p><h1 id="חוברת-עבודה-בלוק-3-חקר-נתונים-eda">חוברת עבודה – בלוק 3: חקר
+נתונים (EDA)</h1>
+<p><strong>שם:</strong> ____________________ <strong>כיתה:</strong>
+________</p>
+<p><strong>הוראות.</strong> החוברת מלווה את שיעורים 3.1 עד 3.4. הרמה
+מסומנת אחרי מספר התרגיל: ▂ ליבה לכולם, ▂▄ בינוני, ▂▄▆ מאתגר. בתרגילי
+"קריאת גרף" עונים על הדף, בלי מחשב. בתרגילי קוד טוענים את הטבלאות כמו
+בתא הראשון של המחברות: d יהלומים, t טיטניק, p פינגווינים. כלל לכל
+החוברת: <strong>כל גרף מקבל משפט מסקנה עם מספר.</strong></p>
+<h2 id="פרק-3.1-סטטיסטיקה-תיאורית">פרק 3.1 – סטטיסטיקה תיאורית</h2>
+<p><strong>תרגיל 1 ▂ חישוב ביד.</strong> לרשימה 10, 12, 12, 13, 15, 40
+חשבו על הדף: ממוצע, חציון. איזה מהם מתאר טוב יותר ערך "טיפוסי"? למה?</p>
+<p><strong>תרגיל 2 ▂ חישוב ביד.</strong> לאותה רשימה נתון: Q1 = 12, Q3 =
+14.5. חשבו את ה־IQR ואת הגבול העליון לחריגים. האם 40 חריג?</p>
+<p><strong>תרגיל 3 ▂ מה ידפיס?</strong></p>
+<pre class="csharp"><code>a = pd.Series([4, 8, 6, 2])
+b = pd.Series([5, 5, 5, 5])
+print(a.mean() == b.mean())
+print(b.std())
+print(a.std() &gt; b.std())</code></pre>
+<p><strong>תרגיל 4 ▂▄ כתבו קוד.</strong> הדפיסו בעזרת describe() את
+המדדים של Age בטיטניק, ושמרו בצד את החציון ואת ה־IQR.</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 78%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט צפוי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>titanic.csv</td>
+<td>חציון 28, Q1 20.125, Q3 38, IQR 17.875</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> כתבו פונקציה summary(s) שמחזירה
+מילון עם המפתחות mean, median, std, n_out (מספר החריגים בכלל 1.5 IQR),
+כשהמספרים מעוגלים לספרה אחת.</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 69%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט צפוי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>p["body_mass_g"]</td>
+<td>{'mean': 4201.8, 'median': 4050.0, 'std': 802.0, 'n_out': 0}</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 6 ▂▄▆</strong> הציעו דרך להחליט אם להשלים ערכים חסרים
+במחיר היהלומים (אילו היו) בממוצע או בחציון, <strong>רק</strong> מתוך
+הפלט של describe(). נמקו במספרים.</p>
+<p><strong>הסבר בעל פה.</strong> למה סטיית התקן של Fare (49.7) גדולה
+מהממוצע שלו (32.2)? מה זה אומר על המחירים?</p>
+<p><strong>שינוי במקום (5 דקות).</strong> בתרגיל 5, הוסיפו למילון את
+המפתח iqr.</p>
+<h2 id="פרק-3.2-גרפים-למשתנה-אחד">פרק 3.2 – גרפים למשתנה אחד</h2>
+<p><strong>תרגיל 1 ▂</strong> לכל עמודה כתבו: בדיד או רציף, ואיזה גרף
+מתאים.</p>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 50%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עמודה</th>
+<th>בדיד / רציף</th>
+<th>גרף</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>cut</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>price</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Pclass</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Age</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>island</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 2 ▂ קריאת גרף.</strong> בהיסטוגרמה של מחירי היהלומים,
+הקו האדום הוא הממוצע והירוק הוא החציון.</p>
+<p><img src="media/image1.png" style="width:6in;height:3.73333in"
+alt="Histogram of diamond prices with mean and median lines" /></p>
+<p>א. איפה נמצאים רוב היהלומים? ב. למה הקו האדום מימין לירוק? ג. כתבו
+מסקנה במשפט אחד.</p>
+<p><strong>תרגיל 3 ▂ קריאת גרף.</strong> ב־boxplot של מחירי הכרטיסים
+בטיטניק:</p>
+<p><img src="media/image2.png" style="width:6in;height:3.73333in"
+alt="Box plot of Titanic fares" /></p>
+<p>א. מה מייצגים קצות הקופסה? ב. מה הנקודות מימין? ג. האם הנקודות האלה
+טעויות שצריך למחוק?</p>
+<p><strong>תרגיל 4 ▂▄ מצאו את הבאג.</strong> הקוד אמור לצייר countplot
+של הליטוש, אבל העמודות לא בסדר מהגרוע לטוב. תקנו.</p>
+<pre class="csharp"><code>sns.countplot(x=&quot;cut&quot;, data=d)
+plt.show()</code></pre>
+<p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> ציירו היסטוגרמה של
+flipper_length_mm בפינגווינים עם 25 עמודות. בהיסטוגרמה רואים "שתי
+גבעות". שמרו את החציון של כל מין, והסבירו מה הגבעות.</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 72%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט צפוי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>penguins.csv</td>
+<td>Adelie 190, Chinstrap 196, Gentoo 216</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 6 ▂▄▆</strong> ציירו kdeplot של Age עם hue="Survived"
+ו־common_norm=False. באיזה טווח גילים העקומה של השורדים גבוהה בבירור מזו
+של מי שלא שרדו? בדקו את ההשערה שלכם בחישוב (שיעור השרידה בטווח הזה).</p>
+<p><strong>הסבר בעל פה.</strong> מה ההבדל בין היסטוגרמה לבין countplot?
+למה אי אפשר לצייר countplot של price?</p>
+<p><strong>שינוי במקום (5 דקות).</strong> בתרגיל 5, החליפו את ההיסטוגרמה
+ב־kdeplot עם hue="species". האם הגבעות מוסברות עכשיו?</p>
+<h2 id="פרק-3.3-גרפים-לשני-משתנים">פרק 3.3 – גרפים לשני משתנים</h2>
+<p><strong>תרגיל 1 ▂</strong> לכל זוג כתבו איזה גרף מתאים: (Pclass,
+Fare), (carat, price), (Sex, Embarked), (species, bill_length_mm).</p>
+<p><strong>תרגיל 2 ▂ קריאת גרף.</strong></p>
+<p><img src="media/image3.png" style="width:6in;height:3.73333in"
+alt="Bar chart of survival rate by class" /></p>
+<p>א. מה מייצג גובה העמודה? ב. מה שיעור השרידה במחלקה 2, בערך? ג. מסקנה
+במשפט עם מספרים.</p>
+<p><strong>תרגיל 3 ▂ קריאת גרף.</strong> מטריצת המתאמים של היהלומים:</p>
+<p><img src="media/image4.png" style="width:6in;height:3.73333in"
+alt="Correlation heatmap of diamonds" /></p>
+<p>א. איזה משתנה קשור הכי חזק למחיר? ב. האם depth יעזור לחזות מחיר? ג.
+למה האלכסון כולו 1?</p>
+<p><strong>תרגיל 4 ▂ מה ידפיס?</strong></p>
+<pre class="csharp"><code>x = pd.Series([1, 2, 3, 4, 5])
+print(x.corr(x * 10))
+print(round(x.corr(-x), 2))
+print(round(x.corr(pd.Series([2, 1, 4, 3, 5])), 1))</code></pre>
+<p><strong>תרגיל 5 ▂▄ קריאת גרף.</strong> גיל לפי מחלקה בטיטניק:</p>
+<p><img src="media/image5.png" style="width:6in;height:3.73333in"
+alt="Box plots of age by class" /></p>
+<p>א. באיזו מחלקה הנוסעים הכי מבוגרים? ב. מה החציון בכל מחלקה, בערך? ג.
+מה זה אומר כשבודקים אם "צעירים שרדו יותר"?</p>
+<p><strong>תרגיל 6 ▂▄ כתבו קוד.</strong> חשבו את המתאם בין Pclass ל־Fare
+ובין Age ל־Fare. איזה מהם חזק יותר? ציירו גרף מתאים לזוג החזק.</p>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 77%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט צפוי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>titanic.csv</td>
+<td>Pclass ו־Fare: 0.55-; Age ו־Fare: 0.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 7 ▂▄▆ פרדוקס.</strong> חשבו את המתאם בין bill_length_mm
+ל־bill_depth_mm בכל הפינגווינים, ואחר כך בתוך כל מין בנפרד. מה מוזר?
+ציירו scatterplot עם hue="species" והסבירו.</p>
+<p><strong>הסבר בעל פה.</strong> מה אומר מתאם של 0.92? והאם מתאם קרוב
+ל־0 אומר שאין שום קשר?</p>
+<p><strong>שינוי במקום (5 דקות).</strong> בתרגיל 6, החליפו את Fare
+ב־SibSp. מה השתנה?</p>
+<h2 id="פרק-3.4-מגרף-למסקנה">פרק 3.4 – מגרף למסקנה</h2>
+<p><strong>תרגיל 1 ▂ שפרו את המסקנה.</strong> לכל מסקנה חלשה כתבו מסקנה
+טובה עם מספר:</p>
+<ul>
+<li><p>"רואים שנשים שרדו יותר".</p></li>
+<li><p>"יהלומים כבדים יקרים".</p></li>
+<li><p>"יש הרבה פינגווינים ב־Biscoe".</p></li>
+</ul>
+<p><strong>תרגיל 2 ▂ שאלה, גרף, מסקנה.</strong> השלימו את הטבלה בלי
+מחשב:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 57%" />
+<col style="width: 31%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שאלה</th>
+<th>משתנים וסוגם</th>
+<th>גרף</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>האם יש קשר בין משקל הפינגווין לאורך הסנפיר?</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>באיזה נמל עלו הכי הרבה נוסעים?</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>האם מחיר היהלום שונה בין הצבעים?</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 3 ▂▄ קשר או סיבה?</strong> מנוסעי הטיטניק שעלו בנמל C
+שרדו 55%, ומנוסעי S רק 34%. תלמיד כתב: "הנמל השפיע על השרידה". מה הייתם
+בודקים לפני שמסכימים? כתבו את הקוד.</p>
+<p><strong>תרגיל 4 ▂▄ כתבו קוד.</strong> שאלה: האם בכל מין של פינגווין
+הזכרים כבדים מהנקבות? ציירו barplot עם hue="sex" וכתבו מסקנה עם
+מספרים.</p>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 75%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט צפוי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>penguins.csv</td>
+<td>בכל מין הזכרים כבדים; הפער הגדול ב־Gentoo (5,485 מול 4,680)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 5 ▂▄▆ מיני־חקר.</strong> בחרו שאלה על טבלת הטיטניק שלא
+ראיתם בשיעורים. כתבו: השאלה, הגרף (וקוד), מספר תומך, ומסקנה. השאלה צריכה
+לערב לפחות שני משתנים.</p>
+<p><strong>הסבר בעל פה.</strong> הציגו לחבר בדקה את הגרף מתרגיל 5: שאלה,
+גרף ונימוק, מסקנה.</p>
+<p><strong>שינוי במקום (5 דקות).</strong> בתרגיל 4, החליפו את
+body_mass_g ב־flipper_length_mm. האם המסקנה נשארת?</p>
+<h1 id="פתרונות-ומחוון-בלוק-3">פתרונות ומחוון – בלוק 3</h1>
+<p>הקוד נבדק בהרצה. בתרגילי מסקנה מקבלים כל ניסוח נכון שמבוסס על מספר
+מהנתונים.</p>
+<h2 id="פרק-3.1">פרק 3.1</h2>
+<p><strong>תרגיל 1.</strong> ממוצע 17, חציון 12.5. החציון מתאר טוב יותר,
+כי 40 מושך את הממוצע למעלה: חמישה מתוך שישה ערכים קטנים מ־17.</p>
+<p><strong>תרגיל 2.</strong> IQR = 14.5 פחות 12 = 2.5. הגבול העליון:
+14.5 ועוד 1.5 כפול 2.5 = 18.25. כן, 40 חריג.</p>
+<p><strong>תרגיל 3.</strong> True (לשניהם ממוצע 5), 0.0 (אין פיזור),
+True.</p>
+<p><strong>תרגיל 4.</strong></p>
+<pre class="csharp"><code>print(t[&quot;Age&quot;].describe())
+q1, q3 = t[&quot;Age&quot;].quantile(0.25), t[&quot;Age&quot;].quantile(0.75)
+print(t[&quot;Age&quot;].median(), q3 - q1)</code></pre>
+<p><strong>תרגיל 5.</strong> float() מדפיס את המספר בלי הסימון
+np.float64.</p>
+<pre class="csharp"><code>def summary(s):
+q1 = s.quantile(0.25)
+q3 = s.quantile(0.75)
+iqr = q3 - q1
+n_out = ((s &lt; q1 - 1.5 * iqr) | (s &gt; q3 + 1.5 * iqr)).sum()
+return {&quot;mean&quot;: float(round(s.mean(), 1)), &quot;median&quot;: float(round(s.median(), 1)),
+&quot;std&quot;: float(round(s.std(), 1)), &quot;n_out&quot;: int(n_out)}
+
+print(summary(p[&quot;body_mass_g&quot;]))</code></pre>
+<p><strong>תרגיל 6.</strong> משווים ממוצע לחציון (mean מול 50%): 3,933
+מול 2,401 – פער גדול, והמקסימום (18,823) רחוק מאוד מ־Q3 (5,324). זה סימן
+לזנב של ערכים גדולים, ולכן משלימים בחציון.</p>
+<p><strong>שינוי במקום.</strong> מוסיפים "iqr": float(iqr) למילון.</p>
+<p><strong>טעויות נפוצות:</strong> לשכוח למיין לפני חישוב חציון ביד;
+לבלבל בין IQR לגבול החריגים; לחשוב שחריג הוא תמיד טעות.</p>
+<h2 id="פרק-3.2">פרק 3.2</h2>
+<p><strong>תרגיל 1.</strong> cut – בדיד, countplot. price – רציף,
+היסטוגרמה או boxplot. Pclass – בדיד (3 ערכים), countplot. Age – רציף,
+היסטוגרמה. island – בדיד, countplot.</p>
+<p><strong>תרגיל 2.</strong> א. בין 0 ל־2,500 דולר בערך. ב. יש זנב ארוך
+של יהלומים יקרים שמושך את הממוצע ימינה. ג. למשל: "רוב היהלומים זולים
+מ־2,500 דולר, אבל יש מעט יהלומים יקרים מאוד, עד 18,823".</p>
+<p><strong>תרגיל 3.</strong> א. Q1 ו־Q3 (7.9 ו־31). ב. חריגים לפי כלל
+1.5 IQR, מעל 65.6. ג. לא. אלה כרטיסים יקרים אמיתיים, בעיקר במחלקה 1.</p>
+<p><strong>תרגיל 4.</strong> חסר order:</p>
+<pre class="csharp"><code>order = [&quot;Fair&quot;, &quot;Good&quot;, &quot;Very Good&quot;, &quot;Premium&quot;, &quot;Ideal&quot;]
+sns.countplot(x=&quot;cut&quot;, data=d, order=order)
+plt.show()</code></pre>
+<p><strong>תרגיל 5.</strong> הגבעה השמאלית היא Adelie ו־Chinstrap (190
+ו־196), והימנית Gentoo (216).</p>
+<pre class="csharp"><code>sns.histplot(p[&quot;flipper_length_mm&quot;], bins=25)
+plt.show()
+print(p.groupby(&quot;species&quot;)[&quot;flipper_length_mm&quot;].median())</code></pre>
+<p><strong>תרגיל 6.</strong> ילדים צעירים: עד גיל 5 שרדו 67.5% (40
+ילדים), עד גיל 10 – 61.3%, לעומת 38.4% בכלל הנוסעים.</p>
+<pre class="csharp"><code>sns.kdeplot(data=t, x=&quot;Age&quot;, hue=&quot;Survived&quot;, common_norm=False)
+plt.show()
+young = t[t[&quot;Age&quot;] &lt; 5]
+print(len(young), round(young[&quot;Survived&quot;].mean(), 3))</code></pre>
+<p><strong>שינוי במקום.</strong> ב־kdeplot עם hue="species" רואים שלוש
+עקומות, ו־Gentoo לבדו יוצר את הגבעה הימנית.</p>
+<p><strong>טעויות נפוצות:</strong> היסטוגרמה למשתנה בדיד; countplot
+למחיר (אלפי עמודות); גרף בלי מסקנה.</p>
+<h2 id="פרק-3.3">פרק 3.3</h2>
+<p><strong>תרגיל 1.</strong> (Pclass, Fare) – boxplot או barplot.
+(carat, price) – scatterplot. (Sex, Embarked) – countplot עם hue.
+(species, bill_length_mm) – boxplot או barplot.</p>
+<p><strong>תרגיל 2.</strong> א. שיעור השורדים: ממוצע של 0 ו־1. ב. כ־47%.
+ג. "במחלקה 1 שרדו 63%, במחלקה 2 47% ובמחלקה 3 רק 24%".</p>
+<p><strong>תרגיל 3.</strong> א. carat (0.92). ב. לא, המתאם 0.01-. ג. כל
+משתנה מתואם לגמרי עם עצמו.</p>
+<p><strong>תרגיל 4.</strong> 1.0, -1.0, 0.8.</p>
+<p><strong>תרגיל 5.</strong> א. מחלקה 1. ב. חציון 37 במחלקה 1, 29 במחלקה
+2, 24 במחלקה 3. ג. גיל ומחלקה קשורים, ולכן הבדל בשרידה לפי גיל עלול לבוא
+בחלקו מהמחלקה.</p>
+<p><strong>תרגיל 6.</strong></p>
+<pre class="csharp"><code>print(round(t[&quot;Pclass&quot;].corr(t[&quot;Fare&quot;]), 2), round(t[&quot;Age&quot;].corr(t[&quot;Fare&quot;]), 2))
+sns.boxplot(x=&quot;Pclass&quot;, y=&quot;Fare&quot;, data=t)
+plt.show()</code></pre>
+<p><strong>תרגיל 7.</strong> בכל הפינגווינים המתאם 0.24- (מקור ארוך –
+רדוד יותר), אבל בתוך כל מין הוא חיובי: 0.39, 0.65, 0.64. הסיבה: Gentoo
+ארוכי מקור ורדודים, ויוצרים לבדם ענן נפרד שהופך את הכיוון. מסקנה: בודקים
+קשר גם בתוך קבוצות.</p>
+<pre class="csharp"><code>print(round(p[&quot;bill_length_mm&quot;].corr(p[&quot;bill_depth_mm&quot;]), 2))
+for sp in [&quot;Adelie&quot;, &quot;Chinstrap&quot;, &quot;Gentoo&quot;]:
+s = p[p[&quot;species&quot;] == sp]
+print(sp, round(s[&quot;bill_length_mm&quot;].corr(s[&quot;bill_depth_mm&quot;]), 2))</code></pre>
+<p><strong>שינוי במקום.</strong> המתאם בין SibSp ל־Fare הוא 0.16 –
+חלש.</p>
+<p><strong>טעויות נפוצות:</strong> scatterplot למשתנה בדיד; לחשוב שמתאם
+0 אומר שאין שום קשר (יכול להיות קשר לא קווי); להסיק סיבה ממתאם.</p>
+<h2 id="פרק-3.4">פרק 3.4</h2>
+<p><strong>תרגיל 1.</strong> למשל: "74% מהנשים שרדו לעומת 19% מהגברים";
+"המתאם בין משקל למחיר הוא 0.92"; "ב־Biscoe חיים 168 מתוך 344 פינגווינים,
+כמעט חצי".</p>
+<p><strong>תרגיל 2.</strong> משקל וסנפיר – שניים רציפים, scatterplot.
+נמל – בדיד, countplot. צבע (בדיד) ומחיר (רציף) – boxplot או barplot.</p>
+<p><strong>תרגיל 3.</strong> בודקים את המחלקה לפי נמל: בנמל C 50.6%
+במחלקה 1, ב־S רק 19.7%. המחלקה מסבירה חלק גדול מההבדל.</p>
+<pre class="csharp"><code>for port in [&quot;C&quot;, &quot;S&quot;]:
+s = t[t[&quot;Embarked&quot;] == port]
+print(port, round(s[&quot;Survived&quot;].mean(), 3), round((s[&quot;Pclass&quot;] == 1).mean(), 3))</code></pre>
+<p><strong>תרגיל 4.</strong></p>
+<pre class="csharp"><code>sns.barplot(x=&quot;species&quot;, y=&quot;body_mass_g&quot;, hue=&quot;sex&quot;, data=p, errorbar=None)
+plt.show()
+print(p.groupby([&quot;species&quot;, &quot;sex&quot;])[&quot;body_mass_g&quot;].mean().round(0))</code></pre>
+<p><strong>שינוי במקום.</strong> גם בסנפיר הזכרים גדולים בכל מין, והפער
+הגדול שוב ב־Gentoo (221.5 מול 212.7).</p>
+<h2 id="מחוון-לבדיקת-החוברת">מחוון לבדיקת החוברת</h2>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 11%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>משקל</th>
+<th>מה מחפשים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>חישוב ביד ומה ידפיס</td>
+<td>25%</td>
+<td>תשובה נכונה עם הדרך</td>
+</tr>
+<tr class="even">
+<td>קריאת גרף</td>
+<td>25%</td>
+<td>זיהוי נכון של מה שהגרף מראה ומסקנה עם מספר</td>
+</tr>
+<tr class="odd">
+<td>כתבו קוד</td>
+<td>30%</td>
+<td>הגרף מתאים לסוג המשתנים, הקוד רץ, המספרים תואמים</td>
+</tr>
+<tr class="even">
+<td>תרגילי ▂▄▆, הסבר ושינוי במקום</td>
+<td>20%</td>
+<td>מסקנה שמסתמכת על נתונים, וזהירות בין קשר לסיבה</td>
+</tr>
+</tbody>
+</table>
+
+</main></body></html>

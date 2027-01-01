@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חוברת עבודה – בלוק 8: פרספטרון ו־SVM</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block08/index.html">בלוק 8</a></nav>
+<p class="dl">⬇ <a href="lesson-08-booklet.docx" download>הורדה כקובץ Word</a></p><h1 id="חוברת-עבודה-בלוק-8-פרספטרון-וsvm">חוברת עבודה – בלוק 8: פרספטרון
+ו־SVM</h1>
+<p><strong>שם:</strong> …………………… <strong>כיתה:</strong> ……</p>
+<p><strong>הוראות.</strong> החוברת מלווה את שיעורים 8.1 עד 8.4. הרמה
+מסומנת אחרי מספר התרגיל: ▂ ליבה לכולם, ▂▄ בינוני, ▂▄▆ מאתגר. בכל
+החישובים ביד: החיזוי הוא 1 אם הסכום w0·x0 + w1·x1 + b <strong>גדול
+מאפס</strong>, ואחרת 0.</p>
+<h2 id="פרק-8.1-הפרספטרון">פרק 8.1 – הפרספטרון</h2>
+<p><strong>תרגיל 1 ▂ ביד.</strong> w = (1, −1), b = 0.5. חשבו את הסכום
+ואת החיזוי עבור: א. x = (2, 1). ב. x = (0, 1). ג. x = (1, 1).</p>
+<p><strong>תרגיל 2 ▂ צעד עדכון.</strong> w = (1, −1), b = 0.5, lr = 1.
+מגיעה הדוגמה x = (0, 2) עם תווית y = 1. חשבו את החיזוי, את הטעות (החיזוי
+פחות התווית), ואת w ו־b החדשים.</p>
+<p><strong>תרגיל 3 ▂▄ מעקב בטבלה.</strong> מתחילים מ־w = (0, 0), b = 0,
+lr = 1. שלוש דוגמאות, בסדר הזה: (1, 1) עם תווית 1, (2, 0) עם תווית 0,
+(0, 2) עם תווית 1. מלאו את הטבלה לשני מעברים (epochs).</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 10%" />
+<col style="width: 9%" />
+<col style="width: 14%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מעבר</th>
+<th>x</th>
+<th>y</th>
+<th>סכום</th>
+<th>חיזוי</th>
+<th>w אחרי</th>
+<th>b אחרי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>(1, 1)</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>(2, 0)</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>(0, 2)</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>(1, 1)</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>(2, 0)</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>(0, 2)</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>כמה טעויות היו בכל מעבר? האם הפרספטרון כבר סיים?</p>
+<p><strong>תרגיל 4 ▂▄ מצאו את הבאג.</strong> הפרספטרון הזה רץ בלי שגיאה,
+אבל לא מתכנס אף פעם, גם על setosa מול versicolor.</p>
+<pre class="csharp"><code>for xi, yi in zip(X, y):
+p = 1 if w @ xi + b &gt; 0 else 0
+if p != yi:
+w = w + lr * (p - yi) * xi
+b = b + lr * (p - yi)</code></pre>
+<p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> במחברת 8.1, אמנו את הפרספטרון
+על Xs עם lr = 0.01, 0.1 ו־1. הדפיסו כמה מעברים נדרשו בכל אחד.</p>
+<table>
+<colgroup>
+<col style="width: 75%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה בודקים</th>
+<th>התוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מספר המעברים לכל אחד משלושת הקצבים</td>
+<td>4, 4, 4</td>
+</tr>
+</tbody>
+</table>
+<p>הסבירו: למה קצב הלמידה לא שינה כאן כלום? (רמז: מתחילים מאפס.)</p>
+<p><strong>תרגיל 6 ▂▄▆ שלושה מינים.</strong> ב־sklearn, Perceptron מטפל
+גם בשלוש מחלקות. אמנו make_pipeline(StandardScaler(),
+Perceptron(random_state=0)) על ארבעת המאפיינים של iris, עם חלוקה
+test_size=0.2, random_state=42, stratify. הדפיסו דיוק ומטריצת בלבול.</p>
+<table>
+<colgroup>
+<col style="width: 57%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה בודקים</th>
+<th>התוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>דיוק על test</td>
+<td>0.9</td>
+</tr>
+</tbody>
+</table>
+<p>בין אילו מינים הטעויות? קשרו לגרף הטעויות משיעור 8.1.</p>
+<p><strong>הסבר בעל פה.</strong> הסבירו מה זה epoch, ומתי הפרספטרון
+עוצר.</p>
+<p><strong>שינוי במקום (5 דקות).</strong> במחברת 8.1, אמנו את הפרספטרון
+על X (בלי נרמול) והדפיסו את מספר המעברים. מה ההבדל, ולמה?</p>
+<h2 id="פרק-8.2-שערים-לוגיים">פרק 8.2 – שערים לוגיים</h2>
+<p><strong>תרגיל 1 ▂ טבלת אמת.</strong> w = (1, 1), b = −1.5. מלאו את
+הטבלה: חשבו את הסכום ואת הפלט לכל אחד מארבעת הקלטים (0, 0), (0, 1), (1,
+0), (1, 1). איזה שער זה?</p>
+<p><strong>תרגיל 2 ▂ איזה שער?</strong> w = (−1, −1), b = 0.5. מלאו טבלת
+אמת. איזה שער קיבלתם?</p>
+<p><strong>תרגיל 3 ▂▄ מצאו משקלים.</strong> מצאו w ו־b לנוירון שמחזיר 1
+רק כש־x0 = 1 ו־x1 = 0 (כלומר x0 וגם לא x1). בדקו בטבלת אמת.</p>
+<p><strong>תרגיל 4 ▂▄ מה ידפיס?</strong></p>
+<pre class="csharp"><code>def neuron(x, w, b):
+return 1 if np.dot(x, w) + b &gt; 0 else 0
+
+inputs = [(0, 0), (0, 1), (1, 0), (1, 1)]
+print([neuron(x, [1, 1], -0.5) for x in inputs])
+print([neuron(x, [0, 1], -0.5) for x in inputs])</code></pre>
+<p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> XNOR מחזיר 1 כששני הקלטים
+<strong>שווים</strong>. כתבו xnor(x) עם שני נוירונים בשכבה הראשונה (AND
+ו־NOR) ונוירון OR בשכבה השנייה.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 36%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>(0, 0)</th>
+<th>(0, 1)</th>
+<th>(1, 0)</th>
+<th>(1, 1)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>פלט נדרש</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 6 ▂▄▆ שלושה קלטים.</strong> נוירון עם w = (1, 1, 1) ו־b
+= −1.5 מקבל שלושה קלטים של 0 או 1. א. מתי הפלט 1? ב. איזה b ייתן 1 רק
+כשכל השלושה 1? ג. איזה b ייתן 1 כשלפחות אחד מהם 1?</p>
+<p><strong>הסבר בעל פה.</strong> הסבירו בעזרת ציור של ארבע הנקודות למה
+XOR צריך שתי שכבות.</p>
+<p><strong>שינוי במקום (5 דקות).</strong> במחברת 8.2, שנו את b של NAND
+מ־1.5 ל־0.5. מה השער החדש?</p>
+<h2 id="פרק-8.3-svm">פרק 8.3 – SVM</h2>
+<p><strong>תרגיל 1 ▂ רוחב המרווח.</strong> רוחב המרווח הוא 2 חלקי האורך
+של w. חשבו עבור: א. w = (3, 4). ב. w = (6, 8). ג. w = (0, 2). מה קורה
+לרוחב כש־w גדל?</p>
+<p><strong>תרגיל 2 ▂ איפה הנקודה?</strong> SVM לינארי עם w = (1, −1) ו־b
+= −1. לכל נקודה חשבו את הערך w0·x0 + w1·x1 + b, וכתבו אם היא בצד החיובי,
+בצד השלילי, על הקו, או על קו המרווח (ערך 1 או −1): א. (3, 1). ב. (1, 0).
+ג. (0, 2). ד. (2, 1).</p>
+<p><strong>תרגיל 3 ▂▄ קריאת טבלה.</strong> SVM לינארי על setosa
+ו־versicolor:</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 47%" />
+<col style="width: 39%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>C</th>
+<th>וקטורי תמיכה</th>
+<th>רוחב מרווח</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>100</td>
+<td>4</td>
+<td>0.243</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>7</td>
+<td>0.354</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>16</td>
+<td>0.632</td>
+</tr>
+<tr class="even">
+<td>0.1</td>
+<td>50</td>
+<td>1.109</td>
+</tr>
+</tbody>
+</table>
+<p>א. מה קורה לרוחב כש־C קטן? ב. למה גדל מספר וקטורי התמיכה? ג. איזה C
+הייתם בוחרים, ואיך הייתם בוחרים אותו בפרויקט?</p>
+<p><strong>תרגיל 4 ▂▄ קריאת טבלה: gamma.</strong> SVM rbf על חצאי
+ירח:</p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 41%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>gamma</th>
+<th>דיוק אימון</th>
+<th>דיוק בדיקה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td>0.843</td>
+<td>0.833</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0.964</td>
+<td>0.950</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>0.982</td>
+<td>0.967</td>
+</tr>
+<tr class="even">
+<td>100</td>
+<td>0.996</td>
+<td>0.958</td>
+</tr>
+</tbody>
+</table>
+<p>א. איפה underfitting? ב. איפה סימן ראשון של overfitting? ג. לאיזה K
+ב־KNN דומה gamma = 100?</p>
+<p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> על חצאי הירח מהמחברת, אמנו
+SVC(kernel="rbf", C=C) עבור C ב־[0.1, 1, 10, 100]. הדפיסו דיוק אימון
+ודיוק בדיקה.</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 39%" />
+<col style="width: 39%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>C</th>
+<th>אימון</th>
+<th>בדיקה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td>0.914</td>
+<td>0.925</td>
+</tr>
+<tr class="even">
+<td>100</td>
+<td>0.975</td>
+<td>0.967</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 6 ▂▄▆ מצאו את הבאג.</strong> תלמיד כתב:</p>
+<pre class="csharp"><code>m = SVC(kernel=&quot;rbf&quot;)
+print(cross_val_score(m, X, y, cv=5).mean())</code></pre>
+<p>על טיטאניק הוא קיבל 0.672, וחבר שלו קיבל 0.824 עם אותו מודל. מה חסר?
+למה SVM לינארי כמעט לא נפגע מזה כאן (0.788 בשני המקרים), ו־rbf כן?</p>
+<p><strong>הסבר בעל פה.</strong> מה הם וקטורי תמיכה, ולמה מזיזים נקודה
+אחרת והקו לא משתנה?</p>
+<p><strong>שינוי במקום (5 דקות).</strong> במחברת 8.3, החליפו את C = 100
+ב־C = 1, והריצו את הציור. כמה וקטורי תמיכה יש עכשיו?</p>
+<h2 id="פרק-8.4-השוואת-אלגוריתמים">פרק 8.4 – השוואת אלגוריתמים</h2>
+<p><strong>תרגיל 1 ▂ קריאת טבלה.</strong> CV עם 5 קיפולים על
+טיטאניק:</p>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 27%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מודל</th>
+<th>ממוצע</th>
+<th>סטיית תקן</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>KNN</td>
+<td>0.807</td>
+<td>0.015</td>
+</tr>
+<tr class="even">
+<td>SVM linear</td>
+<td>0.788</td>
+<td>0.020</td>
+</tr>
+<tr class="odd">
+<td>SVM rbf</td>
+<td>0.824</td>
+<td>0.022</td>
+</tr>
+<tr class="even">
+<td>Perceptron</td>
+<td>0.758</td>
+<td>0.055</td>
+</tr>
+</tbody>
+</table>
+<p>א. איזה מודל הכי מדויק? ב. איזה הכי לא יציב? ג. האם ההבדל בין SVM rbf
+ל־KNN גדול מסטיית התקן?</p>
+<p><strong>תרגיל 2 ▂ מה לא הוגן?</strong> תלמיד כתב: "השוויתי KNN עם K =
+5 על 80/20 מול SVM שכוון ב־GridSearch עם cv=5. SVM ניצח, ולכן הוא טוב
+יותר." מצאו שלוש בעיות בהשוואה.</p>
+<p><strong>תרגיל 3 ▂▄ מצאו את הדליפה.</strong></p>
+<pre class="csharp"><code>X_all = StandardScaler().fit_transform(X)
+print(cross_val_score(SVC(), X_all, y, cv=5).mean())</code></pre>
+<p>איך מתקנים? (כאן התיקון לא משנה את המספר, 0.824 בשני המקרים. למה זו
+עדיין טעות?)</p>
+<p><strong>תרגיל 4 ▂▄ כתבו קוד.</strong> הריצו את ההשוואה של ארבעת
+המודלים על פינגווינים (ארבעת המאפיינים המספריים, אחרי dropna, התווית
+species).</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 49%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מודל</th>
+<th>ממוצע</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>KNN</td>
+<td>0.988</td>
+</tr>
+<tr class="even">
+<td>Perceptron</td>
+<td>0.976</td>
+</tr>
+</tbody>
+</table>
+<p>מה המסקנה? למה על הנתונים האלה קשה לבחור מנצח?</p>
+<p><strong>תרגיל 5 ▂▄ לא רק דיוק.</strong> על טיטאניק, recall לשורדים
+(ממוצע CV): KNN 0.699, SVM linear 0.681, SVM rbf 0.669, Perceptron
+0.705. אם המטרה היא למצוא כמה שיותר שורדים, איזה מודל תבחרו? מה
+המחיר?</p>
+<p><strong>תרגיל 6 ▂▄▆ פסקת סיכום.</strong> כתבו פסקה של 4–5 משפטים
+לסעיף הסיכום בפרויקט, שמשווה שני אלגוריתמים לפי הטבלה בתרגיל 1 ולפי
+תרגיל 5. כללו: מי ניצח, בכמה, האם ההבדל משמעותי, ומה הייתם בוחרים
+ולמה.</p>
+<p><strong>הסבר בעל פה.</strong> מה שלושת התנאים להשוואה הוגנת?</p>
+<p><strong>שינוי במקום (5 דקות).</strong> במחברת 8.4, הוסיפו
+SVC(kernel="poly") למילון והריצו. איפה הוא בדירוג?</p>
+<h1 id="פתרונות-ומחוון-בלוק-8">פתרונות ומחוון – בלוק 8</h1>
+<h2 id="פרק-8.1">פרק 8.1</h2>
+<p><strong>תרגיל 1.</strong> א. 2 − 1 + 0.5 = 1.5, חיזוי 1. ב. 0 − 1 +
+0.5 = −0.5, חיזוי 0. ג. 1 − 1 + 0.5 = 0.5, חיזוי 1.</p>
+<p><strong>תרגיל 2.</strong> הסכום 0 − 2 + 0.5 = −1.5, חיזוי 0. הטעות 0
+− 1 = −1. w = (1, −1) − 1·(−1)·(0, 2) = (1, 1). b = 0.5 + 1 = 1.5.</p>
+<p><strong>תרגיל 3.</strong></p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 10%" />
+<col style="width: 9%" />
+<col style="width: 14%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מעבר</th>
+<th>x</th>
+<th>y</th>
+<th>סכום</th>
+<th>חיזוי</th>
+<th>w אחרי</th>
+<th>b אחרי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>(1, 1)</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>(1, 1)</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>(2, 0)</td>
+<td>0</td>
+<td>3</td>
+<td>1</td>
+<td>(−1, 1)</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>(0, 2)</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>(−1, 1)</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>(1, 1)</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>(0, 2)</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>(2, 0)</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>(−2, 2)</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>(0, 2)</td>
+<td>1</td>
+<td>4</td>
+<td>1</td>
+<td>(−2, 2)</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>שתי טעויות בכל מעבר, ולכן עוד לא סיים. במעבר 3 יש טעות אחת (w = (−1,
+3), b = 1), ובמעבר 4 אין טעויות.</p>
+<p>טעות נפוצה: סכום 0 נחשב חיובי. הכלל "גדול מאפס", ולכן 0 נותן חיזוי
+0.</p>
+<p><strong>תרגיל 4.</strong> הסימן הפוך: צריך w - lr * (p - yi) * xi ו־b
+- lr * (p - yi). עם פלוס, כל טעות דוחפת את הקו לכיוון הלא נכון, והטעות
+רק גדלה.</p>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>for lr in [0.01, 0.1, 1]:
+p = MyPerceptron(lr=lr).fit(Xs, y)
+print(lr, len(p.errors))</code></pre>
+<p>4, 4, 4. כשמתחילים מאפס, כל עדכון מוסיף lr כפול אותו וקטור, ולכן w
+ו־b הם תמיד lr כפול אותם מספרים. החיזוי תלוי רק בסימן של הסכום, והסימן
+לא משתנה כשמכפילים במספר חיובי.</p>
+<p><strong>תרגיל 6.</strong></p>
+<pre class="csharp"><code>from sklearn.metrics import confusion_matrix
+f4 = [&quot;sepal_length&quot;, &quot;sepal_width&quot;, &quot;petal_length&quot;, &quot;petal_width&quot;]
+X_tr, X_te, y_tr, y_te = train_test_split(iris[f4], iris[&quot;species&quot;], test_size=0.2,
+random_state=42, stratify=iris[&quot;species&quot;])
+p = make_pipeline(StandardScaler(), Perceptron(random_state=0)).fit(X_tr, y_tr)
+print(round(p.score(X_te, y_te), 3))
+print(confusion_matrix(y_te, p.predict(X_te)))</code></pre>
+<p>0.9. שלוש versicolor סווגו כ־virginica: [[10, 0, 0], [0, 7, 3], [0,
+0, 10]]. אלה שני המינים שאין ביניהם קו ישר מפריד.</p>
+<p><strong>הסבר בעל פה – מה לחפש:</strong> epoch הוא מעבר על כל
+הדוגמאות. עוצר כשמעבר שלם עובר בלי טעויות, או כשנגמר מספר המעברים.</p>
+<p><strong>שינוי במקום:</strong> 694 מעברים במקום 4. בלי נרמול, הערכים
+סביב 3 עד 7, והקו צריך הרבה צעדים קטנים כדי להגיע למקום.</p>
+<h2 id="פרק-8.2">פרק 8.2</h2>
+<p><strong>תרגיל 1.</strong> הסכומים: −1.5, −0.5, −0.5, 0.5. הפלט: 0, 0,
+0, 1. זה AND.</p>
+<p><strong>תרגיל 2.</strong> הסכומים: 0.5, −0.5, −0.5, −1.5. הפלט: 1, 0,
+0, 0. זה NOR (לא OR).</p>
+<p><strong>תרגיל 3.</strong> למשל w = (1, −1), b = −0.5. הסכומים: (0, 0)
+−0.5, (0, 1) −1.5, (1, 0) 0.5, (1, 1) −0.5. הפלט 1 רק ב־(1, 0). כל תשובה
+שעוברת את טבלת האמת נכונה.</p>
+<p><strong>תרגיל 4.</strong></p>
+<pre class="csharp"><code>[0, 1, 1, 1]
+[0, 1, 0, 1]</code></pre>
+<p>השורה השנייה מחזירה את x1 בלבד: המשקל של x0 הוא 0.</p>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>def xnor(x):
+h1 = neuron(x, [1, 1], -1.5) # AND
+h2 = neuron(x, [-1, -1], 0.5) # NOR
+return neuron((h1, h2), [1, 1], -0.5) # OR
+print([xnor(x) for x in inputs])</code></pre>
+<p>פלט: [1, 0, 0, 1].</p>
+<p><strong>תרגיל 6.</strong> א. הסכום הוא מספר האחדות פחות 1.5, ולכן 1
+כשיש לפחות שני אחדות (רוב). ב. b בין −3 ל־−2, למשל −2.5. ג. b בין −1
+ל־0, למשל −0.5.</p>
+<p><strong>הסבר בעל פה – מה לחפש:</strong> ציור של ארבע הנקודות, הסבר
+שאין קו אחד שמפריד, ושכבה ראשונה שמייצרת שני קווים (OR ו־NAND).</p>
+<p><strong>שינוי במקום:</strong> עם b = 0.5 הסכומים 0.5, −0.5, −0.5,
+−1.5, כלומר NOR.</p>
+<h2 id="פרק-8.3">פרק 8.3</h2>
+<p><strong>תרגיל 1.</strong> א. האורך 5, הרוחב 0.4. ב. האורך 10, הרוחב
+0.2. ג. האורך 2, הרוחב 1. w גדול, מרווח צר.</p>
+<p><strong>תרגיל 2.</strong> א. 3 − 1 − 1 = 1: על קו המרווח בצד החיובי.
+ב. 1 − 0 − 1 = 0: על הקו עצמו. ג. 0 − 2 − 1 = −3: בצד השלילי, רחוק. ד. 2
+− 1 − 1 = 0: על הקו.</p>
+<p><strong>תרגיל 3.</strong> א. הרוחב גדל. ב. מרווח רחב מכיל יותר
+נקודות, וכל נקודה בתוך המרווח או עליו היא וקטור תמיכה. ג. כאן כל ה־C
+מפרידים בלי טעות. בפרויקט בוחרים C עם CV או validation, לא לפי test.</p>
+<p><strong>תרגיל 4.</strong> א. gamma = 0.1: שני הציונים נמוכים. ב.
+gamma = 100: האימון 0.996 והבדיקה יורדת ל־0.958. ג. ל־K קטן, למשל K = 1:
+הגבול עוקב אחרי כל נקודה.</p>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>for C in [0.1, 1, 10, 100]:
+m = SVC(kernel=&quot;rbf&quot;, C=C).fit(Xm_tr, ym_tr)
+print(C, round(m.score(Xm_tr, ym_tr), 3), round(m.score(Xm_te, ym_te), 3))</code></pre>
+<p>0.1: 0.914, 0.925. 1: 0.968, 0.95. 10: 0.971, 0.967. 100: 0.975,
+0.967.</p>
+<p><strong>תרגיל 6.</strong> חסר נרמול. מתקנים עם
+make_pipeline(StandardScaler(), SVC(kernel="rbf")). rbf מחשב מרחקים, כמו
+KNN, ולכן Fare (עד 512) משתלט על Age ו־Sex. במודל הלינארי, כל מאפיין
+מקבל משקל משלו, והמודל יכול לפצות על סקאלה גדולה עם משקל קטן.</p>
+<p><strong>הסבר בעל פה – מה לחפש:</strong> הנקודות הקרובות לקו, על קווי
+המרווח או בתוכו. הקו נקבע רק מהן, ולכן נקודה רחוקה שזזה (בלי לחצות את
+המרווח) לא משנה אותו.</p>
+<p><strong>שינוי במקום:</strong> 16 וקטורי תמיכה, מרווח 0.632.</p>
+<h2 id="פרק-8.4">פרק 8.4</h2>
+<p><strong>תרגיל 1.</strong> א. SVM rbf. ב. Perceptron, סטיית תקן 0.055.
+ג. ההבדל 0.017, קטן מסטיית התקן של SVM rbf (0.022). אי אפשר לומר בביטחון
+שהוא טוב יותר.</p>
+<p><strong>תרגיל 2.</strong> (1) KNN לא כוון ו־SVM כן. (2) שיטת הבדיקה
+שונה: חלוקה אחת מול CV. (3) מספר אחד בלי סטיית תקן. אפשר גם: לא ברור אם
+הנרמול זהה, ואם המדד זהה.</p>
+<p><strong>תרגיל 3.</strong> הסקיילר ראה את כל הנתונים, כולל הקיפול
+שנבדק בכל סיבוב. מתקנים עם
+cross_val_score(make_pipeline(StandardScaler(), SVC()), X, y, cv=5). גם
+כשהמספר לא משתנה, זו דליפה: על נתונים אחרים היא יכולה לנפח את הציון,
+ובבחינה היא נחשבת טעות.</p>
+<p><strong>תרגיל 4.</strong></p>
+<pre class="csharp"><code>pen = pd.read_csv(&quot;data/penguins.csv&quot;).dropna()
+fp = [&quot;bill_length_mm&quot;, &quot;bill_depth_mm&quot;, &quot;flipper_length_mm&quot;, &quot;body_mass_g&quot;]
+for name, model in models.items():
+s = cross_val_score(make_pipeline(StandardScaler(), model), pen[fp], pen[&quot;species&quot;], cv=5)
+print(name, round(s.mean(), 3), round(s.std(), 3))</code></pre>
+<p>KNN 0.988, SVM linear 0.982, SVM rbf 0.982, Perceptron 0.976. כל
+המודלים מעל 0.97, וההבדלים קטנים מסטיות התקן. הנתונים קלים, ולכן ההשוואה
+לא מבדילה בין האלגוריתמים.</p>
+<p><strong>תרגיל 5.</strong> Perceptron, 0.705. המחיר: הדיוק הכללי הכי
+נמוך (0.758) והכי לא יציב. KNN הוא פשרה: recall 0.699 עם דיוק 0.807.</p>
+<p><strong>תרגיל 6 – מחוון (4 נקודות):</strong> מי ניצח ובכמה (1);
+השוואה לסטיית התקן (1); מדד נוסף מעבר לדיוק (1); בחירה עם נימוק שקשור
+למטרה (1).</p>
+<p><strong>הסבר בעל פה – מה לחפש:</strong> אותם נתונים, אותו CV ומדד,
+וכל מודל מכוון.</p>
+<p><strong>שינוי במקום:</strong> poly מקבל 0.815, מקום שני אחרי SVM
+rbf.</p>
+<h2 id="טעויות-נפוצות-בבלוק">טעויות נפוצות בבלוק</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 31%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>טעות</th>
+<th>איך מזהים</th>
+<th>מה אומרים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>סכום 0 נחשב חיובי</td>
+<td>חיזוי 1 בשורה שבה הסכום 0</td>
+<td>"הכלל: גדול מאפס."</td>
+</tr>
+<tr class="even">
+<td>סימן הפוך בעדכון</td>
+<td>הטעויות לא יורדות</td>
+<td>"בטעות של מינוס 1 צריך להוסיף את x."</td>
+</tr>
+<tr class="odd">
+<td>"C גדול זה תמיד טוב"</td>
+<td>בוחרים C = 100 לפי האימון</td>
+<td>"C גדול עלול לעקוב אחרי רעש. בוחרים עם CV."</td>
+</tr>
+<tr class="even">
+<td>SVM rbf בלי נרמול</td>
+<td>0.67 במקום 0.82</td>
+<td>"rbf מודד מרחקים, כמו KNN."</td>
+</tr>
+<tr class="odd">
+<td>השוואה לא הוגנת</td>
+<td>מודל אחד מכוון והשני לא</td>
+<td>"שלושת התנאים: נתונים, CV, כוונון."</td>
+</tr>
+</tbody>
+</table>
+
+</main></body></html>

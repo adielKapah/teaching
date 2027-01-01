@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בלוק 10: התלקיט</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>/* Infographic theme – Intro to Data Science & ML. Copy this file as is for every deck in the unit. */
+:root {
+  --bg: #1D1464;
+  --bg2: #2A2180;
+  --teal: #00FFC5;
+  --pink: #EC008C;
+  --ink: #F4F2FF;
+  --soft: #CFCBF5;
+  --dim: #A9A3E6;
+  --dark: #120C45;
+}
+section {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Rubik', Arial, sans-serif;
+  padding: 112px 128px 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+  counter-increment: page;
+}
+section::after {
+  content: counter(page);
+  position: absolute;
+  left: 64px;
+  bottom: 40px;
+  font-size: 24px;
+  color: var(--dim);
+}
+/* corner marks */
+.d1 { position: absolute; right: 0; top: 0; width: 120px; height: 28px; background: var(--pink); }
+.d2 { position: absolute; left: 0; bottom: 0; width: 28px; height: 120px; background: var(--teal); }
+.tag { position: absolute; left: 128px; top: 40px; font-size: 24px; background: var(--pink); color: #FFF7FB; padding: 6px 20px; border-radius: 8px; font-weight: 500; }
+
+h2.t { font-size: 64px; color: var(--teal); text-align: center; font-weight: 700; line-height: 1.15; }
+p.body { font-size: 34px; line-height: 1.5; color: var(--soft); }
+p.big { font-size: 40px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+p.dim { color: var(--dim); }
+p.center { text-align: center; }
+p.lbl { font-size: 24px; color: var(--pink); font-weight: 700; }
+ul.list { font-size: 36px; line-height: 1.55; color: var(--soft); padding-right: 40px; }
+ul.list li { margin-bottom: 12px; }
+
+p.code, p.out {
+  font-family: 'Overpass Mono', 'Courier New', monospace;
+  font-size: 28px;
+  line-height: 1.5;
+  text-align: left;
+  border-radius: 14px;
+  padding: 24px 32px;
+}
+p.code { background: var(--bg2); color: var(--teal); }
+p.out { background: var(--dark); color: #FFFFFF; border: 2px solid var(--pink); }
+
+.cols { display: flex; gap: 64px; align-items: flex-start; flex: 1; }
+.cols .txt { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.cols .cc { flex: 1.25; display: flex; flex-direction: column; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+
+.cards { display: grid; gap: 28px; }
+.cards.g1 { grid-template-columns: 1fr; }
+.cards.g2 { grid-template-columns: 1fr 1fr; }
+.cards.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg2); border-radius: 20px; padding: 32px 36px; border-top: 8px solid var(--teal); }
+.card h3 { font-size: 40px; color: var(--teal); font-weight: 700; margin-bottom: 10px; }
+.card .cb { font-size: 32px; line-height: 1.45; color: var(--soft); }
+
+.steps { display: flex; gap: 24px; align-items: stretch; }
+.step { flex: 1; border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+.step.sa { background: var(--teal); color: var(--dark); }
+.step.sb { background: var(--pink); color: #FFF7FB; }
+.step .sn { font-size: 56px; font-weight: 700; line-height: 1; }
+.step h3 { font-size: 40px; font-weight: 700; }
+.step .sd { font-size: 28px; line-height: 1.4; }
+
+/* lesson opener */
+section.open { background: var(--bg2); justify-content: center; }
+.ob { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.onum { font-size: 180px; font-weight: 700; color: var(--teal); line-height: 1; }
+.oname { font-size: 88px; font-weight: 700; color: var(--ink); text-align: center; }
+.ogoal { font-size: 36px; color: var(--soft); text-align: center; }
+.opill { font-size: 28px; background: var(--pink); color: #FFF7FB; padding: 10px 32px; border-radius: 40px; }
+
+/* cover */
+section.cover { justify-content: center; }
+.cov { display: flex; flex-direction: column; gap: 32px; align-items: center; }
+.eyebrow { font-size: 32px; color: var(--pink); font-weight: 700; }
+.ct { font-size: 112px; color: var(--teal); font-weight: 700; text-align: center; line-height: 1.1; }
+.csub { font-size: 36px; color: var(--soft); text-align: center; }
+.cpills { display: flex; gap: 24px; }
+.pill { font-size: 30px; padding: 12px 36px; border-radius: 40px; font-weight: 500; }
+.pill.pa { background: var(--teal); color: var(--dark); }
+.pill.pb { background: var(--pink); color: #FFF7FB; }
+
+/* exit ticket */
+section.exit { background: var(--teal); color: var(--dark); }
+section.exit h2.t { color: var(--dark); }
+section.exit::after { color: var(--dark); }
+p.dark { color: var(--dark); }
+section.exit .lbl.dk { color: var(--dark); }
+p.ansdark { font-size: 36px; font-weight: 700; background: var(--dark); color: var(--teal); padding: 20px 32px; border-radius: 14px; }
+p.ans { font-size: 34px; font-weight: 700; background: var(--pink); color: #FFF7FB; padding: 18px 32px; border-radius: 14px; }
+
+.oralbox { background: var(--bg2); border-radius: 24px; padding: 40px 48px; border-right: 10px solid var(--pink); display: flex; flex-direction: column; gap: 24px; }
+
+/* grid tables */
+.grid3, .grid2 { display: flex; flex-direction: column; }
+.grow, .grow2 { display: grid; gap: 0; align-items: center; }
+.grow { grid-template-columns: 0.6fr 1.3fr 1fr; }
+.grow2 { grid-template-columns: 1fr 1.2fr; }
+.gh { background: var(--pink); }
+.gh .gc { color: #FFF7FB; font-weight: 700; }
+.gr1 { background: var(--bg2); }
+.gr2 { background: var(--bg); }
+.gc { font-size: 28px; padding: 12px 24px; color: var(--soft); }
+.gc.gcode { font-family: 'Overpass Mono', 'Courier New', monospace; color: var(--teal); text-align: left; font-size: 26px; }
+
+/* graph */
+.gimg { width: 820px; height: 474px; object-fit: contain; border-radius: 12px; }
+p.concl { font-size: 30px; line-height: 1.45; background: var(--pink); color: #FFF7FB; padding: 18px 28px; border-radius: 14px; }
+
+/* routes */
+.routes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.rcard { background: var(--bg2); border-radius: 20px; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; }
+.rcard.ra { border-top: 10px solid var(--teal); }
+.rcard.rb { border-top: 10px solid var(--pink); }
+.rcard > a { font-size: 40px; font-weight: 700; color: var(--teal); }
+.rsub { font-size: 24px; color: var(--dim); }
+ul.rl { font-size: 26px; line-height: 1.5; color: var(--soft); padding-right: 32px; }
+ul.rl a { color: var(--ink); }
+
+/* fragments */
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.3s; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block10/index.html">בלוק 10</a></nav>
+<h1>בלוק 10: התלקיט</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="cover" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="cov"><p class="eyebrow">⁧מבוא למדעי הנתונים ולמידת מכונה⁩</p><h1 class="ct">⁧בלוק 10: התלקיט⁩</h1><p class="csub">⁧פרויקט שלם לפי המחוון, ובחינה בעל פה עליו⁩</p><div class="cpills"><p class="pill pa">⁧6 שיעורים⁩</p><p class="pill pb">⁧שיעורים 10.1 עד 10.6⁩</p><p class="pill pa">⁧50 נקודות מחברת, 50 בעל פה⁩</p></div></div>
+<aside>הבלוק מלווה את העבודה על הפרויקט. כל שיעור הוא הקניה קצרה של סעיף אחד במחוון, ואחריו עבודה עצמית על הפרויקט ונקודת ביקורת. הדוגמה לאורך הבלוק: יהלומים, חיזוי איכות החיתוך.</aside>
+</section>
+<section id="rubric" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧המחוון⁩</h2><div class="cards g2"><div class="card"><h3>⁧מחברת, 50⁩</h3><p class="cb">⁧שער 5, חקר 10, למידת מכונה 30, סיכום 5⁩</p></div><div class="card"><h3>⁧בעל פה, 50⁩</h3><p class="cb">⁧הסבר הפרויקט 20, שליטה בתכנים 20, שינוי במקום 10⁩</p></div></div><p class="body center dim">⁧חצי מהציון בשיחה. מי שלא מבין את הקוד שלו מפסיד את החצי הזה.⁩</p>
+<aside>זה השקף שכדאי להשאיר על הלוח כל הבלוק. ההגנה האמיתית מפני העתקה ומ־AI היא הבחינה בעל פה.</aside>
+</section>
+<section id="l1open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">10.1</p><h1 class="oname">⁧נושא, מאגר ושער⁩</h1><p class="ogoal">⁧בוחרים מאגר מתאים, ומנסחים שאלת מחקר⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 10.1. בוחרים מאגר מתאים, ומנסחים שאלת מחקר</aside>
+</section>
+<section id="l1data" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מאגר מתאים⁩</h2><div class="steps"><div class="step sa"><p class="sn">1</p><h3>⁧גודל⁩</h3><p class="sd">⁧500 עד 50,000 שורות⁩</p></div><div class="step sb"><p class="sn">2</p><h3>⁧תווית⁩</h3><p class="sd">⁧קטגוריאלית, 2 עד 10 מחלקות⁩</p></div><div class="step sa"><p class="sn">3</p><h3>⁧מאפיינים⁩</h3><p class="sd">⁧מספריים וקטגוריאליים, מעט חסרים⁩</p></div></div><p class="body center dim">⁧לא Titanic, Iris, פינגווינים או יהלומים: עליהם למדנו.⁩</p>
+<aside>מקורות: Kaggle, UCI, data.gov.il. נקודת ביקורת 1 בסוף השיעור: נושא ומאגר.</aside>
+</section>
+<section id="l1cover" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧השער, 5 נקודות⁩</h2><div class="cards g3"><div class="card"><h3>⁧למעלה⁩</h3><p class="cb">⁧לוגו, שם המחקר, שם, כיתה, תאריך⁩</p></div><div class="card"><h3>⁧מטרה⁩</h3><p class="cb">⁧מה חוזים, ולמה זה מעניין⁩</p></div><div class="card"><h3>⁧הנתונים⁩</h3><p class="cb">⁧מקור, מי הכין ולמה, גודל, מאפיינים, קישור⁩</p></div></div><p class="body center dim">⁧קל לקבל את כל 5 הנקודות, וקל לשכוח פרט.⁩</p>
+<aside>דוגמה במחברת התבנית: יהלומים, 10 עמודות, החיתוך כתווית עם 5 מחלקות.</aside>
+</section>
+<section id="l1oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧למה בחרת את המאגר הזה, ומה אתה מנסה לחזות?⁩</p><ul class="list"><li>⁧משפט אחד על המטרה⁩</li><li>⁧למה התווית קטגוריאלית⁩</li><li>⁧מאיפה המאגר⁩</li></ul></div>
+<aside>זו השאלה הראשונה בכמעט כל בחינה. מתרגלים אותה בזוגות כבר בשיעור הראשון.</aside>
+</section>
+<section id="l1exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧מאגר עם 300 שורות ותווית מספרית רציפה, מחיר דירה. מתאים?⁩</p><div class="fragment"><p class="ansdark">⁧לא. מעט מדי שורות, והתווית רציפה. אפשר להפוך את המחיר לקטגוריות, למשל לפי רבעונים, ולחפש מאגר גדול יותר.⁩</p></div>
+</section>
+<section id="l2open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">10.2</p><h1 class="oname">⁧חקר נתונים⁩</h1><p class="ogoal">⁧שלושה גרפים לפחות, ומסקנה מתחת לכל אחד⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 10.2. שלושה גרפים לפחות, ומסקנה מתחת לכל אחד</aside>
+</section>
+<section id="l2info" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧קודם כול⁩</h2><div class="cols"><div class="txt"><p class="body">⁧info, describe, חסרים.⁩</p><p class="body">⁧ובדיקת ערכים לא הגיוניים.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">print(df.shape)<br>print(df.isnull().sum().sum())<br>print((df[['x',&#160;'y',&#160;'z']]&#160;==&#160;0)<br>&#160;&#160;&#160;&#160;&#160;&#160;.any(axis=1).sum())<br>print(df['cut'].value_counts(normalize=True)<br>&#160;&#160;&#160;&#160;&#160;&#160;.round(2))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">(53940,&#160;10)<br>0<br>20<br>cut<br>Ideal&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;0.40<br>Premium&#160;&#160;&#160;&#160;&#160;&#160;0.26<br>Very&#160;Good&#160;&#160;&#160;&#160;0.22<br>Good&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;0.09<br>Fair&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;0.03<br>Name:&#160;proportion,&#160;dtype:&#160;float64</p></div></div></div>
+<aside>אין חסרים, אבל 20 שורות עם מידה 0: שגיאות שצריך לנקות. Ideal כ־40%: זה קו הבסיס.</aside>
+</section>
+<section id="l2box" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧גרף עם מסקנה⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-10-slides-img/0a8fa234489c10fe0509c422946bcc1f" alt="Boxplot of table by cut; Ideal has the lowest median table near 56 and Premium the highest near 59"><p class="concl">⁧מסקנה: ל־Ideal ה־table הנמוך ביותר, חציון 56, ול־Premium הגבוה ביותר, 59. כנראה מאפיין חשוב לזיהוי החיתוך.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">sns.boxplot(x="cut",&#160;y="table",&#160;data=df,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;order=["Fair",&#160;"Good",&#160;"Very&#160;Good",&#160;"Premium",&#160;"Ideal"])<br>plt.ylim(50,&#160;70)<br>plt.show()</p></div></div></div>
+<aside>גרף בלי משפט מסקנה לא מקבל נקודות. המסקנה כתובה בתא טקסט מתחת לגרף.</aside>
+</section>
+<section id="l2kinds" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧איזה גרף?⁩</h2><div class="cards g3"><div class="card"><h3>⁧משתנה בדיד⁩</h3><p class="cb">⁧countplot⁩</p></div><div class="card"><h3>⁧רציף מול בדיד⁩</h3><p class="cb">⁧boxplot או barplot⁩</p></div><div class="card"><h3>⁧שני רציפים⁩</h3><p class="cb">⁧scatterplot עם hue⁩</p></div></div><p class="body center dim">⁧כמו בבלוק 3: בוחרים גרף לפי סוג המשתנים.⁩</p>
+<aside>נקודת ביקורת 3: סעיף 2 שלם.</aside>
+</section>
+<section id="l2change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧הוסיפו histplot של המחיר לפי החיתוך, עם hue, וכתבו משפט מסקנה.⁩</p><ul class="list"><li>⁧גרף אחד חדש⁩</li><li>⁧hue לפי התווית⁩</li><li>⁧משפט אחד⁩</li></ul></div>
+<aside>דוגמה למסקנה: Ideal מרוכז במחירים נמוכים יותר, כי הוא נפוץ ביהלומים קטנים.</aside>
+</section>
+<section id="l2exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧כתבו מסקנה לגרף: חציון ה־depth של Fair הוא 65, ושל Ideal 61.8.⁩</p><div class="fragment"><p class="ansdark">⁧ל־Fair עומק גבוה יותר. depth יכול לעזור להבדיל Fair מ־Ideal.⁩</p></div>
+</section>
+<section id="l3open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">10.3</p><h1 class="oname">⁧הכנת הנתונים⁩</h1><p class="ogoal">⁧ניקוי, קידוד, חלוקה לשלושה ונרמול⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 10.3. ניקוי, קידוד, חלוקה לשלושה ונרמול</aside>
+</section>
+<section id="l3prep" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧ניקוי וקידוד⁩</h2><div class="cols"><div class="txt"><p class="body">⁧דגימה של 4,000 שורות.⁩</p><p class="body">⁧ordinal: לצבע יש סדר.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">data&#160;=&#160;df.sample(4000,&#160;random_state=42).copy()<br>data&#160;=&#160;data[(data[['x',&#160;'y',&#160;'z']]&#160;&gt;&#160;0)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.all(axis=1)]<br>color&#160;=&#160;{'J':&#160;0,&#160;'I':&#160;1,&#160;'H':&#160;2,&#160;'G':&#160;3,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;'F':&#160;4,&#160;'E':&#160;5,&#160;'D':&#160;6}<br>data['color']&#160;=&#160;data['color'].map(color)<br>print(data['color'].value_counts()<br>&#160;&#160;&#160;&#160;&#160;&#160;.sort_index().tolist())</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">[205,&#160;419,&#160;594,&#160;815,&#160;716,&#160;752,&#160;499]</p></div></div></div>
+<aside>כך גם clarity, מ־I1 עד IF. בבחינה ישאלו: למה ordinal ולא one-hot? כי יש סדר. ניסינו one-hot: הציון ירד מ־0.728 ל־0.694.</aside>
+</section>
+<section id="l3split" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שלושה חלקים ונרמול⁩</h2><div class="cols"><div class="txt"><p class="body">⁧60, 20, 20 עם stratify.⁩</p><p class="body">⁧fit של הסקיילר על train בלבד.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">X_tv,&#160;X_test,&#160;y_tv,&#160;y_test&#160;=&#160;train_test_split(<br>&#160;&#160;&#160;&#160;X,&#160;y,&#160;test_size=0.2,&#160;random_state=42,<br>&#160;&#160;&#160;&#160;stratify=y)<br>X_train,&#160;X_val,&#160;y_train,&#160;y_val&#160;=&#160;train_test_split(<br>&#160;&#160;&#160;&#160;X_tv,&#160;y_tv,&#160;test_size=0.25,<br>&#160;&#160;&#160;&#160;random_state=42,&#160;stratify=y_tv)<br>sc&#160;=&#160;StandardScaler().fit(X_train)<br>print(len(X_train),&#160;len(X_val),&#160;len(X_test))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">2400&#160;800&#160;800</p></div></div></div>
+<aside>נקודת ביקורת 4. שלוש טעויות שבודקים: חלוקה לשניים בלבד, fit על הכול, oversampling לפני החלוקה.</aside>
+</section>
+<section id="l3wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: ולחלוקה 70, 15, 15?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">3000&#160;1000&#160;1000</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">n&#160;=&#160;5000<br>test&#160;=&#160;int(n&#160;*&#160;0.2)<br>val&#160;=&#160;int((n&#160;-&#160;test)&#160;*&#160;0.25)<br>print(n&#160;-&#160;test&#160;-&#160;val,&#160;val,&#160;test)</p></div></div></div>
+<aside>תשובה: 3000 1000 1000. ל־70, 15, 15: test_size של 0.15, ואז 0.15 חלקי 0.85.</aside>
+</section>
+<section id="l3oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧הסבירו כל החלטה בהכנה: מה עשיתם עם חסרים וחריגים, איך קודדתם, ולמה fit רק על train.⁩</p><ul class="list"><li>⁧החלטה ונימוק⁩</li><li>⁧ordinal מול one-hot⁩</li><li>⁧דליפת מידע⁩</li></ul></div>
+<aside>בבחינה הבוחן מצביע על התא ושואל למה. תשובה כמו ככה עשו במחברת לא מקבלת נקודות.</aside>
+</section>
+<section id="l3exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧עמודת עיר עם 5 ערכים, ועמודת גודל חולצה S, M, L. איך תקודדו כל אחת?⁩</p><div class="fragment"><p class="ansdark">⁧עיר: one-hot, אין סדר. גודל חולצה: ordinal, 0, 1, 2, כי יש סדר.⁩</p></div>
+</section>
+<section id="l4open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">10.4</p><h1 class="oname">⁧מודלים וכוונון⁩</h1><p class="ogoal">⁧כוונון על validation, ו־test פעם אחת⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 10.4. כוונון על validation, ו־test פעם אחת</aside>
+</section>
+<section id="l4k" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧KNN על validation⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-10-slides-img/d5cdfd1b6b7b4b607b5c424a0bde0205" alt="Line chart of validation accuracy for K from 1 to 41; peak about 0.66 at K 11; K 1 is lowest near 0.54"><p class="concl">⁧מסקנה: K שווה 11 הכי טוב, כ־0.66. K שווה 1 הכי חלש: overfitting. אחרי 11 הגרף כמעט שטוח.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">ks&#160;=&#160;list(range(1,&#160;42,&#160;2))<br>val_acc&#160;=&#160;[KNeighborsClassifier(k).fit(X_train_s,&#160;y_train)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.score(X_val_s,&#160;y_val)&#160;for&#160;k&#160;in&#160;ks]<br>plt.plot(ks,&#160;val_acc,&#160;marker="o")<br>plt.xlabel("K")<br>plt.ylabel("validation&#160;accuracy")<br>plt.show()</p></div></div></div>
+<aside>את הגרף הזה מראים בבחינה כשנשאלים איך בחרת K.</aside>
+</section>
+<section id="l4svm" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧SVM על validation⁩</h2><div class="cols"><div class="txt"><p class="body">⁧רשת קטנה של C ו־gamma.⁩</p><p class="body">⁧לולאה, בלי test.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">best&#160;=&#160;(None,&#160;0)<br>for&#160;C&#160;in&#160;[1,&#160;10,&#160;100]:<br>&#160;&#160;&#160;&#160;for&#160;g&#160;in&#160;[0.01,&#160;0.1,&#160;1]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;m&#160;=&#160;SVC(C=C,&#160;gamma=g).fit(X_train_s,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;y_train)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;v&#160;=&#160;m.score(X_val_s,&#160;y_val)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;v&#160;&gt;&#160;best[1]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;best&#160;=&#160;((C,&#160;g),&#160;v)<br>print(best[0],&#160;round(best[1],&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">(100,&#160;0.1)&#160;0.739</p></div></div></div>
+<aside>אפשר גם GridSearchCV עם cv=5 על X_tv, כמו בבלוק 7. שתי הדרכים מקבלות נקודות מלאות.</aside>
+</section>
+<section id="l4test" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧test, פעם אחת⁩</h2><div class="cols"><div class="txt"><p class="body">⁧כל מודל עם מה שנבחר.⁩</p><p class="body">⁧ומול קו הבסיס.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">knn&#160;=&#160;KNeighborsClassifier(11).fit(X_train_s,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;y_train)<br>svm&#160;=&#160;SVC(C=100,&#160;gamma=0.1).fit(X_train_s,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;y_train)<br>print(round(knn.score(X_test_s,&#160;y_test),&#160;3))<br>print(round(svm.score(X_test_s,&#160;y_test),&#160;3))<br>print(round((y_test&#160;==&#160;'Ideal').mean(),&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">0.619<br>0.728<br>0.386</p></div></div></div>
+</section>
+<section id="l4cm" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧על מה טועים⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-10-slides-img/1538e53e4b896a44765d6c6d7dbec1ab" alt="Confusion matrix of SVM on test for five cut classes; Ideal 271 of 309 correct; Very Good 91 of 179 correct, often predicted as Premium or Ideal"><p class="concl">⁧מסקנה: Ideal מזוהה הכי טוב. Very Good מתבלבל עם Premium ועם Ideal, כמו שראינו בחקר הנתונים.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">svm&#160;=&#160;SVC(C=100,&#160;gamma=0.1).fit(X_train_s,&#160;y_train)<br>ConfusionMatrixDisplay.from_estimator(<br>&#160;&#160;&#160;&#160;svm,&#160;X_test_s,&#160;y_test,&#160;labels=["Fair",&#160;"Good",&#160;"Very&#160;Good",&#160;"Premium",&#160;"Ideal"])<br>plt.xticks(rotation=45)<br>plt.grid(False)<br>plt.show()</p></div></div></div>
+<aside>precision של Ideal: 271 חלקי 339. recall של Very Good: 91 חלקי 179.</aside>
+</section>
+<section id="l4change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧הורידו את depth ואת table מ־X והריצו הכול שוב. מה קרה, ולמה?⁩</p><ul class="list"><li>⁧שורה אחת משתנה⁩</li><li>⁧מריצים עד הסוף⁩</li><li>⁧קשר לגרף של table⁩</li></ul></div>
+<aside>התשובה: SVM צונח מ־0.728 ל־0.564 ו־KNN ל־0.43. אלה הפרופורציות, וזה מה שהחיתוך קובע.</aside>
+</section>
+<section id="l4exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧validation נתן 0.739 ו־test נתן 0.728. למה test נמוך יותר?⁩</p><div class="fragment"><p class="ansdark">⁧בחרנו את C ו־gamma כי הם הכי טובים על validation, ולכן הציון שם אופטימי מעט. test הוא הציון הכן.⁩</p></div>
+</section>
+<section id="l5open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">10.5</p><h1 class="oname">⁧סיכום ורפלקציה⁩</h1><p class="ogoal">⁧מסקנות על הנתונים ועל האלגוריתמים, עם מספרים⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 10.5. מסקנות על הנתונים ועל האלגוריתמים, עם מספרים</aside>
+</section>
+<section id="l5parts" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שלושה חלקים, 5 נקודות⁩</h2><div class="cards g3"><div class="card"><h3>⁧על הנתונים⁩</h3><p class="cb">⁧מה גיליתם, מה קשור לתווית⁩</p></div><div class="card"><h3>⁧על האלגוריתמים⁩</h3><p class="cb">⁧מי טוב יותר, בכמה, מול קו בסיס⁩</p></div><div class="card"><h3>⁧רפלקציה⁩</h3><p class="cb">⁧מה למדתם, מה הייתם עושים אחרת⁩</p></div></div><p class="body center dim">⁧דוגמה: SVM 0.728 מול KNN 0.619 על test, כמעט פי שניים מקו הבסיס 0.386.⁩</p>
+<aside>רפלקציה כנה שווה יותר מרפלקציה יפה. משפט כמו החלוקה לשלושה בלבלה אותי בהתחלה הוא בסדר גמור.</aside>
+</section>
+<section id="l5oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧איזה אלגוריתם עדיף אצלך, ובכמה? האם ההבדל משמעותי?⁩</p><ul class="list"><li>⁧מספר מכל מודל⁩</li><li>⁧השוואה לקו בסיס⁩</li><li>⁧האם ההבדל גדול⁩</li></ul></div>
+<aside>בבלוק 8 ראינו שהבדל קטן מסטיית התקן לא מספיק כדי להכריז על מנצח.</aside>
+</section>
+<section id="l5exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧כתבו משפט מסקנה אחד על האלגוריתמים, מתוך: KNN 0.619, SVM 0.728, קו בסיס 0.386.⁩</p><div class="fragment"><p class="ansdark">⁧למשל: SVM עדיף בבירור, 0.728 מול 0.619, ושניהם מעל קו הבסיס, 0.386.⁩</p></div>
+</section>
+<section id="l6open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">10.6</p><h1 class="oname">⁧הכנה לבחינה בעל פה⁩</h1><p class="ogoal">⁧הסבר תאים, שאלות על החומר, ושינוי במקום⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 10.6. הסבר תאים, שאלות על החומר, ושינוי במקום</aside>
+</section>
+<section id="l6exam" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מבנה הבחינה⁩</h2><div class="steps"><div class="step sa"><p class="sn">1</p><h3>⁧הצגה⁩</h3><p class="sd">⁧2 דקות: מטרה ותוצאות⁩</p></div><div class="step sb"><p class="sn">2</p><h3>⁧תאים ושאלות⁩</h3><p class="sd">⁧3 או 4 תאים, 3 או 4 שאלות⁩</p></div><div class="step sa"><p class="sn">3</p><h3>⁧שינוי במקום⁩</h3><p class="sd">⁧5 דקות, בלי עזרה⁩</p></div></div><p class="body center dim">⁧כ־20 דקות לתלמיד, מול המחברת הפתוחה.⁩</p>
+<aside>בחינה מדומה בזוגות: אחד בוחן מתוך דף השינויים, השני נבחן. מתחלפים.</aside>
+</section>
+<section id="l6changes" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינויים נפוצים⁩</h2><div class="cards g3"><div class="card"><h3>⁧קל⁩</h3><p class="cb">⁧טווח K, יחס חלוקה, precision ביד⁩</p></div><div class="card"><h3>⁧בינוני⁩</h3><p class="cb">⁧סקיילר אחר, להוריד מאפיין, weights⁩</p></div><div class="card"><h3>⁧קשה⁩</h3><p class="cb">⁧one-hot, מאפיין חדש, אלגוריתם שלישי⁩</p></div></div><p class="body center dim">⁧כל השינויים, עם התוצאות, בדף שינויים במקום ושאלות לבחינה.⁩</p>
+<aside>מחוון לשינוי במקום: רץ ונכון 5, בזמן 2, הסבר 3.</aside>
+</section>
+<section id="l6oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שאלה לדוגמה⁩</h2><div class="oralbox"><p class="big">⁧הראה לי איפה החלוקה לשלושה. איפה השתמשת ב־validation, ואיפה ב־test?⁩</p><ul class="list"><li>⁧שתי החלוקות⁩</li><li>⁧כוונון רק על validation⁩</li><li>⁧test בתא אחד בסוף⁩</li></ul></div>
+<aside>זו השאלה שהכי מבדילה בין פרויקט שנבנה נכון לבין העתקה.</aside>
+</section>
+<section id="l6exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧הבוחן מבקש: החליפו את StandardScaler ב־MinMaxScaler. מה תעשו, ומה צפוי לקרות?⁩</p><div class="fragment"><p class="ansdark">⁧משנים שורה אחת ומריצים מחדש. KNN עלול להשתנות כי המרחקים משתנים; כאן הוא ירד ל־0.574, ו־SVM כמעט לא השתנה.⁩</p></div>
+</section>
+<section id="summary" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כל הפקודות של הבלוק⁩</h2><div class="grid2"><div class="grow2 gr2"><p class="gc">⁧שער⁩</p><p class="gc gcode" dir="ltr" lang="en">לוגו, שם, תאריך, מטרה, תיאור, קישור</p></div><div class="grow2 gr1"><p class="gc">⁧חקר⁩</p><p class="gc gcode" dir="ltr" lang="en">info, describe, isnull, 3 גרפים ומסקנות</p></div><div class="grow2 gr2"><p class="gc">⁧ניקוי⁩</p><p class="gc gcode" dir="ltr" lang="en">data[(data[cols] &gt; 0).all(axis=1)]</p></div><div class="grow2 gr1"><p class="gc">⁧קידוד⁩</p><p class="gc gcode" dir="ltr" lang="en">map עם סדר, או get_dummies</p></div><div class="grow2 gr2"><p class="gc">⁧חלוקה⁩</p><p class="gc gcode" dir="ltr" lang="en">train_test_split פעמיים: 0.2 ואז 0.25</p></div><div class="grow2 gr1"><p class="gc">⁧נרמול⁩</p><p class="gc gcode" dir="ltr" lang="en">StandardScaler().fit(X_train)</p></div><div class="grow2 gr2"><p class="gc">⁧כוונון⁩</p><p class="gc gcode" dir="ltr" lang="en">לולאה על validation או GridSearchCV</p></div><div class="grow2 gr1"><p class="gc">⁧סוף⁩</p><p class="gc gcode" dir="ltr" lang="en">score על test פעם אחת, מטריצה, report</p></div><div class="grow2 gr2"><p class="gc">⁧סיכום⁩</p><p class="gc gcode" dir="ltr" lang="en">נתונים, אלגוריתמים, רפלקציה</p></div></div>
+<aside>שקף לתלות בכיתה או להדפיס. בבוחן של הבלוק אפשר לשאול על כל שורה.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

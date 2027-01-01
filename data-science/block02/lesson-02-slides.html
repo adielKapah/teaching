@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בלוק 2: נתונים טבלאיים ו־pandas</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>/* Infographic theme – Intro to Data Science & ML. Copy this file as is for every deck in the unit. */
+:root {
+  --bg: #1D1464;
+  --bg2: #2A2180;
+  --teal: #00FFC5;
+  --pink: #EC008C;
+  --ink: #F4F2FF;
+  --soft: #CFCBF5;
+  --dim: #A9A3E6;
+  --dark: #120C45;
+}
+section {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Rubik', Arial, sans-serif;
+  padding: 112px 128px 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+  counter-increment: page;
+}
+section::after {
+  content: counter(page);
+  position: absolute;
+  left: 64px;
+  bottom: 40px;
+  font-size: 24px;
+  color: var(--dim);
+}
+/* corner marks */
+.d1 { position: absolute; right: 0; top: 0; width: 120px; height: 28px; background: var(--pink); }
+.d2 { position: absolute; left: 0; bottom: 0; width: 28px; height: 120px; background: var(--teal); }
+.tag { position: absolute; left: 128px; top: 40px; font-size: 24px; background: var(--pink); color: #FFF7FB; padding: 6px 20px; border-radius: 8px; font-weight: 500; }
+
+h2.t { font-size: 64px; color: var(--teal); text-align: center; font-weight: 700; line-height: 1.15; }
+p.body { font-size: 34px; line-height: 1.5; color: var(--soft); }
+p.big { font-size: 40px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+p.dim { color: var(--dim); }
+p.center { text-align: center; }
+p.lbl { font-size: 24px; color: var(--pink); font-weight: 700; }
+ul.list { font-size: 36px; line-height: 1.55; color: var(--soft); padding-right: 40px; }
+ul.list li { margin-bottom: 12px; }
+
+p.code, p.out {
+  font-family: 'Overpass Mono', 'Courier New', monospace;
+  font-size: 28px;
+  line-height: 1.5;
+  text-align: left;
+  border-radius: 14px;
+  padding: 24px 32px;
+}
+p.code { background: var(--bg2); color: var(--teal); }
+p.out { background: var(--dark); color: #FFFFFF; border: 2px solid var(--pink); }
+
+.cols { display: flex; gap: 64px; align-items: flex-start; flex: 1; }
+.cols .txt { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.cols .cc { flex: 1.25; display: flex; flex-direction: column; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+
+.cards { display: grid; gap: 28px; }
+.cards.g1 { grid-template-columns: 1fr; }
+.cards.g2 { grid-template-columns: 1fr 1fr; }
+.cards.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg2); border-radius: 20px; padding: 32px 36px; border-top: 8px solid var(--teal); }
+.card h3 { font-size: 40px; color: var(--teal); font-weight: 700; margin-bottom: 10px; }
+.card .cb { font-size: 32px; line-height: 1.45; color: var(--soft); }
+
+.steps { display: flex; gap: 24px; align-items: stretch; }
+.step { flex: 1; border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+.step.sa { background: var(--teal); color: var(--dark); }
+.step.sb { background: var(--pink); color: #FFF7FB; }
+.step .sn { font-size: 56px; font-weight: 700; line-height: 1; }
+.step h3 { font-size: 40px; font-weight: 700; }
+.step .sd { font-size: 28px; line-height: 1.4; }
+
+/* lesson opener */
+section.open { background: var(--bg2); justify-content: center; }
+.ob { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.onum { font-size: 180px; font-weight: 700; color: var(--teal); line-height: 1; }
+.oname { font-size: 88px; font-weight: 700; color: var(--ink); text-align: center; }
+.ogoal { font-size: 36px; color: var(--soft); text-align: center; }
+.opill { font-size: 28px; background: var(--pink); color: #FFF7FB; padding: 10px 32px; border-radius: 40px; }
+
+/* cover */
+section.cover { justify-content: center; }
+.cov { display: flex; flex-direction: column; gap: 32px; align-items: center; }
+.eyebrow { font-size: 32px; color: var(--pink); font-weight: 700; }
+.ct { font-size: 112px; color: var(--teal); font-weight: 700; text-align: center; line-height: 1.1; }
+.csub { font-size: 36px; color: var(--soft); text-align: center; }
+.cpills { display: flex; gap: 24px; }
+.pill { font-size: 30px; padding: 12px 36px; border-radius: 40px; font-weight: 500; }
+.pill.pa { background: var(--teal); color: var(--dark); }
+.pill.pb { background: var(--pink); color: #FFF7FB; }
+
+/* exit ticket */
+section.exit { background: var(--teal); color: var(--dark); }
+section.exit h2.t { color: var(--dark); }
+section.exit::after { color: var(--dark); }
+p.dark { color: var(--dark); }
+section.exit .lbl.dk { color: var(--dark); }
+p.ansdark { font-size: 36px; font-weight: 700; background: var(--dark); color: var(--teal); padding: 20px 32px; border-radius: 14px; }
+p.ans { font-size: 34px; font-weight: 700; background: var(--pink); color: #FFF7FB; padding: 18px 32px; border-radius: 14px; }
+
+.oralbox { background: var(--bg2); border-radius: 24px; padding: 40px 48px; border-right: 10px solid var(--pink); display: flex; flex-direction: column; gap: 24px; }
+
+/* grid tables */
+.grid3, .grid2 { display: flex; flex-direction: column; }
+.grow, .grow2 { display: grid; gap: 0; align-items: center; }
+.grow { grid-template-columns: 0.6fr 1.3fr 1fr; }
+.grow2 { grid-template-columns: 1fr 1.2fr; }
+.gh { background: var(--pink); }
+.gh .gc { color: #FFF7FB; font-weight: 700; }
+.gr1 { background: var(--bg2); }
+.gr2 { background: var(--bg); }
+.gc { font-size: 28px; padding: 12px 24px; color: var(--soft); }
+.gc.gcode { font-family: 'Overpass Mono', 'Courier New', monospace; color: var(--teal); text-align: left; font-size: 26px; }
+
+/* graph */
+.gimg { width: 820px; height: 474px; object-fit: contain; border-radius: 12px; }
+p.concl { font-size: 30px; line-height: 1.45; background: var(--pink); color: #FFF7FB; padding: 18px 28px; border-radius: 14px; }
+
+/* routes */
+.routes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.rcard { background: var(--bg2); border-radius: 20px; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; }
+.rcard.ra { border-top: 10px solid var(--teal); }
+.rcard.rb { border-top: 10px solid var(--pink); }
+.rcard > a { font-size: 40px; font-weight: 700; color: var(--teal); }
+.rsub { font-size: 24px; color: var(--dim); }
+ul.rl { font-size: 26px; line-height: 1.5; color: var(--soft); padding-right: 32px; }
+ul.rl a { color: var(--ink); }
+
+/* fragments */
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.3s; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block02/index.html">בלוק 2</a></nav>
+<h1>בלוק 2: נתונים טבלאיים ו־pandas</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="cover" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="cov"><p class="eyebrow">⁧מבוא למדעי הנתונים ולמידת מכונה⁩</p><h1 class="ct">⁧בלוק 2: נתונים טבלאיים ו־pandas⁩</h1><p class="csub">⁧לקרוא טבלה, לבחור ממנה, לסנן, לנקות ולחקור אותה⁩</p><div class="cpills"><p class="pill pa">⁧4 שיעורים⁩</p><p class="pill pb">⁧שיעורים 2.1 עד 2.4⁩</p><p class="pill pa">⁧טיטניק ויהלומים⁩</p></div></div>
+<aside>שער הבלוק. בבלוק הזה התלמידים עוברים מרשימות ומערכים לטבלאות. זה הבסיס לכל חקר נתונים בפרויקט.</aside>
+</section>
+<section id="l1open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">2.1</p><h1 class="oname">⁧Series ו־DataFrame⁩</h1><p class="ogoal">⁧לבחור עמודה, שורות ותא, ולהבחין בין loc ל־iloc⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 2.1. לבחור עמודה, שורות ותא, ולהבחין בין loc ל־iloc</aside>
+</section>
+<section id="l1two" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שני מבנים בספרייה pandas⁩</h2><div class="cards g2"><div class="card"><h3>⁧Series⁩</h3><p class="cb">⁧עמודה אחת: ערכים, ולכל ערך תווית⁩</p></div><div class="card"><h3>⁧DataFrame⁩</h3><p class="cb">⁧טבלה: כמה עמודות עם אותן תוויות שורה⁩</p></div></div><p class="body center dim">⁧כל עמודה בטבלה היא בעצמה Series.⁩</p>
+<aside>להראות על הלוח: Series היא עמודה בודדת עם אינדקס, DataFrame היא כמה כאלה צמודות.</aside>
+</section>
+<section id="l1series" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧Series: ערכים עם תוויות⁩</h2><div class="cols"><div class="txt"><p class="body">⁧כל ערך מקבל תווית, ואפשר לגשת אליו לפי התווית.⁩</p><p class="body">⁧פעולות כמו mean עובדות על כל העמודה.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">grades&#160;=&#160;pd.Series([85,&#160;92,&#160;78,&#160;64],<br>&#160;&#160;&#160;&#160;index=["Dan",&#160;"Maya",&#160;"Omer",&#160;"Lia"])<br>print(grades["Maya"])<br>print(grades.mean())</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">92<br>79.75</p></div></div></div>
+<aside>בלי index התוויות הן 0, 1, 2 וכן הלאה.</aside>
+</section>
+<section id="l1df" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧DataFrame ממילון⁩</h2><div class="cols"><div class="txt"><p class="body">⁧המפתח הוא שם העמודה, והערך הוא רשימת הערכים שלה.⁩</p><p class="body">⁧הערך shape הוא שורות ועמודות.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">students&#160;=&#160;pd.DataFrame({<br>&#160;&#160;&#160;&#160;"name":&#160;["Dan",&#160;"Maya",&#160;"Omer",&#160;"Lia",&#160;"Noa"],<br>&#160;&#160;&#160;&#160;"grade":&#160;[85,&#160;92,&#160;78,&#160;64,&#160;99],<br>&#160;&#160;&#160;&#160;"age":&#160;[16,&#160;17,&#160;16,&#160;15,&#160;17]})<br>print(students.shape)<br>print(students.columns.tolist())</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">(5,&#160;3)<br>['name',&#160;'grade',&#160;'age']</p></div></div></div>
+<aside>בשקפים הבאים נשתמש בטבלה students הזו.</aside>
+</section>
+<section id="l1cols" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧עמודה אחת או כמה עמודות⁩</h2><div class="cols"><div class="txt"><p class="body">⁧סוגריים אחד עם שם מחזיר Series.⁩</p><p class="body">⁧סוגריים כפולים עם רשימת שמות מחזירים DataFrame.⁩</p><p class="body dim">⁧טעות נפוצה: לכתוב שני שמות בסוגריים אחד.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">print(type(students["grade"]).__name__)<br>print(students[["name",&#160;"age"]].shape)</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">Series<br>(5,&#160;2)</p></div></div></div>
+<aside>students['name','age'] נכשל עם KeyError, כי pandas מחפשת עמודה אחת ששמה הזוג.</aside>
+</section>
+<section id="l1locsl" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧loc מול iloc⁩</h2><div class="cards g2"><div class="card"><h3>⁧loc⁩</h3><p class="cb">⁧בוחר לפי שם השורה ושם העמודה. הקצה כלול.⁩</p></div><div class="card"><h3>⁧iloc⁩</h3><p class="cb">⁧בוחר לפי מיקום, מאפס. הקצה לא כלול, כמו ברשימה.⁩</p></div></div><p class="body center dim">⁧שורה קודם, אחר כך עמודה, עם פסיק ביניהן.⁩</p>
+<aside>זה המקום שבו רוב התלמידים טועים כל השנה. לחזור על זה בכל הזדמנות.</aside>
+</section>
+<section id="l1loc" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧אותה בקשה, שתי תוצאות⁩</h2><div class="cols"><div class="txt"><p class="body">⁧ב־loc הטווח 1 עד 3 כולל את 3, ולכן 3 שורות.⁩</p><p class="body">⁧ב־iloc אותו טווח נעצר לפני 3, ולכן 2 שורות.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">print(students.loc[1:3,&#160;"name"].tolist())<br>print(students.iloc[1:3,&#160;0].tolist())</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">['Maya',&#160;'Omer',&#160;'Lia']<br>['Maya',&#160;'Omer']</p></div></div></div>
+<aside>השאלה 'כמה שורות מחזיר df.loc[0:5]' תופיע בבוחן.</aside>
+</section>
+<section id="l1wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: איך כותבים את השורה השנייה עם loc?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">[16,&#160;17,&#160;16]<br>Noa</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">print(students.loc[0:2,&#160;"age"].tolist())<br>print(students.iloc[-1,&#160;0])</p></div></div></div>
+<aside>תשובה: [16, 17, 16] ואז Noa. עם loc: students.loc[4, 'name'].</aside>
+</section>
+<section id="l1oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧הסבירו לחבר בלי לקרוא מהדף: למה loc עם 1:3 מחזיר שלוש שורות ו־iloc רק שתיים?⁩</p><ul class="list"><li>⁧לנסח במילים שלכם, בלי המילה 'פשוט'⁩</li><li>⁧להראות דוגמה על הטבלה students⁩</li><li>⁧החבר שואל שאלה אחת ואתם עונים⁩</li></ul></div>
+<aside>כך נשמעת שאלה בבחינה בעל פה על הפרויקט: למה בחרת בפקודה הזו?</aside>
+</section>
+<section id="l1exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧כמה שורות מחזיר df.loc[0:5], וכמה df.iloc[0:5]?⁩</p><div class="fragment"><p class="ansdark">⁧שש שורות עם loc, כי הקצה כלול. חמש שורות עם iloc.⁩</p></div>
+</section>
+<section id="l2open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">2.2</p><h1 class="oname">⁧עמודה מחושבת, מחיקה וסינון⁩</h1><p class="ogoal">⁧להוסיף עמודה, למחוק עמודות ולסנן שורות לפי תנאי⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 2.2. להוסיף עמודה, למחוק עמודות ולסנן שורות לפי תנאי</aside>
+</section>
+<section id="l2calc" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧עמודה מחושבת⁩</h2><div class="cols"><div class="txt"><p class="body">⁧פעולה על עמודה רצה על כל השורות בבת אחת, בלי לולאה.⁩</p><p class="body">⁧את התוצאה שומרים בשם עמודה חדש.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">df["FamilySize"]&#160;=&#160;df["SibSp"]&#160;+&#160;df["Parch"]&#160;+&#160;1<br>print(df["FamilySize"].head(3).tolist())<br>print(df.shape)</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">[2,&#160;2,&#160;1]<br>(891,&#160;13)</p></div></div></div>
+<aside>SibSp הם אחים ובני זוג, Parch הם הורים וילדים, ועוד 1 הוא הנוסע עצמו.</aside>
+</section>
+<section id="l2drop" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מחיקת עמודות⁩</h2><div class="cols"><div class="txt"><p class="body">⁧הפעולה drop מחזירה טבלה חדשה.⁩</p><p class="body">⁧כדי לשמור את השינוי מציבים בחזרה למשתנה.⁩</p><p class="body dim">⁧בלי השמה, df נשארת בדיוק כמו שהייתה.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">small&#160;=&#160;df.drop(columns=["Cabin",&#160;"Ticket"])<br>print(df.shape,&#160;small.shape)</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">(891,&#160;13)&#160;(891,&#160;11)</p></div></div></div>
+<aside>זה באג שקט: אין שגיאה, פשוט שום דבר לא קורה.</aside>
+</section>
+<section id="l2filter" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧סינון לפי תנאי⁩</h2><div class="cols"><div class="txt"><p class="body">⁧תנאי על עמודה נותן עמודה של True ו־False.⁩</p><p class="body">⁧בתוך סוגריים נשארות רק השורות שבהן True.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">kids&#160;=&#160;df[df["Age"]&#160;&lt;&#160;10]<br>print(len(kids))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">62</p></div></div></div>
+<aside>62 נוסעים מתחת לגיל 10. מי שגילו חסר לא נכנס, כי השוואה עם ערך חסר נותנת False.</aside>
+</section>
+<section id="l2and" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שני תנאים⁩</h2><div class="cols"><div class="txt"><p class="body">⁧מחברים עם האופרטור &amp; או עם האופרטור |.⁩</p><p class="body">⁧שמים סוגריים סביב כל תנאי.⁩</p><p class="body dim">⁧המילים and ו־or של פייתון לא עובדות על עמודה שלמה.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">rich_women&#160;=&#160;df[(df["Sex"]&#160;==&#160;"female")<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&amp;&#160;(df["Pclass"]&#160;==&#160;1)]<br>print(len(rich_women))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">94</p></div></div></div>
+<aside>עם and מתקבלת השגיאה ValueError: The truth value of a Series is ambiguous.</aside>
+</section>
+<section id="l2rate" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧ממוצע של אפס ואחד הוא אחוז⁩</h2><div class="cols"><div class="txt"><p class="body">⁧בעמודה Survived יש 1 למי ששרד ו־0 למי שלא.⁩</p><p class="body">⁧לכן הממוצע הוא שיעור השורדים.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">kids_rate&#160;=&#160;df[df["Age"]&#160;&lt;&#160;10]["Survived"].mean()<br>adult_rate&#160;=&#160;df[df["Age"]&#160;&gt;=&#160;18]["Survived"].mean()<br>print(round(kids_rate,&#160;3),&#160;round(adult_rate,&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">0.613&#160;0.381</p></div></div></div>
+<aside>61% מהילדים שרדו לעומת 38% מהמבוגרים. 'נשים וילדים קודם' רואים בנתונים.</aside>
+</section>
+<section id="l2wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: איך מתקנים?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">True</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">t&#160;=&#160;df.copy()<br>t.drop(columns=["Name"])<br>print("Name"&#160;in&#160;t.columns)</p></div></div></div>
+<aside>תשובה: True. drop בלי השמה לא משנה את t. התיקון: t = t.drop(columns=['Name']).</aside>
+</section>
+<section id="l2change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧שנו את ההגדרה של ילד מגיל 10 לגיל 14. האם הפער בשרידה בין ילדים למבוגרים גדל או קטן?⁩</p><ul class="list"><li>⁧משנים מספר אחד בלבד⁩</li><li>⁧מריצים ומשווים את שני השיעורים⁩</li><li>⁧מסבירים את התוצאה במשפט⁩</li></ul></div>
+<aside>תשובה: עם גיל 14 השיעור יורד ל־0.592, והפער קטן. ילדים בני 10 עד 13 שרדו פחות.</aside>
+</section>
+<section id="l2exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧למה הסינון עם and נכשל, ואיך כותבים אותו נכון?⁩</p><div class="fragment"><p class="ansdark">⁧and עובד על ערך אחד. כותבים את האופרטור &amp; וסוגריים סביב כל תנאי.⁩</p></div>
+</section>
+<section id="l3open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">2.3</p><h1 class="oname">⁧ערכים חסרים⁩</h1><p class="ogoal">⁧למצוא חסרים ולבחור לכל עמודה: למחוק או להשלים⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 2.3. למצוא חסרים ולבחור לכל עמודה: למחוק או להשלים</aside>
+</section>
+<section id="l3find" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧איפה חסר?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧הפעולה isnull מסמנת True בכל תא חסר.⁩</p><p class="body">⁧הפעולה sum סופרת את ה־True בכל עמודה.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">m&#160;=&#160;df.isnull().sum()<br>print(m[m&#160;&gt;&#160;0])</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">Age&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;177<br>Cabin&#160;&#160;&#160;&#160;&#160;&#160;&#160;687<br>Embarked&#160;&#160;&#160;&#160;&#160;&#160;2<br>dtype:&#160;int64</p></div></div></div>
+<aside>ל־Cabin חסרים 687 מתוך 891, ל־Age 177, ול־Embarked רק 2.</aside>
+</section>
+<section id="l3ways" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שלוש דרכים לטפל⁩</h2><div class="steps"><div class="step sa"><p class="sn">1</p><h3>⁧מחיקת עמודה⁩</h3><p class="sd">⁧כשחסר כמעט הכול, כמו Cabin⁩</p></div><div class="step sb"><p class="sn">2</p><h3>⁧מחיקת שורות⁩</h3><p class="sd">⁧כשחסרות מעט שורות, כמו Embarked⁩</p></div><div class="step sa"><p class="sn">3</p><h3>⁧השלמה⁩</h3><p class="sd">⁧חציון למספרים, השכיח לקטגוריה⁩</p></div></div><p class="body center dim">⁧ההחלטה תלויה בעמודה, ובפרויקט צריך להסביר אותה.⁩</p>
+<aside>שאלה קבועה בבחינה בעל פה: למה מחקת את העמודה הזו ולמה השלמת את האחרת?</aside>
+</section>
+<section id="l3drop" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מחיקה⁩</h2><div class="cols"><div class="txt"><p class="body">⁧הפעולה dropna מוחקת כל שורה עם ערך חסר.⁩</p><p class="body">⁧אם לא מוחקים קודם את Cabin, נשארות מעט מאוד שורות.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">print(df.dropna().shape)<br>t&#160;=&#160;df.drop(columns=["Cabin"]).dropna()<br>print(t.shape)</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">(183,&#160;12)<br>(712,&#160;11)</p></div></div></div>
+<aside>מ־891 נשארות 183 שורות בלבד. אחרי מחיקת Cabin נשארות 712.</aside>
+</section>
+<section id="l3fill" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧השלמה ומציבים בחזרה⁩</h2><div class="cols"><div class="txt"><p class="body">⁧הפעולה fillna מחזירה עמודה חדשה.⁩</p><p class="body">⁧חייבים להציב אותה בחזרה לטבלה.⁩</p><p class="body dim">⁧הצורה inplace=True על עמודה לא עובדת בגרסה החדשה של pandas.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">med&#160;=&#160;df["Age"].median()<br>df["Age"]&#160;=&#160;df["Age"].fillna(med)<br>print(med,&#160;df["Age"].isnull().sum())</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">28.0&#160;0</p></div></div></div>
+<aside>בגרסה 3 של pandas הקוד הישן עם inplace על עמודה לא משנה את הטבלה בלי שום הודעה.</aside>
+</section>
+<section id="l3median" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧חציון או ממוצע?⁩</h2><div class="cards g2"><div class="card"><h3>⁧Fare: ממוצע 32.2⁩</h3><p class="cb">⁧כמה כרטיסים יקרים מאוד מושכים את הממוצע למעלה⁩</p></div><div class="card"><h3>⁧Fare: חציון 14.45⁩</h3><p class="cb">⁧הערך האמצעי, לא מושפע מקצוות⁩</p></div></div><p class="body center dim">⁧כשיש ערכים קיצוניים, משלימים בחציון.⁩</p>
+<aside>להראות את שני המספרים ולשאול: איזה מהם מתאר נוסע טיפוסי?</aside>
+</section>
+<section id="l3wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: מה עושה thresh?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">1<br>2</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">tiny&#160;=&#160;pd.DataFrame({"a":&#160;[1,&#160;None,&#160;3],<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"b":&#160;[None,&#160;None,&#160;6]})<br>print(len(tiny.dropna()))<br>print(len(tiny.dropna(thresh=1)))</p></div></div></div>
+<aside>תשובה: 1 ואז 2. thresh=1 משאיר שורות עם לפחות ערך מלא אחד, ולכן נמחקת רק השורה הריקה כולה.</aside>
+</section>
+<section id="l3oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧הסבירו: למה את Cabin מוחקים ואת Age משלימים? ולמה בחציון?⁩</p><ul class="list"><li>⁧משפט אחד על כל עמודה⁩</li><li>⁧להשתמש במספרים: 687 ו־177 מתוך 891⁩</li><li>⁧להזכיר ערכים קיצוניים⁩</li></ul></div>
+<aside>אותה שאלה תופיע בבחינה על הפרויקט, על הנתונים של התלמיד.</aside>
+</section>
+<section id="l3exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧מה הבעיה בשורה df['Age'].fillna(28)?⁩</p><div class="fragment"><p class="ansdark">⁧התוצאה לא נשמרת. צריך df['Age'] = df['Age'].fillna(28).⁩</p></div>
+</section>
+<section id="l4open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">2.4</p><h1 class="oname">⁧חקירת טבלה: יהלומים⁩</h1><p class="ogoal">⁧לספור, לקבץ, למיין ולהבין תוצאה מפתיעה⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 2.4. לספור, לקבץ, למיין ולהבין תוצאה מפתיעה</aside>
+</section>
+<section id="l4count" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧ספירה⁩</h2><div class="cols"><div class="txt"><p class="body">⁧הפעולה nunique אומרת כמה ערכים שונים יש.⁩</p><p class="body">⁧הפעולה value_counts סופרת כל ערך, מהשכיח לנדיר.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">print(df.shape)<br>print(df["color"].nunique())<br>print(df["cut"].value_counts())</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">(53940,&#160;10)<br>7<br>cut<br>Ideal&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;21551<br>Premium&#160;&#160;&#160;&#160;&#160;&#160;13791<br>Very&#160;Good&#160;&#160;&#160;&#160;12082<br>Good&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;4906<br>Fair&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;1610<br>Name:&#160;count,&#160;dtype:&#160;int64</p></div></div></div>
+<aside>כמעט 54 אלף יהלומים. Ideal הוא הליטוש הטוב ביותר וגם השכיח ביותר.</aside>
+</section>
+<section id="l4group" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧חישוב לכל קבוצה⁩</h2><div class="cols"><div class="txt"><p class="body">⁧הפעולה groupby מחלקת לקבוצות לפי עמודה.⁩</p><p class="body">⁧אחריה בוחרים עמודה ופעולה, למשל ממוצע.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">g&#160;=&#160;df.groupby("cut")["price"].mean()<br>print(g.round(0).sort_values())</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">cut<br>Ideal&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;3458.0<br>Good&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;3929.0<br>Very&#160;Good&#160;&#160;&#160;&#160;3982.0<br>Fair&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;4359.0<br>Premium&#160;&#160;&#160;&#160;&#160;&#160;4584.0<br>Name:&#160;price,&#160;dtype:&#160;float64</p></div></div></div>
+<aside>רגע של עצירה: Ideal, הליטוש הטוב ביותר, הכי זול בממוצע. לשאול את הכיתה למה.</aside>
+</section>
+<section id="l4sort" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מיון⁩</h2><div class="cols"><div class="txt"><p class="body">⁧הפעולה sort_values ממיינת לפי עמודה.⁩</p><p class="body">⁧עם ascending=False מקבלים מהגדול לקטן.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">top&#160;=&#160;df.sort_values("price",&#160;ascending=False)<br>print(top[["carat",&#160;"cut",&#160;"price"]].head(3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">&#160;&#160;&#160;&#160;&#160;&#160;&#160;carat&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;cut&#160;&#160;price<br>27749&#160;&#160;&#160;2.29&#160;&#160;&#160;&#160;Premium&#160;&#160;18823<br>27748&#160;&#160;&#160;2.00&#160;&#160;Very&#160;Good&#160;&#160;18818<br>27747&#160;&#160;&#160;1.51&#160;&#160;&#160;&#160;&#160;&#160;Ideal&#160;&#160;18806</p></div></div></div>
+<aside>היהלום היקר ביותר: 2.29 קראט, 18,823 דולר.</aside>
+</section>
+<section id="l4paradox" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧פותרים את התעלומה⁩</h2><div class="cols"><div class="txt"><p class="body">⁧יהלומי Ideal קלים יותר בממוצע, והמשקל קובע את המחיר.⁩</p><p class="body">⁧משווים רק יהלומים בגודל דומה, ו־Ideal הכי יקר.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">c&#160;=&#160;df.groupby("cut")["carat"].mean()<br>print(c.idxmin(),&#160;round(c.min(),&#160;2))<br>big&#160;=&#160;df[df["carat"]&#160;&gt;=&#160;1]<br>b&#160;=&#160;big.groupby("cut")["price"].mean()<br>print(b.idxmax(),&#160;round(b.max()))<br>print(b.idxmin(),&#160;round(b.min()))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">Ideal&#160;0.7<br>Ideal&#160;8563<br>Fair&#160;6559</p></div></div></div>
+<aside>מסקנה לכל השנה: לפני שמסיקים מממוצע של קבוצה, לבדוק אם יש משתנה אחר שמסביר את ההבדל.</aside>
+</section>
+<section id="l4wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: מה יחזיר s.unique?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">3<br>3</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">s&#160;=&#160;pd.Series(["a",&#160;"b",&#160;"a",&#160;"c",&#160;"a"])<br>print(s.nunique())<br>print(s.value_counts().iloc[0])</p></div></div></div>
+<aside>תשובה: 3 ואז 3. unique מחזיר את הערכים השונים: a, b, c.</aside>
+</section>
+<section id="l4change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧במקום יהלומים של קראט אחד ומעלה, קחו יהלומים בין 0.5 ל־0.7 קראט. האם Ideal עדיין הכי יקר?⁩</p><ul class="list"><li>⁧שני תנאים עם האופרטור &amp;⁩</li><li>⁧סוגריים סביב כל תנאי⁩</li><li>⁧מסקנה במשפט אחד⁩</li></ul></div>
+<aside>תשובה: בטווח 0.5 עד 0.7, Ideal שוב הכי יקר בממוצע. התלמיד צריך לכתוב את הסינון לבד.</aside>
+</section>
+<section id="l4exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧מה עושה df.groupby('color')['price'].mean()?⁩</p><div class="fragment"><p class="ansdark">⁧מחלקת את היהלומים לפי צבע ומחשבת ממוצע מחיר לכל צבע.⁩</p></div>
+</section>
+<section id="summary" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כל הפקודות של הבלוק⁩</h2><div class="grid2"><div class="grow2 gr2"><p class="gc">⁧יצירת עמודה וטבלה⁩</p><p class="gc gcode" dir="ltr" lang="en">pd.Series, pd.DataFrame</p></div><div class="grow2 gr1"><p class="gc">⁧עמודה או כמה עמודות⁩</p><p class="gc gcode" dir="ltr" lang="en">df["a"], df[["a", "b"]]</p></div><div class="grow2 gr2"><p class="gc">⁧בחירה לפי שם, קצה כלול⁩</p><p class="gc gcode" dir="ltr" lang="en">df.loc[1:3, "a":"c"]</p></div><div class="grow2 gr1"><p class="gc">⁧בחירה לפי מיקום, קצה לא כלול⁩</p><p class="gc gcode" dir="ltr" lang="en">df.iloc[1:3, 0:2]</p></div><div class="grow2 gr2"><p class="gc">⁧עמודה מחושבת ומחיקה⁩</p><p class="gc gcode" dir="ltr" lang="en">df["c"] = ..., df = df.drop(columns=[...])</p></div><div class="grow2 gr1"><p class="gc">⁧סינון בשני תנאים⁩</p><p class="gc gcode" dir="ltr" lang="en">df[(cond1) &amp; (cond2)]</p></div><div class="grow2 gr2"><p class="gc">⁧חסרים⁩</p><p class="gc gcode" dir="ltr" lang="en">isnull().sum(), dropna, fillna</p></div><div class="grow2 gr1"><p class="gc">⁧ספירה⁩</p><p class="gc gcode" dir="ltr" lang="en">nunique, value_counts</p></div><div class="grow2 gr2"><p class="gc">⁧קבוצות ומיון⁩</p><p class="gc gcode" dir="ltr" lang="en">groupby(...).mean(), sort_values</p></div></div>
+<aside>שקף לתלות בכיתה או להדפיס. בבוחן של הבלוק אפשר לשאול על כל שורה.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

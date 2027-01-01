@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מדריך למורה – בלוק 4: KNN ו־overfitting</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../../data-science/block04/index.html">בלוק 4</a></nav>
+<p class="dl">⬇ <a href="lesson-04-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="מדריך-למורה-בלוק-4-knn-וoverfitting">מדריך למורה – בלוק 4: KNN
+ו־overfitting</h1>
+<h2 id="מפת-הבלוק">מפת הבלוק</h2>
+<p>פרקים 7 ו־9 בתוכנית (10 שעות): 5 שיעורי הקניה, והשאר תרגול מהחוברת
+ומהמחברות. KNN הוא האלגוריתם היחיד שנלמד לעומק כולל המתמטיקה, ורוב
+התלמידים ישתמשו בו בפרויקט.</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 18%" />
+<col style="width: 21%" />
+<col style="width: 14%" />
+<col style="width: 16%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שיעור</th>
+<th>נושא</th>
+<th>פקודות</th>
+<th>שקפים</th>
+<th>מחברת</th>
+<th>חוברת</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4.1</td>
+<td>מרחק אוקלידי</td>
+<td>math.dist, np.linalg.norm, zip</td>
+<td>2–9</td>
+<td>4.1_euclidean_distance</td>
+<td>פרק 4.1</td>
+</tr>
+<tr class="even">
+<td>4.2</td>
+<td>KNN ביד</td>
+<td>מיון, max(..., key=...count)</td>
+<td>10–17</td>
+<td>4.2_knn_by_hand</td>
+<td>פרק 4.2</td>
+</tr>
+<tr class="odd">
+<td>4.3</td>
+<td>KNN מאפס</td>
+<td>מחלקה עם fit, predict, score; np.argsort</td>
+<td>18–24</td>
+<td>4.3_knn_from_scratch</td>
+<td>פרק 4.3</td>
+</tr>
+<tr class="even">
+<td>4.4</td>
+<td>KNN עם sklearn</td>
+<td>train_test_split, KNeighborsClassifier</td>
+<td>25–32</td>
+<td>4.4_knn_with_sklearn</td>
+<td>פרק 4.4</td>
+</tr>
+<tr class="odd">
+<td>4.5</td>
+<td>איך K משפיע</td>
+<td>make_moons, גרף שגיאה מול K</td>
+<td>33–40</td>
+<td>4.5_choosing_k</td>
+<td>פרק 4.5</td>
+</tr>
+</tbody>
+</table>
+<p>שקף 41: סיכום הפקודות. <strong>הערכה:</strong> בוחן של 45 דקות – KNN
+ביד על 6 נקודות עם K = 1 ו־K = 3 (על דף), וגרף שגיאה מול K עם בחירה
+ונימוק (במחשב). <strong>קשר למחוון:</strong> האלגוריתם הראשון בחלק
+"למידת מכונה" (30 נק'), ושאלות overfitting ו־K בבחינה בעל פה ("שליטה
+בתכנים", 20 נק').</p>
+<p><strong>חומרים:</strong> המצגת "בלוק 4: KNN ו־overfitting", "חוברת
+עבודה – בלוק 4", "בוחן KNN – בלוק 4", מחברות בתיקייה
+data-science/block4. צריך iris.csv ו־penguins.csv בתיקייה data, ואת
+scikit-learn מותקן.</p>
+<h2 id="שיעור-4.1-מרחק-אוקלידי">שיעור 4.1 – מרחק אוקלידי</h2>
+<p><strong>מטרה:</strong> התלמיד מחשב מרחק אוקלידי ביד ובקוד, בכל מספר
+ממדים.</p>
+<p><strong>שקפים:</strong> 2–9.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> "איך תחליטו אם פרח חדש דומה יותר
+לפרח א' או לפרח ב'?"</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 3–6: פיתגורס על הלוח, ואז
+פונקציה, ואז numpy.</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> מחברת 4.1, תרגילים 1–4; חוברת
+פרק 4.1 תרגיל 1 על דף. שקף 7 באמצע.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 9.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> למתקשים – רשת משבצות על דף, לסמן נקודות
+ולספור הפרשים. למתקדמים – תרגיל 5 במחברת (שכני פרח 0).</p>
+<p><strong>דגש למורה:</strong> axis=1 ב־np.linalg.norm(X - x, axis=1)
+מחשב מרחק לכל שורה. זה הבסיס לשיעור 4.3.</p>
+<pre class="csharp"><code>import math
+import numpy as np
+print(round(math.dist((2, 3), (4, 5)), 2)) # 2.83
+print(np.linalg.norm(np.array([1, 2, 3]) - np.array([4, 6, 3]))) # 5.0</code></pre>
+<p><strong>שינוי במקום (פתרון):</strong> בתרגיל 5, השכנים של פרח 100 הם
+5 פרחי virginica.</p>
+<h2 id="שיעור-4.2-knn-ביד">שיעור 4.2 – KNN ביד</h2>
+<p><strong>מטרה:</strong> התלמיד מבצע את ארבעת הצעדים של KNN ביד
+ובפונקציה, ומראה ש־K משנה את התשובה.</p>
+<p><strong>שקפים:</strong> 10–17.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> "אתם חדשים בעיר. איך תדעו לאיזו
+קבוצה להצטרף? שואלים את השכנים."</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 11–14: ארבעת הצעדים,
+הכוכב, המיון, ההצבעה.</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> חוברת פרק 4.2 תרגילים 1–3 על דף,
+ואז מחברת 4.2. שקף 15 באמצע.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 17.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> למתקשים – טבלת המרחקים המודפסת (חוברת, תרגיל
+1). למתקדמים – תרגיל 5 במחברת (K שונים לאותו פרח).</p>
+<p><strong>דגש למורה:</strong> רגע המפתח: הכוכב (3, 1.5) מקבל B עם K = 1
+ו־A עם K = 3. לתת לתלמידים לגלות את זה ביד לפני שמראים בשקף.</p>
+<pre class="csharp"><code>import math
+points = [(1, 1), (2, 1), (1, 3), (4, 4), (5, 4), (4, 5), (3, 2)]
+labels = list(&quot;AAABBBB&quot;)
+
+def knn_predict(points, labels, q, k):
+d = sorted((math.dist(p, q), lab) for p, lab in zip(points, labels))
+k_labels = [lab for _, lab in d[:k]]
+return max(k_labels, key=k_labels.count)
+
+print(knn_predict(points, labels, (3, 1.5), 1), knn_predict(points, labels, (3, 1.5), 3)) # B A</code></pre>
+<p><strong>שינוי במקום (פתרון):</strong> המרחק הממוצע של 3 השכנים של (3,
+1.5) הוא 1.23.</p>
+<pre class="csharp"><code>d = sorted(math.dist(p, (3, 1.5)) for p in points)
+print(round(sum(d[:3]) / 3, 2)) # 1.23</code></pre>
+<h2 id="שיעור-4.3-knn-מאפס">שיעור 4.3 – KNN מאפס</h2>
+<p><strong>מטרה:</strong> התלמיד בונה מחלקה עם fit, predict ו־score,
+ומבין שהדיוק נמדד על נתונים שהמודל לא ראה.</p>
+<p><strong>שקפים:</strong> 18–24.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> "אם אבדוק את המודל על אותם פרחים
+שהוא זוכר, מה הדיוק עם K = 1?"</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 19–21: שלוש הפעולות,
+predict_one, אימון ובדיקה.</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> מחברת 4.3, תרגילים 1–4. שקף 22
+באמצע.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 24.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> תלמידי המסלול המלא (בלי C# מתקדם) – לקבל את
+המחלקה מוכנה ולהסביר כל שורה; תלמידי המסלול המהיר – לכתוב אותה מאפס.
+למתקדמים – תרגיל 5 (השוואה ל־sklearn: 30 מתוך 30).</p>
+<p><strong>דגש למורה:</strong> החלוקה כאן היא עם
+np.random.default_rng(16) ידנית, כדי שהתלמידים יבינו מה train_test_split
+עושה בשיעור הבא. הדיוק עם K = 3 הוא 0.933 – שתי טעויות, שתיהן בין
+versicolor ל־virginica.</p>
+<pre class="csharp"><code>class MyKNN:
+def __init__(self, k=3):
+self.k = k
+def fit(self, X, y):
+self.X, self.y = X, y
+def predict_one(self, x):
+dists = np.linalg.norm(self.X - x, axis=1)
+nearest = np.argsort(dists)[:self.k]
+k_labels = list(self.y[nearest])
+return max(k_labels, key=k_labels.count)
+def predict(self, X):
+return np.array([self.predict_one(x) for x in X])
+def score(self, X, y):
+return (self.predict(X) == y).mean()</code></pre>
+<p><strong>שינוי במקום (פתרון):</strong> פעולה neighbors(x) – הפתרון
+בחוברת, פרק 4.3 תרגיל 4.</p>
+<h2 id="שיעור-4.4-knn-עם-sklearn">שיעור 4.4 – KNN עם sklearn</h2>
+<p><strong>מטרה:</strong> התלמיד משתמש בארבעת הצעדים הקבועים של sklearn
+ומבין את random_state ו־stratify.</p>
+<p><strong>שקפים:</strong> 25–32.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> "כתבנו 15 שורות של מחלקה. כמה
+שורות זה ב־sklearn?"</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 26–29: ארבעת הצעדים,
+חלוקה, אימון, והבעיה של המשקל.</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> מחברת 4.4, תרגילים 1–4. שקף 30
+באמצע.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 32.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> למתקשים – כרטיס עם ארבעת הצעדים על השולחן.
+למתקדמים – תרגיל 5 (הטווחים של המאפיינים).</p>
+<p><strong>דגש למורה:</strong> הירידה בדיוק מ־0.97 ל־0.73 כשמוסיפים משקל
+היא ההכנה לנרמול בבלוק 6. לא לפתור עכשיו – להשאיר כשאלה פתוחה.</p>
+<pre class="csharp"><code>from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+p = pd.read_csv(&quot;data/penguins.csv&quot;).dropna()
+X = p[[&quot;bill_length_mm&quot;, &quot;bill_depth_mm&quot;]]
+y = p[&quot;species&quot;]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+model = KNeighborsClassifier(n_neighbors=5).fit(X_train, y_train)
+print(round(model.score(X_test, y_test), 3)) # 0.97</code></pre>
+<p><strong>שינוי במקום (פתרון):</strong> בלי body_mass_g (שלושה
+מאפיינים) הדיוק חוזר ל־0.97.</p>
+<h2 id="שיעור-4.5-איך-k-משפיע">שיעור 4.5 – איך K משפיע</h2>
+<p><strong>מטרה:</strong> התלמיד מזהה overfitting ו־underfitting מטבלה
+ומגרף, ומסביר את הקשר ל־K.</p>
+<p><strong>שקפים:</strong> 33–40.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> "תלמיד ששינן את כל התשובות של
+מבחן קודם – יצליח במבחן חדש?"</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 34–37: שתי הטעויות,
+הירחים, שלושה ערכי K, הגרף.</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> מחברת 4.5, תרגילים 1–4. שקף 38
+באמצע.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 40.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> למתקשים – לסמן על הגרף המודפס (חוברת, פרק 4.5
+תרגיל 3) את שני האזורים בצבעים. למתקדמים – תרגיל 5 (100 נקודות בלבד,
+עקומה לא יציבה).</p>
+<p><strong>דגש למורה:</strong> בחרנו K לפי ה־test כדי לראות את התופעה,
+ולומר את זה בקול: "בפרויקט זה אסור, ונלמד למה בבלוק 7". הציר ההפוך מבלבל
+– להסביר שמשמאל לימין המודל נעשה מורכב יותר.</p>
+<pre class="csharp"><code>from sklearn.datasets import make_moons
+X, y = make_moons(n_samples=400, noise=0.35, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+for k in [1, 15, 201]:
+m = KNeighborsClassifier(n_neighbors=k).fit(X_train, y_train)
+print(k, round(m.score(X_train, y_train), 3), round(m.score(X_test, y_test), 3))
+# 1 1.0 0.833 / 15 0.868 0.892 / 201 0.768 0.75</code></pre>
+<p><strong>שינוי במקום (פתרון):</strong> עם noise=0.1 השגיאה נמוכה מאוד
+לכל K קטן ובינוני, ו־K = 1 כמעט לא נפגע: כשאין רעש, אין מה "לשנן".</p>
+<h2 id="טעויות-נפוצות">טעויות נפוצות</h2>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 25%" />
+<col style="width: 28%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>טעות</th>
+<th>דוגמה</th>
+<th>מה קורה</th>
+<th>איך מונעים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>שוכחים שורש</td>
+<td>מחזירים את סכום הריבועים</td>
+<td>המיון נשאר נכון, אבל המרחק שגוי</td>
+<td>לבדוק על (0, 0) ו־(3, 4): צריך 5</td>
+</tr>
+<tr class="even">
+<td>K זוגי בשתי מחלקות</td>
+<td>K = 4</td>
+<td>שוויון בהצבעה</td>
+<td>K אי־זוגי</td>
+</tr>
+<tr class="odd">
+<td>בודקים על האימון</td>
+<td>model.score(X_train, y_train)</td>
+<td>דיוק מנופח, עם K = 1 תמיד 1</td>
+<td>תמיד score על הבדיקה</td>
+</tr>
+<tr class="even">
+<td>fit על הבדיקה</td>
+<td>model.fit(X_test, y_test)</td>
+<td>דיוק מושלם ושקרי</td>
+<td>לקרוא את השמות בקול</td>
+</tr>
+<tr class="odd">
+<td>מאפיינים בסקאלות שונות</td>
+<td>גרמים ליד מילימטרים</td>
+<td>מאפיין אחד משתלט</td>
+<td>נרמול (בלוק 6)</td>
+</tr>
+<tr class="even">
+<td>בוחרים K לפי test</td>
+<td>argmin(test_err)</td>
+<td>הערכה אופטימית מדי</td>
+<td>validation (בלוק 7)</td>
+</tr>
+</tbody>
+</table>
+
+</main></body></html>

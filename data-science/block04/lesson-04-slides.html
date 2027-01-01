@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בלוק 4: KNN ו־overfitting</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>/* Infographic theme – Intro to Data Science & ML. Copy this file as is for every deck in the unit. */
+:root {
+  --bg: #1D1464;
+  --bg2: #2A2180;
+  --teal: #00FFC5;
+  --pink: #EC008C;
+  --ink: #F4F2FF;
+  --soft: #CFCBF5;
+  --dim: #A9A3E6;
+  --dark: #120C45;
+}
+section {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Rubik', Arial, sans-serif;
+  padding: 112px 128px 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+  counter-increment: page;
+}
+section::after {
+  content: counter(page);
+  position: absolute;
+  left: 64px;
+  bottom: 40px;
+  font-size: 24px;
+  color: var(--dim);
+}
+/* corner marks */
+.d1 { position: absolute; right: 0; top: 0; width: 120px; height: 28px; background: var(--pink); }
+.d2 { position: absolute; left: 0; bottom: 0; width: 28px; height: 120px; background: var(--teal); }
+.tag { position: absolute; left: 128px; top: 40px; font-size: 24px; background: var(--pink); color: #FFF7FB; padding: 6px 20px; border-radius: 8px; font-weight: 500; }
+
+h2.t { font-size: 64px; color: var(--teal); text-align: center; font-weight: 700; line-height: 1.15; }
+p.body { font-size: 34px; line-height: 1.5; color: var(--soft); }
+p.big { font-size: 40px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+p.dim { color: var(--dim); }
+p.center { text-align: center; }
+p.lbl { font-size: 24px; color: var(--pink); font-weight: 700; }
+ul.list { font-size: 36px; line-height: 1.55; color: var(--soft); padding-right: 40px; }
+ul.list li { margin-bottom: 12px; }
+
+p.code, p.out {
+  font-family: 'Overpass Mono', 'Courier New', monospace;
+  font-size: 28px;
+  line-height: 1.5;
+  text-align: left;
+  border-radius: 14px;
+  padding: 24px 32px;
+}
+p.code { background: var(--bg2); color: var(--teal); }
+p.out { background: var(--dark); color: #FFFFFF; border: 2px solid var(--pink); }
+
+.cols { display: flex; gap: 64px; align-items: flex-start; flex: 1; }
+.cols .txt { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.cols .cc { flex: 1.25; display: flex; flex-direction: column; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+
+.cards { display: grid; gap: 28px; }
+.cards.g1 { grid-template-columns: 1fr; }
+.cards.g2 { grid-template-columns: 1fr 1fr; }
+.cards.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg2); border-radius: 20px; padding: 32px 36px; border-top: 8px solid var(--teal); }
+.card h3 { font-size: 40px; color: var(--teal); font-weight: 700; margin-bottom: 10px; }
+.card .cb { font-size: 32px; line-height: 1.45; color: var(--soft); }
+
+.steps { display: flex; gap: 24px; align-items: stretch; }
+.step { flex: 1; border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+.step.sa { background: var(--teal); color: var(--dark); }
+.step.sb { background: var(--pink); color: #FFF7FB; }
+.step .sn { font-size: 56px; font-weight: 700; line-height: 1; }
+.step h3 { font-size: 40px; font-weight: 700; }
+.step .sd { font-size: 28px; line-height: 1.4; }
+
+/* lesson opener */
+section.open { background: var(--bg2); justify-content: center; }
+.ob { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.onum { font-size: 180px; font-weight: 700; color: var(--teal); line-height: 1; }
+.oname { font-size: 88px; font-weight: 700; color: var(--ink); text-align: center; }
+.ogoal { font-size: 36px; color: var(--soft); text-align: center; }
+.opill { font-size: 28px; background: var(--pink); color: #FFF7FB; padding: 10px 32px; border-radius: 40px; }
+
+/* cover */
+section.cover { justify-content: center; }
+.cov { display: flex; flex-direction: column; gap: 32px; align-items: center; }
+.eyebrow { font-size: 32px; color: var(--pink); font-weight: 700; }
+.ct { font-size: 112px; color: var(--teal); font-weight: 700; text-align: center; line-height: 1.1; }
+.csub { font-size: 36px; color: var(--soft); text-align: center; }
+.cpills { display: flex; gap: 24px; }
+.pill { font-size: 30px; padding: 12px 36px; border-radius: 40px; font-weight: 500; }
+.pill.pa { background: var(--teal); color: var(--dark); }
+.pill.pb { background: var(--pink); color: #FFF7FB; }
+
+/* exit ticket */
+section.exit { background: var(--teal); color: var(--dark); }
+section.exit h2.t { color: var(--dark); }
+section.exit::after { color: var(--dark); }
+p.dark { color: var(--dark); }
+section.exit .lbl.dk { color: var(--dark); }
+p.ansdark { font-size: 36px; font-weight: 700; background: var(--dark); color: var(--teal); padding: 20px 32px; border-radius: 14px; }
+p.ans { font-size: 34px; font-weight: 700; background: var(--pink); color: #FFF7FB; padding: 18px 32px; border-radius: 14px; }
+
+.oralbox { background: var(--bg2); border-radius: 24px; padding: 40px 48px; border-right: 10px solid var(--pink); display: flex; flex-direction: column; gap: 24px; }
+
+/* grid tables */
+.grid3, .grid2 { display: flex; flex-direction: column; }
+.grow, .grow2 { display: grid; gap: 0; align-items: center; }
+.grow { grid-template-columns: 0.6fr 1.3fr 1fr; }
+.grow2 { grid-template-columns: 1fr 1.2fr; }
+.gh { background: var(--pink); }
+.gh .gc { color: #FFF7FB; font-weight: 700; }
+.gr1 { background: var(--bg2); }
+.gr2 { background: var(--bg); }
+.gc { font-size: 28px; padding: 12px 24px; color: var(--soft); }
+.gc.gcode { font-family: 'Overpass Mono', 'Courier New', monospace; color: var(--teal); text-align: left; font-size: 26px; }
+
+/* graph */
+.gimg { width: 820px; height: 474px; object-fit: contain; border-radius: 12px; }
+p.concl { font-size: 30px; line-height: 1.45; background: var(--pink); color: #FFF7FB; padding: 18px 28px; border-radius: 14px; }
+
+/* routes */
+.routes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.rcard { background: var(--bg2); border-radius: 20px; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; }
+.rcard.ra { border-top: 10px solid var(--teal); }
+.rcard.rb { border-top: 10px solid var(--pink); }
+.rcard > a { font-size: 40px; font-weight: 700; color: var(--teal); }
+.rsub { font-size: 24px; color: var(--dim); }
+ul.rl { font-size: 26px; line-height: 1.5; color: var(--soft); padding-right: 32px; }
+ul.rl a { color: var(--ink); }
+
+/* fragments */
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.3s; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block04/index.html">בלוק 4</a></nav>
+<h1>בלוק 4: KNN ו־overfitting</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="cover" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="cov"><p class="eyebrow">⁧מבוא למדעי הנתונים ולמידת מכונה⁩</p><h1 class="ct">⁧בלוק 4: KNN ו־overfitting⁩</h1><p class="csub">⁧האלגוריתם הראשון: ביד, מאפס, ב־sklearn, ואיך בוחרים K⁩</p><div class="cpills"><p class="pill pa">⁧5 שיעורים⁩</p><p class="pill pb">⁧שיעורים 4.1 עד 4.5⁩</p><p class="pill pa">⁧האלגוריתם של הפרויקט⁩</p></div></div>
+<aside>KNN הוא האלגוריתם היחיד שנלמד לעומק כולל המתמטיקה. רוב התלמידים ישתמשו בו בפרויקט.</aside>
+</section>
+<section id="l1open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">4.1</p><h1 class="oname">⁧מרחק אוקלידי⁩</h1><p class="ogoal">⁧למדוד כמה שתי נקודות קרובות, בכל מספר ממדים⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 4.1. למדוד כמה שתי נקודות קרובות, בכל מספר ממדים</aside>
+</section>
+<section id="l1idea" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧למה מרחק?⁩</h2><div class="cards g2"><div class="card"><h3>⁧הרעיון של KNN⁩</h3><p class="cb">⁧נקודה חדשה דומה לשכנים הקרובים אליה⁩</p></div><div class="card"><h3>⁧מה צריך⁩</h3><p class="cb">⁧דרך למדוד מי קרוב: מרחק⁩</p></div></div><p class="body center dim">⁧מרחק במישור הוא משפט פיתגורס.⁩</p>
+<aside>לצייר על הלוח שתי נקודות ומשולש ישר זווית ביניהן.</aside>
+</section>
+<section id="l1hand" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧ביד ובקוד⁩</h2><div class="cols"><div class="txt"><p class="body">⁧ההפרשים 2 ו־2, הריבועים 4 ו־4, הסכום 8.⁩</p><p class="body">⁧השורש של 8 הוא 2.83.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">a&#160;=&#160;(2,&#160;3)<br>b&#160;=&#160;(4,&#160;5)<br>d&#160;=&#160;math.sqrt((a[0]&#160;-&#160;b[0])&#160;**&#160;2<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;+&#160;(a[1]&#160;-&#160;b[1])&#160;**&#160;2)<br>print(round(d,&#160;2))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">2.83</p></div></div></div>
+<aside>לעשות קודם ביד על הלוח, ורק אחר כך להריץ.</aside>
+</section>
+<section id="l1any" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כל מספר של ממדים⁩</h2><div class="cols"><div class="txt"><p class="body">⁧zip מצמיד קואורדינטות של שתי הנקודות.⁩</p><p class="body">⁧סוכמים ריבועי הפרשים, ובסוף שורש.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">def&#160;distance(p,&#160;q):<br>&#160;&#160;&#160;&#160;total&#160;=&#160;0<br>&#160;&#160;&#160;&#160;for&#160;x1,&#160;x2&#160;in&#160;zip(p,&#160;q):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;total&#160;+=&#160;(x1&#160;-&#160;x2)&#160;**&#160;2<br>&#160;&#160;&#160;&#160;return&#160;math.sqrt(total)<br>&#160;<br>print(distance((1,&#160;2,&#160;3),&#160;(4,&#160;6,&#160;3)))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">5.0</p></div></div></div>
+<aside>3, 4, 0: הריבועים 9, 16, 0, הסכום 25, השורש 5.</aside>
+</section>
+<section id="l1np" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧עם numpy⁩</h2><div class="cols"><div class="txt"><p class="body">⁧חיסור של שני מערכים קורה בבת אחת.⁩</p><p class="body">⁧np.linalg.norm מחשבת את המרחק.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">u&#160;=&#160;np.array([1,&#160;2,&#160;3])<br>v&#160;=&#160;np.array([4,&#160;6,&#160;3])<br>print(np.linalg.norm(u&#160;-&#160;v))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">5.0</p></div></div></div>
+<aside>בהמשך נחשב מרחק לכל השורות בבת אחת עם axis=1.</aside>
+</section>
+<section id="l1wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: מה המרחק בין נקודה לעצמה, תמיד?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">5.0<br>0.0</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">print(math.sqrt((0&#160;-&#160;3)&#160;**&#160;2&#160;+&#160;(0&#160;-&#160;4)&#160;**&#160;2))<br>print(np.linalg.norm(np.array([1,&#160;1])&#160;-&#160;np.array([1,&#160;1])))</p></div></div></div>
+<aside>תשובה: 5.0 ואז 0.0. מרחק נקודה מעצמה הוא תמיד אפס.</aside>
+</section>
+<section id="l1oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧הסבירו איך מחשבים מרחק בין שני פרחים, כשכל פרח הוא ארבעה מספרים.⁩</p><ul class="list"><li>⁧אותה נוסחה כמו בשני ממדים⁩</li><li>⁧ארבעה הפרשים, ארבעה ריבועים, סכום ושורש⁩</li><li>⁧למה מרחק קטן אומר פרחים דומים⁩</li></ul></div>
+<aside>מכין לשאלה בבחינה: איך KNN מחליט מי קרוב?</aside>
+</section>
+<section id="l1exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧מה המרחק בין (1, 1) ל־(4, 5)?⁩</p><div class="fragment"><p class="ansdark">⁧ההפרשים 3 ו־4, הריבועים 9 ו־16, הסכום 25, והמרחק 5.⁩</p></div>
+</section>
+<section id="l2open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">4.2</p><h1 class="oname">⁧KNN ביד⁩</h1><p class="ogoal">⁧לסווג נקודה חדשה לפי K השכנים הקרובים⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 4.2. לסווג נקודה חדשה לפי K השכנים הקרובים</aside>
+</section>
+<section id="l2steps" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧ארבעה צעדים⁩</h2><div class="steps"><div class="step sa"><p class="sn">1</p><h3>⁧מרחקים⁩</h3><p class="sd">⁧מהנקודה החדשה לכל הנקודות⁩</p></div><div class="step sb"><p class="sn">2</p><h3>⁧מיון⁩</h3><p class="sd">⁧מהקרוב לרחוק⁩</p></div><div class="step sa"><p class="sn">3</p><h3>⁧K ראשונים⁩</h3><p class="sd">⁧השכנים הקרובים⁩</p></div><div class="step sb"><p class="sn">4</p><h3>⁧הצבעה⁩</h3><p class="sd">⁧התווית הנפוצה היא החיזוי⁩</p></div></div><p class="body center dim">⁧אין אימון אמיתי: המודל זוכר את כל הנקודות.⁩</p>
+<aside>לעבור על הצעדים על הדוגמה בשקף הבא, על הלוח.</aside>
+</section>
+<section id="l2toy" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧דוגמה: איפה הכוכב?⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-04-slides-img/35d0787e59037cc7039da2a11104a8a7" alt="Seven points labelled A and B with a black star at 3, 1.5"><p class="concl">⁧מסקנה: עם K = 1 השכן הקרוב הוא B, אבל עם K = 3 שניים מהשלושה הם A.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">points&#160;=&#160;[(1,&#160;1),&#160;(2,&#160;1),&#160;(1,&#160;3),&#160;(4,&#160;4),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;(5,&#160;4),&#160;(4,&#160;5),&#160;(3,&#160;2)]<br>labels&#160;=&#160;["A",&#160;"A",&#160;"A",&#160;"B",&#160;"B",&#160;"B",&#160;"B"]<br>for&#160;(x,&#160;y),&#160;lab&#160;in&#160;zip(points,&#160;labels):<br>&#160;&#160;&#160;&#160;plt.scatter(x,&#160;y,&#160;c="tab:blue"&#160;if&#160;lab&#160;==&#160;"A"<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;else&#160;"tab:orange",&#160;s=150)<br>plt.scatter(3,&#160;1.5,&#160;c="black",&#160;marker="*",&#160;s=300)<br>plt.show()</p></div></div></div>
+<aside>המרחקים: 0.5 ל־B ב־(3, 2), 1.12 ל־A ב־(2, 1), 2.06 ל־A ב־(1, 1).</aside>
+</section>
+<section id="l2dist" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧המרחקים ממוינים⁩</h2><div class="cols"><div class="txt"><p class="body">⁧כל זוג הוא מרחק ותווית.⁩</p><p class="body">⁧המיון של זוגות ממיין לפי המספר הראשון.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">points&#160;=&#160;[(1,&#160;1),&#160;(2,&#160;1),&#160;(1,&#160;3),&#160;(4,&#160;4),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;(5,&#160;4),&#160;(4,&#160;5),&#160;(3,&#160;2)]<br>labels&#160;=&#160;list('AAABBBB')<br>q&#160;=&#160;(3,&#160;1.5)<br>d&#160;=&#160;sorted((round(math.dist(p,&#160;q),&#160;2),&#160;l)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;for&#160;p,&#160;l&#160;in&#160;zip(points,&#160;labels))<br>print(d[:5])</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">[(0.5,&#160;'B'),&#160;(1.12,&#160;'A'),&#160;(2.06,&#160;'A'),&#160;(2.5,&#160;'A'),&#160;(2.69,&#160;'B')]</p></div></div></div>
+<aside>math.dist מחשבת מרחק אוקלידי, כמו הפונקציה שכתבנו.</aside>
+</section>
+<section id="l2vote" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הצבעת רוב⁩</h2><div class="cols"><div class="txt"><p class="body">⁧max עם key=count מחזיר את הנפוץ ברשימה.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">k_labels&#160;=&#160;['B',&#160;'A',&#160;'A']<br>print(max(k_labels,&#160;key=k_labels.count))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">A</p></div></div></div>
+<aside>במקרה של שוויון max מחזיר את הראשון שהוא פוגש. לכן עדיף K אי־זוגי בשתי מחלקות.</aside>
+</section>
+<section id="l2wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: מה יקרה עם K = 7 בדוגמה?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">A<br>2</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">k5&#160;=&#160;['B',&#160;'A',&#160;'A',&#160;'A',&#160;'B']<br>print(max(k5,&#160;key=k5.count))<br>print(k5.count('B'))</p></div></div></div>
+<aside>תשובה: A ואז 2. עם K = 7 כל הנקודות משתתפות: 4 B מול 3 A, והחיזוי B.</aside>
+</section>
+<section id="l2change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧בפונקציה knn_predict, החזירו גם את המרחק הממוצע של K השכנים.⁩</p><ul class="list"><li>⁧משנים את ה־return בלבד⁩</li><li>⁧מחשבים ממוצע של רשימת המרחקים⁩</li><li>⁧בודקים על הנקודה (3, 1.5) עם K = 3⁩</li></ul></div>
+<aside>התשובה: 1.23. כך נראה שינוי במקום בבחינה.</aside>
+</section>
+<section id="l2exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧למה K = 1 ו־K = 3 נתנו תשובות שונות לכוכב?⁩</p><div class="fragment"><p class="ansdark">⁧השכן הכי קרוב הוא B, אבל שני השכנים הבאים הם A, ולכן ברוב של שלושה A מנצח.⁩</p></div>
+</section>
+<section id="l3open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">4.3</p><h1 class="oname">⁧KNN מאפס, כמחלקה⁩</h1><p class="ogoal">⁧fit, predict ו־score כמו ב־sklearn⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 4.3. fit, predict ו־score כמו ב־sklearn</aside>
+</section>
+<section id="l3three" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שלוש פעולות⁩</h2><div class="cards g3"><div class="card"><h3>⁧fit⁩</h3><p class="cb">⁧שומרת את הנקודות והתוויות⁩</p></div><div class="card"><h3>⁧predict⁩</h3><p class="cb">⁧חיזוי לכל שורה⁩</p></div><div class="card"><h3>⁧score⁩</h3><p class="cb">⁧אחוז החיזויים הנכונים⁩</p></div></div><p class="body center dim">⁧אותם שמות בדיוק כמו ב־sklearn.⁩</p>
+<aside>מחלקה מוכרת מ־C#: בנאי, שדות ופעולות.</aside>
+</section>
+<section id="l3class" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הלב של המחלקה⁩</h2><div class="cols"><div class="txt"><p class="body">⁧מרחק מכל נקודות האימון בבת אחת.⁩</p><p class="body">⁧argsort נותן את מיקומי הקרובים.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">def&#160;predict_one(self,&#160;x):<br>&#160;&#160;&#160;&#160;dists&#160;=&#160;np.linalg.norm(self.X&#160;-&#160;x,&#160;axis=1)<br>&#160;&#160;&#160;&#160;nearest&#160;=&#160;np.argsort(dists)[:self.k]<br>&#160;&#160;&#160;&#160;k_labels&#160;=&#160;list(self.y[nearest])<br>&#160;&#160;&#160;&#160;return&#160;max(k_labels,&#160;key=k_labels.count)</p></div></div></div>
+<aside>שאר המחלקה במחברת 4.3. fit רק שומרת self.X ו־self.y.</aside>
+</section>
+<section id="l3split" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧אימון ובדיקה⁩</h2><div class="cards g2"><div class="card"><h3>⁧120 פרחים לאימון⁩</h3><p class="cb">⁧המודל רואה אותם⁩</p></div><div class="card"><h3>⁧30 פרחים לבדיקה⁩</h3><p class="cb">⁧המודל לא ראה אותם, ושם בודקים⁩</p></div></div><p class="body center dim">⁧דיוק על נתוני האימון לא אומר כלום: עם K = 1 הוא תמיד 1.⁩</p>
+<aside>הדיוק על הבדיקה הוא 0.933 עם K = 3: 28 מתוך 30.</aside>
+</section>
+<section id="l3wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: כמה טעויות היו?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">[&#160;True&#160;&#160;True&#160;False&#160;&#160;True]<br>0.75</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">pred&#160;=&#160;np.array(['a',&#160;'b',&#160;'b',&#160;'a'])<br>true&#160;=&#160;np.array(['a',&#160;'b',&#160;'a',&#160;'a'])<br>print(pred&#160;==&#160;true)<br>print((pred&#160;==&#160;true).mean())</p></div></div></div>
+<aside>תשובה: [True True False True] ואז 0.75. טעות אחת מתוך ארבע.</aside>
+</section>
+<section id="l3oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧הסבירו מה עושה כל פעולה במחלקה, ולמה fit ב־KNN כמעט לא עושה כלום.⁩</p><ul class="list"><li>⁧fit זוכרת⁩</li><li>⁧predict עושה את כל העבודה⁩</li><li>⁧score משווה חיזוי לאמת⁩</li></ul></div>
+<aside>KNN נקרא אלגוריתם עצלן: כל העבודה בזמן החיזוי.</aside>
+</section>
+<section id="l3exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧מודל חזה 30 פרחים וטעה ב־3. מה הדיוק?⁩</p><div class="fragment"><p class="ansdark">⁧27 חלקי 30, כלומר 0.9.⁩</p></div>
+</section>
+<section id="l4open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">4.4</p><h1 class="oname">⁧KNN עם sklearn⁩</h1><p class="ogoal">⁧ארבעה צעדים קבועים שעובדים לכל מודל⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 4.4. ארבעה צעדים קבועים שעובדים לכל מודל</aside>
+</section>
+<section id="l4steps" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧ארבעה צעדים⁩</h2><div class="steps"><div class="step sa"><p class="sn">1</p><h3>⁧X ו־y⁩</h3><p class="sd">⁧מאפיינים ותווית⁩</p></div><div class="step sb"><p class="sn">2</p><h3>⁧חלוקה⁩</h3><p class="sd">⁧train_test_split⁩</p></div><div class="step sa"><p class="sn">3</p><h3>⁧אימון⁩</h3><p class="sd">⁧fit על האימון⁩</p></div><div class="step sb"><p class="sn">4</p><h3>⁧בדיקה⁩</h3><p class="sd">⁧score על הבדיקה⁩</p></div></div><p class="body center dim">⁧אותם צעדים ל־SVM ולרשתות בהמשך.⁩</p>
+</section>
+<section id="l4split" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧חלוקה⁩</h2><div class="cols"><div class="txt"><p class="body">⁧test_size=0.2 שומר 20% לבדיקה.⁩</p><p class="body">⁧stratify=y שומר על יחס המינים.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">X&#160;=&#160;p[['bill_length_mm',&#160;'bill_depth_mm']]<br>y&#160;=&#160;p['species']<br>X_train,&#160;X_test,&#160;y_train,&#160;y_test&#160;=&#160;\<br>&#160;&#160;&#160;&#160;train_test_split(X,&#160;y,&#160;test_size=0.2,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;random_state=42,&#160;stratify=y)<br>print(X_train.shape,&#160;X_test.shape)</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">(266,&#160;2)&#160;(67,&#160;2)</p></div></div></div>
+<aside>random_state קבוע: אותה חלוקה בכל הרצה ואצל כל התלמידים.</aside>
+</section>
+<section id="l4fit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧אימון ובדיקה⁩</h2><div class="cols"><div class="txt"><p class="body">⁧המודל מוכן מ־sklearn.⁩</p><p class="body">⁧score מחזיר את הדיוק על הבדיקה.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">model&#160;=&#160;KNeighborsClassifier(n_neighbors=5)<br>model.fit(X_train,&#160;y_train)<br>print(round(model.score(X_test,&#160;y_test),&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">0.97</p></div></div></div>
+<aside>97% דיוק על פינגווינים שהמודל לא ראה, רק לפי המקור.</aside>
+</section>
+<section id="l4scale" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧יותר מאפיינים, פחות דיוק?⁩</h2><div class="cards g2"><div class="card"><h3>⁧שני מדדי מקור⁩</h3><p class="cb">⁧דיוק 0.97⁩</p></div><div class="card"><h3>⁧ועוד סנפיר ומשקל⁩</h3><p class="cb">⁧דיוק 0.73⁩</p></div></div><p class="body center dim">⁧המשקל באלפי גרמים משתלט על המרחק. הפתרון: נרמול, בבלוק 6.⁩</p>
+<aside>הטווח של המשקל 3,600 והטווח של עומק המקור 8.4. במרחק, המשקל הוא כמעט הכול.</aside>
+</section>
+<section id="l4wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: וכמה עם test_size=0.1?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">100&#160;233</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">X_tr,&#160;X_te,&#160;y_tr,&#160;y_te&#160;=&#160;train_test_split(<br>&#160;&#160;&#160;&#160;X,&#160;y,&#160;test_size=0.3,&#160;random_state=42)<br>print(len(X_te),&#160;len(X_tr))</p></div></div></div>
+<aside>תשובה: 100 ואז 233. עם 0.1: 34 לבדיקה.</aside>
+</section>
+<section id="l4change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧הורידו את body_mass_g מארבעת המאפיינים והשאירו שלושה. מה הדיוק?⁩</p><ul class="list"><li>⁧משנים רק את רשימת העמודות⁩</li><li>⁧מריצים את החלוקה והאימון מחדש⁩</li><li>⁧מסבירים למה הדיוק עלה⁩</li></ul></div>
+<aside>התשובה: 0.97. המשקל היה המאפיין שהשתלט על המרחק.</aside>
+</section>
+<section id="l4exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧למה מחלקים לאימון ולבדיקה ולא בודקים על כל הנתונים?⁩</p><div class="fragment"><p class="ansdark">⁧כי המודל כבר ראה את נתוני האימון. רק על נתונים חדשים רואים אם הוא באמת למד.⁩</p></div>
+</section>
+<section id="l5open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">4.5</p><h1 class="oname">⁧איך K משפיע⁩</h1><p class="ogoal">⁧overfitting ו־underfitting, וגרף שגיאה מול K⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 4.5. overfitting ו־underfitting, וגרף שגיאה מול K</aside>
+</section>
+<section id="l5two" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שתי טעויות הפוכות⁩</h2><div class="cards g2"><div class="card"><h3>⁧K קטן: overfitting⁩</h3><p class="cb">⁧המודל זוכר גם רעש. מעולה באימון, פחות בבדיקה⁩</p></div><div class="card"><h3>⁧K גדול: underfitting⁩</h3><p class="cb">⁧המודל פשוט מדי. גרוע בשניהם⁩</p></div></div><p class="body center dim">⁧המטרה: K באמצע, שמאזן ביניהם.⁩</p>
+<aside>מורכבות גבוהה = K קטן. זה הפוך ממה שתלמידים מצפים.</aside>
+</section>
+<section id="l5moons" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧נתונים עם רעש⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-04-slides-img/33a32c8f073c7d7a6e2575829b3a642e" alt="Two noisy interleaving half-moon clusters in red and blue"><p class="concl">⁧מסקנה: שתי הקבוצות חופפות בקצוות, ולכן אין מודל שיצדק ב־100%.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">X,&#160;y&#160;=&#160;make_moons(n_samples=400,&#160;noise=0.35,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;random_state=42)<br>plt.scatter(X[:,&#160;0],&#160;X[:,&#160;1],&#160;c=y,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;cmap="coolwarm",&#160;s=12)<br>plt.show()</p></div></div></div>
+<aside>make_moons יוצרת נתונים סינתטיים: שני חצאי ירח עם רעש.</aside>
+</section>
+<section id="l5three" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שלושה ערכי K⁩</h2><div class="cols"><div class="txt"><p class="body">⁧העמודות: K, דיוק אימון, דיוק בדיקה.⁩</p><p class="body">⁧שימו לב לפער בשורה הראשונה.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">for&#160;k&#160;in&#160;[1,&#160;15,&#160;201]:<br>&#160;&#160;&#160;&#160;m&#160;=&#160;KNeighborsClassifier(n_neighbors=k)<br>&#160;&#160;&#160;&#160;m.fit(X_train,&#160;y_train)<br>&#160;&#160;&#160;&#160;print(k,&#160;round(m.score(X_train,&#160;y_train),&#160;3),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;round(m.score(X_test,&#160;y_test),&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">1&#160;1.0&#160;0.833<br>15&#160;0.868&#160;0.892<br>201&#160;0.768&#160;0.75</p></div></div></div>
+<aside>K=1: overfitting. K=201: underfitting. K=15: טוב.</aside>
+</section>
+<section id="l5curve" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧גרף שגיאה מול K⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-04-slides-img/c08bbacd81d09cb8bf53289fcff849be" alt="Train and test error against K with the K axis reversed; train error near zero at small K, both rise at large K"><p class="concl">⁧מסקנה: מימין (K קטן) שגיאת האימון אפס ושגיאת הבדיקה גבוהה. משמאל (K גדול) שתיהן עולות. הטוב באמצע.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">ks&#160;=&#160;list(range(1,&#160;202,&#160;4))<br>train_err,&#160;test_err&#160;=&#160;[],&#160;[]<br>for&#160;k&#160;in&#160;ks:<br>&#160;&#160;&#160;&#160;m&#160;=&#160;KNeighborsClassifier(n_neighbors=k)<br>&#160;&#160;&#160;&#160;m.fit(X_train,&#160;y_train)<br>&#160;&#160;&#160;&#160;train_err.append(1&#160;-&#160;m.score(X_train,&#160;y_train))<br>&#160;&#160;&#160;&#160;test_err.append(1&#160;-&#160;m.score(X_test,&#160;y_test))<br>plt.plot(ks,&#160;train_err,&#160;label="train")<br>plt.plot(ks,&#160;test_err,&#160;label="test")<br>plt.gca().invert_xaxis()<br>plt.legend()<br>plt.show()</p></div></div></div>
+<aside>הציר הפוך: משמאל מודל פשוט, מימין מורכב. כאן בחרנו לפי test רק כדי לראות. בבלוק 7: validation.</aside>
+</section>
+<section id="l5wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: איזה מהשלושה הוא overfitting?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">[0.17,&#160;0.0,&#160;0.02]</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">train&#160;=&#160;[1.0,&#160;0.89,&#160;0.77]<br>test&#160;=&#160;[0.83,&#160;0.89,&#160;0.75]<br>gaps&#160;=&#160;[round(a&#160;-&#160;b,&#160;2)&#160;for&#160;a,&#160;b&#160;in&#160;zip(train,&#160;test)]<br>print(gaps)</p></div></div></div>
+<aside>תשובה: [0.17, 0.0, 0.02]. הראשון, עם הפער הגדול, הוא overfitting.</aside>
+</section>
+<section id="l5oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧הסבירו בעזרת הגרף מה זה overfitting ומה זה underfitting, ואיזה K גורם לכל אחד.⁩</p><ul class="list"><li>⁧להצביע על שני הצדדים של הגרף⁩</li><li>⁧להשתמש במילים אימון ובדיקה⁩</li><li>⁧להסביר למה לא בוחרים K = 1⁩</li></ul></div>
+<aside>שאלה מרכזית ברכיב שליטה בתכנים (20 נקודות) בבחינה על הפרויקט.</aside>
+</section>
+<section id="l5exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧אימון 0.99, בדיקה 0.70. מה הבעיה, ומה תנסו לשנות ב־K?⁩</p><div class="fragment"><p class="ansdark">⁧overfitting. מגדילים את K.⁩</p></div>
+</section>
+<section id="summary" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כל הפקודות של הבלוק⁩</h2><div class="grid2"><div class="grow2 gr2"><p class="gc">⁧מרחק⁩</p><p class="gc gcode" dir="ltr" lang="en">math.dist, np.linalg.norm(a - b)</p></div><div class="grow2 gr1"><p class="gc">⁧מיון ושכנים⁩</p><p class="gc gcode" dir="ltr" lang="en">np.argsort(dists)[:k]</p></div><div class="grow2 gr2"><p class="gc">⁧הצבעת רוב⁩</p><p class="gc gcode" dir="ltr" lang="en">max(l, key=l.count)</p></div><div class="grow2 gr1"><p class="gc">⁧חלוקה⁩</p><p class="gc gcode" dir="ltr" lang="en">train_test_split(X, y, test_size=0.2, random_state=42)</p></div><div class="grow2 gr2"><p class="gc">⁧מודל⁩</p><p class="gc gcode" dir="ltr" lang="en">KNeighborsClassifier(n_neighbors=5)</p></div><div class="grow2 gr1"><p class="gc">⁧אימון וחיזוי⁩</p><p class="gc gcode" dir="ltr" lang="en">fit, predict</p></div><div class="grow2 gr2"><p class="gc">⁧דיוק⁩</p><p class="gc gcode" dir="ltr" lang="en">score, accuracy_score</p></div><div class="grow2 gr1"><p class="gc">⁧שגיאה⁩</p><p class="gc gcode" dir="ltr" lang="en">1 - accuracy</p></div><div class="grow2 gr2"><p class="gc">⁧נתונים לדוגמה⁩</p><p class="gc gcode" dir="ltr" lang="en">make_moons</p></div></div>
+<aside>שקף לתלות בכיתה או להדפיס. בבוחן של הבלוק אפשר לשאול על כל שורה.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

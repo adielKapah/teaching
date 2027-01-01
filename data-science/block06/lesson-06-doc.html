@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מטלת צנרת הכנה – בלוק 6</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block06/index.html">בלוק 6</a></nav>
+<p class="dl">⬇ <a href="lesson-06-doc.docx" download>הורדה כקובץ Word</a></p><h1 id="מטלת-צנרת-הכנה-בלוק-6">מטלת צנרת הכנה – בלוק 6</h1>
+<p><strong>שם:</strong> …………………… <strong>כיתה:</strong> ……</p>
+<p><strong>המטלה:</strong> מחברת אחת שלוקחת מאגר שלא ראיתם בשיעור, מכינה
+אותו למודל, ומשווה בין KNN ל־SVM. אחרי ההגשה – <strong>בחינה בעל פה של 5
+דקות</strong> על המחברת שלכם. <strong>משקל:</strong> 70 נקודות למחברת,
+30 לבחינה בעל פה. <strong>זמן:</strong> שני שיעורים במחשב, ועוד הגשה עד
+שבוע.</p>
+<p><strong>המאגר:</strong> mpg.csv – 398 מכוניות משנות ה־70 וה־80.
+<strong>המטרה:</strong> לחזות את אזור הייצור של המכונית (origin: usa,
+japan, europe) לפי הנתונים הטכניים שלה.</p>
+<pre class="csharp"><code>import os, pandas as pd
+if os.path.exists(&quot;data/mpg.csv&quot;):
+cars = pd.read_csv(&quot;data/mpg.csv&quot;)
+else:
+cars = pd.read_csv(&quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/mpg.csv&quot;)</code></pre>
+<h2 id="מה-המחברת-צריכה-לכלול">מה המחברת צריכה לכלול</h2>
+<p>כל סעיף מתחיל בתא טקסט שמסביר מה עושים ולמה. <strong>בלי הסבר – בלי
+ניקוד</strong>, גם אם הקוד נכון.</p>
+<p><strong>סעיף 1 – הכרת הנתונים (10 נק').</strong> head, info,
+describe. כמה מכוניות יש מכל אזור? האם המחלקות מאוזנות? מה זה אומר על
+המדד שתבחרו?</p>
+<p><strong>סעיף 2 – חסרים וחריגים (15 נק').</strong> מצאו את העמודות עם
+חסרים והחליטו מה לעשות בכל אחת. בדקו חריגים בעמודה אחת לפחות בעזרת
+boxplot או IQR, והחליטו אם למחוק.</p>
+<p><strong>סעיף 3 – בחירת מאפיינים וקידוד (10 נק').</strong> אילו עמודות
+לא ייכנסו למודל, ולמה? האם יש עמודה שצריך לקודד? הוסיפו <strong>מאפיין
+חדש אחד</strong> לפחות, והסבירו למה הוא אמור לעזור.</p>
+<p><strong>סעיף 4 – חלוקה ונרמול (15 נק').</strong> חלקו ל־train ו־test
+(test_size=0.25, random_state=0, stratify). נרמלו – fit על האימון בלבד.
+הסבירו איזה סקיילר בחרתם.</p>
+<p><strong>סעיף 5 – שני מודלים (10 נק').</strong> אמנו KNN ו־SVM (kernel
+לבחירתכם). הציגו לכל אחד מטריצת בלבול ו־classification_report.</p>
+<p><strong>סעיף 6 – מסקנה (10 נק').</strong> טבלה קצרה שמשווה את שני
+המודלים, ושלוש שורות: איזה מודל עדיף ולפי איזה מדד; באיזה אזור המודלים
+טועים הכי הרבה, ולמה לדעתכם; מה הייתם מנסים הלאה.</p>
+<h2 id="הבחינה-בעל-פה-5-דקות-30-נק">הבחינה בעל פה (5 דקות, 30 נק')</h2>
+<p>המורה פותח/ת את המחברת שלכם ושואל/ת שלוש שאלות, למשל:</p>
+<ul>
+<li><p>"הסבר את התא הזה." (על כל תא בסעיפים 2–4)</p></li>
+<li><p>"למה השלמת בחציון ולא בממוצע?" / "למה מחקת את name?"</p></li>
+<li><p>"למה fit רק על האימון? מה היה קורה אחרת?"</p></li>
+<li><p>"שנה את K ל־15 והרץ. מה השתנה?" (שינוי במקום)</p></li>
+<li><p>"הראה לי במטריצה איפה המודל טועה הכי הרבה."</p></li>
+</ul>
+<p><strong>לקראת הבחינה:</strong> תתאמנו להסביר את המחברת למישהו אחר.
+מחברת שלא תוכלו להסביר – לא תקבל את הניקוד, גם אם היא מושלמת.</p>
+<h1 id="מחוון-מטלת-צנרת-הכנה-בלוק-6">מחוון – מטלת צנרת הכנה, בלוק 6</h1>
+<p>הקוד במחוון נבדק בהרצה. המספרים תלויים בהחלטות של התלמיד, ולכן מה
+שנבדק הוא <strong>הנימוק והעקביות</strong>, לא ערך מדויק.</p>
+<h2 id="המחברת-70-נק">המחברת (70 נק')</h2>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 8%" />
+<col style="width: 31%" />
+<col style="width: 18%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סעיף</th>
+<th>נק'</th>
+<th>מלא</th>
+<th>חלקי</th>
+<th>אפס</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. הכרת הנתונים</td>
+<td>10</td>
+<td>info ו־describe, ספירת מחלקות (usa 249, japan 79, europe 70), ומסקנה
+שהמחלקות לא מאוזנות ולכן מסתכלים גם על F1 macro</td>
+<td>ספירה בלי מסקנה</td>
+<td>אין</td>
+</tr>
+<tr class="even">
+<td>2. חסרים וחריגים</td>
+<td>15</td>
+<td>horsepower: 6 חסרים, השלמה בחציון (93.5) או מחיקת 6 השורות, עם
+נימוק; בדיקת חריגים עם החלטה מנומקת</td>
+<td>החלטה נכונה בלי נימוק, או בלי חריגים</td>
+<td>NaN נשאר, או inplace שלא עבד</td>
+</tr>
+<tr class="odd">
+<td>3. מאפיינים וקידוד</td>
+<td>10</td>
+<td>name נמחק (טקסט ייחודי לכל מכונית); אין צורך לקודד, או נימוק אחר;
+מאפיין חדש עם הסבר (למשל horsepower חלקי weight)</td>
+<td>מאפיין בלי הסבר</td>
+<td>name נכנס למודל</td>
+</tr>
+<tr class="even">
+<td>4. חלוקה ונרמול</td>
+<td>15</td>
+<td>חלוקה עם הפרמטרים; fit של הסקיילר רק על האימון; נימוק לסקיילר</td>
+<td>נרמול נכון בלי נימוק</td>
+<td>נרמול לפני החלוקה (מקסימום 5)</td>
+</tr>
+<tr class="odd">
+<td>5. שני מודלים</td>
+<td>10</td>
+<td>שני מודלים, שתי מטריצות, שני דוחות</td>
+<td>חסר אחד מהשלושה</td>
+<td>מודל אחד</td>
+</tr>
+<tr class="even">
+<td>6. מסקנה</td>
+<td>10</td>
+<td>טבלה ושלוש שורות מנומקות, עם מדד שאינו רק accuracy</td>
+<td>מסקנה כללית</td>
+<td>אין</td>
+</tr>
+</tbody>
+</table>
+<p><strong>פתרון לדוגמה (לא היחיד):</strong></p>
+<pre class="csharp"><code>cars[&quot;horsepower&quot;] = cars[&quot;horsepower&quot;].fillna(cars[&quot;horsepower&quot;].median()) # 93.5
+X = cars.drop(columns=[&quot;origin&quot;, &quot;name&quot;])
+y = cars[&quot;origin&quot;]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)
+ss = StandardScaler().fit(X_train)
+X_train_s, X_test_s = ss.transform(X_train), ss.transform(X_test)
+for model in [KNeighborsClassifier(n_neighbors=5), SVC(kernel=&quot;linear&quot;), SVC(kernel=&quot;rbf&quot;)]:
+pred = model.fit(X_train_s, y_train).predict(X_test_s)
+print(model, round((pred == y_test).mean(), 3), round(f1_score(y_test, pred, average=&quot;macro&quot;), 3))
+# KNN 0.68 / 0.583, SVM linear 0.73 / 0.621, SVM rbf 0.69 / 0.572</code></pre>
+<p><strong>הערה חשובה למורה:</strong> במאגר הזה KNN בלי נרמול מקבל 0.70,
+ועם Standard 0.68. זה לא באג. תלמיד שמדווח בכנות ומסביר ("כאן הנרמול לא
+עזר; אולי weight, שמשתלט על המרחק, הוא באמת המאפיין הכי מבדיל בין
+האזורים") מקבל ניקוד מלא בסעיף 6. תלמיד ש"מתקן" את המספרים כדי שיתאימו
+לשיעור – לא.</p>
+<h2 id="הבחינה-בעל-פה-30-נק">הבחינה בעל פה (30 נק')</h2>
+<p>שלוש שאלות, 10 נקודות לכל אחת:</p>
+<ul>
+<li><p><strong>10:</strong> עונה נכון, במילים שלו, ומקשר להחלטה
+במחברת.</p></li>
+<li><p><strong>6:</strong> עונה נכון חלקית, או רק אחרי רמז.</p></li>
+<li><p><strong>2:</strong> מקריא את הקוד בלי להסביר למה.</p></li>
+<li><p><strong>0:</strong> לא יודע מה התא עושה.</p></li>
+</ul>
+<p><strong>שאלת שינוי במקום</strong> (אחת מהשלוש): שינוי K, החלפת
+סקיילר, הוספה או הורדה של מאפיין, או חישוב recall של אזור אחד מהמטריצה.
+התלמיד מבצע בלי עזרה, ומסביר מה השתנה.</p>
+<p><strong>סימנים לעבודה שלא נעשתה על ידי התלמיד:</strong> תלמיד שלא
+יודע למה מחק עמודה, לא מוצא איפה נעשה הנרמול, או לא מצליח לשנות K תוך
+דקה. במקרה כזה הציון בבחינה בעל פה משקף את זה, והמורה רשאי/ת לבקש הסבר
+נוסף על המחברת כולה.</p>
+
+</main></body></html>

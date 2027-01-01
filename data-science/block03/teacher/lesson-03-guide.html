@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מדריך למורה – בלוק 3: חקר נתונים (EDA)</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../../data-science/block03/index.html">בלוק 3</a></nav>
+<p class="dl">⬇ <a href="lesson-03-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="מדריך-למורה-בלוק-3-חקר-נתונים-eda">מדריך למורה – בלוק 3: חקר
+נתונים (EDA)</h1>
+<h2 id="מפת-הבלוק">מפת הבלוק</h2>
+<p>פרק 6 בתוכנית (6 שעות): 4 שיעורי הקניה, והשאר תרגול מהחוברת ועבודה על
+מטלת ה־EDA. במסלול המהיר מבלוק 1 יש כאן שעה נוספת: מומלץ לתת אותה
+למטלה.</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 16%" />
+<col style="width: 23%" />
+<col style="width: 14%" />
+<col style="width: 16%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שיעור</th>
+<th>נושא</th>
+<th>פקודות</th>
+<th>שקפים</th>
+<th>מחברת</th>
+<th>חוברת</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3.1</td>
+<td>סטטיסטיקה תיאורית</td>
+<td>mean, median, std, quantile, describe</td>
+<td>2–9</td>
+<td>3.1_descriptive_statistics</td>
+<td>פרק 3.1</td>
+</tr>
+<tr class="even">
+<td>3.2</td>
+<td>גרפים למשתנה אחד</td>
+<td>countplot, histplot, kdeplot, boxplot</td>
+<td>10–17</td>
+<td>3.2_one_variable_graphs</td>
+<td>פרק 3.2</td>
+</tr>
+<tr class="odd">
+<td>3.3</td>
+<td>גרפים לשני משתנים</td>
+<td>barplot, scatterplot, corr, heatmap, hue</td>
+<td>18–25</td>
+<td>3.3_two_variable_graphs</td>
+<td>פרק 3.3</td>
+</tr>
+<tr class="even">
+<td>3.4</td>
+<td>מגרף למסקנה</td>
+<td>שאלה, גרף, מסקנה; קשר מול סיבה</td>
+<td>26–32</td>
+<td>3.4_from_graph_to_conclusion</td>
+<td>פרק 3.4</td>
+</tr>
+</tbody>
+</table>
+<p>שקף 33: סיכום הפקודות. <strong>הערכה:</strong> מטלת EDA על דאטה־סט
+חדש (tips, mpg או stroke): 5 גרפים מסוגים שונים, מסקנה עם מספר לכל אחד,
+ובדיקה בעל פה של 5 דקות. <strong>קשר למחוון:</strong> "חקר נתונים" שווה
+10 נקודות בפרויקט, וגרף בלי מסקנה לא מקבל ניקוד.</p>
+<p><strong>חומרים:</strong> המצגת "בלוק 3: חקר נתונים (EDA)", "חוברת
+עבודה – בלוק 3", "מטלת EDA – בלוק 3", ומחברות תלמיד ופתרון בתיקייה
+data-science/block3. בתיקייה data צריך גם penguins.csv.</p>
+<p><strong>הערה טכנית:</strong> ב־VS Code גרף מופיע מתחת לתא. אם לא –
+להוסיף plt.show(). ב־seaborn 0.13 הפרמטר ci הוחלף ב־errorbar.</p>
+<h2 id="שיעור-3.1-סטטיסטיקה-תיאורית">שיעור 3.1 – סטטיסטיקה תיאורית</h2>
+<p><strong>מטרה:</strong> התלמיד מחשב ומפרש ממוצע, חציון, סטיית תקן,
+רבעונים ו־IQR, ומוצא חריגים בכלל 1.5 IQR.</p>
+<p><strong>שקפים:</strong> 2–9.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> "בכיתה 30 תלמידים עם דמי כיס של
+100 ש"ח. מצטרף תלמיד עם 30,000. מה קרה לממוצע? ולחציון?"</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 3–6: מרכז, סטיית תקן,
+רבעונים וחריגים.</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> מחברת 3.1, תרגילים 1–4. שקף 7
+באמצע.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 9.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> למתקשים – תרגילים 1–2 בחוברת על דף לפני הקוד,
+עם רשימה ממוינת. למתקדמים – תרגיל 6 במחברת (חריג מול טעות).</p>
+<p><strong>דגש למורה:</strong> pandas מחשבת סטיית תקן עם n פחות 1,
+ו־numpy עם n. אם תלמיד מקבל מספר אחר במחשבון – זו הסיבה. חריג הוא לא
+טעות: זה המסר החשוב לפרויקט.</p>
+<pre class="csharp"><code>x = pd.Series([2, 4, 4, 4, 5, 5, 7, 9])
+print(x.mean(), x.median()) # 5.0 4.5
+q1 = t[&quot;Fare&quot;].quantile(0.25)
+q3 = t[&quot;Fare&quot;].quantile(0.75)
+iqr = q3 - q1
+print((t[&quot;Fare&quot;] &gt; q3 + 1.5 * iqr).sum()) # 116</code></pre>
+<p><strong>שינוי במקום (פתרון):</strong> בפונקציה count_outliers משנים
+1.5 ל־3, ובמחיר נשארים 120 חריגים.</p>
+<pre class="csharp"><code>def count_outliers(s, k=1.5):
+q1, q3 = s.quantile(0.25), s.quantile(0.75)
+iqr = q3 - q1
+return int(((s &lt; q1 - k * iqr) | (s &gt; q3 + k * iqr)).sum())
+
+print(count_outliers(d[&quot;price&quot;]), count_outliers(d[&quot;price&quot;], 3)) # 3540 120</code></pre>
+<h2 id="שיעור-3.2-גרפים-למשתנה-אחד">שיעור 3.2 – גרפים למשתנה אחד</h2>
+<p><strong>מטרה:</strong> התלמיד מזהה אם משתנה בדיד או רציף, בוחר גרף
+מתאים וכותב מסקנה עם מספר.</p>
+<p><strong>שקפים:</strong> 10–17.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> לכתוב על הלוח 5 עמודות מהטיטניק.
+התלמידים ממיינים: בדיד או רציף.</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 11–14: countplot,
+היסטוגרמה, boxplot.</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> מחברת 3.2, תרגילים 1–4. שקף 15
+באמצע.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 17.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> למתקשים – להדפיס את שקף 33 (סיכום) ולהשאיר על
+השולחן. למתקדמים – תרגיל 6 בחוברת (kdeplot וגילאי השורדים).</p>
+<p><strong>דגש למורה:</strong> Pclass הוא מספר אבל משתנה בדיד. זו הטעות
+הנפוצה בשיעור הזה: היסטוגרמה של Pclass.</p>
+<pre class="csharp"><code>order = [&quot;Fair&quot;, &quot;Good&quot;, &quot;Very Good&quot;, &quot;Premium&quot;, &quot;Ideal&quot;]
+sns.countplot(x=&quot;cut&quot;, data=d, order=order)
+plt.show()
+ax = sns.histplot(d[&quot;price&quot;], bins=40)
+ax.axvline(d[&quot;price&quot;].mean(), color=&quot;red&quot;)
+ax.axvline(d[&quot;price&quot;].median(), color=&quot;green&quot;)
+plt.show()</code></pre>
+<p><strong>שינוי במקום (פתרון):</strong> bins=10 נותן מעט עמודות רחבות,
+bins=100 הרבה עמודות צרות ורועשות. הצורה (הרבה זולים, זנב ימינה)
+נשארת.</p>
+<h2 id="שיעור-3.3-גרפים-לשני-משתנים">שיעור 3.3 – גרפים לשני משתנים</h2>
+<p><strong>מטרה:</strong> התלמיד בוחר גרף לזוג משתנים, מחשב ומפרש מתאם,
+ומוסיף משתנה שלישי עם hue.</p>
+<p><strong>שקפים:</strong> 18–25.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> "האם יהלום כבד יותר תמיד יקר
+יותר?" ניחושים.</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 19–22: מפת הגרפים,
+barplot, scatterplot, heatmap.</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> מחברת 3.3, תרגילים 1–4. שקף 23
+באמצע.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 25.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> למתקשים – להתחיל מ־barplot שמוכר מ־groupby
+בבלוק 2. למתקדמים – תרגיל 7 בחוברת (פרדוקס המקור בפינגווינים).</p>
+<p><strong>דגש למורה:</strong> scatterplot על 54 אלף יהלומים איטי ולא
+קריא, ולכן sample(2000, random_state=42). מתאם קרוב ל־0 לא אומר שאין
+קשר, רק שאין קשר קווי.</p>
+<pre class="csharp"><code>sns.barplot(x=&quot;Pclass&quot;, y=&quot;Survived&quot;, data=t, errorbar=None)
+plt.show()
+s = d.sample(2000, random_state=42)
+sns.scatterplot(x=&quot;carat&quot;, y=&quot;price&quot;, hue=&quot;cut&quot;, data=s, s=15)
+plt.show()
+print(round(d[&quot;carat&quot;].corr(d[&quot;price&quot;]), 3)) # 0.922</code></pre>
+<p><strong>שינוי במקום (פתרון):</strong> החלפת hue ל־color והוספת
+size="depth". התשובה פתוחה; מחפשים שהתלמיד משנה לבד ומתאר משפט אחד על מה
+שרואים עכשיו (למשל: צבעי J נמצאים בעיקר בצד הכבד).</p>
+<h2 id="שיעור-3.4-מגרף-למסקנה">שיעור 3.4 – מגרף למסקנה</h2>
+<p><strong>מטרה:</strong> התלמיד עובד בשלושה צעדים (שאלה, גרף, מסקנה עם
+מספר) ומבחין בין קשר לסיבה.</p>
+<p><strong>שקפים:</strong> 26–32.</p>
+<p><strong>מהלך:</strong></p>
+<ul>
+<li><p><strong>פתיחה (5 דק'):</strong> להקריא שתי מסקנות, חלשה וטובה,
+ולשאול מה ההבדל.</p></li>
+<li><p><strong>הקניה (15 דק'):</strong> שקפים 27–29: שלושת הצעדים, דוגמה
+מלאה, קשר מול סיבה.</p></li>
+<li><p><strong>תרגול (20 דק'):</strong> מחברת 3.4, תרגילים 1–4. שקף 30
+באמצע. מי שמסיים מתחיל את מטלת ה־EDA.</p></li>
+<li><p><strong>כרטיס יציאה (5 דק'):</strong> שקף 32.</p></li>
+</ul>
+<p><strong>הנגשה:</strong> למתקשים – תבנית משפט על הלוח: "ב… הערך הוא …,
+לעומת … ב…". למתקדמים – תרגיל 5 במחברת (שאלה חופשית).</p>
+<p><strong>דגש למורה:</strong> זה השיעור שמכין ישירות לפרויקט ולבחינה.
+בבחינה בעל פה שואלים "למה בחרת את הגרף הזה" ו"מה המסקנה" – לתרגל את שתי
+השאלות בזוגות (שקף 31).</p>
+<pre class="csharp"><code>sns.boxplot(x=&quot;species&quot;, y=&quot;body_mass_g&quot;, data=p)
+plt.show()
+print(p.groupby(&quot;species&quot;)[&quot;body_mass_g&quot;].median()) # Gentoo 5000, others 3700
+c = t[t[&quot;Embarked&quot;] == &quot;C&quot;]
+print(round((c[&quot;Pclass&quot;] == 1).mean(), 3)) # 0.506</code></pre>
+<p><strong>שינוי במקום (פתרון):</strong> barplot עם hue="sex" מראה שבכל
+מין הזכרים כבדים יותר, ו־Gentoo נשאר הכבד ביותר בשני המינים. המסקנה על
+המינים לא משתנה.</p>
+<h2 id="טעויות-נפוצות">טעויות נפוצות</h2>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 25%" />
+<col style="width: 23%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>טעות</th>
+<th>דוגמה</th>
+<th>מה קורה</th>
+<th>איך מונעים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>היסטוגרמה למשתנה בדיד</td>
+<td>histplot(t["Pclass"])</td>
+<td>עמודות עם רווחים, מטעה</td>
+<td>לשאול קודם: בדיד או רציף?</td>
+</tr>
+<tr class="even">
+<td>גרף בלי מסקנה</td>
+<td>גרף ואחריו תא ריק</td>
+<td>אפס נקודות בפרויקט</td>
+<td>כלל: מתחת לכל גרף משפט עם מספר</td>
+</tr>
+<tr class="odd">
+<td>מסקנה בלי מספר</td>
+<td>"יש הבדל"</td>
+<td>חלקי במחוון</td>
+<td>תבנית המשפט על הלוח</td>
+</tr>
+<tr class="even">
+<td>קשר כסיבה</td>
+<td>"הנמל גרם לשרידה"</td>
+<td>מסקנה שגויה</td>
+<td>לבדוק משתנה שלישי</td>
+</tr>
+<tr class="odd">
+<td>scatterplot על כל היהלומים</td>
+<td>54 אלף נקודות</td>
+<td>איטי וגוש אחד</td>
+<td>sample(2000, random_state=42)</td>
+</tr>
+<tr class="even">
+<td>countplot בלי order</td>
+<td>ליטוש בסדר אקראי</td>
+<td>קשה לקרוא</td>
+<td>order=[...]</td>
+</tr>
+<tr class="odd">
+<td>ci=None מספרים ישנים</td>
+<td>barplot(..., ci=None)</td>
+<td>אזהרה בגרסה החדשה</td>
+<td>errorbar=None</td>
+</tr>
+</tbody>
+</table>
+
+</main></body></html>

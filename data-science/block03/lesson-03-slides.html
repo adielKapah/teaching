@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בלוק 3: חקר נתונים (EDA)</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>/* Infographic theme – Intro to Data Science & ML. Copy this file as is for every deck in the unit. */
+:root {
+  --bg: #1D1464;
+  --bg2: #2A2180;
+  --teal: #00FFC5;
+  --pink: #EC008C;
+  --ink: #F4F2FF;
+  --soft: #CFCBF5;
+  --dim: #A9A3E6;
+  --dark: #120C45;
+}
+section {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Rubik', Arial, sans-serif;
+  padding: 112px 128px 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+  counter-increment: page;
+}
+section::after {
+  content: counter(page);
+  position: absolute;
+  left: 64px;
+  bottom: 40px;
+  font-size: 24px;
+  color: var(--dim);
+}
+/* corner marks */
+.d1 { position: absolute; right: 0; top: 0; width: 120px; height: 28px; background: var(--pink); }
+.d2 { position: absolute; left: 0; bottom: 0; width: 28px; height: 120px; background: var(--teal); }
+.tag { position: absolute; left: 128px; top: 40px; font-size: 24px; background: var(--pink); color: #FFF7FB; padding: 6px 20px; border-radius: 8px; font-weight: 500; }
+
+h2.t { font-size: 64px; color: var(--teal); text-align: center; font-weight: 700; line-height: 1.15; }
+p.body { font-size: 34px; line-height: 1.5; color: var(--soft); }
+p.big { font-size: 40px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+p.dim { color: var(--dim); }
+p.center { text-align: center; }
+p.lbl { font-size: 24px; color: var(--pink); font-weight: 700; }
+ul.list { font-size: 36px; line-height: 1.55; color: var(--soft); padding-right: 40px; }
+ul.list li { margin-bottom: 12px; }
+
+p.code, p.out {
+  font-family: 'Overpass Mono', 'Courier New', monospace;
+  font-size: 28px;
+  line-height: 1.5;
+  text-align: left;
+  border-radius: 14px;
+  padding: 24px 32px;
+}
+p.code { background: var(--bg2); color: var(--teal); }
+p.out { background: var(--dark); color: #FFFFFF; border: 2px solid var(--pink); }
+
+.cols { display: flex; gap: 64px; align-items: flex-start; flex: 1; }
+.cols .txt { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.cols .cc { flex: 1.25; display: flex; flex-direction: column; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+
+.cards { display: grid; gap: 28px; }
+.cards.g1 { grid-template-columns: 1fr; }
+.cards.g2 { grid-template-columns: 1fr 1fr; }
+.cards.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg2); border-radius: 20px; padding: 32px 36px; border-top: 8px solid var(--teal); }
+.card h3 { font-size: 40px; color: var(--teal); font-weight: 700; margin-bottom: 10px; }
+.card .cb { font-size: 32px; line-height: 1.45; color: var(--soft); }
+
+.steps { display: flex; gap: 24px; align-items: stretch; }
+.step { flex: 1; border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+.step.sa { background: var(--teal); color: var(--dark); }
+.step.sb { background: var(--pink); color: #FFF7FB; }
+.step .sn { font-size: 56px; font-weight: 700; line-height: 1; }
+.step h3 { font-size: 40px; font-weight: 700; }
+.step .sd { font-size: 28px; line-height: 1.4; }
+
+/* lesson opener */
+section.open { background: var(--bg2); justify-content: center; }
+.ob { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.onum { font-size: 180px; font-weight: 700; color: var(--teal); line-height: 1; }
+.oname { font-size: 88px; font-weight: 700; color: var(--ink); text-align: center; }
+.ogoal { font-size: 36px; color: var(--soft); text-align: center; }
+.opill { font-size: 28px; background: var(--pink); color: #FFF7FB; padding: 10px 32px; border-radius: 40px; }
+
+/* cover */
+section.cover { justify-content: center; }
+.cov { display: flex; flex-direction: column; gap: 32px; align-items: center; }
+.eyebrow { font-size: 32px; color: var(--pink); font-weight: 700; }
+.ct { font-size: 112px; color: var(--teal); font-weight: 700; text-align: center; line-height: 1.1; }
+.csub { font-size: 36px; color: var(--soft); text-align: center; }
+.cpills { display: flex; gap: 24px; }
+.pill { font-size: 30px; padding: 12px 36px; border-radius: 40px; font-weight: 500; }
+.pill.pa { background: var(--teal); color: var(--dark); }
+.pill.pb { background: var(--pink); color: #FFF7FB; }
+
+/* exit ticket */
+section.exit { background: var(--teal); color: var(--dark); }
+section.exit h2.t { color: var(--dark); }
+section.exit::after { color: var(--dark); }
+p.dark { color: var(--dark); }
+section.exit .lbl.dk { color: var(--dark); }
+p.ansdark { font-size: 36px; font-weight: 700; background: var(--dark); color: var(--teal); padding: 20px 32px; border-radius: 14px; }
+p.ans { font-size: 34px; font-weight: 700; background: var(--pink); color: #FFF7FB; padding: 18px 32px; border-radius: 14px; }
+
+.oralbox { background: var(--bg2); border-radius: 24px; padding: 40px 48px; border-right: 10px solid var(--pink); display: flex; flex-direction: column; gap: 24px; }
+
+/* grid tables */
+.grid3, .grid2 { display: flex; flex-direction: column; }
+.grow, .grow2 { display: grid; gap: 0; align-items: center; }
+.grow { grid-template-columns: 0.6fr 1.3fr 1fr; }
+.grow2 { grid-template-columns: 1fr 1.2fr; }
+.gh { background: var(--pink); }
+.gh .gc { color: #FFF7FB; font-weight: 700; }
+.gr1 { background: var(--bg2); }
+.gr2 { background: var(--bg); }
+.gc { font-size: 28px; padding: 12px 24px; color: var(--soft); }
+.gc.gcode { font-family: 'Overpass Mono', 'Courier New', monospace; color: var(--teal); text-align: left; font-size: 26px; }
+
+/* graph */
+.gimg { width: 820px; height: 474px; object-fit: contain; border-radius: 12px; }
+p.concl { font-size: 30px; line-height: 1.45; background: var(--pink); color: #FFF7FB; padding: 18px 28px; border-radius: 14px; }
+
+/* routes */
+.routes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.rcard { background: var(--bg2); border-radius: 20px; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; }
+.rcard.ra { border-top: 10px solid var(--teal); }
+.rcard.rb { border-top: 10px solid var(--pink); }
+.rcard > a { font-size: 40px; font-weight: 700; color: var(--teal); }
+.rsub { font-size: 24px; color: var(--dim); }
+ul.rl { font-size: 26px; line-height: 1.5; color: var(--soft); padding-right: 32px; }
+ul.rl a { color: var(--ink); }
+
+/* fragments */
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.3s; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block03/index.html">בלוק 3</a></nav>
+<h1>בלוק 3: חקר נתונים (EDA)</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="cover" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="cov"><p class="eyebrow">⁧מבוא למדעי הנתונים ולמידת מכונה⁩</p><h1 class="ct">⁧בלוק 3: חקר נתונים (EDA)⁩</h1><p class="csub">⁧לתאר נתונים במספרים ובגרפים, ולכתוב מסקנה מכל גרף⁩</p><div class="cpills"><p class="pill pa">⁧4 שיעורים⁩</p><p class="pill pb">⁧שיעורים 3.1 עד 3.4⁩</p><p class="pill pa">⁧10 נקודות בפרויקט⁩</p></div></div>
+<aside>שער הבלוק. חקר נתונים שווה 10 נקודות במחוון הפרויקט, וגרף בלי מסקנה לא מקבל ניקוד.</aside>
+</section>
+<section id="l1open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">3.1</p><h1 class="oname">⁧סטטיסטיקה תיאורית⁩</h1><p class="ogoal">⁧לתאר מרכז ופיזור, ולמצוא חריגים בכלל 1.5 IQR⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 3.1. לתאר מרכז ופיזור, ולמצוא חריגים בכלל 1.5 IQR</aside>
+</section>
+<section id="l1center" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧איפה המרכז?⁩</h2><div class="cards g2"><div class="card"><h3>⁧ממוצע⁩</h3><p class="cb">⁧סכום חלקי כמות. ערך קיצוני אחד מזיז אותו⁩</p></div><div class="card"><h3>⁧חציון⁩</h3><p class="cb">⁧הערך האמצעי אחרי מיון. לא זז בגלל קצוות⁩</p></div></div><p class="body center dim">⁧כשהממוצע גדול בהרבה מהחציון, יש זנב של ערכים גדולים.⁩</p>
+<aside>דוגמה על הלוח: משכורות בכיתה, ואז מצטרף מיליונר. מה קורה לממוצע ומה לחציון?</aside>
+</section>
+<section id="l1mean" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧ממוצע וחציון בקוד⁩</h2><div class="cols"><div class="txt"><p class="body">⁧ברשימה הקטנה הממוצע 5 והחציון 4.5.⁩</p><p class="body">⁧במחירי היהלומים הממוצע גדול מהחציון בכ־1,500 דולר.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">x&#160;=&#160;pd.Series([2,&#160;4,&#160;4,&#160;4,&#160;5,&#160;5,&#160;7,&#160;9])<br>print(x.mean(),&#160;x.median())<br>print(round(d['price'].mean()),&#160;d['price'].median())</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">5.0&#160;4.5<br>3933&#160;2401.0</p></div></div></div>
+<aside>הפער ביהלומים בא מזנב של יהלומים יקרים מאוד.</aside>
+</section>
+<section id="l1std" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧פיזור: סטיית תקן⁩</h2><div class="cols"><div class="txt"><p class="body">⁧סטיית התקן אומרת כמה רחוק הערכים מהממוצע, בממוצע.⁩</p><p class="body">⁧היא באותן יחידות כמו הנתונים: דולרים, שנים, ק״ג.⁩</p><p class="body dim">⁧ב־pandas החישוב מחלק ב־n פחות 1, וב־numpy ב־n.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">print(round(t['Age'].std(),&#160;1))<br>print(round(t['Fare'].std(),&#160;1))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">14.5<br>49.7</p></div></div></div>
+<aside>גיל: 14.5 שנים סביב ממוצע של 29.7. מחיר: 49.7, יותר מהממוצע עצמו. פיזור עצום.</aside>
+</section>
+<section id="l1iqr" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧רבעונים, IQR וחריגים⁩</h2><div class="cols"><div class="txt"><p class="body">⁧Q1 ו־Q3 תוחמים את חצי הנתונים האמצעי.⁩</p><p class="body">⁧חריג מלמעלה: ערך גדול מ־Q3 ועוד 1.5 כפול IQR.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">q1&#160;=&#160;t['Fare'].quantile(0.25)<br>q3&#160;=&#160;t['Fare'].quantile(0.75)<br>iqr&#160;=&#160;q3&#160;-&#160;q1<br>upper&#160;=&#160;q3&#160;+&#160;1.5&#160;*&#160;iqr<br>print(q1,&#160;q3,&#160;round(upper,&#160;2))<br>print((t['Fare']&#160;&gt;&#160;upper).sum())</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">7.9104&#160;31.0&#160;65.63<br>116</p></div></div></div>
+<aside>116 כרטיסים חריגים מלמעלה. חריג הוא לא טעות: אלה כרטיסים יקרים אמיתיים.</aside>
+</section>
+<section id="l1wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: מה יקרה לשניהם אם נמחק את 100?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">22.0&#160;3.0</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">a&#160;=&#160;pd.Series([1,&#160;2,&#160;3,&#160;4,&#160;100])<br>print(a.mean(),&#160;a.median())</p></div></div></div>
+<aside>תשובה: 22.0 ואז 3.0. בלי 100: ממוצע 2.5 וחציון 2.5.</aside>
+</section>
+<section id="l1oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧הסבירו: ההבדל בין חריג לבין טעות. מתי מוחקים חריג ומתי משאירים?⁩</p><ul class="list"><li>⁧דוגמה לחריג אמיתי: כרטיס של 512 לירות⁩</li><li>⁧דוגמה לטעות: יהלום שהממדים שלו אפס⁩</li><li>⁧בפרויקט: כל מחיקה צריכה נימוק⁩</li></ul></div>
+<aside>שאלה קבועה בבחינה על הפרויקט: למה מחקת את השורות האלה?</aside>
+</section>
+<section id="l1exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧במחירי היהלומים הממוצע 3,933 והחציון 2,401. מה זה אומר על הנתונים?⁩</p><div class="fragment"><p class="ansdark">⁧יש זנב של יהלומים יקרים מאוד שמושכים את הממוצע למעלה. רוב היהלומים זולים.⁩</p></div>
+</section>
+<section id="l2open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">3.2</p><h1 class="oname">⁧גרפים למשתנה אחד⁩</h1><p class="ogoal">⁧לבחור גרף לפי סוג המשתנה ולכתוב מסקנה⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 3.2. לבחור גרף לפי סוג המשתנה ולכתוב מסקנה</aside>
+</section>
+<section id="l2kinds" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧איזה גרף למשתנה אחד?⁩</h2><div class="cards g2"><div class="card"><h3>⁧משתנה בדיד⁩</h3><p class="cb">⁧קטגוריות כמו ליטוש, מין, מחלקה: countplot⁩</p></div><div class="card"><h3>⁧משתנה רציף⁩</h3><p class="cb">⁧מספרים כמו מחיר, גיל: histplot, kdeplot, boxplot⁩</p></div></div><p class="body center dim">⁧שאלה ראשונה לפני כל גרף: איזה סוג משתנה יש לי?⁩</p>
+<aside>בדיד: יש מספר קטן של ערכים אפשריים. רציף: כל מספר בטווח אפשרי.</aside>
+</section>
+<section id="l2count" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧countplot⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-03-slides-img/74aab79af5280c96f4ae33647f9d788d" alt="Bar chart of diamond counts by cut, Ideal tallest"><p class="concl">⁧מסקנה: Ideal הכי נפוץ (21,551) ו־Fair הכי נדיר (1,610).⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">order&#160;=&#160;["Fair",&#160;"Good",&#160;"Very&#160;Good",<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"Premium",&#160;"Ideal"]<br>sns.countplot(x="cut",&#160;data=d,&#160;order=order)<br>plt.show()</p></div></div></div>
+<aside>order קובע את סדר העמודות. בלי order הסדר שרירותי.</aside>
+</section>
+<section id="l2hist" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧היסטוגרמה⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-03-slides-img/0000f44532f37ebc20d6eab416a46365" alt="Histogram of diamond prices with a long right tail, red mean line right of green median line"><p class="concl">⁧מסקנה: רוב היהלומים זולים, ויש זנב ארוך של יקרים. לכן הממוצע (אדום) מימין לחציון (ירוק).⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">ax&#160;=&#160;sns.histplot(d["price"],&#160;bins=40)<br>ax.axvline(d["price"].mean(),&#160;color="red")<br>ax.axvline(d["price"].median(),&#160;color="green")<br>plt.show()</p></div></div></div>
+<aside>לחבר לשיעור 3.1: כאן רואים בעין למה הממוצע גדול מהחציון.</aside>
+</section>
+<section id="l2box" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧boxplot⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-03-slides-img/ef85516b5d7d51d7d6e68bb3921cafa2" alt="Box plot of Titanic fares with many outlier points to the right"><p class="concl">⁧מסקנה: רוב הכרטיסים מתחת ל־31 (Q3), ויש הרבה חריגים יקרים עד 512.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">sns.boxplot(x=t["Fare"])<br>plt.show()</p></div></div></div>
+<aside>הקופסה היא Q1 עד Q3, הקו בתוכה הוא החציון, והנקודות הן חריגים לפי 1.5 IQR.</aside>
+</section>
+<section id="l2wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: כמה עמודות יהיו ב־countplot של s, ומה גובה הגבוהה?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">3<br>3</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">s&#160;=&#160;pd.Series(['S',&#160;'C',&#160;'S',&#160;'Q',&#160;'S'])<br>print(s.value_counts()['S'])<br>print(s.nunique())</p></div></div></div>
+<aside>תשובה: 3 ואז 3. ב־countplot יהיו 3 עמודות, והגבוהה (S) בגובה 3.</aside>
+</section>
+<section id="l2change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧בהיסטוגרמה של המחיר, שנו את bins ל־10 ואז ל־100. מה משתנה, ומה נשאר?⁩</p><ul class="list"><li>⁧10: מעט עמודות רחבות, הזנב פחות ברור⁩</li><li>⁧100: הרבה עמודות צרות, יותר רעש⁩</li><li>⁧הצורה הכללית נשארת⁩</li></ul></div>
+<aside>שינוי במקום טיפוסי לבחינה: פרמטר אחד בגרף, ומשפט על מה שהשתנה.</aside>
+</section>
+<section id="l2exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧לעמודה Embarked יש שלושה ערכים: C, Q, S. איזה גרף מתאים לה, ולמה?⁩</p><div class="fragment"><p class="ansdark">⁧countplot, כי זה משתנה בדיד. היסטוגרמה מתאימה למספרים רציפים.⁩</p></div>
+</section>
+<section id="l3open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">3.3</p><h1 class="oname">⁧גרפים לשני משתנים⁩</h1><p class="ogoal">⁧להראות קשר בין שני משתנים, ולהוסיף שלישי בצבע⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 3.3. להראות קשר בין שני משתנים, ולהוסיף שלישי בצבע</aside>
+</section>
+<section id="l3map" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧איזה גרף לשני משתנים?⁩</h2><div class="steps"><div class="step sa"><p class="sn">1</p><h3>⁧בדיד ורציף⁩</h3><p class="sd">⁧barplot או boxplot⁩</p></div><div class="step sb"><p class="sn">2</p><h3>⁧רציף ורציף⁩</h3><p class="sd">⁧scatterplot ו־heatmap⁩</p></div><div class="step sa"><p class="sn">3</p><h3>⁧בדיד ובדיד⁩</h3><p class="sd">⁧countplot עם hue⁩</p></div></div><p class="body center dim">⁧hue צובע לפי משתנה שלישי.⁩</p>
+<aside>לתלות את השקף הזה בכיתה. בבחינה בעל פה ישאלו למה בחרת בגרף.</aside>
+</section>
+<section id="l3bar" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧barplot: ממוצע לכל קבוצה⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-03-slides-img/0dd84a2ce4f045477798677a18a2fbe3" alt="Bar chart of Titanic survival rate by class, first class highest"><p class="concl">⁧מסקנה: ככל שהמחלקה טובה יותר, השרידה גבוהה יותר: 63% במחלקה 1 ו־24% במחלקה 3.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">sns.barplot(x="Pclass",&#160;y="Survived",<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;data=t,&#160;errorbar=None)<br>plt.show()</p></div></div></div>
+<aside>הגובה הוא ממוצע של 0 ו־1, כלומר שיעור השורדים. errorbar=None מוריד את קו אי־הוודאות.</aside>
+</section>
+<section id="l3scatter" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧scatterplot⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-03-slides-img/6e427f938d16adfc51c90d6bc550b3cb" alt="Scatter plot of diamond carat against price colored by cut, rising curve"><p class="concl">⁧מסקנה: ככל שהיהלום כבד יותר הוא יקר יותר, והקשר חזק מאוד.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">s&#160;=&#160;d.sample(2000,&#160;random_state=42)<br>sns.scatterplot(x="carat",&#160;y="price",<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;hue="cut",&#160;data=s,&#160;s=15)<br>plt.show()</p></div></div></div>
+<aside>מדגם של 2,000 נקודות, כדי שהנקודות לא יסתירו זו את זו.</aside>
+</section>
+<section id="l3heat" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מתאם ו־heatmap⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-03-slides-img/9f24e97a681d9c45f0e0a2a673f991ea" alt="Heatmap of correlations between carat, depth, table and price; carat and price 0.92"><p class="concl">⁧מסקנה: המשקל קשור חזק מאוד למחיר (0.92). עומק ושולחן כמעט לא קשורים למחיר.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">corr&#160;=&#160;d[["carat",&#160;"depth",<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"table",&#160;"price"]].corr()<br>sns.heatmap(corr,&#160;annot=True,&#160;fmt=".2f",<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;cmap="coolwarm",&#160;vmin=-1,&#160;vmax=1)<br>plt.show()</p></div></div></div>
+<aside>מתאם בין 1- ל־1. קרוב ל־0 אומר שאין קשר קווי, לא בהכרח שאין קשר בכלל.</aside>
+</section>
+<section id="l3wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: ומה אם b היה 2, 4, 6, 8?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">-1.0</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">a&#160;=&#160;pd.Series([1,&#160;2,&#160;3,&#160;4])<br>b&#160;=&#160;pd.Series([8,&#160;6,&#160;4,&#160;2])<br>print(a.corr(b))</p></div></div></div>
+<aside>תשובה: 1- (אחד עולה, השני יורד בקו ישר). עם 2, 4, 6, 8 התשובה 1.</aside>
+</section>
+<section id="l3change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧בגרף הפיזור של היהלומים, החליפו את hue ל־color והוסיפו size='depth'. מה קל יותר לראות, ומה קשה יותר?⁩</p><ul class="list"><li>⁧משנים שני פרמטרים בלבד⁩</li><li>⁧מריצים ומסתכלים על המקרא⁩</li><li>⁧משפט אחד: מה הגרף מראה עכשיו⁩</li></ul></div>
+<aside>התשובה פתוחה. העיקר: התלמיד משנה לבד ומסביר במשפט.</aside>
+</section>
+<section id="l3exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧באיזה גרף תראו אם מחיר הכרטיס קשור לגיל הנוסע?⁩</p><div class="fragment"><p class="ansdark">⁧scatterplot, כי שני המשתנים רציפים. אפשר להוסיף hue של Survived.⁩</p></div>
+</section>
+<section id="l4open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">3.4</p><h1 class="oname">⁧מגרף למסקנה⁩</h1><p class="ogoal">⁧שאלה, גרף, מסקנה עם מספר: כמו בפרויקט⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 3.4. שאלה, גרף, מסקנה עם מספר: כמו בפרויקט</aside>
+</section>
+<section id="l4three" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שלושה צעדים⁩</h2><div class="steps"><div class="step sa"><p class="sn">1</p><h3>⁧שאלה⁩</h3><p class="sd">⁧מה רוצים לדעת?⁩</p></div><div class="step sb"><p class="sn">2</p><h3>⁧גרף⁩</h3><p class="sd">⁧לפי סוג המשתנים⁩</p></div><div class="step sa"><p class="sn">3</p><h3>⁧מסקנה⁩</h3><p class="sd">⁧משפט אחד עם מספר⁩</p></div></div><p class="body center dim">⁧מסקנה חלשה: רואים שיש הבדל. מסקנה טובה: Gentoo כבד בכ־1,300 גרם.⁩</p>
+<aside>זה המבנה של כל גרף בפרויקט.</aside>
+</section>
+<section id="l4peng" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧דוגמה מלאה: פינגווינים⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-03-slides-img/fab3b0ec8232ef16d04611416b15100b" alt="Box plots of penguin body mass by species, Gentoo clearly heavier"><p class="concl">⁧מסקנה: Gentoo הכי כבד (חציון 5,000 גרם). Adelie ו־Chinstrap דומים (3,700), ולכן המשקל לבד לא יבדיל ביניהם.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">sns.boxplot(x="species",&#160;y="body_mass_g",<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;data=p)<br>plt.show()</p></div></div></div>
+<aside>החלק האחרון של המסקנה כבר חושב על המודל: איזה מאפיין יעזור לסווג.</aside>
+</section>
+<section id="l4cause" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧קשר הוא לא סיבה⁩</h2><div class="cards g2"><div class="card"><h3>⁧מה רואים⁩</h3><p class="cb">⁧נוסעים שעלו בנמל C שרדו יותר: 55%⁩</p></div><div class="card"><h3>⁧מה באמת קורה⁩</h3><p class="cb">⁧חצי מהם היו במחלקה 1, ושם השרידה גבוהה⁩</p></div></div><p class="body center dim">⁧לפני שכותבים 'גרם ל', בודקים משתנה שלישי.⁩</p>
+<aside>חוזר לתעלומת היהלומים מבלוק 2. 50.6% מנוסעי C במחלקה 1.</aside>
+</section>
+<section id="l4wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: איזה גרף יראה את התשובה הראשונה?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">Gentoo<br>3</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">print(p.groupby('species')['body_mass_g'].median().idxmax())<br>print(p['island'].nunique())</p></div></div></div>
+<aside>תשובה: Gentoo ואז 3. boxplot של משקל לפי מין, כמו בשקף הקודם.</aside>
+</section>
+<section id="l4oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧בחרו גרף אחד מהשיעור והציגו אותו לחבר בדקה: מה השאלה, למה הגרף הזה, ומה המסקנה.⁩</p><ul class="list"><li>⁧שאלה במשפט אחד⁩</li><li>⁧נימוק לבחירת הגרף לפי סוג המשתנים⁩</li><li>⁧מסקנה עם מספר⁩</li></ul></div>
+<aside>תרגול ישיר לרכיב 'הסבר הפרויקט וחלקיו' (20 נקודות).</aside>
+</section>
+<section id="l4exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧שפרו את המסקנה: 'בגרף רואים שיש הבדל בין המחלקות'.⁩</p><div class="fragment"><p class="ansdark">⁧למשל: במחלקה 1 שרדו 63% מהנוסעים ובמחלקה 3 רק 24%.⁩</p></div>
+</section>
+<section id="summary" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כל הפקודות של הבלוק⁩</h2><div class="grid2"><div class="grow2 gr2"><p class="gc">⁧מרכז⁩</p><p class="gc gcode" dir="ltr" lang="en">mean, median</p></div><div class="grow2 gr1"><p class="gc">⁧פיזור⁩</p><p class="gc gcode" dir="ltr" lang="en">std, var, quantile</p></div><div class="grow2 gr2"><p class="gc">⁧חריגים⁩</p><p class="gc gcode" dir="ltr" lang="en">q3 + 1.5 * iqr</p></div><div class="grow2 gr1"><p class="gc">⁧סיכום מהיר⁩</p><p class="gc gcode" dir="ltr" lang="en">describe()</p></div><div class="grow2 gr2"><p class="gc">⁧משתנה בדיד⁩</p><p class="gc gcode" dir="ltr" lang="en">sns.countplot</p></div><div class="grow2 gr1"><p class="gc">⁧משתנה רציף⁩</p><p class="gc gcode" dir="ltr" lang="en">sns.histplot, kdeplot, boxplot</p></div><div class="grow2 gr2"><p class="gc">⁧בדיד ורציף⁩</p><p class="gc gcode" dir="ltr" lang="en">sns.barplot, boxplot</p></div><div class="grow2 gr1"><p class="gc">⁧רציף ורציף⁩</p><p class="gc gcode" dir="ltr" lang="en">sns.scatterplot, df.corr(), sns.heatmap</p></div><div class="grow2 gr2"><p class="gc">⁧משתנה שלישי⁩</p><p class="gc gcode" dir="ltr" lang="en">hue=, size=</p></div></div>
+<aside>שקף לתלות בכיתה או להדפיס. בבוחן של הבלוק אפשר לשאול על כל שורה.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

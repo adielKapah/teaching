@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בלוק 6: הכנת נתונים ו־SVM</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>/* Infographic theme – Intro to Data Science & ML. Copy this file as is for every deck in the unit. */
+:root {
+  --bg: #1D1464;
+  --bg2: #2A2180;
+  --teal: #00FFC5;
+  --pink: #EC008C;
+  --ink: #F4F2FF;
+  --soft: #CFCBF5;
+  --dim: #A9A3E6;
+  --dark: #120C45;
+}
+section {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Rubik', Arial, sans-serif;
+  padding: 112px 128px 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+  counter-increment: page;
+}
+section::after {
+  content: counter(page);
+  position: absolute;
+  left: 64px;
+  bottom: 40px;
+  font-size: 24px;
+  color: var(--dim);
+}
+/* corner marks */
+.d1 { position: absolute; right: 0; top: 0; width: 120px; height: 28px; background: var(--pink); }
+.d2 { position: absolute; left: 0; bottom: 0; width: 28px; height: 120px; background: var(--teal); }
+.tag { position: absolute; left: 128px; top: 40px; font-size: 24px; background: var(--pink); color: #FFF7FB; padding: 6px 20px; border-radius: 8px; font-weight: 500; }
+
+h2.t { font-size: 64px; color: var(--teal); text-align: center; font-weight: 700; line-height: 1.15; }
+p.body { font-size: 34px; line-height: 1.5; color: var(--soft); }
+p.big { font-size: 40px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+p.dim { color: var(--dim); }
+p.center { text-align: center; }
+p.lbl { font-size: 24px; color: var(--pink); font-weight: 700; }
+ul.list { font-size: 36px; line-height: 1.55; color: var(--soft); padding-right: 40px; }
+ul.list li { margin-bottom: 12px; }
+
+p.code, p.out {
+  font-family: 'Overpass Mono', 'Courier New', monospace;
+  font-size: 28px;
+  line-height: 1.5;
+  text-align: left;
+  border-radius: 14px;
+  padding: 24px 32px;
+}
+p.code { background: var(--bg2); color: var(--teal); }
+p.out { background: var(--dark); color: #FFFFFF; border: 2px solid var(--pink); }
+
+.cols { display: flex; gap: 64px; align-items: flex-start; flex: 1; }
+.cols .txt { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.cols .cc { flex: 1.25; display: flex; flex-direction: column; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+
+.cards { display: grid; gap: 28px; }
+.cards.g1 { grid-template-columns: 1fr; }
+.cards.g2 { grid-template-columns: 1fr 1fr; }
+.cards.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg2); border-radius: 20px; padding: 32px 36px; border-top: 8px solid var(--teal); }
+.card h3 { font-size: 40px; color: var(--teal); font-weight: 700; margin-bottom: 10px; }
+.card .cb { font-size: 32px; line-height: 1.45; color: var(--soft); }
+
+.steps { display: flex; gap: 24px; align-items: stretch; }
+.step { flex: 1; border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+.step.sa { background: var(--teal); color: var(--dark); }
+.step.sb { background: var(--pink); color: #FFF7FB; }
+.step .sn { font-size: 56px; font-weight: 700; line-height: 1; }
+.step h3 { font-size: 40px; font-weight: 700; }
+.step .sd { font-size: 28px; line-height: 1.4; }
+
+/* lesson opener */
+section.open { background: var(--bg2); justify-content: center; }
+.ob { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.onum { font-size: 180px; font-weight: 700; color: var(--teal); line-height: 1; }
+.oname { font-size: 88px; font-weight: 700; color: var(--ink); text-align: center; }
+.ogoal { font-size: 36px; color: var(--soft); text-align: center; }
+.opill { font-size: 28px; background: var(--pink); color: #FFF7FB; padding: 10px 32px; border-radius: 40px; }
+
+/* cover */
+section.cover { justify-content: center; }
+.cov { display: flex; flex-direction: column; gap: 32px; align-items: center; }
+.eyebrow { font-size: 32px; color: var(--pink); font-weight: 700; }
+.ct { font-size: 112px; color: var(--teal); font-weight: 700; text-align: center; line-height: 1.1; }
+.csub { font-size: 36px; color: var(--soft); text-align: center; }
+.cpills { display: flex; gap: 24px; }
+.pill { font-size: 30px; padding: 12px 36px; border-radius: 40px; font-weight: 500; }
+.pill.pa { background: var(--teal); color: var(--dark); }
+.pill.pb { background: var(--pink); color: #FFF7FB; }
+
+/* exit ticket */
+section.exit { background: var(--teal); color: var(--dark); }
+section.exit h2.t { color: var(--dark); }
+section.exit::after { color: var(--dark); }
+p.dark { color: var(--dark); }
+section.exit .lbl.dk { color: var(--dark); }
+p.ansdark { font-size: 36px; font-weight: 700; background: var(--dark); color: var(--teal); padding: 20px 32px; border-radius: 14px; }
+p.ans { font-size: 34px; font-weight: 700; background: var(--pink); color: #FFF7FB; padding: 18px 32px; border-radius: 14px; }
+
+.oralbox { background: var(--bg2); border-radius: 24px; padding: 40px 48px; border-right: 10px solid var(--pink); display: flex; flex-direction: column; gap: 24px; }
+
+/* grid tables */
+.grid3, .grid2 { display: flex; flex-direction: column; }
+.grow, .grow2 { display: grid; gap: 0; align-items: center; }
+.grow { grid-template-columns: 0.6fr 1.3fr 1fr; }
+.grow2 { grid-template-columns: 1fr 1.2fr; }
+.gh { background: var(--pink); }
+.gh .gc { color: #FFF7FB; font-weight: 700; }
+.gr1 { background: var(--bg2); }
+.gr2 { background: var(--bg); }
+.gc { font-size: 28px; padding: 12px 24px; color: var(--soft); }
+.gc.gcode { font-family: 'Overpass Mono', 'Courier New', monospace; color: var(--teal); text-align: left; font-size: 26px; }
+
+/* graph */
+.gimg { width: 820px; height: 474px; object-fit: contain; border-radius: 12px; }
+p.concl { font-size: 30px; line-height: 1.45; background: var(--pink); color: #FFF7FB; padding: 18px 28px; border-radius: 14px; }
+
+/* routes */
+.routes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.rcard { background: var(--bg2); border-radius: 20px; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; }
+.rcard.ra { border-top: 10px solid var(--teal); }
+.rcard.rb { border-top: 10px solid var(--pink); }
+.rcard > a { font-size: 40px; font-weight: 700; color: var(--teal); }
+.rsub { font-size: 24px; color: var(--dim); }
+ul.rl { font-size: 26px; line-height: 1.5; color: var(--soft); padding-right: 32px; }
+ul.rl a { color: var(--ink); }
+
+/* fragments */
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.3s; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block06/index.html">בלוק 6</a></nav>
+<h1>בלוק 6: הכנת נתונים ו־SVM</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="cover" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="cov"><p class="eyebrow">⁧מבוא למדעי הנתונים ולמידת מכונה⁩</p><h1 class="ct">⁧בלוק 6: הכנת נתונים ו־SVM⁩</h1><p class="csub">⁧מנתונים גולמיים למודל: חסרים, קידוד, נרמול, מאפיינים חדשים וצנרת מלאה⁩</p><div class="cpills"><p class="pill pa">⁧5 שיעורים⁩</p><p class="pill pb">⁧שיעורים 6.1 עד 6.5⁩</p><p class="pill pa">⁧הלב של הפרויקט⁩</p></div></div>
+<aside>בפרויקט רוב העבודה היא הכנת הנתונים, ושם גם רוב השאלות בבחינה: למה מחקת, למה חציון, למה one-hot.</aside>
+</section>
+<section id="l1open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">6.1</p><h1 class="oname">⁧ערכים חסרים וחריגים⁩</h1><p class="ogoal">⁧להחליט לכל עמודה: למחוק, להשלים, או להשאיר⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 6.1. להחליט לכל עמודה: למחוק, להשלים, או להשאיר</aside>
+</section>
+<section id="l1miss" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה חסר בטיטאניק?⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-06-slides-img/0177953bcc26799cc0a0775759ddc84f" alt="Bar chart of missing values: Age 177, Cabin 687, Embarked 2"><p class="concl">⁧מסקנה: ב־Cabin חסר כמעט הכול, ב־Age חסר חמישית, וב־Embarked רק 2.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">missing&#160;=&#160;t.isnull().sum()<br>missing&#160;=&#160;missing[missing&#160;&gt;&#160;0]<br>sns.barplot(x=missing.index,&#160;y=missing.values)<br>plt.xlabel("column")<br>plt.ylabel("missing&#160;values")<br>plt.show()</p></div></div></div>
+<aside>sklearn נכשל על NaN. לכן isnull().sum() הוא הצעד הראשון בכל פרויקט.</aside>
+</section>
+<section id="l1three" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שלוש דרכים⁩</h2><div class="cards g3"><div class="card"><h3>⁧מחיקת שורות⁩</h3><p class="cb">⁧כשחסרות מעט שורות⁩</p></div><div class="card"><h3>⁧מחיקת עמודה⁩</h3><p class="cb">⁧כשחסר רוב העמודה⁩</p></div><div class="card"><h3>⁧השלמה⁩</h3><p class="cb">⁧חציון, ממוצע או הערך הנפוץ⁩</p></div></div><p class="body center dim">⁧לכל עמודה מחליטים בנפרד, וכותבים במחברת למה.⁩</p>
+<aside>Cabin: מחיקת עמודה. Embarked: הערך הנפוץ. Age: חציון.</aside>
+</section>
+<section id="l1fill" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧השלמה בקוד⁩</h2><div class="cols"><div class="txt"><p class="body">⁧תמיד מציבים חזרה לעמודה.⁩</p><p class="body">⁧החציון 28 והממוצע 29.7.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">dd&#160;=&#160;t.drop(columns=['Cabin'])<br>mode&#160;=&#160;dd['Embarked'].mode()[0]<br>dd['Embarked']&#160;=&#160;dd['Embarked'].fillna(mode)<br>dd['Age']&#160;=&#160;dd['Age'].fillna(dd['Age'].median())<br>print(dd.isnull().sum().sum())</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">0</p></div></div></div>
+<aside>חציון ולא ממוצע: החציון לא זז בגלל כמה נוסעים זקנים מאוד.</aside>
+</section>
+<section id="l1trap" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מלכודת של pandas 3⁩</h2><div class="cols"><div class="txt"><p class="body">⁧השורה הזו לא משנה את הטבלה.⁩</p><p class="body">⁧inplace על עמודה לא עובד יותר.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">tt&#160;=&#160;t.copy()<br>tt['Age'].fillna(28,&#160;inplace=True)<br>print(tt['Age'].isnull().sum())</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">177</p></div></div></div>
+<aside>זה הבאג השקט במחברת Titanic-Adv של אריאל. התיקון: tt['Age'] = tt['Age'].fillna(28).</aside>
+</section>
+<section id="l1fare" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧חריגים במחיר⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-06-slides-img/6d78064de50a0ac06f194d2482ec6656" alt="Box plot of Fare by Pclass; first class has many high outliers up to 512"><p class="concl">⁧מסקנה: המחירים הקיצוניים כמעט כולם במחלקה ראשונה. הם אמיתיים, ולכן לא מוחקים אותם.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">sns.boxplot(x="Pclass",&#160;y="Fare",&#160;data=t)<br>plt.show()</p></div></div></div>
+<aside>לפי IQR יש 116 חריגים ב־Fare, מעל 65.63. מוחקים חריג רק כשהוא טעות, כמו גיל 300.</aside>
+</section>
+<section id="l1wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: ומה היה יוצא עם ממוצע?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">1<br>[1.0,&#160;2.0,&#160;3.0,&#160;4.0,&#160;100.0]</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">s&#160;=&#160;pd.Series([1,&#160;2,&#160;None,&#160;4,&#160;100])<br>print(s.isnull().sum())<br>print(s.fillna(s.median()).tolist())</p></div></div></div>
+<aside>תשובה: 1 ואז 1.0, 2.0, 3.0, 4.0, 100.0. עם ממוצע: 26.75 במקום החסר.</aside>
+</section>
+<section id="l1oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧לכל עמודה עם חסרים בטיטאניק: מה עשיתם, ולמה?⁩</p><ul class="list"><li>⁧Cabin נמחקה כי חסרה ברובה⁩</li><li>⁧Embarked הושלמה בערך הנפוץ⁩</li><li>⁧Age בחציון, ולמה לא ממוצע⁩</li></ul></div>
+<aside>השאלה הזו תופיע כמעט בכל בחינה על פרויקט.</aside>
+</section>
+<section id="l1exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧בעמודה חסרים 3 ערכים מתוך 10,000. מה תעשו?⁩</p><div class="fragment"><p class="ansdark">⁧מוחקים את 3 השורות או משלימים. מעט כל כך שזה כמעט לא משנה.⁩</p></div>
+</section>
+<section id="l2open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">6.2</p><h1 class="oname">⁧קידוד⁩</h1><p class="ogoal">⁧להפוך טקסט למספרים בלי להמציא סדר⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 6.2. להפוך טקסט למספרים בלי להמציא סדר</aside>
+</section>
+<section id="l2two" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שתי דרכים⁩</h2><div class="cards g2"><div class="card"><h3>⁧ordinal עם map⁩</h3><p class="cb">⁧כשיש סדר, או רק שני ערכים⁩</p></div><div class="card"><h3>⁧one-hot עם get_dummies⁩</h3><p class="cb">⁧כשאין סדר בין הערכים⁩</p></div></div><p class="body center dim">⁧Embarked כ־0, 1, 2 ממציא סדר שלא קיים.⁩</p>
+<aside>שאלה לכיתה: האם הנמל Q גדול מהנמל C? אז למה לתת לו מספר גדול יותר?</aside>
+</section>
+<section id="l2map" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧map לשני ערכים⁩</h2><div class="cols"><div class="txt"><p class="body">⁧male הופך ל־0, female ל־1.⁩</p><p class="body">⁧בודקים את השרידות לפי מין.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">d2&#160;=&#160;t.copy()<br>d2['Sex']&#160;=&#160;d2['Sex'].map({'male':&#160;0,&#160;'female':&#160;1})<br>print(d2.groupby('Sex')['Survived']<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.mean().round(3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">Sex<br>0&#160;&#160;&#160;&#160;0.189<br>1&#160;&#160;&#160;&#160;0.742<br>Name:&#160;Survived,&#160;dtype:&#160;float64</p></div></div></div>
+<aside>74% מהנשים שרדו, 19% מהגברים. Sex הוא כנראה המאפיין החזק ביותר.</aside>
+</section>
+<section id="l2dum" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧one-hot ל־Embarked⁩</h2><div class="cols"><div class="txt"><p class="body">⁧עמודה לכל נמל, עם 0 או 1.⁩</p><p class="body">⁧dtype=int נותן 0 ו־1.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">d2['Embarked']&#160;=&#160;d2['Embarked'].fillna('S')<br>d2&#160;=&#160;pd.get_dummies(d2,&#160;columns=['Embarked'],<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;dtype=int)<br>print(d2.filter(like='Emb').head(3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">&#160;&#160;&#160;Embarked_C&#160;&#160;Embarked_Q&#160;&#160;Embarked_S<br>0&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;0&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;0&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;1<br>1&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;1&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;0&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;0<br>2&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;0&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;0&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;1</p></div></div></div>
+<aside>בכל שורה יש בדיוק 1 אחד בין שלוש העמודות.</aside>
+</section>
+<section id="l2cut" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧ordinal ביהלומים⁩</h2><div class="cols"><div class="txt"><p class="body">⁧cut מסודר מ־Fair עד Ideal.⁩</p><p class="body">⁧ממפים לפי הסדר.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">order&#160;=&#160;{'Fair':&#160;0,&#160;'Good':&#160;1,&#160;'Very&#160;Good':&#160;2,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;'Premium':&#160;3,&#160;'Ideal':&#160;4}<br>dia['cut_num']&#160;=&#160;dia['cut'].map(order)<br>print(dia['cut_num'].isnull().sum())<br>print(dia['cut_num'].value_counts().sort_index()<br>&#160;&#160;&#160;&#160;&#160;&#160;.tolist())</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">0<br>[1610,&#160;4906,&#160;12082,&#160;13791,&#160;21551]</p></div></div></div>
+<aside>בודקים תמיד שאין NaN אחרי map. שגיאת כתיב במילון הופכת ערך ל־NaN בלי שום הודעה.</aside>
+</section>
+<section id="l2wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: מה הבעיה בשורה השנייה?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">(4,&#160;3)<br>1</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">s&#160;=&#160;pd.Series(['S',&#160;'C',&#160;'S',&#160;'Q'])<br>print(pd.get_dummies(s,&#160;dtype=int).shape)<br>print(s.map({'S':&#160;0,&#160;'C':&#160;1}).isnull().sum())</p></div></div></div>
+<aside>תשובה: (4, 3) ואז 1. Q חסר במילון והפך ל־NaN.</aside>
+</section>
+<section id="l2oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧הסבירו למה Embarked קודד ב־one-hot ו־cut ב־ordinal.⁩</p><ul class="list"><li>⁧ל־cut יש סדר של איכות⁩</li><li>⁧לנמלים אין סדר⁩</li><li>⁧מה היה קורה עם 0, 1, 2 לנמלים⁩</li></ul></div>
+<aside>שאלה קלאסית בבחינה. תלמיד שעונה כי ככה היה בקוד לא מקבל ניקוד.</aside>
+</section>
+<section id="l2exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧עמודה של עיר מגורים עם 5 ערים. איך תקודדו, ולמה?⁩</p><div class="fragment"><p class="ansdark">⁧one-hot: אין סדר בין ערים. נקבל 5 עמודות של 0 ו־1.⁩</p></div>
+</section>
+<section id="l3open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">6.3</p><h1 class="oname">⁧נרמול⁩</h1><p class="ogoal">⁧להביא את כל המאפיינים לאותה סקאלה, בלי לדלוף⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 6.3. להביא את כל המאפיינים לאותה סקאלה, בלי לדלוף</aside>
+</section>
+<section id="l3two" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שתי נוסחאות⁩</h2><div class="steps"><div class="step sa"><p class="sn">1</p><h3>⁧MinMax⁩</h3><p class="sd">⁧x פחות min, חלקי max פחות min. בין 0 ל־1⁩</p></div><div class="step sb"><p class="sn">2</p><h3>⁧Standard⁩</h3><p class="sd">⁧x פחות הממוצע, חלקי סטיית התקן⁩</p></div></div><p class="body center dim">⁧fit רק על האימון, ואז transform לאימון ולבדיקה.⁩</p>
+<aside>לחשב ביד על הלוח את 10, 20, 40: עם MinMax יוצא 0, 0.333, 1.</aside>
+</section>
+<section id="l3hand" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧ביד⁩</h2><div class="cols"><div class="txt"><p class="body">⁧10 הוא המינימום ולכן 0.⁩</p><p class="body">⁧20 נמצא שליש מהדרך.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">x&#160;=&#160;np.array([10,&#160;20,&#160;40])<br>print(((x&#160;-&#160;x.min())&#160;/&#160;(x.max()&#160;-&#160;x.min()))<br>&#160;&#160;&#160;&#160;&#160;&#160;.round(3))<br>print(((x&#160;-&#160;x.mean())&#160;/&#160;x.std()).round(3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">[0.&#160;&#160;&#160;&#160;0.333&#160;1.&#160;&#160;&#160;]<br>[-1.069&#160;-0.267&#160;&#160;1.336]</p></div></div></div>
+<aside>x.std של numpy היא סטיית התקן של האוכלוסייה, כמו ב־StandardScaler.</aside>
+</section>
+<section id="l3peng" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הפינגווינים מבלוק 4⁩</h2><div class="cols"><div class="txt"><p class="body">⁧fit על האימון בלבד.⁩</p><p class="body">⁧transform לשניהם.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">sc&#160;=&#160;MinMaxScaler().fit(Xp_tr)<br>kn&#160;=&#160;KNeighborsClassifier(n_neighbors=5)<br>kn.fit(sc.transform(Xp_tr),&#160;yp_tr)<br>print(kn.score(sc.transform(Xp_te),&#160;yp_te))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">1.0</p></div></div></div>
+<aside>מ־0.731 ל־1.0. עכשיו המשקל כבר לא משתלט על המרחק.</aside>
+</section>
+<section id="l3graph" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧לפני ואחרי⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-06-slides-img/3696cf16764b7dec3ac0404b03cde60b" alt="Bar chart of accuracy with no scaling, MinMax and Standard: penguins 0.73, 1.0, 1.0; titanic 0.66, 0.81, 0.82"><p class="concl">⁧מסקנה: בשני המאגרים הנרמול הוסיף יותר מ־15 נקודות דיוק ל־KNN.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">res&#160;=&#160;pd.DataFrame({<br>&#160;&#160;&#160;&#160;"data":&#160;["penguins"]&#160;*&#160;3&#160;+&#160;["titanic"]&#160;*&#160;3,<br>&#160;&#160;&#160;&#160;"scaling":&#160;["none",&#160;"MinMax",&#160;"Standard"]&#160;*&#160;2,<br>&#160;&#160;&#160;&#160;"accuracy":&#160;[0.731,&#160;1.0,&#160;1.0,&#160;0.659,&#160;0.81,&#160;0.816]})<br>sns.barplot(x="data",&#160;y="accuracy",&#160;hue="scaling",&#160;data=res)<br>plt.ylim(0,&#160;1.2)<br>plt.legend(loc="upper&#160;center",&#160;ncol=3)<br>plt.show()</p></div></div></div>
+<aside>המספרים מהמחברות 6.3 ו־6.5. נרמול חשוב ל־KNN, SVM, פרספטרון ורשתות.</aside>
+</section>
+<section id="l3leak" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧למה fit רק על האימון?⁩</h2><div class="cards g2"><div class="card"><h3>⁧הבדיקה היא העתיד⁩</h3><p class="cb">⁧אסור לדעת עליה כלום, גם לא את המינימום⁩</p></div><div class="card"><h3>⁧fit על הכול⁩</h3><p class="cb">⁧דליפת מידע, גם אם הדיוק כמעט לא משתנה⁩</p></div></div><p class="body center dim">⁧בבדיקה מותר שיהיו ערכים קצת מתחת ל־0 או מעל 1.⁩</p>
+<aside>באג נפוץ: fit_transform גם על הבדיקה. אז לבדיקה יש min ו־max משלה.</aside>
+</section>
+<section id="l3wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: למה יצא מספר גדול מ־1?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">[0.5&#160;2.&#160;]</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">sc2&#160;=&#160;MinMaxScaler().fit(np.array([[0],&#160;[10]]))<br>print(sc2.transform(np.array([[5],&#160;[20]])).ravel())</p></div></div></div>
+<aside>תשובה: 0.5 ו־2.0. הסקיילר למד min 0 ו־max 10 מהאימון, ו־20 גדול מהמקסימום.</aside>
+</section>
+<section id="l3change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧החליפו MinMax ב־Standard במודל הפינגווינים עם שני מאפייני מקור בלבד. האם הדיוק השתנה?⁩</p><ul class="list"><li>⁧משנים שורה אחת⁩</li><li>⁧fit עדיין רק על האימון⁩</li><li>⁧מסבירים את התוצאה⁩</li></ul></div>
+<aside>התשובה: 0.97 בשני המקרים. עם שני מאפיינים בסקאלה דומה, לנרמול כמעט אין השפעה.</aside>
+</section>
+<section id="l3exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧באימון המשקל בין 2,850 ל־6,300. מה ה־MinMax של 4,575?⁩</p><div class="fragment"><p class="ansdark">⁧4,575 פחות 2,850 זה 1,725, חלקי 3,450, כלומר 0.5.⁩</p></div>
+</section>
+<section id="l4open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">6.4</p><h1 class="oname">⁧מאפיינים חדשים⁩</h1><p class="ogoal">⁧לחשב עמודות שמכילות מידע שהמודל לא רואה לבד⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 6.4. לחשב עמודות שמכילות מידע שהמודל לא רואה לבד</aside>
+</section>
+<section id="l4fam" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧גודל משפחה⁩</h2><div class="cols"><div class="txt"><p class="body">⁧SibSp ועוד Parch ועוד הנוסע.⁩</p><p class="body">⁧IsAlone הוא 1 למי שלבד.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">t['FamilySize']&#160;=&#160;t['SibSp']&#160;+&#160;t['Parch']&#160;+&#160;1<br>t['IsAlone']&#160;=&#160;(t['FamilySize']&#160;==&#160;1).astype(int)<br>print(t.groupby('IsAlone')['Survived']<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;.mean().round(3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">IsAlone<br>0&#160;&#160;&#160;&#160;0.506<br>1&#160;&#160;&#160;&#160;0.304<br>Name:&#160;Survived,&#160;dtype:&#160;float64</p></div></div></div>
+<aside>לבד: 30%. עם משפחה: 51%.</aside>
+</section>
+<section id="l4graph" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שרידות לפי גודל משפחה⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-06-slides-img/5636fceb3ab51f2106fdb93b7704a2df" alt="Bar chart of survival rate by family size: 0.30 for 1, rising to 0.72 for 4, then dropping to 0.2 and below for 5 and more"><p class="concl">⁧מסקנה: משפחות של 2 עד 4 שרדו הכי הרבה. לבד, או במשפחה גדולה, הסיכוי נמוך.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">t["FamilySize"]&#160;=&#160;t["SibSp"]&#160;+&#160;t["Parch"]&#160;+&#160;1<br>sns.barplot(x="FamilySize",&#160;y="Survived",&#160;data=t,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;errorbar=None)<br>plt.show()</p></div></div></div>
+<aside>בקבוצות של 8 ו־11 היו רק 6 ו־7 נוסעים, וכולם מתו. קבוצה קטנה לא מספיקה למסקנה בטוחה.</aside>
+</section>
+<section id="l4title" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧תואר מתוך השם⁩</h2><div class="cols"><div class="txt"><p class="body">⁧השם בנוי: משפחה, פסיק, תואר ונקודה.⁩</p><p class="body">⁧חותכים פעמיים עם split.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">t['Title']&#160;=&#160;(t['Name'].str.split(',&#160;').str[1]<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.str.split('.').str[0])<br>print(t['Title'].value_counts().head(4)<br>&#160;&#160;&#160;&#160;&#160;&#160;.to_dict())</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">{'Mr':&#160;517,&#160;'Miss':&#160;182,&#160;'Mrs':&#160;125,&#160;'Master':&#160;40}</p></div></div></div>
+<aside>Master הוא תואר של ילד. Mr שרדו 16%, Master שרדו 57%.</aside>
+</section>
+<section id="l4date" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧תאריכים⁩</h2><div class="cols"><div class="txt"><p class="body">⁧זמן יוניקס: שניות מאז 1970.⁩</p><p class="body">⁧מפרקים לשנה, חודש ויום.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">dt&#160;=&#160;pd.to_datetime(pd.Series([1140825600,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;1459728000]),&#160;unit='s')<br>print(dt.dt.year.tolist(),&#160;dt.dt.month.tolist())<br>print(dt.dt.day_name().tolist())</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">[2006,&#160;2016]&#160;[2,&#160;4]<br>['Saturday',&#160;'Monday']</p></div></div></div>
+<aside>כך במחברת TED של אריאל. מודל לא מבין תאריך, אבל מבין שנה וחודש.</aside>
+</section>
+<section id="l4wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: איזה מאפיין דומה ביהלומים?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">[3,&#160;10]&#160;(2,&#160;3)</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">df&#160;=&#160;pd.DataFrame({'a':&#160;[1,&#160;2],&#160;'b':&#160;[3,&#160;5]})<br>df['c']&#160;=&#160;df['a']&#160;*&#160;df['b']<br>print(df['c'].tolist(),&#160;df.shape)</p></div></div></div>
+<aside>תשובה: [3, 10] ו־(2, 3). ביהלומים: נפח x כפול y כפול z.</aside>
+</section>
+<section id="l4oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧איזה מאפיין חדש הייתם מוסיפים לפרויקט שלכם, ולמה הוא אמור לעזור?⁩</p><ul class="list"><li>⁧מאיזה עמודות הוא מחושב⁩</li><li>⁧איזה מידע יש בו שאין בעמודות לבד⁩</li><li>⁧איך תבדקו שהוא עזר⁩</li></ul></div>
+<aside>בבחינה: למה הוספת את העמודה הזו? וגם: האם בדקת שהיא שיפרה משהו?</aside>
+</section>
+<section id="l4exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧נוסע עם SibSp 2 ו־Parch 1. מה ה־FamilySize שלו?⁩</p><div class="fragment"><p class="ansdark">⁧2 ועוד 1 ועוד 1, כלומר 4.⁩</p></div>
+</section>
+<section id="l5open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">6.5</p><h1 class="oname">⁧צנרת מלאה, KNN מול SVM⁩</h1><p class="ogoal">⁧מנתונים גולמיים לשני מודלים ולהשוואה⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 6.5. מנתונים גולמיים לשני מודלים ולהשוואה</aside>
+</section>
+<section id="l5steps" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסדר הקבוע⁩</h2><div class="steps"><div class="step sa"><p class="sn">1</p><h3>⁧ניקוי⁩</h3><p class="sd">⁧חסרים ועמודות מיותרות⁩</p></div><div class="step sb"><p class="sn">2</p><h3>⁧קידוד⁩</h3><p class="sd">⁧map ו־get_dummies⁩</p></div><div class="step sa"><p class="sn">3</p><h3>⁧חלוקה⁩</h3><p class="sd">⁧train ו־test⁩</p></div><div class="step sb"><p class="sn">4</p><h3>⁧נרמול⁩</h3><p class="sd">⁧fit על האימון⁩</p></div><div class="step sa"><p class="sn">5</p><h3>⁧אימון והערכה⁩</h3><p class="sd">⁧כמה מודלים⁩</p></div></div><p class="body center dim">⁧הסדר הזה הוא שלד המחברת בפרויקט.⁩</p>
+<aside>חלוקה לפני נרמול, תמיד. בבלוק 7 נוסיף validation.</aside>
+</section>
+<section id="l5split" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧חלוקה ונרמול⁩</h2><div class="cols"><div class="txt"><p class="body">⁧9 מאפיינים אחרי הקידוד.⁩</p><p class="body">⁧Standard, fit על האימון.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">Xa,&#160;Xb,&#160;ya,&#160;yb&#160;=&#160;train_test_split(Xt,&#160;yt,<br>&#160;&#160;&#160;&#160;test_size=0.2,&#160;random_state=42,&#160;stratify=yt)<br>ss&#160;=&#160;StandardScaler().fit(Xa)<br>Xa_s,&#160;Xb_s&#160;=&#160;ss.transform(Xa),&#160;ss.transform(Xb)<br>print(Xa_s.shape,&#160;Xb_s.shape)</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">(712,&#160;9)&#160;(179,&#160;9)</p></div></div></div>
+<aside>Xt ו־yt הם הטבלה אחרי ניקוי וקידוד, כמו במחברת 6.5.</aside>
+</section>
+<section id="l5svm" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שני אלגוריתמים⁩</h2><div class="cols"><div class="txt"><p class="body">⁧SVC עם אותו ממשק בדיוק.⁩</p><p class="body">⁧על הרעיון של SVM נלמד בבלוק 8.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">for&#160;name,&#160;m&#160;in&#160;[('KNN',&#160;KNeighborsClassifier(5)),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;('SVM',&#160;SVC(kernel='rbf'))]:<br>&#160;&#160;&#160;&#160;pr&#160;=&#160;m.fit(Xa_s,&#160;ya).predict(Xb_s)<br>&#160;&#160;&#160;&#160;print(name,&#160;round(accuracy_score(yb,&#160;pr),&#160;3),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;round(recall_score(yb,&#160;pr),&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">KNN&#160;0.816&#160;0.696<br>SVM&#160;0.816&#160;0.623</p></div></div></div>
+<aside>אותו דיוק, 0.816. אבל KNN מצא יותר שורדים: recall 0.696 מול 0.623.</aside>
+</section>
+<section id="l5raw" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧ובלי נרמול?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧KNN על הטבלה לפני הנרמול.⁩</p><p class="body">⁧Fare עד 512 משתלט על המרחק.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">raw&#160;=&#160;KNeighborsClassifier(5).fit(Xa,&#160;ya)<br>print(round(raw.score(Xb,&#160;yb),&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">0.659</p></div></div></div>
+<aside>0.659 מול 0.816. אותו סיפור כמו המשקל בפינגווינים.</aside>
+</section>
+<section id="l5wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: יש שוויון. לפי מה תכריעו?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">KNN&#160;0.816</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">acc&#160;=&#160;{'KNN':&#160;0.816,&#160;'SVM&#160;lin':&#160;0.777,&#160;'SVM&#160;rbf':&#160;0.816}<br>best&#160;=&#160;max(acc,&#160;key=acc.get)<br>print(best,&#160;acc[best])</p></div></div></div>
+<aside>תשובה: KNN 0.816. בשוויון מכריעים לפי מדד שני, כאן recall של השורדים.</aside>
+</section>
+<section id="l5oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧עברו על הצנרת תא אחר תא והסבירו כל החלטה.⁩</p><ul class="list"><li>⁧למה מחקנו כל עמודה⁩</li><li>⁧למה חציון, map ו־get_dummies⁩</li><li>⁧למה Standard ולמה fit רק על האימון⁩</li></ul></div>
+<aside>זה בדיוק מה שהבוחן עושה ב־20 הנקודות של הסבר הפרויקט.</aside>
+</section>
+<section id="l5exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧תלמיד נרמל ואז חילק לאימון ובדיקה. מה הבעיה?⁩</p><div class="fragment"><p class="ansdark">⁧דליפה: הסקיילר למד את הממוצע גם מהבדיקה. קודם מחלקים, ואז fit על האימון בלבד.⁩</p></div>
+</section>
+<section id="summary" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כל הפקודות של הבלוק⁩</h2><div class="grid2"><div class="grow2 gr2"><p class="gc">⁧חסרים⁩</p><p class="gc gcode" dir="ltr" lang="en">isnull().sum(), dropna, fillna(median)</p></div><div class="grow2 gr1"><p class="gc">⁧ערך נפוץ⁩</p><p class="gc gcode" dir="ltr" lang="en">mode()[0]</p></div><div class="grow2 gr2"><p class="gc">⁧חריגים⁩</p><p class="gc gcode" dir="ltr" lang="en">quantile(0.25), quantile(0.75), IQR</p></div><div class="grow2 gr1"><p class="gc">⁧ordinal⁩</p><p class="gc gcode" dir="ltr" lang="en">map({'Fair': 0, ...})</p></div><div class="grow2 gr2"><p class="gc">⁧one-hot⁩</p><p class="gc gcode" dir="ltr" lang="en">pd.get_dummies(df, columns=[...], dtype=int)</p></div><div class="grow2 gr1"><p class="gc">⁧נרמול⁩</p><p class="gc gcode" dir="ltr" lang="en">MinMaxScaler, StandardScaler</p></div><div class="grow2 gr2"><p class="gc">⁧fit ו־transform⁩</p><p class="gc gcode" dir="ltr" lang="en">fit(X_train), transform(X_test)</p></div><div class="grow2 gr1"><p class="gc">⁧תאריכים⁩</p><p class="gc gcode" dir="ltr" lang="en">pd.to_datetime(x, unit='s').dt.year</p></div><div class="grow2 gr2"><p class="gc">⁧SVM⁩</p><p class="gc gcode" dir="ltr" lang="en">SVC(kernel='rbf')</p></div></div>
+<aside>שקף לתלות בכיתה או להדפיס. בבוחן של הבלוק אפשר לשאול על כל שורה.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

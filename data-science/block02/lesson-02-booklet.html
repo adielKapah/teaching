@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חוברת עבודה – בלוק 2: נתונים טבלאיים ו־pandas</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block02/index.html">בלוק 2</a></nav>
+<p class="dl">⬇ <a href="lesson-02-booklet.docx" download>הורדה כקובץ Word</a></p><h1 id="חוברת-עבודה-בלוק-2-נתונים-טבלאיים-וpandas">חוברת עבודה – בלוק 2:
+נתונים טבלאיים ו־pandas</h1>
+<p><strong>שם:</strong> ____________________ <strong>כיתה:</strong>
+________</p>
+<p><strong>הוראות.</strong> החוברת מלווה את שיעורים 2.1 עד 2.4. כל פרק
+מתחיל בתרגילים על דף ומתקדם לקוד במחברת. הרמה מסומנת אחרי מספר התרגיל: ▂
+ליבה לכולם, ▂▄ בינוני, ▂▄▆ מאתגר. בתרגילי "כתבו קוד" מריצים במחברת
+ובודקים מול טבלת הקלט והפלט. את קבצי הנתונים טוענים כמו בתא הראשון של
+המחברות.</p>
+<p>בכל הפרקים משתמשים בטבלה הזו (העתיקו אותה למחברת):</p>
+<pre class="csharp"><code>import pandas as pd
+students = pd.DataFrame({
+&quot;name&quot;: [&quot;Dan&quot;, &quot;Maya&quot;, &quot;Omer&quot;, &quot;Lia&quot;, &quot;Noa&quot;],
+&quot;grade&quot;: [85, 92, 78, 64, 99],
+&quot;age&quot;: [16, 17, 16, 15, 17],
+&quot;city&quot;: [&quot;Hadera&quot;, &quot;Haifa&quot;, &quot;Hadera&quot;, &quot;Netanya&quot;, &quot;Haifa&quot;],
+})</code></pre>
+<h2 id="פרק-2.1-series-וdataframe">פרק 2.1 – Series ו־DataFrame</h2>
+<p><strong>תרגיל 1 ▂</strong> השלימו את הטבלה: מה מחזירה כל שורה –
+Series, DataFrame או ערך בודד?</p>
+<table>
+<colgroup>
+<col style="width: 67%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קוד</th>
+<th>מה חוזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>students["grade"]</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>students[["name", "grade"]]</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>students.loc[2, "city"]</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>students.iloc[0:2]</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 2 ▂ מה ידפיס?</strong></p>
+<pre class="csharp"><code>print(students.shape)
+print(students.loc[1, &quot;name&quot;])
+print(students.iloc[1, 0])</code></pre>
+<p><strong>תרגיל 3 ▂ מה ידפיס?</strong> כתבו קודם כמה שורות יחזרו בכל
+שורה, ורק אחר כך את הערכים.</p>
+<pre class="csharp"><code>print(students.loc[1:3, &quot;grade&quot;].tolist())
+print(students.iloc[1:3, 1].tolist())</code></pre>
+<p><strong>תרגיל 4 ▂▄ מצאו את הבאג.</strong> הקוד אמור להדפיס את השם
+והעיר של כל התלמידים, אבל נכשל. מה השגיאה ואיך מתקנים?</p>
+<pre class="csharp"><code>print(students[&quot;name&quot;, &quot;city&quot;])</code></pre>
+<p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> בחרו מהטבלה את התלמידים בשורות
+2 עד 4 (כולל), ורק את העמודות name ו־age. כתבו את הבחירה פעם עם loc ופעם
+עם iloc.</p>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 38%" />
+<col style="width: 37%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט צפוי</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>הטבלה students</td>
+<td>טבלה של 3 שורות ו־2 עמודות: Omer, Lia, Noa</td>
+<td>ב־iloc הקצה לא כלול, ולכן הטווח הוא 2 עד 5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 6 ▂▄ כתבו קוד.</strong> בנו Series בשם prices עם
+המחירים 12.5, 8, 20 והתוויות "milk", "bread", "cheese". הדפיסו את מחיר
+הלחם ואת סכום כל המחירים.</p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 67%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט צפוי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>אין</td>
+<td>8.0 ואז 40.5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 7 ▂▄▆</strong> בטבלת הטיטניק, השתמשו
+ב־df.columns.tolist() כדי למצוא את המיקום של העמודות Name ו־Fare. כתבו
+בחירה עם iloc שמחזירה את השם והמחיר של הנוסעים בשורות 100 עד 104, ובדקו
+שהיא שווה לבחירה המקבילה עם loc (equals).</p>
+<p><strong>הסבר בעל פה.</strong> הסבירו לחבר בלי לקרוא: מה ההבדל בין loc
+ל־iloc, ומתי כל אחד מהם נוח יותר?</p>
+<p><strong>שינוי במקום (5 דקות).</strong> בתרגיל 5, הוסיפו לבחירה את
+העמודה grade. מה צריך לשנות בגרסת iloc?</p>
+<h2 id="פרק-2.2-עמודה-מחושבת-מחיקה-וסינון">פרק 2.2 – עמודה מחושבת, מחיקה
+וסינון</h2>
+<p><strong>תרגיל 1 ▂ מה ידפיס?</strong></p>
+<pre class="csharp"><code>students[&quot;bonus&quot;] = students[&quot;grade&quot;] + 5
+print(students[&quot;bonus&quot;].max())
+print(students.shape)</code></pre>
+<p><strong>תרגיל 2 ▂ מה ידפיס?</strong></p>
+<pre class="csharp"><code>high = students[students[&quot;grade&quot;] &gt; 80]
+print(len(high))
+print(high[&quot;name&quot;].tolist())</code></pre>
+<p><strong>תרגיל 3 ▂ מה ידפיס?</strong></p>
+<pre class="csharp"><code>t = students[(students[&quot;city&quot;] == &quot;Haifa&quot;) | (students[&quot;age&quot;] == 15)]
+print(t[&quot;name&quot;].tolist())</code></pre>
+<p><strong>תרגיל 4 ▂▄ מצאו את הבאג.</strong> הקוד אמור למחוק את העמודה
+bonus, אבל היא עדיין בטבלה. למה?</p>
+<pre class="csharp"><code>students.drop(columns=[&quot;bonus&quot;])
+print(&quot;bonus&quot; in students.columns)</code></pre>
+<p><strong>תרגיל 5 ▂▄ מצאו את הבאג.</strong> הקוד נכשל עם ValueError. מה
+הבעיה ואיך מתקנים?</p>
+<pre class="csharp"><code>young_good = students[students[&quot;age&quot;] &lt; 17 and students[&quot;grade&quot;] &gt; 80]</code></pre>
+<p><strong>תרגיל 6 ▂▄ כתבו קוד.</strong> בטבלת הטיטניק, הוסיפו עמודה
+FamilySize (אחים ובני זוג, ועוד הורים וילדים, ועוד 1). מצאו כמה נוסעים
+נסעו במשפחה של 5 ומעלה, ומה שיעור השורדים ביניהם.</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 36%" />
+<col style="width: 49%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט צפוי</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>titanic.csv</td>
+<td>62 נוסעים, שיעור שרידה 0.161</td>
+<td>משפחות גדולות שרדו הרבה פחות מהממוצע (0.384)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 7 ▂▄ כתבו קוד.</strong> מצאו את שיעור השורדים בין
+הגברים במחלקה 3 ובין הנשים במחלקה 1. עגלו ל־3 ספרות.</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 78%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט צפוי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>titanic.csv</td>
+<td>גברים במחלקה 3: 0.135, נשים במחלקה 1: 0.968</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 8 ▂▄▆</strong> השאלה: האם נוסעים שעלו בנמל C (Embarked)
+שרדו יותר? חשבו את שיעור השרידה לכל אחד משלושת הנמלים בעזרת סינון (בלי
+groupby), ובדקו אם ההבדל מוסבר בחלקו על ידי המחלקה: איזה אחוז מנוסעי כל
+נמל היו במחלקה 1? כתבו מסקנה של שני משפטים.</p>
+<p><strong>הסבר בעל פה.</strong> הסבירו למה ממוצע עמודת Survived הוא
+שיעור השורדים.</p>
+<p><strong>שינוי במקום (5 דקות).</strong> בתרגיל 6, שנו את ההגדרה של
+משפחה גדולה ל־4 ומעלה. איך השתנו המספרים?</p>
+<h2 id="פרק-2.3-ערכים-חסרים">פרק 2.3 – ערכים חסרים</h2>
+<p><strong>תרגיל 1 ▂</strong> בטבלת הטיטניק חסרים 177 גילים, 687 תאים
+(Cabin) ושני נמלים (Embarked), מתוך 891 שורות. לכל עמודה כתבו מה תעשו
+(מחיקת עמודה, מחיקת שורות או השלמה) ונמקו במשפט.</p>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 24%" />
+<col style="width: 34%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עמודה</th>
+<th>חסרים</th>
+<th>מה עושים</th>
+<th>למה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Age</td>
+<td>177</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Cabin</td>
+<td>687</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Embarked</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 2 ▂ מה ידפיס?</strong></p>
+<pre class="csharp"><code>import numpy as np
+t = pd.DataFrame({&quot;a&quot;: [1, np.nan, 3, np.nan],
+&quot;b&quot;: [5, 6, np.nan, 8]})
+print(t.isnull().sum().tolist())
+print(len(t.dropna()))</code></pre>
+<p><strong>תרגיל 3 ▂ מה ידפיס?</strong> (אותה טבלה t)</p>
+<pre class="csharp"><code>print(t[&quot;a&quot;].fillna(0).tolist())
+print(t[&quot;a&quot;].mean())
+print(t.dropna(axis=1).shape)</code></pre>
+<p><strong>תרגיל 4 ▂▄ מצאו את הבאג.</strong> אחרי הקוד עדיין חסרים 177
+גילים. למה, ואיך מתקנים?</p>
+<pre class="csharp"><code>df[&quot;Age&quot;].fillna(df[&quot;Age&quot;].median())
+print(df[&quot;Age&quot;].isnull().sum())</code></pre>
+<p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> השלימו את הגיל החסר בחציון ואת
+הנמל החסר בערך השכיח, מחקו את Cabin, ובדקו שלא נשאר שום ערך חסר
+בטבלה.</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 78%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט צפוי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>titanic.csv</td>
+<td>df.isnull().sum().sum() מחזיר 0, והגודל הוא 891 על 11</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 6 ▂▄</strong> לפני ההשלמה, ממוצע הגיל הוא 29.7 והחציון
+28.0. אחרי השלמה של 177 הגילים בחציון, האם הממוצע יעלה, ירד או יישאר?
+חשבו קודם, ואז בדקו בקוד.</p>
+<p><strong>תרגיל 7 ▂▄▆</strong> בטבלת היהלומים אין ערכים חסרים, אבל יש
+יהלומים שאחד הממדים שלהם (x, y או z) שווה 0, וזה בלתי אפשרי. מצאו כמה
+שורות כאלה יש, והסבירו למה אפס כאן הוא בעצם ערך חסר. מה הייתם עושים
+איתן?</p>
+<p><strong>הסבר בעל פה.</strong> למה משלימים גיל בחציון ולא בממוצע?</p>
+<p><strong>שינוי במקום (5 דקות).</strong> בתרגיל 5, השלימו את הגיל
+בממוצע במקום בחציון. מה השתנה בתוצאה של df["Age"].median() אחרי
+ההשלמה?</p>
+<h2 id="פרק-2.4-חקירת-טבלה-יהלומים">פרק 2.4 – חקירת טבלה: יהלומים</h2>
+<p><strong>תרגיל 1 ▂ מה ידפיס?</strong></p>
+<pre class="csharp"><code>s = pd.Series([&quot;b&quot;, &quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;b&quot;, &quot;a&quot;])
+print(s.nunique())
+print(s.value_counts().index[0])
+print(sorted(s.unique()))</code></pre>
+<p><strong>תרגיל 2 ▂ מה ידפיס?</strong></p>
+<pre class="csharp"><code>g = students.groupby(&quot;city&quot;)[&quot;grade&quot;].mean()
+print(g[&quot;Hadera&quot;])
+print(g.idxmax())</code></pre>
+<p><strong>תרגיל 3 ▂ מה ידפיס?</strong></p>
+<pre class="csharp"><code>top = students.sort_values(&quot;grade&quot;, ascending=False)
+print(top[&quot;name&quot;].head(2).tolist())</code></pre>
+<p><strong>תרגיל 4 ▂▄ כתבו קוד.</strong> בטבלת היהלומים, מצאו כמה
+יהלומים יש בכל צבע, ומה ממוצע המחיר בכל צבע. איזה צבע הכי נפוץ?</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 74%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט צפוי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>diamonds.csv</td>
+<td>הצבע הנפוץ: G (11,292 יהלומים); הממוצע הגבוה: J (5,324)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> מצאו את 3 היהלומים הזולים ביותר
+בליטוש Ideal. הדפיסו משקל ומחיר.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 74%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט צפוי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>diamonds.csv</td>
+<td>שלושה יהלומים במחיר 326 עד 344</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 6 ▂▄</strong> ממוצע המחיר של צבע J (הצבע הגרוע) הוא
+הגבוה ביותר. בעזרת מה שלמדתם בשיעור על הליטוש, הציעו הסבר ובדקו אותו
+בקוד: מה ממוצע המשקל לכל צבע?</p>
+<p><strong>תרגיל 7 ▂▄▆</strong> חקרו את העמודה clarity: כמה ערכים שונים
+יש, מה הממוצע של המחיר ושל המשקל לכל ערך, והאם רואים את אותה תופעה כמו
+בליטוש ובצבע? כתבו מסקנה של שלושה משפטים.</p>
+<p><strong>הסבר בעל פה.</strong> הסבירו למה ממוצע מחיר של קבוצה יכול
+להטעות, עם הדוגמה של Ideal.</p>
+<p><strong>שינוי במקום (5 דקות).</strong> בתרגיל 4, חשבו את החציון במקום
+הממוצע. האם J עדיין בראש?</p>
+<h1 id="פתרונות-ומחוון-בלוק-2">פתרונות ומחוון – בלוק 2</h1>
+<p>בכל תרגיל "כתבו קוד" מקבלים פתרון נכון אחר אם הפלט זהה והתלמיד מסביר
+אותו. הקוד כאן נבדק בהרצה.</p>
+<h2 id="פרק-2.1">פרק 2.1</h2>
+<p><strong>תרגיל 1.</strong> Series; DataFrame; ערך בודד (המחרוזת
+"Hadera"); DataFrame של שתי שורות.</p>
+<p><strong>תרגיל 2.</strong> (5, 4), אחר כך Maya, אחר כך Maya (שורה 1
+בעמודה 0 היא אותו תא).</p>
+<p><strong>תרגיל 3.</strong> [92, 78, 64] – שלוש שורות, כי ב־loc הקצה
+כלול. [92, 78] – שתי שורות, כי ב־iloc הקצה לא כלול.</p>
+<p><strong>תרגיל 4.</strong> KeyError: עם סוגריים אחד pandas מחפשת עמודה
+אחת ששמה הוא הזוג. מתקנים בסוגריים כפולים:</p>
+<pre class="csharp"><code>print(students[[&quot;name&quot;, &quot;city&quot;]])</code></pre>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>print(students.loc[2:4, [&quot;name&quot;, &quot;age&quot;]])
+print(students.iloc[2:5, [0, 2]])</code></pre>
+<p><strong>תרגיל 6.</strong></p>
+<pre class="csharp"><code>prices = pd.Series([12.5, 8, 20], index=[&quot;milk&quot;, &quot;bread&quot;, &quot;cheese&quot;])
+print(prices[&quot;bread&quot;])
+print(prices.sum())</code></pre>
+<p><strong>תרגיל 7.</strong> Name במיקום 3 ו־Fare במיקום 9.</p>
+<pre class="csharp"><code>df = pd.read_csv(&quot;data/titanic.csv&quot;)
+a = df.iloc[100:105, [3, 9]]
+b = df.loc[100:104, [&quot;Name&quot;, &quot;Fare&quot;]]
+print(a.equals(b))</code></pre>
+<p><strong>טעויות נפוצות:</strong> לכתוב ב־iloc את אותו טווח כמו ב־loc
+ולקבל שורה אחת פחות; לשים שמות עמודות בתוך iloc; לשכוח שהמיקום מתחיל
+מ־0.</p>
+<h2 id="פרק-2.2">פרק 2.2</h2>
+<p><strong>תרגיל 1.</strong> 104 (99 ועוד 5), ואז (5, 5) – נוספה
+עמודה.</p>
+<p><strong>תרגיל 2.</strong> 3, ואז ['Dan', 'Maya', 'Noa'].</p>
+<p><strong>תרגיל 3.</strong> ['Maya', 'Lia', 'Noa'] – מי שגר בחיפה או בן
+15.</p>
+<p><strong>תרגיל 4.</strong> drop מחזירה טבלה חדשה ולא משנה את students.
+מדפיס True. התיקון:</p>
+<pre class="csharp"><code>students = students.drop(columns=[&quot;bonus&quot;])
+print(&quot;bonus&quot; in students.columns)</code></pre>
+<p><strong>תרגיל 5.</strong> and עובד על ערך אחד, לא על עמודה שלמה.
+מחליפים באופרטור &amp; ושמים סוגריים:</p>
+<pre class="csharp"><code>young_good = students[(students[&quot;age&quot;] &lt; 17) &amp; (students[&quot;grade&quot;] &gt; 80)]
+print(young_good[&quot;name&quot;].tolist())</code></pre>
+<p><strong>תרגיל 6.</strong></p>
+<pre class="csharp"><code>df = pd.read_csv(&quot;data/titanic.csv&quot;)
+df[&quot;FamilySize&quot;] = df[&quot;SibSp&quot;] + df[&quot;Parch&quot;] + 1
+big = df[df[&quot;FamilySize&quot;] &gt;= 5]
+print(len(big), round(big[&quot;Survived&quot;].mean(), 3))</code></pre>
+<p><strong>תרגיל 7.</strong></p>
+<pre class="csharp"><code>men3 = df[(df[&quot;Sex&quot;] == &quot;male&quot;) &amp; (df[&quot;Pclass&quot;] == 3)]
+women1 = df[(df[&quot;Sex&quot;] == &quot;female&quot;) &amp; (df[&quot;Pclass&quot;] == 1)]
+print(round(men3[&quot;Survived&quot;].mean(), 3), round(women1[&quot;Survived&quot;].mean(), 3))</code></pre>
+<p><strong>תרגיל 8.</strong> שיעורי שרידה: C 0.554, Q 0.39, S 0.337.
+מנוסעי C כחצי (0.506) במחלקה 1, לעומת 0.197 ב־S ו־0.026 ב־Q. מסקנה: בנמל
+C עלו הרבה נוסעי מחלקה 1, וזה מסביר חלק גדול מהיתרון. הנמל עצמו כנראה לא
+גרם לשרידה.</p>
+<pre class="csharp"><code>for port in [&quot;C&quot;, &quot;Q&quot;, &quot;S&quot;]:
+p = df[df[&quot;Embarked&quot;] == port]
+print(port, round(p[&quot;Survived&quot;].mean(), 3), round((p[&quot;Pclass&quot;] == 1).mean(), 3))</code></pre>
+<p><strong>שינוי במקום.</strong> עם 4 ומעלה: 91 נוסעים, שיעור שרידה
+0.341.</p>
+<p><strong>טעויות נפוצות:</strong> סינון בלי סוגריים סביב כל תנאי; and
+במקום &amp;; לבדוק == "Female" עם אות גדולה ולקבל 0 שורות בלי שגיאה.</p>
+<h2 id="פרק-2.3">פרק 2.3</h2>
+<p><strong>תרגיל 1.</strong> Age – השלמה בחציון, כי חסרים 20% וזו עמודה
+חשובה. Cabin – מחיקת העמודה, כי חסרים 77% ואין ממה להשלים. Embarked –
+השלמה בשכיח (S) או מחיקת שתי השורות, כי חסרים רק 2.</p>
+<p><strong>תרגיל 2.</strong> [2, 1], ואז 1 – רק בשורה 0 אין חסרים.</p>
+<p><strong>תרגיל 3.</strong> [1.0, 0.0, 3.0, 0.0], ואז 2.0 (הממוצע מתעלם
+מחסרים), ואז (4, 0) – בכל עמודה יש חסר, ולכן כולן נמחקות.</p>
+<p><strong>תרגיל 4.</strong> fillna מחזירה עמודה חדשה ולא משנה את הטבלה.
+מציבים בחזרה:</p>
+<pre class="csharp"><code>df = pd.read_csv(&quot;data/titanic.csv&quot;)
+df[&quot;Age&quot;] = df[&quot;Age&quot;].fillna(df[&quot;Age&quot;].median())
+print(df[&quot;Age&quot;].isnull().sum())</code></pre>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>df = pd.read_csv(&quot;data/titanic.csv&quot;)
+df[&quot;Age&quot;] = df[&quot;Age&quot;].fillna(df[&quot;Age&quot;].median())
+df[&quot;Embarked&quot;] = df[&quot;Embarked&quot;].fillna(df[&quot;Embarked&quot;].mode()[0])
+df = df.drop(columns=[&quot;Cabin&quot;])
+print(df.isnull().sum().sum(), df.shape)</code></pre>
+<p><strong>תרגיל 6.</strong> הממוצע יורד ל־29.36, כי הוספנו 177 ערכים של
+28, שהוא פחות מהממוצע הקודם 29.7.</p>
+<p><strong>תרגיל 7.</strong> 20 שורות. ממד 0 הוא מדידה שלא נרשמה ולא
+יהלום אמיתי בגודל אפס, ולכן זה ערך חסר בתחפושת. 20 מתוך כמעט 54 אלף –
+מוחקים אותן.</p>
+<pre class="csharp"><code>d = pd.read_csv(&quot;data/diamonds.csv&quot;)
+bad = d[(d[&quot;x&quot;] == 0) | (d[&quot;y&quot;] == 0) | (d[&quot;z&quot;] == 0)]
+print(len(bad))</code></pre>
+<p><strong>שינוי במקום.</strong> אחרי השלמה בממוצע החציון הופך ל־29.7,
+כי 177 ערכים זהים יושבים עכשיו באמצע.</p>
+<p><strong>טעויות נפוצות:</strong> fillna או dropna בלי השמה;
+inplace=True על עמודה (לא עובד בגרסה 3 של pandas); mode() בלי [0],
+שמחזיר Series ולא ערך.</p>
+<h2 id="פרק-2.4">פרק 2.4</h2>
+<p><strong>תרגיל 1.</strong> 3, ואז b (מופיע 3 פעמים), ואז ['a', 'b',
+'c'].</p>
+<p><strong>תרגיל 2.</strong> 81.5 (הממוצע של 85 ו־78), ואז Haifa (ממוצע
+95.5).</p>
+<p><strong>תרגיל 3.</strong> ['Noa', 'Maya'].</p>
+<p><strong>תרגיל 4.</strong></p>
+<pre class="csharp"><code>d = pd.read_csv(&quot;data/diamonds.csv&quot;)
+print(d[&quot;color&quot;].value_counts().head(3))
+print(d.groupby(&quot;color&quot;)[&quot;price&quot;].mean().round(0).sort_values())</code></pre>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>ideal = d[d[&quot;cut&quot;] == &quot;Ideal&quot;]
+print(ideal.sort_values(&quot;price&quot;)[[&quot;carat&quot;, &quot;price&quot;]].head(3))</code></pre>
+<p><strong>תרגיל 6.</strong> יהלומי J כבדים בממוצע (1.16 קראט לעומת 0.66
+ב־D), והמשקל קובע את המחיר. כמו בליטוש, הממוצע של הקבוצה מושפע
+מהגודל.</p>
+<pre class="csharp"><code>print(d.groupby(&quot;color&quot;)[&quot;carat&quot;].mean().round(2))</code></pre>
+<p><strong>תרגיל 7.</strong> 8 ערכים. הניקיון הגרוע I1 יקר בממוצע
+(3,924) ממעט הניקיון הטוב IF (2,865), כי יהלומי I1 כבדים יותר (1.28 קראט
+מול 0.51). אותה תופעה: בלי להשוות משקל דומה, ממוצע מחיר לפי איכות
+מטעה.</p>
+<pre class="csharp"><code>print(d.groupby(&quot;clarity&quot;)[[&quot;price&quot;, &quot;carat&quot;]].mean().round(2))</code></pre>
+<p><strong>שינוי במקום.</strong> גם בחציון J בראש (4,234), לפני I
+ו־H.</p>
+<p><strong>טעויות נפוצות:</strong> groupby("color").mean() על כל הטבלה
+נכשל על עמודות טקסט – בוחרים עמודה או מוסיפים numeric_only=True; לשכוח
+ascending=False ולקבל את הזולים.</p>
+<h2 id="מחוון-לבדיקת-החוברת">מחוון לבדיקת החוברת</h2>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 11%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>משקל</th>
+<th>מה מחפשים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מה ידפיס ומצאו את הבאג</td>
+<td>30%</td>
+<td>תשובה נכונה והסבר של הסיבה, לא רק התיקון</td>
+</tr>
+<tr class="even">
+<td>כתבו קוד</td>
+<td>40%</td>
+<td>הקוד רץ, הפלט תואם לטבלה, שמות משתנים ברורים</td>
+</tr>
+<tr class="odd">
+<td>תרגילי ▂▄▆</td>
+<td>20%</td>
+<td>מסקנה כתובה שמסתמכת על מספרים מהפלט</td>
+</tr>
+<tr class="even">
+<td>הסבר בעל פה ושינוי במקום</td>
+<td>10%</td>
+<td>התלמיד מסביר בלי לקרוא ומבצע את השינוי לבד</td>
+</tr>
+</tbody>
+</table>
+
+</main></body></html>

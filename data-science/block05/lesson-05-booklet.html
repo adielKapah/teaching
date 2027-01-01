@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חוברת עבודה – בלוק 5</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block05/index.html">בלוק 5</a></nav>
+<p class="dl">⬇ <a href="lesson-05-booklet.docx" download>הורדה כקובץ Word</a></p><h1 id="חוברת-עבודה-בלוק-5-מדדי-ביצוע">חוברת עבודה – בלוק 5: מדדי
+ביצוע</h1>
+<p><strong>שם:</strong> …………………… <strong>כיתה:</strong> ……</p>
+<p><strong>הוראות.</strong> החוברת מלווה את שיעורים 5.1 עד 5.3. הרמה
+מסומנת אחרי מספר התרגיל: ▂ ליבה לכולם, ▂▄ בינוני, ▂▄▆ מאתגר. בתרגילי
+"ביד" עובדים על דף, עם מחשבון, ומעגלים לשלוש ספרות. במטריצות בחוברת:
+<strong>שורה היא האמת, עמודה היא החיזוי</strong>, כמו ב־sklearn.</p>
+<p><strong>מטריצת החיות לפרקים 5.1 ו־5.2</strong> (מודל שמזהה חתול, כלב
+וארנב בתמונות):</p>
+<table>
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 20%" />
+<col style="width: 16%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>אמת \ חיזוי</th>
+<th>חתול</th>
+<th>כלב</th>
+<th>ארנב</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>חתול</strong></td>
+<td>12</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><strong>כלב</strong></td>
+<td>3</td>
+<td>9</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td><strong>ארנב</strong></td>
+<td>0</td>
+<td>1</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="פרק-5.1-מטריצת-בלבול">פרק 5.1 – מטריצת בלבול</h2>
+<p><strong>תרגיל 1 ▂ ביד.</strong> מסנן ספאם בדק 10 מיילים (1 = ספאם, 0
+= רגיל). בנו את מטריצת הבלבול 2 על 2, כשספאם בשורה ובעמודה הראשונות. מה
+הדיוק?</p>
+<pre class="csharp"><code>y_true = [1, 1, 1, 0, 0, 0, 0, 1, 0, 0]
+y_pred = [1, 0, 1, 0, 1, 0, 0, 1, 0, 0]</code></pre>
+<p><strong>תרגיל 2 ▂ קריאת מטריצה.</strong> לפי מטריצת החיות: א. כמה
+כלבים היו בבדיקה? ב. כמה פעמים המודל אמר "כלב"? ג. כמה ארנבים סווגו
+בטעות כחתולים? ד. מה הדיוק?</p>
+<p><strong>תרגיל 3 ▂▄ מה ידפיס?</strong></p>
+<pre class="csharp"><code>import numpy as np
+cm = np.array([[5, 1],
+[2, 12]])
+print(cm[1].sum(), cm[:, 1].sum())
+print(cm.trace() / cm.sum())</code></pre>
+<p><strong>תרגיל 4 ▂▄ מצאו את הבאג.</strong> התלמיד כתב: "לפי המטריצה,
+המודל החמיץ 10 חולים". מה הטעות בקוד, ואיך היא הובילה למסקנה שגויה?</p>
+<pre class="csharp"><code>cm = confusion_matrix(y_pred, y_test, labels=[1, 0])
+missed = cm[0, 1] # השורה של החולים, העמודה &quot;בריא&quot;</code></pre>
+<p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> כתבו פונקציה
+accuracy_from_cm(cm) שמחזירה את הדיוק מתוך מטריצה (מערך numpy).</p>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 23%" />
+<col style="width: 39%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>np.array([[5, 1], [2, 12]])</td>
+<td>0.85</td>
+<td>17 על האלכסון מתוך 20</td>
+</tr>
+<tr class="even">
+<td>מטריצת החיות</td>
+<td>0.778 (מעוגל)</td>
+<td>35 מתוך 45</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 6 ▂▄▆ למה דווקא Chinstrap?</strong> במודל של
+הפינגווינים מבלוק 4 (ארבעה מאפיינים, בלי נרמול) עשרה Chinstrap סווגו
+כ־Adelie. בדקו במחברת את הממוצעים לפי מין:</p>
+<pre class="csharp"><code>p.groupby(&quot;species&quot;)[[&quot;bill_length_mm&quot;, &quot;flipper_length_mm&quot;, &quot;body_mass_g&quot;]].mean()</code></pre>
+<p>הסבירו במילים, בעזרת המספרים, למה המודל מבלבל דווקא בין שני המינים
+האלה. במה הם שונים, ולמה ה־KNN לא "רואה" את זה?</p>
+<p><strong>הסבר בעל פה.</strong> הסבירו לחבר על מטריצת החיות: מה זו
+שורה, מה זו עמודה, ומה האלכסון.</p>
+<p><strong>שינוי במקום (5 דקות).</strong> במחברת 5.1, הציגו את המטריצה
+של הפינגווינים עם normalize="true" ב־confusion_matrix. מה מייצג כל מספר
+עכשיו?</p>
+<h2 id="פרק-5.2-precision-recall-וf1">פרק 5.2 – precision, recall
+ו־F1</h2>
+<p><strong>תרגיל 1 ▂ ביד.</strong> מהמטריצה שבניתם בתרגיל 1 של פרק 5.1:
+חשבו precision, recall ו־F1 של המחלקה ספאם.</p>
+<p><strong>תרגיל 2 ▂ ביד.</strong> השלימו לפי מטריצת החיות:</p>
+<table>
+<colgroup>
+<col style="width: 39%" />
+<col style="width: 35%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מחלקה</th>
+<th>precision</th>
+<th>recall</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>חתול</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>כלב</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>ארנב</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>באיזו מחלקה המודל הכי חלש? איך רואים את זה בשורה שלה?</p>
+<p><strong>תרגיל 3 ▂▄ איזה מדד?</strong> לכל מקרה, איזה מדד חשוב יותר,
+precision או recall? נמקו במשפט. א. בדיקת סקר לסרטן. ב. מסנן ספאם בתיבת
+המייל של מנהלת. ג. גילוי הונאה בכרטיסי אשראי. ד. מערכת שממליצה לשופט
+להרשיע.</p>
+<p><strong>תרגיל 4 ▂▄ מה ידפיס?</strong></p>
+<pre class="csharp"><code>from sklearn.metrics import precision_score, recall_score
+y_true = [1, 0, 1, 1, 0]
+y_pred = [1, 1, 1, 0, 0]
+print(round(precision_score(y_true, y_pred), 2))
+print(round(recall_score(y_true, y_pred), 2))</code></pre>
+<p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> כתבו פונקציה metrics(TP, FP,
+FN) שמחזירה precision, recall ו־F1, מעוגלים לשלוש ספרות. אם precision
+ו־recall שניהם 0, F1 הוא 0.</p>
+<table>
+<colgroup>
+<col style="width: 51%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>metrics(3, 1, 1)</td>
+<td>(0.75, 0.75, 0.75)</td>
+</tr>
+<tr class="even">
+<td>metrics(30, 10, 20)</td>
+<td>(0.75, 0.6, 0.667)</td>
+</tr>
+<tr class="odd">
+<td>metrics(0, 5, 5)</td>
+<td>(0.0, 0.0, 0)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 6 ▂▄▆ שני מודלים.</strong> מודל A: precision 0.9
+ו־recall 0.3. מודל B: precision 0.6 ו־recall 0.6. א. חשבו את ה־F1 של כל
+אחד. ב. איזה מודל תבחרו לבדיקת סקר לסרטן, ולמה? ג. בפרויקט יש 3 מחלקות,
+אחת מהן קטנה מאוד וחשובה. האם תדווחו macro avg או weighted avg?
+נמקו.</p>
+<p><strong>הסבר בעל פה.</strong> משפט אחד לכל מדד: precision, recall,
+F1. ודוגמה שבה recall חשוב יותר.</p>
+<p><strong>שינוי במקום (5 דקות).</strong> במחברת 5.2, חשבו ביד precision
+ו־recall של Adelie מהמטריצה, ובדקו מול הדוח.</p>
+<h2 id="פרק-5.3-נתונים-לא-מאוזנים">פרק 5.3 – נתונים לא מאוזנים</h2>
+<p><strong>תרגיל 1 ▂ ביד.</strong> בבנק היו 1,000 עסקאות, ו־10 מהן
+הונאה. מודל אומר תמיד "תקין". מה הדיוק שלו? מה ה־recall של ההונאות? האם
+הייתם משתמשים בו?</p>
+<p><strong>תרגיל 2 ▂ סדר נכון.</strong> סדרו את השלבים לפי הסדר הנכון:
+(א) oversampling, (ב) חלוקה ל־train ו־test, (ג) השלמת ערכים חסרים, (ד)
+בדיקה על test, (ה) טעינת הנתונים, (ו) fit של המודל.</p>
+<p><strong>תרגיל 3 ▂▄ מצאו את הדליפה.</strong> הקוד נותן recall של 1.0.
+איפה הבעיה, ואיך מתקנים?</p>
+<pre class="csharp"><code>X_all, y_all = RandomOverSampler(random_state=0).fit_resample(X, y)
+X_tr, X_te, y_tr, y_te = train_test_split(X_all, y_all, test_size=0.2, random_state=0)
+model = KNeighborsClassifier(n_neighbors=3).fit(X_tr, y_tr)
+print(recall_score(y_te, model.predict(X_te)))</code></pre>
+<p><strong>תרגיל 4 ▂▄ קריאת מטריצה.</strong> זו המטריצה של מודל השבץ עם
+oversampling (שורה ראשונה: חולים באמת).</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 24%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>אמת \ חיזוי</th>
+<th>חולה</th>
+<th>בריא</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>חולה</strong></td>
+<td>19</td>
+<td>31</td>
+</tr>
+<tr class="even">
+<td><strong>בריא</strong></td>
+<td>98</td>
+<td>874</td>
+</tr>
+</tbody>
+</table>
+<p>חשבו recall ו־precision של החולים, ואת הדיוק. נסחו במשפט אחד מה הרופא
+צריך לדעת על המודל הזה.</p>
+<p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> במחברת 5.3, אמנו KNN עם
+n_neighbors=15 על נתוני האימון אחרי oversampling. הדפיסו
+classification_report על הבדיקה.</p>
+<table>
+<colgroup>
+<col style="width: 51%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה בודקים</th>
+<th>התוצאה הצפויה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>recall של החולים</td>
+<td>0.56</td>
+</tr>
+<tr class="even">
+<td>precision של החולים</td>
+<td>0.116</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 6 ▂▄▆ בחירת K.</strong> הטבלה נמדדה על אותה בדיקה, עם
+oversampling:</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 31%" />
+<col style="width: 37%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>K</th>
+<th>recall חולים</th>
+<th>precision חולים</th>
+<th>F1 macro</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>0.16</td>
+<td>0.167</td>
+<td>0.561</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>0.38</td>
+<td>0.162</td>
+<td>0.579</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>0.56</td>
+<td>0.116</td>
+<td>0.529</td>
+</tr>
+<tr class="even">
+<td>25</td>
+<td>0.70</td>
+<td>0.113</td>
+<td>0.511</td>
+</tr>
+</tbody>
+</table>
+<p>א. מה קורה ל־recall ול־precision כש־K גדל? הסבירו למה, בעזרת הצבעת
+השכנים. ב. איזה K תבחרו לבדיקת סקר, ואיזה לפי F1 macro? ג. מה הבעיה
+בבחירת K לפי הטבלה הזו, שנמדדה על test? (רמז: בלוק 7.)</p>
+<p><strong>הסבר בעל פה.</strong> למה accuracy לא מתאים לשבץ? למה
+oversampling רק אחרי החלוקה ורק על האימון?</p>
+<p><strong>שינוי במקום (5 דקות).</strong> במחברת 5.3, שנו את test_size
+ל־0.3. כמה חולים בבדיקה, ומה ה־recall עם K = 5?</p>
+<h1 id="פתרונות-ומחוון-בלוק-5">פתרונות ומחוון – בלוק 5</h1>
+<p>הקוד והמספרים נבדקו בהרצה.</p>
+<h2 id="פרק-5.1">פרק 5.1</h2>
+<p><strong>תרגיל 1.</strong> TP = 3, FN = 1, FP = 1, TN = 5. המטריצה:
+שורה ראשונה 3 ו־1, שורה שנייה 1 ו־5. הדיוק 8 מתוך 10, כלומר 0.8.</p>
+<p><strong>תרגיל 2.</strong> א. 15 (סכום שורת הכלב). ב. 12 (סכום עמודת
+הכלב). ג. 0. ד. 35 על האלכסון מתוך 45: 0.778.</p>
+<p><strong>תרגיל 3.</strong> 14 13 ואז 0.85.</p>
+<p><strong>תרגיל 4.</strong> הסדר הפוך: צריך confusion_matrix(y_test,
+y_pred). כשהסדר הפוך, השורות הן החיזוי, ולכן cm[0, 1] הוא בריאים שסומנו
+כחולים (אזעקות שווא), לא חולים שהוחמצו.</p>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>def accuracy_from_cm(cm):
+return cm.trace() / cm.sum()
+
+print(accuracy_from_cm(np.array([[5, 1], [2, 12]])))</code></pre>
+<p><strong>תרגיל 6.</strong> הממוצעים: Adelie – מקור 39, סנפיר 190, משקל
+3,706. Chinstrap – מקור 49, סנפיר 196, משקל 3,733. המינים שונים מאוד
+באורך המקור (10 מ"מ), אבל כמעט זהים במשקל. בלי נרמול המשקל, שנמדד באלפי
+גרמים, קובע כמעט את כל המרחק, וההבדל של 10 מ"מ במקור "נבלע". לכן השכנים
+של Chinstrap הם לרוב Adelie. הפתרון: נרמול (בלוק 6), או מאפייני מקור
+בלבד.</p>
+<p><strong>שינוי במקום.</strong> כל מספר הוא חלק מהשורה: איזה אחוז מכל
+מין סווג לכל עמודה. סכום כל שורה 1. על האלכסון רואים את ה־recall של כל
+מין.</p>
+<p><strong>טעויות נפוצות:</strong> שורה ועמודה מתחלפות; סופרים את
+האלכסון ושוכחים לחלק בסך הכול; labels לא מועבר, וסדר המחלקות לא זה
+שחשבו.</p>
+<h2 id="פרק-5.2">פרק 5.2</h2>
+<p><strong>תרגיל 1.</strong> precision = 3/4 = 0.75, recall = 3/4 =
+0.75, F1 = 0.75.</p>
+<p><strong>תרגיל 2.</strong></p>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 35%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מחלקה</th>
+<th>precision</th>
+<th>recall</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>חתול</td>
+<td>12/15 = 0.8</td>
+<td>12/15 = 0.8</td>
+</tr>
+<tr class="even">
+<td>כלב</td>
+<td>9/12 = 0.75</td>
+<td>9/15 = 0.6</td>
+</tr>
+<tr class="odd">
+<td>ארנב</td>
+<td>14/18 = 0.778</td>
+<td>14/15 = 0.933</td>
+</tr>
+</tbody>
+</table>
+<p>הכלב הכי חלש: ה־recall שלו 0.6. בשורה שלו 6 מתוך 15 מחוץ לאלכסון.</p>
+<p><strong>תרגיל 3.</strong> א. recall – אסור להחמיץ חולה; בדיקה נוספת
+לבריא זולה. ב. precision – מייל חשוב שנזרק לספאם יקר מאוד. ג. recall –
+הונאה שהוחמצה עולה כסף, ובדיקה ידנית של עסקה תקינה זולה. ד. precision –
+הרשעה של חף מפשע היא הטעות החמורה.</p>
+<p><strong>תרגיל 4.</strong> 0.67 ואז 0.67.</p>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>def metrics(TP, FP, FN):
+p = TP / (TP + FP)
+r = TP / (TP + FN)
+if p + r == 0:
+f1 = 0
+else:
+f1 = 2 * p * r / (p + r)
+return round(p, 3), round(r, 3), round(f1, 3)
+
+print(metrics(3, 1, 1), metrics(30, 10, 20), metrics(0, 5, 5))</code></pre>
+<p><strong>תרגיל 6.</strong> א. F1 של A הוא 0.45, של B הוא 0.6. ב. B:
+ה־recall שלו כפול, והוא מחמיץ הרבה פחות חולים. ג. macro: כל מחלקה שווה,
+ולכן ביצועים גרועים במחלקה הקטנה מורידים את הציון. ב־weighted המחלקה
+הקטנה כמעט לא משפיעה.</p>
+<p><strong>שינוי במקום.</strong> recall של Adelie 25/29 = 0.862,
+precision 25/38 = 0.658.</p>
+<p><strong>טעויות נפוצות:</strong> precision לפי שורה במקום לפי עמודה;
+F1 כממוצע רגיל; שכחה ש־F1 תלוי במחלקה שבוחרים כחיובית.</p>
+<h2 id="פרק-5.3">פרק 5.3</h2>
+<p><strong>תרגיל 1.</strong> דיוק 0.99, recall 0. לא: הוא לא מוצא אף
+הונאה, אף שהדיוק נראה מצוין.</p>
+<p><strong>תרגיל 2.</strong> ה, ג, ב, א, ו, ד. (השלמת חסרים כאן לפני
+החלוקה מקובלת בשיעור הזה; בבלוק 6 נלמד שגם את החציון עדיף לחשב על האימון
+בלבד.)</p>
+<p><strong>תרגיל 3.</strong> ה־oversampling נעשה לפני החלוקה, ולכן
+עותקים של אותו חולה נמצאים גם באימון וגם בבדיקה. KNN מוצא את התאום במרחק
+אפס. תיקון: קודם train_test_split על X ו־y המקוריים, ואז fit_resample על
+האימון בלבד.</p>
+<p><strong>תרגיל 4.</strong> recall = 19/50 = 0.38. precision = 19/117 =
+0.162. דיוק = 893/1022 = 0.874. משפט לרופא: המודל מוצא בערך 4 מכל 10
+חולים, ורק אחד מכל 6 שהוא מסמן הוא באמת חולה, ולכן הוא כלי סינון לבדיקה
+נוספת ולא אבחנה.</p>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>m15 = KNeighborsClassifier(n_neighbors=15).fit(X_over, y_over)
+print(classification_report(y_test, m15.predict(X_test), digits=3))</code></pre>
+<p><strong>תרגיל 6.</strong> א. recall עולה ו־precision יורד: עם הרבה
+שכנים, כל נקודה שבסביבתה יש כמה חולים משוכפלים מקבלת "חולה", ולכן נמצאים
+יותר חולים אבל גם יותר אזעקות שווא. ב. לבדיקת סקר K = 25 (recall 0.70);
+לפי F1 macro K = 5. ג. בחירה לפי test היא דליפה: ה־test כבר לא "חדש".
+בוחרים לפי validation או cross-validation, ובודקים על test פעם אחת
+בסוף.</p>
+<p><strong>שינוי במקום.</strong> בבדיקה 75 חולים, וה־recall עם K = 5 הוא
+0.4 (30 מתוך 75).</p>
+<p><strong>טעויות נפוצות:</strong> oversampling לפני החלוקה;
+oversampling גם על test; דיווח על accuracy בלבד; בחירת K לפי test.</p>
+
+</main></body></html>

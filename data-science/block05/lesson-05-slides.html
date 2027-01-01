@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בלוק 5: מדדי ביצוע</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>/* Infographic theme – Intro to Data Science & ML. Copy this file as is for every deck in the unit. */
+:root {
+  --bg: #1D1464;
+  --bg2: #2A2180;
+  --teal: #00FFC5;
+  --pink: #EC008C;
+  --ink: #F4F2FF;
+  --soft: #CFCBF5;
+  --dim: #A9A3E6;
+  --dark: #120C45;
+}
+section {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Rubik', Arial, sans-serif;
+  padding: 112px 128px 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+  counter-increment: page;
+}
+section::after {
+  content: counter(page);
+  position: absolute;
+  left: 64px;
+  bottom: 40px;
+  font-size: 24px;
+  color: var(--dim);
+}
+/* corner marks */
+.d1 { position: absolute; right: 0; top: 0; width: 120px; height: 28px; background: var(--pink); }
+.d2 { position: absolute; left: 0; bottom: 0; width: 28px; height: 120px; background: var(--teal); }
+.tag { position: absolute; left: 128px; top: 40px; font-size: 24px; background: var(--pink); color: #FFF7FB; padding: 6px 20px; border-radius: 8px; font-weight: 500; }
+
+h2.t { font-size: 64px; color: var(--teal); text-align: center; font-weight: 700; line-height: 1.15; }
+p.body { font-size: 34px; line-height: 1.5; color: var(--soft); }
+p.big { font-size: 40px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+p.dim { color: var(--dim); }
+p.center { text-align: center; }
+p.lbl { font-size: 24px; color: var(--pink); font-weight: 700; }
+ul.list { font-size: 36px; line-height: 1.55; color: var(--soft); padding-right: 40px; }
+ul.list li { margin-bottom: 12px; }
+
+p.code, p.out {
+  font-family: 'Overpass Mono', 'Courier New', monospace;
+  font-size: 28px;
+  line-height: 1.5;
+  text-align: left;
+  border-radius: 14px;
+  padding: 24px 32px;
+}
+p.code { background: var(--bg2); color: var(--teal); }
+p.out { background: var(--dark); color: #FFFFFF; border: 2px solid var(--pink); }
+
+.cols { display: flex; gap: 64px; align-items: flex-start; flex: 1; }
+.cols .txt { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.cols .cc { flex: 1.25; display: flex; flex-direction: column; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+
+.cards { display: grid; gap: 28px; }
+.cards.g1 { grid-template-columns: 1fr; }
+.cards.g2 { grid-template-columns: 1fr 1fr; }
+.cards.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg2); border-radius: 20px; padding: 32px 36px; border-top: 8px solid var(--teal); }
+.card h3 { font-size: 40px; color: var(--teal); font-weight: 700; margin-bottom: 10px; }
+.card .cb { font-size: 32px; line-height: 1.45; color: var(--soft); }
+
+.steps { display: flex; gap: 24px; align-items: stretch; }
+.step { flex: 1; border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+.step.sa { background: var(--teal); color: var(--dark); }
+.step.sb { background: var(--pink); color: #FFF7FB; }
+.step .sn { font-size: 56px; font-weight: 700; line-height: 1; }
+.step h3 { font-size: 40px; font-weight: 700; }
+.step .sd { font-size: 28px; line-height: 1.4; }
+
+/* lesson opener */
+section.open { background: var(--bg2); justify-content: center; }
+.ob { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.onum { font-size: 180px; font-weight: 700; color: var(--teal); line-height: 1; }
+.oname { font-size: 88px; font-weight: 700; color: var(--ink); text-align: center; }
+.ogoal { font-size: 36px; color: var(--soft); text-align: center; }
+.opill { font-size: 28px; background: var(--pink); color: #FFF7FB; padding: 10px 32px; border-radius: 40px; }
+
+/* cover */
+section.cover { justify-content: center; }
+.cov { display: flex; flex-direction: column; gap: 32px; align-items: center; }
+.eyebrow { font-size: 32px; color: var(--pink); font-weight: 700; }
+.ct { font-size: 112px; color: var(--teal); font-weight: 700; text-align: center; line-height: 1.1; }
+.csub { font-size: 36px; color: var(--soft); text-align: center; }
+.cpills { display: flex; gap: 24px; }
+.pill { font-size: 30px; padding: 12px 36px; border-radius: 40px; font-weight: 500; }
+.pill.pa { background: var(--teal); color: var(--dark); }
+.pill.pb { background: var(--pink); color: #FFF7FB; }
+
+/* exit ticket */
+section.exit { background: var(--teal); color: var(--dark); }
+section.exit h2.t { color: var(--dark); }
+section.exit::after { color: var(--dark); }
+p.dark { color: var(--dark); }
+section.exit .lbl.dk { color: var(--dark); }
+p.ansdark { font-size: 36px; font-weight: 700; background: var(--dark); color: var(--teal); padding: 20px 32px; border-radius: 14px; }
+p.ans { font-size: 34px; font-weight: 700; background: var(--pink); color: #FFF7FB; padding: 18px 32px; border-radius: 14px; }
+
+.oralbox { background: var(--bg2); border-radius: 24px; padding: 40px 48px; border-right: 10px solid var(--pink); display: flex; flex-direction: column; gap: 24px; }
+
+/* grid tables */
+.grid3, .grid2 { display: flex; flex-direction: column; }
+.grow, .grow2 { display: grid; gap: 0; align-items: center; }
+.grow { grid-template-columns: 0.6fr 1.3fr 1fr; }
+.grow2 { grid-template-columns: 1fr 1.2fr; }
+.gh { background: var(--pink); }
+.gh .gc { color: #FFF7FB; font-weight: 700; }
+.gr1 { background: var(--bg2); }
+.gr2 { background: var(--bg); }
+.gc { font-size: 28px; padding: 12px 24px; color: var(--soft); }
+.gc.gcode { font-family: 'Overpass Mono', 'Courier New', monospace; color: var(--teal); text-align: left; font-size: 26px; }
+
+/* graph */
+.gimg { width: 820px; height: 474px; object-fit: contain; border-radius: 12px; }
+p.concl { font-size: 30px; line-height: 1.45; background: var(--pink); color: #FFF7FB; padding: 18px 28px; border-radius: 14px; }
+
+/* routes */
+.routes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.rcard { background: var(--bg2); border-radius: 20px; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; }
+.rcard.ra { border-top: 10px solid var(--teal); }
+.rcard.rb { border-top: 10px solid var(--pink); }
+.rcard > a { font-size: 40px; font-weight: 700; color: var(--teal); }
+.rsub { font-size: 24px; color: var(--dim); }
+ul.rl { font-size: 26px; line-height: 1.5; color: var(--soft); padding-right: 32px; }
+ul.rl a { color: var(--ink); }
+
+/* fragments */
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.3s; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block05/index.html">בלוק 5</a></nav>
+<h1>בלוק 5: מדדי ביצוע</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="cover" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="cov"><p class="eyebrow">⁧מבוא למדעי הנתונים ולמידת מכונה⁩</p><h1 class="ct">⁧בלוק 5: מדדי ביצוע⁩</h1><p class="csub">⁧איפה המודל טועה, ואיך מודדים נכון כשהנתונים לא מאוזנים⁩</p><div class="cpills"><p class="pill pa">⁧3 שיעורים⁩</p><p class="pill pb">⁧שיעורים 5.1 עד 5.3⁩</p><p class="pill pa">⁧מטריצה, precision, recall, F1⁩</p></div></div>
+<aside>בבחינה על הפרויקט כמעט תמיד שואלים: למה בחרת במדד הזה? הבלוק הזה הוא התשובה.</aside>
+</section>
+<section id="l1open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">5.1</p><h1 class="oname">⁧מטריצת בלבול⁩</h1><p class="ogoal">⁧לראות לא רק כמה המודל טועה, אלא איפה⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 5.1. לראות לא רק כמה המודל טועה, אלא איפה</aside>
+</section>
+<section id="l1why" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מספר אחד לא מספיק⁩</h2><div class="cards g2"><div class="card"><h3>⁧דיוק 0.731⁩</h3><p class="cb">⁧המודל של הפינגווינים מבלוק 4⁩</p></div><div class="card"><h3>⁧אבל איפה הטעויות?⁩</h3><p class="cb">⁧בכל המינים באותה מידה, או במין אחד?⁩</p></div></div><p class="body center dim">⁧מטריצת בלבול סופרת כל זוג של אמת וחיזוי.⁩</p>
+<aside>לשאול את הכיתה: אם הייתם רופאים, הייתם מסתפקים במספר אחד?</aside>
+</section>
+<section id="l1read" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧איך קוראים את המטריצה⁩</h2><div class="cards g3"><div class="card"><h3>⁧שורה⁩</h3><p class="cb">⁧האמת: מה הדוגמה באמת⁩</p></div><div class="card"><h3>⁧עמודה⁩</h3><p class="cb">⁧החיזוי: מה המודל אמר⁩</p></div><div class="card"><h3>⁧אלכסון⁩</h3><p class="cb">⁧החיזויים הנכונים⁩</p></div></div><p class="body center dim">⁧כל מה שמחוץ לאלכסון הוא טעות.⁩</p>
+<aside>לצייר על הלוח טבלה ריקה 2 על 2 ולמלא יחד מהדוגמה הבאה.</aside>
+</section>
+<section id="l1toy" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧20 מטופלים⁩</h2><div class="cols"><div class="txt"><p class="body">⁧1 זה חולה ו־0 זה בריא.⁩</p><p class="body">⁧labels קובע את הסדר: חולה קודם.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">t_true&#160;=&#160;[1]&#160;*&#160;6&#160;+&#160;[0]&#160;*&#160;14<br>t_pred&#160;=&#160;[1,&#160;1,&#160;1,&#160;1,&#160;0,&#160;0,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;1,&#160;1,&#160;1]&#160;+&#160;[0]&#160;*&#160;11<br>cm&#160;=&#160;confusion_matrix(t_true,&#160;t_pred,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;labels=[1,&#160;0])<br>print(cm)<br>print(cm.trace()&#160;/&#160;cm.sum())</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">[[&#160;4&#160;&#160;2]<br>&#160;[&#160;3&#160;11]]<br>0.75</p></div></div></div>
+<aside>שורה ראשונה: 6 חולים, 4 זוהו ו־2 הוחמצו. שורה שנייה: 14 בריאים, 3 אזעקות שווא. הדיוק 15 חלקי 20.</aside>
+</section>
+<section id="l1cm3" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הפינגווינים⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-05-slides-img/4ef71434e9acab477224dd6288ca8b62" alt="Confusion matrix for Adelie, Chinstrap and Gentoo: diagonal 25, 3, 21; Chinstrap row has 10 predicted as Adelie"><p class="concl">⁧מסקנה: מתוך 14 פינגווינים מסוג Chinstrap המודל זיהה רק 3, ועשרה קרא Adelie.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">species&#160;=&#160;["Adelie",&#160;"Chinstrap",&#160;"Gentoo"]<br>cm3&#160;=&#160;confusion_matrix(y_test,&#160;y_pred,&#160;labels=species)<br>ConfusionMatrixDisplay(cm3,&#160;display_labels=species<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;).plot(cmap="Blues")<br>plt.show()</p></div></div></div>
+<aside>הדיוק 0.731 הסתיר את זה לגמרי. במחברת 5.1 רואים שעם שני מאפייני המקור בלבד מזהים 13 מתוך 14.</aside>
+</section>
+<section id="l1order" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסדר חשוב⁩</h2><div class="cols"><div class="txt"><p class="body">⁧האמת קודם, ואחריה החיזוי.⁩</p><p class="body">⁧הפוך את הסדר, והמטריצה מתהפכת.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">print(confusion_matrix(y_pred,&#160;y_test,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;labels=species))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">[[25&#160;10&#160;&#160;3]<br>&#160;[&#160;1&#160;&#160;3&#160;&#160;0]<br>&#160;[&#160;3&#160;&#160;1&#160;21]]</p></div></div></div>
+<aside>זו הטעות שיש במחברת KNN Iris של אריאל. להראות ולשאול: מה השתנה?</aside>
+</section>
+<section id="l1wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: מה הדיוק?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">20&#160;17<br>10</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">cm&#160;=&#160;np.array([[8,&#160;2],<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;[1,&#160;9]])<br>print(cm.sum(),&#160;cm.trace())<br>print(cm[0].sum())</p></div></div></div>
+<aside>תשובה: 20 17 ואז 10. הדיוק 17 חלקי 20, כלומר 0.85.</aside>
+</section>
+<section id="l1oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧הסבירו מה אומרות השורות, העמודות והאלכסון, ולמה הדיוק 0.731 לא סיפר את כל הסיפור.⁩</p><ul class="list"><li>⁧שורה היא אמת⁩</li><li>⁧עמודה היא חיזוי⁩</li><li>⁧Chinstrap כמעט לא זוהה⁩</li></ul></div>
+<aside>שאלה טובה לבחינה: הראה לי במטריצה שלך איפה המודל טועה הכי הרבה.</aside>
+</section>
+<section id="l1exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧במטריצה שבה 18 על האלכסון ו־2 מחוץ לו, מה הדיוק?⁩</p><div class="fragment"><p class="ansdark">⁧18 חלקי 20, כלומר 0.9.⁩</p></div>
+</section>
+<section id="l2open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">5.2</p><h1 class="oname">⁧precision, recall ו־F1⁩</h1><p class="ogoal">⁧מדדים לכל מחלקה, ומתי כל אחד חשוב⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 5.2. מדדים לכל מחלקה, ומתי כל אחד חשוב</aside>
+</section>
+<section id="l2four" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧ארבעת התאים, במחלקה חולה⁩</h2><div class="cards g2"><div class="card"><h3>⁧TP⁩</h3><p class="cb">⁧חולה והמודל אמר חולה⁩</p></div><div class="card"><h3>⁧FN⁩</h3><p class="cb">⁧חולה והמודל החמיץ⁩</p></div></div><p class="body center dim">⁧ועוד FP, בריא שסומן חולה, ו־TN, בריא שזוהה נכון.⁩</p>
+<aside>כדאי לכתוב את ארבעת התאים בתוך הטבלה מהשיעור הקודם.</aside>
+</section>
+<section id="l2def" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שלושה מדדים⁩</h2><div class="steps"><div class="step sa"><p class="sn">1</p><h3>⁧precision⁩</h3><p class="sd">⁧מתוך מי שאמרתי שחולה, כמה באמת. לפי עמודה⁩</p></div><div class="step sb"><p class="sn">2</p><h3>⁧recall⁩</h3><p class="sd">⁧מתוך החולים, כמה מצאתי. לפי שורה⁩</p></div><div class="step sa"><p class="sn">3</p><h3>⁧F1⁩</h3><p class="sd">⁧ממוצע הרמוני של השניים⁩</p></div></div><p class="body center dim">⁧F1 נמוך אם אחד מהשניים נמוך.⁩</p>
+<aside>הנוסחאות: precision שווה TP חלקי TP ועוד FP. recall שווה TP חלקי TP ועוד FN.</aside>
+</section>
+<section id="l2hand" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧ביד ובקוד⁩</h2><div class="cols"><div class="txt"><p class="body">⁧TP 4, FN 2, FP 3, TN 11.⁩</p><p class="body">⁧precision ארבעה שביעים, recall ארבעה שישיות.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">TP,&#160;FN,&#160;FP,&#160;TN&#160;=&#160;4,&#160;2,&#160;3,&#160;11<br>prec&#160;=&#160;TP&#160;/&#160;(TP&#160;+&#160;FP)<br>rec&#160;=&#160;TP&#160;/&#160;(TP&#160;+&#160;FN)<br>f1&#160;=&#160;2&#160;*&#160;prec&#160;*&#160;rec&#160;/&#160;(prec&#160;+&#160;rec)<br>print(round(prec,&#160;3),&#160;round(rec,&#160;3),<br>&#160;&#160;&#160;&#160;&#160;&#160;round(f1,&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">0.571&#160;0.667&#160;0.615</p></div></div></div>
+<aside>ב־sklearn: precision_score, recall_score, f1_score נותנים אותם מספרים בדיוק.</aside>
+</section>
+<section id="l2when" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה חשוב יותר?⁩</h2><div class="cards g3"><div class="card"><h3>⁧בדיקת מחלה⁩</h3><p class="cb">⁧החמצה מסוכנת: recall⁩</p></div><div class="card"><h3>⁧מסנן ספאם⁩</h3><p class="cb">⁧אזעקת שווא מעצבנת: precision⁩</p></div><div class="card"><h3>⁧רוצים איזון⁩</h3><p class="cb">⁧F1⁩</p></div></div><p class="body center dim">⁧אין מדד אחד נכון. בוחרים לפי מחיר הטעות.⁩</p>
+<aside>לבקש מהתלמידים עוד דוגמה לכל עמודה: גלאי עשן, חיפוש בגוגל, זיהוי הונאה.</aside>
+</section>
+<section id="l2report" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧classification_report⁩</h2><div class="cols"><div class="txt"><p class="body">⁧הדוח נותן שורה לכל מחלקה.⁩</p><p class="body">⁧כאן הוצאנו ממנו שני מדדים לכל מין.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">r&#160;=&#160;classification_report(y_test,&#160;y_pred,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;output_dict=True)<br>for&#160;c&#160;in&#160;species:<br>&#160;&#160;&#160;&#160;print(c,&#160;round(r[c]['precision'],&#160;2),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;round(r[c]['recall'],&#160;2))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">Adelie&#160;0.66&#160;0.86<br>Chinstrap&#160;0.75&#160;0.21<br>Gentoo&#160;0.84&#160;0.88</p></div></div></div>
+<aside>Chinstrap: precision 0.75 ו־recall 0.21. המודל כמעט לא אומר Chinstrap, אבל כשהוא אומר, בדרך כלל צודק.</aside>
+</section>
+<section id="l2avg" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שתי שורות הממוצע⁩</h2><div class="cards g2"><div class="card"><h3>⁧macro avg⁩</h3><p class="cb">⁧ממוצע פשוט: כל מחלקה שווה⁩</p></div><div class="card"><h3>⁧weighted avg⁩</h3><p class="cb">⁧לפי גודל: מחלקה גדולה שווה יותר⁩</p></div></div><p class="body center dim">⁧כשמחלקה קטנה חשובה, מסתכלים על macro.⁩</p>
+<aside>recall macro כאן 0.65, ו־recall weighted 0.73, כמו הדיוק.</aside>
+</section>
+<section id="l2wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: מה ה־F1?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">0.75<br>0.6</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">TP,&#160;FP,&#160;FN&#160;=&#160;30,&#160;10,&#160;20<br>print(TP&#160;/&#160;(TP&#160;+&#160;FP))<br>print(TP&#160;/&#160;(TP&#160;+&#160;FN))</p></div></div></div>
+<aside>תשובה: 0.75 ואז 0.6. ה־F1 הוא 0.667.</aside>
+</section>
+<section id="l2change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧מתוך המטריצה של הפינגווינים חשבו ביד precision ו־recall של Adelie, ובדקו מול הדוח.⁩</p><ul class="list"><li>⁧recall: שורה של Adelie⁩</li><li>⁧precision: עמודה של Adelie⁩</li><li>⁧25 חלקי 29, ו־25 חלקי 38⁩</li></ul></div>
+<aside>התשובות: recall 0.862, precision 0.658.</aside>
+</section>
+<section id="l2exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧המודל אמר חולה ל־10 אנשים, ו־6 מהם באמת חולים. מה ה־precision?⁩</p><div class="fragment"><p class="ansdark">⁧6 חלקי 10, כלומר 0.6.⁩</p></div>
+</section>
+<section id="l3open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">5.3</p><h1 class="oname">⁧נתונים לא מאוזנים⁩</h1><p class="ogoal">⁧למדוד נכון ולתקן עם oversampling, בלי דליפה⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 5.3. למדוד נכון ולתקן עם oversampling, בלי דליפה</aside>
+</section>
+<section id="l3bal" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מאגר השבץ⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-05-slides-img/7fbfe2ead14d4153853be4ed3db9a902" alt="Count plot of stroke: about 4,861 with no stroke and 249 with stroke"><p class="concl">⁧מסקנה: רק 249 מתוך 5,110 עברו שבץ, פחות מ־5%.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">sns.countplot(x="stroke",&#160;data=s)<br>plt.show()</p></div></div></div>
+<aside>מאגר של אריאל: healthcare-dataset-stroke-data. ל־bmi חסרים 201 ערכים, משלימים בחציון.</aside>
+</section>
+<section id="l3dumb" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מודל שתמיד אומר בריא⁩</h2><div class="cols"><div class="txt"><p class="body">⁧95% דיוק בלי ללמוד כלום.⁩</p><p class="body">⁧ואפס חולים נמצאו.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">always0&#160;=&#160;np.zeros(len(ys_te),&#160;dtype=int)<br>print(round(accuracy_score(ys_te,&#160;always0),&#160;3))<br>print(recall_score(ys_te,&#160;always0))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">0.951<br>0.0</p></div></div></div>
+<aside>זו הסיבה שבנתונים לא מאוזנים לא מסתכלים על accuracy.</aside>
+</section>
+<section id="l3knn" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧KNN רגיל⁩</h2><div class="cols"><div class="txt"><p class="body">⁧דיוק 0.942 נראה טוב.⁩</p><p class="body">⁧אבל אף חולה לא נמצא.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">m&#160;=&#160;KNeighborsClassifier(n_neighbors=5)<br>m.fit(Xs_tr,&#160;ys_tr)<br>pred&#160;=&#160;m.predict(Xs_te)<br>print(round(accuracy_score(ys_te,&#160;pred),&#160;3))<br>print(recall_score(ys_te,&#160;pred))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">0.942<br>0.0</p></div></div></div>
+<aside>כמעט כל השכנים של כל נקודה בריאים, ולכן ההצבעה כמעט תמיד בריא.</aside>
+</section>
+<section id="l3over" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧oversampling על האימון בלבד⁩</h2><div class="cols"><div class="txt"><p class="body">⁧משכפלים חולים עד שהמחלקות שוות.⁩</p><p class="body">⁧הבדיקה לא נוגעים בה.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">ros&#160;=&#160;RandomOverSampler(random_state=42)<br>X_o,&#160;y_o&#160;=&#160;ros.fit_resample(Xs_tr,&#160;ys_tr)<br>mo&#160;=&#160;KNeighborsClassifier(n_neighbors=5)<br>mo.fit(X_o,&#160;y_o)<br>po&#160;=&#160;mo.predict(Xs_te)<br>print(round(recall_score(ys_te,&#160;po),&#160;2),<br>&#160;&#160;&#160;&#160;&#160;&#160;round(precision_score(ys_te,&#160;po),&#160;2))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">0.38&#160;0.16</p></div></div></div>
+<aside>19 חולים מתוך 50 נמצאו. המחיר: הרבה אזעקות שווא. ברפואה זה מחיר סביר.</aside>
+</section>
+<section id="l3three" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שלושה מודלים⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-05-slides-img/e851b5ea23a8951e4200557fb4a4d6d5" alt="Bar chart of accuracy and recall for three models: always 0 has accuracy 0.95 and recall 0, KNN 0.94 and 0, KNN with oversampling 0.87 and 0.38"><p class="concl">⁧מסקנה: הדיוק כמעט לא זז, אבל רק המודל עם oversampling מוצא חולים.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">res&#160;=&#160;pd.DataFrame({<br>&#160;&#160;&#160;&#160;"model":&#160;["always&#160;0",&#160;"KNN",&#160;"KNN&#160;+&#160;over"]&#160;*&#160;2,<br>&#160;&#160;&#160;&#160;"metric":&#160;["accuracy"]&#160;*&#160;3&#160;+&#160;["recall"]&#160;*&#160;3,<br>&#160;&#160;&#160;&#160;"value":&#160;[0.951,&#160;0.942,&#160;0.874,&#160;0.0,&#160;0.0,&#160;0.38]})<br>sns.barplot(x="model",&#160;y="value",&#160;hue="metric",&#160;data=res)<br>plt.ylim(0,&#160;1.2)<br>plt.legend(loc="upper&#160;center",&#160;ncol=2)<br>plt.show()</p></div></div></div>
+<aside>F1 macro: 0.487, 0.485, 0.579. זה המדד להשוואה בשבץ.</aside>
+</section>
+<section id="l3leak" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הטעות המסוכנת⁩</h2><div class="cards g2"><div class="card"><h3>⁧oversampling לפני החלוקה⁩</h3><p class="cb">⁧אותו חולה גם באימון וגם בבדיקה⁩</p></div><div class="card"><h3>⁧התוצאה⁩</h3><p class="cb">⁧recall 1.0 ו־precision 0.9 שהם שקר⁩</p></div></div><p class="body center dim">⁧KNN מוצא את התאום במרחק אפס. זו דליפת מידע.⁩</p>
+<aside>במחברת 5.3 יש את הקוד המלא של הטעות. לתת לתלמידים למצוא אותה לפני שמסבירים.</aside>
+</section>
+<section id="l3wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: ומה ה־recall של החולים?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">0.95</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">y&#160;=&#160;[0]&#160;*&#160;95&#160;+&#160;[1]&#160;*&#160;5<br>guess&#160;=&#160;[0]&#160;*&#160;100<br>right&#160;=&#160;sum(a&#160;==&#160;b&#160;for&#160;a,&#160;b&#160;in&#160;zip(y,&#160;guess))<br>print(right&#160;/&#160;len(y))</p></div></div></div>
+<aside>תשובה: 0.95. ה־recall אפס: אף חולה לא נמצא.</aside>
+</section>
+<section id="l3oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧הסבירו למה accuracy לא מתאים לשבץ, ולמה oversampling רק אחרי החלוקה ורק על האימון.⁩</p><ul class="list"><li>⁧מודל טיפש מקבל 95%⁩</li><li>⁧הבדיקה מייצגת את העולם האמיתי⁩</li><li>⁧עותקים בבדיקה הם דליפה⁩</li></ul></div>
+<aside>שאלה שבוחנים אוהבים לשאול על כל פרויקט עם נתונים לא מאוזנים.</aside>
+</section>
+<section id="l3exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧תלמיד עשה oversampling לפני train_test_split וקיבל recall 1.0. מה תגידו לו?⁩</p><div class="fragment"><p class="ansdark">⁧התוצאה מנופחת: עותקים של אותם חולים נמצאים גם בבדיקה. מחלקים קודם, ומשכפלים רק את האימון.⁩</p></div>
+</section>
+<section id="summary" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כל הפקודות של הבלוק⁩</h2><div class="grid2"><div class="grow2 gr2"><p class="gc">⁧מטריצת בלבול⁩</p><p class="gc gcode" dir="ltr" lang="en">confusion_matrix(y_true, y_pred, labels=...)</p></div><div class="grow2 gr1"><p class="gc">⁧גרף מטריצה⁩</p><p class="gc gcode" dir="ltr" lang="en">ConfusionMatrixDisplay(cm).plot()</p></div><div class="grow2 gr2"><p class="gc">⁧דיוק מהמטריצה⁩</p><p class="gc gcode" dir="ltr" lang="en">cm.trace() / cm.sum()</p></div><div class="grow2 gr1"><p class="gc">⁧precision⁩</p><p class="gc gcode" dir="ltr" lang="en">TP / (TP + FP)  precision_score</p></div><div class="grow2 gr2"><p class="gc">⁧recall⁩</p><p class="gc gcode" dir="ltr" lang="en">TP / (TP + FN)  recall_score</p></div><div class="grow2 gr1"><p class="gc">⁧F1⁩</p><p class="gc gcode" dir="ltr" lang="en">2*p*r / (p + r)  f1_score</p></div><div class="grow2 gr2"><p class="gc">⁧דוח מלא⁩</p><p class="gc gcode" dir="ltr" lang="en">classification_report(y_true, y_pred)</p></div><div class="grow2 gr1"><p class="gc">⁧ממוצע⁩</p><p class="gc gcode" dir="ltr" lang="en">average='macro'</p></div><div class="grow2 gr2"><p class="gc">⁧oversampling⁩</p><p class="gc gcode" dir="ltr" lang="en">RandomOverSampler().fit_resample(X_train, y_train)</p></div></div>
+<aside>שקף לתלות בכיתה או להדפיס. בבוחן של הבלוק אפשר לשאול על כל שורה.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

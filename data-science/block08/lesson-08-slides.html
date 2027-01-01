@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בלוק 8: פרספטרון ו־SVM</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>/* Infographic theme – Intro to Data Science & ML. Copy this file as is for every deck in the unit. */
+:root {
+  --bg: #1D1464;
+  --bg2: #2A2180;
+  --teal: #00FFC5;
+  --pink: #EC008C;
+  --ink: #F4F2FF;
+  --soft: #CFCBF5;
+  --dim: #A9A3E6;
+  --dark: #120C45;
+}
+section {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Rubik', Arial, sans-serif;
+  padding: 112px 128px 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+  counter-increment: page;
+}
+section::after {
+  content: counter(page);
+  position: absolute;
+  left: 64px;
+  bottom: 40px;
+  font-size: 24px;
+  color: var(--dim);
+}
+/* corner marks */
+.d1 { position: absolute; right: 0; top: 0; width: 120px; height: 28px; background: var(--pink); }
+.d2 { position: absolute; left: 0; bottom: 0; width: 28px; height: 120px; background: var(--teal); }
+.tag { position: absolute; left: 128px; top: 40px; font-size: 24px; background: var(--pink); color: #FFF7FB; padding: 6px 20px; border-radius: 8px; font-weight: 500; }
+
+h2.t { font-size: 64px; color: var(--teal); text-align: center; font-weight: 700; line-height: 1.15; }
+p.body { font-size: 34px; line-height: 1.5; color: var(--soft); }
+p.big { font-size: 40px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+p.dim { color: var(--dim); }
+p.center { text-align: center; }
+p.lbl { font-size: 24px; color: var(--pink); font-weight: 700; }
+ul.list { font-size: 36px; line-height: 1.55; color: var(--soft); padding-right: 40px; }
+ul.list li { margin-bottom: 12px; }
+
+p.code, p.out {
+  font-family: 'Overpass Mono', 'Courier New', monospace;
+  font-size: 28px;
+  line-height: 1.5;
+  text-align: left;
+  border-radius: 14px;
+  padding: 24px 32px;
+}
+p.code { background: var(--bg2); color: var(--teal); }
+p.out { background: var(--dark); color: #FFFFFF; border: 2px solid var(--pink); }
+
+.cols { display: flex; gap: 64px; align-items: flex-start; flex: 1; }
+.cols .txt { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.cols .cc { flex: 1.25; display: flex; flex-direction: column; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+
+.cards { display: grid; gap: 28px; }
+.cards.g1 { grid-template-columns: 1fr; }
+.cards.g2 { grid-template-columns: 1fr 1fr; }
+.cards.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--bg2); border-radius: 20px; padding: 32px 36px; border-top: 8px solid var(--teal); }
+.card h3 { font-size: 40px; color: var(--teal); font-weight: 700; margin-bottom: 10px; }
+.card .cb { font-size: 32px; line-height: 1.45; color: var(--soft); }
+
+.steps { display: flex; gap: 24px; align-items: stretch; }
+.step { flex: 1; border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+.step.sa { background: var(--teal); color: var(--dark); }
+.step.sb { background: var(--pink); color: #FFF7FB; }
+.step .sn { font-size: 56px; font-weight: 700; line-height: 1; }
+.step h3 { font-size: 40px; font-weight: 700; }
+.step .sd { font-size: 28px; line-height: 1.4; }
+
+/* lesson opener */
+section.open { background: var(--bg2); justify-content: center; }
+.ob { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.onum { font-size: 180px; font-weight: 700; color: var(--teal); line-height: 1; }
+.oname { font-size: 88px; font-weight: 700; color: var(--ink); text-align: center; }
+.ogoal { font-size: 36px; color: var(--soft); text-align: center; }
+.opill { font-size: 28px; background: var(--pink); color: #FFF7FB; padding: 10px 32px; border-radius: 40px; }
+
+/* cover */
+section.cover { justify-content: center; }
+.cov { display: flex; flex-direction: column; gap: 32px; align-items: center; }
+.eyebrow { font-size: 32px; color: var(--pink); font-weight: 700; }
+.ct { font-size: 112px; color: var(--teal); font-weight: 700; text-align: center; line-height: 1.1; }
+.csub { font-size: 36px; color: var(--soft); text-align: center; }
+.cpills { display: flex; gap: 24px; }
+.pill { font-size: 30px; padding: 12px 36px; border-radius: 40px; font-weight: 500; }
+.pill.pa { background: var(--teal); color: var(--dark); }
+.pill.pb { background: var(--pink); color: #FFF7FB; }
+
+/* exit ticket */
+section.exit { background: var(--teal); color: var(--dark); }
+section.exit h2.t { color: var(--dark); }
+section.exit::after { color: var(--dark); }
+p.dark { color: var(--dark); }
+section.exit .lbl.dk { color: var(--dark); }
+p.ansdark { font-size: 36px; font-weight: 700; background: var(--dark); color: var(--teal); padding: 20px 32px; border-radius: 14px; }
+p.ans { font-size: 34px; font-weight: 700; background: var(--pink); color: #FFF7FB; padding: 18px 32px; border-radius: 14px; }
+
+.oralbox { background: var(--bg2); border-radius: 24px; padding: 40px 48px; border-right: 10px solid var(--pink); display: flex; flex-direction: column; gap: 24px; }
+
+/* grid tables */
+.grid3, .grid2 { display: flex; flex-direction: column; }
+.grow, .grow2 { display: grid; gap: 0; align-items: center; }
+.grow { grid-template-columns: 0.6fr 1.3fr 1fr; }
+.grow2 { grid-template-columns: 1fr 1.2fr; }
+.gh { background: var(--pink); }
+.gh .gc { color: #FFF7FB; font-weight: 700; }
+.gr1 { background: var(--bg2); }
+.gr2 { background: var(--bg); }
+.gc { font-size: 28px; padding: 12px 24px; color: var(--soft); }
+.gc.gcode { font-family: 'Overpass Mono', 'Courier New', monospace; color: var(--teal); text-align: left; font-size: 26px; }
+
+/* graph */
+.gimg { width: 820px; height: 474px; object-fit: contain; border-radius: 12px; }
+p.concl { font-size: 30px; line-height: 1.45; background: var(--pink); color: #FFF7FB; padding: 18px 28px; border-radius: 14px; }
+
+/* routes */
+.routes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.rcard { background: var(--bg2); border-radius: 20px; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; }
+.rcard.ra { border-top: 10px solid var(--teal); }
+.rcard.rb { border-top: 10px solid var(--pink); }
+.rcard > a { font-size: 40px; font-weight: 700; color: var(--teal); }
+.rsub { font-size: 24px; color: var(--dim); }
+ul.rl { font-size: 26px; line-height: 1.5; color: var(--soft); padding-right: 32px; }
+ul.rl a { color: var(--ink); }
+
+/* fragments */
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.3s; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block08/index.html">בלוק 8</a></nav>
+<h1>בלוק 8: פרספטרון ו־SVM</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="cover" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="cov"><p class="eyebrow">⁧מבוא למדעי הנתונים ולמידת מכונה⁩</p><h1 class="ct">⁧בלוק 8: פרספטרון ו־SVM⁩</h1><p class="csub">⁧שני אלגוריתמים שמחפשים קו, והשוואה הוגנת ביניהם⁩</p><div class="cpills"><p class="pill pa">⁧4 שיעורים⁩</p><p class="pill pb">⁧שיעורים 8.1 עד 8.4⁩</p><p class="pill pa">⁧פרספטרון, שערים, SVM, השוואה⁩</p></div></div>
+<aside>המחוון דורש אלגוריתם אחד לפחות. מי שמשווה שניים מקבל מסקנות עשירות יותר בסיכום. הבלוק נותן לתלמידים את שני האלגוריתמים האלה ואת כלי ההשוואה.</aside>
+</section>
+<section id="l1open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">8.1</p><h1 class="oname">⁧הפרספטרון⁩</h1><p class="ogoal">⁧נוירון אחד: סכום משוקלל וסף⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 8.1. נוירון אחד: סכום משוקלל וסף</aside>
+</section>
+<section id="l1idea" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧נוירון אחד⁩</h2><div class="cards g2"><div class="card"><h3>⁧סכום משוקלל⁩</h3><p class="cb">⁧w0 כפול x0, ועוד w1 כפול x1, ועוד b⁩</p></div><div class="card"><h3>⁧סף⁩</h3><p class="cb">⁧אם הסכום חיובי, התשובה 1. אחרת 0⁩</p></div></div><p class="body center dim">⁧הקו שבו הסכום שווה לאפס מפריד בין שתי המחלקות.⁩</p>
+<aside>KNN זוכר את כל הנקודות. הפרספטרון זוכר רק שלושה מספרים: שני משקלים ו־b.</aside>
+</section>
+<section id="l1rule" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כלל הלמידה⁩</h2><div class="steps"><div class="step sa"><p class="sn">1</p><h3>⁧חיזוי⁩</h3><p class="sd">⁧מחשבים את התשובה לדוגמה אחת⁩</p></div><div class="step sb"><p class="sn">2</p><h3>⁧טעות⁩</h3><p class="sd">⁧התשובה פחות הנכונה: 1, 0 או מינוס 1⁩</p></div><div class="step sa"><p class="sn">3</p><h3>⁧עדכון⁩</h3><p class="sd">⁧w פחות lr כפול הטעות כפול x, וגם b⁩</p></div></div><p class="body center dim">⁧אם צדק, הטעות אפס ושום דבר לא משתנה.⁩</p>
+<aside>epoch הוא מעבר אחד על כל הדוגמאות. עוצרים כשמעבר שלם עובר בלי טעויות.</aside>
+</section>
+<section id="l1train" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הפרספטרון מאפס⁩</h2><div class="cols"><div class="txt"><p class="body">⁧לולאה על הדוגמאות, עדכון רק בטעות.⁩</p><p class="body">⁧סופרים טעויות בכל מעבר.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">def&#160;train(X,&#160;y,&#160;lr=0.1,&#160;epochs=1000):<br>&#160;&#160;&#160;&#160;w&#160;=&#160;np.zeros(X.shape[1])<br>&#160;&#160;&#160;&#160;b&#160;=&#160;0.0<br>&#160;&#160;&#160;&#160;errs&#160;=&#160;[]<br>&#160;&#160;&#160;&#160;for&#160;_&#160;in&#160;range(epochs):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;m&#160;=&#160;0<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;for&#160;xi,&#160;yi&#160;in&#160;zip(X,&#160;y):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p&#160;=&#160;1&#160;if&#160;w&#160;@&#160;xi&#160;+&#160;b&#160;&gt;&#160;0&#160;else&#160;0<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;p&#160;!=&#160;yi:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;w&#160;=&#160;w&#160;-&#160;lr&#160;*&#160;(p&#160;-&#160;yi)&#160;*&#160;xi<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;b&#160;=&#160;b&#160;-&#160;lr&#160;*&#160;(p&#160;-&#160;yi)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;m&#160;+=&#160;1<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;errs.append(m)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;m&#160;==&#160;0:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;break<br>&#160;&#160;&#160;&#160;return&#160;w,&#160;b,&#160;errs</p></div></div></div>
+<aside>הקוד מלא במחברת 8.1. כדאי לעבור עליו שורה אחרי שורה, כי זה הקוד שהם יסבירו בעל פה.</aside>
+</section>
+<section id="l1run" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מריצים⁩</h2><div class="cols"><div class="txt"><p class="body">⁧setosa מול versicolor.⁩</p><p class="body">⁧שני מאפייני sepal, מנורמלים.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">w,&#160;b,&#160;errs&#160;=&#160;train(Xs,&#160;y)<br>print(len(errs),&#160;errs)<br>print(w.round(3),&#160;round(b,&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">4&#160;[2,&#160;3,&#160;2,&#160;0]<br>[&#160;0.333&#160;-0.168]&#160;0.1</p></div></div></div>
+<aside>4 מעברים: 2, 3, 2 טעויות, ואז מעבר נקי.</aside>
+</section>
+<section id="l1line" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הקו שנמצא⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-08-slides-img/c1e3743fdfc48ad1ea73d8247a17ba08" alt="Scatter of setosa and versicolor on scaled sepal length and width with a black line separating them"><p class="concl">⁧מסקנה: הקו מפריד את שני המינים בלי טעות. הפרספטרון עוצר בקו הראשון שמפריד, לא בהכרח בטוב ביותר.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">xs&#160;=&#160;np.linspace(Xs[:,&#160;0].min(),&#160;Xs[:,&#160;0].max(),&#160;10)<br>plt.scatter(Xs[:,&#160;0],&#160;Xs[:,&#160;1],&#160;c=y,&#160;cmap="coolwarm")<br>plt.plot(xs,&#160;-(w[0]&#160;*&#160;xs&#160;+&#160;b)&#160;/&#160;w[1],&#160;color="black")<br>plt.xlabel("sepal_length&#160;(scaled)")<br>plt.ylabel("sepal_width&#160;(scaled)")<br>plt.show()</p></div></div></div>
+<aside>משוואת הקו: x1 שווה מינוס w0 כפול x0 ועוד b, חלקי w1.</aside>
+</section>
+<section id="l1raw" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧ובלי נרמול?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧אותם נתונים, בלי נרמול.⁩</p><p class="body">⁧ואז versicolor מול virginica.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">sub2&#160;=&#160;iris[iris['species'].isin(<br>&#160;&#160;&#160;&#160;['versicolor',&#160;'virginica'])]<br>X2&#160;=&#160;sub2[['sepal_length',<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;'sepal_width']].to_numpy()<br>X2s&#160;=&#160;(X2&#160;-&#160;X2.mean(axis=0))&#160;/&#160;X2.std(axis=0)<br>y2&#160;=&#160;(sub2['species']&#160;==&#160;'virginica').astype(int)<br>_,&#160;_,&#160;e_raw&#160;=&#160;train(X,&#160;y)<br>_,&#160;_,&#160;e2&#160;=&#160;train(X2s,&#160;y2.to_numpy())<br>print(len(e_raw),&#160;len(e2),&#160;e2[-1])</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">694&#160;1000&#160;7</p></div></div></div>
+<aside>694 מעברים בלי נרמול. בזוג השני 1000 מעברים, ועדיין 7 טעויות במעבר האחרון.</aside>
+</section>
+<section id="l1errs" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧טעויות בכל מעבר⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-08-slides-img/a5fd7e23ee7630c2d50c4a2ea93dd6dd" alt="Two line plots of mistakes per epoch; left setosa versus versicolor raw drops to zero slowly; right versicolor versus virginica never reaches zero"><p class="concl">⁧מסקנה: בלי נרמול ההתכנסות איטית מאוד. בזוג השני אין קו ישר שמפריד, ולכן הפרספטרון לעולם לא עוצר.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">fig,&#160;ax&#160;=&#160;plt.subplots(1,&#160;2,&#160;figsize=(9,&#160;5.6))<br>ax[0].plot(e_raw[:120])<br>ax[0].set_title("setosa/versicolor,&#160;raw")<br>ax[1].plot(e2[:120])<br>ax[1].set_title("versicolor/virginica")<br>plt.show()</p></div></div></div>
+<aside>זה הרעיון של פרידות לינארית.</aside>
+</section>
+<section id="l1wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: ומה אחרי דוגמה (1, 3) עם תווית 0?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">0&#160;[2&#160;1]&#160;1</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">w&#160;=&#160;np.array([0,&#160;0])<br>b&#160;=&#160;0<br>x&#160;=&#160;np.array([2,&#160;1])<br>y_true&#160;=&#160;1<br>p&#160;=&#160;1&#160;if&#160;w&#160;@&#160;x&#160;+&#160;b&#160;&gt;&#160;0&#160;else&#160;0<br>w&#160;=&#160;w&#160;-&#160;1&#160;*&#160;(p&#160;-&#160;y_true)&#160;*&#160;x<br>b&#160;=&#160;b&#160;-&#160;1&#160;*&#160;(p&#160;-&#160;y_true)<br>print(p,&#160;w,&#160;b)</p></div></div></div>
+<aside>תשובה: 0 [2 1] 1. בצעד הבא הסכום 6, החיזוי 1, ואז w הוא (1, מינוס 2) ו־b הוא 0.</aside>
+</section>
+<section id="l1oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧הסבירו מתי הפרספטרון משנה את המשקלים, ולמה על versicolor ו־virginica הוא לא עוצר.⁩</p><ul class="list"><li>⁧משנה רק כשטועה⁩</li><li>⁧עוצר כשמעבר שלם בלי טעות⁩</li><li>⁧אין קו ישר שמפריד⁩</li></ul></div>
+<aside>שאלת המשך: למה נרמול האיץ את ההתכנסות?</aside>
+</section>
+<section id="l1exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧w = (1, 1), b = מינוס 3, x = (1, 1). מה החיזוי?⁩</p><div class="fragment"><p class="ansdark">⁧1 ועוד 1 פחות 3 הם מינוס 1, לא חיובי, ולכן החיזוי 0.⁩</p></div>
+</section>
+<section id="l2open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">8.2</p><h1 class="oname">⁧שערים לוגיים⁩</h1><p class="ogoal">⁧AND, OR ו־NAND מנוירון אחד, ו־XOR משניים⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 8.2. AND, OR ו־NAND מנוירון אחד, ו־XOR משניים</aside>
+</section>
+<section id="l2gates" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧משקלים קבועים⁩</h2><div class="cards g3"><div class="card"><h3>⁧AND⁩</h3><p class="cb">⁧w = (1, 1), b = מינוס 1.5⁩</p></div><div class="card"><h3>⁧OR⁩</h3><p class="cb">⁧w = (1, 1), b = מינוס 0.5⁩</p></div><div class="card"><h3>⁧NAND⁩</h3><p class="cb">⁧w = (מינוס 1, מינוס 1), b = 1.5⁩</p></div></div><p class="body center dim">⁧רק b משתנה בין AND ל־OR: כמה קלטים צריכים להיות 1 כדי לעבור את הסף.⁩</p>
+<aside>לחשב ביד: AND עם (1, 1) נותן 0.5, חיובי. עם (1, 0) נותן מינוס 0.5.</aside>
+</section>
+<section id="l2table" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧טבלת אמת⁩</h2><div class="cols"><div class="txt"><p class="body">⁧פונקציה אחת לנוירון.⁩</p><p class="body">⁧לולאה על ארבעת הקלטים.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">def&#160;neuron(x,&#160;w,&#160;b):<br>&#160;&#160;&#160;&#160;return&#160;1&#160;if&#160;np.dot(x,&#160;w)&#160;+&#160;b&#160;&gt;&#160;0&#160;else&#160;0<br>gates&#160;=&#160;{'AND':&#160;([1,&#160;1],&#160;-1.5),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;'OR':&#160;([1,&#160;1],&#160;-0.5),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;'NAND':&#160;([-1,&#160;-1],&#160;1.5)}<br>inputs&#160;=&#160;[(0,&#160;0),&#160;(0,&#160;1),&#160;(1,&#160;0),&#160;(1,&#160;1)]<br>for&#160;name,&#160;(gw,&#160;gb)&#160;in&#160;gates.items():<br>&#160;&#160;&#160;&#160;print(name,&#160;[neuron(x,&#160;gw,&#160;gb)&#160;for&#160;x&#160;in&#160;inputs])</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">AND&#160;[0,&#160;0,&#160;0,&#160;1]<br>OR&#160;[0,&#160;1,&#160;1,&#160;1]<br>NAND&#160;[1,&#160;1,&#160;1,&#160;0]</p></div></div></div>
+</section>
+<section id="l2xor" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧XOR: אין קו⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-08-slides-img/2112d5b9c6f1f39ed9148f5a6ee366ba" alt="Four points; circles at 0 0 and 1 1 labelled XOR 0, squares at 0 1 and 1 0 labelled XOR 1"><p class="concl">⁧מסקנה: העיגולים בפינות אחת והריבועים בשתיים האחרות. שום קו ישר לא שם את העיגולים בצד אחד והריבועים בצד השני.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">plt.scatter([0,&#160;1],&#160;[0,&#160;1],&#160;s=400,&#160;label="XOR&#160;=&#160;0")<br>plt.scatter([0,&#160;1],&#160;[1,&#160;0],&#160;s=400,&#160;marker="s",<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;label="XOR&#160;=&#160;1")<br>plt.xlim(-0.5,&#160;1.5)<br>plt.ylim(-0.5,&#160;1.5)<br>plt.legend()<br>plt.show()</p></div></div></div>
+<aside>פרספטרון שמתאמן על XOR נשאר עם 4 טעויות גם אחרי 100 מעברים.</aside>
+</section>
+<section id="l2two" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שתי שכבות⁩</h2><div class="cols"><div class="txt"><p class="body">⁧שכבה ראשונה: OR ו־NAND.⁩</p><p class="body">⁧שכבה שנייה: AND על התוצאות.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">def&#160;xor(x):<br>&#160;&#160;&#160;&#160;h1&#160;=&#160;neuron(x,&#160;[1,&#160;1],&#160;-0.5)&#160;&#160;&#160;&#160;#&#160;OR<br>&#160;&#160;&#160;&#160;h2&#160;=&#160;neuron(x,&#160;[-1,&#160;-1],&#160;1.5)&#160;&#160;&#160;#&#160;NAND<br>&#160;&#160;&#160;&#160;return&#160;neuron((h1,&#160;h2),&#160;[1,&#160;1],&#160;-1.5)<br>print([xor(x)&#160;for&#160;x&#160;in&#160;inputs])</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">[0,&#160;1,&#160;1,&#160;0]</p></div></div></div>
+<aside>זו רשת נוירונים קטנה. MLP הוא אותו רעיון עם הרבה נוירונים ומשקלים שנלמדים.</aside>
+</section>
+<section id="l2wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: איזה שער כל שורה?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">1<br>0<br>1</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">print(neuron((1,&#160;0),&#160;[1,&#160;1],&#160;-0.5))<br>print(neuron((1,&#160;0),&#160;[1,&#160;1],&#160;-1.5))<br>print(neuron((0,&#160;0),&#160;[-1,&#160;-1],&#160;1.5))</p></div></div></div>
+<aside>תשובה: 1, 0, 1. שורה ראשונה OR, שנייה AND, שלישית NAND.</aside>
+</section>
+<section id="l2change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧שנו את b של AND מ־מינוס 1.5 ל־מינוס 0.5. איזה שער קיבלתם? ואיזה b ייתן שער שתמיד מחזיר 1?⁩</p><ul class="list"><li>⁧משנים מספר אחד⁩</li><li>⁧מריצים את טבלת האמת⁩</li><li>⁧משווים לשערים שהכרנו⁩</li></ul></div>
+<aside>התשובה: OR. כל b חיובי, למשל 0.5, נותן תמיד 1.</aside>
+</section>
+<section id="l2exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧למה פרספטרון אחד לא יכול ללמוד XOR?⁩</p><div class="fragment"><p class="ansdark">⁧כי אין קו ישר שמפריד את הנקודות שבהן XOR שווה 1 מאלה שבהן הוא 0. צריך שתי שכבות.⁩</p></div>
+</section>
+<section id="l3open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">8.3</p><h1 class="oname">⁧SVM⁩</h1><p class="ogoal">⁧הקו עם המרווח הגדול ביותר⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 8.3. הקו עם המרווח הגדול ביותר</aside>
+</section>
+<section id="l3idea" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מרווח ווקטורי תמיכה⁩</h2><div class="cards g2"><div class="card"><h3>⁧מרווח⁩</h3><p class="cb">⁧המרחק מהקו לנקודות הקרובות ביותר⁩</p></div><div class="card"><h3>⁧וקטורי תמיכה⁩</h3><p class="cb">⁧הנקודות על המרווח, הן קובעות את הקו⁩</p></div></div><p class="body center dim">⁧הפרספטרון עוצר בקו הראשון. SVM בוחר את הקו הרחוק ביותר משתי המחלקות.⁩</p>
+<aside>שאר הנקודות לא משפיעות: אפשר להזיז אותן והקו לא ישתנה.</aside>
+</section>
+<section id="l3fit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧SVM לינארי⁩</h2><div class="cols"><div class="txt"><p class="body">⁧אותם נתוני setosa ו־versicolor.⁩</p><p class="body">⁧רוחב המרווח: 2 חלקי האורך של w.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">svm&#160;=&#160;SVC(kernel='linear',&#160;C=100).fit(X,&#160;y)<br>w_svm&#160;=&#160;svm.coef_[0]<br>print(w_svm.round(3),&#160;round(svm.intercept_[0],&#160;3))<br>print(len(svm.support_vectors_))<br>print(round(2&#160;/&#160;np.linalg.norm(w_svm),&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">[&#160;6.318&#160;-5.265]&#160;-17.321<br>4<br>0.243</p></div></div></div>
+</section>
+<section id="l3margin" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הקו והמרווח⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-08-slides-img/b32bc10cb8b2b899873c1f57017b7f4a" alt="Scatter of setosa and versicolor with a solid separating line, two dashed margin lines and four circled support vectors"><p class="concl">⁧מסקנה: ארבע נקודות מוקפות על הקווים המקווקווים. הן לבדן קובעות את הקו.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">svm&#160;=&#160;SVC(kernel="linear",&#160;C=100).fit(X,&#160;y)<br>w2,&#160;b2&#160;=&#160;svm.coef_[0],&#160;svm.intercept_[0]<br>xs&#160;=&#160;np.linspace(X[:,&#160;0].min(),&#160;X[:,&#160;0].max(),&#160;10)<br>plt.scatter(X[:,&#160;0],&#160;X[:,&#160;1],&#160;c=y,&#160;cmap="coolwarm")<br>for&#160;lv,&#160;st&#160;in&#160;[(0,&#160;"-"),&#160;(1,&#160;"--"),&#160;(-1,&#160;"--")]:<br>&#160;&#160;&#160;&#160;plt.plot(xs,&#160;(lv&#160;-&#160;b2&#160;-&#160;w2[0]&#160;*&#160;xs)&#160;/&#160;w2[1],&#160;"k"&#160;+&#160;st)<br>sv&#160;=&#160;svm.support_vectors_<br>plt.scatter(sv[:,&#160;0],&#160;sv[:,&#160;1],&#160;s=200,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;facecolors="none",&#160;edgecolors="black")<br>plt.ylim(1.8,&#160;4.6)<br>plt.show()</p></div></div></div>
+<aside>C = 100 הוא כמעט בלי סבלנות לטעויות, ולכן מרווח צר.</aside>
+</section>
+<section id="l3c" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה C עושה⁩</h2><div class="cols"><div class="txt"><p class="body">⁧C גדול: מעט טעויות, מרווח צר.⁩</p><p class="body">⁧C קטן: מרווח רחב, יותר נקודות בתוכו.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">for&#160;C&#160;in&#160;[100,&#160;10,&#160;1,&#160;0.1]:<br>&#160;&#160;&#160;&#160;m&#160;=&#160;SVC(kernel='linear',&#160;C=C).fit(X,&#160;y)<br>&#160;&#160;&#160;&#160;mw&#160;=&#160;2&#160;/&#160;np.linalg.norm(m.coef_[0])<br>&#160;&#160;&#160;&#160;print(C,&#160;len(m.support_vectors_),&#160;round(mw,&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">100&#160;4&#160;0.243<br>10&#160;7&#160;0.354<br>1&#160;16&#160;0.632<br>0.1&#160;50&#160;1.109</p></div></div></div>
+<aside>על נתונים עם רעש, C קטן בדרך כלל עמיד יותר. בוחרים אותו עם CV, כמו בבלוק 7.</aside>
+</section>
+<section id="l3moons" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧גבול עקום⁩</h2><div class="cols"><div class="txt"><p class="body">⁧חצאי ירח: אין קו ישר שמפריד.⁩</p><p class="body">⁧kernel rbf יוצר גבול עקום.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">Xm,&#160;ym&#160;=&#160;make_moons(n_samples=400,&#160;noise=0.2,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;random_state=42)<br>Xm_tr,&#160;Xm_te,&#160;ym_tr,&#160;ym_te&#160;=&#160;train_test_split(<br>&#160;&#160;&#160;&#160;Xm,&#160;ym,&#160;test_size=0.3,&#160;random_state=42)<br>for&#160;kernel&#160;in&#160;['linear',&#160;'rbf']:<br>&#160;&#160;&#160;&#160;m&#160;=&#160;SVC(kernel=kernel).fit(Xm_tr,&#160;ym_tr)<br>&#160;&#160;&#160;&#160;print(kernel,&#160;round(m.score(Xm_te,&#160;ym_te),&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">linear&#160;0.825<br>rbf&#160;0.95</p></div></div></div>
+<aside>gamma שולט בכמה הגבול מתעקם. gamma = 100 נותן 0.996 על אימון ו־0.958 על בדיקה: overfitting, כמו K קטן ב־KNN.</aside>
+</section>
+<section id="l3wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: ואם w גדל פי 2?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">5.0<br>0.4</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">w_toy&#160;=&#160;np.array([3,&#160;4])<br>print(np.linalg.norm(w_toy))<br>print(2&#160;/&#160;np.linalg.norm(w_toy))</p></div></div></div>
+<aside>תשובה: 5.0 ואז 0.4. אם w גדל פי 2, המרווח קטן פי 2: 0.2.</aside>
+</section>
+<section id="l3oral" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧הסבר בעל פה⁩</h2><div class="oralbox"><p class="big">⁧הסבירו מה ההבדל בין הקו של הפרספטרון לקו של SVM, ומה קורה למרווח כש־C גדל.⁩</p><ul class="list"><li>⁧פרספטרון: הקו הראשון שמפריד⁩</li><li>⁧SVM: המרווח הגדול ביותר⁩</li><li>⁧C גדול, מרווח צר⁩</li></ul></div>
+<aside>שאלת המשך: מה הם וקטורי תמיכה?</aside>
+</section>
+<section id="l3exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧SVM עם C = 0.1 מקבל 50 וקטורי תמיכה, ועם C = 100 רק 4. למה?⁩</p><div class="fragment"><p class="ansdark">⁧C קטן מרשה נקודות בתוך המרווח, ולכן המרווח רחב והרבה נקודות נוגעות בו או נמצאות בתוכו.⁩</p></div>
+</section>
+<section id="l4open" class="open" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<div class="ob"><p class="onum" dir="ltr">8.4</p><h1 class="oname">⁧השוואת אלגוריתמים⁩</h1><p class="ogoal">⁧אותם נתונים, אותו CV, אותו מדד⁩</p><p class="opill">⁧כל המסלולים⁩</p></div>
+<aside>פתיחת שיעור 8.4. אותם נתונים, אותו CV, אותו מדד</aside>
+</section>
+<section id="l4fair" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧השוואה הוגנת⁩</h2><div class="steps"><div class="step sa"><p class="sn">1</p><h3>⁧אותם נתונים⁩</h3><p class="sd">⁧אותו X ואותו y לכל המודלים⁩</p></div><div class="step sb"><p class="sn">2</p><h3>⁧אותו CV⁩</h3><p class="sd">⁧cv=5, בתוך Pipeline עם סקיילר⁩</p></div><div class="step sa"><p class="sn">3</p><h3>⁧כל אחד מכוון⁩</h3><p class="sd">⁧לא ברירת מחדל מול מודל מכוון⁩</p></div></div><p class="body center dim">⁧וגם: ממוצע וסטיית תקן, לא מספר אחד.⁩</p>
+<aside>ההשוואה הזו היא בדיוק מה שנכנס לסעיף הסיכום במחוון.</aside>
+</section>
+<section id="l4cv" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧ארבעה מודלים⁩</h2><div class="cols"><div class="txt"><p class="body">⁧Titanic, אותו הכנה כמו בבלוק 6.⁩</p><p class="body">⁧לולאה על מילון של מודלים.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">models&#160;=&#160;{'KNN':&#160;KNeighborsClassifier(5),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;'SVM&#160;lin':&#160;SVC(kernel='linear'),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;'SVM&#160;rbf':&#160;SVC(kernel='rbf'),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;'Perceptron':&#160;Perceptron(random_state=0)}<br>for&#160;name,&#160;model&#160;in&#160;models.items():<br>&#160;&#160;&#160;&#160;p&#160;=&#160;make_pipeline(StandardScaler(),&#160;model)<br>&#160;&#160;&#160;&#160;s&#160;=&#160;cross_val_score(p,&#160;Xt,&#160;yt,&#160;cv=5)<br>&#160;&#160;&#160;&#160;print(name,&#160;round(s.mean(),&#160;3),&#160;round(s.std(),&#160;3))</p><p class="lbl">⁧פלט⁩</p><p class="out" dir="ltr" lang="en">KNN&#160;0.807&#160;0.015<br>SVM&#160;lin&#160;0.788&#160;0.02<br>SVM&#160;rbf&#160;0.824&#160;0.022<br>Perceptron&#160;0.758&#160;0.055</p></div></div></div>
+<aside>SVM rbf הכי טוב. לפרספטרון סטיית התקן הגדולה ביותר: 0.055.</aside>
+</section>
+<section id="l4bar" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧בגרף⁩</h2><div class="cols"><div class="txt"><img class="gimg" src="lesson-08-slides-img/a59c0b75f61ebfaccf687abcbbcadd67" alt="Bar chart of mean CV accuracy: KNN 0.807, SVM linear 0.788, SVM rbf 0.824, Perceptron 0.758"><p class="concl">⁧מסקנה: SVM rbf מוביל, KNN קרוב. הפרספטרון אחרון, כי אין קו ישר שמפריד את הנוסעים.⁩</p></div><div class="cc"><div class="stack"><p class="code" dir="ltr" lang="en">res&#160;=&#160;pd.DataFrame({"model":&#160;["KNN",&#160;"SVM&#160;lin",<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"SVM&#160;rbf",&#160;"Perceptron"],<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"mean":&#160;[0.807,&#160;0.788,&#160;0.824,&#160;0.758]})<br>sns.barplot(x="model",&#160;y="mean",&#160;data=res)<br>plt.ylim(0.6,&#160;0.9)<br>plt.show()</p></div></div></div>
+<aside>ההבדל בין SVM rbf ל־KNN קטן מסטיית התקן. כדאי לכתוב את זה במסקנות.</aside>
+</section>
+<section id="l4more" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה עוד משווים⁩</h2><div class="cards g3"><div class="card"><h3>⁧בלי נרמול⁩</h3><p class="cb">⁧KNN 0.685, SVM rbf 0.672, SVM lin 0.788⁩</p></div><div class="card"><h3>⁧recall⁩</h3><p class="cb">⁧SVM rbf הנמוך 0.669, הפרספטרון הגבוה 0.705⁩</p></div><div class="card"><h3>⁧אחרי כוונון⁩</h3><p class="cb">⁧KNN עם K 17: 0.813. SVM עם C 1: 0.824⁩</p></div></div><p class="body center dim">⁧מודל הכי מדויק הוא לא תמיד הכי טוב לכל מטרה.⁩</p>
+<aside>SVM לינארי כמעט לא נפגע בלי נרמול כאן, אבל KNN ו־rbf נפגעים מאוד.</aside>
+</section>
+<section id="l4wp" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧מה ידפיס?⁩</h2><div class="cols"><div class="txt"><p class="body">⁧קראו את הקוד בשקט. כתבו על דף מה יודפס, ורק אז נריץ.⁩</p><p class="body dim">⁧שאלת המשך: ואם סטיית התקן של C היא 0.05?⁩</p><div class="fragment"><p class="lbl">⁧התשובה⁩</p><p class="out" dir="ltr" lang="en">C&#160;0.82</p></div></div><div class="cc"><div class="stack"><p class="lbl">⁧הקוד⁩</p><p class="code" dir="ltr" lang="en">res&#160;=&#160;{'A':&#160;0.81,&#160;'B':&#160;0.79,&#160;'C':&#160;0.82}<br>best&#160;=&#160;max(res,&#160;key=res.get)<br>print(best,&#160;res[best])</p></div></div></div>
+<aside>תשובה: C 0.82. עם סטיית תקן 0.05 ההבדל מ־A לא משמעותי.</aside>
+</section>
+<section id="l4change" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧שינוי במקום⁩</h2><div class="oralbox"><p class="big">⁧הוסיפו למילון את SVC עם kernel poly והריצו שוב. איפה הוא בדירוג?⁩</p><ul class="list"><li>⁧שורה אחת במילון⁩</li><li>⁧אותה לולאה⁩</li><li>⁧משפט מסקנה⁩</li></ul></div>
+<aside>התשובה: 0.815, מקום שני אחרי SVM rbf.</aside>
+</section>
+<section id="l4exit" class="exit" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כרטיס יציאה⁩</h2><p class="big dark">⁧תלמיד השווה KNN עם K = 5 מול SVM שכוון ב־GridSearch. מה הבעיה?⁩</p><div class="fragment"><p class="ansdark">⁧ההשוואה לא הוגנת: צריך לכוון את שני המודלים, עם אותו CV ואותו מדד.⁩</p></div>
+</section>
+<section id="summary" lang="he" dir="rtl">
+<div class="d1"></div><div class="d2"></div>
+<h2 class="t">⁧כל הפקודות של הבלוק⁩</h2><div class="grid2"><div class="grow2 gr2"><p class="gc">⁧פרספטרון מאפס⁩</p><p class="gc gcode" dir="ltr" lang="en">w = w - lr * (p - y) * x</p></div><div class="grow2 gr1"><p class="gc">⁧פרספטרון ב־sklearn⁩</p><p class="gc gcode" dir="ltr" lang="en">Perceptron(random_state=0)</p></div><div class="grow2 gr2"><p class="gc">⁧נוירון⁩</p><p class="gc gcode" dir="ltr" lang="en">1 if np.dot(x, w) + b &gt; 0 else 0</p></div><div class="grow2 gr1"><p class="gc">⁧SVM לינארי⁩</p><p class="gc gcode" dir="ltr" lang="en">SVC(kernel='linear', C=1)</p></div><div class="grow2 gr2"><p class="gc">⁧משקלים⁩</p><p class="gc gcode" dir="ltr" lang="en">svm.coef_, svm.intercept_</p></div><div class="grow2 gr1"><p class="gc">⁧וקטורי תמיכה⁩</p><p class="gc gcode" dir="ltr" lang="en">svm.support_vectors_</p></div><div class="grow2 gr2"><p class="gc">⁧מרווח⁩</p><p class="gc gcode" dir="ltr" lang="en">2 / np.linalg.norm(w)</p></div><div class="grow2 gr1"><p class="gc">⁧גבול עקום⁩</p><p class="gc gcode" dir="ltr" lang="en">SVC(kernel='rbf', gamma=1)</p></div><div class="grow2 gr2"><p class="gc">⁧השוואה⁩</p><p class="gc gcode" dir="ltr" lang="en">cross_val_score(make_pipeline(...), X, y, cv=5)</p></div></div>
+<aside>שקף לתלות בכיתה או להדפיס. בבוחן של הבלוק אפשר לשאול על כל שורה.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

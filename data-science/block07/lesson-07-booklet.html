@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חוברת עבודה – בלוק 7</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../data-science/index.html">מבוא למדעי הנתונים ולמידת מכונה</a> › <a href="../../data-science/block07/index.html">בלוק 7</a></nav>
+<p class="dl">⬇ <a href="lesson-07-booklet.docx" download>הורדה כקובץ Word</a></p><h1 id="חוברת-עבודה-בלוק-7-חלוקה-משולשת-וכוונון">חוברת עבודה – בלוק 7:
+חלוקה משולשת וכוונון</h1>
+<p><strong>שם:</strong> …………………… <strong>כיתה:</strong> ……</p>
+<p><strong>הוראות.</strong> החוברת מלווה את שיעורים 7.1 עד 7.3. הרמה
+מסומנת אחרי מספר התרגיל: ▂ ליבה לכולם, ▂▄ בינוני, ▂▄▆ מאתגר. בבלוק הזה
+מופיע סוג חדש של תרגיל: <strong>מצאו את הדליפה</strong> – קוד שרץ בלי
+שגיאה, אבל הציון שהוא מדווח לא כן.</p>
+<p><strong>תוצאות לפרק 7.1</strong> (טיטאניק, KNN, נרמול Standard, אותה
+חלוקה כמו במחברת):</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 45%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>K</th>
+<th>validation</th>
+<th>test</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>0.826</td>
+<td>0.821</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>0.809</td>
+<td>0.816</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>0.803</td>
+<td>0.821</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>0.837</td>
+<td>0.788</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>0.820</td>
+<td>0.816</td>
+</tr>
+</tbody>
+</table>
+<h2 id="פרק-7.1-train-validation-test">פרק 7.1 – train, validation,
+test</h2>
+<p><strong>תרגיל 1 ▂ ביד.</strong> במאגר 2,000 שורות. מפרידים test עם
+test_size=0.2, ואת השאר מחלקים עם test_size=0.25. כמה שורות בכל חלק?</p>
+<p><strong>תרגיל 2 ▂ איפה?</strong> לכל פעולה כתבו train, validation או
+test: א. fit של הסקיילר. ב. בחירת K. ג. הציון שמדווחים בסיכום. ד. fit של
+המודל. ה. החלטה בין KNN ל־SVM. ו. החלטה בין MinMax ל־Standard.</p>
+<p><strong>תרגיל 3 ▂▄ קריאת טבלה.</strong> לפי הטבלה בראש החוברת: א.
+איזה K נבחר, ולמה? ב. איזה מספר מדווחים כדיוק המודל? ג. תלמיד אחר בחר K
+= 3 וכתב "הדיוק 0.821". מה הבעיה?</p>
+<p><strong>תרגיל 4 ▂▄ מצאו את הדליפה.</strong></p>
+<pre class="csharp"><code>best_k, best_acc = None, 0
+for k in range(1, 32, 2):
+m = KNeighborsClassifier(n_neighbors=k).fit(X_train_s, y_train)
+acc = m.score(X_test_s, y_test)
+if acc &gt; best_acc:
+best_k, best_acc = k, acc
+print(&quot;הדיוק של המודל:&quot;, best_acc)</code></pre>
+<p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> בחרו לפי validation גם סקיילר
+(Standard או MinMax) וגם K (1 עד 31, אי־זוגי), בשתי לולאות. הדפיסו את
+הצירוף הטוב ואת ציונו.</p>
+<table>
+<colgroup>
+<col style="width: 75%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה בודקים</th>
+<th>התוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>הציון הטוב ביותר על validation</td>
+<td>0.837</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 6 ▂▄▆ למה test נמוך יותר?</strong> בטבלה, ה־K שנבחר
+קיבל 0.837 על validation ו־0.788 על test. הסבירו במילים שלכם למה זה קורה
+כמעט תמיד כשבוחרים מתוך הרבה אפשרויות. רמז: אם 16 תלמידים מטילים מטבע 10
+פעמים, ובוחרים את מי שקיבל הכי הרבה "עץ", האם הוא יקבל הרבה "עץ" גם בפעם
+הבאה?</p>
+<p><strong>הסבר בעל פה.</strong> למה שלושה חלקים ולא שניים?</p>
+<p><strong>שינוי במקום (5 דקות).</strong> במחברת 7.1, שנו את טווח ה־K
+ל־1 עד 51. האם ה־K שנבחר השתנה?</p>
+<h2 id="פרק-7.2-cross-validation">פרק 7.2 – Cross-validation</h2>
+<p><strong>תרגיל 1 ▂ ביד.</strong> חמשת הקיפולים נתנו 0.769, 0.804,
+0.845, 0.824, 0.803. מה הממוצע? מה ההפרש בין הקיפול הטוב לגרוע?</p>
+<p><strong>תרגיל 2 ▂ ביד.</strong> ב־CV עם 5 קיפולים על 800 שורות: בכל
+סיבוב, על כמה שורות מאמנים ועל כמה בודקים? כמה פעמים כל שורה משמשת
+לבדיקה?</p>
+<p><strong>תרגיל 3 ▂▄ מה ידפיס?</strong></p>
+<pre class="csharp"><code>import numpy as np
+idx = np.arange(10)
+folds = np.array_split(idx, 5)
+print(folds[2])
+print(np.concatenate([folds[j] for j in range(5) if j != 2]))</code></pre>
+<p><strong>תרגיל 4 ▂▄ מצאו את הדליפה.</strong></p>
+<pre class="csharp"><code>X_tv_s = StandardScaler().fit_transform(X_tv)
+scores = cross_val_score(KNeighborsClassifier(n_neighbors=5), X_tv_s, y_tv, cv=5)</code></pre>
+<p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> השוו בעזרת CV (5 קיפולים,
+Pipeline עם Standard) בין KNN עם K = 5 ל־SVM עם ברירת המחדל.</p>
+<table>
+<colgroup>
+<col style="width: 45%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מודל</th>
+<th>ממוצע CV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>KNN, K = 5</td>
+<td>0.809</td>
+</tr>
+<tr class="even">
+<td>SVM</td>
+<td>0.827</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 6 ▂▄▆ ממוצע וסטיית תקן.</strong> מודל A: ממוצע CV 0.81,
+סטיית תקן 0.01. מודל B: ממוצע 0.82, סטיית תקן 0.06. איזה תבחרו לפרויקט?
+נמקו בשני משפטים.</p>
+<p><strong>הסבר בעל פה.</strong> מה זה CV, ולמה הנרמול בתוך
+Pipeline?</p>
+<p><strong>שינוי במקום (5 דקות).</strong> החליפו KNN ב־SVC בתוך
+ה־Pipeline. מה הממוצע?</p>
+<h2 id="פרק-7.3-gridsearchcv">פרק 7.3 – GridSearchCV</h2>
+<p><strong>תרגיל 1 ▂ ביד.</strong> כמה צירופים, וכמה אימונים עם cv=5? א.
+n_neighbors 1 עד 31 אי־זוגי, weights בשני ערכים. ב. C בארבעה ערכים,
+kernel בשניים, gamma בשלושה.</p>
+<p><strong>תרגיל 2 ▂ שמות.</strong> ב־Pipeline
+make_pipeline(StandardScaler(), SVC()), איך כותבים במילון של הרשת את
+הפרמטר C? ואת kernel?</p>
+<p><strong>תרגיל 3 ▂▄ קריאת תוצאות.</strong> חלק מ־cv_results_ של רשת
+SVM:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 29%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>C</th>
+<th>gamma</th>
+<th>ממוצע CV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td>0.01</td>
+<td>0.732</td>
+</tr>
+<tr class="even">
+<td>0.1</td>
+<td>1</td>
+<td>0.719</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>scale</td>
+<td>0.827</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>0.1</td>
+<td>0.830</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>1</td>
+<td>0.798</td>
+</tr>
+</tbody>
+</table>
+<p>א. מה best_params_? ב. למה C = 0.1 עם gamma = 0.01 חלש? ג. ההבדל בין
+0.827 ל־0.830 – האם הוא משמעותי? מה תכתבו על זה בפרויקט?</p>
+<p><strong>תרגיל 4 ▂▄ מצאו את הדליפה.</strong></p>
+<pre class="csharp"><code>gs = GridSearchCV(pipe, grid, cv=5)
+gs.fit(X, y)
+print(&quot;הדיוק של המודל:&quot;, gs.best_score_)</code></pre>
+<p><strong>תרגיל 5 ▂▄ כתבו קוד.</strong> רשת ל־KNN עם n_neighbors (1 עד
+31, אי־זוגי) ו־weights (uniform, distance), על X_tv.</p>
+<table>
+<colgroup>
+<col style="width: 54%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה בודקים</th>
+<th>התוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>best_params_</td>
+<td>K = 9, uniform</td>
+</tr>
+<tr class="even">
+<td>best_score_</td>
+<td>0.817</td>
+</tr>
+<tr class="odd">
+<td>ציון test</td>
+<td>0.804</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 6 ▂▄▆ פסקה לפרויקט.</strong> כתבו את הפסקה "כיוון
+היפר־פרמטרים ובחינת ביצועים" כפי שהייתם כותבים במחברת הפרויקט, על סמך
+התוצאות של השיעור: מה חיפשתם, איך, מה נבחר, ומה הציון הסופי. עד 6
+משפטים.</p>
+<p><strong>הסבר בעל פה.</strong> מה עושה GridSearchCV, ולמה best_score_
+הוא לא הציון הסופי?</p>
+<p><strong>שינוי במקום (5 דקות).</strong> הוסיפו לרשת של SVM את
+"svc__kernel": ["rbf", "poly"]. כמה צירופים עכשיו?</p>
+<h1 id="פתרונות-ומחוון-בלוק-7">פתרונות ומחוון – בלוק 7</h1>
+<p>הקוד והמספרים נבדקו בהרצה.</p>
+<h2 id="פרק-7.1">פרק 7.1</h2>
+<p><strong>תרגיל 1.</strong> test: 400. נשארים 1,600; validation: 400;
+train: 1,200.</p>
+<p><strong>תרגיל 2.</strong> א. train. ב. validation. ג. test. ד. train.
+ה. validation. ו. validation.</p>
+<p><strong>תרגיל 3.</strong> א. K = 9 – הציון הגבוה ביותר על validation
+(0.837). ב. 0.788, הציון של K = 9 על test. ג. הוא בחר לפי test, ולכן
+0.821 מנופח: זה המספר הכי טוב מתוך 16 ניסיונות על אותם נתונים.</p>
+<p><strong>תרגיל 4.</strong> m.score(X_test_s, y_test) בתוך הלולאה –
+בחירה לפי test, והמספר המודפס הוא המקסימום מתוך 16. תיקון: לבחור לפי
+X_val_s ו־y_val, ורק אחרי הלולאה לבדוק את K הנבחר על test.</p>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>from sklearn.preprocessing import MinMaxScaler
+best = None
+for name, S in [(&quot;standard&quot;, StandardScaler), (&quot;minmax&quot;, MinMaxScaler)]:
+s = S().fit(X_train)
+for k in range(1, 32, 2):
+acc = KNeighborsClassifier(n_neighbors=k).fit(s.transform(X_train), y_train).score(s.transform(X_val), y_val)
+if best is None or acc &gt; best[0]:
+best = (acc, name, k)
+print(best)</code></pre>
+<p>שני צירופים מגיעים ל־0.837: Standard עם K = 9, ו־MinMax עם K = 31.
+שתי התשובות נכונות. בשוויון כזה כדאי לכתוב את זה במחברת, ולבחור לפי עוד
+שיקול (למשל CV, בשיעור 7.2).</p>
+<p><strong>תרגיל 6.</strong> בחרנו את ה־K שבמקרה הצליח הכי טוב על 178
+הנוסעים של validation. חלק מההצלחה הוא "מזל" של המדגם הזה. על נתונים
+חדשים המזל לא חוזר, ולכן הציון יורד – כמו התלמיד שקיבל הכי הרבה "עץ":
+הוא לא יותר מוכשר, הוא היה בר מזל.</p>
+<p><strong>שינוי במקום.</strong> לא: גם עם K עד 51, K = 9 נבחר.</p>
+<p><strong>טעויות נפוצות:</strong> בחירה לפי test; fit של הסקיילר על
+train ועל validation יחד; חלוקה שנייה עם test_size=0.2 (ואז validation
+הוא 16% ולא 20%).</p>
+<h2 id="פרק-7.2">פרק 7.2</h2>
+<p><strong>תרגיל 1.</strong> ממוצע 0.809. ההפרש 0.845 − 0.769 =
+0.076.</p>
+<p><strong>תרגיל 2.</strong> מאמנים על 640 ובודקים על 160. כל שורה משמשת
+פעם אחת לבדיקה.</p>
+<p><strong>תרגיל 3.</strong> [4 5] ואז [0 1 2 3 6 7 8 9].</p>
+<p><strong>תרגיל 4.</strong> הסקיילר עשה fit על כל X_tv לפני ה־CV, ולכן
+בכל קיפול הוא כבר "ראה" את חלק הבדיקה. תיקון:</p>
+<pre class="csharp"><code>pipe = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))
+scores = cross_val_score(pipe, X_tv, y_tv, cv=5)</code></pre>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>from sklearn.svm import SVC
+for model in [KNeighborsClassifier(n_neighbors=5), SVC()]:
+p = make_pipeline(StandardScaler(), model)
+print(model, round(cross_val_score(p, X_tv, y_tv, cv=5).mean(), 3))</code></pre>
+<p><strong>תרגיל 6.</strong> מודל A: ההפרש בממוצע (0.01) קטן מאוד לעומת
+סטיית התקן של B (0.06). B תלוי מאוד בחלוקה ופחות צפוי. בפרויקט עדיף A,
+ומנמקים: "ההבדל בממוצע קטן מהפיזור".</p>
+<p><strong>שינוי במקום.</strong> 0.827.</p>
+<p><strong>טעויות נפוצות:</strong> נרמול לפני CV; CV על כל X כולל test;
+דיווח על ציון של קיפול אחד.</p>
+<h2 id="פרק-7.3">פרק 7.3</h2>
+<p><strong>תרגיל 1.</strong> א. 16 × 2 = 32 צירופים, 160 אימונים. ב. 4 ×
+2 × 3 = 24 צירופים, 120 אימונים.</p>
+<p><strong>תרגיל 2.</strong> "svc__C" ו־"svc__kernel".</p>
+<p><strong>תרגיל 3.</strong> א. C = 10, gamma = 0.1. ב. C קטן ו־gamma
+קטן – גבול פשוט ורך מדי: underfitting. ג. לא: ההבדל קטן מסטיית התקן בין
+הקיפולים. בפרויקט כותבים שכמה צירופים קרובים, ושבחרנו את הטוב לפי
+CV.</p>
+<p><strong>תרגיל 4.</strong> gs.fit(X, y) על כל הנתונים – test בתוך
+הרשת. ובנוסף, best_score_ הוא ציון CV של הצירוף שנבחר, לא ציון סופי.
+תיקון: fit על X_tv, ובסוף gs.score(X_test, y_test).</p>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>grid = {&quot;kneighborsclassifier__n_neighbors&quot;: list(range(1, 32, 2)),
+&quot;kneighborsclassifier__weights&quot;: [&quot;uniform&quot;, &quot;distance&quot;]}
+gs = GridSearchCV(make_pipeline(StandardScaler(), KNeighborsClassifier()), grid, cv=5).fit(X_tv, y_tv)
+print(gs.best_params_, round(gs.best_score_, 3), round(gs.score(X_test, y_test), 3))</code></pre>
+<p><strong>תרגיל 6 – דוגמה.</strong> "חיפשנו את ההיפר־פרמטרים של KNN (K
+מ־1 עד 31, weights ו־p) ושל SVM (C ו־gamma) בעזרת GridSearchCV עם 5
+קיפולים על 80% מהנתונים. הנרמול נעשה בתוך Pipeline, כדי שלא יהיה דליפה
+בין הקיפולים. ל־KNN נבחרו K = 9, uniform ומרחק מנהטן, עם ציון CV של
+0.823. ל־SVM נבחרו C = 10 ו־gamma = 0.1, עם 0.830. על test, שלא שימש
+לשום בחירה, KNN קיבל 0.793 ו־SVM 0.804. הציון על test נמוך מ־CV כי בחרנו
+את הצירוף הטוב מתוך רבים."</p>
+<p><strong>שינוי במקום.</strong> 24 צירופים. הטוב נשאר C = 10, gamma =
+0.1, rbf.</p>
+<p><strong>טעויות נפוצות:</strong> שם פרמטר בלי שם השלב (C במקום
+svc__C); fit של הרשת על כל הנתונים; רשת ענקית שרצה חצי שעה (להתחיל קטן);
+דיווח best_score_ כציון סופי.</p>
+
+</main></body></html>
