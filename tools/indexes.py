@@ -21,7 +21,7 @@ def pg(title,body,up,crumb):
 <title>{E(title)}</title><link rel="stylesheet" href="{up}assets/style.css"></head>
 <body><main><nav class="crumbs">{crumb}</nav>
 {body}
-<footer>נבנה ומתעדכן עם Claude.</footer></main></body></html>
+</main></body></html>
 '''
 def li(x,frm):
   href=os.path.relpath(x["page"],os.path.dirname(frm))
@@ -39,14 +39,15 @@ for x in items: tnames[(x["area"],x["topic"])]=x["topic_name"]
 import re as _re
 ISEC=json.load(open(f"{S}/index_sections.json"))
 byid_all={x["id"]:x for x in items}
-_L=_re.compile(r'<a href="https://claude\.ai/(?:code/)?artifact/(?:[^"]*-)?([A-Za-z0-9]{22})"([^>]*)>(.*?)</a>',_re.S)
+_L=_re.compile(r'<a\s+href="https://claude\.ai/(?:code/)?artifact/(?:[^"]*-)?([A-Za-z0-9]{22})"([^>]*)>(.*?)</a>',_re.S)
 def rew(htmlfrag,frm):
   def f(mm):
     t=byid_all.get(mm.group(1))
     if t: return f'<a href="{E(os.path.relpath(t["page"],os.path.dirname(frm)))}">{mm.group(3)}</a>'
     return mm.group(3)
   h=_L.sub(f,htmlfrag)
-  return _re.sub(r'https://claude\.ai/(?:code/)?artifact/[^\s"<]*','',h)
+  h=_re.sub(r'https://claude\.ai/(?:code/)?artifact/[^\s"<]*','',h)
+  return _re.sub(r'<a\s+href=""[^>]*>(.*?)</a>',r'\1',h,flags=_re.S)
 for a in ISEC:
   for q in ISEC[a]["sections"]:
     by[a].setdefault(q["slug"],[])
@@ -119,7 +120,7 @@ for a,topics in by.items():
   if a in ISEC:
     intro=rew(ISEC[a]["intro"],f"{ad}/index.html")
     intro=_re.sub(r"<p>[^<]*(?:האינדקס מתעדכן|מבקשים \"עדכן)[^<]*</p>","",intro)
-  body=f"<h1>{E(an)}</h1><p>{E(ades)}</p>{EXTRA.get(a,'')}{secs}"+(f"<h2>על האינדקס</h2><div class='idx'>{intro}</div>" if intro.strip() else "")
+  body=f"<h1>{E(an)}</h1><p>{E(ades)}</p>{EXTRA.get(a,'')}{secs}"
   open(f"{OUT}/{ad}/index.html","w").write(pg(an,body,"../",'<a href="../index.html">דף הבית</a>'))
 # home
 order=["foundations","cs12","web","data-science","math-371","training","misc"]

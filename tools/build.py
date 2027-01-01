@@ -36,6 +36,8 @@ for x in items:
   if sd: d+=f"/{sd}"
   if x["sub"]: d+=f"/{x['sub']}"
   base="-".join(p for p in [lesson_key(x["lesson"]),("course-index" if x["role"]=="index" else x["role"])] if p) or "doc"
+  if x["title"]=="מעבדת מבני נתונים": base="data-structures-lab"
+  if x["title"]=="מעבדת תנאים": base="conditions-lab"
   n=base;i=2
   while f"{d}/{n}" in used: n=f"{base}-{i}";i+=1
   used.add(f"{d}/{n}"); x["dir"]=d; x["name"]=n
