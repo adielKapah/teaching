@@ -13,6 +13,7 @@ html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
 .deck aside{display:none}
 body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
 body.grid .deck>section{position:relative;zoom:.24}
+body.list .vwrap{height:auto!important;width:auto!important;overflow:visible;margin-top:56px} body.list .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:16px} body.list .deck>section{position:relative;display:flex!important;zoom:var(--z,.2)} body.list #prev,body.list #next,body.list #all{display:none} .deck{will-change:transform}
 @media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
 </style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #14213D; }
 section { padding: 128px 128px 160px; direction: rtl; text-align: right; background: #FBFBF8; color: #14213D; counter-increment: page; display: flex; flex-direction: column; gap: 36px; }
@@ -605,12 +606,12 @@ li { font-size: 32px; line-height: 1.45; color: #3D4760; }
 <script>
 const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
 const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
-function fit(){if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
-function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+function fit(){var nar=window.innerWidth<900&&window.innerWidth<window.innerHeight;document.body.classList.toggle('list',nar);document.documentElement.style.setProperty('--z',((window.innerWidth-16)/1920).toFixed(4));if(nar){stage.style.transform='';stage.parentElement.style.height='';stage.parentElement.style.width='';slides.forEach(s=>s.style.display='flex');return;}if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));if(document.body.classList.contains('list')){ctr.textContent=slides.length+' שקפים';return;}slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
 document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
 document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
 document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
 let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
-window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+window.addEventListener('resize',function(){fit();show(i);});window.addEventListener('pageshow',function(){fit();show(i);});window.addEventListener('load',function(){fit();show(i);});requestAnimationFrame(function(){fit();show(i);});fit();show((parseInt(location.hash.slice(1))||1)-1);
 </script>
 </body></html>
