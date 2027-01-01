@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מצגת – בלוק 1: מבוא ווקטורים</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>:root { --bg:#1D1464; --bg2:#17104F; --card:#2A2180; --line:#3D33A8; --mint:#00FFC5; --pink:#EC008C; --gold:#FFD166; --soft:#C9C4F2; --ink:#F7F6FF; }
+body { font-family:'Heebo', sans-serif; color:var(--ink); }
+section { counter-increment: page; background:var(--bg); color:var(--ink); padding:96px 128px 160px; box-sizing:border-box; font-family:'Heebo', sans-serif; line-height:1.5; }
+.t { font-size:56px; font-weight:800; color:var(--mint); margin:0 0 40px 0; line-height:1.25; }
+.answer .t { color:var(--pink); }
+.exit .t { color:var(--gold); }
+.formulas .t { color:var(--gold); }
+.body { display:flex; flex-direction:column; gap:24px; }
+.row { display:flex; flex-direction:row; gap:56px; align-items:flex-start; }
+.tcol { display:flex; flex-direction:column; gap:20px; }
+.ccol { display:flex; flex-direction:column; }
+.center { display:flex; justify-content:center; }
+.codewrap { display:flex; justify-content:center; }
+.pts { margin:0; padding-inline-start:44px; list-style-type:disc; color:var(--ink); }
+.pts li { margin:0 0 12px 0; }
+.pts li::marker { color:var(--mint); }
+.sub { margin:8px 0 0 0; padding-inline-start:40px; list-style-type:circle; color:var(--soft); }
+.pl { margin:0; color:var(--ink); }
+.hl { color:var(--mint); }
+.box .hl { color:var(--gold); }
+.ic { color:var(--mint); }
+.box { margin:0; font-size:30px; background:var(--card); border:3px solid var(--pink); border-radius:20px; padding:20px 32px; color:var(--ink); box-sizing:border-box; }
+.box.ltr { font-family:'JetBrains Mono', monospace; text-align:center; }
+.code { margin:0; font-family:'JetBrains Mono', monospace; color:var(--mint); background:var(--card); border:2px solid var(--line); border-radius:20px; padding:24px 32px; line-height:1.35; text-align:left; box-sizing:border-box; }
+.tbl { color:var(--ink); background:var(--bg2); }
+.tbl th { background:var(--pink); color:#FFFFFF; font-weight:700; text-align:center; }
+.tbl td { text-align:center; }
+.fig { object-fit:contain; border-radius:16px; background:#FFFFFF; }
+.foot { position:absolute; left:128px; bottom:64px; width:1664px; margin:0; font-size:24px; color:var(--soft); text-align:left; }
+.foot::after { content:'  ·  ' counter(page); }
+.cover { background:var(--bg); padding:128px; }
+.kicker { margin:120px 0 24px 0; font-size:34px; font-weight:700; color:var(--pink); }
+.ctitle { margin:0 0 40px 0; font-size:104px; font-weight:800; color:var(--mint); line-height:1.2; width:1300px; }
+.csub { margin:0; font-size:36px; color:var(--ink); width:1300px; }
+.lesson { background:var(--bg2); padding:128px; display:flex; flex-direction:column; justify-content:center; }
+.lnum { margin:0 0 16px 0; font-size:32px; font-weight:700; color:var(--pink); }
+.ltitle { margin:0 0 32px 0; font-size:84px; font-weight:800; color:var(--mint); line-height:1.25; }
+.lsub { margin:0; font-size:38px; color:var(--soft); }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/ai-unit5/index.html">נושאי ליבה בבינה מלאכותית (יחידה 5)</a></nav>
+<h1>מצגת – בלוק 1: מבוא ווקטורים</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="cover" lang="he" dir="rtl">
+<p class="kicker">יחידה 5 · נושאי ליבה בבינה מלאכותית · בלוק 1</p><h1 class="ctitle">מבוא ווקטורים</h1><p class="csub">דוגמה כווקטור, פעולות בווקטורים, נורמות L1 ו־L2, מכפלה פנימית ווקטור יחידה · 6 שעות</p>
+</section>
+<section id="s01" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 1</p><h2 class="ltitle">שיעור 1: מבוא ליחידה</h2><p class="lsub">מה לומדים ביחידה, איך נראית הבגרות, ולמה מתחילים בווקטורים</p><aside>פתחו בשאלה: איך מחשב "יודע" ששני שירים דומים? תנו לתלמידים דקה לנחש.</aside>
+</section>
+<section id="s02" class="std content" lang="he" dir="rtl">
+<h2 class="t">מה ביחידה 5</h2><div class="body"><ul class="pts" style="font-size:36px"><li><b><span class="hl">בסיס מתמטי:</span></b> וקטורים, מרחקים ודמיון</li><li><b><span class="hl">בסיס סטטיסטי:</span></b> מרכוז, פיזור, התפלגות נורמלית, נרמול, קורלציה וקריאת גרפים</li><li><b><span class="hl">למידה לא מונחית:</span></b> k-means והערכת אשכולות</li><li><b><span class="hl">למידה מונחית:</span></b> Nearest Centroid ו־KNN</li><li><b><span class="hl">מדדי ביצוע:</span></b> מטריצת בלבול, precision, recall, F1 וולידציה</li></ul><p class="box">יחידה 3 הייתה מעבדה ופרויקט. יחידה 5 היא עיונית ומסתיימת בבחינה <b><span class="hl">כתובה</span></b>.</p></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p><aside>הדגישו: אין מחשב בבחינה. מתרגלים חישוב ביד, קריאת קוד וקריאת גרפים.</aside>
+</section>
+<section id="s03" class="std content" lang="he" dir="rtl">
+<h2 class="t">איך נראית הבגרות (לפי מבחני הדוגמה)</h2><div class="body"><ul class="pts" style="font-size:36px"><li>שלוש שאלות ארוכות, כל אחת סביב סיפור אחד</li><li>חישוב ביד מטבלה קטנה, עם מחשבון</li><li>"מה מבצעת הפונקציה?" ו"השלימו את הקוד"</li><li>קריאת גרפים בלי כותרות</li><li>"X טוען ש... האם הוא צודק? נמקו"</li></ul><p class="box">כל תשובה צריכה <b><span class="hl">נימוק</span></b>. מספר בלי הסבר לא מקבל ניקוד מלא.</p></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p>
+</section>
+<section id="s04" class="std content" lang="he" dir="rtl">
+<h2 class="t">דוגמה היא שורה בטבלה</h2><div class="body"><ul class="pts" style="font-size:36px"><li>כל שורה היא <b><span class="hl">דוגמה</span></b>, כל עמודה היא <b><span class="hl">מאפיין</span></b></li><li>דנה היא הווקטור <span class="ic">⁦(16, 7, 9)⁩</span> – שלושה מספרים, שלושה ממדים</li></ul><table class="tbl" style="font-size:28px"><tr><th>מאפיין</th><th>גיל</th><th>שעות שינה</th><th>צעדים (אלפים)</th></tr><tr><td>דנה</td><td>16</td><td>7</td><td>9</td></tr><tr><td>יואב</td><td>17</td><td>6</td><td>4</td></tr></table><p class="box">למידת מכונה = חישובים על וקטורים כאלה</p></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p><aside>ביחידה 3 עבדו עם DataFrame. כאן מסתכלים על כל שורה כעל וקטור מתמטי.</aside>
+</section>
+<section id="s05" class="std exit" lang="he" dir="rtl">
+<h2 class="t">כרטיס יציאה – שיעור 1</h2><div class="body"><ul class="pts" style="font-size:36px"><li>כתבו את יואב כווקטור. כמה ממדים יש לו?</li><li>תנו דוגמה לשאלה שלא תוכלו לפתור בלי מחשב, ולשאלה שתוכלו לפתור ביד.</li></ul></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p>
+</section>
+<section id="s06" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 1</p><h2 class="ltitle">שיעור 2: וקטור ב־Rn</h2><p class="lsub">רכיבים, מימד, וקטור ב־numpy</p>
+</section>
+<section id="s07" class="std content" lang="he" dir="rtl">
+<h2 class="t">מהו וקטור ב־Rn</h2><div class="body"><ul class="pts" style="font-size:36px"><li>וקטור הוא רשימה מסודרת של n מספרים</li><li>כל מספר הוא <b><span class="hl">רכיב</span></b>, ו־n הוא <b><span class="hl">המימד</span></b></li><li>ב־R2 אפשר לצייר וקטור כחץ מהראשית לנקודה</li><li>הסדר חשוב: <span class="ic">⁦(2, 5)⁩</span> שונה מ־<span class="ic">⁦(5, 2)⁩</span></li></ul><p class="box ltr" dir="ltr" lang="en">a = (a1, a2, ..., an)</p></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p><aside>ציירו על הלוח את (3,4) ואת (4,3) והראו שהם חצים שונים.</aside>
+</section>
+<section id="s08" class="std content" lang="he" dir="rtl">
+<h2 class="t">וקטור ב־numpy</h2><div class="body"><div class="row"><div class="tcol" style="width:988px"><ul class="pts" style="font-size:32px"><li><span class="ic">⁦np.array⁩</span> בונה וקטור מרשימה</li><li><span class="ic">⁦shape⁩</span> ו־<span class="ic">⁦len⁩</span> נותנים את המימד</li><li>אינדקס ראשון הוא 0</li></ul></div><div class="ccol" style="width:620px"><pre class="code" dir="ltr" lang="en" style="font-size:28px">import numpy as np
+
+dana = np.array([16, 7, 9])
+print(dana.shape)   # (3,)
+print(len(dana))    # 3
+print(dana[0])      # 16
+print(dana[-1])     # 9</pre></div></div></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p>
+</section>
+<section id="s09" class="std content" lang="he" dir="rtl">
+<h2 class="t">מה ידפיס?</h2><div class="body"><div class="row"><div class="tcol" style="width:988px"><ul class="pts" style="font-size:32px"><li>כתבו את שלוש השורות שיודפסו, בלי להריץ</li></ul></div><div class="ccol" style="width:620px"><pre class="code" dir="ltr" lang="en" style="font-size:28px">v = np.array([4, 0, -2, 7])
+print(v.shape)
+print(v[1] + v[3])
+print(v[-2])</pre></div></div></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p><aside>תנו שתי דקות לבד, ואז השוואה בזוגות.</aside>
+</section>
+<section id="s10" class="std answer" lang="he" dir="rtl">
+<h2 class="t">פתרון: מה ידפיס?</h2><div class="body"><div class="row"><div class="tcol" style="width:988px"><ul class="pts" style="font-size:32px"><li><span class="ic">⁦v[1]⁩</span> הוא 0 ו־<span class="ic">⁦v[3]⁩</span> הוא 7, ולכן הסכום 7</li><li><span class="ic">⁦v[-2]⁩</span> הוא האיבר השני מהסוף: ‎-2</li></ul></div><div class="ccol" style="width:620px"><pre class="code" dir="ltr" lang="en" style="font-size:28px">(4,)
+7
+-2</pre></div></div></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p>
+</section>
+<section id="s11" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 1</p><h2 class="ltitle">שיעור 3: פעולות בווקטורים</h2><p class="lsub">חיבור, חיסור וכפל בסקלר</p>
+</section>
+<section id="s12" class="std content" lang="he" dir="rtl">
+<h2 class="t">חיבור, חיסור וכפל בסקלר</h2><div class="body"><ul class="pts" style="font-size:36px"><li>חיבור וחיסור: רכיב מול רכיב, רק לווקטורים באותו מימד</li><li>כפל בסקלר: כל רכיב כפול המספר</li><li>ב־numpy הפעולות <span class="ic">⁦+⁩</span>, <span class="ic">⁦-⁩</span>, <span class="ic">⁦*⁩</span> פועלות רכיב־רכיב</li></ul><p class="box ltr" dir="ltr" lang="en">(3,-1,2) + (1,4,-2) = (4,3,0)</p><p class="box ltr" dir="ltr" lang="en">2·(3,-1,2) = (6,-2,4)</p></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p>
+</section>
+<section id="s13" class="std content" lang="he" dir="rtl">
+<h2 class="t">משמעות גאומטרית ב־R2</h2><div class="body"><ul class="pts" style="font-size:36px"><li>חיבור: מניחים חץ אחרי חץ</li><li>חיסור <span class="ic">⁦b − a⁩</span>: החץ <b><span class="hl">מ־a אל b</span></b></li><li>כפל ב־2: אותו כיוון, אורך כפול. כפל ב־‎−1: כיוון הפוך</li></ul><p class="box">חיסור ייתן לנו בבלוק הבא את <b><span class="hl">המרחק</span></b> בין שתי דוגמאות</p></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p><aside>ציירו a=(1,1), b=(4,3), b−a=(3,2) והראו שהחץ יוצא מ־a ומגיע ל־b.</aside>
+</section>
+<section id="s14" class="std content" lang="he" dir="rtl">
+<h2 class="t">חישוב ביד</h2><div class="body"><ul class="pts" style="font-size:36px"><li>נתונים <span class="ic">⁦a = (3, -1, 2)⁩</span> ו־<span class="ic">⁦b = (1, 4, -2)⁩</span></li><li>חשבו: <span class="ic">⁦a − b⁩</span>, <span class="ic">⁦3a − 2b⁩</span>, <span class="ic">⁦−b⁩</span></li></ul></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p><aside>אחרי שתי דקות, הראו את הפתרון בשקף הבא.</aside>
+</section>
+<section id="s15" class="std answer" lang="he" dir="rtl">
+<h2 class="t">פתרון: חישוב ביד</h2><div class="body"><p class="box ltr" dir="ltr" lang="en">a − b = (2, -5, 4)</p><p class="box ltr" dir="ltr" lang="en">3a − 2b = (9,-3,6) − (2,8,-4) = (7, -11, 10)</p><p class="box ltr" dir="ltr" lang="en">−b = (-1, -4, 2)</p></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p>
+</section>
+<section id="s16" class="std content" lang="he" dir="rtl">
+<h2 class="t">מלכודת: * בין שני וקטורים</h2><div class="body"><div class="row"><div class="tcol" style="width:988px"><ul class="pts" style="font-size:32px"><li><span class="ic">⁦x * y⁩</span> הוא כפל רכיב־רכיב, <b><span class="hl">לא</span></b> מכפלה פנימית</li><li><span class="ic">⁦x + 10⁩</span> מוסיף 10 לכל רכיב (broadcasting)</li></ul></div><div class="ccol" style="width:620px"><pre class="code" dir="ltr" lang="en" style="font-size:28px">x = np.array([1, 2, 3])
+y = np.array([4, 5, 6])
+print(x * y)    # [ 4 10 18]
+print(x + 10)   # [11 12 13]</pre></div></div></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p>
+</section>
+<section id="s17" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 1</p><h2 class="ltitle">שיעור 4: נורמות L1 ו־L2</h2><p class="lsub">כמה "ארוך" וקטור?</p>
+</section>
+<section id="s18" class="std content" lang="he" dir="rtl">
+<h2 class="t">נורמה L2 – האורך האוקלידי</h2><div class="body"><div class="row"><div class="tcol" style="width:988px"><ul class="pts" style="font-size:32px"><li>שורש של סכום ריבועי הרכיבים</li><li>זה פיתגורס: האורך של (3, 4) הוא 5</li></ul><p class="box ltr" dir="ltr" lang="en">‖a‖₂ = √(a1² + a2² + ... + an²)</p></div><div class="ccol" style="width:620px"><pre class="code" dir="ltr" lang="en" style="font-size:28px">def L2_norm(a):
+    total = 0
+    for x in a:
+        total += x ** 2
+    return total ** 0.5
+
+np.linalg.norm(a)   # same result</pre></div></div></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p>
+</section>
+<section id="s19" class="std content" lang="he" dir="rtl">
+<h2 class="t">נורמה L1 – אורך מנהטן</h2><div class="body"><div class="row"><div class="tcol" style="width:988px"><ul class="pts" style="font-size:32px"><li>סכום הערכים המוחלטים של הרכיבים</li><li>כמו הליכה ברחובות של עיר: רק לאורך הצירים</li></ul><p class="box ltr" dir="ltr" lang="en">‖a‖₁ = |a1| + |a2| + ... + |an|</p></div><div class="ccol" style="width:620px"><pre class="code" dir="ltr" lang="en" style="font-size:28px">def L1_norm(a):
+    total = 0
+    for x in a:
+        total += abs(x)
+    return total
+
+np.sum(np.abs(a))   # same result</pre></div></div></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p>
+</section>
+<section id="s20" class="std content" lang="he" dir="rtl">
+<h2 class="t">חישוב ביד</h2><div class="body"><ul class="pts" style="font-size:36px"><li>חשבו L1 ו־L2 של <span class="ic">⁦a = (3, -1, 2)⁩</span></li><li>חשבו L1 ו־L2 של <span class="ic">⁦v = (2, -2, 1, 4)⁩</span></li><li>למה תמיד L1 גדול או שווה ל־L2?</li></ul></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p>
+</section>
+<section id="s21" class="std answer" lang="he" dir="rtl">
+<h2 class="t">פתרון: חישוב ביד</h2><div class="body"><ul class="pts" style="font-size:36px"><li>L1 הולך "בפינות" ו־L2 הולך בקו ישר, והקו הישר הוא הקצר ביותר</li></ul><p class="box ltr" dir="ltr" lang="en">a: L1 = 3+1+2 = 6   L2 = √14 ≈ 3.74</p><p class="box ltr" dir="ltr" lang="en">v: L1 = 2+2+1+4 = 9   L2 = √25 = 5</p></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p>
+</section>
+<section id="s22" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 1</p><h2 class="ltitle">שיעור 5: מכפלה פנימית ווקטור יחידה</h2><p class="lsub">dot product ונרמול וקטור לאורך 1</p>
+</section>
+<section id="s23" class="std content" lang="he" dir="rtl">
+<h2 class="t">מכפלה פנימית (dot)</h2><div class="body"><div class="row"><div class="tcol" style="width:888px"><ul class="pts" style="font-size:32px"><li>כופלים רכיב מול רכיב ומחברים: התוצאה <b><span class="hl">מספר</span></b></li><li>חיובית: הכיוונים דומים; אפס: ניצבים; שלילית: כיוונים מנוגדים</li></ul><p class="box ltr" dir="ltr" lang="en">a·b = a1·b1 + a2·b2 + ... + an·bn</p></div><div class="ccol" style="width:719px"><pre class="code" dir="ltr" lang="en" style="font-size:28px">a = np.array([3, -1, 2])
+b = np.array([1, 4, -2])
+print(np.dot(a, b))   # -5
+print(a @ b)          # -5
+print(a @ a)          # 14 = L2 squared</pre></div></div></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p>
+</section>
+<section id="s24" class="std content" lang="he" dir="rtl">
+<h2 class="t">וקטור יחידה (מנורמל)</h2><div class="body"><ul class="pts" style="font-size:36px"><li>מחלקים את הווקטור באורך L2 שלו</li><li>התוצאה: אותו כיוון, אורך 1</li><li>בבלוק 4 נראה את <b><span class="hl">Normalizer</span></b> של sklearn שעושה בדיוק את זה לכל שורה</li></ul><p class="box ltr" dir="ltr" lang="en">â = a / ‖a‖₂</p><p class="box ltr" dir="ltr" lang="en">(3,4) / 5 = (0.6, 0.8)</p></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p>
+</section>
+<section id="s25" class="std content" lang="he" dir="rtl">
+<h2 class="t">מה מבצעת הפונקציה?</h2><div class="body"><div class="row"><div class="tcol" style="width:988px"><ul class="pts" style="font-size:32px"><li>מה הפונקציה מחזירה? מה תחזיר עבור <span class="ic">⁦[6, 8, 0]⁩</span>?</li><li>נמקו את קביעתכם</li></ul></div><div class="ccol" style="width:620px"><pre class="code" dir="ltr" lang="en" style="font-size:28px">def sod(a):
+    s = 0
+    for i in range(len(a)):
+        s = s + a[i] * a[i]
+    return a / (s ** 0.5)</pre></div></div></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p>
+</section>
+<section id="s26" class="std answer" lang="he" dir="rtl">
+<h2 class="t">פתרון: מה מבצעת הפונקציה?</h2><div class="body"><ul class="pts" style="font-size:36px"><li><span class="ic">⁦s⁩</span> הוא סכום ריבועי הרכיבים, ו־<span class="ic">⁦s ** 0.5⁩</span> הוא אורך L2</li><li>הפונקציה מחזירה את <b><span class="hl">וקטור היחידה</span></b> בכיוון של a</li></ul><p class="box ltr" dir="ltr" lang="en">sod([6, 8, 0]) = [6, 8, 0] / 10 = [0.6, 0.8, 0.0]</p></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p>
+</section>
+<section id="s27" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 1</p><h2 class="ltitle">שיעור 6: תרגול מסכם ובוחן</h2>
+</section>
+<section id="s28" class="std formulas" lang="he" dir="rtl">
+<h2 class="t">דף הנוסחאות של בלוק 1</h2><div class="body"><table class="tbl" style="font-size:24px"><tr><th>מושג</th><th>נוסחה</th><th>numpy</th></tr><tr><td>חיבור</td><td>a+b רכיב־רכיב</td><td><span class="ic">⁦a + b⁩</span></td></tr><tr><td>כפל בסקלר</td><td>c·a</td><td><span class="ic">⁦c * a⁩</span></td></tr><tr><td>נורמה L1</td><td>סכום ערכים מוחלטים</td><td><span class="ic">⁦np.sum(np.abs(a))⁩</span></td></tr><tr><td>נורמה L2</td><td>שורש סכום ריבועים</td><td><span class="ic">⁦np.linalg.norm(a)⁩</span></td></tr><tr><td>מכפלה פנימית</td><td>סכום מכפלות</td><td><span class="ic">⁦a @ b⁩</span></td></tr><tr><td>וקטור יחידה</td><td>a חלקי L2</td><td><span class="ic">⁦a / np.linalg.norm(a)⁩</span></td></tr></table><p class="box">העתיקו את הטבלה לדף הנוסחאות האישי שלכם</p></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p>
+</section>
+<section id="s29" class="std exit" lang="he" dir="rtl">
+<h2 class="t">כרטיס יציאה – בלוק 1</h2><div class="body"><ul class="pts" style="font-size:36px"><li>חשבו L1, L2 ווקטור יחידה של <span class="ic">⁦(0, -5, 12)⁩</span></li><li>מה ידפיס <span class="ic">⁦np.array([1, 2]) * np.array([3, 4])⁩</span>?</li><li>מה ההבדל בין <span class="ic">⁦a * b⁩</span> לבין <span class="ic">⁦a @ b⁩</span>?</li></ul></div><p class="foot">899271 · בלוק 1 · מבוא ווקטורים</p>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

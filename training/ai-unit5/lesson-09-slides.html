@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מצגת – בלוק 9: KNN ומבט על</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>:root { --bg:#1D1464; --bg2:#17104F; --card:#2A2180; --line:#3D33A8; --mint:#00FFC5; --pink:#EC008C; --gold:#FFD166; --soft:#C9C4F2; --ink:#F7F6FF; }
+body { font-family:'Heebo', sans-serif; color:var(--ink); }
+section { counter-increment: page; background:var(--bg); color:var(--ink); padding:96px 128px 160px; box-sizing:border-box; font-family:'Heebo', sans-serif; line-height:1.5; }
+.t { font-size:56px; font-weight:800; color:var(--mint); margin:0 0 40px 0; line-height:1.25; }
+.answer .t { color:var(--pink); }
+.exit .t { color:var(--gold); }
+.formulas .t { color:var(--gold); }
+.body { display:flex; flex-direction:column; gap:24px; }
+.row { display:flex; flex-direction:row; gap:56px; align-items:flex-start; }
+.tcol { display:flex; flex-direction:column; gap:20px; }
+.ccol { display:flex; flex-direction:column; }
+.center { display:flex; justify-content:center; }
+.codewrap { display:flex; justify-content:center; }
+.pts { margin:0; padding-inline-start:44px; list-style-type:disc; color:var(--ink); }
+.pts li { margin:0 0 12px 0; }
+.pts li::marker { color:var(--mint); }
+.sub { margin:8px 0 0 0; padding-inline-start:40px; list-style-type:circle; color:var(--soft); }
+.pl { margin:0; color:var(--ink); }
+.hl { color:var(--mint); }
+.box .hl { color:var(--gold); }
+.ic { color:var(--mint); }
+.box { margin:0; font-size:30px; background:var(--card); border:3px solid var(--pink); border-radius:20px; padding:20px 32px; color:var(--ink); box-sizing:border-box; }
+.box.ltr { font-family:'JetBrains Mono', monospace; text-align:center; }
+.code { margin:0; font-family:'JetBrains Mono', monospace; color:var(--mint); background:var(--card); border:2px solid var(--line); border-radius:20px; padding:24px 32px; line-height:1.35; text-align:left; box-sizing:border-box; }
+.tbl { color:var(--ink); background:var(--bg2); }
+.tbl th { background:var(--pink); color:#FFFFFF; font-weight:700; text-align:center; }
+.tbl td { text-align:center; }
+.fig { object-fit:contain; border-radius:16px; background:#FFFFFF; }
+.foot { position:absolute; left:128px; bottom:64px; width:1664px; margin:0; font-size:24px; color:var(--soft); text-align:left; }
+.foot::after { content:'  ·  ' counter(page); }
+.cover { background:var(--bg); padding:128px; }
+.kicker { margin:120px 0 24px 0; font-size:34px; font-weight:700; color:var(--pink); }
+.ctitle { margin:0 0 40px 0; font-size:104px; font-weight:800; color:var(--mint); line-height:1.2; width:1300px; }
+.csub { margin:0; font-size:36px; color:var(--ink); width:1300px; }
+.lesson { background:var(--bg2); padding:128px; display:flex; flex-direction:column; justify-content:center; }
+.lnum { margin:0 0 16px 0; font-size:32px; font-weight:700; color:var(--pink); }
+.ltitle { margin:0 0 32px 0; font-size:84px; font-weight:800; color:var(--mint); line-height:1.25; }
+.lsub { margin:0; font-size:38px; color:var(--soft); }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/ai-unit5/index.html">נושאי ליבה בבינה מלאכותית (יחידה 5)</a></nav>
+<h1>מצגת – בלוק 9: KNN ומבט על</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="cover" lang="he" dir="rtl">
+<p class="kicker">יחידה 5 · נושאי ליבה בבינה מלאכותית · בלוק 9</p><h1 class="ctitle">KNN ומבט על</h1><p class="csub">KNN עם L1, L2 וקוסינוס · weights=distance · הסתברות וסף · השפעת K · overfit, underfit ופער הכללה · זמני אימון וחיזוי · 13 שעות</p>
+</section>
+<section id="s01" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 9</p><h2 class="ltitle">שיעור 70: KNN – חזרה והעמקה</h2><p class="lsub">K השכנים הקרובים</p><aside>חזרה מיחידה 3. התלמידים כבר הריצו KNN. כאן מעמיקים: חישוב ביד, משקלים, סף, זמנים.</aside>
+</section>
+<section id="s02" class="std content" lang="he" dir="rtl">
+<h2 class="t">KNN בשלושה צעדים</h2><div class="body"><ul class="pts" style="font-size:36px"><li>מחשבים את המרחק מהדוגמה החדשה <b><span class="hl">לכל</span></b> דוגמאות האימון</li><li>בוחרים את K הקרובות ביותר</li><li>מצביעים: התגית הנפוצה ביניהן היא החיזוי</li><li>אין מרכזים ואין "מודל": KNN <b><span class="hl">שומר</span></b> את כל דוגמאות האימון</li></ul><p class="box">לכן KNN נקרא <b><span class="hl">לומד עצל</span></b> (lazy learner)</p></div><p class="foot">899271 · בלוק 9 · KNN ומבט על</p>
+</section>
+<section id="s03" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 9</p><h2 class="ltitle">שיעור 71: מעקב ידני</h2>
+</section>
+<section id="s04" class="std content" lang="he" dir="rtl">
+<h2 class="t">חיזוי ביד</h2><div class="body"><ul class="pts" style="font-size:36px"><li>מה החיזוי עם K = 1? K = 3? K = 5?</li></ul><table class="tbl" style="font-size:24px"><tr><th>דוגמה</th><th>נקודה</th><th>תגית</th><th>מרחק L2 מ־(4,4)</th></tr><tr><td>P1</td><td>(5, 4)</td><td>0</td><td>1</td></tr><tr><td>P2</td><td>(4, 6)</td><td>1</td><td>2</td></tr><tr><td>P3</td><td>(5.5, 6)</td><td>1</td><td>2.5</td></tr><tr><td>P4</td><td>(0, 4)</td><td>0</td><td>4</td></tr><tr><td>P5</td><td>(1, 1)</td><td>0</td><td>4.24</td></tr><tr><td>P6</td><td>(8, 8)</td><td>1</td><td>5.66</td></tr></table></div><p class="foot">899271 · בלוק 9 · KNN ומבט על</p>
+</section>
+<section id="s05" class="std answer" lang="he" dir="rtl">
+<h2 class="t">פתרון: חיזוי ביד</h2><div class="body"><ul class="pts" style="font-size:36px"><li><b><span class="hl">K = 1:</span></b> P1 → תגית 0</li><li><b><span class="hl">K = 3:</span></b> P1(0), P2(1), P3(1) → רוב 1 → <b><span class="hl">תגית 1</span></b></li><li><b><span class="hl">K = 5:</span></b> 0, 1, 1, 0, 0 → רוב 0 → <b><span class="hl">תגית 0</span></b></li></ul><p class="box">K משנה את התשובה. K אי־זוגי בשתי מחלקות מונע תיקו</p></div><p class="foot">899271 · בלוק 9 · KNN ומבט על</p>
+</section>
+<section id="s06" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 9</p><h2 class="ltitle">שיעור 72: weights='distance'</h2>
+</section>
+<section id="s07" class="std content" lang="he" dir="rtl">
+<h2 class="t">משקל לפי מרחק</h2><div class="body"><ul class="pts" style="font-size:32px"><li><span class="ic">⁦weights='uniform'⁩</span>: לכל שכן קול אחד</li><li><span class="ic">⁦weights='distance'⁩</span>: לכל שכן קול במשקל <b><span class="hl">1/d</span></b> – קרוב יותר = קול חזק יותר</li><li>1.0 &gt; 0.9 → עם משקלים החיזוי <b><span class="hl">0</span></b>, ובלי משקלים <b><span class="hl">1</span></b></li></ul><p class="box ltr" dir="ltr" lang="en">K=3: class 0 → 1/1 = 1.0     class 1 → 1/2 + 1/2.5 = 0.9</p><pre class="code" dir="ltr" lang="en" style="font-size:26px">KNeighborsClassifier(n_neighbors=3, weights="distance")</pre></div><p class="foot">899271 · בלוק 9 · KNN ומבט על</p>
+</section>
+<section id="s08" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 9</p><h2 class="ltitle">שיעור 73: metric ב־KNN</h2>
+</section>
+<section id="s09" class="std content" lang="he" dir="rtl">
+<h2 class="t">איזה מרחק?</h2><div class="body"><ul class="pts" style="font-size:32px"><li>KNN תומך ב־L2 (<span class="ic">⁦euclidean⁩</span>), L1 (<span class="ic">⁦manhattan⁩</span>) ו־קוסינוס (<span class="ic">⁦cosine⁩</span>)</li><li>מדד שונה → שכנים שונים → לפעמים חיזוי שונה</li><li>בטבלה: L1 מ־(4,4) ל־P3 (5.5,6) הוא 3.5, ול־P4 (0,4) הוא 4</li></ul><p class="box">בכל מדד: לנרמל קודם!</p><pre class="code" dir="ltr" lang="en" style="font-size:26px">KNeighborsClassifier(n_neighbors=3, metric="manhattan")
+KNeighborsClassifier(n_neighbors=3, metric="cosine")</pre></div><p class="foot">899271 · בלוק 9 · KNN ומבט על</p>
+</section>
+<section id="s10" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 9</p><h2 class="ltitle">שיעור 74: הסתברות וסף החלטה</h2>
+</section>
+<section id="s11" class="std content" lang="he" dir="rtl">
+<h2 class="t">מהצבעה להסתברות</h2><div class="body"><div class="row"><div class="tcol" style="width:653px"><ul class="pts" style="font-size:32px"><li>ההסתברות לתגית 1 = <b><span class="hl">חלק</span></b> השכנים עם תגית 1 (או חלק המשקלים)</li><li>ברירת מחדל: סף 0.5 → חיזוי 1 אם P(1) ≥ 0.5</li></ul><p class="box ltr" dir="ltr" lang="en">K=3 uniform: P(1) = 2/3 ≈ 0.67</p><p class="box ltr" dir="ltr" lang="en">K=3 distance: P(1) = 0.9 / 1.9 ≈ 0.47</p></div><div class="ccol" style="width:954px"><pre class="code" dir="ltr" lang="en" style="font-size:28px">p = knn.predict_proba(X_new)[:, 1]
+y_pred = (p &gt;= 0.3).astype(int)    # custom threshold</pre></div></div></div><p class="foot">899271 · בלוק 9 · KNN ומבט על</p>
+</section>
+<section id="s12" class="std content" lang="he" dir="rtl">
+<h2 class="t">סף גבוה או נמוך?</h2><div class="body"><ul class="pts" style="font-size:36px"><li><b><span class="hl">סף נמוך</span></b> (0.3): מסמנים 1 בקלות → תופסים יותר מקרי 1 (recall עולה), אבל יותר אזעקות שווא (precision יורד)</li><li><b><span class="hl">סף גבוה</span></b> (0.7): מסמנים 1 רק כשבטוחים → precision עולה, recall יורד</li></ul><p class="box">בבלוק 10 נגדיר precision ו־recall במדויק</p></div><p class="foot">899271 · בלוק 9 · KNN ומבט על</p>
+</section>
+<section id="s13" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 9</p><h2 class="ltitle">שיעור 75: השפעת K</h2>
+</section>
+<section id="s14" class="std content" lang="he" dir="rtl">
+<h2 class="t">K קטן מול K גדול</h2><div class="body"><ul class="pts" style="font-size:36px"><li><b><span class="hl">K = 1:</span></b> גבול מפותל, "עוקף" כל נקודה → <b><span class="hl">overfit</span></b>; דיוק אימון 100%</li><li><b><span class="hl">K גדול מאוד:</span></b> גבול חלק מדי, כמעט תמיד המחלקה הגדולה → <b><span class="hl">underfit</span></b></li><li>K טוב – באמצע, נבחר לפי validation</li></ul></div><p class="foot">899271 · בלוק 9 · KNN ומבט על</p>
+</section>
+<section id="s15" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 9</p><h2 class="ltitle">שיעור 76: עקומת דיוק מול K</h2>
+</section>
+<section id="s16" class="std content" lang="he" dir="rtl">
+<h2 class="t">בחירת K</h2><div class="body"><div class="row"><div class="tcol" style="width:708px"><ul class="pts" style="font-size:30px"><li>train: 1.0 ב־K = 1 ויורד</li><li>validation: נמוך ב־K = 1, עולה, ויורד שוב ב־K גדול</li><li>K טוב: איפה ש־validation מקסימלי (כאן 3 או 15–25)</li></ul></div><img class="fig" src="lesson-09-slides-img/08e62947e12470d04dc5205c05dc46e5" alt="בחירת K" style="width:900px;height:553px"></div></div><p class="foot">899271 · בלוק 9 · KNN ומבט על</p>
+</section>
+<section id="s17" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 9</p><h2 class="ltitle">שיעור 77: overfit, underfit ופער הכללה</h2>
+</section>
+<section id="s18" class="std content" lang="he" dir="rtl">
+<h2 class="t">מושגים</h2><div class="body"><ul class="pts" style="font-size:36px"><li><b><span class="hl">פער הכללה</span></b> = ביצועי אימון − ביצועי ולידציה</li><li><b><span class="hl">overfit:</span></b> פער גדול (אימון גבוה, ולידציה נמוכה)</li><li><b><span class="hl">underfit:</span></b> שניהם נמוכים</li><li><b><span class="hl">Human Gap</span></b> = ביצועי אדם − ביצועי המודל: כמה עוד אפשר לשפר</li></ul><p class="box">נקודת העבודה נבחרת כדי למקסם את <b><span class="hl">ההכללה</span></b>, לא את דיוק האימון</p></div><p class="foot">899271 · בלוק 9 · KNN ומבט על</p>
+</section>
+<section id="s19" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 9</p><h2 class="ltitle">שיעור 78: זמני אימון וחיזוי</h2>
+</section>
+<section id="s20" class="std content" lang="he" dir="rtl">
+<h2 class="t">מי מהיר במה?</h2><div class="body"><ul class="pts" style="font-size:36px"><li>הרחבה (לא בבגרות): סיבוכיות בסימון O</li></ul><table class="tbl" style="font-size:28px"><tr><th></th><th>אימון</th><th>חיזוי</th></tr><tr><td>KNN</td><td>מהיר מאוד (רק שומר)</td><td>איטי (מרחק לכל דוגמת אימון)</td></tr><tr><td>Nearest Centroid</td><td>חישוב מרכזים</td><td>מהיר (מרחק לכל מרכז)</td></tr></table><p class="box">מבחן 1 שאלה 2 סעיף 8: לשייך עמודת זמנים לאלגוריתם</p></div><p class="foot">899271 · בלוק 9 · KNN ומבט על</p>
+</section>
+<section id="s21" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 9</p><h2 class="ltitle">שיעור 79: גבולות KNN מול Nearest Centroid</h2>
+</section>
+<section id="s22" class="std content" lang="he" dir="rtl">
+<h2 class="t">איזה גרף שייך לאיזה מודל?</h2><div class="body"><div class="row"><div class="tcol" style="width:708px"><ul class="pts" style="font-size:30px"><li>המודלים: KNN עם K = 1, KNN עם K = 15, Nearest Centroid</li><li>שייכו ונמקו</li></ul></div><img class="fig" src="lesson-09-slides-img/184f7f5d225f05c8c4da6366f818998e" alt="איזה גרף שייך לאיזה מודל?" style="width:900px;height:257px"></div></div><p class="foot">899271 · בלוק 9 · KNN ומבט על</p>
+</section>
+<section id="s23" class="std answer" lang="he" dir="rtl">
+<h2 class="t">פתרון: גבולות החלטה</h2><div class="body"><ul class="pts" style="font-size:36px"><li><b><span class="hl">Graph 2 = Nearest Centroid:</span></b> גבול <b><span class="hl">ישר</span></b> (לינארי)</li><li><b><span class="hl">Graph 3 = KNN, K = 1:</span></b> גבול מפותל עם "איים" סביב נקודות בודדות</li><li><b><span class="hl">Graph 1 = KNN, K = 15:</span></b> גבול מעוקל אבל חלק</li></ul></div><p class="foot">899271 · בלוק 9 · KNN ומבט על</p>
+</section>
+<section id="s24" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 9</p><h2 class="ltitle">שיעור 80: טבלת אימון/CV</h2>
+</section>
+<section id="s25" class="std content" lang="he" dir="rtl">
+<h2 class="t">ניתוח טבלה</h2><div class="body"><ul class="pts" style="font-size:36px"><li>איזה מודל לבחור? מה פער ההכללה שלו? מי overfit ומי underfit?</li></ul><table class="tbl" style="font-size:28px"><tr><th>מודל</th><th>אימון</th><th>CV</th></tr><tr><td>A: KNN K=1</td><td>1.00</td><td>0.86</td></tr><tr><td>B: KNN K=7 מנורמל</td><td>0.93</td><td>0.91</td></tr><tr><td>C: KNN K=15 מנורמל</td><td>0.91</td><td>0.90</td></tr><tr><td>D: Nearest Centroid</td><td>0.80</td><td>0.79</td></tr></table></div><p class="foot">899271 · בלוק 9 · KNN ומבט על</p>
+</section>
+<section id="s26" class="std answer" lang="he" dir="rtl">
+<h2 class="t">פתרון: ניתוח טבלה</h2><div class="body"><ul class="pts" style="font-size:36px"><li><b><span class="hl">B</span></b> – ה־CV הגבוה ביותר; פער הכללה 0.93 − 0.91 = <b><span class="hl">0.02</span></b></li><li><b><span class="hl">A</span></b> – overfit: פער 0.14</li><li><b><span class="hl">D</span></b> – underfit: שניהם נמוכים</li><li>B ו־C קרובים מאוד – כמה תצורות מגיעות לביצועים דומים</li></ul><p class="box">מבחן 2 שאלה 2 סעיפים 9–11</p></div><p class="foot">899271 · בלוק 9 · KNN ומבט על</p>
+</section>
+<section id="s27" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 9</p><h2 class="ltitle">שיעור 81: תרגול שאלות בגרות</h2>
+</section>
+<section id="s28" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 9</p><h2 class="ltitle">שיעור 82: בוחן 9</h2>
+</section>
+<section id="s29" class="std formulas" lang="he" dir="rtl">
+<h2 class="t">דף הנוסחאות של בלוק 9</h2><div class="body"><table class="tbl" style="font-size:24px"><tr><th>מושג</th><th>כלל</th></tr><tr><td>KNN</td><td>רוב בין K השכנים הקרובים</td></tr><tr><td>weights=distance</td><td>קול במשקל <span class="ic">⁦1/d⁩</span></td></tr><tr><td>הסתברות</td><td>חלק השכנים (או המשקלים) עם התגית</td></tr><tr><td>פער הכללה</td><td>אימון פחות ולידציה</td></tr><tr><td>Human Gap</td><td>אדם פחות מודל</td></tr><tr><td>זמנים</td><td>KNN: אימון מהיר, חיזוי איטי</td></tr></table></div><p class="foot">899271 · בלוק 9 · KNN ומבט על</p>
+</section>
+<section id="s30" class="std exit" lang="he" dir="rtl">
+<h2 class="t">כרטיס יציאה – בלוק 9</h2><div class="body"><ul class="pts" style="font-size:36px"><li>למה דיוק האימון של KNN עם K = 1 הוא תמיד 1 (כשאין דוגמאות זהות עם תגיות שונות)?</li><li>מודל עם אימון 0.97 וולידציה 0.75: מה הבעיה ומה הייתם משנים ב־K?</li></ul></div><p class="foot">899271 · בלוק 9 · KNN ומבט על</p>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 3: שכבות, ADO.NET ו-EF Core · פתרונות לדף העבודה</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/data-apps/index.html">אפליקציות משולבות נתונים</a></nav>
+<p class="dl">⬇ <a href="lesson-03-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-3-שכבות-ado.net-ו-ef-core-פתרונות-לדף-העבודה">יחידה 3:
+שכבות, ADO.NET ו-EF Core · פתרונות לדף העבודה</h1>
+<h1 id="פתרונות-שכבות-ado.net-ו-ef-core">פתרונות: שכבות, ADO.NET ו-EF
+Core</h1>
+<p><strong>1.</strong> א. Data. ב. Logic (כלל עסקי). ג. Models. ד.
+ממשק.</p>
+<p><strong>2.</strong></p>
+<pre class="csharp"><code>await conn.OpenAsync();
+const string sql = &quot;SELECT Id, Title, Year FROM Books WHERE Author = @a&quot;;
+cmd.Parameters.AddWithValue(&quot;@a&quot;, author);
+await using SqlDataReader r = await cmd.ExecuteReaderAsync();
+while (await r.ReadAsync())
+list.Add(new Book { Id = r.GetInt32(0), Title = r.GetString(1), Year = r.GetInt32(2), Author = author });</code></pre>
+<p><strong>3.</strong> א. SELECT Id FROM Users WHERE UserName='admin'
+--' AND PasswordHash='...'. ב. כל מה שאחרי -- הוא הערה, לכן בדיקת הסיסמה
+נעלמת, והמשתמש נכנס כמנהל בלי סיסמה. ג.</p>
+<pre class="csharp"><code>const string sql = &quot;SELECT Id, PasswordHash FROM Users WHERE UserName = @n&quot;;
+cmd.Parameters.AddWithValue(&quot;@n&quot;, name);</code></pre>
+<p>ואת הסיסמה בודקים בקוד מול ה-Hash (יחידה 10), לא ב-SQL.</p>
+<p><strong>4.</strong> בהשאלה פתוחה ReturnDate הוא NULL, ו-GetDateTime
+זורק חריגה. תיקון:</p>
+<pre class="csharp"><code>ReturnDate = r.IsDBNull(2) ? null : DateOnly.FromDateTime(r.GetDateTime(2))</code></pre>
+<p><strong>5.</strong> ExecuteScalar, כי התוצאה היא ערך אחד:</p>
+<pre class="csharp"><code>public async Task&lt;int&gt; CountLateAsync()
+{
+await using var conn = new SqlConnection(cs);
+await conn.OpenAsync();
+const string sql = &quot;SELECT COUNT(*) FROM Loans WHERE ReturnDate IS NULL AND DueDate &lt; CAST(GETDATE() AS DATE)&quot;;
+await using var cmd = new SqlCommand(sql, conn);
+return (int)(await cmd.ExecuteScalarAsync())!;
+}</code></pre>
+<p><strong>6.</strong></p>
+<pre class="csharp"><code>public async Task&lt;bool&gt; RenameCategoryAsync(int id, string newName)
+{
+await using var conn = new SqlConnection(cs);
+await conn.OpenAsync();
+await using var cmd = new SqlCommand(&quot;UPDATE Categories SET Name=@n WHERE Id=@id&quot;, conn);
+cmd.Parameters.AddWithValue(&quot;@n&quot;, newName);
+cmd.Parameters.AddWithValue(&quot;@id&quot;, id);
+return await cmd.ExecuteNonQueryAsync() == 1;
+}</code></pre>
+<p>אם השם כבר קיים, אילוץ UNIQUE יזרוק SqlException. הלוגיקה יכולה לתפוס
+ולהחזיר הודעה מתאימה.</p>
+<p><strong>7.</strong> נשאר עותק אחד. ספרן א’ בודק: 1 פנוי. ספרן ב’ בודק
+באותו רגע: 1 פנוי. שניהם מכניסים השאלה: הספר מושאל פעמיים ו”פנויים” יורד
+ל-1-. טרנזקציה (ברמת בידוד Serializable, כמו בקוד הדוגמה) גורמת לבדיקה
+ולהכנסה להיות פעולה אחת: הספרן השני מחכה, ואז רואה 0 פנויים ונדחה.</p>
+<p><strong>8.</strong> (1) הממשק לא צריך להכיר פרטים של שכבת הנתונים.
+(2) BusinessRuleException אומרת “זו הודעה למשתמש”, ולכן השרת יחזיר עליה
+400 עם ההודעה, בעוד שחריגה אחרת היא באג (500). (3) אם מחליפים מימוש
+(EF), החריגות הפנימיות משתנות, אבל הממשק לא.</p>
+<p><strong>9.</strong></p>
+<pre class="csharp"><code>// א
+var sf = await db.Books
+.Where(b =&gt; b.Category!.Name == &quot;מדע בדיוני&quot;)
+.OrderBy(b =&gt; b.Year)
+.ToListAsync();
+
+// ב
+var perStudent = await db.Loans
+.Where(l =&gt; l.ReturnDate == null)
+.GroupBy(l =&gt; l.User!.FullName)
+.Select(g =&gt; new { Name = g.Key, Count = g.Count() })
+.ToListAsync();</code></pre>
+<p><strong>10.</strong> בלי Include, EF לא טוען את הקטגוריה ו-b.Category
+הוא null. תיקון: db.Books.Include(b =&gt; b.Category).ToListAsync().
+פתרון עדיף: Select ל-DTO שכולל CategoryName = b.Category!.Name, ואז EF
+כותב JOIN בעצמו.</p>
+<p><strong>11.</strong> פעמיים. FindAsync שולח SELECT (אם הספר לא כבר
+בזיכרון של ה-Context). השינויים נשמרים רק בזיכרון. SaveChangesAsync שולח
+UPDATE אחד עם שני השדות ששונו (Change Tracking).</p>
+<p><strong>12.</strong> נבדק בבדיקה אישית: שכבות נפרדות, פרמטרים בכל
+שאילתה, ירושה, טרנזקציה עובדת.</p>
+
+</main></body></html>

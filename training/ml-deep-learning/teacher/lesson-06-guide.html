@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מדריך למורה, יחידה 6: מיני פרויקט: מנתונים לחיזוי</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/ml-deep-learning/index.html">למידת מכונה ולמידה עמוקה</a></nav>
+<p class="dl">⬇ <a href="lesson-06-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="מדריך-למורה-יחידה-6-מיני-פרויקט-מנתונים-לחיזוי">מדריך למורה,
+יחידה 6: מיני פרויקט: מנתונים לחיזוי</h1>
+<p>צוות, dataset, מודל, מדידה וחיזוי מקלט של משתמש: חזרה גנרלית על
+הפרויקט הגדול</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 14%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>פרקים בתוכנית</strong></th>
+<th><strong>שעות</strong></th>
+<th><strong>דרישות קדם</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10</td>
+<td>30</td>
+<td>יחידות 1-5</td>
+</tr>
+</tbody>
+</table>
+<h1 id="למה-היחידה-הזאת">למה היחידה הזאת</h1>
+<p>פרק 10 בתוכנית הוא מיני פרויקט שכולל ״חיזוי מקלט משתמש״. זו חזרה
+גנרלית על שלושת השלבים של עבודת הגמר (נתונים, מודל, יישום) בקנה מידה
+קטן, בצוותים, ועם הצגה קצרה. המטרה היא שהתלמידים יעברו את כל המסלול פעם
+אחת לפני י״ב, ויגלו את התקלות (נתונים מלוכלכים, דליפה, קלט שלא מוכן כמו
+באימון) כשהן עוד זולות.</p>
+<h1 id="מטרות-למידה">מטרות למידה</h1>
+<p>בסוף היחידה התלמיד יודע:</p>
+<p>• לנסח שאלת חיזוי ולבחור dataset מתאים.</p>
+<p>• לבצע EDA, הכנת נתונים ונרמול, ולתעד כל החלטה.</p>
+<p>• לאמן לפחות שני מודלים (למשל KNN ורשת קטנה מאפס או רגרסיה לוגיסטית)
+ולהשוות ביניהם במדד מתאים.</p>
+<p>• לשמור מודל ו-scaler ולטעון אותם מחדש.</p>
+<p>• לכתוב מחלקה שמקבלת קלט ממשתמש, מכינה אותו בדיוק כמו באימון ומחזירה
+חיזוי.</p>
+<p>• לעבוד בצוות עם חלוקת תפקידים, ולהציג את הפרויקט בעל-פה ב-5
+דקות.</p>
+<h1 id="פריסת-השיעורים">פריסת השיעורים</h1>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 18%" />
+<col style="width: 7%" />
+<col style="width: 48%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>נושא</strong></th>
+<th><strong>ש'</strong></th>
+<th><strong>תוכן</strong></th>
+<th><strong>פעילות ותוצר</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>פתיחה, צוותים והצעה</td>
+<td>3</td>
+<td>תהליך הפרויקט, תפקידים, בחירת שאלה ו-dataset, כתיבת הצעה בעמוד</td>
+<td>הצעת פרויקט מאושרת</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>נתונים</td>
+<td>6</td>
+<td>טעינה, EDA, ניקוי, חלוקה, נרמול, יומן החלטות</td>
+<td>מחברת נתונים</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>מודלים והשוואה</td>
+<td>8</td>
+<td>מודל בסיס (הכי פשוט), KNN, רגרסיה לוגיסטית או רשת מאפס, cross
+validation, מדד מתאים</td>
+<td>טבלת השוואה</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>שמירה וטעינה</td>
+<td>2</td>
+<td>joblib.dump של Pipeline, למה שומרים את ה-scaler</td>
+<td>קובץ מודל</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>חיזוי מקלט משתמש</td>
+<td>6</td>
+<td>מחלקת Predictor, בדיקת קלט, הכנה זהה לאימון, ממשק טקסט או
+Tkinter</td>
+<td>תוכנית שעובדת מקצה לקצה</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>הצגה והערכה</td>
+<td>5</td>
+<td>מבנה הצגה של 5 דקות, שאלות שינוי, הערכת עמיתים</td>
+<td>הצגה + מחוון</td>
+</tr>
+</tbody>
+</table>
+<p>סה"כ 30 שעות. המצגת slides-u06.pptx עוברת על הנושאים לפי הסדר הזה,
+ובהערות הדובר של כל שקופית יש מה לומר ושאלות לכיתה.</p>
+<h1 id="רקע-למורה-מה-צריך-להבין-לפני-השיעור">רקע למורה: מה צריך להבין
+לפני השיעור</h1>
+<h2 id="איך-לנהל-30-שעות-של-מיני-פרויקט">איך לנהל 30 שעות של מיני
+פרויקט</h2>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 35%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>שבוע</strong></th>
+<th><strong>מה קורה</strong></th>
+<th><strong>בדיקה של המורה</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>צוותים, הצעה ואישור</td>
+<td>הצעה בעמוד: שאלה, dataset, תווית, מי עושה מה</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>נתונים ו-EDA</td>
+<td>מחברת עם 3 גרפים ויומן</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>מודלים</td>
+<td>טבלת השוואה עם מודל בסיס</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>חיזוי מקלט</td>
+<td>תוכנית שרצה על המחשב של המורה</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>הצגות</td>
+<td>מחוון + שאלת שינוי</td>
+</tr>
+</tbody>
+</table>
+<p>כדאי לפגוש כל צוות 5 דקות בכל שבוע (״סטנדאפ״): מה עשינו, מה נעשה, מה
+תקוע. זה גם מה שיקרה בי״ב.</p>
+<h2 id="מה-עם-רשת-נוירונים">מה עם רשת נוירונים?</h2>
+<p>בשלב הזה התלמידים מכירים רשת מאפס (יחידה 5) ועוד לא Keras. מספיק KNN
+ורגרסיה לוגיסטית מ-scikit-learn, ומי שרוצה מוסיף את TwoLayerNet שלו.
+אפשר גם להראות MLPClassifier של scikit-learn כרשת ״מוכנה״. Keras מגיע
+ביחידה 7.</p>
+<h2 id="כלי-ai-במיני-פרויקט">כלי AI במיני פרויקט</h2>
+<p>מתשפ״ז כל פרויקט בחלופה חייב לכלול שימוש בכלי AI. המיני פרויקט הוא
+הזדמנות לתרגל את התיעוד: יומן קצר של מה ביקשו מעוזר קוד, מה קיבלו ומה
+שינו, ושאלה בהצגה על קטע שהעוזר כתב. הדרישה הרשמית לא מפרטת מה נחשב
+שימוש, ולכן זה תרגול ולא סעיף ציון (ראו יחידה 10).</p>
+<h1 id="מערכי-שיעור-לדוגמה">מערכי שיעור לדוגמה</h1>
+<h2 id="שיעור-פתיחה-90-דקות">שיעור פתיחה (90 דקות)</h2>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 19%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>דק'</strong></th>
+<th><strong>שלב</strong></th>
+<th><strong>מה קורה</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>15</td>
+<td>הצגה</td>
+<td>מראים מיני פרויקט לדוגמה (IrisPredictor) מקצה לקצה, כולל הקלדת
+קלט.</td>
+</tr>
+<tr class="even">
+<td>15</td>
+<td>הסבר</td>
+<td>חמשת השלבים, תפקידים, מחוון, לוח זמנים.</td>
+</tr>
+<tr class="odd">
+<td>40</td>
+<td>עבודה</td>
+<td>צוותים בוחרים נושא ומחפשים dataset. המורה עובר ומאשר.</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>כתיבה</td>
+<td>הצעת פרויקט בעמוד אחד, לפי התבנית במדריך העבודה.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שיעור-הצגות-90-דקות">שיעור הצגות (90 דקות)</h2>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 19%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>דק'</strong></th>
+<th><strong>שלב</strong></th>
+<th><strong>מה קורה</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5</td>
+<td>הכנה</td>
+<td>סדר, מחשב עם כל התוכניות מותקנות.</td>
+</tr>
+<tr class="even">
+<td>70</td>
+<td>הצגות</td>
+<td>כל צוות 5 דקות + 3 דקות שאלות. הכיתה ממלאת טופס הערכת עמיתים
+קצר.</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>סיכום</td>
+<td>מה היו התקלות הנפוצות? רושמים רשימה לתיק של י״ב.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="תפיסות-שגויות-נפוצות">תפיסות שגויות נפוצות</h1>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 29%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>תפיסה שגויה</strong></th>
+<th><strong>איך מזהים</strong></th>
+<th><strong>מה אומרים או עושים</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>״המודל המורכב תמיד ינצח״</td>
+<td>רשת שמפסידה ל-KNN</td>
+<td>בנתונים קטנים מודל פשוט מנצח לעתים קרובות. זו תוצאה לגיטימית,
+וכותבים אותה.</td>
+</tr>
+<tr class="even">
+<td>״test בכל ניסוי״</td>
+<td>הרבה מספרי test בטבלה</td>
+<td>בוחרים על validation או cross validation, ו-test פעם אחת.</td>
+</tr>
+<tr class="odd">
+<td>״שמרתי את המודל, זה מספיק״</td>
+<td>באפליקציה התשובות שגויות</td>
+<td>שומרים גם את ה-scaler, או משתמשים ב-Pipeline.</td>
+</tr>
+<tr class="even">
+<td>״אחד מהצוות יודע הכול״</td>
+<td>חבר צוות לא מסביר קוד</td>
+<td>כל אחד נשאל על חלק שלא הוא כתב.</td>
+</tr>
+<tr class="odd">
+<td>״הקלט של המשתמש תמיד תקין״</td>
+<td>קריסה על אות במקום מספר</td>
+<td>בדיקת קלט ו-try/except בממשק.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="טיפים-להוראה">טיפים להוראה</h1>
+<p>• אשרו את ה-dataset לפני שמתחילים לקודד. רוב הבעיות מגיעות מ-dataset
+לא מתאים.</p>
+<p>• הגבילו את הממשק לטקסט או Tkinter פשוט. העיקר הוא שהקלט מוכן נכון,
+לא העיצוב.</p>
+<p>• תנו לכל צוות להריץ את התוכנית על המחשב שלכם שבוע לפני ההצגה. זה
+בדיוק התרגיל של יום הבחינה.</p>
+<p>• שמרו את הפרויקטים. הם רעיונות טובים לפרויקט הגמר, וגם דוגמאות לשנה
+הבאה.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>שאלה אתית ליחידה</strong></p>
+<p>אתם מנבאים הצלחה בקורס לפי הרגלי למידה. מה יקרה אם מורה ישתמש בזה כדי
+להחליט מי ״לא שווה השקעה״? איך הייתם מנסחים אזהרה למשתמש?</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<h1 id="חומרים-ביחידה">חומרים ביחידה</h1>
+<table>
+<colgroup>
+<col style="width: 43%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>קובץ</strong></th>
+<th><strong>מה יש בו</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>slides-u06.pptx</td>
+<td>מצגת עם הערות דובר</td>
+</tr>
+<tr class="even">
+<td>worksheet-u06.docx</td>
+<td>דף עבודה לתלמיד, 8 שאלות מהקל לכבד</td>
+</tr>
+<tr class="odd">
+<td>worksheet-u06-answers.docx</td>
+<td>פתרונות מלאים לדף העבודה</td>
+</tr>
+<tr class="even">
+<td>quiz-u06.docx / quiz-u06-key.docx</td>
+<td>בוחן סיום יחידה ומחוון</td>
+</tr>
+<tr class="odd">
+<td>code/</td>
+<td>קבצי קוד שהורצו ונבדקו: mini_project_iris.py,
+mini_project_compare.py</td>
+</tr>
+</tbody>
+</table>
+
+</main></body></html>

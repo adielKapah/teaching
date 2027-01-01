@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מודלים חישוביים – מצגות</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>
+body { font-family: 'Heebo', sans-serif; color: #1E2B3A; }
+section { padding: 120px 128px 160px; background: #F7F5F0; box-sizing: border-box; display: flex; flex-direction: column; gap: 36px; counter-increment: page; }
+section.dark { background: #1B2A41; color: #F7F5F0; padding: 128px; justify-content: center; }
+.t { font-size: 60px; font-weight: 700; color: #1B2A41; line-height: 1.25; margin: 0; }
+.lead { font-size: 36px; line-height: 1.5; margin: 0; color: #2B3B4F; }
+.foot { position: absolute; left: 128px; top: 960px; width: 1664px; height: 40px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; }
+.foot .unit { font-size: 24px; color: #6A7785; margin: 0; white-space: nowrap; }
+.foot .pg { font-size: 24px; color: #6A7785; margin: 0; }
+.pg::after { content: counter(page); }
+.kicker { font-size: 36px; font-weight: 700; color: #F2A65A; margin: 0; }
+.h1 { font-size: 88px; font-weight: 800; line-height: 1.2; color: #F7F5F0; margin: 0; }
+.sub { font-size: 38px; color: #C9D3DE; line-height: 1.5; margin: 0; }
+.divrow { display: flex; flex-direction: row; align-items: center; gap: 72px; }
+.num { width: 200px; height: 200px; border-radius: 100px; background: #F2A65A; color: #1B2A41; font-size: 96px; font-weight: 800; text-align: center; align-content: center; margin: 0; flex: none; }
+.divtxt { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.goals { margin: 0; padding-inline-start: 40px; font-size: 32px; line-height: 1.5; color: #DDE4EC; }
+.goals li { margin-bottom: 8px; }
+.pts { margin: 0; padding-inline-start: 44px; font-size: 36px; line-height: 1.5; }
+.pts li { margin-bottom: 18px; }
+.cols { display: flex; flex-direction: row; gap: 48px; align-items: stretch; }
+.card { flex: 1; border-radius: 24px; padding: 36px 44px; box-sizing: border-box; background: #FFFFFF; border: 3px solid #D5D9DE; display: flex; flex-direction: column; gap: 18px; }
+.card.hl { border-color: #2F6DB5; background: #EEF4FB; }
+.card h3 { font-size: 40px; font-weight: 700; color: #1B2A41; margin: 0; }
+.card p { font-size: 32px; line-height: 1.5; margin: 0; }
+.card .big { font-size: 40px; font-weight: 700; color: #2F6DB5; }
+.callout { background: #FDF0E2; border: 3px solid #E07A2F; border-radius: 20px; padding: 26px 40px; font-size: 34px; font-weight: 700; color: #7A3E0C; margin: 0; line-height: 1.5; }
+.steps { margin: 0; padding-inline-start: 50px; font-size: 36px; line-height: 1.5; }
+.steps li { margin-bottom: 20px; }
+table.tb { width: 1664px; color: #1E2B3A; font-size: 30px; }
+table.tb th { background: #1B2A41; color: #F7F5F0; font-weight: 700; text-align: right; }
+table.tb td { text-align: right; }
+.drow { display: flex; flex-direction: row; gap: 56px; align-items: flex-start; }
+.dside { flex: 1; display: flex; flex-direction: column; gap: 22px; }
+.dside p { font-size: 32px; line-height: 1.5; margin: 0; }
+.diag { position: relative; flex: none; background: #FFFFFF; border-radius: 24px; border: 3px solid #D5D9DE; }
+.sn { position: absolute; margin: 0; width: 100px; text-align: center; font-size: 30px; font-weight: 700; color: #1B2A41; white-space: nowrap; }
+.el { position: absolute; margin: 0; font-size: 26px; color: #8A3B0A; white-space: nowrap; text-align: center; }
+.tape { display: flex; flex-direction: row; gap: 0; direction: ltr; }
+.cell { width: 110px; height: 110px; box-sizing: border-box; border: 3px solid #1B2A41; background: #FFFFFF; font-size: 44px; font-weight: 700; text-align: center; align-content: center; margin: 0; }
+.cell.head { background: #FDF0E2; border-color: #E07A2F; }
+.q { font-size: 44px; font-weight: 700; color: #2F6DB5; margin: 0; line-height: 1.4; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/computational-models/index.html">מודלים חישוביים</a></nav>
+<h1>מודלים חישוביים – מצגות</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="dark" lang="he" dir="rtl">
+<div class="divtxt"><p class="kicker">שאלון 899371 · פרק שני</p><p class="h1">מודלים חישוביים</p><p class="sub">מצגות לשש היחידות של המסלול: שפות, אוטומטים, מכונת טיורינג והכנה לבגרות</p>
+<ul class="goals"><li>יחידה 1: שפות ופעולות על שפות</li><li>יחידה 2: אוטומט סופי דטרמיניסטי</li><li>יחידה 3: שפות רגולריות ותכונות סגירות</li><li>יחידה 4: אוטומט מחסנית דטרמיניסטי</li><li>יחידה 5: מכונת טיורינג</li><li>יחידה 6: הכנה לבגרות</li></ul></div>
+<aside>המצגות מלוות את המדריך למורה שבמסמך "מודלים חישוביים – חומרים". לכל יחידה יש דף עבודה עם פתרונות באותו מסמך.</aside>
+</section><section id="u1-s01" class="dark" lang="he" dir="rtl">
+<div class="divrow"><p class="num">1</p><div class="divtxt"><p class="kicker">יחידה 1 · 8 שעות</p><p class="h1">שפות ופעולות על שפות</p>
+<ul class="goals"><li>לכתוב שפה כקבוצה, עם דוגמה ומילה שלא בשפה</li><li>לחשב פעולות על שפות סופיות</li><li>להכריע זהות: נכון תמיד או דוגמה נגדית</li></ul></div></div>
+<aside></aside>
+</section><section id="u1-s02" lang="he" dir="rtl">
+<h2 class="t">אלפבית, מילה, שפה</h2>
+<ul class="pts"><li>אלפבית ⁦Σ⁩: קבוצה סופית של אותיות, למשל ⁦Σ={a,b}⁩</li><li>מילה: רצף סופי של אותיות. ⁦∣abba∣=4⁩, ⁦#ₐ(abba)=2⁩</li><li>המילה הריקה ⁦ε⁩: אורך 0</li><li>⁦Σ*⁩: כל המילים מעל ⁦Σ⁩, כולל ⁦ε⁩</li><li>שפה: קבוצה של מילים, סופית או אינסופית</li></ul>
+<div class="foot"><p class="unit">יחידה 1: שפות ופעולות על שפות</p><p class="pg"></p></div>
+<aside>משחק פתיחה: כותבים על הלוח מילים ושואלים "האם זו מילה מעל {a,b}?" כולל המילה הריקה. אחר כך כל תלמיד כותב שפה אחת במילים, והשכן כותב אותה בכתיב קבוצות.</aside>
+</section><section id="u1-s03" lang="he" dir="rtl">
+<h2 class="t">השפה הריקה מול שפת המילה הריקה</h2>
+<div class="cols"><div class="card"><h3>השפה הריקה</h3><p class="big" dir="ltr">∅</p><p>אין בה אף מילה</p><p>⁦L·∅=∅⁩</p></div><div class="card hl"><h3>שפת המילה הריקה</h3><p class="big" dir="ltr">{ε}</p><p>מילה אחת: ⁦ε⁩</p><p>⁦L·{ε}=L⁩</p></div></div><p class="callout">ההבדל הזה מופיע כמעט בכל בגרות, דרך השרשור.</p>
+<div class="foot"><p class="unit">יחידה 1: שפות ופעולות על שפות</p><p class="pg"></p></div>
+<aside>שאלו: כמה מילים יש ב-∅? וב-{ε}? רוב התלמידים עונים "אפס" על שתיהן. שרשור עם ∅ נותן ∅ כי אין מילה לחבר אליה.</aside>
+</section><section id="u1-s04" lang="he" dir="rtl">
+<h2 class="t">הפעולות על שפות</h2>
+<table class="tb"><tr><th>פעולה</th><th>כתיב</th><th>מה מקבלים</th></tr><tr><td>איחוד</td><td>⁦L₁∪L₂⁩</td><td>מילים באחת מהשפות לפחות</td></tr><tr><td>חיתוך</td><td>⁦L₁∩L₂⁩</td><td>מילים בשתיהן</td></tr><tr><td>הפרש</td><td>⁦L₁−L₂⁩</td><td>ב-⁦L₁⁩ ולא ב-⁦L₂⁩</td></tr><tr><td>משלים</td><td>⁦L̅⁩</td><td>כל המילים ב-⁦Σ*⁩ שאינן ב-⁦L⁩</td></tr><tr><td>שרשור</td><td>⁦L₁·L₂⁩</td><td>מילה מ-⁦L₁⁩ ואחריה מילה מ-⁦L₂⁩</td></tr><tr><td>חזקה</td><td>⁦Lⁿ⁩</td><td>⁦n⁩ פעמים ⁦L⁩; ⁦L⁰={ε}⁩</td></tr><tr><td>היפוך</td><td>⁦R(L)⁩</td><td>כל מילה מהסוף להתחלה</td></tr></table>
+<div class="foot"><p class="unit">יחידה 1: שפות ופעולות על שפות</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u1-s05" lang="he" dir="rtl">
+<h2 class="t">שרשור בטבלה</h2>
+<p class="lead">⁦L₁={a,ab}⁩, ⁦L₂={ε,b}⁩. שורה לכל מילה מ-⁦L₁⁩, עמודה לכל מילה מ-⁦L₂⁩:</p><table class="tb"><tr><th></th><th>⁦ε⁩</th><th>⁦b⁩</th></tr><tr><td>⁦a⁩</td><td>⁦a⁩</td><td>⁦ab⁩</td></tr><tr><td>⁦ab⁩</td><td>⁦ab⁩</td><td>⁦abb⁩</td></tr></table><p class="callout">⁦L₁·L₂={a,ab,abb}⁩. המילה ⁦ab⁩ מתקבלת פעמיים ונכתבת פעם אחת.</p>
+<div class="foot"><p class="unit">יחידה 1: שפות ופעולות על שפות</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u1-s06" lang="he" dir="rtl">
+<h2 class="t">שרשור אינו חילופי</h2>
+<div class="cols"><div class="card"><h3>⁦L₁·L₂⁩</h3><p>⁦{a,ab,abb}⁩</p></div><div class="card hl"><h3>⁦L₂·L₁⁩</h3><p>⁦{a,ab,ba,bab}⁩</p></div></div><p class="q">האם יש שתי שפות שונות שבהן ⁦L₁·L₂=L₂·L₁⁩?</p>
+<div class="foot"><p class="unit">יחידה 1: שפות ופעולות על שפות</p><p class="pg"></p></div>
+<aside>תשובה: כן, למשל {a} ו-{aa}. שתי המילים aaa. מעודדים את התלמידים לחפש דוגמה לפני שמגלים.</aside>
+</section><section id="u1-s07" lang="he" dir="rtl">
+<h2 class="t">חזקה והיפוך</h2>
+<ul class="pts"><li>⁦L⁰={ε}⁩ לכל שפה, גם ל-⁦∅⁩</li><li>⁦{a,b}²={aa,ab,ba,bb}⁩</li><li>⁦R({ab,aab})={ba,baa}⁩</li><li>⁦R(L₁·L₂)=R(L₂)·R(L₁)⁩: הסדר מתהפך</li></ul>
+<div class="foot"><p class="unit">יחידה 1: שפות ופעולות על שפות</p><p class="pg"></p></div>
+<aside>הזהות האחרונה היא הבסיס לשאלות היפוך בבגרות. מראים על xy: ההיפוך הוא R(y)R(x).</aside>
+</section><section id="u1-s08" lang="he" dir="rtl">
+<h2 class="t">נכון תמיד או דוגמה נגדית</h2>
+<ol class="steps"><li>לנסות שפות קטנות: מילה אחת או שתיים</li><li>לחשב את שני הצדדים במפורש</li><li>למצוא מילה שנמצאת בצד אחד ולא בשני</li><li>לכתוב: "לא נכון תמיד. דוגמה נגדית: ..."</li></ol><p class="callout">דוגמה נגדית חייבת שפות מפורשות, לא "נניח ש-L שפה כלשהי".</p>
+<div class="foot"><p class="unit">יחידה 1: שפות ופעולות על שפות</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u1-s09" lang="he" dir="rtl">
+<h2 class="t">זהויות שחוזרות בבגרות</h2>
+<table class="tb"><tr><th>זהות</th><th>נכון תמיד?</th><th>דוגמה נגדית</th></tr><tr><td>⁦L₁·(L₂∪L₃)=L₁L₂∪L₁L₃⁩</td><td>כן</td><td></td></tr><tr><td>⁦L₁·(L₂∩L₃)=L₁L₂∩L₁L₃⁩</td><td>לא</td><td>⁦L₁={a,ab}, L₂={b}, L₃={ε}⁩</td></tr><tr><td>⁦R(L₁·L₂)=R(L₁)·R(L₂)⁩</td><td>לא</td><td>⁦L₁={a}, L₂={b}⁩</td></tr><tr><td>⁦(L₁L₂)²=L₁²L₂²⁩</td><td>לא</td><td>⁦L₁={a}, L₂={b}⁩</td></tr></table>
+<div class="foot"><p class="unit">יחידה 1: שפות ופעולות על שפות</p><p class="pg"></p></div>
+<aside>בדוגמה השנייה: משמאל L2∩L3 ריקה ולכן הכל ריק; מימין {ab,abb}∩{a,ab}={ab}.</aside>
+</section><section id="u1-s10" lang="he" dir="rtl">
+<h2 class="t">שאלה לכיתה</h2>
+<p class="lead">חשבו בזוגות 3 דקות. נסו קודם שפות סופיות.</p><p class="q">האם קיימת שפה ⁦L⁩, לא ריקה, שבה ⁦L·L=L⁩?</p>
+<div class="foot"><p class="unit">יחידה 1: שפות ופעולות על שפות</p><p class="pg"></p></div>
+<aside>תשובות: {ε}, Σ*, וגם {a}* (כל החזקות של a). שפה סופית אחרת לא תעבוד, כי המילה הארוכה ביותר תתארך בשרשור. מכאן מגיעים לשאלה 9 בדף העבודה.</aside>
+</section><section id="u2-s01" class="dark" lang="he" dir="rtl">
+<div class="divrow"><p class="num">2</p><div class="divtxt"><p class="kicker">יחידה 2 · 12 שעות</p><p class="h1">אוטומט סופי דטרמיניסטי</p>
+<ul class="goals"><li>לבנות אס"ד מלא ולא מלא</li><li>לכתוב מה כל מצב זוכר</li><li>להשלים אוטומט חלקי ולבדוק אותו</li></ul></div></div>
+<aside></aside>
+</section><section id="u2-s02" lang="he" dir="rtl">
+<h2 class="t">מה זה אס"ד</h2>
+<ul class="pts"><li>מצבים: מספר סופי, ומצב התחלה אחד</li><li>מעבר: מכל מצב, לכל אות, לכל היותר מעבר אחד</li><li>מצבים מקבלים: עיגול כפול</li><li>מריצים אות אחרי אות; המילה מתקבלת אם מסיימים במצב מקבל</li><li>אין מעבר באמצע הקריאה: המילה נדחית</li></ul>
+<div class="foot"><p class="unit">יחידה 2: אוטומט סופי דטרמיניסטי</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u2-s03" lang="he" dir="rtl">
+<h2 class="t">מספר זוגי של ⁦a⁩</h2>
+<div class="drow"><div class="dside"><p>⁦q0⁩ = נקרא מספר זוגי של ⁦a⁩. הוא גם ההתחלה וגם מקבל, כי ב-⁦ε⁩ יש 0 אותיות ⁦a⁩.</p><p>⁦q1⁩ = מספר אי-זוגי.</p><p>⁦a⁩ מחליפה מצב, ⁦b⁩ לא משנה כלום.</p></div><div class="diag" style="width:900px;height:460px"><svg width="900" height="460" viewBox="0 0 900 460" aria-label="תרשים מצבים: מספר זוגי של a" style="position:absolute;left:0;top:0"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1B2A41"/></marker></defs><path d="M594 250 Q450 216 306 250" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M614 232 C570 144 710 144 666 232" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M306 290 Q450 324 594 290" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M234 232 C190 144 330 144 286 232" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><circle cx="640" cy="270" r="46" fill="#EEF4FB" stroke="#1B2A41" stroke-width="3"/><circle cx="640" cy="270" r="38" fill="none" stroke="#1B2A41" stroke-width="3"/><path d="M756 270 L690 270" stroke="#E07A2F" stroke-width="4" marker-end="url(#ah)"/><circle cx="260" cy="270" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/></svg><p class="el" dir="ltr" style="left:432px;top:180px;width:35px">a</p><p class="el" dir="ltr" style="left:622px;top:122px;width:35px">b</p><p class="el" dir="ltr" style="left:432px;top:326px;width:35px">a</p><p class="el" dir="ltr" style="left:242px;top:122px;width:35px">b</p><p class="sn" dir="ltr" style="left:590px;top:248px">q0</p><p class="sn" dir="ltr" style="left:210px;top:248px">q1</p></div></div>
+<div class="foot"><p class="unit">יחידה 2: אוטומט סופי דטרמיניסטי</p><p class="pg"></p></div>
+<aside>מריצים יחד את abba: q0, q1, q1, q1, q0. מתקבלת. שואלים: מה משתנה אם רוצים מספר אי-זוגי? רק המצב המקבל.</aside>
+</section><section id="u2-s04" lang="he" dir="rtl">
+<h2 class="t">מלא ולא מלא: בלי הרצף ⁦aa⁩</h2>
+<div class="drow"><div class="dside"><p>⁦q0⁩ = האות האחרונה אינה ⁦a⁩. ⁦q1⁩ = האות האחרונה ⁦a⁩.</p><p>באוטומט לא מלא חסר המעבר מ-⁦q1⁩ ב-⁦a⁩, וזה פירושו דחייה.</p><p>באוטומט מלא מוסיפים בור: לא מקבל, עם לולאה על כל האותיות.</p></div><div class="diag" style="width:920px;height:480px"><svg width="920" height="480" viewBox="0 0 920 480" aria-label="תרשים מצבים: בלי הרצף aa (מלא)" style="position:absolute;left:0;top:0"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1B2A41"/></marker></defs><path d="M714 280 Q610 246 506 280" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M734 262 C690 174 830 174 786 262" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M414 300 L196 300" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M506 320 Q610 354 714 320" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M124 262 C80 174 220 174 176 262" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><circle cx="760" cy="300" r="46" fill="#EEF4FB" stroke="#1B2A41" stroke-width="3"/><circle cx="760" cy="300" r="38" fill="none" stroke="#1B2A41" stroke-width="3"/><path d="M876 300 L810 300" stroke="#E07A2F" stroke-width="4" marker-end="url(#ah)"/><circle cx="460" cy="300" r="46" fill="#EEF4FB" stroke="#1B2A41" stroke-width="3"/><circle cx="460" cy="300" r="38" fill="none" stroke="#1B2A41" stroke-width="3"/><circle cx="150" cy="300" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/></svg><p class="el" dir="ltr" style="left:592px;top:210px;width:35px">a</p><p class="el" dir="ltr" style="left:742px;top:152px;width:35px">b</p><p class="el" dir="ltr" style="left:288px;top:244px;width:35px">a</p><p class="el" dir="ltr" style="left:592px;top:356px;width:35px">b</p><p class="el" dir="ltr" style="left:118px;top:152px;width:65px">a,b</p><p class="sn" dir="ltr" style="left:710px;top:278px">q0</p><p class="sn" dir="ltr" style="left:410px;top:278px">q1</p><p class="sn" dir="ltr" style="left:100px;top:278px">בור</p></div></div>
+<div class="foot"><p class="unit">יחידה 2: אוטומט סופי דטרמיניסטי</p><p class="pg"></p></div>
+<aside>שואלים: כשהשאלה לא אומרת "מלא", מה עדיף? לא מלא, פחות לצייר. כשכתוב "מלא", בלי בור מאבדים נקודות.</aside>
+</section><section id="u2-s05" lang="he" dir="rtl">
+<h2 class="t">מצב = מה צריך לזכור</h2>
+<table class="tb"><tr><th>מה השפה דורשת</th><th>מה המצבים זוכרים</th></tr><tr><td>זוגיות, שארית ב-⁦k⁩</td><td>מעגל של ⁦k⁩ מצבים</td></tr><tr><td>מסתיימת ב-..., רצף אסור</td><td>האותיות האחרונות</td></tr><tr><td>קודם ⁦a⁩ ואחר כך ⁦b⁩</td><td>השלב</td></tr><tr><td>"לפחות ⁦k⁩"</td><td>ספירה עד ⁦k⁩</td></tr><tr><td>שני תנאים יחד</td><td>מכפלה: זוג של זיכרונות</td></tr></table><p class="callout">לפני שמציירים: לכתוב משפט "מה זוכר" ליד כל מצב.</p>
+<div class="foot"><p class="unit">יחידה 2: אוטומט סופי דטרמיניסטי</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u2-s06" lang="he" dir="rtl">
+<h2 class="t">מסתיימת ב-⁦ab⁩</h2>
+<div class="drow"><div class="dside"><p>⁦q0⁩ = עוד לא התחלנו סיומת. ⁦q1⁩ = האות האחרונה ⁦a⁩. ⁦q2⁩ = שתי האחרונות ⁦ab⁩.</p><p>מ-⁦q2⁩ ב-⁦a⁩ חוזרים ל-⁦q1⁩ ולא ל-⁦q0⁩: ה-⁦a⁩ החדשה פותחת סיומת.</p></div><div class="diag" style="width:920px;height:640px"><svg width="920" height="640" viewBox="0 0 920 640" aria-label="תרשים מצבים: מסתיימת ב-ab" style="position:absolute;left:0;top:0"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1B2A41"/></marker></defs><path d="M686 409 L484 221" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M694 478 C650 566 790 566 746 478" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M424 152 C380 64 520 64 476 152" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M402 206 Q278 275 200 394" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M228 424 Q352 355 430 236" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M226 440 L674 440" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><circle cx="720" cy="440" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><path d="M836 440 L770 440" stroke="#E07A2F" stroke-width="4" marker-end="url(#ah)"/><circle cx="450" cy="190" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><circle cx="180" cy="440" r="46" fill="#EEF4FB" stroke="#1B2A41" stroke-width="3"/><circle cx="180" cy="440" r="38" fill="none" stroke="#1B2A41" stroke-width="3"/></svg><p class="el" dir="ltr" style="left:594px;top:269px;width:35px">a</p><p class="el" dir="ltr" style="left:702px;top:558px;width:35px">b</p><p class="el" dir="ltr" style="left:432px;top:42px;width:35px">a</p><p class="el" dir="ltr" style="left:248px;top:244px;width:35px">b</p><p class="el" dir="ltr" style="left:347px;top:352px;width:35px">a</p><p class="el" dir="ltr" style="left:432px;top:462px;width:35px">b</p><p class="sn" dir="ltr" style="left:670px;top:418px">q0</p><p class="sn" dir="ltr" style="left:400px;top:168px">q1</p><p class="sn" dir="ltr" style="left:130px;top:418px">q2</p></div></div>
+<div class="foot"><p class="unit">יחידה 2: אוטומט סופי דטרמיניסטי</p><p class="pg"></p></div>
+<aside>מריצים את aab ואת abab. הטעות הנפוצה: מ-q2 ב-a חוזרים ל-q0, ואז abab נדחית.</aside>
+</section><section id="u2-s07" lang="he" dir="rtl">
+<h2 class="t">שני תנאים: מכפלת מצבים</h2>
+<div class="drow"><div class="dside"><p>⁦#ₐ⁩ זוגי וגם ⁦#b⁩ אי-זוגי.</p><p>כל מצב זוכר זוג: הספרה הראשונה = זוגיות של ⁦a⁩, השנייה = של ⁦b⁩.</p><p>מקבל: ⁦q01⁩.</p></div><div class="diag" style="width:900px;height:600px"><svg width="900" height="600" viewBox="0 0 900 600" aria-label="תרשים מצבים: #a זוגי ו-#b אי-זוגי" style="position:absolute;left:0;top:0"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1B2A41"/></marker></defs><path d="M634 130 Q470 96 306 130" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M660 196 Q626 300 660 404" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M306 170 Q470 204 634 170" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M240 196 Q206 300 240 404" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M634 430 Q470 396 306 430" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M700 404 Q734 300 700 196" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M306 470 Q470 504 634 470" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M280 404 Q314 300 280 196" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><circle cx="680" cy="150" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><path d="M796 150 L730 150" stroke="#E07A2F" stroke-width="4" marker-end="url(#ah)"/><circle cx="260" cy="150" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><circle cx="680" cy="450" r="46" fill="#EEF4FB" stroke="#1B2A41" stroke-width="3"/><circle cx="680" cy="450" r="38" fill="none" stroke="#1B2A41" stroke-width="3"/><circle cx="260" cy="450" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/></svg><p class="el" dir="ltr" style="left:452px;top:60px;width:35px">a</p><p class="el" dir="ltr" style="left:590px;top:283px;width:35px">b</p><p class="el" dir="ltr" style="left:452px;top:206px;width:35px">a</p><p class="el" dir="ltr" style="left:170px;top:283px;width:35px">b</p><p class="el" dir="ltr" style="left:452px;top:360px;width:35px">a</p><p class="el" dir="ltr" style="left:736px;top:283px;width:35px">b</p><p class="el" dir="ltr" style="left:452px;top:506px;width:35px">a</p><p class="el" dir="ltr" style="left:316px;top:283px;width:35px">b</p><p class="sn" dir="ltr" style="left:630px;top:128px">q00</p><p class="sn" dir="ltr" style="left:210px;top:128px">q10</p><p class="sn" dir="ltr" style="left:630px;top:428px">q01</p><p class="sn" dir="ltr" style="left:210px;top:428px">q11</p></div></div>
+<div class="foot"><p class="unit">יחידה 2: אוטומט סופי דטרמיניסטי</p><p class="pg"></p></div>
+<aside>שואלים: כמה מצבים יהיו ל-#a שארית 0 ב-3 וגם אורך זוגי? 3×2=6.</aside>
+</section><section id="u2-s08" lang="he" dir="rtl">
+<h2 class="t">סדר עם זוגיות: ⁦aᵐbᵏcˣ⁩</h2>
+<div class="drow"><div class="dside"><p>⁦m⁩ זוגי, ⁦k≥1⁩, ⁦x⁩ אי-זוגי.</p><p>שלבים: ⁦a⁩, ואז ⁦b⁩, ואז ⁦c⁩. בכל שלב זוכרים מה שהתנאי צריך.</p><p>מ-⁦A1⁩ אין מעבר ב-⁦b⁩. המילה הקצרה ביותר: ⁦bc⁩.</p></div><div class="diag" style="width:1100px;height:530px"><svg width="1100" height="530" viewBox="0 0 1100 530" aria-label="תרשים מצבים: a^m b^k c^x, m זוגי, k&gt;=1, x אי-זוגי" style="position:absolute;left:0;top:0"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1B2A41"/></marker></defs><path d="M1000 274 Q1034 210 1000 146" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M934 320 L766 320" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M960 146 Q926 210 960 274" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M694 358 C650 446 790 446 746 358" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M674 320 L506 320" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M414 300 Q325 266 236 300" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M236 340 Q325 374 414 340" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><circle cx="980" cy="320" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><path d="M1096 320 L1030 320" stroke="#E07A2F" stroke-width="4" marker-end="url(#ah)"/><circle cx="980" cy="100" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><circle cx="720" cy="320" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><circle cx="460" cy="320" r="46" fill="#EEF4FB" stroke="#1B2A41" stroke-width="3"/><circle cx="460" cy="320" r="38" fill="none" stroke="#1B2A41" stroke-width="3"/><circle cx="190" cy="320" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/></svg><p class="el" dir="ltr" style="left:1036px;top:193px;width:35px">a</p><p class="el" dir="ltr" style="left:832px;top:264px;width:35px">b</p><p class="el" dir="ltr" style="left:890px;top:193px;width:35px">a</p><p class="el" dir="ltr" style="left:702px;top:438px;width:35px">b</p><p class="el" dir="ltr" style="left:572px;top:264px;width:35px">c</p><p class="el" dir="ltr" style="left:308px;top:230px;width:35px">c</p><p class="el" dir="ltr" style="left:308px;top:376px;width:35px">c</p><p class="sn" dir="ltr" style="left:930px;top:298px">A0</p><p class="sn" dir="ltr" style="left:930px;top:78px">A1</p><p class="sn" dir="ltr" style="left:670px;top:298px">B</p><p class="sn" dir="ltr" style="left:410px;top:298px">C1</p><p class="sn" dir="ltr" style="left:140px;top:298px">C0</p></div></div>
+<div class="foot"><p class="unit">יחידה 2: אוטומט סופי דטרמיניסטי</p><p class="pg"></p></div>
+<aside>זה הסגנון של תשפ"ה שאלה 7: a^m b^k c^x עם תנאי זוגיות. לפני הבנייה פותרים סעיף שייכות.</aside>
+</section><section id="u2-s09" lang="he" dir="rtl">
+<h2 class="t">בסגנון בגרות: קודם שייכות</h2>
+<p class="lead">⁦Σ={a,b,c}⁩: ⁦#ₐ+#c⁩ זוגי, בלי ⁦ab⁩ ובלי ⁦bc⁩.</p><table class="tb"><tr><th>מילה</th><th>בשפה?</th><th>למה</th></tr><tr><td>⁦acb⁩</td><td>כן</td><td>2 זוגי, אין רצף אסור</td></tr><tr><td>⁦abc⁩</td><td>לא</td><td>מכילה ⁦ab⁩</td></tr><tr><td>⁦cc⁩</td><td>כן</td><td>2 זוגי</td></tr><tr><td>⁦baa⁩</td><td>כן</td><td>2 זוגי</td></tr><tr><td>⁦aca⁩</td><td>לא</td><td>3 אי-זוגי</td></tr></table><p class="callout">זוכרים: זוגיות × אות אחרונה = 6 מצבים. הבנייה המלאה בדוגמה 5 במדריך.</p>
+<div class="foot"><p class="unit">יחידה 2: אוטומט סופי דטרמיניסטי</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u2-s10" lang="he" dir="rtl">
+<h2 class="t">השלמת אוטומט חלקי</h2>
+<ol class="steps"><li>ליד כל מצב נתון: מה הוא זוכר, לפי המעברים שכבר יש</li><li>לסמן מה חסר: איזה מצב, איזו אות</li><li>לכל מעבר חסר: "אם קראתי את האות הזו כאן, מה אני זוכר עכשיו?"</li><li>לבדוק על מילים מהשפה ומחוצה לה, כולל ⁦ε⁩</li></ol><p class="callout">"אין להוסיף מצבים": כל מעבר הולך למצב שכבר קיים.</p>
+<div class="foot"><p class="unit">יחידה 2: אוטומט סופי דטרמיניסטי</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u2-s11" lang="he" dir="rtl">
+<h2 class="t">בדיקה לפני שמגישים</h2>
+<ul class="pts"><li>⁦ε⁩ בשפה? אז מצב ההתחלה מקבל</li><li>המילה הקצרה ביותר מתקבלת?</li><li>מילה אחת לפני הסף נדחית?</li><li>נדרש מלא? יש מעבר מכל מצב לכל אות</li><li>אין שני מעברים באותה אות מאותו מצב</li></ul>
+<div class="foot"><p class="unit">יחידה 2: אוטומט סופי דטרמיניסטי</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u3-s01" class="dark" lang="he" dir="rtl">
+<div class="divrow"><p class="num">3</p><div class="divtxt"><p class="kicker">יחידה 3 · 8 שעות</p><p class="h1">שפות רגולריות ותכונות סגירות</p>
+<ul class="goals"><li>להכריע אם שפה רגולרית ולנמק במילים</li><li>להוכיח רגולריות בתכונות סגירות</li><li>לזהות חסם שהופך שפה לסופית</li></ul></div></div>
+<aside></aside>
+</section><section id="u3-s02" lang="he" dir="rtl">
+<h2 class="t">שפה רגולרית</h2>
+<div class="cols"><div class="card"><h3>הגדרה</h3><p>שפה רגולרית = יש אס"ד שמקבל אותה.</p></div><div class="card hl"><h3>הכלל הכי שימושי</h3><p>כל שפה סופית רגולרית.</p><p>בונים "עץ" של כל התחיליות.</p></div></div><p class="callout">בבגרות: "די בהסבר מילולי". אין צורך בלמת הניפוח.</p>
+<div class="foot"><p class="unit">יחידה 3: שפות רגולריות ותכונות סגירות</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u3-s03" lang="he" dir="rtl">
+<h2 class="t">תכונות סגירות</h2>
+<table class="tb"><tr><th>אם ⁦L₁, L₂⁩ רגולריות, גם...</th><th>למה</th></tr><tr><td>⁦L̅₁̅⁩</td><td>מחליפים מקבלים באס"ד מלא</td></tr><tr><td>⁦L₁∩L₂⁩, ⁦L₁∪L₂⁩</td><td>אוטומט מכפלה</td></tr><tr><td>⁦L₁−L₂⁩</td><td>⁦L₁∩L̅₂̅⁩</td></tr><tr><td>⁦L₁·L₂⁩, ⁦Lⁿ⁩, ⁦R(L₁)⁩</td><td>ידוע מהחומר</td></tr></table>
+<div class="foot"><p class="unit">יחידה 3: שפות רגולריות ותכונות סגירות</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u3-s04" lang="he" dir="rtl">
+<h2 class="t">למה ⁦aⁿbⁿ⁩ אינה רגולרית</h2>
+<p class="lead">נוסח לבגרות:</p><ul class="pts"><li>שלושה חלקים: מה צריך לזכור, שזה לא חסום, ושהמצבים סופיים</li></ul><p class="callout">כדי לבדוק שמספר ה-⁦b⁩ שווה למספר ה-⁦a⁩, האוטומט צריך לזכור כמה ⁦a⁩ נקראו. המספר הזה לא חסום, ולאוטומט סופי יש מספר סופי של מצבים.</p>
+<div class="foot"><p class="unit">יחידה 3: שפות רגולריות ותכונות סגירות</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u3-s05" lang="he" dir="rtl">
+<h2 class="t">רגולרית או לא?</h2>
+<table class="tb"><tr><th>שפה</th><th>רגולרית?</th><th>למה</th></tr><tr><td>⁦{aⁿbᵐ ∣ n+m זוגי }⁩</td><td>כן</td><td>רק זוגיות</td></tr><tr><td>⁦{aⁿbᵐ ∣ n≥m}⁩</td><td>לא</td><td>השוואה לא חסומה</td></tr><tr><td>⁦{w ∣ #ₐ=#b}⁩</td><td>לא</td><td>ההפרש לא חסום</td></tr><tr><td>⁦{ww ∣ w∈{a}*}⁩</td><td>כן</td><td>זו ⁦{a²ⁿ}⁩</td></tr><tr><td>⁦{wR(w)}⁩</td><td>לא</td><td>צריך לזכור חצי מילה</td></tr></table>
+<div class="foot"><p class="unit">יחידה 3: שפות רגולריות ותכונות סגירות</p><p class="pg"></p></div>
+<aside>מכסים את עמודת ה"למה" ומבקשים מהתלמידים לנחש לפני שחושפים. השורה של ww מעל אות אחת מפתיעה כמעט את כולם.</aside>
+</section><section id="u3-s06" lang="he" dir="rtl">
+<h2 class="t">מלכודת החסם</h2>
+<ul class="pts"><li>⁦{aⁿbⁿ ∣ n&lt;100}⁩: סופית, ולכן רגולרית</li><li>⁦{aⁿbᵐcᵏ ∣ n+m+k&lt;100}⁩: סופית</li><li>⁦{aⁿbᵐ ∣ n&gt;1000, m&lt;1000}⁩: אינסופית אבל רגולרית, אין השוואה</li><li>הסרה או הוספה של מספר סופי של מילים לא משנה רגולריות</li></ul><p class="callout">לפני כל הכרעה: האם יש חסם שהופך את השפה לסופית?</p>
+<div class="foot"><p class="unit">יחידה 3: שפות רגולריות ותכונות סגירות</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u3-s07" lang="he" dir="rtl">
+<h2 class="t">הוכחה בתכונות סגירות</h2>
+<p class="lead">⁦L={aⁿbᵐ ∣ n זוגי , m אי-זוגי }⁩</p><ol class="steps"><li>נגדיר ⁦L₁={a²ᵏ}⁩ ו-⁦L₂={b²ᵏ⁺¹}⁩</li><li>שתיהן רגולריות: אס"ד של שני מצבים</li><li>⁦L=L₁·L₂⁩</li><li>רגולריות סגורות לשרשור, ולכן ⁦L⁩ רגולרית</li></ol>
+<div class="foot"><p class="unit">יחידה 3: שפות רגולריות ותכונות סגירות</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u3-s08" lang="he" dir="rtl">
+<h2 class="t">טענות על שפות לא רגולריות</h2>
+<table class="tb"><tr><th>טענה</th><th>נכונה?</th><th>למה</th></tr><tr><td>חיתוך של שתי לא רגולריות לא רגולרי</td><td>לא</td><td>⁦{aⁿbⁿ}∩{aⁿb²ⁿ}={ε}⁩</td></tr><tr><td>איחוד של שתי לא רגולריות לא רגולרי</td><td>לא</td><td>⁦L∪L̅=Σ*⁩</td></tr><tr><td>⁦L⁩ לא רגולרית ⇐ ⁦L̅⁩ לא רגולרית</td><td>כן</td><td>משלים של משלים</td></tr><tr><td>⁦L⁩ לא רגולרית ⇐ ⁦R(L)⁩ לא רגולרית</td><td>כן</td><td>⁦R(R(L))=L⁩</td></tr></table>
+<div class="foot"><p class="unit">יחידה 3: שפות רגולריות ותכונות סגירות</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u3-s09" lang="he" dir="rtl">
+<h2 class="t">שאלה לכיתה</h2>
+<p class="lead">רמז: מה מקבלים מהחיתוך של המשלים שלה עם ⁦{aⁿbᵐ}⁩?</p><p class="q">האם ⁦{aⁿbᵐ ∣ n≠m}⁩ רגולרית?</p>
+<div class="foot"><p class="unit">יחידה 3: שפות רגולריות ותכונות סגירות</p><p class="pg"></p></div>
+<aside>לא רגולרית. אילו הייתה, המשלים שלה חותך a*b* היה נותן a^n b^n. זו שאלה 10 בדף העבודה.</aside>
+</section><section id="u4-s01" class="dark" lang="he" dir="rtl">
+<div class="divrow"><p class="num">4</p><div class="divtxt"><p class="kicker">יחידה 4 · 12 שעות</p><p class="h1">אוטומט מחסנית דטרמיניסטי</p>
+<ul class="goals"><li>להריץ אוטומט מחסנית ולעקוב אחרי המחסנית</li><li>לבנות: מקדם, סכום, סף, זוגיות</li><li>להשלים אוטומט חלקי עם מעברים ממוספרים</li></ul></div></div>
+<aside></aside>
+</section><section id="u4-s02" lang="he" dir="rtl">
+<h2 class="t">למה צריך מחסנית</h2>
+<ul class="pts"><li>⁦aⁿbⁿ⁩: צריך לזכור ⁦n⁩, ו-⁦n⁩ לא חסום</li><li>אס"ד זוכר רק במצבים, ויש מספר סופי שלהם</li><li>המחסנית היא זיכרון לא חסום: דוחפים על כל ⁦a⁩, שולפים על כל ⁦b⁩</li></ul>
+<div class="foot"><p class="unit">יחידה 4: אוטומט מחסנית דטרמיניסטי</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u4-s03" lang="he" dir="rtl">
+<h2 class="t">הכתיב</h2>
+<p class="lead">מעבר נקבע לפי מצב, אות קלט וראש המחסנית. בתרשים: "אות, ראש / פעולה".</p><table class="tb"><tr><th>פעולה</th><th>מה קורה</th></tr><tr><td>דחוף ⁦X⁩</td><td>מוסיפים ⁦X⁩ לראש</td></tr><tr><td>דחוף ⁦XX⁩</td><td>מוסיפים שני סימנים</td></tr><tr><td>שלוף</td><td>מוציאים את הסימן העליון</td></tr><tr><td>ללא שינוי</td><td>המחסנית נשארת</td></tr></table><p class="callout">⁦⊢⁩ = תחתית המחסנית. כשהוא בראש, המחסנית ריקה.</p>
+<div class="foot"><p class="unit">יחידה 4: אוטומט מחסנית דטרמיניסטי</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u4-s04" lang="he" dir="rtl">
+<h2 class="t">שני סוגי קבלה</h2>
+<div class="cols"><div class="card"><h3>במצב מקבל</h3><p>בסוף הקלט במצב מקבל.</p><p>צריך את הטריק של ⁦Y⁩: האות הראשונה דוחפת ⁦Y⁩, ושליפת ⁦Y⁩ מעבירה למצב המקבל.</p></div><div class="card hl"><h3>במצב ובמחסנית ריקה</h3><p>בסוף הקלט במצב מקבל, ובמחסנית רק ⁦⊢⁩.</p><p>אין צורך ב-⁦Y⁩.</p></div></div><p class="callout">בבגרות כתוב בשאלה איזה סוג. לקרוא לפני שבונים.</p>
+<div class="foot"><p class="unit">יחידה 4: אוטומט מחסנית דטרמיניסטי</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u4-s05" lang="he" dir="rtl">
+<h2 class="t">⁦aⁿbⁿ⁩, קבלה במצב</h2>
+<div class="drow"><div class="dside"><p>ה-⁦a⁩ הראשונה דוחפת ⁦Y⁩, השאר ⁦X⁩.</p><p>כל ⁦b⁩ שולף. שליפת ⁦Y⁩ = ה-⁦b⁩ האחרונה, ועוברים ל-⁦q3⁩.</p><p>מ-⁦q3⁩ אין מעברים: אות נוספת נדחית.</p></div><div class="diag" style="width:1180px;height:660px"><svg width="1180" height="660" viewBox="0 0 1180 660" aria-label="תרשים מצבים: a^n b^n, n&gt;=1 (קבלה במצב)" style="position:absolute;left:0;top:0"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1B2A41"/></marker></defs><path d="M1034 330 L806 330" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M734 292 C690 204 830 204 786 292" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M717 314 L323 166" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M718 348 L322 522" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M254 112 C210 24 350 24 306 112" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M280 196 L280 494" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><circle cx="1080" cy="330" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><path d="M1196 330 L1130 330" stroke="#E07A2F" stroke-width="4" marker-end="url(#ah)"/><circle cx="760" cy="330" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><circle cx="280" cy="150" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><circle cx="280" cy="540" r="46" fill="#EEF4FB" stroke="#1B2A41" stroke-width="3"/><circle cx="280" cy="540" r="38" fill="none" stroke="#1B2A41" stroke-width="3"/></svg><p class="el" dir="ltr" style="left:812px;top:274px;width:215px">a, ⊢ / דחוף Y</p><p class="el" dir="ltr" style="left:638px;top:182px;width:245px">a, Y|X / דחוף X</p><p class="el" dir="ltr" style="left:441px;top:186px;width:185px">b, X / שלוף</p><p class="el" dir="ltr" style="left:412px;top:382px;width:185px">b, Y / שלוף</p><p class="el" dir="ltr" style="left:188px;top:2px;width:185px">b, X / שלוף</p><p class="el" dir="ltr" style="left:58px;top:328px;width:185px">b, Y / שלוף</p><p class="sn" dir="ltr" style="left:1030px;top:308px">q0</p><p class="sn" dir="ltr" style="left:710px;top:308px">q1</p><p class="sn" dir="ltr" style="left:230px;top:128px">q2</p><p class="sn" dir="ltr" style="left:230px;top:518px">q3</p></div></div>
+<div class="foot"><p class="unit">יחידה 4: אוטומט מחסנית דטרמיניסטי</p><p class="pg"></p></div>
+<aside>מריצים על aabb ועל aab לפי הטבלה בשקופית הבאה.</aside>
+</section><section id="u4-s06" lang="he" dir="rtl">
+<h2 class="t">הרצה על ⁦aabb⁩</h2>
+<table class="tb"><tr><th>נקרא עד כה</th><th>מצב</th><th>מחסנית (ראש מימין)</th></tr><tr><td>⁦ε⁩</td><td>⁦q0⁩</td><td>⊢</td></tr><tr><td>⁦a⁩</td><td>⁦q1⁩</td><td>⊢Y</td></tr><tr><td>⁦aa⁩</td><td>⁦q1⁩</td><td>⊢YX</td></tr><tr><td>⁦aab⁩</td><td>⁦q2⁩</td><td>⊢Y</td></tr><tr><td>⁦aabb⁩</td><td>⁦q3⁩</td><td>⊢</td></tr></table><p class="callout">מסיימים ב-⁦q3⁩, מצב מקבל. על ⁦aab⁩ נעצרים ב-⁦q2⁩, לא מקבל.</p>
+<div class="foot"><p class="unit">יחידה 4: אוטומט מחסנית דטרמיניסטי</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u4-s07" lang="he" dir="rtl">
+<h2 class="t">טכניקות</h2>
+<table class="tb"><tr><th>השפה</th><th>מה עושים</th></tr><tr><td>⁦aⁿb²ⁿ⁩ (מקדם)</td><td>דוחפים 2 סימנים לכל ⁦a⁩</td></tr><tr><td>⁦aⁱbʲcᵏ⁩, ⁦i=j+k⁩</td><td>שולפים על ⁦b⁩, ממשיכים לשלוף על ⁦c⁩</td></tr><tr><td>⁦aⁿbⁿ⁩, ⁦n≥3⁩ (סף)</td><td>שלוש ה-⁦a⁩ הראשונות במצבים שונים</td></tr><tr><td>תנאי לפי זוגיות של ⁦n⁩</td><td>שני מצבים מתחלפים, בלי מחסנית</td></tr><tr><td>⁦wcR(w)⁩</td><td>סימן שונה לכל אות, ⁦c⁩ מחליף לשליפה</td></tr></table>
+<div class="foot"><p class="unit">יחידה 4: אוטומט מחסנית דטרמיניסטי</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u4-s08" lang="he" dir="rtl">
+<h2 class="t">מקדם: ⁦aⁿb²ⁿ⁩</h2>
+<div class="drow"><div class="dside"><p>ה-⁦a⁩ הראשונה דוחפת ⁦YX⁩: שני סימנים, ⁦Y⁩ בתחתית.</p><p>כל ⁦a⁩ נוספת דוחפת ⁦XX⁩.</p><p>כל ⁦b⁩ שולף אחד. שליפת ⁦Y⁩ ⇐ ⁦q3⁩.</p></div><div class="diag" style="width:1180px;height:470px"><svg width="1180" height="470" viewBox="0 0 1180 470" aria-label="תרשים מצבים: a^n b^2n, n&gt;=1" style="position:absolute;left:0;top:0"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1B2A41"/></marker></defs><path d="M1034 310 L796 310" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M724 272 C680 184 820 184 776 272" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M704 310 L466 310" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M394 272 C350 184 490 184 446 272" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M374 310 L136 310" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><circle cx="1080" cy="310" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><path d="M1196 310 L1130 310" stroke="#E07A2F" stroke-width="4" marker-end="url(#ah)"/><circle cx="750" cy="310" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><circle cx="420" cy="310" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><circle cx="90" cy="310" r="46" fill="#EEF4FB" stroke="#1B2A41" stroke-width="3"/><circle cx="90" cy="310" r="38" fill="none" stroke="#1B2A41" stroke-width="3"/></svg><p class="el" dir="ltr" style="left:800px;top:254px;width:230px">a, ⊢ / דחוף YX</p><p class="el" dir="ltr" style="left:635px;top:162px;width:230px">a, X / דחוף XX</p><p class="el" dir="ltr" style="left:492px;top:254px;width:185px">b, X / שלוף</p><p class="el" dir="ltr" style="left:328px;top:162px;width:185px">b, X / שלוף</p><p class="el" dir="ltr" style="left:162px;top:254px;width:185px">b, Y / שלוף</p><p class="sn" dir="ltr" style="left:1030px;top:288px">q0</p><p class="sn" dir="ltr" style="left:700px;top:288px">q1</p><p class="sn" dir="ltr" style="left:370px;top:288px">q2</p><p class="sn" dir="ltr" style="left:40px;top:288px">q3</p></div></div>
+<div class="foot"><p class="unit">יחידה 4: אוטומט מחסנית דטרמיניסטי</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u4-s09" lang="he" dir="rtl">
+<h2 class="t">בסגנון בגרות: ⁦(ab)ᵏcᵐd²ᵏ⁺ᵐ⁩</h2>
+<ul class="pts"><li>שייכות: ⁦abdd⁩ כן, ⁦abcddd⁩ כן, ⁦ababdd⁩ לא, ⁦cd⁩ לא</li><li>המילה הקצרה ביותר: ⁦abdd⁩</li><li>כל ⁦a⁩ דוחפת 2, ⁦b⁩ רק בודקת סדר, כל ⁦c⁩ דוחפת 1, כל ⁦d⁩ שולפת 1</li></ul><p class="callout">טבלת המעברים המלאה בדוגמה 7 במדריך של היחידה.</p>
+<div class="foot"><p class="unit">יחידה 4: אוטומט מחסנית דטרמיניסטי</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u4-s10" lang="he" dir="rtl">
+<h2 class="t">השלמת אוטומט עם מעברים ממוספרים</h2>
+<ol class="steps"><li>מילה קצרה ביותר לכל מקרה (למשל ⁦n⁩ זוגי ואי-זוגי)</li><li>ליד כל מצב: איזה חלק נקרא בו, ומה במחסנית</li><li>כל מעבר חסר: מה המחסנית צריכה לזכור עכשיו?</li><li>להריץ את המילים הקצרות עם טבלת מחסנית</li></ol>
+<div class="foot"><p class="unit">יחידה 4: אוטומט מחסנית דטרמיניסטי</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u4-s11" lang="he" dir="rtl">
+<h2 class="t">טעויות נפוצות</h2>
+<ul class="pts"><li>לשכוח את ⁦⊢⁩ במעבר הראשון</li><li>שליפה בלי מעבר לכל סימן אפשרי בראש</li><li>קבלה במצב בלי ⁦Y⁩: מתקבלות מילים עם מעט מדי ⁦b⁩</li><li>שני מעברים לאותה שלישייה: לא דטרמיניסטי</li></ul>
+<div class="foot"><p class="unit">יחידה 4: אוטומט מחסנית דטרמיניסטי</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u5-s01" class="dark" lang="he" dir="rtl">
+<div class="divrow"><p class="num">5</p><div class="divtxt"><p class="kicker">יחידה 5 · 10 שעות</p><p class="h1">מכונת טיורינג</p>
+<ul class="goals"><li>מעקב בטבלה: מצב, סרט, ראש</li><li>"מה המכונה עושה" כתוצאה</li><li>בנייה: חישוב אונרי וזיהוי שפה</li></ul></div></div>
+<aside></aside>
+</section><section id="u5-s02" lang="he" dir="rtl">
+<h2 class="t">המכונה</h2>
+<ul class="pts"><li>סרט: ⁦⊢⁩, הקלט, ואחריו תאים ריקים ⁦Δ⁩</li><li>הראש מתחיל על האות הראשונה, במצב ההתחלה</li><li>מעבר: קורא / כותב, כיוון (⁦R⁩ או ⁦L⁩)</li><li>עוצרת כשאין מעבר; מזהה שפה = מקבלת אם עצרה במצב המקבל</li></ul><div class="tape"><p class="cell">⊢</p><p class="cell head">a</p><p class="cell">b</p><p class="cell">Δ</p><p class="cell">Δ</p></div>
+<div class="foot"><p class="unit">יחידה 5: מכונת טיורינג</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u5-s03" lang="he" dir="rtl">
+<h2 class="t">דוגמה: החלפת ⁦a⁩ ו-⁦b⁩</h2>
+<div class="drow"><div class="dside"><p>⁦q0⁩ רץ ימינה ומחליף כל אות.</p><p>ב-⁦Δ⁩ חוזר שמאלה (⁦q1⁩) עד ⁦⊢⁩, ועוצר ב-⁦qf⁩.</p><p>בתרשים "=" פירושו: כותבים את אותו תו.</p></div><div class="diag" style="width:980px;height:480px"><svg width="980" height="480" viewBox="0 0 980 480" aria-label="תרשים מצבים: החלפת a ו-b" style="position:absolute;left:0;top:0"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1B2A41"/></marker></defs><path d="M794 262 C750 174 890 174 846 262" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M774 300 L546 300" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M474 262 C430 174 570 174 526 262" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M454 300 L216 300" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><circle cx="820" cy="300" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><path d="M936 300 L870 300" stroke="#E07A2F" stroke-width="4" marker-end="url(#ah)"/><circle cx="500" cy="300" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><circle cx="170" cy="300" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/></svg><p class="el" dir="ltr" style="left:750px;top:118px;width:140px">a / b, R<br>b / a, R</p><p class="el" dir="ltr" style="left:590px;top:244px;width:140px">Δ / Δ, L</p><p class="el" dir="ltr" style="left:415px;top:152px;width:170px">a|b / =, L</p><p class="el" dir="ltr" style="left:265px;top:244px;width:140px">⊢ / ⊢, R</p><p class="sn" dir="ltr" style="left:770px;top:278px">q0</p><p class="sn" dir="ltr" style="left:450px;top:278px">q1</p><p class="sn" dir="ltr" style="left:120px;top:278px">qf</p></div></div>
+<div class="foot"><p class="unit">יחידה 5: מכונת טיורינג</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u5-s04" lang="he" dir="rtl">
+<h2 class="t">מעקב על ⁦ab⁩</h2>
+<table class="tb"><tr><th>שלב</th><th>מצב</th><th>סרט (הראש בסוגריים)</th></tr><tr><td>0</td><td>⁦q0⁩</td><td>⊢ [a] b</td></tr><tr><td>1</td><td>⁦q0⁩</td><td>⊢ b [b]</td></tr><tr><td>2</td><td>⁦q0⁩</td><td>⊢ b a [Δ]</td></tr><tr><td>3</td><td>⁦q1⁩</td><td>⊢ b [a] Δ</td></tr><tr><td>4</td><td>⁦q1⁩</td><td>⊢ [b] a Δ</td></tr><tr><td>5</td><td>⁦q1⁩</td><td>[⊢] b a Δ</td></tr><tr><td>6</td><td>⁦qf⁩</td><td>⊢ [b] a Δ</td></tr></table>
+<div class="foot"><p class="unit">יחידה 5: מכונת טיורינג</p><p class="pg"></p></div>
+<aside>ממלאים את הטבלה יחד, שורה שורה. ההרגל: לעדכן גם את התו שנכתב וגם את מיקום הראש.</aside>
+</section><section id="u5-s05" lang="he" dir="rtl">
+<h2 class="t">חיבור אונרי</h2>
+<div class="drow"><div class="dside"><p>⁦n⁩ = ⁦n⁩ אחדות. הקלט ⁦1ⁿ¹#1ⁿ²⁩.</p><p>מחליפים את ⁦#⁩ ב-⁦1⁩, הולכים לסוף ומוחקים ⁦1⁩ אחד.</p><p>מקרי קצה: ⁦#1⁩ ⇐ ⁦1⁩, ו-⁦#⁩ ⇐ סרט ריק.</p></div><div class="diag" style="width:1150px;height:440px"><svg width="1150" height="440" viewBox="0 0 1150 440" aria-label="תרשים מצבים: חיבור אונרי" style="position:absolute;left:0;top:0"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1B2A41"/></marker></defs><path d="M1044 252 C1000 164 1140 164 1096 252" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M1024 290 L886 290" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M814 252 C770 164 910 164 866 252" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M794 290 L656 290" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M564 290 L426 290" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M354 252 C310 164 450 164 406 252" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M334 290 L136 290" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><circle cx="1070" cy="290" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><path d="M1186 290 L1120 290" stroke="#E07A2F" stroke-width="4" marker-end="url(#ah)"/><circle cx="840" cy="290" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><circle cx="610" cy="290" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><circle cx="380" cy="290" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><circle cx="90" cy="290" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/></svg><p class="el" dir="ltr" style="left:1000px;top:142px;width:140px">1 / 1, R</p><p class="el" dir="ltr" style="left:885px;top:201px;width:140px"># / 1, R</p><p class="el" dir="ltr" style="left:770px;top:142px;width:140px">1 / 1, R</p><p class="el" dir="ltr" style="left:655px;top:201px;width:140px">Δ / Δ, L</p><p class="el" dir="ltr" style="left:425px;top:201px;width:140px">1 / Δ, L</p><p class="el" dir="ltr" style="left:310px;top:142px;width:140px">1 / 1, L</p><p class="el" dir="ltr" style="left:165px;top:201px;width:140px">⊢ / ⊢, R</p><p class="sn" dir="ltr" style="left:1020px;top:268px">q0</p><p class="sn" dir="ltr" style="left:790px;top:268px">q1</p><p class="sn" dir="ltr" style="left:560px;top:268px">q2</p><p class="sn" dir="ltr" style="left:330px;top:268px">q3</p><p class="sn" dir="ltr" style="left:40px;top:268px">qf</p></div></div>
+<div class="foot"><p class="unit">יחידה 5: מכונת טיורינג</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u5-s06" lang="he" dir="rtl">
+<h2 class="t">"מה המכונה עושה": שיטה</h2>
+<ol class="steps"><li>להריץ על 3–4 קלטים קצרים, כולל קלט ריק</li><li>טבלה: קלט מול פלט, ולחפש חוק</li><li>לתת לכל מצב שם במילים</li><li>לנסח את התוצאה, לא את התנועות</li></ol><p class="callout">"המכונה ממיינת את המילה" ולא "המכונה זזה ימינה וכותבת".</p>
+<div class="foot"><p class="unit">יחידה 5: מכונת טיורינג</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u5-s07" lang="he" dir="rtl">
+<h2 class="t">זיהוי ⁦aⁿbⁿ⁩</h2>
+<div class="drow"><div class="dside"><p>⁦q0⁩: מסמן ⁦a⁩ ב-⁦X⁩. ⁦q1⁩: רץ ל-⁦b⁩ ומסמן ⁦Y⁩.</p><p>⁦q2⁩: חוזר עד ⁦X⁩. ⁦q3⁩: כל ה-⁦a⁩ סומנו, בודק שנשארו רק ⁦Y⁩.</p><p>מקבל ב-⁦qa⁩.</p></div><div class="diag" style="width:1180px;height:720px"><svg width="1180" height="720" viewBox="0 0 1180 720" aria-label="תרשים מצבים: מזהה a^n b^n" style="position:absolute;left:0;top:0"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1B2A41"/></marker></defs><path d="M1021 320 L799 175" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M1016 358 L374 547" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M734 112 C690 24 830 24 786 112" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M760 196 L760 504" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M734 588 C690 676 830 676 786 588" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M798 524 L1022 371" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M304 598 C260 686 400 686 356 598" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><path d="M300 526 L130 334" fill="none" stroke="#1B2A41" stroke-width="3" marker-end="url(#ah)"/><circle cx="1060" cy="345" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><path d="M1176 345 L1110 345" stroke="#E07A2F" stroke-width="4" marker-end="url(#ah)"/><circle cx="760" cy="150" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><circle cx="760" cy="550" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><circle cx="330" cy="560" r="46" fill="#FFFFFF" stroke="#1B2A41" stroke-width="3"/><circle cx="100" cy="300" r="46" fill="#EEF4FB" stroke="#1B2A41" stroke-width="3"/><circle cx="100" cy="300" r="38" fill="none" stroke="#1B2A41" stroke-width="3"/></svg><p class="el" dir="ltr" style="left:861px;top:198px;width:140px">a / X, R</p><p class="el" dir="ltr" style="left:614px;top:398px;width:140px">Y / Y, R</p><p class="el" dir="ltr" style="left:675px;top:2px;width:170px">a|Y / =, R</p><p class="el" dir="ltr" style="left:651px;top:333px;width:140px">b / Y, L</p><p class="el" dir="ltr" style="left:675px;top:668px;width:170px">a|Y / =, L</p><p class="el" dir="ltr" style="left:862px;top:463px;width:140px">X / X, R</p><p class="el" dir="ltr" style="left:260px;top:678px;width:140px">Y / Y, R</p><p class="el" dir="ltr" style="left:174px;top:387px;width:140px">Δ / Δ, L</p><p class="sn" dir="ltr" style="left:1010px;top:323px">q0</p><p class="sn" dir="ltr" style="left:710px;top:128px">q1</p><p class="sn" dir="ltr" style="left:710px;top:528px">q2</p><p class="sn" dir="ltr" style="left:280px;top:538px">q3</p><p class="sn" dir="ltr" style="left:50px;top:278px">qa</p></div></div>
+<div class="foot"><p class="unit">יחידה 5: מכונת טיורינג</p><p class="pg"></p></div>
+<aside>מעקב מלא על aabb בדוגמה 4 במדריך. על aab המכונה נתקעת ב-q1 על Δ.</aside>
+</section><section id="u5-s08" lang="he" dir="rtl">
+<h2 class="t">השלד של רוב המכונות</h2>
+<ol class="steps"><li>לסמן משהו בצד אחד (⁦X⁩)</li><li>לרוץ לצד השני</li><li>לסמן או למחוק שם (⁦Y⁩ או ⁦Δ⁩)</li><li>לחזור, וחוזר חלילה</li><li>בסוף: לבדוק או לנקות סימני עזר</li></ol><p class="callout">חצי, הכפלה, השוואה, ⁦aⁿbⁿcⁿ⁩: כולן בנויות כך.</p>
+<div class="foot"><p class="unit">יחידה 5: מכונת טיורינג</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u5-s09" lang="he" dir="rtl">
+<h2 class="t">חצי: ⁦1ⁿ⁩ ⇐ ⁦1^(⌊n/2⌋)⁩</h2>
+<ul class="pts"><li>בכל סיבוב: מסמנים את ה-⁦1⁩ השמאלי ב-⁦X⁩, ומוחקים את ה-⁦1⁩ הימני</li><li>כל זוג משאיר ⁦X⁩ אחד</li><li>אם ה-⁦1⁩ שסומן היה האחרון (אי-זוגי), מוחקים גם אותו</li><li>בסוף הופכים כל ⁦X⁩ ל-⁦1⁩</li></ul>
+<div class="foot"><p class="unit">יחידה 5: מכונת טיורינג</p><p class="pg"></p></div>
+<aside>הטבלה המלאה ומעקב על 111 בדוגמה 5 במדריך. בבגרות תשפ"ה נשאלה מכונה דומה: חצי לזוגי, פחות 1 לאי-זוגי.</aside>
+</section><section id="u5-s10" lang="he" dir="rtl">
+<h2 class="t">טעויות נפוצות</h2>
+<ul class="pts"><li>אין מעבר על סימן עזר שהראש עובר מעליו</li><li>לא מטפלים ב-⁦Δ⁩ או בקלט ריק</li><li>במעקב לא מעדכנים את מיקום הראש</li><li>"מה עושה" שמתאר תנועות</li></ul>
+<div class="foot"><p class="unit">יחידה 5: מכונת טיורינג</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u6-s01" class="dark" lang="he" dir="rtl">
+<div class="divrow"><p class="num">6</p><div class="divtxt"><p class="kicker">יחידה 6 · 4 שעות</p><p class="h1">הכנה לבגרות</p>
+<ul class="goals"><li>להכיר את מבנה המסלול בבחינה</li><li>לכתוב תשובה מלאה</li><li>לנהל את הזמן</li></ul></div></div>
+<aside></aside>
+</section><section id="u6-s02" lang="he" dir="rtl">
+<h2 class="t">המסלול בבחינה</h2>
+<ul class="pts"><li>שלושה מסלולים בפרק השני; עונים על 2 שאלות ממסלול אחד</li><li>מודלים חישוביים: שאלות 7–9 (בתשפ"ד 9–11), 25 נקודות כל אחת</li><li>רוב השאלות: סעיף על שפות ורגולריות + סעיף בנייה או השלמה</li></ul><p class="callout">במועד החלופי של תשפ"ו המבנה שונה: לוודא מול הפיקוח.</p>
+<div class="foot"><p class="unit">יחידה 6: הכנה לבגרות</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u6-s03" lang="he" dir="rtl">
+<h2 class="t">מה נשאל</h2>
+<table class="tb"><tr><th>נושא</th><th>תשפ"ד</th><th>תשפ"ה</th><th>תשפ"ו</th></tr><tr><td>אס"ד</td><td>בנייה</td><td>השלמה</td><td>בנייה, השלמה</td></tr><tr><td>רגולריות</td><td>טענות</td><td>חיתוך עם סופית</td><td>חסם 1000, סגירות</td></tr><tr><td>מחסנית</td><td>מקדם</td><td>הפרש וסף</td><td>השלמה, 21 מעברים</td></tr><tr><td>טיורינג</td><td>מעקב</td><td>בנייה: חצי</td><td>מעקב, השלמה</td></tr></table><p class="callout">המגמה: יותר השלמה, ורגולריות עם נימוק מילולי כמעט בכל מבחן.</p>
+<div class="foot"><p class="unit">יחידה 6: הכנה לבגרות</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u6-s04" lang="he" dir="rtl">
+<h2 class="t">איך כותבים תשובה מלאה</h2>
+<table class="tb"><tr><th>סעיף</th><th>מה לכתוב</th></tr><tr><td>שייכות</td><td>כן או לא + הערכים (⁦n=2, m=1⁩...)</td></tr><tr><td>מילה קצרה ביותר</td><td>המילה + למה ערך קטן יותר נפסל</td></tr><tr><td>רגולרית?</td><td>הכרעה + מה זוכרים ולמה זה חסום או לא</td></tr><tr><td>דוגמה נגדית</td><td>שפות מפורשות + שני הצדדים</td></tr><tr><td>אוטומט</td><td>התחלה, מקבלים, "מה זוכר" ליד כל מצב</td></tr></table>
+<div class="foot"><p class="unit">יחידה 6: הכנה לבגרות</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u6-s05" lang="he" dir="rtl">
+<h2 class="t">ניהול זמן</h2>
+<ol class="steps"><li>לקרוא את שלוש השאלות ולבחור שתיים</li><li>להתחיל בשייכות ובמילה הקצרה ביותר</li><li>אוטומט: קודם "מה זוכר", אחר כך מעברים</li><li>להשאיר דקות לבדיקה על המילים מהסעיף הראשון</li></ol>
+<div class="foot"><p class="unit">יחידה 6: הכנה לבגרות</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u6-s06" lang="he" dir="rtl">
+<h2 class="t">איפה מפסידים נקודות</h2>
+<ul class="pts"><li>"לא רגולרית" בלי לומר מה צריך לזכור</li><li>אין סימון התחלה או מקבלים</li><li>מלא בלי בור</li><li>מחסנית בלי טיפול בתחתית</li><li>"מה עושה" שמתאר תנועות</li><li>דוגמה נגדית בלי שפות מפורשות</li></ul>
+<div class="foot"><p class="unit">יחידה 6: הכנה לבגרות</p><p class="pg"></p></div>
+<aside></aside>
+</section><section id="u6-s07" lang="he" dir="rtl">
+<h2 class="t">אחרי היחידה</h2>
+<ul class="pts"><li>מבחן בגרות לדוגמה א בתנאי בחינה, ומשוב לפי המחוון</li><li>מבחן לדוגמה ב לפני הבחינה</li><li>דף הסימונים והשיטות: דף אחד לחזרה</li></ul><p class="callout">בהצלחה!</p>
+<div class="foot"><p class="unit">יחידה 6: הכנה לבגרות</p><p class="pg"></p></div>
+<aside></aside>
+</section></div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

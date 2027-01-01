@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מצגת יחידה 6: תכנות רשת: sockets, פרוטוקול ו-threads</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #16212E; }
+section { padding: 128px 128px 160px; box-sizing: border-box; display: flex; flex-direction: column; line-height: 1.5; }
+section.content { background: #FBFBF8; }
+section.dark { background: #16212E; justify-content: center; gap: 32px; }
+h1, h2, h3 { font-family: 'Rubik', Arial, sans-serif; margin: 0; }
+.dt { color: #FBFBF8; font-weight: 700; line-height: 1.2; }
+h1.dt { font-size: 96px; }
+h2.dt { font-size: 80px; }
+.dsub { color: #A9C7C2; font-size: 40px; margin: 0; }
+.bigbadge { width: 160px; height: 160px; border-radius: 80px; background: #22B5A3; display: flex; align-items: center; justify-content: center; }
+.bbn { font-family: 'Rubik', Arial, sans-serif; font-size: 80px; font-weight: 700; color: #16212E; margin: 0; line-height: 1; }
+.th { display: flex; flex-direction: row; align-items: center; gap: 32px; margin-bottom: 40px; }
+.th h2 { font-size: 60px; font-weight: 700; color: #16212E; line-height: 1.2; flex: 1; }
+.badge { width: 88px; height: 88px; border-radius: 44px; background: #148F81; display: flex; align-items: center; justify-content: center; flex: none; }
+.bn { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 700; color: #FBFBF8; margin: 0; line-height: 1; }
+.foot { position: absolute; right: 128px; bottom: 64px; width: 900px; text-align: right; font-size: 24px; color: #5B6876; margin: 0; }
+.pn { position: absolute; left: 128px; bottom: 64px; width: 120px; text-align: left; font-size: 24px; color: #5B6876; margin: 0; }
+.ic { color: #A3324F; }
+.row { display: flex; flex-direction: row; gap: 48px; align-items: flex-start; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+ul { margin: 0; padding-inline-start: 1.2em; }
+li { margin-bottom: 14px; }
+li ul { margin-top: 10px; }
+li ul li { font-size: 0.85em; margin-bottom: 8px; }
+.plain { font-size: 40px; margin: 0; }
+.plain.sm { font-size: 30px; }
+.key { width: 600px; flex: none; background: #E7F6F3; border-radius: 24px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; }
+.kh { font-size: 30px; font-weight: 700; color: #137A6E; margin: 0; }
+.kt { font-size: 36px; margin: 0; color: #16212E; }
+.keyline { font-size: 28px; color: #4A5568; margin: 24px 0 0; }
+.q { background: #FDF1E3; border-radius: 24px; padding: 48px; box-sizing: border-box; display: flex; flex-direction: row; gap: 40px; align-items: flex-start; }
+.qm { font-family: 'Rubik', Arial, sans-serif; font-size: 120px; font-weight: 800; color: #B5671A; margin: 0; line-height: 1; width: 100px; flex: none; text-align: center; }
+.qi { font-size: 40px; margin: 0 0 12px; }
+.cbox { flex: none; background: #1E293B; border-radius: 20px; padding: 24px 28px; box-sizing: border-box; }
+.code { font-family: 'JetBrains Mono', 'Courier New', monospace; color: #E2E8F0; margin: 0; line-height: 1.25; text-align: left; }
+.cards { display: grid; gap: 32px; }
+.card { border-radius: 24px; padding: 36px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; }
+.card.m { background: #E7F6F3; }
+.card.a { background: #FDF1E3; }
+.card h3 { font-size: 40px; font-weight: 700; line-height: 1.25; }
+.card.m h3 { color: #137A6E; }
+.card.a h3 { color: #9A5512; }
+.cmps { display: flex; flex-direction: row; gap: 64px; }
+.cmp { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.ch { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 700; text-align: center; border-radius: 16px; padding: 12px 24px; margin: 0; }
+.ch.m { background: #148F81; color: #FBFBF8; }
+.ch.a { background: #F29E38; color: #16212E; }
+.steps { display: flex; flex-direction: row; align-items: stretch; gap: 16px; }
+.step { flex: 1; background: #E7F6F3; border-radius: 20px; padding: 28px 24px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.sn { width: 80px; height: 80px; border-radius: 40px; background: #148F81; display: flex; align-items: center; justify-content: center; flex: none; }
+.snt { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 700; color: #FBFBF8; margin: 0; line-height: 1; }
+.stx { font-size: 30px; margin: 0; text-align: right; align-self: stretch; }
+.sarr { width: 40px; height: 22px; background: #8A99A8; align-self: center; flex: none; }
+.skey { font-size: 30px; color: #4A5568; margin: 40px 0 0; }
+.tb { width: 100%; color: #16212E; }
+.tb th { background: #16212E; color: #FBFBF8; font-weight: 700; text-align: right; }
+.tb td { text-align: right; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/cyber-os/index.html">הגנת סייבר ומערכות הפעלה</a></nav>
+<h1>מצגת יחידה 6: תכנות רשת: sockets, פרוטוקול ו-threads</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s01" dir="rtl" lang="he" class="dark cover"><div class="bigbadge"><p class="bbn">6</p></div><h1 class="dt">תכנות רשת: sockets, פרוטוקול ו-threads</h1><p class="dsub">יחידה 6 · 40 שעות · בסוף היחידה: צ'אט עובד</p></section><section id="s02" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>מה זה socket?</h2></div><div class="row"><div class="col" style="font-size:44px"><ul><li>נקודת קצה לתקשורת: IP, פורט ופרוטוקול</li><li>הדלת של התוכנה שלנו לשכבת התעבורה</li><li><span class="ic">SOCK_STREAM</span> = TCP, <span class="ic">SOCK_DGRAM</span> = UDP</li><li>מערכת ההפעלה מטפלת בכל מה שמתחת</li></ul></div><div class="key"><p class="kh">נקודת מפתח</p><p class="kt">בבחינה: "איך קבעת שזה TCP?" עונים: <span class="ic">SOCK_STREAM</span>.</p></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">2</p></section><section id="s03" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>מי עושה מה</h2></div><div class="cmps"><div class="cmp"><p class="ch m">שרת</p><div style="font-size:36px"><ul><li><span class="ic">socket()</span> יוצר</li><li><span class="ic">bind((ip, port))</span> תופס פורט</li><li><span class="ic">listen()</span> מוכן לקבל</li><li><span class="ic">accept()</span> מחכה ומחזיר socket ללקוח</li></ul></div></div><div class="cmp"><p class="ch a">לקוח</p><div style="font-size:36px"><ul><li><span class="ic">socket()</span> יוצר</li><li><span class="ic">connect((ip, port))</span> מתחבר</li><li>מערכת ההפעלה בוחרת לו פורט זמני</li><li><span class="ic">create_connection</span> עושה את שניהם</li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">3</p></section><section id="s04" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>שרת echo</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li><span class="ic">accept</span> חוסם עד שמגיע לקוח</li><li><span class="ic">recv</span> מחזיר <span class="ic">b""</span> כשהלקוח סגר</li><li><span class="ic">sendall</span> ולא <span class="ic">send</span></li></ul></div></div><div class="cbox" style="width:1248px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">import socket
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as srv:
+    srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    srv.bind(("127.0.0.1", 5000))
+    srv.listen()
+    while True:
+        conn, addr = srv.accept()
+        with conn:
+            while data := conn.recv(1024):
+                conn.sendall(data)</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">4</p></section><section id="s05" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>לקוח echo</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li><span class="ic">encode</span> לפני שליחה, <span class="ic">decode</span> אחרי</li><li><span class="ic">with</span> סוגר את החיבור</li></ul></div></div><div class="cbox" style="width:1248px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">import socket
+with socket.create_connection(("127.0.0.1", 5000)) as s:
+    s.sendall("שלום".encode("utf-8"))
+    print(s.recv(1024).decode("utf-8"))</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">5</p></section><section id="s06" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>UDP: בלי חיבור</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li>אין <span class="ic">listen</span>/<span class="ic">accept</span>/<span class="ic">connect</span></li><li><span class="ic">recvfrom</span> מחזיר גם את השולח</li><li>כל <span class="ic">sendto</span> הוא הודעה שלמה</li><li>צריך <span class="ic">timeout</span>: תשובה לא מובטחת</li></ul></div></div><div class="cbox" style="width:1248px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">srv = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+srv.bind(("127.0.0.1", 6000))
+data, addr = srv.recvfrom(2048)
+srv.sendto(data.upper(), addr)
+
+c = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+c.settimeout(2)
+c.sendto(b"hello", ("127.0.0.1", 6000))
+print(c.recvfrom(2048))</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">6</p></section><section id="s07" dir="rtl" lang="he" class="dark sec"><div class="bigbadge"><p class="bbn">6</p></div><h2 class="dt">TCP הוא זרם בתים</h2><p class="dsub">הטעות הכי נפוצה בפרויקטים</p></section><section id="s08" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>הבעיה</h2></div><div class="row"><div class="col" style="font-size:44px"><ul><li>הלקוח שלח "שלום" ואז "מה נשמע"</li><li>השרת קרא <span class="ic">recv(1024)</span> וקיבל "שלוםמה נשמע"</li><li>או רק "של", והשאר בקריאה הבאה</li><li>על localhost זה כמעט לא קורה, ברשת אמיתית כן</li></ul></div><div class="key"><p class="kh">נקודת מפתח</p><p class="kt">TCP שומר על הבתים ועל הסדר, לא על הגבולות בין הודעות.</p></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">8</p></section><section id="s09" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>שתי דרכים למסגר הודעה</h2></div><div class="cards" style="grid-template-columns:repeat(2,1fr)"><div class="card m"><h3>אורך בהתחלה</h3><div style="font-size:34px"><ul><li>4 בתים עם האורך, ואז ההודעה</li><li>קוראים בדיוק כמה שצריך</li><li>עובד גם עם נתונים בינאריים</li></ul></div></div><div class="card a"><h3>תו מפריד</h3><div style="font-size:34px"><ul><li>למשל <span class="ic">\n</span> בסוף כל הודעה</li><li>פשוט לטקסט</li><li>צריך לוודא שהתו לא מופיע בתוכן</li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">9</p></section><section id="s10" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>proto.py: מסגור באורך ו-JSON</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li><span class="ic">struct</span> הופך מספר ל-4 בתים</li><li><span class="ic">recv_exact</span> קורא עד שיש מספיק</li><li>מגבלת גודל: הגנה מפני DoS</li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:24px">HEADER = struct.Struct("!I")
+MAX_MSG = 1_000_000
+
+def recv_exact(sock, n):
+    buf = b""
+    while len(buf) &lt; n:
+        chunk = sock.recv(n - len(buf))
+        if not chunk:
+            raise ConnectionError("closed")
+        buf += chunk
+    return buf
+
+def send_msg(sock, obj):
+    data = json.dumps(obj).encode()
+    sock.sendall(HEADER.pack(len(data)) + data)
+
+def recv_msg(sock):
+    (n,) = HEADER.unpack(recv_exact(sock, 4))
+    if n &gt; MAX_MSG:
+        raise ValueError("too big")
+    return json.loads(recv_exact(sock, n))</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">10</p></section><section id="s11" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>מסמך פרוטוקול: איך נראה</h2></div><table class="tb" style="font-size:28px"><tr><th style="width:8%">הודעה</th><th style="width:14%">כיוון</th><th style="width:16%">שדות</th><th style="width:62%">דוגמה</th></tr><tr><td>LOGIN</td><td>לקוח לשרת</td><td>name</td><td>{"cmd":"LOGIN","name":"dana"}</td></tr><tr><td>OK</td><td>שרת ללקוח</td><td>users</td><td>{"cmd":"OK","users":["dana"]}</td></tr><tr><td>SAY</td><td>לקוח לשרת</td><td>text</td><td>{"cmd":"SAY","text":"היי"}</td></tr><tr><td>MSG</td><td>שרת ללקוח</td><td>from, text</td><td>{"cmd":"MSG","from":"dana","text":"היי"}</td></tr><tr><td>ERR</td><td>שרת ללקוח</td><td>reason</td><td>{"cmd":"ERR","reason":"name_taken"}</td></tr><tr><td>BYE</td><td>לקוח לשרת</td><td></td><td>{"cmd":"BYE"}</td></tr></table><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">11</p><aside>המסמך המלא: chat-protocol.docx. מתשפ"ח סעיף הפרוטוקול חובה במחוון, והוא פרק בתיק.</aside></section><section id="s12" dir="rtl" lang="he" class="dark sec"><div class="bigbadge"><p class="bbn">6</p></div><h2 class="dt">שרת מרובה לקוחות</h2><p class="dsub">threads, נעילות, וחוסן</p></section><section id="s13" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>שרת טורי</h2></div><div class="q"><p class="qm">?</p><div class="col"><p class="qi">השרת שלנו מטפל בלקוח אחד עד שהוא מתנתק, ורק אז עושה <span class="ic">accept</span> לבא. מה קורה ללקוח השני? ומה אם הלקוח הראשון איטי או תקוע?</p></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">13</p><aside>הלקוח השני מתחבר (מערכת ההפעלה משלימה לחיצת יד לתור ה-listen) אבל אף אחד לא קורא ממנו. המחוון: "שרת מרובה לקוחות שעובד במקביל ולא בטור".</aside></section><section id="s14" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>thread לכל לקוח</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li><span class="ic">target</span> היא הפונקציה שתרוץ</li><li><span class="ic">daemon=True</span>: נסגר כשהתוכנית נסגרת</li><li>ה-thread הראשי חוזר מיד ל-<span class="ic">accept</span></li></ul></div></div><div class="cbox" style="width:1248px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">import threading
+
+def handle(conn, addr):
+    with conn:
+        while data := conn.recv(1024):
+            conn.sendall(data)
+
+while True:
+    conn, addr = srv.accept()
+    t = threading.Thread(target=handle,
+                         args=(conn, addr), daemon=True)
+    t.start()</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">14</p></section><section id="s15" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>race condition ו-Lock</h2></div><div class="cmps"><div class="cmp"><p class="ch m">בלי נעילה</p><div style="font-size:36px"><ul><li>שני threads קוראים <span class="ic">balance = 5</span></li><li>שניהם כותבים 6</li><li>עדכון אחד נעלם</li><li><span class="ic">race_demo.py</span>: 2002 במקום 8000</li></ul></div></div><div class="cmp"><p class="ch a">עם <span class="ic">Lock</span></p><div style="font-size:36px"><ul><li><span class="ic">with lock:</span> רק אחד נכנס</li><li>הקריאה והכתיבה יחד</li><li>התוצאה תמיד 8000</li><li>מחזיקים נעילה זמן קצר ככל האפשר</li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">15</p></section><section id="s16" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>deadlock</h2></div><div class="col" style="font-size:44px"><ul><li>thread א מחזיק נעילה 1 ומחכה ל-2</li><li>thread ב מחזיק נעילה 2 ומחכה ל-1</li><li>שניהם מחכים לנצח</li><li>מניעה: תמיד אותו סדר נעילות, או נעילה אחת</li><li>לא שולחים ברשת בזמן שמחזיקים את נעילת הרשימה</li></ul></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">16</p></section><section id="s17" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>מבנה שרת הצ'אט</h2></div><div class="cards" style="grid-template-columns:repeat(3,1fr)"><div class="card m"><h3>ChatServer</h3><div style="font-size:34px"><ul><li><span class="ic">accept</span> ופתיחת threads</li><li>רשימת לקוחות + <span class="ic">Lock</span></li><li><span class="ic">broadcast</span>, <span class="ic">send_to</span></li></ul></div></div><div class="card a"><h3>ClientHandler</h3><div style="font-size:34px"><ul><li>thread ללקוח אחד</li><li>קורא הודעות ומטפל לפי <span class="ic">cmd</span></li><li><span class="ic">try/except/finally</span></li></ul></div></div><div class="card m"><h3>proto</h3><div style="font-size:34px"><ul><li><span class="ic">send_msg</span>, <span class="ic">recv_msg</span></li><li>מסגור ומגבלת גודל</li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">17</p></section><section id="s18" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>חוסן: הלקוח קרס, השרת ממשיך</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li><span class="ic">finally</span> מנקה תמיד</li><li><span class="ic">timeout</span> ללקוח תקוע</li><li>מגבלת אורך שם וטקסט</li></ul></div></div><div class="cbox" style="width:1248px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">def run(self):
+    self.conn.settimeout(300)
+    try:
+        while True:
+            msg = recv_msg(self.conn)
+            if not self.handle(msg):
+                break
+    except (ConnectionError, ValueError, OSError) as e:
+        logging.info("client dropped: %s", e)
+    finally:
+        if self.name:
+            self.server.unregister(self.name)
+        self.conn.close()</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">18</p></section><section id="s19" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>לקוח: thread שמאזין</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li>ה-thread הראשי קורא מהמקלדת</li><li>thread נוסף מקבל הודעות מהשרת</li><li>בממשק: תור ו-<span class="ic">root.after</span></li></ul></div></div><div class="cbox" style="width:1248px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">def listen(sock):
+    while True:
+        msg = recv_msg(sock)
+        if msg["cmd"] == "MSG":
+            print(f"{msg['from']}: {msg['text']}")
+
+threading.Thread(target=listen, args=(sock,),
+                 daemon=True).start()
+for line in sys.stdin:
+    send_msg(sock, {"cmd": "SAY", "text": line.strip()})</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">19</p></section><section id="s20" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>עוד דרכים לשרת מרובה לקוחות</h2></div><div class="cards" style="grid-template-columns:repeat(2,1fr)"><div class="card m"><h3>threading</h3><div style="font-size:30px"><ul><li>הכי פשוט להבין</li><li>מתאים ל-I/O</li><li>זה מה שנדרש</li></ul></div></div><div class="card a"><h3>selectors</h3><div style="font-size:30px"><ul><li>thread אחד</li><li>מחכה לכל ה-sockets יחד</li></ul></div></div><div class="card m"><h3>asyncio</h3><div style="font-size:30px"><ul><li><span class="ic">async</span>/<span class="ic">await</span></li><li>הרבה מאוד חיבורים</li></ul></div></div><div class="card a"><h3>multiprocessing</h3><div style="font-size:30px"><ul><li>לחישוב כבד</li><li>זיכרון נפרד</li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">20</p></section><section id="s21" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>GIL בשתי שורות</h2></div><div class="col" style="font-size:44px"><ul><li>בפייתון רק thread אחד מריץ קוד פייתון בכל רגע</li><li>אבל בזמן המתנה לרשת או לקובץ ה-GIL משתחרר</li><li>ולכן threads מתאימים לשרת רשת</li><li>לחישוב כבד: processes</li></ul></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">21</p></section><section id="s22" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>המיני-פרויקט: צ'אט</h2></div><div class="steps"><div class="step"><div class="sn"><p class="snt">1</p></div><p class="stx">מסמך פרוטוקול</p></div><x-shape kind="arrow-left" class="sarr"></x-shape><div class="step"><div class="sn"><p class="snt">2</p></div><p class="stx">שרת עם <span class="ic">proto.py</span></p></div><x-shape kind="arrow-left" class="sarr"></x-shape><div class="step"><div class="sn"><p class="snt">3</p></div><p class="stx">LOGIN, SAY, LIST, PM, BYE</p></div><x-shape kind="arrow-left" class="sarr"></x-shape><div class="step"><div class="sn"><p class="snt">4</p></div><p class="stx">לקוח עם ממשק</p></div><x-shape kind="arrow-left" class="sarr"></x-shape><div class="step"><div class="sn"><p class="snt">5</p></div><p class="stx">הצגה של 10 דקות</p></div></div><p class="skey">מחוון: assessment/assignment-chat. ההצגה בנויה כמו הבחינה בעל פה.</p><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">22</p></section><section id="s23" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">6</p></div><h2>שאלות בוחן לדוגמה</h2></div><div class="q"><p class="qm">?</p><div class="col"><p class="qi">למה <span class="ic">sendall</span> ולא <span class="ic">send</span>? מה מחזיר <span class="ic">recv</span> כשהחיבור נסגר? למה מגבילים אורך הודעה? מה קורה לשרת שלך כשלקוח נסגר באמצע?</p></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">23</p></section></div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

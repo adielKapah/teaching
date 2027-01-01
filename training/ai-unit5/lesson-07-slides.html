@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מצגת – בלוק 7: הערכת אשכולות</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>:root { --bg:#1D1464; --bg2:#17104F; --card:#2A2180; --line:#3D33A8; --mint:#00FFC5; --pink:#EC008C; --gold:#FFD166; --soft:#C9C4F2; --ink:#F7F6FF; }
+body { font-family:'Heebo', sans-serif; color:var(--ink); }
+section { counter-increment: page; background:var(--bg); color:var(--ink); padding:96px 128px 160px; box-sizing:border-box; font-family:'Heebo', sans-serif; line-height:1.5; }
+.t { font-size:56px; font-weight:800; color:var(--mint); margin:0 0 40px 0; line-height:1.25; }
+.answer .t { color:var(--pink); }
+.exit .t { color:var(--gold); }
+.formulas .t { color:var(--gold); }
+.body { display:flex; flex-direction:column; gap:24px; }
+.row { display:flex; flex-direction:row; gap:56px; align-items:flex-start; }
+.tcol { display:flex; flex-direction:column; gap:20px; }
+.ccol { display:flex; flex-direction:column; }
+.center { display:flex; justify-content:center; }
+.codewrap { display:flex; justify-content:center; }
+.pts { margin:0; padding-inline-start:44px; list-style-type:disc; color:var(--ink); }
+.pts li { margin:0 0 12px 0; }
+.pts li::marker { color:var(--mint); }
+.sub { margin:8px 0 0 0; padding-inline-start:40px; list-style-type:circle; color:var(--soft); }
+.pl { margin:0; color:var(--ink); }
+.hl { color:var(--mint); }
+.box .hl { color:var(--gold); }
+.ic { color:var(--mint); }
+.box { margin:0; font-size:30px; background:var(--card); border:3px solid var(--pink); border-radius:20px; padding:20px 32px; color:var(--ink); box-sizing:border-box; }
+.box.ltr { font-family:'JetBrains Mono', monospace; text-align:center; }
+.code { margin:0; font-family:'JetBrains Mono', monospace; color:var(--mint); background:var(--card); border:2px solid var(--line); border-radius:20px; padding:24px 32px; line-height:1.35; text-align:left; box-sizing:border-box; }
+.tbl { color:var(--ink); background:var(--bg2); }
+.tbl th { background:var(--pink); color:#FFFFFF; font-weight:700; text-align:center; }
+.tbl td { text-align:center; }
+.fig { object-fit:contain; border-radius:16px; background:#FFFFFF; }
+.foot { position:absolute; left:128px; bottom:64px; width:1664px; margin:0; font-size:24px; color:var(--soft); text-align:left; }
+.foot::after { content:'  ·  ' counter(page); }
+.cover { background:var(--bg); padding:128px; }
+.kicker { margin:120px 0 24px 0; font-size:34px; font-weight:700; color:var(--pink); }
+.ctitle { margin:0 0 40px 0; font-size:104px; font-weight:800; color:var(--mint); line-height:1.2; width:1300px; }
+.csub { margin:0; font-size:36px; color:var(--ink); width:1300px; }
+.lesson { background:var(--bg2); padding:128px; display:flex; flex-direction:column; justify-content:center; }
+.lnum { margin:0 0 16px 0; font-size:32px; font-weight:700; color:var(--pink); }
+.ltitle { margin:0 0 32px 0; font-size:84px; font-weight:800; color:var(--mint); line-height:1.25; }
+.lsub { margin:0; font-size:38px; color:var(--soft); }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/ai-unit5/index.html">נושאי ליבה בבינה מלאכותית (יחידה 5)</a></nav>
+<h1>מצגת – בלוק 7: הערכת אשכולות</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="cover" lang="he" dir="rtl">
+<p class="kicker">יחידה 5 · נושאי ליבה בבינה מלאכותית · בלוק 7</p><h1 class="ctitle">הערכת אשכולות</h1><p class="csub">WCSS ביד ובקוד · שיטת המרפק · ניתוח Silhouette · בחירת k · 8 שעות</p>
+</section>
+<section id="s01" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 7</p><h2 class="ltitle">שיעור 50: WCSS</h2><p class="lsub">כמה האשכולות הדוקים?</p><aside>פתיחה: "הרצנו k-means. איך נדע אם התוצאה טובה?"</aside>
+</section>
+<section id="s02" class="std content" lang="he" dir="rtl">
+<h2 class="t">WCSS – סכום ריבועי המרחקים בתוך האשכולות</h2><div class="body"><ul class="pts" style="font-size:36px"><li>לכל נקודה: מרחק L2 <b><span class="hl">בריבוע</span></b> למרכז של האשכול שלה</li><li>סוכמים על כל הנקודות</li><li>WCSS קטן = אשכולות הדוקים</li><li>זו פונקציית המטרה ש־k-means ממזער</li></ul><p class="box ltr" dir="ltr" lang="en">WCSS = Σ ‖x − c(x)‖²</p></div><p class="foot">899271 · בלוק 7 · הערכת אשכולות</p><aside>Within-Cluster Sum of Squares. ב־sklearn קוראים לזה inertia_.</aside>
+</section>
+<section id="s03" class="std content" lang="he" dir="rtl">
+<h2 class="t">חישוב ביד – הדוגמה מבלוק 6</h2><div class="body"><ul class="pts" style="font-size:36px"><li>חשבו את WCSS</li></ul><table class="tbl" style="font-size:28px"><tr><th>אשכול</th><th>נקודות</th><th>מרכז</th></tr><tr><td>1</td><td>(1,2), (2,1), (2,3)</td><td>(1.67, 2)</td></tr><tr><td>2</td><td>(6,5), (7,8), (8,6)</td><td>(7, 6.33)</td></tr></table></div><p class="foot">899271 · בלוק 7 · הערכת אשכולות</p>
+</section>
+<section id="s04" class="std answer" lang="he" dir="rtl">
+<h2 class="t">פתרון: חישוב ביד</h2><div class="body"><ul class="pts" style="font-size:36px"><li>למשל (2,1): <span class="ic">⁦(2−1.67)² + (1−2)² = 0.11 + 1 = 1.11⁩</span></li></ul><p class="box ltr" dir="ltr" lang="en">cluster 1: 0.44 + 1.11 + 1.11 = 2.67</p><p class="box ltr" dir="ltr" lang="en">cluster 2: 2.78 + 2.78 + 1.11 = 6.67</p><p class="box ltr" dir="ltr" lang="en">WCSS = 9.33</p></div><p class="foot">899271 · בלוק 7 · הערכת אשכולות</p>
+</section>
+<section id="s05" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 7</p><h2 class="ltitle">שיעור 51: WCSS בקוד</h2>
+</section>
+<section id="s06" class="std content" lang="he" dir="rtl">
+<h2 class="t">מה מבצעת הפונקציה?</h2><div class="body"><div class="row"><div class="tcol" style="width:838px"><ul class="pts" style="font-size:32px"><li>מה מחזירה <span class="ic">⁦sod⁩</span>? ומה <span class="ic">⁦total⁩</span>?</li></ul></div><div class="ccol" style="width:769px"><pre class="code" dir="ltr" lang="en" style="font-size:28px">def sod(x, centers):
+    best = None
+    for c in centers:
+        d = 0
+        for i in range(len(x)):
+            d = d + (x[i] - c[i]) ** 2
+        if best is None or d &lt; best:
+            best = d
+    return best
+
+def total(X, centers):
+    return sum(sod(x, centers) for x in X)</pre></div></div></div><p class="foot">899271 · בלוק 7 · הערכת אשכולות</p>
+</section>
+<section id="s07" class="std answer" lang="he" dir="rtl">
+<h2 class="t">פתרון: מה מבצעת הפונקציה?</h2><div class="body"><div class="row"><div class="tcol" style="width:821px"><ul class="pts" style="font-size:32px"><li><span class="ic">⁦sod⁩</span> – המרחק <b><span class="hl">בריבוע</span></b> של הדוגמה למרכז <b><span class="hl">הקרוב</span></b> ביותר</li><li><span class="ic">⁦total⁩</span> – סכום על כל הדוגמאות = <b><span class="hl">WCSS</span></b></li></ul><p class="box">זו בדיוק שאלה 3 סעיפים 6–7 במבחן הדוגמה הראשון</p></div><div class="ccol" style="width:786px"><pre class="code" dir="ltr" lang="en" style="font-size:28px">km.inertia_   # the same value from sklearn</pre></div></div></div><p class="foot">899271 · בלוק 7 · הערכת אשכולות</p>
+</section>
+<section id="s08" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 7</p><h2 class="ltitle">שיעור 52: שיטת המרפק</h2>
+</section>
+<section id="s09" class="std content" lang="he" dir="rtl">
+<h2 class="t">WCSS תמיד יורד</h2><div class="body"><ul class="pts" style="font-size:36px"><li>כל מרכז נוסף רק מקרב נקודות למרכזים</li><li>k = מספר הנקודות → כל נקודה מרכז של עצמה → WCSS = 0</li><li>מחפשים את הנקודה שבה הירידה מפסיקה להיות משמעותית: <b><span class="hl">המרפק</span></b></li></ul><p class="box">לכן "בוחרים את k עם ה־WCSS הנמוך ביותר" – <b><span class="hl">טעות</span></b>!</p></div><p class="foot">899271 · בלוק 7 · הערכת אשכולות</p>
+</section>
+<section id="s10" class="std content" lang="he" dir="rtl">
+<h2 class="t">המרפק</h2><div class="body"><div class="row"><div class="tcol" style="width:708px"><ul class="pts" style="font-size:30px"><li>עד k = 4: ירידה חדה</li><li>אחרי k = 4: ירידה קטנה ואיטית</li><li>המרפק ב־<b><span class="hl">k = 4</span></b></li></ul></div><img class="fig" src="lesson-07-slides-img/9b297c0db880694d2f9155decc7ea430" alt="המרפק" style="width:900px;height:654px"></div></div><p class="foot">899271 · בלוק 7 · הערכת אשכולות</p>
+</section>
+<section id="s11" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 7</p><h2 class="ltitle">שיעור 53: Silhouette</h2>
+</section>
+<section id="s12" class="std content" lang="he" dir="rtl">
+<h2 class="t">הרעיון של Silhouette</h2><div class="body"><ul class="pts" style="font-size:36px"><li>לכל נקודה: a = מרחק ממוצע לנקודות <b><span class="hl">באשכול שלה</span></b></li><li>b = מרחק ממוצע לנקודות <b><span class="hl">באשכול השכן הקרוב</span></b></li><li>s קרוב ל־1: הנקודה במקום הנכון; קרוב ל־0: על הגבול; שלילי: כנראה באשכול הלא נכון</li><li>הציון הכללי = ממוצע s על כל הנקודות</li></ul><p class="box ltr" dir="ltr" lang="en">s = (b − a) / max(a, b)       −1 ≤ s ≤ 1</p><p class="box">החישוב הוא <b><span class="hl">הרחבה</span></b>. בבגרות: לפרש ולהשוות ערכים</p></div><p class="foot">899271 · בלוק 7 · הערכת אשכולות</p>
+</section>
+<section id="s13" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 7</p><h2 class="ltitle">שיעור 54: Silhouette מול k</h2>
+</section>
+<section id="s14" class="std content" lang="he" dir="rtl">
+<h2 class="t">Silhouette מול k</h2><div class="body"><div class="row"><div class="tcol" style="width:708px"><ul class="pts" style="font-size:30px"><li>Silhouette <b><span class="hl">גבוה = טוב</span></b> (גם הדוק וגם מופרד)</li><li>המקסימום ב־<b><span class="hl">k = 4</span></b></li><li>לא יורד תמיד כמו WCSS – יש לו שיא</li></ul></div><img class="fig" src="lesson-07-slides-img/86df9100ca9a61a728eee5d2b9ea26d3" alt="Silhouette מול k" style="width:900px;height:654px"></div></div><p class="foot">899271 · בלוק 7 · הערכת אשכולות</p>
+</section>
+<section id="s15" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 7</p><h2 class="ltitle">שיעור 55: בחירת k משולבת</h2>
+</section>
+<section id="s16" class="std content" lang="he" dir="rtl">
+<h2 class="t">איך בוחרים k</h2><div class="body"><ul class="pts" style="font-size:36px"><li><b><span class="hl">מרפק</span></b> בגרף WCSS</li><li><b><span class="hl">שיא</span></b> בגרף Silhouette</li><li><b><span class="hl">ידע על הבעיה:</span></b> כמה קבוצות שימושיות? (למשל 3 מסלולי מנוי)</li></ul><table class="tbl" style="font-size:28px"><tr><th>k</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><td>WCSS</td><td>3211</td><td>1825</td><td>483</td><td>433</td><td>386</td></tr><tr><td>Silhouette</td><td>0.47</td><td>0.54</td><td>0.71</td><td>0.62</td><td>0.53</td></tr></table><p class="box">כאן שני המדדים מסכימים: k = 4</p></div><p class="foot">899271 · בלוק 7 · הערכת אשכולות</p>
+</section>
+<section id="s17" class="std content" lang="he" dir="rtl">
+<h2 class="t">"X טוען ש..."</h2><div class="body"><ul class="pts" style="font-size:36px"><li><b><span class="hl">"k = 6 הכי טוב כי ה־WCSS שלו הכי נמוך"</span></b> – שגוי: WCSS יורד תמיד</li><li><b><span class="hl">"Silhouette 0.71 אומר ש־71% מהנקודות במקום הנכון"</span></b> – שגוי: זה ממוצע של ציונים, לא אחוז</li><li><b><span class="hl">"אפשר לבחור k לפי accuracy"</span></b> – שגוי: אין תגיות בלמידה לא מונחית</li></ul></div><p class="foot">899271 · בלוק 7 · הערכת אשכולות</p>
+</section>
+<section id="s18" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 7</p><h2 class="ltitle">שיעור 56: חזרה לפרקים 1–3</h2>
+</section>
+<section id="s19" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 7</p><h2 class="ltitle">שיעור 57: בוחן 7</h2>
+</section>
+<section id="s20" class="std formulas" lang="he" dir="rtl">
+<h2 class="t">דף הנוסחאות של בלוק 7</h2><div class="body"><table class="tbl" style="font-size:28px"><tr><th>מושג</th><th>במילים</th></tr><tr><td>WCSS</td><td>סכום ריבועי המרחקים של כל נקודה למרכז שלה</td></tr><tr><td>sklearn</td><td><span class="ic">⁦km.inertia_⁩</span></td></tr><tr><td>מרפק</td><td>k שאחריו WCSS יורד לאט</td></tr><tr><td>Silhouette</td><td><span class="ic">⁦(b − a) / max(a, b)⁩</span>, ממוצע על הנקודות</td></tr><tr><td>בחירה</td><td>מרפק + שיא Silhouette + ידע על הבעיה</td></tr></table></div><p class="foot">899271 · בלוק 7 · הערכת אשכולות</p>
+</section>
+<section id="s21" class="std exit" lang="he" dir="rtl">
+<h2 class="t">כרטיס יציאה – בלוק 7</h2><div class="body"><ul class="pts" style="font-size:36px"><li>למה WCSS לא יכול לעלות כש־k עולה?</li><li>Silhouette של k = 3 הוא 0.2 ושל k = 4 הוא 0.6. מה עדיף ולמה?</li></ul></div><p class="foot">899271 · בלוק 7 · הערכת אשכולות</p>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

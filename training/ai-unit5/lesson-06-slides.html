@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מצגת – בלוק 6: למידה לא מונחית ו־k-means</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>:root { --bg:#1D1464; --bg2:#17104F; --card:#2A2180; --line:#3D33A8; --mint:#00FFC5; --pink:#EC008C; --gold:#FFD166; --soft:#C9C4F2; --ink:#F7F6FF; }
+body { font-family:'Heebo', sans-serif; color:var(--ink); }
+section { counter-increment: page; background:var(--bg); color:var(--ink); padding:96px 128px 160px; box-sizing:border-box; font-family:'Heebo', sans-serif; line-height:1.5; }
+.t { font-size:56px; font-weight:800; color:var(--mint); margin:0 0 40px 0; line-height:1.25; }
+.answer .t { color:var(--pink); }
+.exit .t { color:var(--gold); }
+.formulas .t { color:var(--gold); }
+.body { display:flex; flex-direction:column; gap:24px; }
+.row { display:flex; flex-direction:row; gap:56px; align-items:flex-start; }
+.tcol { display:flex; flex-direction:column; gap:20px; }
+.ccol { display:flex; flex-direction:column; }
+.center { display:flex; justify-content:center; }
+.codewrap { display:flex; justify-content:center; }
+.pts { margin:0; padding-inline-start:44px; list-style-type:disc; color:var(--ink); }
+.pts li { margin:0 0 12px 0; }
+.pts li::marker { color:var(--mint); }
+.sub { margin:8px 0 0 0; padding-inline-start:40px; list-style-type:circle; color:var(--soft); }
+.pl { margin:0; color:var(--ink); }
+.hl { color:var(--mint); }
+.box .hl { color:var(--gold); }
+.ic { color:var(--mint); }
+.box { margin:0; font-size:30px; background:var(--card); border:3px solid var(--pink); border-radius:20px; padding:20px 32px; color:var(--ink); box-sizing:border-box; }
+.box.ltr { font-family:'JetBrains Mono', monospace; text-align:center; }
+.code { margin:0; font-family:'JetBrains Mono', monospace; color:var(--mint); background:var(--card); border:2px solid var(--line); border-radius:20px; padding:24px 32px; line-height:1.35; text-align:left; box-sizing:border-box; }
+.tbl { color:var(--ink); background:var(--bg2); }
+.tbl th { background:var(--pink); color:#FFFFFF; font-weight:700; text-align:center; }
+.tbl td { text-align:center; }
+.fig { object-fit:contain; border-radius:16px; background:#FFFFFF; }
+.foot { position:absolute; left:128px; bottom:64px; width:1664px; margin:0; font-size:24px; color:var(--soft); text-align:left; }
+.foot::after { content:'  ·  ' counter(page); }
+.cover { background:var(--bg); padding:128px; }
+.kicker { margin:120px 0 24px 0; font-size:34px; font-weight:700; color:var(--pink); }
+.ctitle { margin:0 0 40px 0; font-size:104px; font-weight:800; color:var(--mint); line-height:1.2; width:1300px; }
+.csub { margin:0; font-size:36px; color:var(--ink); width:1300px; }
+.lesson { background:var(--bg2); padding:128px; display:flex; flex-direction:column; justify-content:center; }
+.lnum { margin:0 0 16px 0; font-size:32px; font-weight:700; color:var(--pink); }
+.ltitle { margin:0 0 32px 0; font-size:84px; font-weight:800; color:var(--mint); line-height:1.25; }
+.lsub { margin:0; font-size:38px; color:var(--soft); }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/ai-unit5/index.html">נושאי ליבה בבינה מלאכותית (יחידה 5)</a></nav>
+<h1>מצגת – בלוק 6: למידה לא מונחית ו־k-means</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="cover" lang="he" dir="rtl">
+<p class="kicker">יחידה 5 · נושאי ליבה בבינה מלאכותית · בלוק 6</p><h1 class="ctitle">למידה לא מונחית ו־k-means</h1><p class="csub">מטרות הקיבוץ · אתחול, שיוך, עדכון, עצירה · מעקב ידני · רגישות לאתחול ולסקאלה · KMeans ב־sklearn · 13 שעות</p>
+</section>
+<section id="s01" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 6</p><h2 class="ltitle">שיעור 37: למידה לא מונחית</h2><p class="lsub">אין תגית – מחפשים מבנה</p><aside>פתיחה: ערימת 30 תמונות של בעלי חיים בלי שמות. "מיינו לקבוצות." איך החלטתם?</aside>
+</section>
+<section id="s02" class="std content" lang="he" dir="rtl">
+<h2 class="t">מונחית מול לא מונחית</h2><div class="body"><table class="tbl" style="font-size:28px"><tr><th></th><th>מונחית</th><th>לא מונחית</th></tr><tr><td>יש תגית y?</td><td>כן</td><td>לא</td></tr><tr><td>המטרה</td><td>לחזות תגית</td><td>למצוא קבוצות ומבנה</td></tr><tr><td>דוגמה</td><td>KNN, Nearest Centroid</td><td>k-means</td></tr><tr><td>הערכה</td><td>accuracy, recall...</td><td>WCSS, Silhouette</td></tr></table></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+<section id="s03" class="std content" lang="he" dir="rtl">
+<h2 class="t">למה לקבץ?</h2><div class="body"><ul class="pts" style="font-size:36px"><li><b><span class="hl">פילוח לקוחות:</span></b> קבוצות שיווק לפי הרגלי קנייה</li><li><b><span class="hl">המלצות:</span></b> משתמשים עם טעם דומה</li><li><b><span class="hl">דחיסה:</span></b> לייצג הרבה נקודות בכמה מרכזים</li><li><b><span class="hl">חקר נתונים:</span></b> לגלות קבוצות שלא ידענו עליהן</li></ul><p class="box">אין "תשובה נכונה" אחת. בודקים אם הקבוצות <b><span class="hl">שימושיות ומשמעותיות</span></b></p></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+<section id="s04" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 6</p><h2 class="ltitle">שיעור 38: מה זה אשכול טוב?</h2>
+</section>
+<section id="s05" class="std content" lang="he" dir="rtl">
+<h2 class="t">אשכול טוב: הדוק ומופרד</h2><div class="body"><ul class="pts" style="font-size:36px"><li><b><span class="hl">הדוק (cohesion):</span></b> הנקודות באשכול קרובות זו לזו ולמרכז</li><li><b><span class="hl">מופרד (separation):</span></b> האשכולות רחוקים זה מזה</li><li>"קרוב" ו"רחוק" = מרחק (בלוק 2)</li><li>ב־k-means: <b><span class="hl">L2 בלבד</span></b></li></ul><p class="box">בבלוק 7 נמדוד את שני הדברים: WCSS (הדוק) ו־Silhouette (הדוק + מופרד)</p></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+<section id="s06" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 6</p><h2 class="ltitle">שיעור 39: האלגוריתם k-means</h2>
+</section>
+<section id="s07" class="std content" lang="he" dir="rtl">
+<h2 class="t">ארבעה שלבים</h2><div class="body"><ul class="pts" style="font-size:36px"><li><b><span class="hl">1. אתחול:</span></b> בוחרים k נקודות מהמאגר כמרכזים ראשונים</li><li><b><span class="hl">2. שיוך:</span></b> כל נקודה משויכת למרכז הקרוב (L2)</li><li><b><span class="hl">3. עדכון:</span></b> כל מרכז זז לממוצע הנקודות שלו</li><li><b><span class="hl">4. עצירה:</span></b> אם המרכזים לא זזו (או שהשיוך לא השתנה) – עוצרים. אחרת חוזרים ל־2</li></ul></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p><aside>כתבו את ארבעת השלבים בצד הלוח ואל תמחקו עד סוף הבלוק.</aside>
+</section>
+<section id="s08" class="std content" lang="he" dir="rtl">
+<h2 class="t">פסאודו־קוד</h2><div class="body"><div class="row"><div class="tcol" style="width:737px"><ul class="pts" style="font-size:32px"><li>k-means ממזער את סכום ריבועי המרחקים למרכז (WCSS)</li><li>לכן המרכז הוא <b><span class="hl">ממוצע</span></b> (לא חציון)</li></ul></div><div class="ccol" style="width:870px"><pre class="code" dir="ltr" lang="en" style="font-size:28px">centers = choose k points from X
+while True:
+    labels = nearest center for each point
+    new_centers = mean of points in each cluster
+    if new_centers == centers:
+        break
+    centers = new_centers</pre></div></div></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+<section id="s09" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 6</p><h2 class="ltitle">שיעור 40: מעקב ידני – איטרציה ראשונה</h2>
+</section>
+<section id="s10" class="std content" lang="he" dir="rtl">
+<h2 class="t">הנתונים</h2><div class="body"><div class="row"><div class="tcol" style="width:798px"><table class="tbl" style="font-size:24px"><tr><th>נקודה</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th></tr><tr><td>x</td><td>1</td><td>2</td><td>2</td><td>6</td><td>7</td><td>8</td></tr><tr><td>y</td><td>2</td><td>1</td><td>3</td><td>5</td><td>8</td><td>6</td></tr></table><ul class="pts" style="font-size:30px"><li>k = 2, אתחול: C1 = P1, C2 = P2</li></ul></div><img class="fig" src="lesson-06-slides-img/722968492265ced4fb2430d10de509f8" alt="הנתונים" style="width:809px;height:680px"></div></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+<section id="s11" class="std content" lang="he" dir="rtl">
+<h2 class="t">שיוך ראשון (מרחק בריבוע)</h2><div class="body"><table class="tbl" style="font-size:24px"><tr><th>נקודה</th><th>ל־C1 (1,2)</th><th>ל־C2 (2,1)</th><th>אשכול</th></tr><tr><td>P1</td><td>0</td><td>2</td><td>1</td></tr><tr><td>P2</td><td>2</td><td>0</td><td>2</td></tr><tr><td>P3</td><td>2</td><td>4</td><td>1</td></tr><tr><td>P4</td><td>34</td><td>32</td><td>2</td></tr><tr><td>P5</td><td>72</td><td>74</td><td>1</td></tr><tr><td>P6</td><td>65</td><td>61</td><td>2</td></tr></table><p class="box">לשיוך מספיק מרחק בריבוע – הסדר זהה, וחוסכים שורש</p></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+<section id="s12" class="std content" lang="he" dir="rtl">
+<h2 class="t">עדכון ראשון</h2><div class="body"><ul class="pts" style="font-size:36px"><li>אשכול 1: P1, P3, P5 → ממוצע</li><li>אשכול 2: P2, P4, P6 → ממוצע</li><li>האשכולות "מעורבבים" – אתחול גרוע. ממשיכים</li></ul><p class="box ltr" dir="ltr" lang="en">C1 = ((1+2+7)/3, (2+3+8)/3) = (3.33, 4.33)</p><p class="box ltr" dir="ltr" lang="en">C2 = ((2+6+8)/3, (1+5+6)/3) = (5.33, 4.00)</p></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+<section id="s13" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 6</p><h2 class="ltitle">שיעור 41: מעקב עד התכנסות</h2>
+</section>
+<section id="s14" class="std content" lang="he" dir="rtl">
+<h2 class="t">איטרציה שנייה</h2><div class="body"><ul class="pts" style="font-size:36px"><li>שיוך מחדש למרכזים (3.33, 4.33) ו־(5.33, 4)</li><li>P1, P2, P3 → אשכול 1; P4, P5, P6 → אשכול 2</li></ul><p class="box ltr" dir="ltr" lang="en">C1 = (5/3, 6/3) = (1.67, 2.00)</p><p class="box ltr" dir="ltr" lang="en">C2 = (21/3, 19/3) = (7.00, 6.33)</p></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+<section id="s15" class="std content" lang="he" dir="rtl">
+<h2 class="t">איטרציה שלישית – עצירה</h2><div class="body"><ul class="pts" style="font-size:36px"><li>שיוך מחדש למרכזים החדשים: <b><span class="hl">אותו שיוך</span></b></li><li>המרכזים לא זזים → <b><span class="hl">התכנסות</span></b></li><li>אם השיוך לא השתנה, גם המרכזים לא ישתנו – אפשר לעצור כבר בבדיקת השיוך</li></ul><p class="box ltr" dir="ltr" lang="en">final: C1 = (1.67, 2.00)   C2 = (7.00, 6.33)</p></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+<section id="s16" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 6</p><h2 class="ltitle">שיעור 42: רגישות לאתחול</h2>
+</section>
+<section id="s17" class="std content" lang="he" dir="rtl">
+<h2 class="t">אתחול שונה – תוצאה שונה</h2><div class="body"><div class="row"><div class="tcol" style="width:754px"><ul class="pts" style="font-size:32px"><li>k-means מתכנס תמיד, אבל לא תמיד לפתרון הטוב ביותר</li><li>אתחול גרוע יכול להשאיר אשכולות "מעורבבים" (מינימום מקומי)</li><li>הפתרון: מריצים כמה פעמים עם אתחולים שונים ובוחרים את ה־WCSS הנמוך</li><li><span class="ic">⁦n_init⁩</span> – מספר ההרצות; <span class="ic">⁦random_state⁩</span> – כדי לקבל אותה תוצאה בכל הרצה</li></ul><p class="box">הרחבה (לא בבגרות): K-Means++ בוחר מרכזים התחלתיים רחוקים זה מזה</p></div><div class="ccol" style="width:853px"><pre class="code" dir="ltr" lang="en" style="font-size:28px">KMeans(n_clusters=3, n_init=10, random_state=0)</pre></div></div></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+<section id="s18" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 6</p><h2 class="ltitle">שיעור 43: נרמול לפני k-means</h2>
+</section>
+<section id="s19" class="std content" lang="he" dir="rtl">
+<h2 class="t">הסקאלה קובעת את האשכולות</h2><div class="body"><div class="row"><div class="tcol" style="width:708px"><ul class="pts" style="font-size:30px"><li>בלי נרמול: ההכנסה (אלפים) שולטת, והגיל כמעט לא משפיע</li><li>עם נרמול: מתגלות שתי קבוצות הגיל האמיתיות</li></ul><p class="box">k-means מבוסס מרחק → מנרמלים קודם (בלוק 4)</p></div><img class="fig" src="lesson-06-slides-img/c73a9b40fd04180eba7ad9cf57f4c3a9" alt="הסקאלה קובעת את האשכולות" style="width:900px;height:300px"></div></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+<section id="s20" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 6</p><h2 class="ltitle">שיעור 44: KMeans ב־sklearn</h2>
+</section>
+<section id="s21" class="std content" lang="he" dir="rtl">
+<h2 class="t">KMeans בקוד</h2><div class="body"><div class="row"><div class="tcol" style="width:636px"><ul class="pts" style="font-size:32px"><li><span class="ic">⁦fit⁩</span> בלי y – אין תגית!</li></ul></div><div class="ccol" style="width:971px"><pre class="code" dir="ltr" lang="en" style="font-size:28px">from sklearn.cluster import KMeans
+km = KMeans(n_clusters=2, n_init=10, random_state=0)
+km.fit(X_scaled)
+km.labels_            # cluster of each sample
+km.cluster_centers_   # one row per center
+km.inertia_           # WCSS
+km.predict(new_X)     # nearest center for new samples</pre></div></div></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+<section id="s22" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 6</p><h2 class="ltitle">שיעור 45: פרופיל אשכולות</h2>
+</section>
+<section id="s23" class="std content" lang="he" dir="rtl">
+<h2 class="t">מה מאפיין כל אשכול?</h2><div class="body"><div class="row"><div class="tcol" style="width:988px"><ul class="pts" style="font-size:32px"><li>ממוצעי המאפיינים לכל אשכול = "פרופיל"</li><li>נותנים שם לכל אשכול: "לקוחות צעירים שקונים הרבה"</li><li>מרכזים מנורמלים קשה לפרש – מחשבים ממוצעים על הנתונים המקוריים</li></ul></div><div class="ccol" style="width:620px"><pre class="code" dir="ltr" lang="en" style="font-size:28px">df["cluster"] = km.labels_
+df.groupby("cluster").mean()
+df["cluster"].value_counts()</pre></div></div></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+<section id="s24" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 6</p><h2 class="ltitle">שיעור 46: מגבלות k-means</h2>
+</section>
+<section id="s25" class="std content" lang="he" dir="rtl">
+<h2 class="t">מתי k-means נכשל</h2><div class="body"><div class="row"><div class="tcol" style="width:708px"><ul class="pts" style="font-size:30px"><li>מניח אשכולות "עגולים" בגודל דומה</li><li>צורות מעוקלות (moons), אשכולות בצפיפות שונה – נכשל</li><li>רגיש לחריגים: חריג "מושך" את הממוצע</li><li>צריך לבחור k מראש (בלוק 7)</li></ul></div><img class="fig" src="lesson-06-slides-img/1db63d1acc3618766ee169c9e8c33548" alt="מתי k-means נכשל" style="width:900px;height:621px"></div></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+<section id="s26" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 6</p><h2 class="ltitle">שיעור 47: סידור איטרציות</h2>
+</section>
+<section id="s27" class="std content" lang="he" dir="rtl">
+<h2 class="t">באיזה סדר?</h2><div class="body"><div class="row"><div class="tcol" style="width:708px"><ul class="pts" style="font-size:30px"><li>שלושה מצבים של k-means על אותם נתונים (X מסמן מרכז)</li><li>סדרו את הגרפים לפי סדר האיטרציות ונמקו</li></ul></div><img class="fig" src="lesson-06-slides-img/7d74c6ced70fd34977e1542a15f18e22" alt="באיזה סדר?" style="width:900px;height:276px"></div></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+<section id="s28" class="std answer" lang="he" dir="rtl">
+<h2 class="t">פתרון: סדר האיטרציות</h2><div class="body"><ul class="pts" style="font-size:36px"><li><b><span class="hl">Y</span></b> ראשון: המרכזים הם שתי נקודות מהמאגר (אתחול)</li><li><b><span class="hl">Z</span></b> שני: המרכזים ממוצעים, והשיוך עדיין מעורבב</li><li><b><span class="hl">X</span></b> אחרון: האשכולות מופרדים והמרכזים במרכזם</li></ul><p class="box">סימני היכר: בהתחלה מרכז = נקודה; מרכזים שלא נמצאים על נקודה הם ממוצעים</p></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+<section id="s29" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 6</p><h2 class="ltitle">שיעור 48: תרגול שאלות בגרות</h2>
+</section>
+<section id="s30" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 6</p><h2 class="ltitle">שיעור 49: בוחן 6</h2>
+</section>
+<section id="s31" class="std formulas" lang="he" dir="rtl">
+<h2 class="t">דף הנוסחאות של בלוק 6</h2><div class="body"><table class="tbl" style="font-size:28px"><tr><th>שלב</th><th>מה עושים</th></tr><tr><td>אתחול</td><td>k נקודות מהמאגר</td></tr><tr><td>שיוך</td><td>מרכז קרוב לפי L2 (אפשר בריבוע)</td></tr><tr><td>עדכון</td><td>ממוצע הנקודות באשכול</td></tr><tr><td>עצירה</td><td>השיוך או המרכזים לא השתנו</td></tr></table></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+<section id="s32" class="std exit" lang="he" dir="rtl">
+<h2 class="t">כרטיס יציאה – בלוק 6</h2><div class="body"><ul class="pts" style="font-size:36px"><li>למה המרכז ב־k-means הוא ממוצע ולא חציון?</li><li>נקודה נמצאת בדיוק באמצע בין שני מרכזים. מה תעשו?</li></ul></div><p class="foot">899271 · בלוק 6 · למידה לא מונחית ו־k-means</p>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

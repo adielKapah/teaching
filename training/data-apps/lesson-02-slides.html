@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 2: מסד נתונים: תכנון, נרמול ו-SQL</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>:root { --bg:#1D1464; --bg2:#17104F; --card:#2A2180; --card2:#241A78; --line:#3B3196; --text:#F4F2FF; --head:#00FFC5; --accent:#EC008C; --muted:#C9C3F2; }
+body { font-family:'Heebo', Arial, sans-serif; color:var(--text); }
+section { padding:128px; background:var(--bg); box-sizing:border-box; display:flex; flex-direction:column; gap:24px; line-height:1.5; }
+section.content { padding:64px 128px 128px; }
+section.cover { background:var(--bg2); justify-content:center; gap:28px; }
+.eyebrow { font-size:44px; font-weight:800; color:var(--accent); margin:0; }
+.ctitle { font-size:88px; font-weight:800; color:var(--head); line-height:1.2; margin:0; }
+.csub { font-size:40px; color:var(--text); margin:0; }
+.cmeta { display:flex; flex-direction:column; gap:4px; margin-top:24px; }
+.cline { font-size:32px; color:var(--muted); margin:0; }
+.cfoot { position:absolute; left:128px; bottom:64px; width:900px; font-size:24px; color:var(--muted); margin:0; text-align:left; }
+.pill { align-self:flex-start; font-size:24px; font-weight:700; color:var(--text); background:var(--accent); padding:4px 24px; border-radius:24px; margin:0; }
+.title { font-size:56px; font-weight:800; color:var(--head); line-height:1.2; margin:0; }
+.card { background:var(--card2); border-radius:24px; padding:32px 48px; box-sizing:border-box; }
+.plain, .txt { }
+ul.b, ol.b { margin:0; padding-inline-start:1.2em; display:flex; flex-direction:column; gap:12px; }
+ul.b li::marker { color:var(--accent); }
+ol.b li::marker { color:var(--head); }
+ul.sub, ol.sub { margin:8px 0 0; color:var(--muted); font-size:0.88em; }
+p.b { margin:0; }
+b.hl { color:var(--head); }
+.ic { color:var(--head); }
+.codebox { background:var(--card); border:2px solid var(--line); border-radius:20px; padding:20px 28px; box-sizing:border-box; }
+pre.code { font-family:'JetBrains Mono', 'Courier New', monospace; color:var(--head); margin:0; line-height:1.3; text-align:left; }
+.flow { display:flex; flex-direction:row; align-items:center; gap:0; justify-content:center; }
+.fbox { margin:0; min-height:110px; box-sizing:border-box; padding:12px 16px; background:var(--card); border:3px solid var(--head); border-radius:20px; font-weight:700; text-align:center; align-content:center; line-height:1.3; }
+.farrow { margin:0; width:56px; font-size:40px; color:var(--accent); text-align:center; }
+.tbl { width:100%; color:var(--text); background:var(--bg); }
+.tbl th { background:var(--card); color:var(--head); font-weight:700; text-align:right; }
+.tbl td { text-align:right; }
+.tbl tr:nth-child(even) td { background:var(--card2); }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/data-apps/index.html">אפליקציות משולבות נתונים</a></nav>
+<h1>יחידה 2: מסד נתונים: תכנון, נרמול ו-SQL</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s01" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">יחידה 2</p>
+<h1 class="ctitle">מסד נתונים: תכנון, נרמול ו-SQL</h1>
+<p class="csub">מה-ERD ועד שאילתה עם JOIN ו-GROUP BY</p>
+<div class="cmeta"><p class="cline">20 שעות · 10 מפגשים כפולים</p><p class="cline">תוצר: מסד הפרויקט, DSD ו-10 שאילתות (מטלה 1)</p></div>
+<p class="cfoot">אפליקציות משולבות נתונים · C#</p>
+
+</section>
+<section id="s02" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">שאלת פתיחה</p>
+<h2 class="title">למה לא פשוט קובץ Excel אחד?</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>רשימת השאלות של הספרייה בגיליון אחד: שם תלמיד, כיתה, שם ספר, מחבר, תאריך</li><li>תלמיד עבר כיתה. כמה שורות צריך לתקן?</li><li>ספר חדש שעוד לא הושאל. איפה רושמים אותו?</li></ul></div>
+<aside>לתת לכיתה טבלה מודפסת של 12 שורות עם חזרות. לבקש לענות על שלוש השאלות. המטרה: לגלות לבד את בעיות העדכון, ההכנסה והמחיקה (Anomalies) לפני שנותנים להן שם.</aside>
+</section>
+<section id="s03" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 2 · מסד נתונים ו-SQL</p>
+<h2 class="title">ישויות, תכונות וקשרים</h2>
+<div class="card" style="font-size:36px"><ul class="b"><li><b class="hl">ישות:</b> דבר שרוצים לשמור עליו מידע: תלמיד, ספר, קטגוריה</li><li><b class="hl">תכונה:</b> פרט על הישות: שם, שנת הוצאה</li><li><b class="hl">מפתח ראשי (PK):</b> תכונה שמזהה כל רשומה באופן יחיד. בדרך כלל <span class="ic">⁦Id⁩</span></li><li><b class="hl">קשר:</b> איך ישויות קשורות. אחד-לאחד, אחד-לרבים, רבים-לרבים</li><li>כל ישות הופכת לטבלה, כל תכונה לעמודה, כל מופע לשורה</li></ul></div>
+
+</section>
+<section id="s04" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 2 · מסד נתונים ו-SQL</p>
+<h2 class="title">שלושה סוגי קשרים</h2>
+<table class="tbl" style="font-size:28px"><tr><th>קשר</th><th>דוגמה</th><th>איך מממשים</th></tr><tr><td>אחד-לאחד</td><td>משתמש ופרופיל</td><td>מפתח זר ייחודי באחת הטבלאות</td></tr><tr><td>אחד-לרבים</td><td>קטגוריה וספרים</td><td>מפתח זר בצד ה"רבים": <span class="ic">⁦Books.CategoryId⁩</span></td></tr><tr><td>רבים-לרבים</td><td>תלמידים וספרים</td><td><b class="hl">טבלת קישור</b> עם שני מפתחות זרים: <span class="ic">⁦Loans⁩</span></td></tr></table>
+<aside>לשאול על כל קשר: "תלמיד אחד, כמה ספרים? ספר אחד, כמה תלמידים?" אם בשני הכיוונים "הרבה", זה רבים-לרבים.</aside>
+</section>
+<section id="s05" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 2 · מסד נתונים ו-SQL</p>
+<h2 class="title">ה-ERD של הספרייה</h2>
+<div class="flow"><p class="fbox" style="width:374px;font-size:28px">Users</p><p class="farrow">←</p><p class="fbox" style="width:374px;font-size:28px">Loans</p><p class="farrow">←</p><p class="fbox" style="width:374px;font-size:28px">Books</p><p class="farrow">←</p><p class="fbox" style="width:374px;font-size:28px">Categories</p></div>
+<div class="plain" style="font-size:36px"><ul class="b"><li><span class="ic">⁦Loans⁩</span> היא טבלת קישור בין <span class="ic">⁦Users⁩</span> ל-<span class="ic">⁦Books⁩</span>, עם נתונים משלה: תאריך השאלה, תאריך החזרה</li><li><span class="ic">⁦Reviews⁩</span> היא טבלת קישור נוספת: תלמיד כותב ביקורת על ספר</li><li><span class="ic">⁦Books.CategoryId⁩</span> מפתח זר: כל ספר שייך לקטגוריה אחת</li></ul></div>
+<aside>לצייר את ה-ERD בלוח בסימון של עורבים (Crow's Foot) או בסימון צ'ן, לפי מה שהתלמידים למדו. בתיק הפרויקט מגישים ERD ו-DSD (תרשים מבנה הנתונים: טבלאות, עמודות, טיפוסים ומפתחות).</aside>
+</section>
+<section id="s06" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 2 · מסד נתונים ו-SQL</p>
+<h2 class="title">נרמול: למה ואיך</h2>
+<div class="card" style="font-size:36px"><ul class="b"><li><b class="hl">מטרה:</b> כל עובדה נשמרת <b class="hl">פעם אחת</b>. אין כפילויות, אין סתירות</li><li><b class="hl">1NF:</b> כל תא מכיל ערך אחד. לא "דיונה, אני רובוט" באותו תא</li><li><b class="hl">2NF:</b> כל עמודה תלויה במפתח כולו, לא בחלק ממנו</li><li><b class="hl">3NF:</b> אין עמודה שתלויה בעמודה אחרת שאינה מפתח</li><li>שם הקטגוריה בתוך <span class="ic">⁦Books⁩</span>? הוא תלוי ב-<span class="ic">⁦CategoryId⁩</span>, לא בספר. מוציאים לטבלה</li></ul></div>
+<aside>BCNF מוזכר בתוכנית הרשמית. ניסוח פשוט: כל מה שקובע עמודה אחרת חייב להיות מפתח. בפרויקטים של תלמידים 3NF כמעט תמיד הוא גם BCNF.</aside>
+</section>
+<section id="s07" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 2 · מסד נתונים ו-SQL</p>
+<h2 class="title">מטבלה אחת לארבע</h2>
+<table class="tbl" style="font-size:24px"><tr><th>לפני</th><th>אחרי</th></tr><tr><td><span class="ic">⁦Loans(StudentName, Class, Title, Author, Category, Date)⁩</span></td><td><span class="ic">⁦Users(Id, FullName, ClassName)⁩</span></td></tr><tr><td>כיתה חוזרת בכל השאלה של התלמיד</td><td><span class="ic">⁦Books(Id, Title, Author, CategoryId)⁩</span></td></tr><tr><td>שם קטגוריה חוזר בכל ספר</td><td><span class="ic">⁦Categories(Id, Name)⁩</span></td></tr><tr><td>ספר בלי השאלה לא נשמר</td><td><span class="ic">⁦Loans(Id, UserId, BookId, LoanDate, ReturnDate)⁩</span></td></tr></table>
+
+</section>
+<section id="s08" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 2 · מסד נתונים ו-SQL</p>
+<h2 class="title">יצירת טבלה</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><span class="ic">⁦IDENTITY⁩</span> מספור אוטומטי, <span class="ic">⁦PRIMARY KEY⁩</span> מפתח ראשי</li><li><span class="ic">⁦REFERENCES⁩</span> יוצר מפתח זר: אי אפשר להכניס ספר עם קטגוריה שלא קיימת</li><li><span class="ic">⁦CHECK⁩</span>, <span class="ic">⁦UNIQUE⁩</span>, <span class="ic">⁦NOT NULL⁩</span>: הכללים נאכפים במסד, לא רק בקוד</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:26px">CREATE TABLE Categories (
+    Id   INT IDENTITY PRIMARY KEY,
+    Name NVARCHAR(40) NOT NULL UNIQUE
+);
+CREATE TABLE Books (
+    Id         INT IDENTITY PRIMARY KEY,
+    Title      NVARCHAR(100) NOT NULL,
+    Author     NVARCHAR(60)  NOT NULL,
+    Year       INT NOT NULL CHECK (Year BETWEEN 1450 AND 2100),
+    Copies     INT NOT NULL DEFAULT 1,
+    CategoryId INT NOT NULL REFERENCES Categories(Id)
+);</pre></div>
+
+</section>
+<section id="s09" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 2 · מסד נתונים ו-SQL</p>
+<h2 class="title">טבלת הקישור</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>שני מפתחות זרים: לתלמיד ולספר</li><li>נתונים של <b class="hl">הקשר עצמו</b>: מתי הושאל, עד מתי, מתי הוחזר</li><li><span class="ic">⁦ReturnDate⁩</span> מאפשר <span class="ic">⁦NULL⁩</span>: השאלה פתוחה</li><li><span class="ic">⁦NVARCHAR⁩</span> ולא <span class="ic">⁦VARCHAR⁩</span>: עברית</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">CREATE TABLE Loans (
+    Id         INT IDENTITY PRIMARY KEY,
+    UserId     INT  NOT NULL REFERENCES Users(Id),
+    BookId     INT  NOT NULL REFERENCES Books(Id),
+    LoanDate   DATE NOT NULL DEFAULT CAST(GETDATE() AS DATE),
+    DueDate    DATE NOT NULL,
+    ReturnDate DATE NULL
+);</pre></div>
+
+</section>
+<section id="s10" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 2 · מסד נתונים ו-SQL</p>
+<h2 class="title">הוספה, עדכון ומחיקה</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><span class="ic">⁦N'...'⁩</span> לפני מחרוזת בעברית</li><li>UPDATE ו-DELETE <b class="hl">בלי WHERE</b> משנים את כל הטבלה</li><li>מחיקת קטגוריה שיש לה ספרים תיכשל בגלל המפתח הזר. זה טוב</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:28px">INSERT INTO Categories (Name) VALUES (N'מדע בדיוני');
+ 
+INSERT INTO Books (Title, Author, Year, Copies, CategoryId)
+VALUES (N'דיונה', N'פרנק הרברט', 1965, 3, 1);
+ 
+UPDATE Books SET Copies = Copies + 1 WHERE Id = 1;
+ 
+UPDATE Loans SET ReturnDate = CAST(GETDATE() AS DATE)
+WHERE Id = 7 AND ReturnDate IS NULL;
+ 
+DELETE FROM Reviews WHERE Rating = 1;</pre></div>
+
+</section>
+<section id="s11" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 2 · מסד נתונים ו-SQL</p>
+<h2 class="title">שליפה בסיסית</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">-- ספרים שיצאו אחרי 2000, מהחדש לישן
+SELECT Title, Author, Year
+FROM Books
+WHERE Year &gt; 2000
+ORDER BY Year DESC;
+ 
+-- חיפוש חלקי
+SELECT Title FROM Books WHERE Title LIKE N'%רובוט%';
+ 
+-- השאלות פתוחות: IS NULL ולא = NULL
+SELECT * FROM Loans WHERE ReturnDate IS NULL;</pre></div>
+
+</section>
+<section id="s12" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 2 · מסד נתונים ו-SQL</p>
+<h2 class="title">JOIN: חיבור טבלאות</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><span class="ic">⁦JOIN ... ON⁩</span> מחבר שורות שהמפתחות שלהן מתאימים</li><li>שלוש טבלאות: שני JOIN</li><li>כינויים קצרים (<span class="ic">⁦l⁩</span>, <span class="ic">⁦u⁩</span>, <span class="ic">⁦b⁩</span>) הופכים את השאילתה לקריאה</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">SELECT u.FullName, b.Title, l.LoanDate, l.DueDate
+FROM Loans l
+JOIN Users u ON u.Id = l.UserId
+JOIN Books b ON b.Id = l.BookId
+WHERE l.ReturnDate IS NULL
+ORDER BY l.DueDate;</pre></div>
+
+</section>
+<section id="s13" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 2 · מסד נתונים ו-SQL</p>
+<h2 class="title">INNER JOIN מול LEFT JOIN</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><b class="hl">INNER JOIN:</b> רק שורות שיש להן התאמה בשני הצדדים</li><li><b class="hl">LEFT JOIN:</b> כל השורות מהטבלה השמאלית, גם בלי התאמה (עם <span class="ic">⁦NULL⁩</span>)</li><li>שאלה: אילו ספרים <b class="hl">אף פעם</b> לא הושאלו?</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">SELECT b.Title
+FROM Books b
+LEFT JOIN Loans l ON l.BookId = b.Id
+WHERE l.Id IS NULL;</pre></div>
+<aside>לצייר שתי טבלאות קטנות בלוח ולהראות את התוצאה של כל סוג JOIN. תלמידים רבים כותבים INNER JOIN ולא מבינים למה ספרים "נעלמו".</aside>
+</section>
+<section id="s14" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 2 · מסד נתונים ו-SQL</p>
+<h2 class="title">קיבוץ: GROUP BY ו-HAVING</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>פונקציות צבירה: <span class="ic">⁦COUNT⁩</span>, <span class="ic">⁦SUM⁩</span>, <span class="ic">⁦AVG⁩</span>, <span class="ic">⁦MIN⁩</span>, <span class="ic">⁦MAX⁩</span></li><li>כל עמודה ב-SELECT שאינה צבירה חייבת להופיע ב-GROUP BY</li><li><span class="ic">⁦WHERE⁩</span> מסנן שורות <b class="hl">לפני</b> הקיבוץ, <span class="ic">⁦HAVING⁩</span> מסנן קבוצות <b class="hl">אחרי</b></li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">-- כמה ספרים בכל קטגוריה, רק קטגוריות עם 2 ומעלה
+SELECT c.Name, COUNT(b.Id) AS BooksCount
+FROM Categories c
+LEFT JOIN Books b ON b.CategoryId = c.Id
+GROUP BY c.Name
+HAVING COUNT(b.Id) &gt;= 2
+ORDER BY BooksCount DESC;</pre></div>
+
+</section>
+<section id="s15" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 2 · מסד נתונים ו-SQL</p>
+<h2 class="title">תת-שאילתה</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>שאילתה בתוך שאילתה: כשצריך ערך שמחושב מטבלה אחרת</li><li>כאן: עותקים פנויים = עותקים פחות השאלות פתוחות</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">SELECT b.Title, b.Copies,
+       b.Copies - (SELECT COUNT(*)
+                   FROM Loans l
+                   WHERE l.BookId = b.Id AND l.ReturnDate IS NULL) AS Available
+FROM Books b;</pre></div>
+
+</section>
+<section id="s16" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 2 · מסד נתונים ו-SQL</p>
+<h2 class="title">View: שאילתה עם שם</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>שומרים שאילתה מורכבת במסד, ומשתמשים בה כמו בטבלה</li><li>המחוון מזכיר Views בדרישת המסד המנורמל</li><li>הקוד בצד השרת פשוט יותר: <span class="ic">⁦SELECT * FROM vOpenLoans WHERE IsLate = 1⁩</span></li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">CREATE VIEW vOpenLoans AS
+SELECT l.Id, u.FullName, u.ClassName, b.Title, l.DueDate,
+       CASE WHEN l.DueDate &lt; CAST(GETDATE() AS DATE)
+            THEN 1 ELSE 0 END AS IsLate
+FROM Loans l
+JOIN Users u ON u.Id = l.UserId
+JOIN Books b ON b.Id = l.BookId
+WHERE l.ReturnDate IS NULL;</pre></div>
+
+</section>
+<section id="s17" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 2 · מסד נתונים ו-SQL</p>
+<h2 class="title">טרנזקציה ו-Stored Procedure</h2>
+<div class="card" style="font-size:36px"><ul class="b"><li><b class="hl">טרנזקציה:</b> כמה פעולות שקורות יחד או לא קורות בכלל</li><li>השאלה: בודקים שיש עותק פנוי <b class="hl">ו</b>מכניסים השאלה. בלי טרנזקציה, שני ספרנים יכולים להשאיל את העותק האחרון באותו רגע</li><li><b class="hl">Stored Procedure:</b> קוד SQL שמור במסד עם פרמטרים. נכיר; בפרויקט נכתוב את הלוגיקה ב-C#</li><li>ביחידה 3 נממש את ההשאלה כטרנזקציה בקוד</li></ul></div>
+
+</section>
+<section id="s18" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">מה יקרה אם...?</p>
+<h2 class="title">מה יקרה אם...?</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>...נשמור את שם הקטגוריה בתוך Books ונשנה את שמה?</li><li>...נמחק תלמיד שיש לו השאלות?</li><li>...נכתוב <span class="ic">⁦WHERE ReturnDate = NULL⁩</span>?</li><li>...נשכח את ה-WHERE ב-UPDATE?</li></ul></div>
+
+</section>
+<section id="s19" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 2 · מסד נתונים ו-SQL</p>
+<h2 class="title">עבודה עם LocalDB</h2>
+<div class="card" style="font-size:36px"><ol class="b"><li>View &gt; SQL Server Object Explorer</li><li><span class="ic">⁦(localdb)\MSSQLLocalDB⁩</span> &gt; Databases &gt; Add New Database</li><li>קליק ימני על המסד &gt; New Query &gt; מדביקים את הסקריפט &gt; Execute</li><li>שומרים את הסקריפט בתיקיית <span class="ic">⁦db⁩</span> של הפרויקט: מי שמוריד את הפרויקט יכול ליצור את המסד מחדש</li></ol></div>
+<aside>סקריפט מלא של הספרייה, כולל נתוני דמה, נמצא בקובץ code/Library/db/CreateLibrary.sql. כדאי לתת לתלמידים להריץ אותו בשיעור הראשון של SQL, כדי שיהיה להם על מה לתרגל עוד לפני שתכננו את המסד שלהם.</aside>
+</section>
+<section id="s20" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 2 · מסד נתונים ו-SQL</p>
+<h2 class="title">מטלה 1: המסד של הפרויקט</h2>
+<div class="card" style="font-size:36px"><ol class="b"><li>ERD ו-DSD לנושא שלכם</li><li>לפחות 4 טבלאות, לפחות טבלת קישור אחת, מפתחות זרים ואילוצים</li><li>סקריפט יצירה עם נתוני דמה: לפחות 5 שורות בכל טבלה</li><li>View אחד לפחות</li><li>10 שאילתות: לפחות 3 עם JOIN, 2 עם GROUP BY, אחת עם LEFT JOIN, ושאילתות עדכון</li><li>לכל שאילתה: מה היא עונה ובאיזה מסך היא תשמש</li></ol></div>
+
+</section>
+<section id="s21" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">כרטיס יציאה</p>
+<h2 class="title">לפני שיוצאים</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>למה <span class="ic">⁦Loans⁩</span> צריכה טבלה משלה ולא עמודה בתוך <span class="ic">⁦Books⁩</span>?</li><li>כתבו שאילתה: שמות התלמידים שיש להם השאלה באיחור</li></ul></div>
+
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

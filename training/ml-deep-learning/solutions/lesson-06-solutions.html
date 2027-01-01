@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרונות, יחידה 6: מיני פרויקט: מנתונים לחיזוי</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/ml-deep-learning/index.html">למידת מכונה ולמידה עמוקה</a></nav>
+<p class="dl">⬇ <a href="lesson-06-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="פתרונות-יחידה-6-מיני-פרויקט-מנתונים-לחיזוי">פתרונות, יחידה 6:
+מיני פרויקט: מנתונים לחיזוי</h1>
+<p>פתרונות מלאים. בשאלות פתוחות יש תשובה לדוגמה, וכל תשובה שמבטאת את
+אותו רעיון נכונה.</p>
+<h2 id="תכנון">תכנון</h2>
+<p><strong>שאלה 1.</strong> כתבו הצעת פרויקט: (א) שאלת החיזוי (ב) למי זה
+עוזר (ג) ה-dataset: מקור, מספר שורות ועמודות, מה התווית (ד) סיווג או
+רגרסיה (ה) אילו מאפיינים המשתמש יקליד (ו) חלוקת תפקידים.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>דוגמה: (א) לזהות סוג יין מ-3 זנים לפי 13 מדידות כימיות. (ב) יקב שבודק
+משלוחים. (ג) wine מ-sklearn, 178 שורות, 13 מאפיינים, תווית: זן (0-2).
+(ד) סיווג. (ה) למשתמש קשה להקליד 13 ערכים, ולכן נבחר 5 מאפיינים חשובים
+ונבדוק שהדיוק לא נפגע. (ו) נתונים: דנה, מודלים: עומר, יישום: לי.</p>
+<p>בדיקה של המורה: תווית ברורה, מספיק שורות, מאפיינים שאפשר
+להקליד.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>שאלה 2.</strong> ב-dataset שלכם 90% מהדוגמאות ממחלקה אחת.
+איזה מדד תבחרו להשוואה ולמה? מה יהיה הדיוק של מודל הבסיס?</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>F1 (או recall של המחלקה הנדירה), כי accuracy מטעה כאן. מודל הבסיס
+(most_frequent) יקבל accuracy של כ-90% ו-F1 של 0 על המחלקה
+הנדירה.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<h2 id="נתונים">נתונים</h2>
+<p><strong>שאלה 3.</strong> בעמודה age יש ערכים 0 ו-150, בעמודה city יש
+"TLV", "Tel Aviv" ו-"tel aviv". מה עושים עם כל אחת, ואיפה מתעדים?</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>age: ערכים לא הגיוניים. מחליפים ב-NaN ואז ממלאים בחציון, או מוחקים את
+השורות אם הן מעטות. city: מאחדים לכתיב אחד (str.lower, מילון החלפות). כל
+החלטה נרשמת ביומן ההחלטות עם הסיבה.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>שאלה 4.</strong> סדרו את הצעדים בסדר הנכון: נרמול, חלוקה
+ל-train/test, טיפול בחסרים, EDA, אימון, בדיקה על test. ציינו איזה צעד
+חייב fit רק על train.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>EDA → חלוקה → טיפול בחסרים (fit על train, למשל החציון) → נרמול (fit
+על train) → אימון → בדיקה על test פעם אחת. (EDA ראשוני מותר על הכול, אבל
+החלטות שלומדות מספרים נלמדות רק מה-train.)</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<h2 id="מודל">מודל</h2>
+<p><strong>שאלה 5.</strong> מלאו טבלת השוואה על wine עם cross validation
+של 5: מודל בסיס, KNN (k=7) עם נרמול, רגרסיה לוגיסטית עם נרמול. איזה מודל
+תבחרו?</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>בהרצה שלנו (code/mini_project_compare.py): בסיס 0.40, KNN 0.93,
+רגרסיה לוגיסטית 0.98, ו-test אחד ללוגיסטית 1.0. בוחרים ברגרסיה לוגיסטית,
+ובודקים אותה פעם אחת על ה-test.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<pre class="csharp"><code>from sklearn.dummy import DummyClassifier
+from sklearn.linear_model import LogisticRegression
+models = {
+&quot;baseline&quot;: DummyClassifier(strategy=&quot;most_frequent&quot;),
+&quot;knn&quot;: make_pipeline(StandardScaler(), KNeighborsClassifier(7)),
+&quot;logreg&quot;: make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
+}
+for name, m in models.items():
+print(name, round(cross_val_score(m, X_tr, y_tr, cv=5).mean(), 3))</code></pre>
+<h2 id="יישום">יישום</h2>
+<p><strong>שאלה 6.</strong> כתבו פונקציה read_numbers(prompt, n) שמבקשת
+מהמשתמש n מספרים מופרדים בפסיק, ומבקשת שוב עד שהקלט תקין.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>לולאה, split, המרה ל-float בתוך try.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<pre class="csharp"><code>def read_numbers(prompt, n):
+while True:
+text = input(prompt)
+try:
+values = [float(t) for t in text.split(&quot;,&quot;)]
+if len(values) == n:
+return values
+print(f&quot;please enter exactly {n} numbers&quot;)
+except ValueError:
+print(&quot;numbers only, separated by commas&quot;)</code></pre>
+<p><strong>שאלה 7.</strong> המשתמש מקליד גובה בס״מ, אבל אימנתם על גובה
+במטרים. איפה בקוד מתקנים את זה, ולמה דווקא שם?</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>במחלקת ה-Predictor, בפעולת ההכנה (prepare), לפני ה-scaler. כך כל ממשק
+שמשתמש במחלקה מקבל אותה הכנה, וההמרה כתובה במקום אחד.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<h2 id="הצגה">הצגה</h2>
+<p><strong>שאלה 8.</strong> הכינו תשובה לשלוש שאלות שינוי: (א) ״מה תשנו
+כדי להוסיף מחלקה חדשה?״ (ב) ״מה אם המשתמש לא יודע את אחד המאפיינים?״ (ג)
+״מה אם יגיעו פי 100 נתונים?״</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>(א) לאסוף דוגמאות למחלקה החדשה, לאמן מחדש, לעדכן את רשימת השמות
+בממשק.</p>
+<p>(ב) לאמן מודל בלי המאפיין, או למלא אותו בערך שנלמד מהאימון (חציון)
+ולהזהיר שהביטחון נמוך יותר.</p>
+<p>(ג) KNN יהיה איטי בחיזוי, אז עדיף מודל שלומד משקלות (לוגיסטית או
+רשת). אפשר לאמן מחדש ולבדוק אם הדיוק משתפר.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+
+</main></body></html>

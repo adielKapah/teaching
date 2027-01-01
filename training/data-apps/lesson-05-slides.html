@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 5: תכנות אסינכרוני: async, await ו-Task</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>:root { --bg:#1D1464; --bg2:#17104F; --card:#2A2180; --card2:#241A78; --line:#3B3196; --text:#F4F2FF; --head:#00FFC5; --accent:#EC008C; --muted:#C9C3F2; }
+body { font-family:'Heebo', Arial, sans-serif; color:var(--text); }
+section { padding:128px; background:var(--bg); box-sizing:border-box; display:flex; flex-direction:column; gap:24px; line-height:1.5; }
+section.content { padding:64px 128px 128px; }
+section.cover { background:var(--bg2); justify-content:center; gap:28px; }
+.eyebrow { font-size:44px; font-weight:800; color:var(--accent); margin:0; }
+.ctitle { font-size:88px; font-weight:800; color:var(--head); line-height:1.2; margin:0; }
+.csub { font-size:40px; color:var(--text); margin:0; }
+.cmeta { display:flex; flex-direction:column; gap:4px; margin-top:24px; }
+.cline { font-size:32px; color:var(--muted); margin:0; }
+.cfoot { position:absolute; left:128px; bottom:64px; width:900px; font-size:24px; color:var(--muted); margin:0; text-align:left; }
+.pill { align-self:flex-start; font-size:24px; font-weight:700; color:var(--text); background:var(--accent); padding:4px 24px; border-radius:24px; margin:0; }
+.title { font-size:56px; font-weight:800; color:var(--head); line-height:1.2; margin:0; }
+.card { background:var(--card2); border-radius:24px; padding:32px 48px; box-sizing:border-box; }
+.plain, .txt { }
+ul.b, ol.b { margin:0; padding-inline-start:1.2em; display:flex; flex-direction:column; gap:12px; }
+ul.b li::marker { color:var(--accent); }
+ol.b li::marker { color:var(--head); }
+ul.sub, ol.sub { margin:8px 0 0; color:var(--muted); font-size:0.88em; }
+p.b { margin:0; }
+b.hl { color:var(--head); }
+.ic { color:var(--head); }
+.codebox { background:var(--card); border:2px solid var(--line); border-radius:20px; padding:20px 28px; box-sizing:border-box; }
+pre.code { font-family:'JetBrains Mono', 'Courier New', monospace; color:var(--head); margin:0; line-height:1.3; text-align:left; }
+.flow { display:flex; flex-direction:row; align-items:center; gap:0; justify-content:center; }
+.fbox { margin:0; min-height:110px; box-sizing:border-box; padding:12px 16px; background:var(--card); border:3px solid var(--head); border-radius:20px; font-weight:700; text-align:center; align-content:center; line-height:1.3; }
+.farrow { margin:0; width:56px; font-size:40px; color:var(--accent); text-align:center; }
+.tbl { width:100%; color:var(--text); background:var(--bg); }
+.tbl th { background:var(--card); color:var(--head); font-weight:700; text-align:right; }
+.tbl td { text-align:right; }
+.tbl tr:nth-child(even) td { background:var(--card2); }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/data-apps/index.html">אפליקציות משולבות נתונים</a></nav>
+<h1>יחידה 5: תכנות אסינכרוני: async, await ו-Task</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s01" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">יחידה 5</p>
+<h1 class="ctitle">תכנות אסינכרוני: async, await ו-Task</h1>
+<p class="csub">למה הממשק לא קופא כשמחכים לשרת</p>
+<div class="cmeta"><p class="cline">10 שעות · 5 מפגשים כפולים</p><p class="cline">תוצר: Repository אסינכרוני</p></div>
+<p class="cfoot">אפליקציות משולבות נתונים · C#</p>
+
+</section>
+<section id="s02" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">שאלת פתיחה</p>
+<h2 class="title">למה אפליקציה "לא מגיבה"?</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>לחצתם "טען", החלון קפא, ו-Windows כתב "Not Responding"</li><li>מה בדיוק החלון עושה בזמן הזה?</li><li>מלצר שמחכה ליד המטבח עד שהמנה מוכנה. מה הבעיה?</li></ul></div>
+<aside>האנלוגיה של המלצר מלווה את כל היחידה. מלצר סינכרוני: לוקח הזמנה, עומד במטבח עד שהמנה מוכנה, ורק אז ניגש לשולחן הבא. מלצר אסינכרוני: מוסר הזמנה, משרת שולחנות אחרים, וחוזר כשהמנה מוכנה.</aside>
+</section>
+<section id="s03" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 5 · async/await</p>
+<h2 class="title">חוט אחד, הרבה עבודה</h2>
+<div class="card" style="font-size:36px"><ul class="b"><li><b class="hl">חוט (Thread):</b> מסלול ביצוע של קוד</li><li>בחלון יש <b class="hl">חוט ממשק</b> אחד: מצייר, מגיב ללחיצות</li><li>אם החוט מחכה לשרת שנייה, אף אחד לא מצייר: החלון קופא</li><li>בשרת: כל בקשה תופסת חוט. חוט שמחכה למסד לא משרת אחרים</li></ul></div>
+
+</section>
+<section id="s04" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 5 · async/await</p>
+<h2 class="title">Task: הבטחה לתוצאה</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><span class="ic">⁦Task⁩</span>: עבודה שתסתיים בעתיד</li><li><span class="ic">⁦Task&lt;T&gt;⁩</span>: עבודה שתסתיים בעתיד ותחזיר T</li><li><span class="ic">⁦await⁩</span>: "תמשיך מכאן כשזה מוכן, ובינתיים שחרר את החוט"</li><li><span class="ic">⁦async⁩</span>: מסמן פעולה שיש בה <span class="ic">⁦await⁩</span></li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">// סינכרוני: החוט תקוע שנייה
+string html = client.GetString(url);
+ 
+// אסינכרוני: החוט חופשי בזמן ההמתנה
+string html = await client.GetStringAsync(url);</pre></div>
+
+</section>
+<section id="s05" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 5 · async/await</p>
+<h2 class="title">מה await עושה בפועל</h2>
+<div class="flow"><p class="fbox" style="width:374px;font-size:28px">הפעולה מתחילה</p><p class="farrow">←</p><p class="fbox" style="width:374px;font-size:28px">await: החוט משתחרר</p><p class="farrow">←</p><p class="fbox" style="width:374px;font-size:28px">התוצאה מגיעה</p><p class="farrow">←</p><p class="fbox" style="width:374px;font-size:28px">ממשיכים מאותה שורה</p></div>
+<div class="plain" style="font-size:36px"><ul class="b"><li>הקוד <b class="hl">נראה</b> רציף, אבל בין השורות החוט עשה דברים אחרים</li><li>בחלון WPF: ההמשך חוזר לחוט הממשק, ולכן מותר לעדכן פקדים אחרי <span class="ic">⁦await⁩</span></li><li><span class="ic">⁦await⁩</span> לא יוצר חוט חדש. הוא פשוט לא תופס אחד בזמן ההמתנה</li></ul></div>
+
+</section>
+<section id="s06" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 5 · async/await</p>
+<h2 class="title">כותבים פעולה אסינכרונית</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>שם הפעולה נגמר ב-<span class="ic">⁦Async⁩</span></li><li>מחזירה <span class="ic">⁦Task⁩</span> או <span class="ic">⁦Task&lt;T&gt;⁩</span>, לא <span class="ic">⁦void⁩</span></li><li>async "מדבק": מי שקורא לה צריך <span class="ic">⁦await⁩</span>, ולכן גם הוא async</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">public async Task&lt;int&gt; CountOpenForUserAsync(int userId)
+{
+    await using var conn = new SqlConnection(cs);
+    await conn.OpenAsync();
+    await using var cmd = new SqlCommand(
+        "SELECT COUNT(*) FROM Loans WHERE UserId=@u AND ReturnDate IS NULL", conn);
+    cmd.Parameters.AddWithValue("@u", userId);
+    return (int)(await cmd.ExecuteScalarAsync())!;
+}</pre></div>
+
+</section>
+<section id="s07" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 5 · async/await</p>
+<h2 class="title">כמה דברים במקביל: WhenAll</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>שלוש קריאות של שנייה, אחת אחרי השנייה: 3 שניות</li><li><span class="ic">⁦Task.WhenAll⁩</span>: מתחילים את שלושתן ומחכים לכולן: שנייה</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">await FetchAsync("books");
+await FetchAsync("loans");
+await FetchAsync("users");              // 3.0 שניות
+ 
+int[] results = await Task.WhenAll(
+    FetchAsync("books"),
+    FetchAsync("loans"),
+    FetchAsync("users"));               // 1.0 שניות</pre></div>
+<aside>זה הפלט האמיתי של Library.Lab (dotnet run -- async). להריץ בכיתה. אזהרה: אסור להריץ במקביל שתי פקודות על אותו SqlConnection או אותו DbContext. כל פעולה פותחת חיבור משלה, כמו בקוד הדוגמה.</aside>
+</section>
+<section id="s08" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 5 · async/await</p>
+<h2 class="title">ביטול: CancellationToken</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>המשתמש סגר את החלון, או עבר זמן רב מדי</li><li><span class="ic">⁦CancellationTokenSource⁩</span> מייצר אסימון; מעבירים אותו לפעולה</li><li>הפעולה זורקת <span class="ic">⁦OperationCanceledException⁩</span></li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">using var cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(300));
+try
+{
+    await FetchAsync("slow", cts.Token);
+}
+catch (OperationCanceledException)
+{
+    Console.WriteLine("בוטל אחרי 300ms");
+}</pre></div>
+
+</section>
+<section id="s09" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 5 · async/await</p>
+<h2 class="title">Deadlock: הבאג הקלאסי</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><span class="ic">⁦.Result⁩</span> או <span class="ic">⁦.Wait()⁩</span> <b class="hl">חוסמים</b> את החוט עד שהמשימה נגמרת</li><li>בחלון: חוט הממשק חסום, וההמשך של ה-await מחכה לחוט הממשק. שניהם מחכים זה לזה לנצח</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">// בחלון WPF: האפליקציה נתקעת לתמיד
+private void Load_Click(object sender, RoutedEventArgs e)
+{
+    var books = api.GetBooksAsync().Result;   // אסור
+}
+ 
+// נכון: async עד הסוף
+private async void Load_Click(object sender, RoutedEventArgs e)
+{
+    var books = await api.GetBooksAsync();
+}</pre></div>
+
+</section>
+<section id="s10" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 5 · async/await</p>
+<h2 class="title">async void: רק במטפלי אירועים</h2>
+<div class="card" style="font-size:36px"><ul class="b"><li><span class="ic">⁦async Task⁩</span>: הקורא יכול לחכות ולתפוס חריגות</li><li><span class="ic">⁦async void⁩</span>: אי אפשר לחכות לה, וחריגה בה מפילה את האפליקציה</li><li>מותר רק במטפל אירוע (Click) או ב-<span class="ic">⁦Execute⁩</span> של Command, ותמיד עם try/catch</li><li>בכל מקום אחר: <span class="ic">⁦async Task⁩</span></li></ul></div>
+
+</section>
+<section id="s11" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 5 · async/await</p>
+<h2 class="title">Race Condition</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>שני חוטים משנים את אותו משתנה באותו זמן</li><li><span class="ic">⁦count++⁩</span> הוא שלושה צעדים: קריאה, הוספה, כתיבה</li><li><span class="ic">⁦lock⁩</span> מבטיח שרק חוט אחד נכנס בכל רגע</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">int unsafeCount = 0, safeCount = 0;
+object gate = new();
+// 8 משימות, כל אחת מוסיפה 100,000
+unsafeCount++;
+lock (gate) { safeCount++; }
+ 
+// פלט אמיתי:
+// בלי lock: 799,230 (ציפינו ל-800,000)
+// עם lock:  800,000</pre></div>
+<aside>המספר "בלי lock" משתנה בכל הרצה, וזו בדיוק הנקודה. במסד הנתונים הבעיה המקבילה נפתרת בטרנזקציה (יחידה 3).</aside>
+</section>
+<section id="s12" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 5 · async/await</p>
+<h2 class="title">Task.Run: עבודה חישובית</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><span class="ic">⁦await⁩</span> על קלט/פלט (רשת, מסד, קובץ): לא צריך חוט נוסף</li><li>חישוב כבד (עיבוד תמונה, דוח ארוך): <span class="ic">⁦Task.Run⁩</span> מעביר אותו לחוט אחר</li><li>כך הממשק נשאר חופשי גם בזמן חישוב</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">var report = await Task.Run(() =&gt; BuildHugeReport(allLoans));
+StatusText = "הדוח מוכן";</pre></div>
+<aside>"עבודה ברקע עם Task" היא הרחבה בסעיף 9 של המחוון, ו"גישה אסינכרונית למסד" בסעיף 8.</aside>
+</section>
+<section id="s13" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">מה יקרה אם...?</p>
+<h2 class="title">מה יקרה אם...?</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>...נקרא <span class="ic">⁦.Result⁩</span> בתוך מטפל לחיצה ב-WPF?</li><li>...נכתוב <span class="ic">⁦async void⁩</span> בפעולה של Repository?</li><li>...נשכח <span class="ic">⁦await⁩</span> לפני <span class="ic">⁦SaveChangesAsync⁩</span>?</li><li>...נריץ <span class="ic">⁦WhenAll⁩</span> על שתי שאילתות באותו <span class="ic">⁦DbContext⁩</span>?</li></ul></div>
+
+</section>
+<section id="s14" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">כרטיס יציאה</p>
+<h2 class="title">לפני שיוצאים</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>מה await עושה לחוט בזמן ההמתנה?</li><li>למה <span class="ic">⁦.Result⁩</span> בחלון יכול לגרום ל-Deadlock?</li></ul></div>
+
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

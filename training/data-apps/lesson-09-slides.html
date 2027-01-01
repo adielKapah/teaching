@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 9: MVVM: מחברים את WPF לשרת</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>:root { --bg:#1D1464; --bg2:#17104F; --card:#2A2180; --card2:#241A78; --line:#3B3196; --text:#F4F2FF; --head:#00FFC5; --accent:#EC008C; --muted:#C9C3F2; }
+body { font-family:'Heebo', Arial, sans-serif; color:var(--text); }
+section { padding:128px; background:var(--bg); box-sizing:border-box; display:flex; flex-direction:column; gap:24px; line-height:1.5; }
+section.content { padding:64px 128px 128px; }
+section.cover { background:var(--bg2); justify-content:center; gap:28px; }
+.eyebrow { font-size:44px; font-weight:800; color:var(--accent); margin:0; }
+.ctitle { font-size:88px; font-weight:800; color:var(--head); line-height:1.2; margin:0; }
+.csub { font-size:40px; color:var(--text); margin:0; }
+.cmeta { display:flex; flex-direction:column; gap:4px; margin-top:24px; }
+.cline { font-size:32px; color:var(--muted); margin:0; }
+.cfoot { position:absolute; left:128px; bottom:64px; width:900px; font-size:24px; color:var(--muted); margin:0; text-align:left; }
+.pill { align-self:flex-start; font-size:24px; font-weight:700; color:var(--text); background:var(--accent); padding:4px 24px; border-radius:24px; margin:0; }
+.title { font-size:56px; font-weight:800; color:var(--head); line-height:1.2; margin:0; }
+.card { background:var(--card2); border-radius:24px; padding:32px 48px; box-sizing:border-box; }
+.plain, .txt { }
+ul.b, ol.b { margin:0; padding-inline-start:1.2em; display:flex; flex-direction:column; gap:12px; }
+ul.b li::marker { color:var(--accent); }
+ol.b li::marker { color:var(--head); }
+ul.sub, ol.sub { margin:8px 0 0; color:var(--muted); font-size:0.88em; }
+p.b { margin:0; }
+b.hl { color:var(--head); }
+.ic { color:var(--head); }
+.codebox { background:var(--card); border:2px solid var(--line); border-radius:20px; padding:20px 28px; box-sizing:border-box; }
+pre.code { font-family:'JetBrains Mono', 'Courier New', monospace; color:var(--head); margin:0; line-height:1.3; text-align:left; }
+.flow { display:flex; flex-direction:row; align-items:center; gap:0; justify-content:center; }
+.fbox { margin:0; min-height:110px; box-sizing:border-box; padding:12px 16px; background:var(--card); border:3px solid var(--head); border-radius:20px; font-weight:700; text-align:center; align-content:center; line-height:1.3; }
+.farrow { margin:0; width:56px; font-size:40px; color:var(--accent); text-align:center; }
+.tbl { width:100%; color:var(--text); background:var(--bg); }
+.tbl th { background:var(--card); color:var(--head); font-weight:700; text-align:right; }
+.tbl td { text-align:right; }
+.tbl tr:nth-child(even) td { background:var(--card2); }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/data-apps/index.html">אפליקציות משולבות נתונים</a></nav>
+<h1>יחידה 9: MVVM: מחברים את WPF לשרת</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s01" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">יחידה 9</p>
+<h1 class="ctitle">MVVM: מחברים את WPF לשרת</h1>
+<p class="csub">Binding, Commands, ולידציה ו-HttpClient</p>
+<div class="cmeta"><p class="cline">20 שעות · 10 מפגשים כפולים</p><p class="cline">תוצר: לקוח WPF מחובר ל-API (מטלה 3)</p></div>
+<p class="cfoot">אפליקציות משולבות נתונים · C#</p>
+
+</section>
+<section id="s02" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">שאלת פתיחה</p>
+<h2 class="title">איפה הלוגיקה של המסך?</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>כפתור "חפש": קורא טקסט מ-TextBox, קורא לשרת, ממלא DataGrid, משבית כפתור</li><li>כל זה ב-code-behind. איך בודקים את זה בלי ללחוץ?</li><li>מחר מחליפים את ה-DataGrid ב-ListBox. כמה קוד משתנה?</li></ul></div>
+<aside>המטרה: להראות שקוד שמכיר את הפקדים קשור אליהם. MVVM מפריד: ה-ViewModel מחזיק נתונים ופעולות, ה-View רק מציג ומקשר.</aside>
+</section>
+<section id="s03" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 9 · MVVM ו-HttpClient</p>
+<h2 class="title">שלוש השכבות של MVVM</h2>
+<div class="flow"><p class="fbox" style="width:374px;font-size:28px">View (XAML)</p><p class="farrow">←</p><p class="fbox" style="width:374px;font-size:28px">Binding</p><p class="farrow">←</p><p class="fbox" style="width:374px;font-size:28px">ViewModel (C#)</p><p class="farrow">←</p><p class="fbox" style="width:374px;font-size:28px">Model ו-ApiClient</p></div>
+<div class="plain" style="font-size:36px"><ul class="b"><li><b class="hl">View:</b> XAML בלבד. לא יודע מאיפה הנתונים</li><li><b class="hl">ViewModel:</b> מאפיינים ופקודות. <b class="hl">לא מכיר את הפקדים</b></li><li><b class="hl">Model:</b> הנתונים (DTO) והגישה לשרת</li><li>הדבק ביניהם: <b class="hl">Binding</b></li></ul></div>
+
+</section>
+<section id="s04" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 9 · MVVM ו-HttpClient</p>
+<h2 class="title">Binding: קשר בין פקד למאפיין</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><span class="ic">⁦DataContext⁩</span>: האובייקט שממנו ה-Binding קורא</li><li><span class="ic">⁦{Binding Search}⁩</span>: מאפיין <span class="ic">⁦Search⁩</span> של ה-DataContext</li><li><span class="ic">⁦UpdateSourceTrigger=PropertyChanged⁩</span>: מעדכן בכל הקשה, לא רק ביציאה מהשדה</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">&lt;TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"/&gt;
+&lt;TextBlock Text="{Binding Status}"/&gt;
+&lt;DataGrid ItemsSource="{Binding Books}" SelectedItem="{Binding Selected}"/&gt;
+public MainWindow()
+{
+    InitializeComponent();
+    DataContext = new BooksViewModel(api);   // השורה היחידה ב-code-behind
+}</pre></div>
+<aside>השוואה ל-Razor Pages: `asp-for` הוא Model Binding חד-פעמי בשליחת טופס. ב-WPF ה-Binding חי: כל שינוי במאפיין מופיע מיד במסך, וכל הקלדה מעדכנת את המאפיין.</aside>
+</section>
+<section id="s05" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 9 · MVVM ו-HttpClient</p>
+<h2 class="title">INotifyPropertyChanged</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:28px">public abstract class ViewModelBase : INotifyPropertyChanged
+{
+    public event PropertyChangedEventHandler? PropertyChanged;
+ 
+    protected bool Set&lt;T&gt;(ref T field, T value,
+                          [CallerMemberName] string? name = null)
+    {
+        if (EqualityComparer&lt;T&gt;.Default.Equals(field, value)) return false;
+        field = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        return true;
+    }
+}
+ 
+private string status = "";
+public string Status { get =&gt; status; set =&gt; Set(ref status, value); }</pre></div>
+<aside>נקודות לשקף:
+- ה-View צריך לדעת שמאפיין השתנה
+- ה-ViewModel מפעיל את האירוע PropertyChanged עם שם המאפיין
+- מחלקת בסיס אחת לכל ה-ViewModels: ירושה (דרישת חובה 5)</aside>
+</section>
+<section id="s06" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 9 · MVVM ו-HttpClient</p>
+<h2 class="title">ObservableCollection</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><span class="ic">⁦List&lt;T&gt;⁩</span> לא מודיע כשמוסיפים או מוחקים פריט: ה-DataGrid לא מתעדכן</li><li><span class="ic">⁦ObservableCollection&lt;T&gt;⁩</span> מודיע על כל שינוי ברשימה</li><li>מנקים וממלאים, לא מחליפים את האוסף עצמו</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">public ObservableCollection&lt;BookDto&gt; Books { get; } = [];
+ 
+Books.Clear();
+foreach (BookDto b in await api.GetBooksAsync(Search))
+    Books.Add(b);
+ 
+Books.Remove(Selected!);</pre></div>
+
+</section>
+<section id="s07" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 9 · MVVM ו-HttpClient</p>
+<h2 class="title">ICommand: כפתור בלי Click</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><span class="ic">⁦Command="{Binding LoadCommand}"⁩</span> במקום <span class="ic">⁦Click="..."⁩</span></li><li><span class="ic">⁦Execute⁩</span>: מה עושים. <span class="ic">⁦CanExecute⁩</span>: האם הכפתור פעיל</li><li>הכפתור מושבת לבד כש-<span class="ic">⁦CanExecute⁩</span> מחזיר false</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:28px">public class RelayCommand(Action&lt;object?&gt; execute,
+                          Func&lt;object?, bool&gt;? canExecute = null) : ICommand
+{
+    public event EventHandler? CanExecuteChanged
+    {
+        add =&gt; CommandManager.RequerySuggested += value;
+        remove =&gt; CommandManager.RequerySuggested -= value;
+    }
+    public bool CanExecute(object? p) =&gt; canExecute?.Invoke(p) ?? true;
+    public void Execute(object? p) =&gt; execute(p);
+}</pre></div>
+
+</section>
+<section id="s08" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 9 · MVVM ו-HttpClient</p>
+<h2 class="title">AsyncCommand: פקודה שקוראת לשרת</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:26px">public class AsyncCommand(Func&lt;Task&gt; execute, Func&lt;bool&gt;? canExecute = null) : ICommand
+{
+    private bool running;
+    public event EventHandler? CanExecuteChanged
+    {
+        add =&gt; CommandManager.RequerySuggested += value;
+        remove =&gt; CommandManager.RequerySuggested -= value;
+    }
+    public bool CanExecute(object? p) =&gt; !running &amp;&amp; (canExecute?.Invoke() ?? true);
+    public async void Execute(object? p)
+    {
+        running = true;
+        CommandManager.InvalidateRequerySuggested();
+        try { await execute(); }
+        finally { running = false; CommandManager.InvalidateRequerySuggested(); }
+    }
+}</pre></div>
+<aside>נקודות לשקף:
+- הכפתור מושבת בזמן שהפקודה רצה: אין לחיצה כפולה
+- async void מותר כאן בלבד: Execute הוא מטפל אירוע</aside>
+</section>
+<section id="s09" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 9 · MVVM ו-HttpClient</p>
+<h2 class="title">ApiClient: הלקוח מדבר עם השרת</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:24px;line-height:1.2">public class ApiClient
+{
+    private readonly HttpClient http =
+        new() { BaseAddress = new Uri("https://localhost:7001/") };
+ 
+    public async Task&lt;List&lt;BookDto&gt;&gt; GetBooksAsync(string? search = null)
+    {
+        string url = string.IsNullOrWhiteSpace(search)
+            ? "api/books" : $"api/books?search={Uri.EscapeDataString(search)}";
+        return await http.GetFromJsonAsync&lt;List&lt;BookDto&gt;&gt;(url) ?? [];
+    }
+ 
+    public async Task SaveBookAsync(BookDto book)
+    {
+        var response = book.Id == 0
+            ? await http.PostAsJsonAsync("api/books", book)
+            : await http.PutAsJsonAsync($"api/books/{book.Id}", book);
+        await EnsureOk(response);
+    }
+}</pre></div>
+<aside>נקודות לשקף:
+- HttpClient אחד לכל האפליקציה, עם כתובת בסיס
+- GetFromJsonAsync: GET והמרה מ-JSON לאובייקט
+- PostAsJsonAsync, PutAsJsonAsync: המרה לאובייקט ל-JSON ושליחה</aside>
+</section>
+<section id="s10" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 9 · MVVM ו-HttpClient</p>
+<h2 class="title">קודי סטטוס להודעות למשתמש</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>ה-ViewModel תופס <span class="ic">⁦ApiException⁩</span> ומציג ב-<span class="ic">⁦Status⁩</span></li><li><span class="ic">⁦HttpRequestException⁩</span>: השרת בכלל לא זמין</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">private static async Task EnsureOk(HttpResponseMessage response)
+{
+    if (response.IsSuccessStatusCode) return;
+    string message = response.StatusCode switch
+    {
+        HttpStatusCode.Unauthorized =&gt; "צריך להתחבר מחדש",
+        HttpStatusCode.Forbidden    =&gt; "אין לך הרשאה לפעולה הזו",
+        HttpStatusCode.NotFound     =&gt; "הפריט לא נמצא",
+        _ =&gt; await response.Content.ReadAsStringAsync()   // 400: הודעת השרת
+    };
+    throw new ApiException(message);
+}</pre></div>
+
+</section>
+<section id="s11" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 9 · MVVM ו-HttpClient</p>
+<h2 class="title">ViewModel שלם</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:24px">public class BooksViewModel : ViewModelBase
+{
+    private readonly ApiClient api;
+    private string search = "", status = "";
+    public ObservableCollection&lt;BookDto&gt; Books { get; } = [];
+    public string Search { get =&gt; search; set =&gt; Set(ref search, value); }
+    public string Status { get =&gt; status; set =&gt; Set(ref status, value); }
+    public ICommand LoadCommand { get; }
+ 
+    public BooksViewModel(ApiClient api)
+    {
+        this.api = api;
+        LoadCommand = new AsyncCommand(LoadAsync);
+    }
+ 
+    private async Task LoadAsync()
+    {
+        Status = "טוען...";
+        try</pre></div>
+
+</section>
+<section id="s11_2" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 9 · MVVM ו-HttpClient</p>
+<h2 class="title">ViewModel שלם (המשך)</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:24px">        {
+            var list = await api.GetBooksAsync(Search);
+            Books.Clear();
+            foreach (var b in list) Books.Add(b);
+            Status = $"נמצאו {Books.Count} ספרים";
+        }
+        catch (HttpRequestException) { Status = "אין חיבור לשרת"; }
+    }
+}</pre></div>
+
+</section>
+<section id="s12" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 9 · MVVM ו-HttpClient</p>
+<h2 class="title">Value Converter</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>ממיר ערך לתצוגה: מספר לצבע, bool לנראות</li><li><b class="hl">הרחבה בסעיף 9 של המחוון</b></li><li><span class="ic">⁦BooleanToVisibilityConverter⁩</span> מובנה; את השאר כותבים</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:24px">public class AvailabilityToBrushConverter : IValueConverter
+{
+    public object Convert(object value, Type t, object p, CultureInfo c) =&gt;
+        value is int available &amp;&amp; available &gt; 0 ? Brushes.SeaGreen : Brushes.IndianRed;
+ 
+    public object ConvertBack(object value, Type t, object p, CultureInfo c) =&gt;
+        throw new NotSupportedException();
+}
+&lt;UserControl.Resources&gt;
+    &lt;conv:AvailabilityToBrushConverter x:Key="AvailBrush"/&gt;
+&lt;/UserControl.Resources&gt;
+&lt;TextBlock Text="{Binding Available}"
+           Foreground="{Binding Available, Converter={StaticResource AvailBrush}}"/&gt;</pre></div>
+
+</section>
+<section id="s13" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 9 · MVVM ו-HttpClient</p>
+<h2 class="title">ולידציה בלקוח: INotifyDataErrorInfo</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">public string Title { get =&gt; title; set { Set(ref title, value); Validate(); } }
+ 
+private void Validate()
+{
+    Check(nameof(Title), Title.Trim().Length &lt; 2 ? "שם הספר קצר מדי" : null);
+    Check(nameof(YearText), !int.TryParse(YearText, out int y) || y &gt; DateTime.Today.Year
+        ? "שנה לא תקינה" : null);
+}
+ 
+SaveCommand = new AsyncCommand(SaveAsync, () =&gt; !HasErrors);
+&lt;TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged,
+                ValidatesOnNotifyDataErrors=True}"/&gt;</pre></div>
+<aside>נקודות לשקף:
+- ה-ViewModel מחזיק מילון שגיאות לכל מאפיין
+- ErrorsChanged מודיע ל-View, וה-TextBox מקבל מסגרת אדומה
+- כפתור "שמור" פעיל רק כש-!HasErrors
+- דרישת חובה 4: ממשק עם ולידציה. ומחלקת ולידציה משלכם: סעיף 9</aside>
+</section>
+<section id="s14" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 9 · MVVM ו-HttpClient</p>
+<h2 class="title">ניווט ב-MVVM</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>ה-ViewModel הראשי מחזיק <span class="ic">⁦CurrentView⁩</span></li><li><span class="ic">⁦DataTemplate⁩</span> ב-XAML: לכל סוג ViewModel יש View</li><li>אירוע <span class="ic">⁦LoggedIn⁩</span> של <span class="ic">⁦LoginViewModel⁩</span> מחליף מסך</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">&lt;Window.Resources&gt;
+    &lt;DataTemplate DataType="{x:Type vm:LoginViewModel}"&gt;
+        &lt;views:LoginView/&gt;
+    &lt;/DataTemplate&gt;
+    &lt;DataTemplate DataType="{x:Type vm:BooksViewModel}"&gt;
+        &lt;views:BooksView/&gt;
+    &lt;/DataTemplate&gt;
+&lt;/Window.Resources&gt;
+&lt;ContentControl Content="{Binding CurrentView}"/&gt;</pre></div>
+
+</section>
+<section id="s15" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 9 · MVVM ו-HttpClient</p>
+<h2 class="title">CommunityToolkit.Mvvm: אחרי שהבנתם</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">public partial class ToolkitBooksViewModel(ApiClient api) : ObservableObject
+{
+    [ObservableProperty]
+    private string search = "";       // נוצר: public string Search { get; set; }
+ 
+    public ObservableCollection&lt;BookDto&gt; Books { get; } = [];
+ 
+    [RelayCommand]
+    private async Task LoadAsync()    // נוצר: public IAsyncRelayCommand LoadCommand
+    {
+        Books.Clear();
+        foreach (var b in await api.GetBooksAsync(Search)) Books.Add(b);
+    }
+}</pre></div>
+<aside>נקודות לשקף:
+- [ObservableProperty] כותב את המאפיין ואת ההודעה
+- [RelayCommand] כותב את הפקודה
+- בבחינה: "מה המחולל כתב בשבילך?" צריך לדעת לענות</aside>
+</section>
+<section id="s16" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">מה יקרה אם...?</p>
+<h2 class="title">מה יקרה אם...?</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>...<span class="ic">⁦Status⁩</span> יהיה מאפיין רגיל בלי <span class="ic">⁦Set⁩</span>?</li><li>...<span class="ic">⁦Books⁩</span> יהיה <span class="ic">⁦List⁩</span> ולא <span class="ic">⁦ObservableCollection⁩</span>?</li><li>...ה-ViewModel יקבל <span class="ic">⁦TextBox⁩</span> בבנאי?</li><li>...השרת לא רץ כשלוחצים "טען"?</li></ul></div>
+
+</section>
+<section id="s17" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 9 · MVVM ו-HttpClient</p>
+<h2 class="title">מטלה 3: לקוח WPF מחובר</h2>
+<div class="card" style="font-size:36px"><ol class="b"><li>כל מסכי הפרויקט מחוברים ל-API דרך ApiClient. אין SqlConnection בלקוח</li><li>ViewModelBase משותף, ו-ViewModel לכל מסך. code-behind כמעט ריק</li><li>Commands עם CanExecute, ופעולות async</li><li>טופס עם ולידציה (INotifyDataErrorInfo) והודעת שגיאה מהשרת</li><li>Converter אחד לפחות</li><li>הודעה ברורה כשהשרת לא זמין</li></ol></div>
+
+</section>
+<section id="s18" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">כרטיס יציאה</p>
+<h2 class="title">לפני שיוצאים</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>למה ה-ViewModel לא מכיר את ה-View?</li><li>מה קורה בלי <span class="ic">⁦INotifyPropertyChanged⁩</span>?</li></ul></div>
+
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

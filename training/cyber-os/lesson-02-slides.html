@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מצגת יחידה 2: פייתון: יסודות</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #16212E; }
+section { padding: 128px 128px 160px; box-sizing: border-box; display: flex; flex-direction: column; line-height: 1.5; }
+section.content { background: #FBFBF8; }
+section.dark { background: #16212E; justify-content: center; gap: 32px; }
+h1, h2, h3 { font-family: 'Rubik', Arial, sans-serif; margin: 0; }
+.dt { color: #FBFBF8; font-weight: 700; line-height: 1.2; }
+h1.dt { font-size: 96px; }
+h2.dt { font-size: 80px; }
+.dsub { color: #A9C7C2; font-size: 40px; margin: 0; }
+.bigbadge { width: 160px; height: 160px; border-radius: 80px; background: #22B5A3; display: flex; align-items: center; justify-content: center; }
+.bbn { font-family: 'Rubik', Arial, sans-serif; font-size: 80px; font-weight: 700; color: #16212E; margin: 0; line-height: 1; }
+.th { display: flex; flex-direction: row; align-items: center; gap: 32px; margin-bottom: 40px; }
+.th h2 { font-size: 60px; font-weight: 700; color: #16212E; line-height: 1.2; flex: 1; }
+.badge { width: 88px; height: 88px; border-radius: 44px; background: #148F81; display: flex; align-items: center; justify-content: center; flex: none; }
+.bn { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 700; color: #FBFBF8; margin: 0; line-height: 1; }
+.foot { position: absolute; right: 128px; bottom: 64px; width: 900px; text-align: right; font-size: 24px; color: #5B6876; margin: 0; }
+.pn { position: absolute; left: 128px; bottom: 64px; width: 120px; text-align: left; font-size: 24px; color: #5B6876; margin: 0; }
+.ic { color: #A3324F; }
+.row { display: flex; flex-direction: row; gap: 48px; align-items: flex-start; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+ul { margin: 0; padding-inline-start: 1.2em; }
+li { margin-bottom: 14px; }
+li ul { margin-top: 10px; }
+li ul li { font-size: 0.85em; margin-bottom: 8px; }
+.plain { font-size: 40px; margin: 0; }
+.plain.sm { font-size: 30px; }
+.key { width: 600px; flex: none; background: #E7F6F3; border-radius: 24px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; }
+.kh { font-size: 30px; font-weight: 700; color: #137A6E; margin: 0; }
+.kt { font-size: 36px; margin: 0; color: #16212E; }
+.keyline { font-size: 28px; color: #4A5568; margin: 24px 0 0; }
+.q { background: #FDF1E3; border-radius: 24px; padding: 48px; box-sizing: border-box; display: flex; flex-direction: row; gap: 40px; align-items: flex-start; }
+.qm { font-family: 'Rubik', Arial, sans-serif; font-size: 120px; font-weight: 800; color: #B5671A; margin: 0; line-height: 1; width: 100px; flex: none; text-align: center; }
+.qi { font-size: 40px; margin: 0 0 12px; }
+.cbox { flex: none; background: #1E293B; border-radius: 20px; padding: 24px 28px; box-sizing: border-box; }
+.code { font-family: 'JetBrains Mono', 'Courier New', monospace; color: #E2E8F0; margin: 0; line-height: 1.25; text-align: left; }
+.cards { display: grid; gap: 32px; }
+.card { border-radius: 24px; padding: 36px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; }
+.card.m { background: #E7F6F3; }
+.card.a { background: #FDF1E3; }
+.card h3 { font-size: 40px; font-weight: 700; line-height: 1.25; }
+.card.m h3 { color: #137A6E; }
+.card.a h3 { color: #9A5512; }
+.cmps { display: flex; flex-direction: row; gap: 64px; }
+.cmp { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.ch { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 700; text-align: center; border-radius: 16px; padding: 12px 24px; margin: 0; }
+.ch.m { background: #148F81; color: #FBFBF8; }
+.ch.a { background: #F29E38; color: #16212E; }
+.steps { display: flex; flex-direction: row; align-items: stretch; gap: 16px; }
+.step { flex: 1; background: #E7F6F3; border-radius: 20px; padding: 28px 24px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.sn { width: 80px; height: 80px; border-radius: 40px; background: #148F81; display: flex; align-items: center; justify-content: center; flex: none; }
+.snt { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 700; color: #FBFBF8; margin: 0; line-height: 1; }
+.stx { font-size: 30px; margin: 0; text-align: right; align-self: stretch; }
+.sarr { width: 40px; height: 22px; background: #8A99A8; align-self: center; flex: none; }
+.skey { font-size: 30px; color: #4A5568; margin: 40px 0 0; }
+.tb { width: 100%; color: #16212E; }
+.tb th { background: #16212E; color: #FBFBF8; font-weight: 700; text-align: right; }
+.tb td { text-align: right; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/cyber-os/index.html">הגנת סייבר ומערכות הפעלה</a></nav>
+<h1>מצגת יחידה 2: פייתון: יסודות</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s01" dir="rtl" lang="he" class="dark cover"><div class="bigbadge"><p class="bbn">2</p></div><h1 class="dt">פייתון: יסודות</h1><p class="dsub">יחידה 2 · 25 שעות · ממה שאתם יודעים ב-C# לפייתון</p></section><section id="s02" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">2</p></div><h2>למה פייתון בחלופה</h2></div><div class="row"><div class="col" style="font-size:44px"><ul><li>קוד קצר: שרת רשת שלם בכמה עשרות שורות</li><li>ספריות מובנות: socket, threading, ssl, sqlite3, hashlib</li><li>כך כותבים כלים בתעשיית הסייבר</li><li>אתם כבר מתכנתים: נלמד מה שונה</li></ul></div><div class="key"><p class="kh">נקודת מפתח</p><p class="kt">אותם רעיונות כמו ב-C#, תחביר אחר.</p></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">2</p></section><section id="s03" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">2</p></div><h2>C# מול פייתון: התחביר</h2></div><div class="cmps"><div class="cmp"><p class="ch m">C#</p><div style="font-size:36px"><ul><li><span class="ic">int x = 5;</span></li><li>סוגריים מסולסלים ונקודה-פסיק</li><li><span class="ic">if (x &gt; 3) { ... }</span></li><li>טיפוס נקבע בהגדרה</li></ul></div></div><div class="cmp"><p class="ch a">פייתון</p><div style="font-size:36px"><ul><li><span class="ic">x = 5</span></li><li>הזחה (4 רווחים) קובעת בלוק</li><li><span class="ic">if x &gt; 3:</span></li><li>טיפוס נקבע בזמן ריצה</li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">3</p></section><section id="s04" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">2</p></div><h2>משתנים, קלט ופלט</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li><span class="ic">input</span> תמיד מחזיר מחרוזת</li><li>ממירים עם <span class="ic">int()</span> או <span class="ic">float()</span></li><li>f-string לעיצוב פלט</li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">name = input("שם: ")
+age = int(input("גיל: "))
+if age &gt;= 18:
+    print(f"שלום {name}, אתה בגיר")
+elif age &gt;= 16:
+    print("כמעט")
+else:
+    print("צעיר")</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">4</p></section><section id="s05" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">2</p></div><h2>טיפוסים בסיסיים</h2></div><table class="tb" style="font-size:28px"><tr><th style="width:16%">טיפוס</th><th style="width:39%">דוגמה</th><th style="width:45%">הערה</th></tr><tr><td>int</td><td>42</td><td>בלי גבול גודל</td></tr><tr><td>float</td><td>3.14</td><td></td></tr><tr><td>str</td><td>"שלום"</td><td>לא ניתן לשינוי</td></tr><tr><td>bool</td><td>True / False</td><td>אות גדולה</td></tr><tr><td>None</td><td>None</td><td>כמו null</td></tr><tr><td>bytes</td><td>b"abc"</td><td>מה שעובר ברשת</td></tr></table><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">5</p></section><section id="s06" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">2</p></div><h2>לולאות</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li><span class="ic">range(start, stop, step)</span> בלי stop</li><li><span class="ic">enumerate</span> נותן אינדקס וערך</li><li><span class="ic">zip</span> עובר על שתי רשימות יחד</li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">for i in range(1, 6, 2):      # 1 3 5
+    print(i)
+
+names = ["dana", "noa", "yossi"]
+for i, n in enumerate(names):
+    print(i, n)
+
+count = 0
+while count &lt; 3:
+    count += 1                # אין ++ בפייתון</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">6</p></section><section id="s07" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">2</p></div><h2>מחרוזות וחיתוך</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li>אינדקס שלילי סופר מהסוף</li><li><span class="ic">[start:stop:step]</span></li><li>מחרוזת לא ניתנת לשינוי</li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">s = "hello, cyber"
+s[0]        # 'h'
+s[-1]       # 'r'
+s[0:5]      # 'hello'
+s[::-1]     # הפוך
+s.split(",")          # ['hello', ' cyber']
+"-".join(["a", "b"])  # 'a-b'
+s.strip(), s.upper(), s.find("cy")
+"cy" in s             # True</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">7</p></section><section id="s08" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">2</p></div><h2>פונקציות</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li><span class="ic">def</span> ושם בסגנון snake_case</li><li>ערכי ברירת מחדל ופרמטרים בשם</li><li>אפשר להחזיר כמה ערכים (tuple)</li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">def is_valid_port(port, low=1, high=65535):
+    """מחזיר True אם הפורט בטווח."""
+    return low &lt;= port &lt;= high
+
+def min_max(values):
+    return min(values), max(values)
+
+lo, hi = min_max([5, 2, 9])
+print(is_valid_port(80), is_valid_port(70000))
+print(is_valid_port(80, high=1023))</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">8</p></section><section id="s09" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">2</p></div><h2>ארבעה מבני נתונים</h2></div><div class="cards" style="grid-template-columns:repeat(2,1fr)"><div class="card m"><h3>list</h3><div style="font-size:30px"><ul><li><span class="ic">[22, 80, 443]</span></li><li>סדר, ניתנת לשינוי</li><li>כמו <span class="ic">List&lt;T&gt;</span></li></ul></div></div><div class="card a"><h3>tuple</h3><div style="font-size:30px"><ul><li><span class="ic">(10, 20)</span></li><li>לא ניתנת לשינוי</li><li>להחזרת כמה ערכים</li></ul></div></div><div class="card m"><h3>dict</h3><div style="font-size:30px"><ul><li><span class="ic">{"ssh": 22}</span></li><li>מפתח לערך</li><li>כמו <span class="ic">Dictionary&lt;K,V&gt;</span></li></ul></div></div><div class="card a"><h3>set</h3><div style="font-size:30px"><ul><li><span class="ic">{1, 2, 3}</span></li><li>בלי כפילויות</li><li>חיתוך ואיחוד מהירים</li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">9</p></section><section id="s10" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">2</p></div><h2>list comprehension</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li>רשימה חדשה בשורה אחת</li><li>אפשר עם תנאי</li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">squares = [x * x for x in range(5)]
+# [0, 1, 4, 9, 16]
+
+ports = [22, 80, 443, 5000, 8080]
+well_known = [p for p in ports if p &lt;= 1023]
+# [22, 80, 443]
+
+counts = {}
+for w in "a b a c a".split():
+    counts[w] = counts.get(w, 0) + 1</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">10</p></section><section id="s11" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">2</p></div><h2>קבצים עם with</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li><span class="ic">with</span> סוגר את הקובץ גם אם יש שגיאה</li><li>כמו <span class="ic">using</span> ב-C#</li><li>תמיד לציין <span class="ic">encoding="utf-8"</span></li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">with open("auth.log", encoding="utf-8") as f:
+    for line in f:
+        print(line.strip())
+
+with open("out.txt", "w", encoding="utf-8") as f:
+    f.write("שורה ראשונה\n")</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">11</p></section><section id="s12" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">2</p></div><h2>חריגות</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li><span class="ic">try</span> / <span class="ic">except</span> / <span class="ic">finally</span></li><li>תופסים חריגה מסוימת, לא הכול</li><li><span class="ic">raise</span> כדי לזרוק</li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">def safe_int(text, default=0):
+    try:
+        return int(text)
+    except ValueError:
+        return default
+    finally:
+        pass   # רץ תמיד
+
+if port &gt; 65535:
+    raise ValueError("פורט לא חוקי")</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">12</p></section><section id="s13" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">2</p></div><h2>JSON</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li>הפורמט שנשלח בפרוטוקול שלנו</li><li><span class="ic">dumps</span>/<span class="ic">loads</span> למחרוזת</li><li><span class="ic">dump</span>/<span class="ic">load</span> לקובץ</li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">import json
+msg = {"cmd": "LOGIN", "name": "dana"}
+text = json.dumps(msg)       # dict -&gt; str
+back = json.loads(text)      # str -&gt; dict
+print(back["cmd"])
+
+with open("cfg.json", "w", encoding="utf-8") as f:
+    json.dump(msg, f, ensure_ascii=False)</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">13</p></section><section id="s14" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">2</p></div><h2>str מול bytes: הכי חשוב ליחידות הבאות</h2></div><div class="cmps"><div class="cmp"><p class="ch m">str</p><div style="font-size:36px"><ul><li>טקסט: תווים</li><li><span class="ic">"שלום"</span> באורך 4</li><li>מה שהתוכנית מעבדת</li></ul></div></div><div class="cmp"><p class="ch a">bytes</p><div style="font-size:36px"><ul><li>רצף בתים 0-255</li><li><span class="ic">"שלום".encode()</span> באורך 8</li><li><b>רק bytes עוברים ב-socket</b></li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">14</p></section><section id="s15" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">2</p></div><h2>encode ו-decode</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li>UTF-8: עברית = 2 בתים לתו</li><li>שוכחים לקודד? <span class="ic">TypeError</span> ב-send</li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">text = "שלום"
+data = text.encode("utf-8")
+print(len(text), len(data))   # 4 8
+print(data)
+# b'\xd7\xa9\xd7\x9c\xd7\x95\xd7\x9d'
+print(data.decode("utf-8"))   # שלום
+print(data.hex(" "))          # d7 a9 d7 9c ...</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">15</p></section><section id="s16" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">2</p></div><h2>טעויות נפוצות של מתכנתי C#</h2></div><div class="col" style="font-size:44px"><ul><li>שכחתם נקודתיים בסוף <span class="ic">if</span> או <span class="ic">for</span></li><li>הזחה מעורבת: טאבים ורווחים</li><li><span class="ic">input</span> מחזיר מחרוזת: <span class="ic">"5" + 1</span> זו שגיאה</li><li><span class="ic">=</span> מול <span class="ic">==</span></li><li>רשימה כערך ברירת מחדל <span class="ic">def f(a=[])</span>: משותפת לכל הקריאות</li><li><span class="ic">++</span> לא קיים: <span class="ic">x += 1</span></li></ul></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">16</p></section><section id="s17" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">2</p></div><h2>אתגר: ניתוח לוג התחברויות</h2></div><div class="q"><p class="qm">?</p><div class="col"><p class="qi">כתבו פונקציה שמקבלת את קובץ <span class="ic">auth.log</span> ומחזירה מילון: משתמש וכמה ניסיונות התחברות כושלים היו לו. מי חשוד?</p></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">17</p><aside>זה שאלות 5-6 בדף העבודה. הפתרון ב-code/solutions.py. מחברים: ביחידה 8 נבנה נעילה אחרי 3 ניסיונות.</aside></section></div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

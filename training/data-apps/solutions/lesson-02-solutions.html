@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 2: מסד נתונים: תכנון, נרמול ו-SQL · פתרונות לדף העבודה</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/data-apps/index.html">אפליקציות משולבות נתונים</a></nav>
+<p class="dl">⬇ <a href="lesson-02-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-2-מסד-נתונים-תכנון-נרמול-ו-sql-פתרונות-לדף-העבודה">יחידה
+2: מסד נתונים: תכנון, נרמול ו-SQL · פתרונות לדף העבודה</h1>
+<h1 id="פתרונות-מסד-נתונים-ו-sql">פתרונות: מסד נתונים ו-SQL</h1>
+<p><strong>1.</strong> א. כיתה-תלמיד: אחד-לרבים (בכיתה הרבה תלמידים,
+תלמיד בכיתה אחת). ב. תלמיד-חוג: רבים-לרבים. ג. מדינה-בירה: אחד-לאחד. ד.
+רופא-תור: אחד-לרבים. ה. שחקן-משחק: רבים-לרבים (בכל משחק כמה שחקנים, כל
+שחקן בהרבה משחקים).</p>
+<p><strong>2.</strong> טבלאות: Owners(Id, Name, Phone), Animals(Id,
+Name, Species, OwnerId), Vets(Id, Name), Visits(Id, AnimalId, VetId,
+VisitDate), Treatments(Id, Name, Price), VisitTreatments(Id, VisitId,
+TreatmentId, Notes). VisitTreatments היא טבלת הקישור (ביקור-טיפול,
+רבים-לרבים). אפשר לראות גם ב-Visits טבלת קישור בין חיה לווטרינר.</p>
+<p><strong>3.</strong> א. 1NF: בתא אחד כמה ערכים. ב. צריך לעדכן את כל
+השורות של יא1; אם שוכחים אחת, יש סתירה (Update Anomaly). המורה תלויה
+בכיתה ולא בתלמיד: הפרה של 3NF. ג.</p>
+<ul>
+<li><p>Classes(Id, Name, Teacher) עם PK על Id.</p></li>
+<li><p>Students(Id, Name, ClassId) עם FK ל-Classes.</p></li>
+<li><p>Courses(Id, Name).</p></li>
+<li><p>StudentCourses(Id, StudentId, CourseId) עם FK לשתיהן: טבלת
+הקישור.</p></li>
+</ul>
+<p><strong>4.</strong></p>
+<pre class="csharp"><code>SELECT Title, Author FROM Books WHERE Year &lt; 1960 ORDER BY Year;</code></pre>
+<p><strong>5.</strong></p>
+<pre class="csharp"><code>INSERT INTO Categories (Name) VALUES (N&#39;שירה&#39;);
+INSERT INTO Books (Title, Author, Year, Copies, CategoryId)
+VALUES (N&#39;שירים&#39;, N&#39;רחל&#39;, 1930, 1, 5);</code></pre>
+<p><strong>6.</strong></p>
+<pre class="csharp"><code>UPDATE Loans SET ReturnDate = CAST(GETDATE() AS DATE) WHERE Id = 1;</code></pre>
+<p><strong>7.</strong> השוואה ל-NULL עם = תמיד מחזירה “לא ידוע”, ולכן
+השאילתה מחזירה <strong>אפס שורות</strong>, בלי שגיאה. הנכון: WHERE
+ReturnDate IS NULL.</p>
+<p><strong>8.</strong></p>
+<pre class="csharp"><code>SELECT b.Title, c.Name AS Category
+FROM Books b JOIN Categories c ON c.Id = b.CategoryId;</code></pre>
+<p><strong>9.</strong></p>
+<pre class="csharp"><code>SELECT u.FullName, b.Title, l.DueDate
+FROM Loans l
+JOIN Users u ON u.Id = l.UserId
+JOIN Books b ON b.Id = l.BookId
+WHERE l.ReturnDate IS NULL;</code></pre>
+<p><strong>10.</strong></p>
+<pre class="csharp"><code>SELECT u.FullName, b.Title, r.Rating
+FROM Reviews r
+JOIN Users u ON u.Id = r.UserId
+JOIN Books b ON b.Id = r.BookId
+WHERE r.Rating &gt;= 4;</code></pre>
+<p><strong>11.</strong> חייבים LEFT JOIN ו-COUNT על עמודה מהטבלה הימנית
+(לא COUNT(*), שהיה סופר 1 לקטגוריה ריקה):</p>
+<pre class="csharp"><code>SELECT c.Name, COUNT(b.Id) AS BooksCount
+FROM Categories c LEFT JOIN Books b ON b.CategoryId = c.Id
+GROUP BY c.Name;</code></pre>
+<p><strong>12.</strong> AVG על מספר שלם מחזיר שלם ב-SQL Server, לכן
+ממירים:</p>
+<pre class="csharp"><code>SELECT b.Title, AVG(CAST(r.Rating AS DECIMAL(3,1))) AS AvgRating
+FROM Books b JOIN Reviews r ON r.BookId = b.Id
+GROUP BY b.Title
+HAVING COUNT(r.Id) &gt;= 2;</code></pre>
+<p>בנתוני הדמה יש רק ביקורת אחת, לכן התוצאה ריקה. כדאי להוסיף ביקורות
+ולבדוק שוב.</p>
+<p><strong>13.</strong></p>
+<pre class="csharp"><code>SELECT u.FullName
+FROM Users u LEFT JOIN Loans l ON l.UserId = u.Id
+WHERE u.Role = &#39;Student&#39; AND l.Id IS NULL;</code></pre>
+<p>פתרון אחר עם NOT EXISTS (SELECT 1 FROM Loans l WHERE l.UserId = u.Id)
+מתקבל.</p>
+<p><strong>14.</strong></p>
+<pre class="csharp"><code>CREATE VIEW vBookStats AS
+SELECT b.Id, b.Title, b.Copies,
+COUNT(l.Id) AS OpenLoans,
+b.Copies - COUNT(l.Id) AS Available
+FROM Books b
+LEFT JOIN Loans l ON l.BookId = b.Id AND l.ReturnDate IS NULL
+GROUP BY b.Id, b.Title, b.Copies;</code></pre>
+<p>שימו לב: התנאי ReturnDate IS NULL בתוך ה-ON, ולא ב-WHERE. ב-WHERE הוא
+היה מעלים ספרים בלי השאלות פתוחות.</p>
+<p><strong>15.</strong></p>
+<pre class="csharp"><code>SELECT TOP 1 u.FullName, COUNT(*) AS Loans
+FROM Loans l JOIN Users u ON u.Id = l.UserId
+GROUP BY u.FullName
+ORDER BY COUNT(*) DESC;</code></pre>
+<p>אם יש תיקו, TOP 1 WITH TIES מחזיר את כולם.</p>
+<p><strong>16.</strong> נבדק לפי מחוון מטלה 1.</p>
+
+</main></body></html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מדריך למורה – בלוק 4: התפלגות נורמלית, תקנון ונרמול</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/ai-unit5/index.html">נושאי ליבה בבינה מלאכותית (יחידה 5)</a></nav>
+<p class="dl">⬇ <a href="lesson-04-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="מדריך-למורה-בלוק-4-התפלגות-נורמלית-תקנון-ונרמול">מדריך למורה –
+בלוק 4: התפלגות נורמלית, תקנון ונרמול</h1>
+<h1 id="מבט-על-הבלוק">מבט על הבלוק</h1>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 62%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>שעות</strong></th>
+<th>10 (שיעורים 16–25)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>פרקים בתוכנית</strong></td>
+<td>2.2 התפלגות נורמלית, 2.3 תקנון ונרמול</td>
+</tr>
+<tr class="even">
+<td><strong>חומרים</strong></td>
+<td>מצגת b04-slides.pptx, דף עבודה ופתרונות, מחברות b04_normal
+ו־b04_scalers, בוחן 4 ומחוון</td>
+</tr>
+</tbody>
+</table>
+<p><strong>מטרות ביצועיות.</strong> בסוף הבלוק התלמיד:</p>
+<ol type="1">
+<li><p>מתאר התפלגות נורמלית ומזהה אותה בהיסטוגרמה.</p></li>
+<li><p>מחשב ציון תקן Z ביד ובקוד, ומשתמש בכלל 68–95–99.7 להערכת
+שכיחות.</p></li>
+<li><p>קובע אם ערך חריג לפי IQR ולפי Z, ומנמק; מבחין בין שגיאת נתונים
+לערך נדיר אמיתי.</p></li>
+<li><p>מחשב ביד MinMax, Standard ו־Robust לעמודה, ו־Normalizer
+לשורה.</p></li>
+<li><p>מסביר למה מנרמלים לפני אלגוריתם מבוסס מרחק, ולמה עושים fit על
+train בלבד.</p></li>
+<li><p>מזהה סקיילר מקוד ובוחר סקיילר לפי הבעיה.</p></li>
+</ol>
+<p><strong>הרחבה (לא בבגרות):</strong> PDF ו־CDF, norm.cdf.</p>
+<p><strong>הקשר ליחידה 3:</strong> התלמידים כבר השתמשו ב־MinMaxScaler
+וב־StandardScaler בקוד. כאן הדגש על חישוב ביד, על RobustScaler
+ו־Normalizer, ועל בחירה מנומקת.</p>
+<h1 id="שיעורים-1620-התפלגות-נורמלית-z-וחריגים">שיעורים 16–20: התפלגות
+נורמלית, Z וחריגים</h1>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 78%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שיעור</th>
+<th>מהלך (5 / 15 / 20 / 5 דקות)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>16</td>
+<td>פתיחה: היסטוגרמה של גבהים. הקניה: צורת הפעמון, μ ו־σ. תרגול: מחברת
+b04_normal חלק 1 (פעמונים עם σ שונה). יציאה: “מה קורה לפעמון כש־σ
+גדל?”</td>
+</tr>
+<tr class="even">
+<td>17</td>
+<td>פתיחה: “ציון 80 במתמטיקה או 70 בהיסטוריה – מה טוב יותר?” הקניה: Z.
+תרגול: דף עבודה 1–2, מחברת חלק 2. יציאה: Z של ערך שווה לממוצע</td>
+</tr>
+<tr class="odd">
+<td>18</td>
+<td>פתיחה: ציור פעמון. הקניה: כלל 68–95–99.7. תרגול: דף עבודה 3. יציאה:
+“איזה אחוז מתחת ל־μ−σ?” (כ־16%)</td>
+</tr>
+<tr class="even">
+<td>19</td>
+<td>פתיחה: “ילד בן 0 ביוטיוב”. הקניה: IQR מול Z, שגיאה מול ערך נדיר.
+תרגול: דף עבודה 4–5, מחברת חלק 3. יציאה: חריג לפי IQR ולא לפי Z – אפשרי?
+(כן)</td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td>תרגול מסכם על נורמלית וחריגים: שאלות בגרות (מבחן 1 שאלה 1 סעיפים
+1–7). הרחבה למתקדמים: norm.cdf</td>
+</tr>
+</tbody>
+</table>
+<p><strong>שיעור 17 – מה להדגיש:</strong> Z מחושב עם σ של
+<strong>אוכלוסייה</strong>. בבגרות הפונקציה sod_2 במבחן 1 מחשבת בדיוק את
+זה, והתלמיד משלים (y - sod_1(X)) / sod_2(X).</p>
+<p><strong>שיעור 19 – חריג לפי Z:</strong> התוכנית לא קובעת סף. אנחנו
+מלמדים לנמק לפי הכלל ומקבלים כל קביעה מנומקת. משפט מומלץ לתלמידים: “Z =
+2.66, כלומר יותר מ־2 סטיות תקן מעל הממוצע. לפי הכלל רק כ־2.5% מהערכים
+גבוהים כל כך, ולכן הערך נדיר.”</p>
+<h1 id="שיעורים-2125-תקנון-ונרמול">שיעורים 21–25: תקנון ונרמול</h1>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 78%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שיעור</th>
+<th>מהלך</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>21</td>
+<td>פתיחה: טבלת הגיל וההכנסה – מי קרוב ל־A? הקניה: למה מנרמלים, MinMax.
+תרגול: חישוב ביד בשקף, דף עבודה 6, מחברת b04_scalers חלק 1. יציאה: מה
+קורה ל־MinMax כשמוסיפים חריג?</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>הקניה: StandardScaler (= Z לכל עמודה). תרגול: דף עבודה 7, מחברת חלק
+2 (מימוש ביד מול sklearn, scaler.mean_, scaler.scale_)</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>הקניה: RobustScaler. תרגול: “מה מבצעת הפונקציה” (מבחן 2 שאלה 1
+סעיפים 8–9), דף עבודה 8, מחברת חלק 3</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>הקניה: Normalizer לפי שורה; fit על train. תרגול: דף עבודה 9, מחברת
+חלק 4. יציאה: “למה ערך test יכול לצאת 1.33 ב־MinMax?”</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>טבלת “איזה סקיילר לבחור”, שקף הנוסחאות, שאלת הבגרות בדף העבודה (15
+דק’), בוחן 4 (25 דק’)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>שיעור 21 – הדגמה שעובדת:</strong> בטבלת הגיל וההכנסה, חשבו על
+הלוח: A–B: √(35² + 100²) ≈ 106; A–C: √(1² + 4000²) ≈ 4000. “B בן 60 ו־A
+בן 25, ובכל זאת B ‘קרוב’.” אחרי MinMax התמונה מתהפכת. המחברת מראה את זה
+בקוד.</p>
+<p><strong>שיעור 23 – שימו לב:</strong> RobustScaler של sklearn
+ו־np.percentile מחשבים רבעונים באינטרפולציה. בשאלה ידנית, אם השאלה נותנת
+את הרבעונים – משתמשים בהם; אם לא – שיטת החצאים.</p>
+<p><strong>שיעור 24 – Normalizer:</strong> זו הטעות הכי נפוצה בבלוק.
+כדאי לכתוב על הלוח מטריצה 3×2, לסמן בצבע אחד את העמודה ש־MinMax עובד
+עליה ובצבע אחר את השורה ש־Normalizer עובד עליה.</p>
+<h1 id="טעויות-נפוצות">טעויות נפוצות</h1>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 34%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>טעות</th>
+<th>איך מזהים</th>
+<th>מה אומרים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Z עם σ של מדגם</td>
+<td>תשובה מעט שונה מהמחוון</td>
+<td>נרמול ותקנון = אוכלוסייה</td>
+</tr>
+<tr class="even">
+<td>“Z שלילי = טעות”</td>
+<td>התלמיד משמיט את הסימן</td>
+<td>שלילי = מתחת לממוצע</td>
+</tr>
+<tr class="odd">
+<td>95% “מעל” μ+2σ</td>
+<td>בלבול בין בפנים לבחוץ</td>
+<td>95% <strong>בתוך</strong> הטווח; 2.5% מעליו</td>
+</tr>
+<tr class="even">
+<td>Normalizer כמו MinMax</td>
+<td>מנרמל עמודה</td>
+<td>Normalizer עובד על שורה</td>
+</tr>
+<tr class="odd">
+<td>fit על כל הנתונים</td>
+<td>scaler.fit(X) לפני החלוקה</td>
+<td>הנתונים של test “דולפים” לאימון</td>
+</tr>
+<tr class="even">
+<td>MinMax לחריגים</td>
+<td>כל הערכים נדחסים ליד 0</td>
+<td>חריג אמיתי – Robust</td>
+</tr>
+<tr class="odd">
+<td>חושבים שנרמול משנה את צורת ההתפלגות</td>
+<td>“אחרי StandardScaler זה נורמלי”</td>
+<td>הסקיילרים משנים סקאלה ומיקום, לא צורה</td>
+</tr>
+</tbody>
+</table>
+<h1 id="שאלות-לבדיקה-עצמית-של-המורה">שאלות לבדיקה עצמית של המורה</h1>
+<ol type="1">
+<li><p>אחרי StandardScaler, מה הממוצע ומה סטיית התקן של העמודה? (0
+ו־1)</p></li>
+<li><p>אחרי MinMax על train, האם ערך test יכול להיות שלילי? (כן, אם הוא
+קטן מהמינימום של train)</p></li>
+<li><p>האם Normalizer משנה את מרחק הקוסינוס בין שתי דוגמאות?
+(לא)</p></li>
+</ol>
+
+</main></body></html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 6: שירותי רשת: ASP.NET Core Web API</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>:root { --bg:#1D1464; --bg2:#17104F; --card:#2A2180; --card2:#241A78; --line:#3B3196; --text:#F4F2FF; --head:#00FFC5; --accent:#EC008C; --muted:#C9C3F2; }
+body { font-family:'Heebo', Arial, sans-serif; color:var(--text); }
+section { padding:128px; background:var(--bg); box-sizing:border-box; display:flex; flex-direction:column; gap:24px; line-height:1.5; }
+section.content { padding:64px 128px 128px; }
+section.cover { background:var(--bg2); justify-content:center; gap:28px; }
+.eyebrow { font-size:44px; font-weight:800; color:var(--accent); margin:0; }
+.ctitle { font-size:88px; font-weight:800; color:var(--head); line-height:1.2; margin:0; }
+.csub { font-size:40px; color:var(--text); margin:0; }
+.cmeta { display:flex; flex-direction:column; gap:4px; margin-top:24px; }
+.cline { font-size:32px; color:var(--muted); margin:0; }
+.cfoot { position:absolute; left:128px; bottom:64px; width:900px; font-size:24px; color:var(--muted); margin:0; text-align:left; }
+.pill { align-self:flex-start; font-size:24px; font-weight:700; color:var(--text); background:var(--accent); padding:4px 24px; border-radius:24px; margin:0; }
+.title { font-size:56px; font-weight:800; color:var(--head); line-height:1.2; margin:0; }
+.card { background:var(--card2); border-radius:24px; padding:32px 48px; box-sizing:border-box; }
+.plain, .txt { }
+ul.b, ol.b { margin:0; padding-inline-start:1.2em; display:flex; flex-direction:column; gap:12px; }
+ul.b li::marker { color:var(--accent); }
+ol.b li::marker { color:var(--head); }
+ul.sub, ol.sub { margin:8px 0 0; color:var(--muted); font-size:0.88em; }
+p.b { margin:0; }
+b.hl { color:var(--head); }
+.ic { color:var(--head); }
+.codebox { background:var(--card); border:2px solid var(--line); border-radius:20px; padding:20px 28px; box-sizing:border-box; }
+pre.code { font-family:'JetBrains Mono', 'Courier New', monospace; color:var(--head); margin:0; line-height:1.3; text-align:left; }
+.flow { display:flex; flex-direction:row; align-items:center; gap:0; justify-content:center; }
+.fbox { margin:0; min-height:110px; box-sizing:border-box; padding:12px 16px; background:var(--card); border:3px solid var(--head); border-radius:20px; font-weight:700; text-align:center; align-content:center; line-height:1.3; }
+.farrow { margin:0; width:56px; font-size:40px; color:var(--accent); text-align:center; }
+.tbl { width:100%; color:var(--text); background:var(--bg); }
+.tbl th { background:var(--card); color:var(--head); font-weight:700; text-align:right; }
+.tbl td { text-align:right; }
+.tbl tr:nth-child(even) td { background:var(--card2); }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/data-apps/index.html">אפליקציות משולבות נתונים</a></nav>
+<h1>יחידה 6: שירותי רשת: ASP.NET Core Web API</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s01" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">יחידה 6</p>
+<h1 class="ctitle">שירותי רשת: ASP.NET Core Web API</h1>
+<p class="csub">השרת שכל הלקוחות מדברים איתו</p>
+<div class="cmeta"><p class="cline">20 שעות · 10 מפגשים כפולים</p><p class="cline">תוצר: API עם CRUD מלא ובדיקות בקובץ .http (מטלה 2)</p></div>
+<p class="cfoot">אפליקציות משולבות נתונים · C#</p>
+
+</section>
+<section id="s02" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">שאלת פתיחה</p>
+<h2 class="title">למה שהלקוח לא ידבר ישר עם המסד?</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>ה-WPF של כל תלמיד מחזיק מחרוזת חיבור למסד. מה הבעיה?</li><li>מחר יש גם אתר ואפליקציה לטלפון. מי בודק שתלמיד לא מוחק ספרים?</li><li>איפה צריכים לשבת הכללים: "רק ספרנית מוסיפה ספר"?</li></ul></div>
+<aside>מסקנה: הכללים, הסיסמאות והגישה למסד יושבים במקום אחד שהלקוח לא שולט בו: השרת. כל לקוח, מכל פלטפורמה, עובר דרכו. זה "שרת-לקוח" במחוון.</aside>
+</section>
+<section id="s03" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 6 · Web API</p>
+<h2 class="title">התמונה המלאה</h2>
+<div class="flow"><p class="fbox" style="width:230px;font-size:24px">לקוח WPF</p><p class="farrow">←</p><p class="fbox" style="width:230px;font-size:24px">HTTP + JSON</p><p class="farrow">←</p><p class="fbox" style="width:230px;font-size:24px">Controller</p><p class="farrow">←</p><p class="fbox" style="width:230px;font-size:24px">Service</p><p class="farrow">←</p><p class="fbox" style="width:230px;font-size:24px">Repository</p><p class="farrow">←</p><p class="fbox" style="width:230px;font-size:24px">מסד</p></div>
+<div class="plain" style="font-size:36px"><ul class="b"><li>הלקוח שולח <b class="hl">בקשת HTTP</b> ומקבל <b class="hl">JSON</b></li><li>השרת הוא ה-Logic וה-Data מהיחידות הקודמות, עם שכבה חדשה מלמעלה: Controllers</li><li>אותו שרת ישמש את ה-WPF, את האתר, ואולי טלפון</li></ul></div>
+
+</section>
+<section id="s04" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 6 · Web API</p>
+<h2 class="title">HTTP: בקשה ותגובה</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><b class="hl">בקשה:</b> פועל, כתובת, כותרות, ולפעמים גוף</li><li><b class="hl">תגובה:</b> קוד סטטוס, כותרות, ולפעמים גוף</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">POST https://localhost:7001/api/books HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOi...
+ 
+{ "title": "דיונה", "author": "פרנק הרברט", "year": 1965, "copies": 3, "categoryId": 1 }
+ 
+HTTP/1.1 201 Created
+Location: https://localhost:7001/api/books/6
+Content-Type: application/json
+ 
+{ "id": 6, "title": "דיונה", "author": "פרנק הרברט", "year": 1965, ... }</pre></div>
+
+</section>
+<section id="s05" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 6 · Web API</p>
+<h2 class="title">REST: משאבים ופעלים</h2>
+<table class="tbl" style="font-size:28px"><tr><th>פעולה</th><th>פועל</th><th>כתובת</th><th>תגובה טובה</th></tr><tr><td>כל הספרים</td><td>GET</td><td><span class="ic">⁦api/books⁩</span></td><td>200 עם רשימה</td></tr><tr><td>ספר אחד</td><td>GET</td><td><span class="ic">⁦api/books/5⁩</span></td><td>200, או 404</td></tr><tr><td>הוספה</td><td>POST</td><td><span class="ic">⁦api/books⁩</span></td><td>201 עם הספר החדש</td></tr><tr><td>עדכון</td><td>PUT</td><td><span class="ic">⁦api/books/5⁩</span></td><td>204, או 404</td></tr><tr><td>מחיקה</td><td>DELETE</td><td><span class="ic">⁦api/books/5⁩</span></td><td>204, או 404</td></tr><tr><td>חיפוש</td><td>GET</td><td><span class="ic">⁦api/books?search=רובוט⁩</span></td><td>200</td></tr></table>
+
+</section>
+<section id="s06" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 6 · Web API</p>
+<h2 class="title">קודי סטטוס שחייבים לדעת</h2>
+<table class="tbl" style="font-size:24px"><tr><th>קוד</th><th>שם</th><th>מתי</th></tr><tr><td>200</td><td>OK</td><td>הצליח, יש תוצאה</td></tr><tr><td>201</td><td>Created</td><td>נוצר משאב חדש</td></tr><tr><td>204</td><td>No Content</td><td>הצליח, אין מה להחזיר</td></tr><tr><td>400</td><td>Bad Request</td><td>הקלט לא תקין או כלל עסקי הופר</td></tr><tr><td>401</td><td>Unauthorized</td><td>לא הזדהית (אין טוקן)</td></tr><tr><td>403</td><td>Forbidden</td><td>הזדהית, אבל אסור לך</td></tr><tr><td>404</td><td>Not Found</td><td>אין משאב כזה</td></tr><tr><td>500</td><td>Server Error</td><td>באג בשרת</td></tr></table>
+
+</section>
+<section id="s07" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 6 · Web API</p>
+<h2 class="title">JSON</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>טקסט שמתאר אובייקטים: <span class="ic">⁦{ }⁩</span> אובייקט, <span class="ic">⁦[ ]⁩</span> מערך</li><li>ASP.NET Core ממיר אוטומטית: אובייקט C# ל-JSON ובחזרה (System.Text.Json)</li><li>שמות מאפיינים באות קטנה ברשת: <span class="ic">⁦Title⁩</span> הופך ל-<span class="ic">⁦title⁩</span></li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">[
+  { "id": 1, "title": "דיונה", "author": "פרנק הרברט",
+    "year": 1965, "copies": 3, "categoryName": "מדע בדיוני", "available": 2 },
+  { "id": 3, "title": "קוד נקי", "author": "רוברט מרטין",
+    "year": 2008, "copies": 1, "categoryName": "מדעי המחשב", "available": 1 }
+]</pre></div>
+
+</section>
+<section id="s08" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 6 · Web API</p>
+<h2 class="title">פרויקט Web API</h2>
+<div class="card" style="font-size:36px"><ol class="b"><li>Add &gt; New Project &gt; ASP.NET Core Web API, עם Controllers</li><li>מפנים ל-Logic ול-Models</li><li>מוחקים את דוגמת WeatherForecast</li><li>בכתובת: <span class="ic">⁦https://localhost:7001⁩</span> (בקובץ <span class="ic">⁦launchSettings.json⁩</span>)</li></ol>
+<ul class="b"><li>הפרויקט הזה הוא <b class="hl">סביבה חסרת מצב</b> שהמחוון ממליץ עליה מתשפ"ח</li></ul></div>
+
+</section>
+<section id="s09" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 6 · Web API</p>
+<h2 class="title">Controller ראשון</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">[ApiController]
+[Route("api/[controller]")]
+public class BooksController(IBookService service) : ControllerBase
+{
+    [HttpGet]                                   // GET api/books?search=...
+    public async Task&lt;ActionResult&lt;List&lt;BookDto&gt;&gt;&gt; GetAll(string? search) =&gt;
+        await service.GetAllAsync(search);
+ 
+    [HttpGet("{id:int}")]                       // GET api/books/5
+    public async Task&lt;ActionResult&lt;BookDto&gt;&gt; Get(int id)
+    {
+        BookDto? book = await service.GetAsync(id);
+        return book is null ? NotFound() : book;
+    }
+}</pre></div>
+<aside>נקודות לשקף:
+- [ApiController]: ולידציה אוטומטית ותשובות 400
+- [Route("api/[controller]")]: הכתובת api/books
+- הפעולות מחזירות אובייקטים או ActionResult</aside>
+</section>
+<section id="s10" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 6 · Web API</p>
+<h2 class="title">הוספה, עדכון ומחיקה</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:24px;line-height:1.15">[HttpPost]
+public async Task&lt;ActionResult&lt;BookDto&gt;&gt; Create(BookDto dto)
+{
+    try
+    {
+        BookDto created = await service.AddAsync(dto);
+        return CreatedAtAction(nameof(Get), new { id = created.Id }, created);
+    }
+    catch (BusinessRuleException ex) { return BadRequest(ex.Message); }
+}
+ 
+[HttpPut("{id:int}")]
+public async Task&lt;IActionResult&gt; Update(int id, BookDto dto)
+{
+    if (id != dto.Id) return BadRequest("המזהה בכתובת שונה מהמזהה בגוף");
+    return await service.UpdateAsync(dto) ? NoContent() : NotFound();
+}
+ 
+[HttpDelete("{id:int}")]
+public async Task&lt;IActionResult&gt; Delete(int id) =&gt;
+    await service.DeleteAsync(id) ? NoContent() : NotFound();</pre></div>
+
+</section>
+<section id="s11" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 6 · Web API</p>
+<h2 class="title">DTO: מה עובר ברשת</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>לא מחזירים את הישות של המסד: יש בה סיסמאות, ניווטים ומחזוריות</li><li>DTO מכיל בדיוק את מה שהלקוח צריך, כולל שדות מחושבים</li><li><span class="ic">⁦User⁩</span> עם <span class="ic">⁦PasswordHash⁩</span> לעולם לא יוצא מהשרת</li></ul></div>
+<table class="tbl" style="font-size:28px"><tr><th>ישות <span class="ic">⁦Book⁩</span></th><th><span class="ic">⁦BookDto⁩</span></th></tr><tr><td><span class="ic">⁦CategoryId⁩</span> ו-<span class="ic">⁦Category⁩</span> (אובייקט)</td><td><span class="ic">⁦CategoryId⁩</span> ו-<span class="ic">⁦CategoryName⁩</span> (מחרוזת)</td></tr><tr><td><span class="ic">⁦Loans⁩</span> (רשימה)</td><td><span class="ic">⁦Available⁩</span> (מספר מחושב)</td></tr><tr><td>משמשת את המסד</td><td>משמשת את הרשת</td></tr></table>
+
+</section>
+<section id="s12" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 6 · Web API</p>
+<h2 class="title">ולידציה בשרת</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">public class BookDto
+{
+    public int Id { get; set; }
+ 
+    [Required(ErrorMessage = "חובה להזין שם ספר")]
+    [StringLength(100, MinimumLength = 2)]
+    public string Title { get; set; } = "";
+ 
+    [Range(1450, 2100, ErrorMessage = "שנה לא תקינה")]
+    public int Year { get; set; }
+ 
+    [Range(1, int.MaxValue, ErrorMessage = "יש לבחור קטגוריה")]
+    public int CategoryId { get; set; }
+}</pre></div>
+<aside>נקודות לשקף:
+- DataAnnotations על ה-DTO
+- [ApiController] בודק לבד ומחזיר 400 עם רשימת השגיאות
+- כלל עסקי שאי אפשר לבטא כמאפיין: בודקים ב-Service וזורקים BusinessRuleException</aside>
+</section>
+<section id="s13" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 6 · Web API</p>
+<h2 class="title">הזרקת תלויות (DI)</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>ה-Controller מבקש <span class="ic">⁦IBookService⁩</span> בבנאי. מי יוצר אותו?</li><li>ב-<span class="ic">⁦Program.cs⁩</span> רושמים: לכל ממשק, איזה מימוש</li><li><span class="ic">⁦AddScoped⁩</span>: מופע חדש לכל בקשה</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">var builder = WebApplication.CreateBuilder(args);
+string cs = builder.Configuration.GetConnectionString("Library")!;
+ 
+builder.Services.AddScoped&lt;IBookRepository&gt;(_ =&gt; new BookRepository(cs));
+builder.Services.AddScoped&lt;IBookService, BookService&gt;();
+builder.Services.AddControllers();
+ 
+var app = builder.Build();
+app.MapControllers();
+app.Run();</pre></div>
+<aside>כאן גם רואים את הערך של הממשק מיחידה 3: כדי לעבור ל-EF Core משנים שורה אחת ב-Program.cs.</aside>
+</section>
+<section id="s14" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 6 · Web API</p>
+<h2 class="title">appsettings.json</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>הגדרות מחוץ לקוד: מחרוזת חיבור, כתובות, רמת לוג</li><li>סודות (מפתחות) לא כאן: ב-User Secrets (יחידה 10)</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:24px">{
+  "ConnectionStrings": {
+    "Library": "Server=(localdb)\\MSSQLLocalDB;Database=LibraryDb;Trusted_Connection=True;TrustServerCer
+        tificate=True"
+  },
+  "Logging": { "LogLevel": { "Default": "Information" } }
+}</pre></div>
+
+</section>
+<section id="s15" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 6 · Web API</p>
+<h2 class="title">בודקים בלי לקוח: קובץ .http</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>Visual Studio מריץ בקשות ישר מהקובץ: Send Request</li><li>בודקים כל קוד סטטוס: 200, 201, 400, 404</li><li>הקובץ הוא גם תיעוד: כך עובדים עם ה-API שלכם</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:24px">@host = https://localhost:7001
+ 
+### כל הספרים
+GET {{host}}/api/books
+ 
+### ספר שלא קיים: 404
+GET {{host}}/api/books/999
+ 
+### ולידציה נכשלת: 400
+POST {{host}}/api/books
+Content-Type: application/json
+ 
+{ "title": "", "author": "", "year": 3000, "categoryId": 0 }</pre></div>
+
+</section>
+<section id="s16" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 6 · Web API</p>
+<h2 class="title">Stateless: השרת לא זוכר</h2>
+<div class="card" style="font-size:36px"><ul class="b"><li>כל בקשה עומדת בפני עצמה. השרת לא זוכר "מי שלח קודם"</li><li>לכן כל בקשה צריכה להביא את כל מה שצריך: מזהה, וטוקן (יחידה 10)</li><li><b class="hl">יתרון:</b> אפשר להריץ כמה שרתים, להפעיל מחדש, ולשרת אלפי לקוחות</li><li>WCF ו-Session היו מחזיקים מצב. כאן המצב במסד ובטוקן</li></ul></div>
+
+</section>
+<section id="s17" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 6 · Web API</p>
+<h2 class="title">OpenAPI ו-CORS בקצרה</h2>
+<div class="card" style="font-size:36px"><ul class="b"><li><b class="hl">OpenAPI:</b> קובץ JSON שמתאר את כל ה-API: כתובות, פרמטרים, טיפוסים. בכתובת <span class="ic">⁦/openapi/v1.json⁩</span>. המקבילה המודרנית של WSDL</li><li><b class="hl">CORS:</b> דפדפן לא מרשה לאתר מכתובת אחת לקרוא לשרת בכתובת אחרת, אלא אם השרת אישר</li><li>WPF לא דפדפן, ולכן CORS לא נוגע אליו. נחזור לזה ביחידה 11</li></ul></div>
+
+</section>
+<section id="s18" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">מה יקרה אם...?</p>
+<h2 class="title">מה יקרה אם...?</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>...ה-Controller יחזיר את ישות <span class="ic">⁦User⁩</span> כמו שהיא?</li><li>...לא נשים <span class="ic">⁦[ApiController]⁩</span> ונשלח DTO ריק?</li><li>...נחזיר 200 עם הודעה "לא נמצא" במקום 404?</li><li>...נשכח לרשום את <span class="ic">⁦IBookService⁩</span> ב-Program.cs?</li></ul></div>
+
+</section>
+<section id="s19" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 6 · Web API</p>
+<h2 class="title">מטלה 2: ה-API של הפרויקט</h2>
+<div class="card" style="font-size:36px"><ol class="b"><li>Controller לכל ישות מרכזית, ולפחות לשתי ישויות CRUD מלא</li><li>פעולה אחת לפחות שמחזירה נתונים מכמה טבלאות (JOIN או View)</li><li>DTO לכל מה שיוצא ונכנס. אף ישות עם סיסמה לא יוצאת</li><li>ולידציה בשרת: DataAnnotations וכלל עסקי אחד לפחות</li><li>קודי סטטוס נכונים: 200, 201, 204, 400, 404</li><li>קובץ <span class="ic">⁦.http⁩</span> שבודק כל פעולה, כולל מקרי שגיאה</li></ol></div>
+
+</section>
+<section id="s20" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">כרטיס יציאה</p>
+<h2 class="title">לפני שיוצאים</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>מה ההבדל בין 401, 403 ו-404?</li><li>למה מחזירים DTO ולא את הישות?</li></ul></div>
+
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

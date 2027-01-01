@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מדריך למורה, יחידה 8: רשתות קונבולוציה והעברת למידה</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/ml-deep-learning/index.html">למידת מכונה ולמידה עמוקה</a></nav>
+<p class="dl">⬇ <a href="lesson-08-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="מדריך-למורה-יחידה-8-רשתות-קונבולוציה-והעברת-למידה">מדריך למורה,
+יחידה 8: רשתות קונבולוציה והעברת למידה</h1>
+<p>מסננים, padding, stride ו-pooling, מסווג ספרות, ומודל מאומן מראש על
+תמונות שצילמתם</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 14%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>פרקים בתוכנית</strong></th>
+<th><strong>שעות</strong></th>
+<th><strong>דרישות קדם</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>13</td>
+<td>50</td>
+<td>יחידה 7 (Keras), יחידה 2 (תמונה כמערך)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="למה-היחידה-הזאת">למה היחידה הזאת</h1>
+<p>רוב פרויקטי הגמר בחלופה עוסקים בתמונות: פסולת למיחזור, מחלות עלים,
+כתב יד, זיהוי חפצים. רשת Dense על תמונה מאבדת את המבנה המרחבי ומתפוצצת
+במספר הפרמטרים, ו-CNN פותרת את שתי הבעיות. העברת למידה היא הדרך המעשית
+לפרויקט עם מאות תמונות שהתלמידים צילמו בעצמם, והיא גם דרך טבעית לעמוד
+בדרישת כלי ה-AI מתשפ״ז (מודל מאומן מראש בתוך הפרויקט).</p>
+<h1 id="מטרות-למידה">מטרות למידה</h1>
+<p>בסוף היחידה התלמיד יודע:</p>
+<p>• להסביר למה Dense לא מתאימה לתמונות, ומה ש-CNN מוסיפה (שיתוף משקלות
+ומקומיות).</p>
+<p>• לחשב קונבולוציה ביד על מטריצה קטנה, ולממש אותה ב-NumPy.</p>
+<p>• לחשב גודל פלט עם padding ו-stride: (n + 2p - f) / s + 1.</p>
+<p>• לחשב פרמטרים של Conv2D: (f·f·c_in + 1)·c_out.</p>
+<p>• לבנות ולאמן CNN ב-Keras על MNIST, ולקרוא את ה-summary.</p>
+<p>• להשתמש ב-augmentation ובהעברת למידה (MobileNetV2) על תיקיית
+תמונות.</p>
+<p>• לתאר ברמת ״קלט ופלט״ את ResNet ואת YOLO.</p>
+<h1 id="פריסת-השיעורים">פריסת השיעורים</h1>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 20%" />
+<col style="width: 7%" />
+<col style="width: 43%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>נושא</strong></th>
+<th><strong>ש'</strong></th>
+<th><strong>תוכן</strong></th>
+<th><strong>פעילות ותוצר</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>למה לא Dense על תמונות</td>
+<td>3</td>
+<td>מספר פרמטרים, אובדן מבנה, רגישות למיקום</td>
+<td>חישוב פרמטרים ל-Dense על 224x224x3</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>קונבולוציה ביד</td>
+<td>6</td>
+<td>מסנן, מכפלה וסכום, מפת מאפיינים, מסנני קצוות</td>
+<td>קונבולוציה ידנית ו-NumPy</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>padding, stride ו-pooling</td>
+<td>5</td>
+<td>valid ו-same, גודל פלט, max pooling, ערוצים</td>
+<td>טבלת צורות לרשת שלמה</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>CNN ב-Keras</td>
+<td>8</td>
+<td>Conv2D, MaxPooling2D, Flatten, Dense, summary, אימון על MNIST,
+מטריצת בלבול</td>
+<td>מסווג ספרות</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>ספירת פרמטרים ומה הרשת רואה</td>
+<td>4</td>
+<td>פרמטרים לכל שכבה, ויזואליזציה של מסננים ומפות</td>
+<td>חישוב ובדיקה</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>נתונים משלכם ו-augmentation</td>
+<td>6</td>
+<td>image_dataset_from_directory, חלוקה, RandomFlip/RandomRotation,
+איסוף אתי</td>
+<td>תיקיית תמונות כיתתית</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>העברת למידה</td>
+<td>8</td>
+<td>מודל מאומן מראש, הקפאה, ראש חדש, fine-tuning, נרמול לפי המודל</td>
+<td>מסווג על תמונות שצולמו</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>ResNet, YOLO וזיהוי פנים</td>
+<td>4</td>
+<td>חיבורי דילוג, תיבות תוחמות, מתי להשתמש במודל מוכן</td>
+<td>הדגמה ודיון</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>מטלת ביצוע</td>
+<td>6</td>
+<td>מסווג תמונות מקצה לקצה</td>
+<td>מטלה לפי מחוון</td>
+</tr>
+</tbody>
+</table>
+<p>סה"כ 50 שעות. המצגת slides-u08.pptx עוברת על הנושאים לפי הסדר הזה,
+ובהערות הדובר של כל שקופית יש מה לומר ושאלות לכיתה.</p>
+<h1 id="רקע-למורה-מה-צריך-להבין-לפני-השיעור">רקע למורה: מה צריך להבין
+לפני השיעור</h1>
+<h2 id="מה-ה-cnn-לומדת-בשכבות">מה ה-CNN לומדת, בשכבות</h2>
+<p>השכבות הראשונות לומדות מסננים פשוטים: קצוות, צבעים, כתמים. שכבות
+עמוקות יותר מצרפות אותם לצורות (עיגול, פינה), ואחר כך לחלקים (עין,
+גלגל). זה ההסבר למה העברת למידה עובדת: המסננים של מודל שאומן על ImageNet
+שימושיים כמעט לכל תמונה, וצריך ללמוד רק את ההחלטה בסוף.</p>
+<p>מספר הערוצים גדל לאורך הרשת (16, 32, 64...) בזמן שהגודל המרחבי קטן
+(pooling). המידע עובר מ״איפה״ ל״מה״.</p>
+<h2 id="שלוש-טעויות-צורה-שחוזרות-בכל-כיתה">שלוש טעויות צורה שחוזרות בכל
+כיתה</h2>
+<p>• חסר ציר ערוץ: MNIST מגיע (60000, 28, 28) ו-Conv2D רוצה (60000, 28,
+28, 1). פתרון: x[..., None].</p>
+<p>• נרמול כפול או חסר: חלוקה ב-255 וגם Rescaling בתוך המודל, או אף אחד
+מהם. בוחרים מקום אחד.</p>
+<p>• תמונה אחת לחיזוי: model.predict מצפה ל-batch, כלומר (1, 28, 28, 1).
+פתרון: reshape או np.expand_dims.</p>
+<h2 id="העברת-למידה-החלטות">העברת למידה: החלטות</h2>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 31%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>החלטה</strong></th>
+<th><strong>ברירת מחדל טובה</strong></th>
+<th><strong>למה</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מודל בסיס</td>
+<td>MobileNetV2 או EfficientNetB0</td>
+<td>קטנים ומהירים, טובים ל-Colab ולטלפון</td>
+</tr>
+<tr class="even">
+<td>גודל תמונה</td>
+<td>96 עד 224</td>
+<td>גדול יותר = מדויק יותר ואיטי יותר</td>
+</tr>
+<tr class="odd">
+<td>הקפאה</td>
+<td>base.trainable = False בשלב 1</td>
+<td>מעט נתונים, לא להרוס את המסננים</td>
+</tr>
+<tr class="even">
+<td>fine-tuning</td>
+<td>שחרור 20-30 שכבות אחרונות, lr 1e-5</td>
+<td>שיפור של כמה אחוזים, רעיון להעמקה</td>
+</tr>
+<tr class="odd">
+<td>נרמול</td>
+<td>לפי המודל: MobileNetV2 רוצה [-1, 1]</td>
+<td>אחרת הביצועים נופלים</td>
+</tr>
+</tbody>
+</table>
+<p>המשקלות של imagenet יורדים מהרשת בהרצה הראשונה (כ-9MB ל-MobileNetV2
+בגודל 96). ב-Colab זה עובד. במחשבי בית הספר כדאי לבדוק שההורדה לא
+חסומה.</p>
+<h2 id="איסוף-תמונות-עם-תלמידים">איסוף תמונות עם תלמידים</h2>
+<p>כשתלמידים מצלמים בעצמם: לא מצלמים אנשים בלי הסכמה, מצלמים כל מחלקה
+ברקעים ותאורות שונים (אחרת המודל לומד את הרקע), ושומרים תמונות של אותו
+חפץ באותו צד של החלוקה (אחרת דליפה). כל זה נכתב בתיק בפרק הנתונים, וזה
+בדיוק ״איסוף עצמי״ שנחשב העמקה בשלב הנתונים.</p>
+<h1 id="מערכי-שיעור-לדוגמה">מערכי שיעור לדוגמה</h1>
+<h2 id="שיעור-קונבולוציה-על-הלוח-90-דקות">שיעור: קונבולוציה על הלוח (90
+דקות)</h2>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 19%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>דק'</strong></th>
+<th><strong>שלב</strong></th>
+<th><strong>מה קורה</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10</td>
+<td>פתיחה</td>
+<td>שקופית המספרים: 19 מיליון מול 896. ״איך זה אפשרי?״</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>הוראה</td>
+<td>תמונה 5x5 עם קו, מסנן קצה 3x3, מחשבים יחד את מפת המאפיינים.</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>תרגול</td>
+<td>דף עבודה שאלות 1-3: קונבולוציה ביד, padding, stride.</td>
+</tr>
+<tr class="even">
+<td>25</td>
+<td>מעבדה</td>
+<td>conv2d ב-NumPy, מפעילים מסנן קצה על ספרה מ-load_digits
+ומציירים.</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>סגירה</td>
+<td>״ומה אם הרשת תבחר את המסננים בעצמה?״ מכאן ל-Conv2D.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שיעור-העברת-למידה-על-תמונות-הכיתה-90-דקות">שיעור: העברת למידה על
+תמונות הכיתה (90 דקות)</h2>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 19%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>דק'</strong></th>
+<th><strong>שלב</strong></th>
+<th><strong>מה קורה</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>15</td>
+<td>איסוף</td>
+<td>שלוש קבוצות מצלמות 3 סוגי חפצים בכיתה (עט, מחק, מחברת), 40 תמונות
+לכל סוג, רקעים שונים.</td>
+</tr>
+<tr class="even">
+<td>15</td>
+<td>ארגון</td>
+<td>תיקייה לכל מחלקה, העלאה ל-Colab, image_dataset_from_directory.</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>אימון</td>
+<td>MobileNetV2 מוקפא, ראש חדש, 10 אפוקים. גרף ומטריצת בלבול.</td>
+</tr>
+<tr class="even">
+<td>15</td>
+<td>ניסוי</td>
+<td>מצלמים חפץ חדש ומנבאים בזמן אמת. מה המודל עושה עם חפץ שהוא לא
+מכיר?</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>סגירה</td>
+<td>דיון: מה המודל באמת למד? (אולי את הרקע)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="תפיסות-שגויות-נפוצות">תפיסות שגויות נפוצות</h1>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 29%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>תפיסה שגויה</strong></th>
+<th><strong>איך מזהים</strong></th>
+<th><strong>מה אומרים או עושים</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>״המסננים כתובים ביד״</td>
+<td>מחפשים איפה מגדירים מסנן קצה</td>
+<td>ב-Conv2D המסננים הם משקלות שנלמדים, כמו ב-Dense.</td>
+</tr>
+<tr class="even">
+<td>״pooling לומד משהו״</td>
+<td>סופרים לו פרמטרים</td>
+<td>MaxPooling בלי משקלות. רק לוקח מקסימום.</td>
+</tr>
+<tr class="odd">
+<td>שוכחים את ערוצי הקלט בספירה</td>
+<td>Conv2D(32, 3) אחרי 16 ערוצים = 320?</td>
+<td>כל מסנן הוא 3x3x16. לכן (3·3·16+1)·32 = 4,640.</td>
+</tr>
+<tr class="even">
+<td>״יותר תמונות מאותה זווית זה מספיק״</td>
+<td>המודל נכשל בתמונה חדשה</td>
+<td>גיוון: רקעים, תאורה, זוויות, ו-augmentation.</td>
+</tr>
+<tr class="odd">
+<td>predict על תמונה אחת</td>
+<td>שגיאת צורה</td>
+<td>המודל מצפה ל-batch: (1, H, W, C).</td>
+</tr>
+<tr class="even">
+<td>״99% על validation = עובד בעולם״</td>
+<td>נופל על תמונות מהבית</td>
+<td>כנראה למד את הרקע או שיש דליפה. בודקים על תמונות חדשות לגמרי.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="טיפים-להוראה">טיפים להוראה</h1>
+<p>• חובה GPU ב-Colab ליחידה הזאת. בלי GPU, אמנו על חלק מהנתונים (כמו
+בדוגמה, 10,000 תמונות).</p>
+<p>• תנו לתלמידים לצלם בעצמם. זו החוויה שהכי הרבה תלמידים זוכרים, והיא
+הכנה ישירה לפרויקט.</p>
+<p>• מטריצת בלבול על ספרות מראה אילו ספרות מתבלבלות (4 ו-9, 3 ו-5). דיון
+מצוין.</p>
+<p>• שמרו את המודל של הספרות (digits.keras): הוא משמש ביחידה 10 לבניית
+שכבת היישום.</p>
+<p>• YOLO וזיהוי פנים: אל תלמדו את הארכיטקטורה. הראו מודל מוכן, והסבירו
+את הפלט.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>שאלה אתית ליחידה</strong></p>
+<p>מצלמה בכניסה לבית הספר מזהה פנים של תלמידים. מה צריך כדי שזה יהיה
+מותר? מי רואה את המידע? מה קורה כשהמודל טועה יותר אצל קבוצה
+מסוימת?</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<h1 id="חומרים-ביחידה">חומרים ביחידה</h1>
+<table>
+<colgroup>
+<col style="width: 43%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>קובץ</strong></th>
+<th><strong>מה יש בו</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>slides-u08.pptx</td>
+<td>מצגת עם הערות דובר</td>
+</tr>
+<tr class="even">
+<td>worksheet-u08.docx</td>
+<td>דף עבודה לתלמיד, 10 שאלות מהקל לכבד</td>
+</tr>
+<tr class="odd">
+<td>worksheet-u08-answers.docx</td>
+<td>פתרונות מלאים לדף העבודה</td>
+</tr>
+<tr class="even">
+<td>quiz-u08.docx / quiz-u08-key.docx</td>
+<td>בוחן סיום יחידה ומחוון</td>
+</tr>
+<tr class="odd">
+<td>code/</td>
+<td>קבצי קוד שהורצו ונבדקו: conv_numpy.py, mnist_cnn.py,
+transfer_learning_folder.py</td>
+</tr>
+</tbody>
+</table>
+
+</main></body></html>

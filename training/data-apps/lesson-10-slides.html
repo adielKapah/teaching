@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 10: אבטחה והרשאות: Login, Hash, JWT ו-Roles</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>:root { --bg:#1D1464; --bg2:#17104F; --card:#2A2180; --card2:#241A78; --line:#3B3196; --text:#F4F2FF; --head:#00FFC5; --accent:#EC008C; --muted:#C9C3F2; }
+body { font-family:'Heebo', Arial, sans-serif; color:var(--text); }
+section { padding:128px; background:var(--bg); box-sizing:border-box; display:flex; flex-direction:column; gap:24px; line-height:1.5; }
+section.content { padding:64px 128px 128px; }
+section.cover { background:var(--bg2); justify-content:center; gap:28px; }
+.eyebrow { font-size:44px; font-weight:800; color:var(--accent); margin:0; }
+.ctitle { font-size:88px; font-weight:800; color:var(--head); line-height:1.2; margin:0; }
+.csub { font-size:40px; color:var(--text); margin:0; }
+.cmeta { display:flex; flex-direction:column; gap:4px; margin-top:24px; }
+.cline { font-size:32px; color:var(--muted); margin:0; }
+.cfoot { position:absolute; left:128px; bottom:64px; width:900px; font-size:24px; color:var(--muted); margin:0; text-align:left; }
+.pill { align-self:flex-start; font-size:24px; font-weight:700; color:var(--text); background:var(--accent); padding:4px 24px; border-radius:24px; margin:0; }
+.title { font-size:56px; font-weight:800; color:var(--head); line-height:1.2; margin:0; }
+.card { background:var(--card2); border-radius:24px; padding:32px 48px; box-sizing:border-box; }
+.plain, .txt { }
+ul.b, ol.b { margin:0; padding-inline-start:1.2em; display:flex; flex-direction:column; gap:12px; }
+ul.b li::marker { color:var(--accent); }
+ol.b li::marker { color:var(--head); }
+ul.sub, ol.sub { margin:8px 0 0; color:var(--muted); font-size:0.88em; }
+p.b { margin:0; }
+b.hl { color:var(--head); }
+.ic { color:var(--head); }
+.codebox { background:var(--card); border:2px solid var(--line); border-radius:20px; padding:20px 28px; box-sizing:border-box; }
+pre.code { font-family:'JetBrains Mono', 'Courier New', monospace; color:var(--head); margin:0; line-height:1.3; text-align:left; }
+.flow { display:flex; flex-direction:row; align-items:center; gap:0; justify-content:center; }
+.fbox { margin:0; min-height:110px; box-sizing:border-box; padding:12px 16px; background:var(--card); border:3px solid var(--head); border-radius:20px; font-weight:700; text-align:center; align-content:center; line-height:1.3; }
+.farrow { margin:0; width:56px; font-size:40px; color:var(--accent); text-align:center; }
+.tbl { width:100%; color:var(--text); background:var(--bg); }
+.tbl th { background:var(--card); color:var(--head); font-weight:700; text-align:right; }
+.tbl td { text-align:right; }
+.tbl tr:nth-child(even) td { background:var(--card2); }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/data-apps/index.html">אפליקציות משולבות נתונים</a></nav>
+<h1>יחידה 10: אבטחה והרשאות: Login, Hash, JWT ו-Roles</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s01" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">יחידה 10</p>
+<h1 class="ctitle">אבטחה והרשאות: Login, Hash, JWT ו-Roles</h1>
+<p class="csub">מי אתה, ומה מותר לך</p>
+<div class="cmeta"><p class="cline">10 שעות · 5 מפגשים כפולים</p><p class="cline">תוצר: הרשאות מלאות בשרת ובלקוח; בדיקת חובה 1-6 (מטלה 4)</p></div>
+<p class="cfoot">אפליקציות משולבות נתונים · C#</p>
+
+</section>
+<section id="s02" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">שאלת פתיחה</p>
+<h2 class="title">הכפתור "מחק" מוסתר לתלמיד. זה מספיק?</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>תלמיד פותח את קובץ ה-.http ושולח <span class="ic">⁦DELETE api/books/1⁩</span></li><li>מה יקרה בשרת שלכם היום?</li><li>איך השרת בכלל יודע מי שלח את הבקשה?</li></ul></div>
+<aside>להדגים חי על השרת מיחידה 6 (בלי Authorize): הבקשה מצליחה. המסקנה: הסתרה בממשק היא נוחות, לא אבטחה. ההגנה בשרת.</aside>
+</section>
+<section id="s03" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 10 · אבטחה והרשאות</p>
+<h2 class="title">שתי שאלות שונות</h2>
+<table class="tbl" style="font-size:28px"><tr><th>מושג</th><th>שאלה</th><th>אצלנו</th><th>קוד כשנכשל</th></tr><tr><td>אימות (Authentication)</td><td>מי אתה?</td><td>Login שמחזיר טוקן</td><td>401</td></tr><tr><td>הרשאה (Authorization)</td><td>מה מותר לך?</td><td><span class="ic">⁦[Authorize(Roles = "Admin")]⁩</span></td><td>403</td></tr></table>
+<aside>דרישת חובה 6 במחוון: "כמה רמות הרשאה; הממשק מציג לכל משתמש רק את מה שמותר לו". בלעדיה הפרויקט יורד ל-3 יח"ל.</aside>
+</section>
+<section id="s04" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 10 · אבטחה והרשאות</p>
+<h2 class="title">סיסמאות: אף פעם לא כטקסט</h2>
+<div class="card" style="font-size:36px"><ul class="b"><li>אם המסד דולף, כל הסיסמאות גלויות, ואנשים משתמשים באותה סיסמה בכל מקום</li><li><b class="hl">Hash:</b> פונקציה חד-כיוונית. מסיסמה ל-Hash קל, מ-Hash לסיסמה כמעט בלתי אפשרי</li><li><b class="hl">Salt:</b> ערך אקראי שנוסף לכל סיסמה. אותה סיסמה, Hash שונה</li><li><b class="hl">איטי בכוונה:</b> אלפי סבבים, כדי שניחוש המוני ייקח שנים</li><li>בכניסה: מחשבים Hash למה שהוקלד ומשווים</li></ul></div>
+
+</section>
+<section id="s05" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 10 · אבטחה והרשאות</p>
+<h2 class="title">PasswordHasher של ASP.NET Core</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">private readonly PasswordHasher&lt;User&gt; hasher = new();
+ 
+public string HashPassword(string password) =&gt;
+    hasher.HashPassword(new User(), password);
+ 
+// בכניסה
+var result = hasher.VerifyHashedPassword(user, user.PasswordHash, password);
+if (result == PasswordVerificationResult.Failed) return null;
+// פלט אמיתי מ-Library.Lab:
+// אותה סיסמה, Hash שונה (בגלל Salt): True
+// AQAAAAIAAYagAAAAEHByYW2+MeHuGMsCbgTzUc5qIYtvGGOI...</pre></div>
+<aside>החבילה: Microsoft.Extensions.Identity.Core. ה-Hash כולל בתוכו את ה-Salt ואת מספר הסבבים, ולכן נשמר בעמודה אחת.</aside>
+</section>
+<section id="s06" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 10 · אבטחה והרשאות</p>
+<h2 class="title">Stateless: איך השרת זוכר שהתחברת?</h2>
+<div class="flow"><p class="fbox" style="width:288px;font-size:24px">Login</p><p class="farrow">←</p><p class="fbox" style="width:288px;font-size:24px">השרת חותם טוקן</p><p class="farrow">←</p><p class="fbox" style="width:288px;font-size:24px">הלקוח שומר</p><p class="farrow">←</p><p class="fbox" style="width:288px;font-size:24px">כל בקשה: Bearer טוקן</p><p class="farrow">←</p><p class="fbox" style="width:288px;font-size:24px">השרת בודק חתימה</p></div>
+<div class="plain" style="font-size:36px"><ul class="b"><li>השרת לא שומר "מי מחובר". הטוקן הוא הוכחה שהלקוח מביא בכל פעם</li><li>כמו צמיד בכניסה להופעה: בודקים אותו בכל דלת, בלי לחזור לקופה</li></ul></div>
+
+</section>
+<section id="s07" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 10 · אבטחה והרשאות</p>
+<h2 class="title">JWT: מה יש בפנים</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>שלושה חלקים מופרדים בנקודות: כותרת, תוכן (Claims), חתימה</li><li>התוכן <b class="hl">לא מוצפן</b>: כל אחד יכול לקרוא אותו. לא שמים בו סודות</li><li>החתימה מבטיחה שלא שינו אותו: שינוי של Role ל-Admin שובר את החתימה</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">// התוכן של טוקן של ספרנית (אחרי פענוח Base64)
+{
+  "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier": "2",
+  "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name": "dana",
+  "http://schemas.microsoft.com/ws/2008/06/identity/claims/role": "Librarian",
+  "exp": 1766400000,
+  "iss": "LibraryApi",
+  "aud": "LibraryApi"
+}</pre></div>
+
+</section>
+<section id="s08" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 10 · אבטחה והרשאות</p>
+<h2 class="title">יצירת הטוקן</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">Claim[] claims =
+[
+    new(ClaimTypes.NameIdentifier, user.Id.ToString()),
+    new(ClaimTypes.Name, user.UserName),
+    new(ClaimTypes.Role, user.Role.ToString())
+];
+var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(settings.Key));
+var token = new JwtSecurityToken(
+    issuer: settings.Issuer, audience: settings.Issuer, claims: claims,
+    expires: DateTime.UtcNow.AddHours(8),
+    signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha256));
+return new JwtSecurityTokenHandler().WriteToken(token);</pre></div>
+
+</section>
+<section id="s09" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 10 · אבטחה והרשאות</p>
+<h2 class="title">השרת בודק כל בקשה</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><span class="ic">⁦AddJwtBearer⁩</span>: איך לבדוק טוקן. אותו מפתח, אותו מנפיק</li><li>הסדר חשוב: <span class="ic">⁦UseAuthentication⁩</span> ואחריו <span class="ic">⁦UseAuthorization⁩</span></li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(o =&gt; o.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true, ValidIssuer = jwt.Issuer,
+        ValidateAudience = true, ValidAudience = jwt.Issuer,
+        ValidateLifetime = true,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.Key))
+    });
+ 
+app.UseAuthentication();   // מי אתה?
+app.UseAuthorization();    // מה מותר לך?</pre></div>
+
+</section>
+<section id="s10" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 10 · אבטחה והרשאות</p>
+<h2 class="title">הרשאות על Controllers</h2>
+<table class="tbl" style="font-size:28px"><tr><th>מאפיין</th><th>משמעות</th></tr><tr><td><span class="ic">⁦[Authorize]⁩</span> על המחלקה</td><td>כל הפעולות דורשות טוקן</td></tr><tr><td><span class="ic">⁦[AllowAnonymous]⁩</span></td><td>הפעולה הזו פתוחה לכולם (חיפוש ספרים)</td></tr><tr><td><span class="ic">⁦[Authorize(Roles = "Admin,Librarian")]⁩</span></td><td>רק אחד מהתפקידים</td></tr><tr><td><span class="ic">⁦[Authorize(Roles = "Admin")]⁩</span></td><td>רק מנהל (מחיקה)</td></tr><tr><td><span class="ic">⁦User.IsInRole("Student")⁩</span> בתוך פעולה</td><td>החלטה לפי תפקיד בקוד</td></tr></table>
+
+</section>
+<section id="s11" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 10 · אבטחה והרשאות</p>
+<h2 class="title">"רק שלו": סינון לפי המשתמש</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><span class="ic">⁦Roles⁩</span> לא מספיק כשתלמיד צריך לראות <b class="hl">רק את ההשאלות שלו</b></li><li>המזהה נלקח מהטוקן, <b class="hl">לא מהבקשה</b>. אחרת תלמיד ישלח <span class="ic">⁦userId=4⁩</span> ויראה של אחר</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">private int CurrentUserId =&gt;
+    int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+ 
+[HttpGet]
+public async Task&lt;ActionResult&lt;List&lt;LoanDto&gt;&gt;&gt; GetOpen() =&gt;
+    User.IsInRole("Student")
+        ? await service.GetOpenAsync(CurrentUserId)   // רק שלו
+        : await service.GetOpenAsync();              // ספרנית ומנהל: הכול</pre></div>
+
+</section>
+<section id="s12" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 10 · אבטחה והרשאות</p>
+<h2 class="title">הלקוח: שומר טוקן ומסתיר כפתורים</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>אחרי Login: הטוקן נכנס לכותרת <span class="ic">⁦Authorization⁩</span> של כל בקשה</li><li>ה-ViewModel מחשב <span class="ic">⁦CanEdit⁩</span> ו-<span class="ic">⁦CanDelete⁩</span> מהתפקיד</li><li>הכפתור מוסתר <b class="hl">וגם</b> השרת חוסם. שתי השכבות</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">// ApiClient
+CurrentUser = await response.Content.ReadFromJsonAsync&lt;LoginResponse&gt;();
+http.DefaultRequestHeaders.Authorization =
+    new AuthenticationHeaderValue("Bearer", CurrentUser!.Token);
+ 
+// BooksViewModel
+CanEdit = role is "Admin" or "Librarian";
+CanDelete = role == "Admin";
+&lt;Button Content="מחק" Command="{Binding DeleteCommand}"
+        Visibility="{Binding CanDelete, Converter={StaticResource BoolToVis}}"/&gt;</pre></div>
+
+</section>
+<section id="s13" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 10 · אבטחה והרשאות</p>
+<h2 class="title">סודות מחוץ לקוד</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>מפתח ה-JWT לא נכנס ל-<span class="ic">⁦appsettings.json⁩</span> ולא לגיט</li><li><b class="hl">User Secrets:</b> קובץ במחשב המפתח, מחוץ לתיקיית הפרויקט</li><li>המפתח לפחות 32 תווים (HMAC-SHA256)</li><li><b class="hl">ביום הבחינה:</b> לוודא שה-Secret מוגדר גם במחשב הבחינה</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">cd Library.Api
+dotnet user-secrets set "Jwt:Key" "מחרוזת-אקראית-של-לפחות-32-תווים-1234567890"</pre></div>
+
+</section>
+<section id="s14" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">מה יקרה אם...?</p>
+<h2 class="title">מה יקרה אם...?</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>...תלמיד ישנה בטוקן את Role ל-Admin?</li><li>...נשמור את מזהה המשתמש בגוף הבקשה ולא נקרא מהטוקן?</li><li>...הטוקן פג תוקף באמצע עבודה?</li><li>...מפתח ה-JWT יעלה לגיטהאב?</li></ul></div>
+
+</section>
+<section id="s15" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 10 · אבטחה והרשאות</p>
+<h2 class="title">מטלה 4: בדיקת חובה 1-6</h2>
+<div class="card" style="font-size:36px"><ol class="b"><li>ממשק עובד: שליפה מכמה טבלאות ועדכון, מקצה לקצה</li><li>מסד: JOIN ועדכון; 4 טבלאות, טבלת קישור, View</li><li>ולידציה בלקוח ובשרת</li><li>שכבות וירושה: הראו איפה</li><li>הרשאות: לפחות שני תפקידים; כל פעולה מוגנת בשרת; הממשק מסתיר</li><li>סיסמאות ב-Hash; מפתח ב-User Secrets</li></ol></div>
+
+</section>
+<section id="s16" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">כרטיס יציאה</p>
+<h2 class="title">לפני שיוצאים</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>מה ההבדל בין 401 ל-403?</li><li>למה לא מספיק להסתיר את כפתור המחיקה?</li></ul></div>
+
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תכנות מונחה עצמים ב־C# – מצגות</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>body { font-family: Heebo, Arial, sans-serif; }
+section { counter-increment: page; background: #1D1464; color: #F7F6FF; font-family: Heebo, Arial, sans-serif; box-sizing: border-box; padding: 64px 96px 120px; }
+p, h1, h2, ul { margin: 0; }
+.b { color: #00FFC5; font-weight: 700; }
+.g { color: #FFD166; font-weight: 700; }
+.ic { font-family: "Courier Prime", "Courier New", monospace; color: #00FFC5; }
+.head { display: flex; flex-direction: row-reverse; align-items: center; gap: 28px; height: 110px; }
+.badge { width: 88px; height: 88px; border-radius: 50%; background: #EC008C; color: #F7F6FF; font-size: 40px; font-weight: 800; text-align: center; line-height: 88px; flex: none; }
+.stitle { flex: 1; font-weight: 800; line-height: 1.15; text-align: right; }
+.t-mint { color: #00FFC5; } .t-pink { color: #FF4FB0; } .t-gold { color: #FFD166; }
+.body { display: flex; flex-direction: column; gap: 16px; padding-top: 20px; }
+.items { padding-inline-start: 40px; line-height: 1.3; color: #F7F6FF; }
+.items li { margin-bottom: 0.45em; }
+.items li.l2 { margin-inline-start: 48px; color: #C9C4F2; }
+.para { line-height: 1.3; color: #F7F6FF; }
+.code { margin: 0; background: #2A2180; border: 2px solid #3D33A8; border-radius: 18px; padding: 16px 20px; font-family: "Courier Prime", "Courier New", monospace; color: #00FFC5; line-height: 1.25; white-space: pre-wrap; text-align: left; box-sizing: border-box; }
+.cols2 { display: flex; flex-direction: row; gap: 32px; align-items: flex-start; }
+.cols2 .code { flex: 1; }
+.split { display: flex; flex-direction: row; gap: 40px; align-items: flex-start; }
+.side { display: flex; flex-direction: column; gap: 16px; }
+.hl { background: #2A2180; border: 3px solid #EC008C; border-radius: 18px; padding: 18px 28px; box-sizing: border-box; }
+.hl-t { line-height: 1.3; color: #F7F6FF; }
+.code-t { font-family: "Courier Prime", "Courier New", monospace; }
+.tbl { border-collapse: collapse; color: #F7F6FF; }
+.tbl th { background: #EC008C; color: #F7F6FF; font-weight: 700; padding: 10px 12px; border: 2px solid #3D33A8; text-align: center; }
+.tbl td { background: #2A2180; padding: 10px 12px; border: 2px solid #3D33A8; text-align: center; }
+.tbl tr:nth-child(odd) td { background: #231A74; }
+.tbl .ct { font-family: "Courier Prime", "Courier New", monospace; }
+.foot { position: absolute; left: 64px; top: 1012px; width: 1300px; font-size: 24px; color: #C9C4F2; text-align: left; white-space: nowrap; }
+.pnum { position: absolute; left: 1720px; top: 1012px; width: 140px; font-size: 24px; color: #C9C4F2; text-align: right; }
+.pnum::before { content: counter(page); }
+.motif { position: absolute; left: 0; top: 0; width: 520px; height: 1000px; }
+.mlines { position: absolute; }
+.mbox { position: absolute; width: 166px; height: 90px; background: #2A2180; border: 3px solid; box-sizing: border-box; }
+.mbox.mint { border-color: #00FFC5; color: #00FFC5; } .mbox.pink { border-color: #EC008C; color: #FF4FB0; } .mbox.gold { border-color: #FFD166; color: #FFD166; }
+.mlabel { position: absolute; left: 0; top: 0; width: 160px; height: 36px; border-bottom: 2px solid; font-family: "Courier Prime", "Courier New", monospace; font-size: 24px; font-weight: 700; line-height: 34px; text-align: center; }
+.cover-txt { position: absolute; left: 600px; top: 180px; width: 1224px; text-align: right; }
+.kicker { font-size: 40px; font-weight: 700; color: #FF4FB0; margin-bottom: 32px; }
+.ctitle { font-size: 88px; font-weight: 800; color: #00FFC5; line-height: 1.15; margin-bottom: 48px; }
+.csub { font-size: 40px; color: #F7F6FF; line-height: 1.4; }
+.lesson-txt { position: absolute; left: 600px; top: 300px; width: 1224px; text-align: right; }
+.ltitle { font-size: 80px; font-weight: 800; color: #00FFC5; line-height: 1.15; margin-bottom: 40px; }
+.litems { padding-inline-start: 40px; line-height: 1.3; color: #C9C4F2; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/oop-unit5/index.html">תכנות מונחה עצמים (יחידה 5)</a></nav>
+<h1>תכנות מונחה עצמים ב־C# – מצגות</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="b01-s01" class="cover" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="cover-txt"><p class="kicker">יחידה 5 · תכנות מונחה עצמים ב־C# · בלוק 1</p><h1 class="ctitle">עצמים ומחלקות – מהשימוש לכתיבה</h1><p class="csub">עצם ומחלקה · הפניות ותרשים עצמים · כימוס · בנאים והעמסה · ToString · עצמים כפרמטרים · ערך מול הפניה · 12 שעות</p></div>
+</section>
+<section id="b01-s02" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 1: כל העולם כולו עצמים</h2><p class="para" style="font-size:44px">מצב, התנהגות, ומחלקה כתבנית</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+<aside>פתיחה: "תארו את הטלפון שלכם במשפט אחד בלי המילה טלפון." רושמים על הלוח: מה יש לו (מצב) ומה הוא עושה (התנהגות).</aside>
+</section>
+<section id="b01-s03" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">עצם = מצב + התנהגות</h2></div><div class="body"><table class="tbl" style="font-size:36px;width:1680px"><tr><th>עצם</th><th>מצב (מה יש לו)</th><th>התנהגות (מה הוא יודע לעשות)</th></tr><tr><td>שעון</td><td>שעה, דקה</td><td>להתקדם, להציג</td></tr><tr><td>חשבון בנק</td><td>יתרה, בעלים</td><td>להפקיד, למשוך</td></tr><tr><td>תלמיד</td><td>שם, ציון</td><td>לעדכן ציון, לבדוק מעבר</td></tr></table><div class="hl"><p class="hl-t" style="font-size:36px"><b class="g">מחלקה</b> היא התבנית. <b class="g">עצם</b> הוא מופע אחד שנבנה ממנה</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s04" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">מחלקה מול עצם</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>המחלקה <span class="ic" dir="ltr">Clock</span> מתארת <b class="b">כל</b> שעון: אילו שדות יש לו ואילו פעולות</li><li><span class="ic" dir="ltr">new Clock(9, 58)</span> בונה <b class="b">עצם</b> אחד, עם ערכים משלו</li><li>אפשר לבנות מאותה מחלקה הרבה עצמים</li><li>לכל עצם יש מצב משלו: שינוי שעון אחד לא משנה את האחר</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+<aside>דימוי: תבנית עוגיות (מחלקה) ועוגיות (עצמים). כל עוגייה מקבלת ציפוי משלה.</aside>
+</section>
+<section id="b01-s05" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">סביבת העבודה</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>Visual Studio → Create a new project → <b class="b">Console App (C#)</b></li><li>כל מחלקה בקובץ משלה, או כמה מחלקות באותו קובץ</li><li><span class="ic" dir="ltr">Main</span> היא נקודת ההתחלה של התוכנית</li><li>הרצה: Ctrl+F5</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+<aside>בשיעור הראשון כדאי שכל תלמיד ייצור פרויקט, יכתוב Hello ויריץ. ההמשך מחר על בסיס הפרויקט הזה.</aside>
+</section>
+<section id="b01-s06" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 2: משתמשים במחלקה מוכנה</h2><p class="para" style="font-size:44px">עצמים לפני מחלקות</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+<aside>לא כותבים מחלקה היום. מקבלים את Clock מוכנה (בקובץ) ורק משתמשים בה.</aside>
+</section>
+<section id="b01-s07" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">הממשק של Clock</h2></div><div class="body"><table class="tbl" style="font-size:36px;width:1120px"><tr><th>מה כותבים</th><th>מה זה עושה</th></tr><tr><td class="ct" dir="ltr">new Clock(h, m)</td><td>בונה שעון</td></tr><tr><td class="ct" dir="ltr">c.Tick()</td><td>מקדם דקה אחת</td></tr><tr><td class="ct" dir="ltr">c.GetHours()</td><td>מחזיר את השעה</td></tr><tr><td class="ct" dir="ltr">c.GetMinutes()</td><td>מחזיר את הדקות</td></tr><tr><td class="ct" dir="ltr">Console.WriteLine(c)</td><td>מדפיס, למשל 9:05</td></tr></table><div class="hl"><p class="hl-t" style="font-size:36px">כדי להשתמש במחלקה מספיק לדעת <b class="g">מה</b> הפעולות עושות, לא <b class="g">איך</b></p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s08" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">נחש – הרץ – הסבר</h2></div><div class="body"><ul class="items" style="font-size:48px"><li>כתבו ניחוש לשלוש שורות הפלט</li><li>הריצו והשוו</li></ul><pre class="code" dir="ltr" lang="en" style="font-size:36px">1  Clock c1 = new Clock(9, 58);
+2  Clock c2 = new Clock(23, 59);
+3  c1.Tick();
+4  c1.Tick();
+5  c2.Tick();
+6  Console.WriteLine(c1);
+7  Console.WriteLine(c2);
+8  Console.WriteLine(c1.GetHours() + c2.GetHours());</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+<aside>אחרי ההרצה: מי ניחש 9:60? למה לא? (Tick מטפל במעבר שעה). מי ניחש 23:60 או 24:00?</aside>
+</section>
+<section id="b01-s09" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: נחש – הרץ – הסבר</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li><span class="ic" dir="ltr">c2</span> עבר מ־23:59 ל־0:00 – הפעולה יודעת לגלגל שעה</li><li><span class="ic" dir="ltr">GetHours</span> מחזירה מספר, ולכן <span class="ic" dir="ltr">10 + 0 = 10</span></li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">10:00
+0:00
+10</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s10" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox gold" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox mint" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox pink" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 3: הפניות ותרשים עצמים</h2><p class="para" style="font-size:44px">המשתנה הוא לא העצם</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+<aside>זה השיעור החשוב ביותר בבלוק. כל מה שיבוא אחר כך (הכלה, מערכים, פולימורפיזם) נשען על הציור הזה.</aside>
+</section>
+<section id="b01-s11" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">משתנה מטיפוס מחלקה מחזיק הפניה</h2></div><div class="body"><ul class="items" style="font-size:60px"><li><span class="ic" dir="ltr">Clock a = new Clock(10, 0);</span></li><li><span class="ic" dir="ltr">new</span> בונה עצם בזיכרון ומחזיר <b class="b">הפניה</b> (כתובת) אליו</li><li><span class="ic" dir="ltr">a</span> מחזיק את ההפניה, לא את העצם</li><li><span class="ic" dir="ltr">Clock b = a;</span> מעתיק את <b class="b">ההפניה</b>: עכשיו שני חצים לאותו עצם</li></ul><div class="hl"><p class="hl-t" style="font-size:36px">שאלו תמיד: כמה עצמים יש? כמה חצים?</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s12" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">תרשים עצמים</h2></div><div class="body"><ul class="items" style="font-size:48px"><li><span class="ic" dir="ltr">a == b</span> → True: אותו עצם</li><li><span class="ic" dir="ltr">a == c</span> → False: שני עצמים עם אותו תוכן</li></ul><pre class="code" dir="ltr" lang="en" style="font-size:36px">a ──┐
+    ├──►  Clock { hours=10, minutes=1 }
+b ──┘
+
+c ─────►  Clock { hours=10, minutes=1 }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+<aside>ציירו על הלוח: מלבן למשתנה, עיגול/מלבן מעוגל לעצם, חץ להפניה. מבקשים מהתלמידים לצייר כך תמיד.</aside>
+</section>
+<section id="b01-s13" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">מעקב</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px"> 1  Clock a = new Clock(10, 0);
+ 2  Clock b = a;
+ 3  b.Tick();
+ 4  Console.WriteLine(a + " " + b);
+ 5  Clock c = new Clock(10, 0);
+ 6  c.Tick();
+ 7  Console.WriteLine(a == b);
+ 8  Console.WriteLine(a == c);
+ 9  b = c;
+10  b.Tick();
+11  Console.WriteLine(a + " " + b + " " + c);
+12  a = null;
+13  Console.WriteLine(b + " " + c);</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s14" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: מעקב</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>אחרי <span class="ic" dir="ltr">b = c</span> החץ של b עובר לעצם השני; העצם של a לא משתנה</li><li><span class="ic" dir="ltr">a = null</span> מנתק רק את a. העצמים עצמם לא "נמחקים" כל עוד יש אליהם הפניה</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">10:01 10:01
+True
+False
+10:01 10:02 10:02
+10:02 10:02</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s15" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">null</h2></div><div class="body"><ul class="items" style="font-size:60px"><li><span class="ic" dir="ltr">Clock d = null;</span> – הפניה שלא מפנה לשום עצם</li><li><span class="ic" dir="ltr">d.Tick();</span> → <b class="b">NullReferenceException</b> בזמן ריצה</li><li>המהדר לא מזהה את זה: התחביר תקין</li></ul><div class="hl"><p class="hl-t" style="font-size:36px">שגיאת ריצה = התוכנית עוברת הידור ונופלת בזמן הריצה</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s16" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 4: כותבים מחלקה</h2><p class="para" style="font-size:44px">שדות, בנאי, פעולות</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s17" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">מבנה של מחלקה</h2></div><div class="body"><ul class="items" style="font-size:48px"><li><b class="b">בנאי:</b> שם כשם המחלקה, בלי טיפוס החזרה</li><li><span class="ic" dir="ltr">this.name</span> – השדה; <span class="ic" dir="ltr">name</span> – הפרמטר</li></ul><pre class="code" dir="ltr" lang="en" style="font-size:35px"> 1  class Student
+ 2  {
+ 3      private string name;      // שדות
+ 4      private int grade;
+ 5  
+ 6      public Student(string name, int grade)
+ 7      {                         // בנאי
+ 8          this.name = name;
+ 9          this.grade = grade;
+10      }
+11      public int GetGrade()     // פעולה
+12      { return grade; }
+13  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s18" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 5: כימוס</h2><p class="para" style="font-size:44px">למה השדות private</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s19" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">הבעיה עם שדות ציבוריים</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>אם <span class="ic" dir="ltr">grade</span> היה public, אפשר היה לכתוב <span class="ic" dir="ltr">s.grade = 120;</span></li><li>אין מקום לבדוק תקינות</li><li>כל שינוי במבנה הפנימי שובר את כל הקוד שמשתמש במחלקה</li></ul><div class="hl"><p class="hl-t" style="font-size:36px"><b class="g">כימוס:</b> המצב פרטי, הגישה רק דרך פעולות שהמחלקה מחליטה עליהן</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s20" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">Set עם בדיקת תקינות</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>גם הבנאי קורא ל־SetGrade – הבדיקה במקום אחד</li><li>בבגרות: פעולות <b class="b">Get/Set</b>. (ב־C# יש גם Property – נראה בהרחבה)</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:39px;width:920px">1  public void SetGrade(int grade)
+2  {
+3      if (grade &gt;= 0 &amp;&amp; grade &lt;= 100)
+4          this.grade = grade;
+5      else
+6          this.grade = 0;
+7  }</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s21" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox gold" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox mint" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox pink" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 6: העמסה ו־this</h2><p class="para" style="font-size:44px">כמה בנאים לאותה מחלקה</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s22" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">העמסה (overloading)</h2></div><div class="body"><ul class="items" style="font-size:48px"><li>כמה פעולות או בנאים <b class="b">באותו שם</b> עם <b class="b">רשימת פרמטרים שונה</b></li><li>המהדר בוחר לפי מספר הארגומנטים והטיפוסים שלהם</li><li>טיפוס ההחזרה לבד לא מספיק כדי להעמיס</li></ul><div class="hl"><p class="hl-t" style="font-size:36px"><span class="ic" dir="ltr">: this(...)</span> קורא לבנאי אחר של אותה מחלקה – בלי לשכפל קוד</p></div><pre class="code" dir="ltr" lang="en" style="font-size:36px">1  public Student(string name, int grade) { ... }
+2  public Student(string name) : this(name, 0) { }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s23" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">בנאי ברירת מחדל</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>אם לא כתבנו אף בנאי, C# מוסיף בנאי ריק אוטומטית</li><li><b class="b">ברגע שכתבנו בנאי אחד</b>, הבנאי הריק נעלם</li><li><span class="ic" dir="ltr">new Clock()</span> כשיש רק <span class="ic" dir="ltr">Clock(int, int)</span> → שגיאת הידור</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+<aside>זה חוזר בירושה (בלוק 3): בן שלא קורא ל־base(...) מנסה לקרוא לבנאי הריק של האב.</aside>
+</section>
+<section id="b01-s24" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 7: ToString</h2><p class="para" style="font-size:44px">איך עצם מציג את עצמו</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s25" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">ToString</h2></div><div class="body"><ul class="items" style="font-size:48px"><li>כל מחלקה יורשת ToString מ־Object (נלמד בבלוק 3)</li><li>בלי דריסה מודפס שם המחלקה, למשל <span class="ic" dir="ltr">Student</span></li><li><span class="ic" dir="ltr">Console.WriteLine(s)</span> ו־<span class="ic" dir="ltr">"" + s</span> קוראים ל־ToString <b class="b">אוטומטית</b></li><li><span class="ic" dir="ltr">override</span> – כי אנחנו מחליפים גרסה קיימת</li></ul><pre class="code" dir="ltr" lang="en" style="font-size:36px">1  public override string ToString()
+2  {
+3      return name + " (" + grade + ")";
+4  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s26" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">נחש – הרץ – הסבר</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px">1  Student s1 = new Student("Dana", 87);
+2  Student s2 = new Student("Omer", 120);
+3  Student s3 = new Student("Lia");
+4  s3.SetGrade(54);
+5  s2.SetGrade(s1.GetGrade() - 30);
+6  Console.WriteLine(s1 + ", " + s2 + ", " + s3);
+7  Console.WriteLine(s2.Passed() + " " + s3.Passed());</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s27" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: נחש – הרץ – הסבר</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>120 לא תקין → הבנאי שם 0; אחר כך <span class="ic" dir="ltr">87 - 30 = 57</span></li><li><span class="ic" dir="ltr">Lia</span> נבנתה עם הבנאי הקצר (ציון 0) ואז קיבלה 54</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">Dana (87), Omer (57), Lia (54)
+True False</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s28" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 8: עצמים כפרמטרים</h2><p class="para" style="font-size:44px">מה עובר לפעולה?</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s29" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">העברת עצם לפעולה</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:33px"> 1  static void Change(Box b)
+ 2  {
+ 3      b.SetValue(b.GetValue() * 2);
+ 4  }
+ 5  static void Replace(Box b)
+ 6  {
+ 7      b = new Box(100);
+ 8      b.SetValue(b.GetValue() + 1);
+ 9  }
+10  static void AddOne(int n)
+11  {
+12      n++;
+13  }
+14  static Box Bigger(Box x, Box y)
+15  {
+16      if (x.GetValue() &gt;= y.GetValue()) return x;
+17      return y;
+18  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s30" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">מעקב</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px"> 1  Box p = new Box(5);
+ 2  int k = 5;
+ 3  Change(p);
+ 4  Replace(p);
+ 5  AddOne(k);
+ 6  Console.WriteLine(p + " " + k);
+ 7  Box q = new Box(7);
+ 8  Box r = Bigger(p, q);
+ 9  r.SetValue(0);
+10  Console.WriteLine(p + " " + q + " " + r);</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s31" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: מעקב</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li><span class="ic" dir="ltr">Change</span> משנה את <b class="b">העצם</b> דרך ההפניה – השינוי נשאר</li><li><span class="ic" dir="ltr">Replace</span> מפנה את הפרמטר לעצם חדש – המשתנה p בחוץ לא זז</li><li><span class="ic" dir="ltr">AddOne</span> מקבל עותק של המספר</li><li><span class="ic" dir="ltr">Bigger</span> מחזירה הפניה לעצם <b class="b">קיים</b>: 10 ≥ 7, ולכן r מפנה לעצם של p, ו־<span class="ic" dir="ltr">r.SetValue(0)</span> משנה את p</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">[10] 5
+[0] [7] [0]</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s32" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox gold" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox mint" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox pink" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 9: ערך מול הפניה</h2><p class="para" style="font-size:44px">מה static עושה ב־Main</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s33" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">טיפוס ערך מול טיפוס הפניה</h2></div><div class="body"><table class="tbl" style="font-size:36px;width:1680px"><tr><th class="ct" dir="ltr"></th><th>טיפוס ערך</th><th>טיפוס הפניה</th></tr><tr><td>דוגמאות</td><td class="ct" dir="ltr">int, double, bool, char</td><td>כל מחלקה, מערך, string</td></tr><tr><td>מה במשתנה</td><td>הערך עצמו</td><td>הפניה לעצם</td></tr><tr><td>השמה <span class="ic" dir="ltr">a = b</span></td><td>העתקת הערך</td><td>העתקת ההפניה</td></tr><tr><td>ברירת מחדל בשדה</td><td class="ct" dir="ltr">0 / false</td><td class="ct" dir="ltr">null</td></tr></table></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s34" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">string – הפניה שלא משתנה</h2></div><div class="body"><ul class="items" style="font-size:48px"><li>אי אפשר לשנות מחרוזת קיימת; <span class="ic" dir="ltr">t + "d"</span> בונה מחרוזת חדשה</li><li>ב־C# <span class="ic" dir="ltr">==</span> על מחרוזות משווה <b class="b">תוכן</b> (ב־Java לא!)</li></ul><pre class="code" dir="ltr" lang="en" style="font-size:36px">1  string s = "abc";
+2  string t = s;
+3  t = t + "d";
+4  Console.WriteLine(s + " " + t);
+5  string u = "ab" + "c";
+6  Console.WriteLine(s == u);
+7  Console.WriteLine(s.ToUpper() + " " + s);
+abc abcd
+True
+ABC abc</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s35" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">פענוח ה־Main</h2></div><div class="body"><ul class="items" style="font-size:60px"><li><span class="ic" dir="ltr">static void Main()</span> – פעולה של המחלקה, לא של עצם</li><li>לכן אין צורך ליצור עצם כדי שהתוכנית תתחיל</li><li>פעולה סטטית לא יכולה לגשת לשדות מופע בלי עצם</li><li><span class="ic" dir="ltr">Console.WriteLine</span> היא פעולה סטטית של המחלקה Console</li></ul><div class="hl"><p class="hl-t" style="font-size:36px">נרחיב על static בבלוק 2</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s36" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 10: תרגול – מחלקה מלאה</h2><p class="para" style="font-size:44px">Fraction</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s37" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">המחלקה Fraction</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>שדות: מונה ומכנה (מכנה 0 → 1)</li><li>בנאים: <span class="ic" dir="ltr">Fraction(num, den)</span>, <span class="ic" dir="ltr">Fraction(whole)</span></li><li><span class="ic" dir="ltr">Add</span>, <span class="ic" dir="ltr">Multiply</span> – מחזירות <b class="b">שבר חדש</b>, לא משנות את הקיימים</li><li><span class="ic" dir="ltr">IsBiggerThan(other)</span> – השוואה בלי חילוק</li><li><span class="ic" dir="ltr">ToString</span> – בצורה <span class="ic" dir="ltr">1/2</span></li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+<aside>עובדים בזוגות. מי שמסיים: פעולה Reduce שמצמצמת בעזרת gcd.</aside>
+</section>
+<section id="b01-s38" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">בדיקה</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px">1  Fraction a = new Fraction(1, 2);
+2  Fraction b = new Fraction(1, 3);
+3  Fraction c = a.Add(b);
+4  Fraction d = new Fraction(2).Multiply(b);
+5  Console.WriteLine(c + " " + d);
+6  Console.WriteLine(a.IsBiggerThan(d) + " " + d.IsBiggerThan(a));
+7  Fraction e = new Fraction(3, 0);
+8  Console.WriteLine(e);</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s39" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: בדיקה</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li><span class="ic" dir="ltr">1/2 + 1/3 = 5/6</span>, <span class="ic" dir="ltr">2 · 1/3 = 2/3</span></li><li><span class="ic" dir="ltr">IsBiggerThan</span>: <span class="ic" dir="ltr">1·3 &gt; 2·2</span>? לא</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">5/6 2/3
+False True
+3/1</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s40" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 11: תרגול מעקב</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s41" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">מעקב עם תרשים</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:37px">1  class Point
+2  {
+3      private int x, y;
+4      public Point(int x, int y) { this.x = x; this.y = y; }
+5      public Point() : this(0, 0) { }
+6      public void Move(int dx, int dy) { x += dx; y += dy; }
+7      public int GetX() { return x; }
+8      public override string ToString() { return "(" + x + "," + y + ")"; }
+9  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s42" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-mint" style="font-size:60px">מעקב עם תרשים – המשך</h2></div><div class="body"><ul class="items" style="font-size:48px"><li>ציירו את התרשים אחרי כל שורה</li></ul><pre class="code" dir="ltr" lang="en" style="font-size:36px">1  Point p1 = new Point(2, 3);
+2  Point p2 = new Point();
+3  Point p3 = p1;
+4  p3.Move(1, 1);
+5  p2 = p3;
+6  p2.Move(p1.GetX(), 0);
+7  p1 = new Point(p2.GetX(), 0);
+8  Console.WriteLine(p1 + " " + p2 + " " + p3);</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s43" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: מעקב עם תרשים</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>p1, p2, p3 מפנות כולן לאותו עצם עד ש־p1 מקבלת עצם חדש</li><li><span class="ic" dir="ltr">Move(p1.GetX(), 0)</span>: באותו רגע x = 3, ולכן x נהיה 6</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">(6,0) (6,4) (6,4)</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b01-s44" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">1</p><h2 class="stitle t-gold" style="font-size:60px">סיכום הבלוק</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>מחלקה = תבנית; עצם = מופע עם מצב משלו</li><li>משתנה מטיפוס מחלקה מחזיק <b class="b">הפניה</b>; השמה מעתיקה הפניה</li><li>שדות private, פעולות Get/Set עם בדיקה</li><li>בנאי בשם המחלקה; העמסה; <span class="ic" dir="ltr">: this(...)</span></li><li>ToString נקרא אוטומטית בהדפסה</li><li>פעולה יכולה לשנות עצם דרך הפניה, אבל לא את המשתנה של הקורא</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 1 · עצמים ומחלקות – מהשימוש לכתיבה</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s01" class="cover" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="cover-txt"><p class="kicker">יחידה 5 · תכנות מונחה עצמים ב־C# · בלוק 2</p><h1 class="ctitle">עצם מורכב, מערך של עצמים ו־static</h1><p class="csub">הכלה ("יש לו") · בנאי מעתיק, העתקה רדודה ועמוקה · מערך של עצמים · מחלקה מכילה · static · Equals מול == · 12 שעות</p></div>
+</section>
+<section id="b02-s02" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 13: עצם מורכב</h2><p class="para" style="font-size:44px">"יש לו" – עצם בתוך עצם</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+<aside>פתיחה: "מה יש לעיגול?" מרכז ורדיוס. "מה זה מרכז?" נקודה – ויש לנו כבר מחלקה Point.</aside>
+</section>
+<section id="b02-s03" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">הכלה (composition)</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>מחלקה שאחד השדות שלה הוא <b class="b">עצם</b> ממחלקה אחרת</li><li>עיגול <b class="b">יש לו</b> מרכז; ספרייה <b class="b">יש לה</b> ספרים; מכונית <b class="b">יש לה</b> מנוע</li><li>השדה הוא הפניה – בהתחלה null, עד שמישהו מציב בו עצם</li></ul><div class="hl"><p class="hl-t" style="font-size:36px">"יש לו" → הכלה. "הוא סוג של" → ירושה (בלוק 3)</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s04" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">Circle מכיל Point</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:27px"> 1  class Circle
+ 2  {
+ 3      private Point center;
+ 4      private int radius;
+ 5  
+ 6      public Circle(Point center, int radius)
+ 7      {
+ 8          this.center = center;          // שומר את אותה הפניה
+ 9          this.radius = radius;
+10      }
+11      public Circle(int x, int y, int radius)
+12      {
+13          center = new Point(x, y);      // יוצר נקודה משלו
+14          this.radius = radius;
+15      }
+16      public Point GetCenter() { return center; }
+17      public void Move(int dx, int dy) { center.Move(dx, dy); }
+18      public override string ToString()
+19      {
+20          return "Circle " + center + " r=" + radius;
+21      }
+22  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s05" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">תרשים עצם בתוך עצם</h2></div><div class="body"><ul class="items" style="font-size:48px"><li>העצם Circle לא "מכיל" את הנקודה פיזית – הוא מחזיק <b class="b">הפניה</b> אליה</li><li>לכן שני עיגולים יכולים להפנות לאותה נקודה</li></ul><pre class="code" dir="ltr" lang="en" style="font-size:36px">c3 ───► Circle { radius=7, center ─┐ }
+                                   ▼
+                             Point { x=1, y=1 }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s06" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 14: מי יוצר את העצם הפנימי?</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s07" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">נחש – הרץ – הסבר</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px"> 1  Point p = new Point(1, 1);
+ 2  Circle c1 = new Circle(p, 5);
+ 3  Circle c2 = new Circle(p, 2);
+ 4  Circle c3 = new Circle(1, 1, 7);
+ 5  p.Move(10, 0);
+ 6  c2.Move(0, 3);
+ 7  Console.WriteLine(c1);
+ 8  Console.WriteLine(c2);
+ 9  Console.WriteLine(c3);
+10  c3.GetCenter().Move(-1, -1);
+11  Console.WriteLine(c3 + " " + p);</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+<aside>בקשו מהתלמידים לצייר: כמה עצמי Point יש? (שניים). מי מפנה לכל אחד?</aside>
+</section>
+<section id="b02-s08" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: נחש – הרץ – הסבר</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>c1, c2 ו־p חולקים <b class="b">אותה</b> נקודה: הזזה דרך אחד מזיזה את כולם</li><li>c3 יצר נקודה משלו בבנאי</li><li><span class="ic" dir="ltr">GetCenter()</span> מחזיר הפניה לנקודה הפנימית – אפשר לשנות דרכה את העיגול!</li></ul><div class="hl"><p class="hl-t" style="font-size:36px">שמירת הפניה שהתקבלה מבחוץ = שיתוף. לפעמים רוצים, לרוב לא</p></div></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">Circle (11,4) r=5
+Circle (11,4) r=2
+Circle (1,1) r=7
+Circle (0,0) r=7 (11,4)</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s09" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox gold" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox mint" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox pink" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 15: בנאי מעתיק</h2><p class="para" style="font-size:44px">העתקה רדודה מול עמוקה</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s10" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">בנאי מעתיק</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>בנאי שמקבל עצם מאותה מחלקה ובונה עצם חדש עם אותם ערכים</li><li><span class="ic" dir="ltr">public Point(Point other) { x = other.x; y = other.y; }</span></li><li>מותר לגשת לשדות הפרטיים של <span class="ic" dir="ltr">other</span> – אותה מחלקה</li><li><b class="b">רדודה:</b> מעתיקים את ההפניה לעצם הפנימי → שיתוף</li><li><b class="b">עמוקה:</b> יוצרים עותק גם לעצם הפנימי</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s11" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">רדודה מול עמוקה</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:30px"> 1  class Circle
+ 2  {
+ 3      private Point center;
+ 4      private int radius;
+ 5      public Circle(Point center, int radius)
+ 6      {
+ 7          this.center = new Point(center);   // עותק – העתקה עמוקה
+ 8          this.radius = radius;
+ 9      }
+10      // בנאי מעתיק רדוד
+11      public Circle(Circle other, bool deep)
+12      {
+13          if (deep) center = new Point(other.center);
+14          else center = other.center;
+15          radius = other.radius;
+16      }
+17      public void Move(int dx, int dy) { center.Move(dx, dy); }
+18      public void Grow() { radius++; }
+19      public override string ToString() { return center + " r=" + radius; }
+20  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s12" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">נחש – הרץ – הסבר</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px"> 1  Point p = new Point(0, 0);
+ 2  Circle a = new Circle(p, 1);
+ 3  p.Move(5, 5);
+ 4  Circle shallow = new Circle(a, false);
+ 5  Circle deep = new Circle(a, true);
+ 6  shallow.Move(1, 0);
+ 7  shallow.Grow();
+ 8  deep.Move(0, 9);
+ 9  Console.WriteLine(a);
+10  Console.WriteLine(shallow);
+11  Console.WriteLine(deep);</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s13" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: נחש – הרץ – הסבר</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>הבנאי הראשון שמר <b class="b">עותק</b> של p, ולכן <span class="ic" dir="ltr">p.Move(5,5)</span> לא השפיע על a</li><li>shallow חולק את המרכז עם a: התזוזה (1,0) נראית בשניהם</li><li>הרדיוס הוא int – הועתק, ולכן Grow לא שינה את a</li><li>deep קיבל נקודה משלו</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">(1,0) r=1
+(1,0) r=2
+(0,9) r=1</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s14" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 16: מערך של עצמים</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s15" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">new Book[3] – שלוש חניות ריקות</h2></div><div class="body"><ul class="items" style="font-size:48px"><li><span class="ic" dir="ltr">Book[] shelf = new Book[3];</span> יוצר <b class="b">מערך של הפניות</b>, כולן null</li><li>אף ספר עוד לא נוצר!</li><li>כל תא צריך <span class="ic" dir="ltr">new</span> משלו</li></ul><pre class="code" dir="ltr" lang="en" style="font-size:36px">1  Book[] shelf = new Book[3];
+2  Console.WriteLine(shelf[0] == null);
+3  shelf[0] = new Book("Dune", "Herbert", 412);
+4  shelf[1] = shelf[0];
+5  Console.WriteLine(shelf[1].GetTitle() + " " + (shelf[2] == null));
+True
+Dune True</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s16" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">בנייה בלולאה</h2></div><div class="body"><ul class="items" style="font-size:48px"><li><span class="ic" dir="ltr">pts[i].Move(1, 0)</span> לפני הלולאה → <b class="b">NullReferenceException</b></li><li>שני תאים יכולים להפנות לאותו עצם</li></ul><div class="hl"><p class="hl-t" style="font-size:36px">במיקוד 899271 מערך של עצמים <b class="g">בחומר</b>, כולל הבנייה עם new</p></div><pre class="code" dir="ltr" lang="en" style="font-size:36px">1  Point[] pts = new Point[5];
+2  for (int i = 0; i &lt; pts.Length; i++)
+3      pts[i] = new Point(i, i * i);</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s17" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 17: מחלקה מכילה</h2><p class="para" style="font-size:44px">מערך + מונה</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s18" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">Library – שדות, בנאי, Add</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px"> 1  private Book[] books;
+ 2  private int count;
+ 3  
+ 4  public Library(int capacity)
+ 5  {
+ 6      books = new Book[capacity];
+ 7      count = 0;
+ 8  }
+ 9  public bool Add(Book b)
+10  {
+11      if (count == books.Length) return false;
+12      books[count] = b;
+13      count++;
+14      return true;
+15  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s19" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">Library – ספירה ומקסימום</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:39px"> 1  public int CountByAuthor(string author)
+ 2  {
+ 3      int n = 0;
+ 4      for (int i = 0; i &lt; count; i++)
+ 5          if (books[i].GetAuthor() == author) n++;
+ 6      return n;
+ 7  }
+ 8  public Book Longest()
+ 9  {
+10      if (count == 0) return null;
+11      Book best = books[0];
+12      for (int i = 1; i &lt; count; i++)
+13          if (books[i].GetPages() &gt; best.GetPages()) best = books[i];
+14      return best;
+15  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s20" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">הדפוס של מחלקה מכילה</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>מערך בגודל קבוע + <span class="ic" dir="ltr">count</span> שסופר כמה תאים מלאים</li><li>הלולאות רצות עד <span class="ic" dir="ltr">count</span>, <b class="b">לא</b> עד <span class="ic" dir="ltr">Length</span> (שאר התאים null)</li><li><span class="ic" dir="ltr">Add</span> מחזירה false כשאין מקום</li><li>הבנאי יוצר את המערך – אבל לא את הספרים</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+<aside>זה הדפוס של רוב שאלות הבגרות. בבלוק 3 נשתמש בו עם מערך מטיפוס האב.</aside>
+</section>
+<section id="b02-s21" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox gold" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox mint" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox pink" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 18: פעולות על מערך עצמים</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s22" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">בדיקה</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px">1  Library lib = new Library(3);
+2  lib.Add(new Book("Dune", "Herbert", 412));
+3  lib.Add(new Book("Emma", "Austen", 474));
+4  lib.Add(new Book("Persuasion", "Austen", 249));
+5  bool ok = lib.Add(new Book("Ulysses", "Joyce", 730));
+6  Console.WriteLine(ok + " " + lib.GetCount());
+7  Console.WriteLine(lib.CountByAuthor("Austen"));
+8  Console.WriteLine(lib.Longest());</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s23" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: בדיקה</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>השורה הראשונה והשנייה הן ממקטע המערך בשקף הקודם</li><li>הספר הרביעי לא נכנס: המערך מלא</li><li>Longest מחזירה <b class="b">הפניה</b> לספר הקיים, ו־WriteLine קורא ל־ToString</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">True
+Dune True
+False 3
+2
+Emma (474)</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s24" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 19: static</h2><p class="para" style="font-size:44px">שייך למחלקה, לא לעצם</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s25" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">שדה סטטי ופעולה סטטית</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:33px"> 1  class Ticket
+ 2  {
+ 3      private static int nextId = 1;
+ 4      public const double Price = 12.5;
+ 5      private int id;
+ 6      private string owner;
+ 7  
+ 8      public Ticket(string owner)
+ 9      {
+10          this.owner = owner;
+11          id = nextId;
+12          nextId++;
+13      }
+14      public Ticket() { owner = "guest"; }
+15      public static int GetNextId() { return nextId; }
+16      public static double Total(int count) { return count * Price; }
+17      public override string ToString() { return "#" + id + " " + owner; }
+18  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s26" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">נחש – הרץ – הסבר</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px">1  Ticket t1 = new Ticket("Noa");
+2  Ticket t2 = new Ticket();
+3  Ticket t3 = new Ticket("Ido");
+4  Console.WriteLine(t1 + " | " + t2 + " | " + t3);
+5  Console.WriteLine(Ticket.GetNextId());
+6  Console.WriteLine(Ticket.Total(3));</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s27" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: נחש – הרץ – הסבר</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li><span class="ic" dir="ltr">nextId</span> אחד משותף לכל הכרטיסים</li><li>הבנאי הריק <b class="b">לא</b> מקדם את המונה: t2 קיבל id = 0 (ערך ברירת המחדל)</li><li>ניגשים לחבר סטטי דרך <b class="b">שם המחלקה</b>: <span class="ic" dir="ltr">Ticket.GetNextId()</span></li></ul><div class="hl"><p class="hl-t" style="font-size:36px">מונה סטטי שמתעדכן רק בחלק מהבנאים – מוקש קבוע בבגרות</p></div></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">#1 Noa | #0 guest | #2 Ido
+3
+37.5</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s28" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">כללים של static</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>פעולה סטטית לא יכולה לגשת לשדות מופע (אין this)</li><li>פעולת מופע <b class="b">כן</b> יכולה לגשת לשדות סטטיים</li><li><span class="ic" dir="ltr">const</span> – קבוע, סטטי מעצמו</li><li>ב־C#: <span class="ic" dir="ltr">t.GetNextId()</span> (דרך עצם) → <b class="b">שגיאת הידור</b> (ב־Java רק אזהרה)</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s29" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 20: Object, Equals ו־==</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s30" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">== מול Equals</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px"> 1  class Point
+ 2  {
+ 3      private int x, y;
+ 4      public Point(int x, int y) { this.x = x; this.y = y; }
+ 5      public override bool Equals(object obj)
+ 6      {
+ 7          Point other = obj as Point;
+ 8          if (other == null) return false;
+ 9          return x == other.x &amp;&amp; y == other.y;
+10      }
+11      public override int GetHashCode() { return x * 31 + y; }
+12  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s31" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">נחש – הרץ – הסבר</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px">1  Point a = new Point(1, 2);
+2  Point b = new Point(1, 2);
+3  Point c = a;
+4  Console.WriteLine(a == b);
+5  Console.WriteLine(a.Equals(b));
+6  Console.WriteLine(a == c);
+7  string s1 = "hi";
+8  string s2 = "h" + "i".ToString();
+9  Console.WriteLine(s1 == s2);</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s32" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: נחש – הרץ – הסבר</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li><span class="ic" dir="ltr">==</span> על עצמים: <b class="b">אותו עצם?</b></li><li>Equals שדרסנו: <b class="b">אותו תוכן?</b> בלי דריסה – כמו ==</li><li>string: <span class="ic" dir="ltr">==</span> משווה תוכן (ב־Java – הפניות)</li><li>דורסים גם GetHashCode, אחרת אזהרה. בבגרות לא נדרש</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">False
+True
+True
+True</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s33" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox gold" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox mint" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox pink" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 21: מעקב משולב</h2><p class="para" style="font-size:44px">הכלה + מערך + static</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s34" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">מעקב</h2></div><div class="body"><div class="cols2" dir="ltr"><pre class="code" dir="ltr" lang="en" style="font-size:24px"> 1  class Player
+ 2  {
+ 3      private static int created = 0;
+ 4      private string name;
+ 5      private int score;
+ 6      public Player(string name) { this.name = name; created++; }
+ 7      public Player(Player other)
+ 8      {
+ 9          name = other.name + "2";
+10          score = other.score;
+11      }
+12      public void Add(int pts) { score += pts; }
+13      public static int GetCreated() { return created; }
+14      public override string ToString() { return name + ":" + score; }
+15  }</pre><pre class="code" dir="ltr" lang="en" style="font-size:24px">16  class Team
+17  {
+18      private Player[] players = new Player[4];
+19      private int count = 0;
+20      public void Join(Player p)
+21      {
+22          if (count &lt; players.Length) { players[count] = p; count++; }
+23      }
+24      public void Bonus(int pts)
+25      {
+26          for (int i = 0; i &lt; count; i++) players[i].Add(pts);
+27      }
+28      public override string ToString()
+29      {
+30          string s = "";
+31          for (int i = 0; i &lt; count; i++) s += players[i] + " ";
+32          return s;
+33      }
+34  }</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s35" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-mint" style="font-size:60px">מעקב – Main</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px"> 1  Player a = new Player("Ann");
+ 2  Player b = new Player("Ben");
+ 3  a.Add(5);
+ 4  Player c = new Player(a);
+ 5  Team t = new Team();
+ 6  t.Join(a);
+ 7  t.Join(b);
+ 8  t.Join(a);
+ 9  t.Join(c);
+10  t.Bonus(1);
+11  Console.WriteLine(t);
+12  Console.WriteLine(Player.GetCreated());</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s36" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: מעקב</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>a נמצא בקבוצה <b class="b">פעמיים</b> – קיבל שני בונוסים</li><li>c נבנה בבנאי מעתיק עמוק (עצם חדש), ובנאי זה <b class="b">לא</b> מגדיל את created</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">Ann:7 Ben:1 Ann:7 Ann2:6 
+2</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b02-s37" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">2</p><h2 class="stitle t-gold" style="font-size:60px">סיכום הבלוק</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>הכלה = שדה שהוא הפניה לעצם אחר; לשים לב למי מפנה לאותו עצם</li><li>בנאי מעתיק: רדוד חולק עצמים פנימיים, עמוק משכפל</li><li><span class="ic" dir="ltr">new A[n]</span> – n הפניות null; כל תא צריך new</li><li>מחלקה מכילה: מערך + count, לולאות עד count</li><li>static שייך למחלקה; לבדוק איזה בנאי מעדכן את המונה</li><li><span class="ic" dir="ltr">==</span> – אותו עצם; Equals – אותו תוכן (אם דרסנו)</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 2 · עצם מורכב, מערך של עצמים ו־static</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s01" class="cover" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="cover-txt"><p class="kicker">יחידה 5 · תכנות מונחה עצמים ב־C# · בלוק 3</p><h1 class="ctitle">ירושה, בנאים ותכנון היררכייה</h1><p class="csub">"סוג של" מול "יש לו" · base ו־protected · סדר הבנאים וסדר האתחול ב־C# · virtual/override ו־base.F() · UML · מערך מטיפוס האב · 14 שעות</p></div>
+</section>
+<section id="b03-s02" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 25: הצורך בירושה</h2><p class="para" style="font-size:44px">קוד כפול הוא סימן</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+<aside>פתיחה: מראים את Car ואת Truck כתובות בנפרד, עם plate, year, GetPlate ו־ToString כפולים. "מה יקרה כשנרצה להוסיף צבע לכל הרכבים?"</aside>
+</section>
+<section id="b03-s03" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">שתי מחלקות, הרבה קוד כפול</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>כל שינוי משותף צריך להיכתב פעמיים</li><li>אין דרך לטפל ב"כל הרכבים" יחד</li></ul><table class="tbl" style="font-size:36px;width:1120px"><tr><th class="ct" dir="ltr">Car</th><th class="ct" dir="ltr">Truck</th></tr><tr><td class="ct" dir="ltr">plate, year</td><td class="ct" dir="ltr">plate, year</td></tr><tr><td class="ct" dir="ltr">GetPlate(), GetYear()</td><td class="ct" dir="ltr">GetPlate(), GetYear()</td></tr><tr><td class="ct" dir="ltr">doors</td><td class="ct" dir="ltr">tons</td></tr><tr><td class="ct" dir="ltr">Fee()</td><td class="ct" dir="ltr">Fee()</td></tr></table><div class="hl"><p class="hl-t" style="font-size:36px">הפתרון: מחלקת אב <b class="g">Vehicle</b> עם מה שמשותף, ושני בנים</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s04" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">"סוג של" מול "יש לו"</h2></div><div class="body"><table class="tbl" style="font-size:36px;width:1120px"><tr><th>זוג</th><th>קשר</th></tr><tr><td>מכונית – רכב</td><td>סוג של → ירושה</td></tr><tr><td>מכונית – מנוע</td><td>יש לו → הכלה</td></tr><tr><td>מנהל – עובד</td><td>סוג של → ירושה</td></tr><tr><td>ספרייה – ספר</td><td>יש לה → הכלה</td></tr><tr><td>ריבוע – מלבן</td><td>סוג של (בזהירות)</td></tr></table><div class="hl"><p class="hl-t" style="font-size:36px">בדיקה: האם אפשר להגיד "כל X הוא Y"?</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s05" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 26: תחביר הירושה</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s06" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">class Car : Vehicle</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:35px"> 1  class Vehicle
+ 2  {
+ 3      protected string plate;
+ 4      protected int year;
+ 5      public Vehicle(string plate, int year)
+ 6      {
+ 7          this.plate = plate;
+ 8          this.year = year;
+ 9      }
+10      public string GetPlate() { return plate; }
+11      public int GetYear() { return year; }
+12      public virtual int Fee() { return 100; }
+13      public override string ToString()
+14      {
+15          return plate + " (" + year + ")";
+16      }
+17  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s07" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">הבן</h2></div><div class="body"><ul class="items" style="font-size:48px"><li><span class="ic" dir="ltr">: Vehicle</span> – Car יורשת את כל השדות והפעולות</li><li>הבן <b class="b">מוסיף</b> (doors) ו<b class="b">משנה</b> (Fee, ToString)</li></ul><pre class="code" dir="ltr" lang="en" style="font-size:30px"> 1  class Car : Vehicle
+ 2  {
+ 3      private int doors;
+ 4      public Car(string plate, int year, int doors)
+ 5          : base(plate, year)
+ 6      {
+ 7          this.doors = doors;
+ 8      }
+ 9      public int GetDoors() { return doors; }
+10      public override int Fee() { return base.Fee() + 20 * doors; }
+11      public override string ToString()
+12      {
+13          return "Car " + base.ToString() + " doors=" + doors;
+14      }
+15  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s08" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">מה עובר בירושה ומה נגיש</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>שדות private <b class="b">קיימים</b> בעצם של הבן, רק לא נגישים לו</li><li>בנאים <b class="b">לא</b> עוברים בירושה</li></ul><table class="tbl" style="font-size:36px;width:1728px"><tr><th>הרשאה</th><th>בתוך המחלקה</th><th>בבן</th><th>בחוץ (Main)</th></tr><tr><td class="ct" dir="ltr">private</td><td>כן</td><td>לא</td><td>לא</td></tr><tr><td class="ct" dir="ltr">protected</td><td>כן</td><td>כן</td><td>לא</td></tr><tr><td class="ct" dir="ltr">public</td><td>כן</td><td>כן</td><td>כן</td></tr></table></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s09" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox gold" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox mint" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox pink" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 27: בנאים בירושה</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s10" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">: base(...)</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>בנאי הבן חייב להפעיל בנאי של האב – <b class="b">לפני</b> הגוף שלו</li><li><span class="ic" dir="ltr">: base(plate, year)</span> בכותרת הבנאי</li><li>בלי base → C# מנסה את הבנאי הריק של האב</li><li>אם לאב אין בנאי ריק → <b class="b">שגיאת הידור</b> (CS7036)</li></ul><div class="hl"><p class="hl-t" style="font-size:36px">כל עצם של Car הוא גם Vehicle, וחלק ה־Vehicle נבנה ראשון</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s11" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 28: סדר האתחול ב־C#</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s12" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">שלוש רמות</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:33px"> 1  class A
+ 2  {
+ 3      public A() { Console.WriteLine("A()"); }
+ 4      public A(int n) { Console.WriteLine("A(" + n + ")"); }
+ 5  }
+ 6  class B : A
+ 7  {
+ 8      private int b = Log("B field");
+ 9      public B() { Console.WriteLine("B()"); }
+10      public B(int n) : base(n * 10) { Console.WriteLine("B(" + n + ")"); }
+11      protected static int Log(string s) { Console.WriteLine(s); return 1; }
+12  }
+13  class C : B
+14  {
+15      private int c = Log("C field");
+16      public C() : base(3) { Console.WriteLine("C()"); }
+17      public C(int n) { Console.WriteLine("C(" + n + ")"); }
+18  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s13" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">נחש – הרץ – הסבר</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>כתבו את כל שורות הפלט לפי הסדר</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">1  Console.WriteLine("--- 1");
+2  B x = new B();
+3  Console.WriteLine("--- 2");
+4  C y = new C();
+5  Console.WriteLine("--- 3");
+6  C z = new C(7);</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s14" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: נחש – הרץ – הסבר</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:37px">--- 1
+B field
+A()
+B()
+--- 2
+C field
+B field
+A(30)
+B(3)
+C()
+--- 3
+C field
+B field
+A()
+B()
+C(7)</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s15" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">הכלל של C#</h2></div><div class="body"><ul class="items" style="font-size:60px"><li><b class="b">1.</b> אתחולי השדות של המחלקה הנמוכה</li><li><b class="b">2.</b> עולים לבנאי האב (<span class="ic" dir="ltr">base(...)</span>, או הריק), ושם שוב: שדות ואז בנאי</li><li><b class="b">3.</b> גוף בנאי האב, ואחריו גוף בנאי הבן</li><li><span class="ic" dir="ltr">: this(...)</span> – עוברים לבנאי אחר באותה מחלקה, ומשם ממשיכים</li></ul><div class="hl"><p class="hl-t" style="font-size:36px">ב־Java השדות של הבן מאותחלים <b class="g">אחרי</b> בנאי האב – הסדר שונה!</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s16" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">פעולה וירטואלית מתוך בנאי האב</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:25px"> 1  class Animal
+ 2  {
+ 3      protected string name;
+ 4      public Animal(string name)
+ 5      {
+ 6          this.name = name;
+ 7          Console.WriteLine("Animal: " + Describe());
+ 8      }
+ 9      public virtual string Describe() { return name; }
+10  }
+11  class Dog : Animal
+12  {
+13      private string breed = "mixed";
+14      private int age;
+15      public Dog(string name, int age) : base(name)
+16      {
+17          this.age = age;
+18          Console.WriteLine("Dog: " + Describe());
+19      }
+20      public override string Describe()
+21      {
+22          return name + "/" + breed + "/" + age;
+23      }
+24  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s17" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: פעולה וירטואלית מתוך בנאי האב</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>בנאי Animal קורא ל־Describe – והעצם הוא Dog, אז רצה הגרסה של Dog</li><li>breed כבר "mixed" (שדות הבן לפני בנאי האב), אבל age עוד 0</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">Animal: Rex/mixed/0
+Dog: Rex/mixed/4</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+<aside>ב־Java היה מודפס null במקום mixed. מוקש של בגרויות C# בלבד.</aside>
+</section>
+<section id="b03-s18" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 29: דריסה</h2><p class="para" style="font-size:44px">virtual, override, base</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s19" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">דריסה</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>באב: <span class="ic" dir="ltr">public virtual int Fee()</span> – "מותר לבנים לשנות"</li><li>בבן: <span class="ic" dir="ltr">public override int Fee()</span> – "אני משנה"</li><li><span class="ic" dir="ltr">base.Fee()</span> – קריאה לגרסת האב מתוך הבן</li><li>חתימה זהה: אותו שם, אותם פרמטרים, אותו טיפוס החזרה</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:39px;width:920px">1  public override int Fee()
+2  {
+3      return base.Fee() + 20 * doors;
+4  }</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s20" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox gold" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox mint" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox pink" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 30: ToString בהיררכייה</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s21" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">נחש – הרץ – הסבר</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px">1  Car c = new Car("12-345-67", 2019, 4);
+2  Truck t = new Truck("88-111-22", 2015, 12.5);
+3  Vehicle v = new Vehicle("55-555-55", 2001);
+4  Console.WriteLine(c);
+5  Console.WriteLine(t);
+6  Console.WriteLine(v);
+7  Console.WriteLine(c.Fee() + " " + t.Fee() + " " + v.Fee());
+8  Console.WriteLine(c.GetPlate() + " " + t.IsHeavy());</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s22" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: נחש – הרץ – הסבר</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>Car דורסת ToString ומשרשרת <span class="ic" dir="ltr">base.ToString()</span></li><li>Truck לא דורסת → רצה הגרסה של Vehicle</li><li>Fee: ‏100 + 80, ‏300 + 625, ‏100</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">Car 12-345-67 (2019) doors=4
+88-111-22 (2015)
+55-555-55 (2001)
+180 925 100
+12-345-67 True</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s23" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 31: protected לעומק</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s24" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">protected – רק לבנים, ורק דרך הבן</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>בתוך Car מותר <span class="ic" dir="ltr">this.plate</span> ו־<span class="ic" dir="ltr">otherCar.plate</span></li><li>בתוך Car <b class="b">אסור</b> <span class="ic" dir="ltr">someVehicle.plate</span> – הפניה מטיפוס האב (CS1540)</li><li>ב־Main – אסור תמיד (CS0122)</li><li>ב־Java protected פתוח גם לכל החבילה; ב־C# לא</li></ul><div class="hl"><p class="hl-t" style="font-size:36px">בבגרות: שדות private + Get/Set, או protected כשהבן צריך גישה ישירה</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s25" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 32: תכנון היררכייה</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s26" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">UML – תרשים מחלקות</h2></div><div class="body"><ul class="items" style="font-size:48px"><li>‏<span class="ic" dir="ltr">-</span> private, <span class="ic" dir="ltr">#</span> protected, <span class="ic" dir="ltr">+</span> public; חץ עם משולש = ירושה</li></ul><pre class="code" dir="ltr" lang="en" style="font-size:36px">          ┌────────────────────┐
+          │ Vehicle            │
+          │ # plate : string   │
+          │ # year : int       │
+          │ + Fee() : int      │
+          └─────────▲──────────┘
+         ┌──────────┴─────────┐
+ ┌───────┴────────┐  ┌────────┴───────┐
+ │ Car            │  │ Truck          │
+ │ - doors : int  │  │ - tons : double│
+ │ + Fee() : int  │  │ + IsHeavy()    │
+ └────────────────┘  └────────────────┘</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s27" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">מה עולה לאב?</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>מה ש<b class="b">לכולם</b> יש → שדה באב</li><li>פעולה שלכולם יש אבל כל אחד מחשב אחרת → <b class="b">virtual</b> באב, override בבנים</li><li>מה שרק לחלק → נשאר בבן</li><li>שאלה לבדיקה: האם זה נכון לכל עצם של האב?</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s28" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox gold" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox mint" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox pink" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 33: שלוש רמות והכלה</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s29" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">מכונית בליסינג</h2></div><div class="body"><div class="cols2" dir="ltr"><pre class="code" dir="ltr" lang="en" style="font-size:24px"> 1  class Lease
+ 2  {
+ 3      private string company;
+ 4      private int months;
+ 5      public Lease(string company, int months) { this.company = company; this.months = months; }
+ 6      public Lease(Lease other) { company = other.company; months = other.months; }
+ 7      public void Extend(int m) { months += m; }
+ 8      public override string ToString() { return company + ":" + months; }
+ 9  }
+10  class Vehicle
+11  {
+12      protected string plate;
+13      public Vehicle(string plate) { this.plate = plate; }
+14      public override string ToString() { return plate; }
+15  }</pre><pre class="code" dir="ltr" lang="en" style="font-size:24px">16  class Car : Vehicle
+17  {
+18      private Lease lease;
+19      public Car(string plate, Lease lease) : base(plate)
+20      {
+21          this.lease = lease;
+22      }
+23      public Car(Car other) : base(other.plate)
+24      {
+25          lease = new Lease(other.lease);
+26      }
+27      public void Extend(int m) { lease.Extend(m); }
+28      public override string ToString()
+29      {
+30          return base.ToString() + " [" + lease + "]";
+31      }
+32  }</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s30" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">נחש – הרץ – הסבר</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px">1  Lease l = new Lease("Avis", 24);
+2  Car a = new Car("11", l);
+3  Car b = new Car("22", l);
+4  Car c = new Car(a);
+5  a.Extend(12);
+6  c.Extend(1);
+7  Console.WriteLine(a);
+8  Console.WriteLine(b);
+9  Console.WriteLine(c);</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s31" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: נחש – הרץ – הסבר</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>a ו־b חולקים את <b class="b">אותו</b> חוזה – ההארכה של a נראית ב־b</li><li>c נבנה בבנאי מעתיק <b class="b">עמוק</b>: חוזה משלו (24 + 1)</li><li>הבנאי המעתיק קורא ל־<span class="ic" dir="ltr">base(other.plate)</span> – plate הוא protected, ו־other הוא Car</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">11 [Avis:36]
+22 [Avis:36]
+11 [Avis:25]</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s32" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 34: מערך מטיפוס האב</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s33" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-mint" style="font-size:60px">Garage</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:25px"> 1  class Garage
+ 2  {
+ 3      private Vehicle[] spots;
+ 4      private int count;
+ 5      public Garage(int size)
+ 6      {
+ 7          spots = new Vehicle[size];
+ 8          count = 0;
+ 9      }
+10      public bool Park(Vehicle v)
+11      {
+12          if (count == spots.Length) return false;
+13          spots[count] = v;
+14          count++;
+15          return true;
+16      }
+17      public int TotalFees()
+18      {
+19          int sum = 0;
+20          for (int i = 0; i &lt; count; i++)
+21              sum += spots[i].Fee();
+22          return sum;
+23      }
+24  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s34" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: כמה עולה החניון?</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>‏180 + 500 + 100 + 140</li><li><span class="ic" dir="ltr">spots[i].Fee()</span> מריץ את הגרסה של <b class="b">העצם</b> – בבלוק 4 נקרא לזה פולימורפיזם</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">1  Garage g = new Garage(5);
+2  g.Park(new Car("A-1", 4));
+3  g.Park(new Truck("T-9", 4.0));
+4  g.Park(new Vehicle("V-0"));
+5  g.Park(new Car("B-2", 2));
+6  Console.WriteLine(g.TotalFees());
+920</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b03-s35" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">3</p><h2 class="stitle t-gold" style="font-size:60px">סיכום הבלוק</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>ירושה = "סוג של"; הכלה = "יש לו"</li><li><span class="ic" dir="ltr">class B : A</span>; בנאים לא עוברים; <span class="ic" dir="ltr">: base(...)</span> בכותרת</li><li>סדר ב־C#: שדות הבן → בנאי האב → גוף הבן</li><li>virtual באב, override בבן, <span class="ic" dir="ltr">base.F()</span> לגרסת האב</li><li>protected: לבנים בלבד, ודרך הפניה מטיפוס הבן</li><li>מערך מטיפוס האב יכול להחזיק את כל הבנים</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 3 · ירושה, בנאים ותכנון היררכייה</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s01" class="cover" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="cover-txt"><p class="kicker">יחידה 5 · תכנות מונחה עצמים ב־C# · בלוק 4</p><h1 class="ctitle">דריסה, הסתרה ופולימורפיזם</h1><p class="csub">הסבה למעלה ולמטה · שגיאת הידור מול שגיאת ריצה · is ו־as · override מול new · קריאה פנימית לפעולה וירטואלית · דרך הפתרון בחמישה שלבים · 14 שעות</p></div>
+</section>
+<section id="b04-s02" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 39: הצורך בפולימורפיזם</h2><p class="para" style="font-size:44px">שרשרת if-is מול פעולה וירטואלית</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s03" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-mint" style="font-size:60px">הפתרון עם is</h2></div><div class="body"><ul class="items" style="font-size:48px"><li>מה יקרה כשנוסיף משולש? מחומש? עוד 10 צורות?</li><li>כל פעולה חדשה (היקף, ציור) – עוד שרשרת</li></ul><pre class="code" dir="ltr" lang="en" style="font-size:36px"> 1  static double TotalArea(Shape[] arr)
+ 2  {
+ 3      double sum = 0;
+ 4      for (int i = 0; i &lt; arr.Length; i++)
+ 5      {
+ 6          if (arr[i] is Circle)
+ 7              sum += 3 * ((Circle)arr[i]).r * ((Circle)arr[i]).r;
+ 8          else if (arr[i] is Rect)
+ 9              sum += ((Rect)arr[i]).w * ((Rect)arr[i]).h;
+10      }
+11      return sum;
+12  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s04" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-mint" style="font-size:60px">הפתרון הפולימורפי</h2></div><div class="body"><ul class="items" style="font-size:48px"><li>כל צורה <b class="b">יודעת</b> לחשב את השטח שלה: <span class="ic" dir="ltr">virtual Area()</span> באב, <span class="ic" dir="ltr">override</span> בכל בן</li><li>צורה חדשה → מחלקה חדשה בלבד. הלולאה לא משתנה</li></ul><div class="hl"><p class="hl-t" style="font-size:36px">"מי יודע לחשב את זה? העצם עצמו"</p></div><pre class="code" dir="ltr" lang="en" style="font-size:36px">1  static double TotalArea(Shape[] arr)
+2  {
+3      double sum = 0;
+4      for (int i = 0; i &lt; arr.Length; i++)
+5          sum += arr[i].Area();
+6      return sum;
+7  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s05" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 40: הסבה למעלה</h2><p class="para" style="font-size:44px">המשקפיים של המהדר</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s06" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-mint" style="font-size:60px">הפניה מטיפוס האב</h2></div><div class="body"><ul class="items" style="font-size:60px"><li><span class="ic" dir="ltr">Animal a = new Dog();</span> – <b class="b">הסבה למעלה</b>, תמיד מותרת</li><li>ההפניה מטיפוס Animal, <b class="b">העצם</b> מטיפוס Dog</li><li>המהדר רואה רק את ההפניה: מותר לקרוא רק למה שיש ב־Animal</li><li><span class="ic" dir="ltr">a.Fetch();</span> → <b class="b">שגיאת הידור</b>, גם שהעצם Dog</li></ul><div class="hl"><p class="hl-t" style="font-size:36px"><b class="g">שלב 1 (הידור):</b> האם הפעולה קיימת בטיפוס ההפניה או מעליו?</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s07" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox gold" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox mint" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox pink" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 41: מי רץ?</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s08" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-mint" style="font-size:60px">ההיררכייה</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:30px"> 1  class Animal
+ 2  {
+ 3      public virtual string Sound() { return "..."; }
+ 4      public string Kind() { return "animal"; }
+ 5      public override string ToString() { return Kind() + ":" + Sound(); }
+ 6  }
+ 7  class Dog : Animal
+ 8  {
+ 9      public override string Sound() { return "woof"; }
+10      public new string Kind() { return "dog"; }
+11      public void Fetch() { Console.WriteLine("fetching"); }
+12  }
+13  class Puppy : Dog
+14  {
+15      public override string Sound() { return "yip"; }
+16  }
+17  class Cat : Animal
+18  {
+19      public override string Sound() { return "meow"; }
+20  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s09" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-mint" style="font-size:60px">נחש – הרץ – הסבר</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px">1  Animal a = new Puppy();
+2  Dog d = new Puppy();
+3  Console.WriteLine(a.Sound() + " " + d.Sound());
+4  Console.WriteLine(a.Kind() + " " + d.Kind());
+5  Console.WriteLine(a);
+6  Console.WriteLine(d);</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s10" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: נחש – הרץ – הסבר</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>Sound וירטואלית → לפי <b class="b">העצם</b> (Puppy)</li><li>Kind לא וירטואלית → לפי <b class="b">ההפניה</b>; ב־ToString ההפניה היא this מטיפוס Animal</li></ul><div class="hl"><p class="hl-t" style="font-size:36px"><b class="g">שלב 3 (ריצה):</b> virtual → הגרסה הנמוכה ביותר עד מחלקת העצם; אחרת – לפי ההפניה</p></div></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">yip yip
+animal dog
+animal:yip
+animal:yip</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s11" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 42: הסבה למטה</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s12" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-mint" style="font-size:60px">הסבה למטה – מפורשת</h2></div><div class="body"><ul class="items" style="font-size:60px"><li><span class="ic" dir="ltr">Dog d = a;</span> → <b class="b">שגיאת הידור</b>: לא כל Animal הוא Dog</li><li><span class="ic" dir="ltr">Dog d = (Dog)a;</span> – עובר הידור. "אני מבטיח שזה Dog"</li><li>בזמן ריצה: אם העצם <b class="b">לא</b> Dog (או בן שלו) → <b class="b">InvalidCastException</b></li><li><span class="ic" dir="ltr">(Cat)someDog</span> → שגיאת <b class="b">הידור</b>: אחים, אין קשר ירושה</li></ul><div class="hl"><p class="hl-t" style="font-size:36px">הסבה לא משנה את העצם – רק את המשקפיים</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s13" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 43: is ו־as</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s14" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-mint" style="font-size:60px">is ו־as</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>is בודק לפי <b class="b">העצם</b>: Puppy <b class="b">is</b> Dog → true</li><li>בבגרות: לצמצם is לטובת פולימורפיזם</li></ul><table class="tbl" style="font-size:36px;width:1680px"><tr><th class="ct" dir="ltr"></th><th>מה עושה</th><th>כשהעצם לא מתאים</th></tr><tr><td class="ct" dir="ltr">a is Dog</td><td>בודק את העצם</td><td class="ct" dir="ltr">false</td></tr><tr><td class="ct" dir="ltr">a as Dog</td><td>הסבה בלי חריגה</td><td class="ct" dir="ltr">null</td></tr><tr><td class="ct" dir="ltr">(Dog)a</td><td>הסבה</td><td class="ct" dir="ltr">InvalidCastException</td></tr></table></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s15" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox gold" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox mint" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox pink" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 44: סיווג שורות</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s16" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-mint" style="font-size:60px">דרך הפתרון בחמישה שלבים</h2></div><div class="body"><ul class="items" style="font-size:60px"><li><b class="b">1. הידור:</b> הפעולה קיימת בטיפוס ההפניה או מעליו? בהעמסה – איזו חתימה</li><li><b class="b">2. הסבות:</b> למעלה תמיד; למטה – מפורשת; בין אחים – שגיאת הידור</li><li><b class="b">3. ריצה:</b> הסבה שהעצם לא מתאים לה – שגיאת ריצה. virtual → לפי העצם; אחרת – לפי ההפניה</li><li><b class="b">4. בנאים:</b> שדות הבן → בנאי האב → גוף הבן; מונים סטטיים</li><li><b class="b">5. פלט:</b> ToString אוטומטי; base.ToString()</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s17" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-mint" style="font-size:60px">תרגול: 12 שורות</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>ההיררכייה מהשיעור הקודם (Animal, Dog, Puppy, Cat)</li><li><span class="ic" dir="ltr">Animal a = new Dog(); Animal c = new Cat(); Dog d = new Puppy();</span></li><li>לכל שורה: תקין (ומה הפלט) / שגיאת הידור / שגיאת ריצה</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+<aside>השורות בדף העבודה, שאלה 3. לעבוד שלוש דקות לבד, אחר כך בזוגות, ואז לוח. בכל תשובה לדרוש: באיזה שלב נעצרנו?</aside>
+</section>
+<section id="b04-s18" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 45: הסתרה מול דריסה</h2><p class="para" style="font-size:44px">override מול new</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s19" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-mint" style="font-size:60px">שלוש מחלקות</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:35px"> 1  class A
+ 2  {
+ 3      public virtual string Who() { return "A"; }
+ 4      public string Name() { return "A"; }
+ 5      public virtual string Tag() { return "A"; }
+ 6  }
+ 7  class B : A
+ 8  {
+ 9      public override string Who() { return "B"; }
+10      public new string Name() { return "B"; }
+11      public new virtual string Tag() { return "B"; }
+12  }
+13  class C : B
+14  {
+15      public override string Who() { return "C"; }
+16      public override string Tag() { return "C"; }
+17  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s20" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: מי רץ?</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px">1  A a = new C();
+2  B b = new C();
+3  C c = new C();
+4  Console.WriteLine(a.Who() + b.Who() + c.Who());
+5  Console.WriteLine(a.Name() + b.Name() + c.Name());
+6  Console.WriteLine(a.Tag() + b.Tag() + c.Tag());
+CCC
+ABB
+ACC</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s21" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-mint" style="font-size:60px">הסבר</h2></div><div class="body"><ul class="items" style="font-size:60px"><li><span class="ic" dir="ltr">new</span> = "פעולה חדשה באותו שם", לא המשך של הגרסה באב</li><li>בלי new ובלי override → אזהרה CS0114/CS0108 – ההתנהגות כמו new</li></ul><table class="tbl" style="font-size:36px;width:1728px"><tr><th>קריאה</th><th>ההפניה A</th><th>ההפניה B</th><th>ההפניה C</th></tr><tr><td>Who – override לאורך כל הדרך</td><td class="ct" dir="ltr">C</td><td class="ct" dir="ltr">C</td><td class="ct" dir="ltr">C</td></tr><tr><td>Name – לא וירטואלית, new ב־B</td><td class="ct" dir="ltr">A</td><td class="ct" dir="ltr">B</td><td class="ct" dir="ltr">B</td></tr><tr><td>Tag – new virtual ב־B מתחיל שרשרת חדשה</td><td class="ct" dir="ltr">A</td><td class="ct" dir="ltr">C</td><td class="ct" dir="ltr">C</td></tr></table></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s22" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 47: קריאה פנימית</h2><p class="para" style="font-size:44px">פעולה לא וירטואלית שקוראת לווירטואלית</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s23" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-mint" style="font-size:60px">Bar ו־Goo</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:37px"> 1  class Base
+ 2  {
+ 3      public void Bar()
+ 4      {
+ 5          Console.Write("Base.Bar -&gt; ");
+ 6          Goo();
+ 7      }
+ 8      public virtual void Goo() { Console.WriteLine("Base.Goo"); }
+ 9      public void Hoo() { Console.WriteLine("Base.Hoo"); }
+10      public void Run() { Hoo(); Goo(); }
+11  }
+12  class Derived : Base
+13  {
+14      public override void Goo() { Console.WriteLine("Derived.Goo"); }
+15      public new void Hoo() { Console.WriteLine("Derived.Hoo"); }
+16  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s24" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: נחש – הרץ – הסבר</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>בתוך Bar, <span class="ic" dir="ltr">Goo()</span> היא <span class="ic" dir="ltr">this.Goo()</span> – this הוא העצם (Derived), Goo וירטואלית</li><li>בתוך Run, <span class="ic" dir="ltr">Hoo()</span> היא Hoo של <b class="b">Base</b> – לא וירטואלית, וטיפוס this בקוד של Base הוא Base</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">1  Base x = new Derived();
+2  Derived y = new Derived();
+3  x.Bar();
+4  y.Bar();
+5  y.Hoo();
+6  y.Run();
+Base.Bar -&gt; Derived.Goo
+Base.Bar -&gt; Derived.Goo
+Derived.Hoo
+Base.Hoo
+Derived.Goo</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s25" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-mint" style="font-size:60px">שיעור 48: וירטואלית מבנאי האב</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>ראינו בבלוק 3 (Animal/Dog): בנאי האב קורא ל־Describe</li><li>רצה הגרסה של <b class="b">הבן</b>, כי העצם כבר Dog</li><li>שדות הבן עם ערך התחלתי – כבר מאותחלים; מה שנקבע בגוף בנאי הבן – עוד לא</li></ul><div class="hl"><p class="hl-t" style="font-size:36px">ב־Java התשובה שונה. לפתור כל שאלה ישנה מחדש ב־C#</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s26" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox gold" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox mint" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox pink" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 49: Object – האב של כולם</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s27" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-mint" style="font-size:60px">הכול יורש מ־object</h2></div><div class="body"><ul class="items" style="font-size:48px"><li><span class="ic" dir="ltr">ToString</span> וירטואלית ב־object; Point דורסת</li><li>int ו־string דורסות; למערך אין דריסה – מודפס שם הטיפוס</li></ul><pre class="code" dir="ltr" lang="en" style="font-size:36px">1  object[] things = { new Point(1, 2), "hello", 42, new int[3] };
+2  for (int i = 0; i &lt; things.Length; i++)
+3      Console.WriteLine(things[i].ToString());
+(1,2)
+hello
+42
+System.Int32[]</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s28" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 50: שאלת בגרות</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s29" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-mint" style="font-size:60px">ההיררכייה</h2></div><div class="body"><div class="cols2" dir="ltr"><pre class="code" dir="ltr" lang="en" style="font-size:24px"> 1  class Item
+ 2  {
+ 3      protected int price;
+ 4      public Item(int price) { this.price = price; }
+ 5      public virtual int Cost() { return price; }
+ 6      public int Final() { return Cost() + Fee(); }
+ 7      public int Fee() { return 5; }
+ 8      public override string ToString() { return "Item " + Final(); }
+ 9  }
+10  class Food : Item
+11  {
+12      public Food(int price) : base(price) { }
+13      public override int Cost() { return price / 2; }
+14      public new int Fee() { return 0; }
+15  }</pre><pre class="code" dir="ltr" lang="en" style="font-size:24px">16  class Fresh : Food
+17  {
+18      private int days;
+19      public Fresh(int price, int days) : base(price) { this.days = days; }
+20      public override int Cost() { return base.Cost() + days; }
+21      public override string ToString() { return "Fresh " + base.ToString(); }
+22  }
+23  class Gadget : Item
+24  {
+25      public Gadget(int price) : base(price) { }
+26      public override int Cost() { return price + 10; }
+27  }</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s30" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-mint" style="font-size:60px">המעקב</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:39px">1  Item[] cart = new Item[4];
+2  cart[0] = new Food(20);
+3  cart[1] = new Fresh(20, 3);
+4  cart[2] = new Gadget(20);
+5  cart[3] = new Item(20);
+6  for (int i = 0; i &lt; cart.Length; i++)
+7      Console.WriteLine(cart[i]);
+8  Food f = new Fresh(10, 1);
+9  Console.WriteLine(f.Fee() + " " + f.Final() + " " + ((Item)f).Fee());</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s31" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: המעקב</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>Final לא וירטואלית ב־Item: קוראת ל־Cost (וירטואלית → לפי העצם) ול־Fee של Item (לא וירטואלית → 5)</li><li>Fee של Food מוסתרת: נראית רק דרך הפניה מטיפוס Food או Fresh</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">Item 15
+Fresh Item 18
+Item 35
+Item 25
+0 11 5</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b04-s32" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">4</p><h2 class="stitle t-gold" style="font-size:60px">סיכום הבלוק</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>שלב 1 – הידור לפי ההפניה; שלב 3 – ריצה לפי העצם</li><li>למעלה – תמיד; למטה – מפורשת, ועלולה להיכשל בריצה; אחים – שגיאת הידור</li><li>is בודק את העצם; as מחזיר null</li><li>override ממשיך את השרשרת; new מתחיל פעולה חדשה</li><li>בתוך פעולה של האב, קריאה לווירטואלית – לפי העצם; ללא־וירטואלית – גרסת האב</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 4 · דריסה, הסתרה ופולימורפיזם</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s01" class="cover" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="cover-txt"><p class="kicker">יחידה 5 · תכנות מונחה עצמים ב־C# · בלוק 5</p><h1 class="ctitle">העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</h1><p class="csub">איזו חתימה נבחרת · כלל C# בשלושה שלבים · העמסה ודריסה יחד · השלמת קוד לפלט נתון · פעולה פולימורפית בלי is · כותבים שאלה · 10 שעות</p></div>
+</section>
+<section id="b05-s02" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 53: העמסה במחלקה אחת</h2><p class="para" style="font-size:44px">איזו חתימה נבחרת?</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s03" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-mint" style="font-size:60px">שלוש פעולות בשם G</h2></div><div class="body"><ul class="items" style="font-size:48px"><li>כתבו לכל קריאה: איזו G תרוץ?</li></ul><pre class="code" dir="ltr" lang="en" style="font-size:36px">1  static void G(object o) { Console.WriteLine("object"); }
+2  static void G(int n) { Console.WriteLine("int"); }
+3  static void G(double d) { Console.WriteLine("double"); }
+1  G(5);
+2  G(5.0);
+3  G('a');
+4  G("s");
+5  G(5L);
+6  G(2.5f);
+7  G(true);</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s04" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: שלוש פעולות בשם G</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>התאמה מדויקת קודם; אחרת – ההמרה ה"קרובה" (int → double לפני object)</li><li>char הוא מספר → int; long → double; float → double</li><li>string ו־bool – רק object מתאים</li></ul><div class="hl"><p class="hl-t" style="font-size:36px">ההעמסה נבחרת <b class="g">בזמן הידור</b>, לפי הטיפוסים של הארגומנטים</p></div></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">int
+double
+int
+object
+double
+double
+object</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s05" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 54: העמסה בירושה</h2><p class="para" style="font-size:44px">הכלל של C#</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s06" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-mint" style="font-size:60px">A ו־B</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:39px"> 1  class A
+ 2  {
+ 3      public void F(A a) { Console.WriteLine("A.F(A)"); }
+ 4      public virtual void H(int n) { Console.WriteLine("A.H(int)"); }
+ 5  }
+ 6  class B : A
+ 7  {
+ 8      public void F(B b) { Console.WriteLine("B.F(B)"); }
+ 9      public override void H(int n) { Console.WriteLine("B.H(int)"); }
+10      public void H(double d) { Console.WriteLine("B.H(double)"); }
+11  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s07" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-mint" style="font-size:60px">נחש – הרץ – הסבר</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px">1  A a = new B();
+2  B b = new B();
+3  b.F(b);
+4  b.F(a);
+5  a.F(b);
+6  a.H(5);
+7  b.H(5);
+8  ((A)b).H(5);</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s08" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: נחש – הרץ – הסבר</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px">B.F(B)
+A.F(A)
+A.F(A)
+B.H(int)
+B.H(double)
+B.H(int)</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s09" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-mint" style="font-size:60px">הכלל בשלושה שלבים</h2></div><div class="body"><ul class="items" style="font-size:60px"><li><b class="b">1. איפה מחפשים:</b> במחלקת ההפניה. אם יש בה פעולה <b class="b">שהוגדרה בה</b> (לא override) שמתאימה לארגומנטים – בוחרים <b class="b">רק</b> משם. אחרת עולים לאב</li><li><b class="b">2. איזו חתימה:</b> מבין המתאימות – הכי ספציפית</li><li><b class="b">3. האם דריסה:</b> אם החתימה virtual – רצה הגרסה של העצם</li></ul><div class="hl"><p class="hl-t" style="font-size:36px"><span class="ic" dir="ltr">b.H(5)</span> → B.H(double)! ב־B יש H(double) שהוגדרה בה ומתאימה ל־int. ה־override לא נחשב "הוגדר ב־B"</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s10" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox gold" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox mint" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox pink" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 55: העמסה ודריסה יחד</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s11" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-mint" style="font-size:60px">X, Y, Z</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px"> 1  class X
+ 2  {
+ 3      public virtual void Do(X x) { Console.WriteLine("X.Do(X)"); }
+ 4      public void Do(Y y) { Console.WriteLine("X.Do(Y)"); }
+ 5  }
+ 6  class Y : X
+ 7  {
+ 8      public override void Do(X x) { Console.WriteLine("Y.Do(X)"); }
+ 9  }
+10  class Z : Y
+11  {
+12      public void Do(Z z) { Console.WriteLine("Z.Do(Z)"); }
+13  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s12" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: מעקב</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:40px">1  X x = new Z();
+2  Y y = new Z();
+3  Z z = new Z();
+4  x.Do(x);
+5  x.Do(y);
+6  y.Do(z);
+7  z.Do(z);
+8  z.Do(y);
+9  z.Do(x);
+Y.Do(X)
+X.Do(Y)
+X.Do(Y)
+Z.Do(Z)
+X.Do(Y)
+Y.Do(X)</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s13" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-mint" style="font-size:60px">הסבר</h2></div><div class="body"><table class="tbl" style="font-size:36px;width:1680px"><tr><th>קריאה</th><th>שלב 1–2 (הידור)</th><th>שלב 3 (ריצה)</th></tr><tr><td class="ct" dir="ltr">x.Do(x)</td><td class="ct" dir="ltr">X: Do(X)</td><td class="ct" dir="ltr">virtual → Y.Do(X)</td></tr><tr><td class="ct" dir="ltr">x.Do(y)</td><td>X: Do(Y) מדויקת</td><td>לא virtual → X.Do(Y)</td></tr><tr><td class="ct" dir="ltr">y.Do(z)</td><td>Y: רק override → עולים ל־X; Do(Y) ספציפית</td><td class="ct" dir="ltr">X.Do(Y)</td></tr><tr><td class="ct" dir="ltr">z.Do(z)</td><td>Z: Do(Z) מתאימה</td><td class="ct" dir="ltr">Z.Do(Z)</td></tr><tr><td class="ct" dir="ltr">z.Do(y)</td><td>Z: Do(Z) לא מתאימה ל־Y → עולים; Do(Y)</td><td class="ct" dir="ltr">X.Do(Y)</td></tr><tr><td class="ct" dir="ltr">z.Do(x)</td><td>עולים עד X: Do(X)</td><td class="ct" dir="ltr">virtual → Y.Do(X)</td></tr></table></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s14" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 56: הנדסה הפוכה</h2><p class="para" style="font-size:44px">פלט נתון – כתבו את הקוד</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s15" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-mint" style="font-size:60px">ההיררכייה</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:35px"> 1  class T
+ 2  {
+ 3      public virtual string S() { return "T"; }
+ 4      public override string ToString() { return S(); }
+ 5  }
+ 6  class U : T
+ 7  {
+ 8      public override string S() { return "U" + base.S(); }
+ 9  }
+10  class V : U
+11  {
+12      public override string S() { return "V"; }
+13  }
+14  class W : T
+15  {
+16      public override string S() { return base.S() + "W"; }
+17  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s16" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-mint" style="font-size:60px">המשימה</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>נתון הפלט: <span class="ic" dir="ltr">UT TW V T</span></li><li>השלימו: <span class="ic" dir="ltr">arr[0] = new ___(); ... arr[3] = new ___();</span></li><li>ואם הפלט היה <span class="ic" dir="ltr">V UT UT TW</span>?</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+<aside>שיטה: לכל מחלקה לכתוב קודם מה ה־ToString שלה מחזיר. אחר כך להתאים.</aside>
+</section>
+<section id="b05-s17" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: המשימה</h2></div><div class="body"><table class="tbl" style="font-size:24px;width:1120px"><tr><th>מחלקה</th><th class="ct" dir="ltr">ToString</th></tr><tr><td class="ct" dir="ltr">T</td><td class="ct" dir="ltr">T</td></tr><tr><td class="ct" dir="ltr">U</td><td class="ct" dir="ltr">UT</td></tr><tr><td class="ct" dir="ltr">V</td><td class="ct" dir="ltr">V</td></tr><tr><td class="ct" dir="ltr">W</td><td class="ct" dir="ltr">TW</td></tr></table><pre class="code" dir="ltr" lang="en" style="font-size:36px">1  T[] arr = new T[4];
+2  arr[0] = new U();
+3  arr[1] = new W();
+4  arr[2] = new V();
+5  arr[3] = new T();
+6  for (int i = 0; i &lt; arr.Length; i++)
+7      Console.Write(arr[i] + " ");
+8  Console.WriteLine();
+UT TW V T</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s18" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 57: פעולה פולימורפית במחלקה מכילה</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s19" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-mint" style="font-size:60px">עובדים</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:26px"> 1  class Employee
+ 2  {
+ 3      protected string name;
+ 4      protected int baseSalary;
+ 5      public Employee(string name, int baseSalary) { this.name = name; this.baseSalary = baseSalary; }
+ 6      public string GetName() { return name; }
+ 7      public virtual int Salary() { return baseSalary; }
+ 8      public virtual bool IsManager() { return false; }
+ 9  }
+10  class Manager : Employee
+11  {
+12      private int team;
+13      public Manager(string name, int baseSalary, int team) : base(name, baseSalary) { this.team = team; }
+14      public override int Salary() { return base.Salary() + 500 * team; }
+15      public override bool IsManager() { return true; }
+16  }
+17  class Intern : Employee
+18  {
+19      public Intern(string name) : base(name, 3000) { }
+20      public override int Salary() { return base.Salary() / 2; }
+21  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s20" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-mint" style="font-size:60px">Company</h2></div><div class="body"><div class="cols2" dir="ltr"><pre class="code" dir="ltr" lang="en" style="font-size:24px"> 1  class Company
+ 2  {
+ 3      private Employee[] staff = new Employee[100];
+ 4      private int count = 0;
+ 5      public void Hire(Employee e)
+ 6      {
+ 7          if (count &lt; staff.Length) { staff[count] = e; count++; }
+ 8      }
+ 9      public int TotalSalaries()
+10      {
+11          int sum = 0;
+12          for (int i = 0; i &lt; count; i++) sum += staff[i].Salary();
+13          return sum;
+14      }</pre><pre class="code" dir="ltr" lang="en" style="font-size:24px">15      public int CountManagers()
+16      {
+17          int n = 0;
+18          for (int i = 0; i &lt; count; i++)
+19              if (staff[i].IsManager()) n++;
+20          return n;
+21      }
+22      public Employee TopEarner()
+23      {
+24          Employee top = staff[0];
+25          for (int i = 1; i &lt; count; i++)
+26              if (staff[i].Salary() &gt; top.Salary()) top = staff[i];
+27          return top;
+28      }
+29  }</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s21" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: בדיקה</h2></div><div class="body"><ul class="items" style="font-size:48px"><li>‏9000 + 12000 + 1500 + 11500</li><li>CountManagers בלי is: כל עצם יודע לענות <span class="ic" dir="ltr">IsManager()</span></li></ul><pre class="code" dir="ltr" lang="en" style="font-size:36px">1  Company c = new Company();
+2  c.Hire(new Employee("Avi", 9000));
+3  c.Hire(new Manager("Bat", 10000, 4));
+4  c.Hire(new Intern("Gal"));
+5  c.Hire(new Manager("Dor", 11000, 1));
+6  Console.WriteLine(c.TotalSalaries());
+7  Console.WriteLine(c.CountManagers());
+8  Console.WriteLine(c.TopEarner().GetName());
+34000
+2
+Bat</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s22" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-mint" style="font-size:60px">שיעור 58: מתי is בכל זאת?</h2></div><div class="body"><ul class="items" style="font-size:60px"><li><b class="b">בלי is:</b> כשהשאלה היא "כמה", "חשב", "הצג" – פעולה וירטואלית באב</li><li><b class="b">is סביר:</b> כשרוצים להפעיל פעולה שקיימת רק בבן, ואין משמעות לשים אותה באב</li><li>``<span class="ic" dir="ltr">if (staff[i] is Manager) ((Manager)staff[i]).Promote();</span>``</li><li>בבגרות: פתרון עם is מתקבל, אבל לרוב מאבד נקודות כשנדרש "בלי לבדוק טיפוס"</li></ul><div class="hl"><p class="hl-t" style="font-size:36px">ב־abstract (בלוק 6) זה נהיה עוד יותר טבעי</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s23" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox gold" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox mint" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox pink" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 59: שאלת בגרות מלאה</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s24" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-mint" style="font-size:60px">ההיררכייה</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:27px"> 1  class Card
+ 2  {
+ 3      protected int val;
+ 4      public static int made = 0;
+ 5      public Card(int val) { this.val = val; made++; }
+ 6      public Card() : this(1) { }
+ 7      public virtual int Score() { return val; }
+ 8      public void Show(Card c) { Console.WriteLine("Card vs Card " + (Score() - c.Score())); }
+ 9      public override string ToString() { return "C" + Score(); }
+10  }
+11  class Royal : Card
+12  {
+13      public Royal(int val) : base(val) { }
+14      public override int Score() { return val * 2; }
+15      public void Show(Royal r) { Console.WriteLine("Royal vs Royal"); }
+16  }
+17  class Joker : Card
+18  {
+19      public Joker() { val = 0; }
+20      public override int Score() { return 50; }
+21      public override string ToString() { return "J/" + base.ToString(); }
+22  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s25" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-mint" style="font-size:60px">המעקב</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:38px">1  Card[] hand = { new Card(3), new Royal(5), new Joker(), new Royal(1) };
+2  for (int i = 0; i &lt; hand.Length; i++)
+3      Console.Write(hand[i] + " ");
+4  Console.WriteLine();
+5  Royal r = (Royal)hand[1];
+6  r.Show(hand[3]);
+7  r.Show((Royal)hand[3]);
+8  hand[3].Show(r);
+9  Console.WriteLine(Card.made);</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s26" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: המעקב</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li>Joker: הבנאי הריק → <span class="ic" dir="ltr">base()</span> → <span class="ic" dir="ltr">this(1)</span> – המונה עולה; val = 0</li><li><span class="ic" dir="ltr">r.Show(hand[3])</span>: הארגומנט מטיפוס Card → רק Show(Card) מתאימה</li><li><span class="ic" dir="ltr">hand[3].Show(r)</span>: ההפניה Card → Show(Card); Score של this (Royal 1) הוא 2, של r הוא 10</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">C3 C10 J/C50 C2 
+Card vs Card 8
+Royal vs Royal
+Card vs Card -8
+4</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s27" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-mint" style="font-size:60px">שיעור 60: תלמידים כותבים שאלה</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>היררכייה של 3–4 מחלקות, לפחות שלוש רמות או שני אחים</li><li>מוקש אחד לכל כלל: הסתרה, קריאה פנימית, העמסה בשתי רמות, מונה סטטי, הסבה בין אחים</li><li>סעיפים: מעקב פלט; 8–12 שורות לסיווג; הנדסה הפוכה</li><li>פתרון מלא + הרצה של כל שורה</li></ul><div class="hl"><p class="hl-t" style="font-size:36px">זו עבודה 3. המחוון בקובץ העבודה</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b05-s28" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">5</p><h2 class="stitle t-gold" style="font-size:60px">סיכום הבלוק</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>העמסה נבחרת בזמן הידור לפי טיפוסי הארגומנטים</li><li>בירושה: מתחילים ממחלקת ההפניה; פעולה שהוגדרה שם (לא override) ומתאימה – גוברת</li><li>אחר כך: virtual → לפי העצם</li><li>הנדסה הפוכה: קודם טבלת "מה כל מחלקה מדפיסה"</li><li>מחלקה מכילה: פעולה וירטואלית במקום is</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 5 · העמסה בירושה, הנדסה הפוכה ומחלקה מכילה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s01" class="cover" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="cover-txt"><p class="kicker">יחידה 5 · תכנות מונחה עצמים ב־C# · בלוק 6</p><h1 class="ctitle">מחלקות מופשטות, שאלות הסקה וסימולציה</h1><p class="csub">abstract · abstract מול virtual · "בלי is" · מה חייב להיות באב · static בהיררכייה · הרחבה: ממשקים ו־Property · 12 שעות</p></div>
+</section>
+<section id="b06-s02" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 63: מחלקה מופשטת</h2><p class="para" style="font-size:44px">אב שלא הגיוני ליצור ממנו עצם</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s03" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">6</p><h2 class="stitle t-mint" style="font-size:60px">מה השטח של "צורה"?</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>בבלוק 4: <span class="ic" dir="ltr">virtual double Area() { return 0; }</span> ב־Shape</li><li>אבל מה זה עצם מטיפוס Shape? צורה בלי צורה?</li><li>ומה אם מישהו ישכח לדרוס את Area בבן חדש? יקבל 0 בשקט</li></ul><div class="hl"><p class="hl-t" style="font-size:36px"><b class="g">abstract:</b> "לכל צורה יש שטח, אבל רק הבן יודע לחשב אותו"</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s04" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">6</p><h2 class="stitle t-mint" style="font-size:60px">abstract</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:25px"> 1  abstract class Shape
+ 2  {
+ 3      protected string name;
+ 4      public Shape(string name)
+ 5      {
+ 6          this.name = name;
+ 7          Console.WriteLine("new " + name);
+ 8      }
+ 9      public abstract double Area();
+10      public virtual string Info() { return name + " " + Area(); }
+11  }
+12  class Circle : Shape
+13  {
+14      private double r;
+15      public Circle(double r) : base("circle") { this.r = r; }
+16      public override double Area() { return 3 * r * r; }
+17  }
+18  class Square : Shape
+19  {
+20      private double s;
+21      public Square(double s) : base("square") { this.s = s; }
+22      public override double Area() { return s * s; }
+23      public override string Info() { return "[" + base.Info() + "]"; }
+24  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s05" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">6</p><h2 class="stitle t-mint" style="font-size:60px">הכללים</h2></div><div class="body"><ul class="items" style="font-size:60px"><li><span class="ic" dir="ltr">abstract class</span> – אי אפשר <span class="ic" dir="ltr">new Shape(...)</span> (שגיאת הידור CS0144)</li><li><span class="ic" dir="ltr">abstract double Area();</span> – בלי גוף. חובה במחלקה מופשטת</li><li>כל בן לא־מופשט <b class="b">חייב</b> לממש עם override (אחרת CS0534)</li><li>מותר: שדות, בנאים, פעולות רגילות ו־virtual במחלקה מופשטת</li><li>מותר: הפניה ומערך מטיפוס Shape</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s06" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">6</p><h2 class="stitle t-mint" style="font-size:60px">שיעור 64: abstract מול virtual</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>בנאי במחלקה מופשטת רץ כשבונים עצם של הבן</li></ul><table class="tbl" style="font-size:36px;width:1680px"><tr><th class="ct" dir="ltr"></th><th class="ct" dir="ltr">virtual</th><th class="ct" dir="ltr">abstract</th></tr><tr><td>גוף באב</td><td>יש</td><td>אין</td></tr><tr><td>חובה לדרוס בבן</td><td>לא</td><td>כן (בבן לא מופשט)</td></tr><tr><td>המחלקה</td><td>רגילה</td><td>חייבת להיות abstract</td></tr><tr><td>ליצור עצם מהאב</td><td>אפשר</td><td>אי אפשר</td></tr></table></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s07" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">6</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: נחש – הרץ – הסבר</h2></div><div class="body"><ul class="items" style="font-size:48px"><li>"new circle" מודפס <b class="b">פעם אחת</b>: arr[2] הוא אותו עצם כמו arr[0]</li><li>Info של Shape קוראת ל־Area – מופשטת, רצה הגרסה של העצם</li></ul><pre class="code" dir="ltr" lang="en" style="font-size:27px"> 1  Shape[] arr = new Shape[3];
+ 2  arr[0] = new Circle(2);
+ 3  arr[1] = new Square(3);
+ 4  arr[2] = arr[0];
+ 5  double sum = 0;
+ 6  for (int i = 0; i &lt; arr.Length; i++)
+ 7  {
+ 8      Console.WriteLine(arr[i].Info());
+ 9      sum += arr[i].Area();
+10  }
+11  Console.WriteLine(sum);
+new circle
+new square
+circle 12
+[square 9]
+circle 12
+33</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s08" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 65: "בלי is" עם abstract</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s09" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">6</p><h2 class="stitle t-mint" style="font-size:60px">חשבונות בנק</h2></div><div class="body"><div class="cols2" dir="ltr"><pre class="code" dir="ltr" lang="en" style="font-size:24px"> 1  abstract class Account
+ 2  {
+ 3      protected double balance;
+ 4      public static int opened = 0;
+ 5      public Account(double balance) { this.balance = balance; opened++; }
+ 6      public Account() { balance = 0; }
+ 7      public abstract double MonthlyFee();
+ 8      public void EndOfMonth() { balance -= MonthlyFee(); }
+ 9      public override string ToString() { return GetType().Name + ":" + balance; }
+10  }
+11  class Checking : Account
+12  {
+13      public Checking(double b) : base(b) { }
+14      public Checking() { }
+15      public override double MonthlyFee() { return 10; }
+16  }</pre><pre class="code" dir="ltr" lang="en" style="font-size:24px">17  class Savings : Account
+18  {
+19      private double rate;
+20      public Savings(double b, double rate) : base(b) { this.rate = rate; }
+21      public override double MonthlyFee() { return -balance * rate; }
+22  }
+23  class Student : Checking
+24  {
+25      public Student() : base(100) { }
+26      public override double MonthlyFee() { return 0; }
+27  }</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s10" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">6</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: סוף החודש</h2></div><div class="body"><ul class="items" style="font-size:48px"><li>EndOfMonth לא וירטואלית, אבל MonthlyFee מופשטת → לפי העצם</li><li>Savings: עמלה שלילית = ריבית</li><li><span class="ic" dir="ltr">Account.opened</span> = 3: <span class="ic" dir="ltr">new Checking()</span> עובר דרך <span class="ic" dir="ltr">Account()</span>, שלא מעדכן את המונה</li></ul><pre class="code" dir="ltr" lang="en" style="font-size:29px">1  Account[] all = { new Checking(500), new Savings(1000, 0.01), new Student(), new Checking() };
+2  for (int i = 0; i &lt; all.Length; i++)
+3  {
+4      all[i].EndOfMonth();
+5      Console.Write(all[i] + " ");
+6  }
+7  Console.WriteLine();
+8  Console.WriteLine(Account.opened);
+Checking:490 Savings:1010 Student:100 Checking:-10 
+3</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s11" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox gold" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox mint" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox pink" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 66: שאלות הסקה</h2><p class="para" style="font-size:44px">מה חייב להיות באב?</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s12" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">6</p><h2 class="stitle t-mint" style="font-size:60px">סוגי שאלות הסקה</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>"נתון הפלט – מה חייב להיות כתוב באב?"</li><li>"אילו מהתרשימים הבאים אפשריים?"</li><li>"איזו פעולה חייבת להיות virtual כדי ש..."</li><li>"מה יקרה אם נמחק את המילה override / נוסיף new?"</li></ul><div class="hl"><p class="hl-t" style="font-size:36px">השיטה: לכתוב לכל שורה את שלושת השלבים, ולשאול איזה שלב היה נשבר</p></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s13" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">6</p><h2 class="stitle t-mint" style="font-size:60px">דוגמה</h2></div><div class="body"><ul class="items" style="font-size:48px"><li>מה חייב להשתנות כדי ש־<span class="ic" dir="ltr">x.G()</span> ידפיס <span class="ic" dir="ltr">Leaf.G</span>?</li><li>האם אפשר שהפלט של <span class="ic" dir="ltr">x.F()</span> יהיה <span class="ic" dir="ltr">Base.F</span> בלי לשנות את Mid?</li></ul><pre class="code" dir="ltr" lang="en" style="font-size:35px"> 1  class Base
+ 2  {
+ 3      public virtual string F() { return "Base.F"; }
+ 4      public string G() { return "Base.G+" + F(); }
+ 5  }
+ 6  class Mid : Base
+ 7  {
+ 8      public override string F() { return "Mid.F"; }
+ 9  }
+10  class Leaf : Mid
+11  {
+12      public new string G() { return "Leaf.G"; }
+13  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s14" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">6</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: דוגמה</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li><span class="ic" dir="ltr">x.G()</span> → Base.G: G לא וירטואלית. כדי לקבל Leaf.G: virtual ב־Base ו־override ב־Leaf</li><li><span class="ic" dir="ltr">x.F()</span> → Mid.F. כדי לקבל Base.F בלי לגעת ב־Mid – אי אפשר: Mid דורסת, והעצם Leaf</li></ul></div><pre class="code" dir="ltr" lang="en" style="font-size:40px;width:920px">1  Base x = new Leaf();
+2  Mid y = new Leaf();
+3  Leaf z = new Leaf();
+4  Console.WriteLine(x.G());
+5  Console.WriteLine(y.G());
+6  Console.WriteLine(z.G());
+7  Console.WriteLine(x.F());
+Base.G+Mid.F
+Base.G+Mid.F
+Leaf.G
+Mid.F</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s15" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox mint" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox pink" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox gold" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 68: static בהיררכייה</h2></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s16" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">6</p><h2 class="stitle t-mint" style="font-size:60px">שני מונים</h2></div><div class="body"><pre class="code" dir="ltr" lang="en" style="font-size:37px"> 1  class P
+ 2  {
+ 3      public static int a = 0;
+ 4      public static int b = 0;
+ 5      public P() { a++; }
+ 6      public P(int n) : this() { b += n; }
+ 7  }
+ 8  class Q : P
+ 9  {
+10      public Q() : base(2) { }
+11      public Q(int n) { b += 10 * n; }
+12  }
+13  class R : Q
+14  {
+15      public R() : base(1) { a++; }
+16  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s17" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">6</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: מעקב</h2></div><div class="body"><div class="split"><div class="side" style="width:768px"><ul class="items" style="font-size:52px"><li><span class="ic" dir="ltr">new Q()</span> → <span class="ic" dir="ltr">P(2)</span> → <span class="ic" dir="ltr">this()</span> → a++, ואז b += 2</li><li><span class="ic" dir="ltr">new R()</span> → <span class="ic" dir="ltr">Q(1)</span> → <span class="ic" dir="ltr">P()</span> הריק (אין base) → a++; b += 10; ואז a++ בגוף R</li></ul><div class="hl"><p class="hl-t" style="font-size:36px">כלל: לעקוב אחרי <b class="g">כל</b> בנאי בשרשרת, ולסמן רק את אלה שמעדכנים</p></div></div><pre class="code" dir="ltr" lang="en" style="font-size:38px;width:920px">1  P p1 = new P();
+2  Console.WriteLine(P.a + " " + P.b);
+3  P p2 = new Q();
+4  Console.WriteLine(P.a + " " + P.b);
+5  P p3 = new R();
+6  Console.WriteLine(P.a + " " + P.b);
+7  P p4 = new P(5);
+8  Console.WriteLine(P.a + " " + P.b);
+1 0
+2 2
+4 12
+5 17</pre></div></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s18" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox pink" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox gold" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox mint" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעור 69: הרחבה – ממשקים ו־Property</h2><p class="para" style="font-size:44px">לא לבגרות</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s19" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">6</p><h2 class="stitle t-mint" style="font-size:60px">ממשק ו־Property</h2></div><div class="body"><ul class="items" style="font-size:48px"><li>ממשק = רשימת חברים בלי מימוש. מחלקה יכולה לממש כמה ממשקים</li><li><span class="ic" dir="ltr">{ get; private set; }</span> – Property: נראה כמו שדה, מתנהג כמו Get/Set</li></ul><pre class="code" dir="ltr" lang="en" style="font-size:32px"> 1  interface IPriced
+ 2  {
+ 3      double Price { get; }
+ 4  }
+ 5  class Book : IPriced
+ 6  {
+ 7      public string Title { get; private set; }
+ 8      public double Price { get; private set; }
+ 9      public Book(string title, double price) { Title = title; Price = price; }
+10  }
+11  class Ticket : IPriced
+12  {
+13      public double Price { get { return 45; } }
+14  }</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s20" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">6</p><h2 class="stitle t-pink" style="font-size:60px">פתרון: שימוש</h2></div><div class="body"><div class="hl"><p class="hl-t" style="font-size:36px">ממשקים לא במיקוד תשפ"ז. בפרויקטים (הנדסת תוכנה) משתמשים בהם כל הזמן</p></div><pre class="code" dir="ltr" lang="en" style="font-size:36px">1  static double Total(IPriced[] items)
+2  {
+3      double sum = 0;
+4      foreach (IPriced it in items) sum += it.Price;
+5      return sum;
+6  }
+180
+Ulysses 99</pre></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s21" class="lesson" lang="he" dir="rtl">
+<div class="motif" data-group><svg class="mlines" style="left:0;top:0" width="520" height="900" viewBox="0 0 520 900" data-alt="decorative"><path d="M190 806 H420 M190 806 V856 M420 806 V856 M305 775 V806" stroke="#C9C4F2" stroke-width="3" fill="none"/><polygon points="305,744 288,775 322,775" fill="#1D1464" stroke="#C9C4F2" stroke-width="3"/></svg><div class="mbox gold" style="left:222px;top:655px"><p class="mlabel">Shape</p></div><div class="mbox mint" style="left:108px;top:857px"><p class="mlabel">Circle</p></div><div class="mbox pink" style="left:338px;top:857px"><p class="mlabel">Rect</p></div></div><div class="lesson-txt"><h2 class="ltitle">שיעורים 70–72: סימולציה</h2><p class="para" style="font-size:44px">מבחן דמה א' – פרק ב'</p></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s22" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">6</p><h2 class="stitle t-mint" style="font-size:60px">לפני הסימולציה</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>2 מתוך 3 שאלות, 25 נקודות כל אחת, 90 דקות</li><li>לכל שאלת מעקב: דרך הפתרון בחמישה שלבים</li><li>לכל שורת סיווג: לכתוב באיזה שלב הוחלט</li><li>בשאלת "כתבו": פעולה וירטואלית/מופשטת באב, לא is</li><li>לנהל זמן: 45 דקות לשאלה</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+<section id="b06-s23" class="content" lang="he" dir="rtl">
+<div class="head"><p class="badge">6</p><h2 class="stitle t-gold" style="font-size:60px">סיכום הבלוק והשנה</h2></div><div class="body"><ul class="items" style="font-size:60px"><li>abstract: אין עצם מהאב; כל בן חייב לממש</li><li>הסקה: לכתוב את שלושת השלבים, לשאול מה היה נשבר</li><li>static: לעקוב אחרי כל בנאי בשרשרת</li><li>הידור לפי ההפניה, ריצה לפי העצם – זה כל הסוד</li><li>בהצלחה בבגרות!</li></ul></div>
+<p class="foot">899271 · תמ"ע · בלוק 6 · מחלקות מופשטות, שאלות הסקה וסימולציה</p>
+<p class="pnum"></p>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

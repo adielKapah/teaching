@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 2: מסד נתונים: תכנון, נרמול ו-SQL · דף עבודה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/data-apps/index.html">אפליקציות משולבות נתונים</a></nav>
+<p class="dl">⬇ <a href="lesson-02-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-2-מסד-נתונים-תכנון-נרמול-ו-sql-דף-עבודה">יחידה 2: מסד
+נתונים: תכנון, נרמול ו-SQL · דף עבודה</h1>
+<h1 id="דף-עבודה-מסד-נתונים-ו-sql">דף עבודה: מסד נתונים ו-SQL</h1>
+<p>כל השאלות ב-SQL מתייחסות למסד הספרייה
+(code/Library/db/CreateLibrary.sql). הריצו את הסקריפט לפני שמתחילים,
+ובדקו כל שאילתה במחשב.</p>
+<p><strong>הטבלאות:</strong> Users(Id, UserName, FullName, PasswordHash,
+Role, ClassName), Categories(Id, Name), Books(Id, Title, Author, Year,
+Copies, CategoryId), Loans(Id, UserId, BookId, LoanDate, DueDate,
+ReturnDate), Reviews(Id, UserId, BookId, Rating, Text).</p>
+<h2 id="חלק-א-ישויות-וקשרים-ליבה">חלק א: ישויות וקשרים (▂ ליבה)</h2>
+<p><strong>1.</strong> לכל זוג קבעו את סוג הקשר ונמקו במשפט: א. כיתה
+ותלמיד. ב. תלמיד וחוג. ג. מדינה ובירה. ד. רופא ותור. ה. שחקן ומשחק.</p>
+<p><strong>2.</strong> במערכת לניהול מרפאת חיות יש: בעלים, חיה, וטרינר,
+ביקור, טיפול (חיסון, ניתוח…). בכל ביקור יכולים להינתן כמה טיפולים. ציירו
+ERD וסמנו איזו טבלה היא טבלת קישור.</p>
+<h2 id="חלק-ב-נרמול-בינוני">חלק ב: נרמול (▂▄ בינוני)</h2>
+<p><strong>3.</strong> נתונה הטבלה:</p>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 12%" />
+<col style="width: 15%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>StudentName</th>
+<th>Class</th>
+<th>Teacher</th>
+<th>Courses</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>נועה</td>
+<td>יא1</td>
+<td>רחל</td>
+<td>מתמטיקה, פיזיקה</td>
+</tr>
+<tr class="even">
+<td>עידו</td>
+<td>יא1</td>
+<td>רחל</td>
+<td>מחשבים</td>
+</tr>
+<tr class="odd">
+<td>מאיה</td>
+<td>יא2</td>
+<td>דוד</td>
+<td>מתמטיקה</td>
+</tr>
+</tbody>
+</table>
+<p>א. איזו צורה נורמלית מופרת בעמודה Courses? ב. מה הבעיה כשהמחנכת של
+יא1 מתחלפת? ג. פרקו לטבלאות מנורמלות עד 3NF וכתבו לכל אחת מפתח ראשי
+ומפתחות זרים.</p>
+<h2 id="חלק-ג-sql-בסיסי-ליבה">חלק ג: SQL בסיסי (▂ ליבה)</h2>
+<p><strong>4.</strong> כתבו שאילתה שמחזירה את שם הספר והמחבר של כל
+הספרים שיצאו לפני 1960, ממוינים לפי שנה.</p>
+<p><strong>5.</strong> כתבו פקודה שמוסיפה קטגוריה “שירה”, ואחריה פקודה
+שמוסיפה ספר בקטגוריה הזו (הניחו שהמזהה שקיבלה הוא 5).</p>
+<p><strong>6.</strong> כתבו פקודה שמסמנת את השאלה מספר 1 כמוחזרת
+היום.</p>
+<p><strong>7.</strong> מה הבעיה בשאילתה הבאה, ומה היא תחזיר?</p>
+<pre class="csharp"><code>SELECT * FROM Loans WHERE ReturnDate = NULL;</code></pre>
+<h2 id="חלק-ד-join-בינוני">חלק ד: JOIN (▂▄ בינוני)</h2>
+<p><strong>8.</strong> הציגו לכל ספר את שמו ואת שם הקטגוריה שלו.</p>
+<p><strong>9.</strong> הציגו את שם התלמיד, שם הספר ותאריך ההחזרה המתוכנן
+לכל ההשאלות הפתוחות.</p>
+<p><strong>10.</strong> הציגו את הביקורות: שם התלמיד, שם הספר, הדירוג.
+רק ביקורות עם דירוג 4 ומעלה.</p>
+<h2 id="חלק-ה-left-join-group-by-ו-view-מאתגר">חלק ה: LEFT JOIN, GROUP
+BY ו-View (▂▄▆ מאתגר)</h2>
+<p><strong>11.</strong> הציגו את כל הקטגוריות ומספר הספרים בכל אחת, כולל
+קטגוריות בלי ספרים.</p>
+<p><strong>12.</strong> הציגו לכל ספר את ממוצע הדירוג שלו, רק לספרים שיש
+להם לפחות 2 ביקורות.</p>
+<p><strong>13.</strong> הציגו את שמות התלמידים שמעולם לא השאילו ספר.</p>
+<p><strong>14.</strong> כתבו View בשם vBookStats שמציג לכל ספר: שם, מספר
+עותקים, מספר השאלות פתוחות, ועותקים פנויים.</p>
+<p><strong>15.</strong> הציגו את התלמיד ששאל הכי הרבה ספרים (כולל השאלות
+שהוחזרו).</p>
+<h2 id="חלק-ו-מסד-הפרויקט-שלי-תוצר">חלק ו: מסד הפרויקט שלי (תוצר)</h2>
+<p><strong>16.</strong> כתבו את סקריפט היצירה של המסד שלכם לפי דרישות
+מטלה 1.</p>
+
+</main></body></html>

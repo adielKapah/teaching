@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מצגת יחידה 8: מערכות הפעלה והגנה</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #16212E; }
+section { padding: 128px 128px 160px; box-sizing: border-box; display: flex; flex-direction: column; line-height: 1.5; }
+section.content { background: #FBFBF8; }
+section.dark { background: #16212E; justify-content: center; gap: 32px; }
+h1, h2, h3 { font-family: 'Rubik', Arial, sans-serif; margin: 0; }
+.dt { color: #FBFBF8; font-weight: 700; line-height: 1.2; }
+h1.dt { font-size: 96px; }
+h2.dt { font-size: 80px; }
+.dsub { color: #A9C7C2; font-size: 40px; margin: 0; }
+.bigbadge { width: 160px; height: 160px; border-radius: 80px; background: #22B5A3; display: flex; align-items: center; justify-content: center; }
+.bbn { font-family: 'Rubik', Arial, sans-serif; font-size: 80px; font-weight: 700; color: #16212E; margin: 0; line-height: 1; }
+.th { display: flex; flex-direction: row; align-items: center; gap: 32px; margin-bottom: 40px; }
+.th h2 { font-size: 60px; font-weight: 700; color: #16212E; line-height: 1.2; flex: 1; }
+.badge { width: 88px; height: 88px; border-radius: 44px; background: #148F81; display: flex; align-items: center; justify-content: center; flex: none; }
+.bn { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 700; color: #FBFBF8; margin: 0; line-height: 1; }
+.foot { position: absolute; right: 128px; bottom: 64px; width: 900px; text-align: right; font-size: 24px; color: #5B6876; margin: 0; }
+.pn { position: absolute; left: 128px; bottom: 64px; width: 120px; text-align: left; font-size: 24px; color: #5B6876; margin: 0; }
+.ic { color: #A3324F; }
+.row { display: flex; flex-direction: row; gap: 48px; align-items: flex-start; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+ul { margin: 0; padding-inline-start: 1.2em; }
+li { margin-bottom: 14px; }
+li ul { margin-top: 10px; }
+li ul li { font-size: 0.85em; margin-bottom: 8px; }
+.plain { font-size: 40px; margin: 0; }
+.plain.sm { font-size: 30px; }
+.key { width: 600px; flex: none; background: #E7F6F3; border-radius: 24px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; }
+.kh { font-size: 30px; font-weight: 700; color: #137A6E; margin: 0; }
+.kt { font-size: 36px; margin: 0; color: #16212E; }
+.keyline { font-size: 28px; color: #4A5568; margin: 24px 0 0; }
+.q { background: #FDF1E3; border-radius: 24px; padding: 48px; box-sizing: border-box; display: flex; flex-direction: row; gap: 40px; align-items: flex-start; }
+.qm { font-family: 'Rubik', Arial, sans-serif; font-size: 120px; font-weight: 800; color: #B5671A; margin: 0; line-height: 1; width: 100px; flex: none; text-align: center; }
+.qi { font-size: 40px; margin: 0 0 12px; }
+.cbox { flex: none; background: #1E293B; border-radius: 20px; padding: 24px 28px; box-sizing: border-box; }
+.code { font-family: 'JetBrains Mono', 'Courier New', monospace; color: #E2E8F0; margin: 0; line-height: 1.25; text-align: left; }
+.cards { display: grid; gap: 32px; }
+.card { border-radius: 24px; padding: 36px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; }
+.card.m { background: #E7F6F3; }
+.card.a { background: #FDF1E3; }
+.card h3 { font-size: 40px; font-weight: 700; line-height: 1.25; }
+.card.m h3 { color: #137A6E; }
+.card.a h3 { color: #9A5512; }
+.cmps { display: flex; flex-direction: row; gap: 64px; }
+.cmp { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.ch { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 700; text-align: center; border-radius: 16px; padding: 12px 24px; margin: 0; }
+.ch.m { background: #148F81; color: #FBFBF8; }
+.ch.a { background: #F29E38; color: #16212E; }
+.steps { display: flex; flex-direction: row; align-items: stretch; gap: 16px; }
+.step { flex: 1; background: #E7F6F3; border-radius: 20px; padding: 28px 24px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.sn { width: 80px; height: 80px; border-radius: 40px; background: #148F81; display: flex; align-items: center; justify-content: center; flex: none; }
+.snt { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 700; color: #FBFBF8; margin: 0; line-height: 1; }
+.stx { font-size: 30px; margin: 0; text-align: right; align-self: stretch; }
+.sarr { width: 40px; height: 22px; background: #8A99A8; align-self: center; flex: none; }
+.skey { font-size: 30px; color: #4A5568; margin: 40px 0 0; }
+.tb { width: 100%; color: #16212E; }
+.tb th { background: #16212E; color: #FBFBF8; font-weight: 700; text-align: right; }
+.tb td { text-align: right; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/cyber-os/index.html">הגנת סייבר ומערכות הפעלה</a></nav>
+<h1>מצגת יחידה 8: מערכות הפעלה והגנה</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s01" dir="rtl" lang="he" class="dark cover"><div class="bigbadge"><p class="bbn">8</p></div><h1 class="dt">מערכות הפעלה והגנה</h1><p class="dsub">יחידה 8 · 45 שעות · מה קורה מתחת לקוד שלנו, ואיך כותבים קוד שלא נשבר</p></section><section id="s02" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>מה מערכת ההפעלה עושה</h2></div><div class="cards" style="grid-template-columns:repeat(2,1fr)"><div class="card m"><h3>ניהול תהליכים</h3><div style="font-size:34px"><ul><li>מי רץ, מתי ועל איזו ליבה</li></ul></div></div><div class="card a"><h3>ניהול זיכרון</h3><div style="font-size:34px"><ul><li>כל תהליך במרחב משלו</li></ul></div></div><div class="card m"><h3>קבצים והתקנים</h3><div style="font-size:34px"><ul><li>דיסק, רשת, מצלמה, מקלדת</li></ul></div></div><div class="card a"><h3>אבטחה</h3><div style="font-size:34px"><ul><li>משתמשים, הרשאות, בידוד</li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">2</p></section><section id="s03" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>kernel מול user</h2></div><div class="cmps"><div class="cmp"><p class="ch m">user mode</p><div style="font-size:36px"><ul><li>התוכנות שלנו</li><li>אין גישה ישירה לחומרה</li><li>קריסה פוגעת רק בתוכנה</li></ul></div></div><div class="cmp"><p class="ch a">kernel mode</p><div style="font-size:36px"><ul><li>ליבת מערכת ההפעלה</li><li>גישה מלאה לחומרה ולזיכרון</li><li>באג כאן מפיל את המחשב</li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">3</p></section><section id="s04" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>קריאת מערכת (system call)</h2></div><div class="steps"><div class="step"><div class="sn"><p class="snt">1</p></div><p class="stx"><span class="ic">open("a.txt")</span> בפייתון</p></div><x-shape kind="arrow-left" class="sarr"></x-shape><div class="step"><div class="sn"><p class="snt">2</p></div><p class="stx">הספרייה קוראת לפונקציה של מערכת ההפעלה</p></div><x-shape kind="arrow-left" class="sarr"></x-shape><div class="step"><div class="sn"><p class="snt">3</p></div><p class="stx">מעבר ל-kernel mode</p></div><x-shape kind="arrow-left" class="sarr"></x-shape><div class="step"><div class="sn"><p class="snt">4</p></div><p class="stx">ה-kernel בודק הרשאות ופותח</p></div><x-shape kind="arrow-left" class="sarr"></x-shape><div class="step"><div class="sn"><p class="snt">5</p></div><p class="stx">חוזרים ל-user mode עם תוצאה</p></div></div><p class="skey">ב-Windows הממשק לזה נקרא WinAPI; ב-Linux קריאות מערכת דרך libc.</p><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">4</p></section><section id="s05" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>תהליך מול thread</h2></div><div class="cmps"><div class="cmp"><p class="ch m">תהליך (process)</p><div style="font-size:36px"><ul><li>זיכרון נפרד ומוגן</li><li>קריסה לא פוגעת באחרים</li><li>יקר ליצירה</li><li>תקשורת דרך IPC</li></ul></div></div><div class="cmp"><p class="ch a">thread</p><div style="font-size:36px"><ul><li>בתוך תהליך, זיכרון משותף</li><li>קל ומהיר</li><li>צריך נעילות</li><li>קריסה יכולה להפיל את כל התהליך</li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">5</p></section><section id="s06" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>GIL בפועל: חישוב כבד</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li>4 משימות חישוב</li><li>threads לא מאיצים חישוב בפייתון</li><li>processes כן, כל אחד עם מפרש משלו</li></ul></div></div><div class="cbox" style="width:1248px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">from concurrent.futures import (ThreadPoolExecutor,
+                                ProcessPoolExecutor)
+
+def count_primes(limit): ...
+
+if __name__ == "__main__":
+    with ProcessPoolExecutor(4) as ex:
+        results = list(ex.map(count_primes, [60000] * 4))
+# threads:   0.34s
+# processes: 0.14s</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">6</p></section><section id="s07" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>IPC: תקשורת בין תהליכים</h2></div><div class="cards" style="grid-template-columns:repeat(2,1fr)"><div class="card m"><h3>pipe</h3><div style="font-size:34px"><ul><li>ערוץ בין שני תהליכים</li></ul></div></div><div class="card a"><h3>queue</h3><div style="font-size:34px"><ul><li>תור הודעות בטוח</li></ul></div></div><div class="card m"><h3>socket</h3><div style="font-size:34px"><ul><li>גם בין מחשבים</li><li>זה מה שהפרויקט שלכם</li></ul></div></div><div class="card a"><h3>זיכרון משותף</h3><div style="font-size:34px"><ul><li>הכי מהיר, צריך סנכרון</li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">7</p></section><section id="s08" dir="rtl" lang="he" class="dark sec"><div class="bigbadge"><p class="bbn">8</p></div><h2 class="dt">זיכרון ו-buffer overflow</h2><p class="dsub">מושג והגנות בלבד</p></section><section id="s09" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>זיכרון של תהליך</h2></div><div class="cards" style="grid-template-columns:repeat(2,1fr)"><div class="card m"><h3>קוד</h3><div style="font-size:34px"><ul><li>הפקודות עצמן</li></ul></div></div><div class="card a"><h3>ערימה (heap)</h3><div style="font-size:34px"><ul><li>הקצאות דינמיות</li></ul></div></div><div class="card m"><h3>מחסנית (stack)</h3><div style="font-size:34px"><ul><li>משתנים מקומיים</li><li>כתובת חזרה מפונקציה</li></ul></div></div><div class="card a"><h3>זיכרון וירטואלי</h3><div style="font-size:34px"><ul><li>כל תהליך חושב שכל הזיכרון שלו</li><li>ה-kernel ממפה לזיכרון פיזי</li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">9</p></section><section id="s10" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>buffer overflow: מה זה</h2></div><div class="row"><div class="col" style="font-size:44px"><ul><li>בשפות כמו C: מערך של 16 בתים במחסנית</li><li>כותבים 100 בתים בלי לבדוק אורך</li><li>הכתיבה דורסת את מה שאחרי המערך, כולל <b>כתובת החזרה</b></li><li>כשהפונקציה חוזרת, התוכנית קופצת לכתובת שגויה</li><li>בפייתון זה לא קורה בקוד שלנו: כל גישה למערך נבדקת</li></ul></div><div class="key"><p class="kh">נקודת מפתח</p><p class="kt">בבחינה מסבירים את המושג ואת ההגנות. לא כותבים ניצול.</p></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">10</p></section><section id="s11" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>ההגנות</h2></div><table class="tb" style="font-size:30px"><tr><th style="width:23%">הגנה</th><th style="width:77%">מה היא עושה</th></tr><tr><td>בדיקת גבולות</td><td>בודקים אורך לפני כתיבה; שפות כמו פייתון ו-C# עושות זאת תמיד</td></tr><tr><td>stack canary</td><td>ערך סודי לפני כתובת החזרה; אם השתנה, התוכנית נעצרת</td></tr><tr><td>ASLR</td><td>כתובות הזיכרון אקראיות בכל הרצה</td></tr><tr><td>DEP / NX</td><td>אזור הנתונים לא ניתן להרצה</td></tr><tr><td>בשרת שלנו</td><td>מגבלת גודל הודעה, כמו <span class="ic">MAX_MSG</span></td></tr></table><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">11</p></section><section id="s12" dir="rtl" lang="he" class="dark sec"><div class="bigbadge"><p class="bbn">8</p></div><h2 class="dt">קבצים והרשאות</h2></section><section id="s13" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>FAT32 מול NTFS</h2></div><div class="cmps"><div class="cmp"><p class="ch m">FAT32</p><div style="font-size:36px"><ul><li>טבלת הקצאה מקשרת אשכולות</li><li>קובץ עד 4GB</li><li>בלי הרשאות ובלי יומן</li><li>דיסק און קי, תאימות</li></ul></div></div><div class="cmp"><p class="ch a">NTFS</p><div style="font-size:36px"><ul><li>קבצים גדולים מאוד</li><li>הרשאות לכל קובץ (ACL)</li><li>יומן שינויים (journaling)</li><li>הצפנה ודחיסה</li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">13</p></section><section id="s14" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>הרשאות מתוך פייתון</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li>הרשאה מינימלית: לתת רק מה שצריך</li><li>קובץ מפתח: רק הבעלים קורא</li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">import os, stat
+from pathlib import Path
+
+p = Path("key.pem")
+info = p.stat()
+print(info.st_size, oct(info.st_mode))
+os.chmod(p, stat.S_IRUSR | stat.S_IWUSR)  # 600
+# ב-Windows: icacls key.pem</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">14</p></section><section id="s15" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>magic numbers</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li>הסיומת היא חלק מהשם: המשתמש קובע</li><li>הבתים הראשונים מראים מה הקובץ</li><li><span class="ic">cat.jpg</span> שמתחיל ב-<span class="ic">MZ</span> הוא תוכנה</li></ul></div></div><div class="cbox" style="width:1248px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">MAGIC = {b"\x89PNG": "png", b"\xff\xd8\xff": "jpg",
+         b"%PDF": "pdf", b"PK\x03\x04": "zip",
+         b"MZ": "exe", b"\x7fELF": "elf"}
+
+def detect_type(path):
+    with open(path, "rb") as f:
+        head = f.read(16)
+    for sig, kind in MAGIC.items():
+        if head.startswith(sig):
+            return kind
+    return "unknown"</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">15</p></section><section id="s16" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>קבצי הרצה</h2></div><div class="cards" style="grid-template-columns:repeat(2,1fr)"><div class="card m"><h3>PE (Windows)</h3><div style="font-size:34px"><ul><li>exe, dll</li><li>מתחיל ב-<span class="ic">MZ</span></li><li>כותרת PE, קטעים: קוד, נתונים, ייבוא</li></ul></div></div><div class="card a"><h3>ELF (Linux)</h3><div style="font-size:34px"><ul><li>מתחיל ב-<span class="ic">\x7fELF</span></li><li>אותו רעיון: כותרת וקטעים</li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">16</p></section><section id="s17" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>WinAPI עם ctypes</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li>קוראים ישירות לפונקציה של Windows</li><li>אותו דבר ב-C# עם <span class="ic">DllImport</span></li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">import ctypes
+kernel32 = ctypes.windll.kernel32
+user32 = ctypes.windll.user32
+print(kernel32.GetCurrentProcessId())
+user32.MessageBoxW(None, "שלום", "ctypes", 0)</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">17</p></section><section id="s18" dir="rtl" lang="he" class="dark sec"><div class="bigbadge"><p class="bbn">8</p></div><h2 class="dt">קוד מאובטח בשרת</h2><p class="dsub">רשימת הבדיקה לכל פרויקט</p></section><section id="s19" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>אימות קלט</h2></div><div class="col" style="font-size:44px"><ul><li><b>השרת לא סומך על שום שדה</b> שהלקוח שלח</li><li>בודקים סוג, אורך, טווח וערכים מותרים</li><li>רשימת מותרים (allowlist), לא רשימת אסורים</li><li>שגיאה = הודעת ERR מסודרת, לא קריסה</li><li>הבדיקה בלקוח היא נוחות, הבדיקה בשרת היא אבטחה</li></ul></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">19</p></section><section id="s20" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>העלאת קובץ בטוחה</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li>גודל, סיומת מותרת, magic תואם</li><li>שם שהשרת בוחר: לא <span class="ic">../../</span></li></ul></div></div><div class="cbox" style="width:1248px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">def save_upload(folder, filename, data):
+    if not 0 &lt; len(data) &lt;= MAX_SIZE:
+        raise UploadError("size")
+    ext = Path(filename).suffix.lower().lstrip(".")
+    if ext not in {"png", "jpg", "pdf"}:
+        raise UploadError("extension")
+    if detect_type(data[:16]) != ext:
+        raise UploadError("content")
+    target = folder / f"{secrets.token_hex(16)}.{ext}"
+    target.write_bytes(data)
+    return target</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">20</p></section><section id="s21" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>path traversal</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li>המשתמש מבקש <span class="ic">../../secret.txt</span></li><li><span class="ic">resolve</span> מחשב את הנתיב האמיתי</li><li>בודקים שנשארנו בתיקייה</li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">def safe_join(base, user_path):
+    base = base.resolve()
+    full = (base / user_path).resolve()
+    if not full.is_relative_to(base):
+        raise PermissionError("outside base")
+    return full</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">21</p></section><section id="s22" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>הרשאות לפי תפקיד</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li>כל פעולה בשרת בודקת הרשאה</li><li>לוג ביקורת: מי, מה, מתי, בלי סיסמאות</li></ul></div></div><div class="cbox" style="width:1248px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">ROLES = {"student": {"read_own"},
+         "teacher": {"read_own", "read_all", "grade"}}
+
+def requires(permission):
+    def wrap(func):
+        def inner(user, *args):
+            if permission not in ROLES[user["role"]]:
+                audit.warning("DENIED %s %s",
+                              user["name"], func.__name__)
+                raise Forbidden()
+            return func(user, *args)
+        return inner
+    return wrap</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">22</p></section><section id="s23" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>רשימת הבדיקה לפרויקט</h2></div><table class="tb" style="font-size:26px"><tr><th style="width:56%">בדיקה</th><th style="width:44%">איפה בקוד</th></tr><tr><td>שאילתות רק עם ?</td><td>מחלקת המסד</td></tr><tr><td>סיסמאות: scrypt, salt, pepper</td><td>UserStore</td></tr><tr><td>סודות מחוץ לקוד</td><td>משתנה סביבה, .gitignore</td></tr><tr><td>TLS ובדיקת תעודה</td><td>יצירת החיבור</td></tr><tr><td>אימות קלט בשרת</td><td>handle לכל פקודה</td></tr><tr><td>מגבלת גודל ו-timeout</td><td>proto, ClientHandler</td></tr><tr><td>הגבלת ניסיונות</td><td>login</td></tr><tr><td>העלאה: גודל, סיומת, magic, שם</td><td>upload</td></tr><tr><td>הרשאות בכל פעולה</td><td>handle</td></tr><tr><td>לוג בלי סיסמאות</td><td>logging</td></tr></table><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">23</p></section><section id="s24" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">8</p></div><h2>שאלות בוחן</h2></div><div class="q"><p class="qm">?</p><div class="col"><p class="qi">מה ההבדל בין thread ל-process ברמת מערכת ההפעלה? למה "תמונה.jpg" יכולה להיות exe? מה זה buffer overflow ואיך מגינים? מה זה קריאת מערכת? איך השרת שלך מתגונן מקלט זדוני?</p></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">24</p></section></div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

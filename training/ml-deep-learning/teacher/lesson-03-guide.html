@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מדריך למורה, יחידה 3: סיווג, KNN ומושגי יסוד</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/ml-deep-learning/index.html">למידת מכונה ולמידה עמוקה</a></nav>
+<p class="dl">⬇ <a href="lesson-03-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="מדריך-למורה-יחידה-3-סיווג-knn-ומושגי-יסוד">מדריך למורה, יחידה 3:
+סיווג, KNN ומושגי יסוד</h1>
+<p>המודל הראשון: שכנים קרובים, חלוקה לאימון ובדיקה, נרמול, ומדדים
+שאומרים אם המודל באמת טוב</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 14%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>פרקים בתוכנית</strong></th>
+<th><strong>שעות</strong></th>
+<th><strong>דרישות קדם</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7, 8</td>
+<td>40</td>
+<td>יחידה 2 (NumPy, Pandas, גרפים)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="למה-היחידה-הזאת">למה היחידה הזאת</h1>
+<p>KNN הוא המודל הכי שקוף שיש: אין משקלות, יש רק מרחקים. לכן הוא המקום
+הנכון ללמד את המושגים שילוו את כל הקורס: חלוקה לאימון, אימות ובדיקה,
+היפר-פרמטר, התאמת יתר וחסר, נרמול, דליפת נתונים, מטריצת בלבול ומדדי
+דיוק. בבחינה בעל-פה שואלים ״איך ידעת שהמודל שלך טוב?״, והתשובה נבנית
+כאן.</p>
+<h1 id="מטרות-למידה">מטרות למידה</h1>
+<p>בסוף היחידה התלמיד יודע:</p>
+<p>• להסביר את אלגוריתם KNN ולממש אותו מאפס ב-NumPy.</p>
+<p>• לחשב מרחק אוקלידי ומרחק מנהטן, ולהסביר למה חייבים לנרמל לפני
+KNN.</p>
+<p>• לחלק נתונים ל-train/validation/test ולהסביר למה פותחים את ה-test
+פעם אחת.</p>
+<p>• לבחור k בעזרת validation או cross validation, ולזהות underfit
+ו-overfit.</p>
+<p>• לבנות מטריצת בלבול ולחשב accuracy, precision, recall ו-F1, ולבחור
+מדד שמתאים לבעיה.</p>
+<p>• להשתמש ב-scikit-learn: fit, predict, score, Pipeline עם
+StandardScaler.</p>
+<h1 id="פריסת-השיעורים">פריסת השיעורים</h1>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 18%" />
+<col style="width: 7%" />
+<col style="width: 45%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>נושא</strong></th>
+<th><strong>ש'</strong></th>
+<th><strong>תוכן</strong></th>
+<th><strong>פעילות ותוצר</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>בעיית הסיווג ו-KNN ביד</td>
+<td>5</td>
+<td>דוגמה על נייר, מרחק אוקלידי, הצבעת רוב, k אי-זוגי</td>
+<td>סיווג 3 נקודות ביד</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>KNN מאפס ב-NumPy</td>
+<td>6</td>
+<td>מרחק לכל הנקודות בבת אחת, argsort, Counter, פונקציה predict</td>
+<td>מחלקה KNN משלנו</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>חלוקה ומדידה</td>
+<td>5</td>
+<td>train_test_split, stratify, accuracy, למה לא בודקים על האימון</td>
+<td>השוואה לדיוק על האימון</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>נרמול ודליפה</td>
+<td>5</td>
+<td>סקאלות שונות מעוותות מרחק, StandardScaler, MinMaxScaler, fit רק על
+האימון</td>
+<td>ניסוי עם ובלי נרמול על wine</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>בחירת k והתאמת יתר</td>
+<td>6</td>
+<td>גרף דיוק מול k, k=1 זוכר הכול, k גדול מדי מטשטש, validation, cross
+validation</td>
+<td>גרף בחירת k</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>מטריצת בלבול ומדדים</td>
+<td>7</td>
+<td>TP/FP/FN/TN, precision, recall, F1, נתונים לא מאוזנים, איזה מדד
+לאיזו בעיה</td>
+<td>חישוב ביד ובקוד</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>scikit-learn ו-Pipeline</td>
+<td>3</td>
+<td>fit/predict, Pipeline, השוואה ל-KNN שלנו</td>
+<td>אותו דיוק בשתי דרכים</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>מבחן כתוב על פרקים 4 ו-8</td>
+<td>3</td>
+<td>כפי שהתוכנית מציעה</td>
+<td>מבחן</td>
+</tr>
+</tbody>
+</table>
+<p>סה"כ 40 שעות. המצגת slides-u03.pptx עוברת על הנושאים לפי הסדר הזה,
+ובהערות הדובר של כל שקופית יש מה לומר ושאלות לכיתה.</p>
+<h1 id="רקע-למורה-מה-צריך-להבין-לפני-השיעור">רקע למורה: מה צריך להבין
+לפני השיעור</h1>
+<h2 id="knn-כמודל-עצלן">KNN כמודל עצלן</h2>
+<p>ב-KNN אין שלב לימוד אמיתי: fit רק שומר את הנתונים, וכל העבודה קורית
+בזמן החיזוי (m מרחקים לכל שאלה). לכן הוא איטי על נתונים גדולים, ולכן
+אומרים שהוא lazy learner. זה גם יתרון פדגוגי: אין מה ״להסביר״ חוץ
+מהמרחק.</p>
+<p>גבול ההחלטה של KNN: עם k=1 הוא מתאר כל נקודה (אזורים קטנים ושבורים),
+עם k גדול הוא חלק. זה הציור הכי טוב של bias/variance שיש לפני רשתות.</p>
+<h2 id="bias-ו-variance-במילים-פשוטות">bias ו-variance במילים
+פשוטות</h2>
+<p>underfit (הטיה גבוהה): המודל פשוט מדי, טועה גם על האימון. overfit
+(שונות גבוהה): המודל מצוין על האימון וגרוע על הבדיקה. אותם מושגים בדיוק
+יופיעו בגרפי loss ו-val_loss ביחידה 7, ובמחוון הפרויקט יש סעיף ״הטיה
+ושונות״.</p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 22%" />
+<col style="width: 21%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>מצב</strong></th>
+<th><strong>train</strong></th>
+<th><strong>validation</strong></th>
+<th><strong>מה עושים</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>underfit</td>
+<td>נמוך</td>
+<td>נמוך</td>
+<td>מודל מורכב יותר (ב-KNN: k קטן יותר)</td>
+</tr>
+<tr class="even">
+<td>overfit</td>
+<td>גבוה מאוד</td>
+<td>נמוך</td>
+<td>מודל פשוט יותר, יותר נתונים (ב-KNN: k גדול יותר)</td>
+</tr>
+<tr class="odd">
+<td>טוב</td>
+<td>גבוה</td>
+<td>קרוב ל-train</td>
+<td>בודקים פעם אחת על test</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cross-validation">cross validation</h2>
+<p>מחלקים את נתוני האימון ל-5 חלקים. 5 פעמים: מאמנים על 4 ובודקים על
+החמישי. הממוצע הוא הערכה יציבה יותר מחלוקה אחת, במיוחד כשיש מעט נתונים.
+ברשתות עמוקות בדרך כלל לא עושים את זה כי זה יקר, ומסתפקים ב-validation
+אחד.</p>
+<h2 id="מה-פרק-8-בתוכנית-מבקש">מה פרק 8 בתוכנית מבקש</h2>
+<p>פרק 8 (״מושגי יסוד בלמידת מכונה״, 10 ש׳) הוא בדיוק המושגים כאן:
+חלוקה, היפר-פרמטר, התאמת יתר, מדדים. התוכנית מציעה מבחן כתוב על פרקים 4
+ו-8. מבחן א בתיקיית ההערכה בנוי לכך.</p>
+<h1 id="מערכי-שיעור-לדוגמה">מערכי שיעור לדוגמה</h1>
+<h2 id="שיעור-knn-על-הלוח-ובקוד-90-דקות">שיעור: KNN על הלוח ובקוד (90
+דקות)</h2>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 30%" />
+<col style="width: 60%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>דק'</strong></th>
+<th><strong>שלב</strong></th>
+<th><strong>מה קורה</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>15</td>
+<td>פתיחה פעילה</td>
+<td>תלמידים בכיתה כנקודות במישור (גובה, מספר נעל). תלמיד חדש: מי 3
+הקרובים?</td>
+</tr>
+<tr class="even">
+<td>15</td>
+<td>הוראה</td>
+<td>מרחק אוקלידי ביד, ואז בקוד עם broadcasting.</td>
+</tr>
+<tr class="odd">
+<td>40</td>
+<td>מעבדה</td>
+<td>כותבים יחד את מחלקת KNN. בודקים על Iris ומשווים ל-scikit-learn.</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>סגירה</td>
+<td>שאלה: למה בדיקה על נתוני האימון עם k=1 נותנת 100%? מכאן לחלוקה.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שיעור-מטריצת-בלבול-90-דקות">שיעור: מטריצת בלבול (90 דקות)</h2>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 19%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>דק'</strong></th>
+<th><strong>שלב</strong></th>
+<th><strong>מה קורה</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10</td>
+<td>פתיחה</td>
+<td>״מודל שתמיד אומר בריא מקבל 99% דיוק בבדיקת מחלה נדירה. נקנה
+אותו?״</td>
+</tr>
+<tr class="even">
+<td>25</td>
+<td>הוראה</td>
+<td>מטריצת בלבול, ארבעת המדדים, דוגמה מספרית על הלוח.</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>תרגול</td>
+<td>דף עבודה שאלות 8-10: חישוב ביד, ואז confusion_matrix
+ו-classification_report על breast_cancer.</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>דיון</td>
+<td>שלוש בעיות (ספאם, סרטן, המלצת סרט): איזה מדד הכי חשוב בכל אחת
+ולמה.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="תפיסות-שגויות-נפוצות">תפיסות שגויות נפוצות</h1>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 29%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>תפיסה שגויה</strong></th>
+<th><strong>איך מזהים</strong></th>
+<th><strong>מה אומרים או עושים</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>״100% על האימון זה מצוין״</td>
+<td>מדווחים דיוק אימון</td>
+<td>מה שחשוב הוא הדיוק על נתונים שהמודל לא ראה.</td>
+</tr>
+<tr class="even">
+<td>נרמול על כל הנתונים לפני החלוקה</td>
+<td>scaler.fit(X) לפני split</td>
+<td>דליפה. קודם מחלקים, אחר כך fit על האימון.</td>
+</tr>
+<tr class="odd">
+<td>״accuracy גבוה = מודל טוב״</td>
+<td>נתונים לא מאוזנים</td>
+<td>בודקים value_counts, מטריצת בלבול ו-F1.</td>
+</tr>
+<tr class="even">
+<td>בוחרים k לפי ה-test</td>
+<td>מריצים הרבה k ובודקים על test</td>
+<td>בחירות נעשות על validation או cross validation. ה-test לא
+משתתף.</td>
+</tr>
+<tr class="odd">
+<td>״precision ו-recall אותו דבר״</td>
+<td>מחליפים בין הנוסחאות</td>
+<td>precision: מתוך מה שאמרתי חיובי. recall: מתוך מה שבאמת חיובי.</td>
+</tr>
+<tr class="even">
+<td>k זוגי בשתי מחלקות</td>
+<td>תיקו בהצבעה</td>
+<td>בוחרים k אי-זוגי, או ששוברים תיקו לפי הקרוב ביותר.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="טיפים-להוראה">טיפים להוראה</h1>
+<p>• בנו את KNN מאפס לפני scikit-learn. אחרי שכתבו אותו בעצמם, fit
+ו-predict של הספרייה כבר לא קסם.</p>
+<p>• השתמשו בניסוי הנרמול על wine (72% מול 96%). הוא משכנע יותר מכל
+הסבר.</p>
+<p>• תלו בכיתה את טבלת train/validation/test. נחזור אליה בכל יחידה.</p>
+<p>• את המדדים כדאי לתרגל ביד על מטריצה קטנה לפני הקוד, כי בבחינה בעל-פה
+שואלים מה המספר אומר.</p>
+<p>• חיבור ליחידה 5 של יסודות (נושאי ליבה ב-AI): שם לומדים מרחקים, נרמול
+ו-Nearest Centroid. אם התלמידים למדו אותה, היחידה מתקצרת.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>שאלה אתית ליחידה</strong></p>
+<p>מודל שמסנן קורות חיים טועה יותר אצל קבוצה מסוימת. איך גילינו את זה
+(רמז: מטריצת בלבול לכל קבוצה), ומה עושים?</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<h1 id="חומרים-ביחידה">חומרים ביחידה</h1>
+<table>
+<colgroup>
+<col style="width: 43%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>קובץ</strong></th>
+<th><strong>מה יש בו</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>slides-u03.pptx</td>
+<td>מצגת עם הערות דובר</td>
+</tr>
+<tr class="even">
+<td>worksheet-u03.docx</td>
+<td>דף עבודה לתלמיד, 11 שאלות מהקל לכבד</td>
+</tr>
+<tr class="odd">
+<td>worksheet-u03-answers.docx</td>
+<td>פתרונות מלאים לדף העבודה</td>
+</tr>
+<tr class="even">
+<td>quiz-u03.docx / quiz-u03-key.docx</td>
+<td>בוחן סיום יחידה ומחוון</td>
+</tr>
+<tr class="odd">
+<td>code/</td>
+<td>קבצי קוד שהורצו ונבדקו: knn_from_scratch.py, scaling_and_metrics.py,
+choose_k.py</td>
+</tr>
+</tbody>
+</table>
+
+</main></body></html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 3: שכבות, ADO.NET ו-EF Core</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>:root { --bg:#1D1464; --bg2:#17104F; --card:#2A2180; --card2:#241A78; --line:#3B3196; --text:#F4F2FF; --head:#00FFC5; --accent:#EC008C; --muted:#C9C3F2; }
+body { font-family:'Heebo', Arial, sans-serif; color:var(--text); }
+section { padding:128px; background:var(--bg); box-sizing:border-box; display:flex; flex-direction:column; gap:24px; line-height:1.5; }
+section.content { padding:64px 128px 128px; }
+section.cover { background:var(--bg2); justify-content:center; gap:28px; }
+.eyebrow { font-size:44px; font-weight:800; color:var(--accent); margin:0; }
+.ctitle { font-size:88px; font-weight:800; color:var(--head); line-height:1.2; margin:0; }
+.csub { font-size:40px; color:var(--text); margin:0; }
+.cmeta { display:flex; flex-direction:column; gap:4px; margin-top:24px; }
+.cline { font-size:32px; color:var(--muted); margin:0; }
+.cfoot { position:absolute; left:128px; bottom:64px; width:900px; font-size:24px; color:var(--muted); margin:0; text-align:left; }
+.pill { align-self:flex-start; font-size:24px; font-weight:700; color:var(--text); background:var(--accent); padding:4px 24px; border-radius:24px; margin:0; }
+.title { font-size:56px; font-weight:800; color:var(--head); line-height:1.2; margin:0; }
+.card { background:var(--card2); border-radius:24px; padding:32px 48px; box-sizing:border-box; }
+.plain, .txt { }
+ul.b, ol.b { margin:0; padding-inline-start:1.2em; display:flex; flex-direction:column; gap:12px; }
+ul.b li::marker { color:var(--accent); }
+ol.b li::marker { color:var(--head); }
+ul.sub, ol.sub { margin:8px 0 0; color:var(--muted); font-size:0.88em; }
+p.b { margin:0; }
+b.hl { color:var(--head); }
+.ic { color:var(--head); }
+.codebox { background:var(--card); border:2px solid var(--line); border-radius:20px; padding:20px 28px; box-sizing:border-box; }
+pre.code { font-family:'JetBrains Mono', 'Courier New', monospace; color:var(--head); margin:0; line-height:1.3; text-align:left; }
+.flow { display:flex; flex-direction:row; align-items:center; gap:0; justify-content:center; }
+.fbox { margin:0; min-height:110px; box-sizing:border-box; padding:12px 16px; background:var(--card); border:3px solid var(--head); border-radius:20px; font-weight:700; text-align:center; align-content:center; line-height:1.3; }
+.farrow { margin:0; width:56px; font-size:40px; color:var(--accent); text-align:center; }
+.tbl { width:100%; color:var(--text); background:var(--bg); }
+.tbl th { background:var(--card); color:var(--head); font-weight:700; text-align:right; }
+.tbl td { text-align:right; }
+.tbl tr:nth-child(even) td { background:var(--card2); }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/data-apps/index.html">אפליקציות משולבות נתונים</a></nav>
+<h1>יחידה 3: שכבות, ADO.NET ו-EF Core</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s01" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">יחידה 3</p>
+<h1 class="ctitle">שכבות, ADO.NET ו-EF Core</h1>
+<p class="csub">איך הקוד מדבר עם המסד, ולמה מפרידים לשכבות</p>
+<div class="cmeta"><p class="cline">18 שעות · 9 מפגשים כפולים</p><p class="cline">תוצר: פרויקטי Models ו-Data, וקונסול בדיקה</p></div>
+<p class="cfoot">אפליקציות משולבות נתונים · C#</p>
+
+</section>
+<section id="s02" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">שאלת פתיחה</p>
+<h2 class="title">איפה הייתם שמים את ה-SQL?</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>כפתור "שמור" בחלון. ה-SQL בתוך פונקציית הלחיצה?</li><li>מחר רוצים גם אתר שעושה אותו דבר. מה עושים?</li><li>המסד עובר מ-SQL Server למשהו אחר. כמה קבצים משתנים?</li></ul></div>
+<aside>לתת לכיתה לנחש. רוב התלמידים יגידו "בכפתור", כי כך הם עשו עד היום. המטרה: להבין שקוד שמעורבב בממשק לא ניתן לשימוש חוזר ולא ניתן להחלפה.</aside>
+</section>
+<section id="s03" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 3 · שכבות ו-ADO.NET</p>
+<h2 class="title">הפרדה לשכבות</h2>
+<div class="flow"><p class="fbox" style="width:374px;font-size:28px">ממשק</p><p class="farrow">←</p><p class="fbox" style="width:374px;font-size:28px">לוגיקה</p><p class="farrow">←</p><p class="fbox" style="width:374px;font-size:28px">גישה לנתונים</p><p class="farrow">←</p><p class="fbox" style="width:374px;font-size:28px">מסד</p></div>
+<div class="plain" style="font-size:36px"><ul class="b"><li>כל שכבה מכירה רק את השכבה שמתחתיה</li><li><b class="hl">Models:</b> מחלקות הנתונים, משותפות לכולם</li><li><b class="hl">Data:</b> רק כאן יש SQL</li><li><b class="hl">Logic:</b> כללים: "תלמיד לא משאיל יותר מ-3 ספרים"</li><li>דרישת חובה 5 במחוון: <b class="hl">OOP והפרדת שכבות</b>. בלי זה הפרויקט יורד ל-3 יח"ל</li></ul></div>
+
+</section>
+<section id="s04" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 3 · שכבות ו-ADO.NET</p>
+<h2 class="title">Solution עם כמה פרויקטים</h2>
+<table class="tbl" style="font-size:28px"><tr><th>פרויקט</th><th>סוג</th><th>מפנה אל</th></tr><tr><td>Library.Models</td><td>Class Library</td><td>-</td></tr><tr><td>Library.Data</td><td>Class Library</td><td>Models</td></tr><tr><td>Library.Logic</td><td>Class Library</td><td>Data, Models</td></tr><tr><td>Library.Api / Wpf</td><td>בהמשך</td><td>Logic או Models</td></tr></table>
+<aside>להדגים ב-Visual Studio: Add &gt; New Project &gt; Class Library. ואז Add &gt; Project Reference. לנסות להפנות מ-Data ל-Logic ולראות שגיאת מעגליות: "הפניות הולכות רק למטה".</aside>
+</section>
+<section id="s05" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 3 · שכבות ו-ADO.NET</p>
+<h2 class="title">Models: מחלקת בסיס וירושה</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:24px">public abstract class EntityBase
+{
+    public int Id { get; set; }
+}
+ 
+public class Book : EntityBase
+{
+    public string Title { get; set; } = "";
+    public string Author { get; set; } = "";
+    public int Year { get; set; }
+    public int CategoryId { get; set; }
+}
+ 
+public class User : EntityBase
+{
+    public Role Role { get; set; }
+    public virtual int MaxLoans =&gt; Role == Role.Student ? 3 : 10;
+}</pre></div>
+<aside>נקודות לשקף:
+- EntityBase מרכזת את מה שמשותף לכל הישויות
+- abstract: אי אפשר ליצור "ישות" סתם
+- virtual ו-switch: לכל תפקיד מגבלה אחרת. פולימורפיזם</aside>
+</section>
+<section id="s06" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 3 · שכבות ו-ADO.NET</p>
+<h2 class="title">ממשק ל-Repository</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><b class="hl">Repository:</b> מחלקה שאחראית על ישות אחת במסד</li><li>הלוגיקה תלויה בממשק, לא במימוש</li><li>אפשר להחליף ADO.NET ב-EF Core בלי לגעת בלוגיקה</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">public interface IBookRepository
+{
+    Task&lt;List&lt;BookDto&gt;&gt; GetAllAsync(string? search = null);
+    Task&lt;BookDto?&gt; GetAsync(int id);
+    Task&lt;int&gt; AddAsync(BookDto book);
+    Task&lt;bool&gt; UpdateAsync(BookDto book);
+    Task&lt;bool&gt; DeleteAsync(int id);
+}</pre></div>
+<aside>Task ו-async נלמד לעומק ביחידה 5. בינתיים: "זה אומר שהפעולה לוקחת זמן ולא תוקעת את התוכנה. כותבים await לפני הקריאה". אפשר להתחיל בגרסה סינכרונית אם הכיתה מתקשה, ולהמיר ביחידה 5.</aside>
+</section>
+<section id="s07" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 3 · שכבות ו-ADO.NET</p>
+<h2 class="title">ADO.NET: ארבעת השחקנים</h2>
+<table class="tbl" style="font-size:28px"><tr><th>מחלקה</th><th>תפקיד</th></tr><tr><td><span class="ic">⁦SqlConnection⁩</span></td><td>החיבור למסד, לפי מחרוזת חיבור</td></tr><tr><td><span class="ic">⁦SqlCommand⁩</span></td><td>פקודת SQL עם פרמטרים</td></tr><tr><td><span class="ic">⁦SqlDataReader⁩</span></td><td>קורא את התוצאה שורה אחרי שורה</td></tr><tr><td><span class="ic">⁦SqlTransaction⁩</span></td><td>כמה פקודות שמצליחות יחד או נכשלות יחד</td></tr></table>
+
+</section>
+<section id="s08" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 3 · שכבות ו-ADO.NET</p>
+<h2 class="title">מחרוזת חיבור</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>איפה המסד ואיך מתחברים</li><li><span class="ic">⁦Trusted_Connection⁩</span>: מתחברים עם המשתמש של Windows</li><li>לא כותבים אותה בתוך הקוד. בשרת היא תהיה ב-<span class="ic">⁦appsettings.json⁩</span></li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:26px">Server=(localdb)\MSSQLLocalDB;Database=LibraryDb;Trusted_Connection=True;TrustServerCertificate=True</pre></div>
+
+</section>
+<section id="s09" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 3 · שכבות ו-ADO.NET</p>
+<h2 class="title">שליפה: ExecuteReader</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><span class="ic">⁦await using⁩</span>: החיבור נסגר גם אם נזרקה חריגה</li><li><span class="ic">⁦reader.ReadAsync()⁩</span> מחזיר <span class="ic">⁦false⁩</span> כשנגמרו השורות</li><li><span class="ic">⁦GetInt32(0)⁩</span>, <span class="ic">⁦GetString(1)⁩</span>: לפי מספר העמודה ב-SELECT</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:26px">public async Task&lt;List&lt;CategoryDto&gt;&gt; GetCategoriesAsync()
+{
+    var list = new List&lt;CategoryDto&gt;();
+    await using var conn = new SqlConnection(connectionString);
+    await conn.OpenAsync();
+    await using var cmd = new SqlCommand(
+        "SELECT Id, Name FROM Categories ORDER BY Name", conn);
+    await using SqlDataReader r = await cmd.ExecuteReaderAsync();
+    while (await r.ReadAsync())
+        list.Add(new CategoryDto(r.GetInt32(0), r.GetString(1)));
+    return list;
+}</pre></div>
+
+</section>
+<section id="s10" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 3 · שכבות ו-ADO.NET</p>
+<h2 class="title">SQL Injection</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>מה קורה אם המשתמש מקליד בחיפוש: <span class="ic">⁦' OR 1=1 --⁩</span></li><li>השאילתה הופכת ל-<span class="ic">⁦WHERE Title LIKE '%' OR 1=1 --%'⁩</span>: כל הספרים</li><li>ועם <span class="ic">⁦'; DROP TABLE Loans; --⁩</span> ...</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">// אסור: שרשור מחרוזות
+string sql = "SELECT * FROM Books WHERE Title LIKE '%" + search + "%'";
+ 
+// נכון: פרמטר. המסד מתייחס לערך כטקסט בלבד
+string sql = "SELECT * FROM Books WHERE Title LIKE N'%' + @s + N'%'";
+cmd.Parameters.AddWithValue("@s", search);</pre></div>
+<aside>להדגים חי בקונסול עם הגרסה הפגיעה. זו שאלה שהבוחן כמעט תמיד שואל, וגם הרחבה בסעיף 9 של המחוון ("הגנה מ-SQL Injection בפרמטרים").</aside>
+</section>
+<section id="s11" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 3 · שכבות ו-ADO.NET</p>
+<h2 class="title">ExecuteNonQuery ו-ExecuteScalar</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><b class="hl">ExecuteNonQuery:</b> INSERT, UPDATE, DELETE. מחזיר כמה שורות השתנו</li><li><b class="hl">ExecuteScalar:</b> ערך יחיד: <span class="ic">⁦COUNT(*)⁩</span>, או המזהה החדש עם <span class="ic">⁦OUTPUT INSERTED.Id⁩</span></li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">const string sql = """
+    INSERT INTO Books (Title, Author, Year, Copies, CategoryId)
+    OUTPUT INSERTED.Id
+    VALUES (@t, @a, @y, @c, @cat)
+    """;
+await using var cmd = new SqlCommand(sql, conn);
+cmd.Parameters.AddWithValue("@t", book.Title);
+// ... שאר הפרמטרים
+int newId = (int)(await cmd.ExecuteScalarAsync())!;
+ 
+cmd2.CommandText = "DELETE FROM Books WHERE Id=@id";
+bool deleted = await cmd2.ExecuteNonQueryAsync() == 1;</pre></div>
+
+</section>
+<section id="s12" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 3 · שכבות ו-ADO.NET</p>
+<h2 class="title">NULL: בין C# ל-SQL</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>ב-SQL <span class="ic">⁦NULL⁩</span>, ב-C# <span class="ic">⁦null⁩</span>, ובין שניהם <span class="ic">⁦DBNull.Value⁩</span></li><li>בקריאה: <span class="ic">⁦r.IsDBNull(7) ? null : r.GetDateTime(7)⁩</span></li><li>בכתיבה: <span class="ic">⁦(object?)value ?? DBNull.Value⁩</span></li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">cmd.Parameters.AddWithValue("@u", (object?)userId ?? DBNull.Value);
+ 
+ReturnDate = r.IsDBNull(7) ? null
+           : DateOnly.FromDateTime(r.GetDateTime(7));</pre></div>
+
+</section>
+<section id="s13" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 3 · שכבות ו-ADO.NET</p>
+<h2 class="title">טרנזקציה בקוד</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>בודקים שיש עותק פנוי <b class="hl">ומכניסים</b> השאלה, באותה טרנזקציה</li><li><span class="ic">⁦Commit⁩</span> רק אם הכול הצליח, <span class="ic">⁦Rollback⁩</span> בכל חריגה</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">await using var tx = (SqlTransaction)await conn.BeginTransactionAsync();
+try
+{
+    var check = new SqlCommand(checkSql, conn, tx);
+    if ((int)(await check.ExecuteScalarAsync())! &lt;= 0)
+        throw new InvalidOperationException("אין עותק פנוי");
+    var insert = new SqlCommand(insertSql, conn, tx);
+    int id = (int)(await insert.ExecuteScalarAsync())!;
+    await tx.CommitAsync();
+    return id;
+}
+catch { await tx.RollbackAsync(); throw; }</pre></div>
+<aside>עדכון כמה טבלאות בטרנזקציה מופיע בסעיף 9 של המחוון. הקוד המלא בקובץ Library.Data/Ado/LoanRepository.cs.</aside>
+</section>
+<section id="s14" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 3 · שכבות ו-ADO.NET</p>
+<h2 class="title">חריגות: מי תופס מה</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><b class="hl">Data</b> לא מחליטה מה להציג. היא זורקת</li><li><b class="hl">Logic</b> מתרגמת לחריגה עסקית: <span class="ic">⁦BusinessRuleException⁩</span></li><li><b class="hl">הממשק</b> (בהמשך: השרת) מחליט מה להציג למשתמש</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">public class BusinessRuleException(string message) : Exception(message);
+ 
+try { id = await loans.CreateAsync(userId, bookId, due); }
+catch (InvalidOperationException ex)
+{
+    throw new BusinessRuleException(ex.Message);
+}</pre></div>
+
+</section>
+<section id="s15" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 3 · שכבות ו-ADO.NET</p>
+<h2 class="title">EF Core: אותו מסד בלי SQL ביד</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">public class LibraryDbContext(DbContextOptions&lt;LibraryDbContext&gt; o)
+    : DbContext(o)
+{
+    public DbSet&lt;Book&gt; Books =&gt; Set&lt;Book&gt;();
+    public DbSet&lt;Category&gt; Categories =&gt; Set&lt;Category&gt;();
+}
+ 
+List&lt;Book&gt; books = await db.Books
+    .Include(b =&gt; b.Category)
+    .Where(b =&gt; b.Year &gt; 2000)
+    .OrderBy(b =&gt; b.Title)
+    .ToListAsync();</pre></div>
+<aside>נקודות לשקף:
+- DbContext: החיבור. DbSet: טבלה
+- שאילתת LINQ מתורגמת ל-SQL. רואים אותו עם ToQueryString()
+- Include: טוען גם את הישות הקשורה (JOIN)
+- SaveChanges: רק כאן נשלחים INSERT ו-UPDATE</aside>
+</section>
+<section id="s16" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 3 · שכבות ו-ADO.NET</p>
+<h2 class="title">ADO.NET מול EF Core</h2>
+<table class="tbl" style="font-size:28px"><tr><th></th><th>ADO.NET</th><th>EF Core</th></tr><tr><td>SQL</td><td>כותבים ביד</td><td>נוצר מ-LINQ</td></tr><tr><td>שליטה</td><td>מלאה</td><td>פחות, אבל אפשר לראות את ה-SQL</td></tr><tr><td>כמות קוד</td><td>הרבה</td><td>מעט</td></tr><tr><td>בבחינה</td><td>קל להסביר כל שורה</td><td>צריך להבין מה נוצר</td></tr><tr><td>הגנה מ-Injection</td><td>פרמטרים</td><td>אוטומטית</td></tr></table>
+<aside>ההמלצה בקורס: ADO.NET קודם, כדי שהתלמיד יבין. אחר כך EF כאפשרות. תלמיד שבוחר EF חייב לדעת להסביר איזה SQL נוצר ולמה. שני המימושים נמצאים בקוד הדוגמה, באותו ממשק.</aside>
+</section>
+<section id="s17" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 3 · שכבות ו-ADO.NET</p>
+<h2 class="title">Migrations בקצרה</h2>
+<div class="card" style="font-size:36px"><ol class="b"><li>מגדירים ישויות ו-DbContext</li><li>מריצים <span class="ic">⁦dotnet ef migrations add Initial⁩</span> ונוצר קובץ C# שמתאר את השינוי</li><li>מריצים <span class="ic">⁦dotnet ef database update⁩</span> והטבלאות נוצרות במסד</li><li>שינוי במחלקה? מוסיפים migration נוסף</li></ol>
+<ul class="b"><li>בקורס הזה המסד נוצר בסקריפט SQL (יחידה 2), ולכן Migrations הוא העשרה</li></ul></div>
+
+</section>
+<section id="s18" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">מה יקרה אם...?</p>
+<h2 class="title">מה יקרה אם...?</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>...נשכח <span class="ic">⁦await using⁩</span> והחיבור לא ייסגר?</li><li>...נקרא <span class="ic">⁦GetString⁩</span> על עמודה שיש בה <span class="ic">⁦NULL⁩</span>?</li><li>...ה-WPF יחזיק בעצמו <span class="ic">⁦SqlConnection⁩</span>?</li><li>...נשנה את סדר העמודות ב-SELECT?</li></ul></div>
+
+</section>
+<section id="s19" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">כרטיס יציאה</p>
+<h2 class="title">לפני שיוצאים</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>מה ההבדל בין <span class="ic">⁦ExecuteReader⁩</span>, <span class="ic">⁦ExecuteNonQuery⁩</span> ו-<span class="ic">⁦ExecuteScalar⁩</span>?</li><li>כתבו שורה אחת שמגינה מ-SQL Injection</li></ul></div>
+
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

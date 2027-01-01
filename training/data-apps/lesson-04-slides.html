@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 4: delegates, אירועים, lambda, LINQ וגנריות</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>:root { --bg:#1D1464; --bg2:#17104F; --card:#2A2180; --card2:#241A78; --line:#3B3196; --text:#F4F2FF; --head:#00FFC5; --accent:#EC008C; --muted:#C9C3F2; }
+body { font-family:'Heebo', Arial, sans-serif; color:var(--text); }
+section { padding:128px; background:var(--bg); box-sizing:border-box; display:flex; flex-direction:column; gap:24px; line-height:1.5; }
+section.content { padding:64px 128px 128px; }
+section.cover { background:var(--bg2); justify-content:center; gap:28px; }
+.eyebrow { font-size:44px; font-weight:800; color:var(--accent); margin:0; }
+.ctitle { font-size:88px; font-weight:800; color:var(--head); line-height:1.2; margin:0; }
+.csub { font-size:40px; color:var(--text); margin:0; }
+.cmeta { display:flex; flex-direction:column; gap:4px; margin-top:24px; }
+.cline { font-size:32px; color:var(--muted); margin:0; }
+.cfoot { position:absolute; left:128px; bottom:64px; width:900px; font-size:24px; color:var(--muted); margin:0; text-align:left; }
+.pill { align-self:flex-start; font-size:24px; font-weight:700; color:var(--text); background:var(--accent); padding:4px 24px; border-radius:24px; margin:0; }
+.title { font-size:56px; font-weight:800; color:var(--head); line-height:1.2; margin:0; }
+.card { background:var(--card2); border-radius:24px; padding:32px 48px; box-sizing:border-box; }
+.plain, .txt { }
+ul.b, ol.b { margin:0; padding-inline-start:1.2em; display:flex; flex-direction:column; gap:12px; }
+ul.b li::marker { color:var(--accent); }
+ol.b li::marker { color:var(--head); }
+ul.sub, ol.sub { margin:8px 0 0; color:var(--muted); font-size:0.88em; }
+p.b { margin:0; }
+b.hl { color:var(--head); }
+.ic { color:var(--head); }
+.codebox { background:var(--card); border:2px solid var(--line); border-radius:20px; padding:20px 28px; box-sizing:border-box; }
+pre.code { font-family:'JetBrains Mono', 'Courier New', monospace; color:var(--head); margin:0; line-height:1.3; text-align:left; }
+.flow { display:flex; flex-direction:row; align-items:center; gap:0; justify-content:center; }
+.fbox { margin:0; min-height:110px; box-sizing:border-box; padding:12px 16px; background:var(--card); border:3px solid var(--head); border-radius:20px; font-weight:700; text-align:center; align-content:center; line-height:1.3; }
+.farrow { margin:0; width:56px; font-size:40px; color:var(--accent); text-align:center; }
+.tbl { width:100%; color:var(--text); background:var(--bg); }
+.tbl th { background:var(--card); color:var(--head); font-weight:700; text-align:right; }
+.tbl td { text-align:right; }
+.tbl tr:nth-child(even) td { background:var(--card2); }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/data-apps/index.html">אפליקציות משולבות נתונים</a></nav>
+<h1>יחידה 4: delegates, אירועים, lambda, LINQ וגנריות</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s01" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">יחידה 4</p>
+<h1 class="ctitle">delegates, אירועים, lambda, LINQ וגנריות</h1>
+<p class="csub">להעביר פעולה כמו שמעבירים נתון</p>
+<div class="cmeta"><p class="cline">12 שעות · 6 מפגשים כפולים</p><p class="cline">תוצר: אירוע בשכבת הלוגיקה ושיטה שמקבלת delegate</p></div>
+<p class="cfoot">אפליקציות משולבות נתונים · C#</p>
+
+</section>
+<section id="s02" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">שאלת פתיחה</p>
+<h2 class="title">איך תכתבו פעולת סינון אחת לכל המצבים?</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>ספרים לפני 1960. ספרים פנויים. ספרים של אסימוב. ספרים בקטגוריה 3</li><li>ארבע פעולות כמעט זהות? פעולה עם 12 פרמטרים?</li><li>ומה אם הקורא יחליט בעצמו לפי מה לסנן?</li></ul></div>
+<aside>לתת לכתוב את שתי הפעולות הראשונות. לשים לב שרק שורת ה-if שונה. "מה אם נעביר את ה-if עצמו כפרמטר?" זה delegate.</aside>
+</section>
+<section id="s03" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 4 · delegates ו-LINQ</p>
+<h2 class="title">delegate: טיפוס של פעולה</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>delegate מגדיר <b class="hl">חתימה</b>: מה הפעולה מקבלת ומה היא מחזירה</li><li>משתנה מסוג delegate מחזיק <b class="hl">הפניה לפעולה</b></li><li>קוראים לו כמו לפעולה רגילה</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:28px">delegate bool BookFilter(BookDto b);
+ 
+static bool IsOld(BookDto b) =&gt; b.Year &lt; 1960;
+ 
+static IEnumerable&lt;BookDto&gt; Filter(List&lt;BookDto&gt; books, BookFilter f)
+{
+    foreach (BookDto b in books)
+        if (f(b)) yield return b;
+}
+ 
+var old = Filter(books, IsOld);   // מעבירים את הפעולה, בלי סוגריים</pre></div>
+
+</section>
+<section id="s04" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 4 · delegates ו-LINQ</p>
+<h2 class="title">lambda: פעולה בלי שם</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><span class="ic">⁦b =&gt; b.Year &lt; 1960⁩</span> היא פעולה: מקבלת <span class="ic">⁦b⁩</span>, מחזירה <span class="ic">⁦bool⁩</span></li><li>כותבים אותה בדיוק במקום שבו צריכים אותה</li><li>יכולה להשתמש במשתנים מבחוץ: <span class="ic">⁦b =&gt; b.Author == name⁩</span></li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:26px">var old       = Filter(books, b =&gt; b.Year &lt; 1960);
+var available = Filter(books, b =&gt; b.Available &gt; 0);
+ 
+string name = "אסימוב";
+var asimov = Filter(books, b =&gt; b.Author.Contains(name));
+ 
+// lambda עם גוף
+BookFilter complex = b =&gt;
+{
+    if (b.Copies == 0) return false;
+    return b.Year &gt; 2000;
+};</pre></div>
+
+</section>
+<section id="s05" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 4 · delegates ו-LINQ</p>
+<h2 class="title">Func, Action ו-Predicate</h2>
+<table class="tbl" style="font-size:24px"><tr><th>delegate מובנה</th><th>חתימה</th><th>דוגמה</th></tr><tr><td><span class="ic">⁦Func&lt;T, TResult&gt;⁩</span></td><td>מקבל T, מחזיר TResult</td><td><span class="ic">⁦Func&lt;BookDto, bool&gt; f = b =&gt; b.Available &gt; 0;⁩</span></td></tr><tr><td><span class="ic">⁦Func&lt;TResult&gt;⁩</span></td><td>בלי פרמטרים</td><td><span class="ic">⁦Func&lt;int&gt; dice = () =&gt; Random.Shared.Next(1, 7);⁩</span></td></tr><tr><td><span class="ic">⁦Action&lt;T&gt;⁩</span></td><td>מקבל T, לא מחזיר</td><td><span class="ic">⁦Action&lt;string&gt; log = s =&gt; Console.WriteLine(s);⁩</span></td></tr><tr><td><span class="ic">⁦Predicate&lt;T&gt;⁩</span></td><td>מקבל T, מחזיר bool</td><td><span class="ic">⁦books.RemoveAll(b =&gt; b.Copies == 0);⁩</span></td></tr></table>
+<aside>בפועל כמעט לא מגדירים delegate משלנו. Func ו-Action מכסים כמעט הכול. אבל בבחינה התלמיד צריך להסביר מה זה delegate, ולכן מתחילים מהגדרה ידנית.</aside>
+</section>
+<section id="s06" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 4 · delegates ו-LINQ</p>
+<h2 class="title">delegate בפרויקט: הקורא מחליט</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>שכבת הלוגיקה לא צריכה לדעת לפי מה לסנן</li><li>ה-Controller מעביר את התנאי</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">// Library.Logic/LoanService.cs
+public async Task&lt;List&lt;LoanDto&gt;&gt; FindAsync(Func&lt;LoanDto, bool&gt; filter) =&gt;
+    (await loans.GetOpenAsync()).Where(filter).ToList();
+ 
+// Library.Api/Controllers/LoansController.cs
+[HttpGet("late")]
+public async Task&lt;ActionResult&lt;List&lt;LoanDto&gt;&gt;&gt; GetLate() =&gt;
+    await service.FindAsync(l =&gt; l.IsLate);</pre></div>
+
+</section>
+<section id="s07" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 4 · delegates ו-LINQ</p>
+<h2 class="title">אירוע: "תודיעו לי כשזה קורה"</h2>
+<div class="flow"><p class="fbox" style="width:374px;font-size:28px">LoanService</p><p class="farrow">←</p><p class="fbox" style="width:374px;font-size:28px">LoanCreated</p><p class="farrow">←</p><p class="fbox" style="width:374px;font-size:28px">לוג</p><p class="farrow">←</p><p class="fbox" style="width:374px;font-size:28px">מייל לתלמיד</p></div>
+<div class="plain" style="font-size:36px"><ul class="b"><li>המחלקה שמפעילה את האירוע <b class="hl">לא יודעת</b> מי נרשם</li><li>כל מי שרוצה, נרשם עם <span class="ic">⁦+=⁩</span></li><li>הוספת מנוי חדש לא משנה את המחלקה. זה העיקר</li></ul></div>
+<aside>אנלוגיה: ערוץ יוטיוב. היוצר מעלה סרטון (מפעיל אירוע), המנויים מקבלים התראה. היוצר לא מכיר כל מנוי.</aside>
+</section>
+<section id="s08" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 4 · delegates ו-LINQ</p>
+<h2 class="title">הגדרה, הפעלה והרשמה</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:24px">public class LoanEventArgs(LoanDto loan) : EventArgs
+{
+    public LoanDto Loan { get; } = loan;
+}
+ 
+public class LoanService
+{
+    public event EventHandler&lt;LoanEventArgs&gt;? LoanCreated;   // הגדרה
+ 
+    public async Task&lt;LoanDto&gt; CreateAsync(CreateLoanRequest request)
+    {
+        // ... יצירת ההשאלה
+        LoanCreated?.Invoke(this, new LoanEventArgs(created)); // הפעלה
+        return created;
+    }
+}
+ 
+service.LoanCreated += (sender, e) =&gt;                          // הרשמה
+    log.LogInformation("השאלה חדשה: {Title}", e.Loan.Title);</pre></div>
+
+</section>
+<section id="s09" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 4 · delegates ו-LINQ</p>
+<h2 class="title">למה <span class="ic">⁦?.Invoke⁩</span>?</h2>
+<div class="card" style="font-size:36px"><ul class="b"><li>אם אף אחד לא נרשם, האירוע הוא <span class="ic">⁦null⁩</span></li><li><span class="ic">⁦LoanCreated(this, e)⁩</span> יזרוק NullReferenceException</li><li><span class="ic">⁦?.Invoke⁩</span> מפעיל רק אם יש מנויים</li><li><span class="ic">⁦event⁩</span> מגן: מבחוץ אפשר רק <span class="ic">⁦+=⁩</span> ו-<span class="ic">⁦-=⁩</span>, לא להפעיל ולא למחוק את כולם</li></ul></div>
+
+</section>
+<section id="s10" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 4 · delegates ו-LINQ</p>
+<h2 class="title">גנריות: קוד אחד לכל טיפוס</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><span class="ic">⁦List&lt;T&gt;⁩</span> עובד עם כל טיפוס. איך?</li><li><span class="ic">⁦T⁩</span> הוא "מקום לטיפוס" שהקורא ממלא</li><li><span class="ic">⁦where T : EntityBase⁩</span>: אילוץ. מבטיח של-T יש <span class="ic">⁦Id⁩</span></li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:28px">public class Cache&lt;T&gt; where T : EntityBase
+{
+    private readonly Dictionary&lt;int, T&gt; items = [];
+ 
+    public void Add(T item) =&gt; items[item.Id] = item;
+    public T? Get(int id) =&gt; items.GetValueOrDefault(id);
+    public int Count =&gt; items.Count;
+}
+ 
+var books = new Cache&lt;Book&gt;();
+books.Add(new Book { Id = 1, Title = "דיונה" });</pre></div>
+
+</section>
+<section id="s11" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 4 · delegates ו-LINQ</p>
+<h2 class="title">LINQ: שאילתות על אוספים</h2>
+<table class="tbl" style="font-size:24px"><tr><th>פעולה</th><th>מה עושה</th><th>דוגמה</th></tr><tr><td><span class="ic">⁦Where⁩</span></td><td>סינון</td><td><span class="ic">⁦books.Where(b =&gt; b.Year &gt; 2000)⁩</span></td></tr><tr><td><span class="ic">⁦Select⁩</span></td><td>המרה</td><td><span class="ic">⁦books.Select(b =&gt; b.Title)⁩</span></td></tr><tr><td><span class="ic">⁦OrderBy⁩</span></td><td>מיון</td><td><span class="ic">⁦books.OrderBy(b =&gt; b.Year)⁩</span></td></tr><tr><td><span class="ic">⁦GroupBy⁩</span></td><td>קיבוץ</td><td><span class="ic">⁦books.GroupBy(b =&gt; b.CategoryName)⁩</span></td></tr><tr><td><span class="ic">⁦Any⁩</span>, <span class="ic">⁦All⁩</span></td><td>האם קיים</td><td><span class="ic">⁦books.Any(b =&gt; b.Available == 0)⁩</span></td></tr><tr><td><span class="ic">⁦Count⁩</span>, <span class="ic">⁦Sum⁩</span>, <span class="ic">⁦Average⁩</span></td><td>צבירה</td><td><span class="ic">⁦books.Sum(b =&gt; b.Copies)⁩</span></td></tr><tr><td><span class="ic">⁦First⁩</span>, <span class="ic">⁦FirstOrDefault⁩</span></td><td>איבר אחד</td><td><span class="ic">⁦books.FirstOrDefault(b =&gt; b.Id == 5)⁩</span></td></tr></table>
+
+</section>
+<section id="s12" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 4 · delegates ו-LINQ</p>
+<h2 class="title">LINQ כמו SQL</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">var report = books
+    .Where(b =&gt; b.Year &gt; 1950)
+    .GroupBy(b =&gt; b.CategoryName)
+    .Select(g =&gt; new
+    {
+        Category = g.Key,
+        Count = g.Count(),
+        Copies = g.Sum(b =&gt; b.Copies)
+    })
+    .OrderByDescending(x =&gt; x.Count);
+ 
+foreach (var row in report)
+    Console.WriteLine($"{row.Category}: {row.Count} ספרים");</pre></div>
+<aside>להשוות לשאילתת GROUP BY מיחידה 2. ההבדל: SQL רץ במסד, LINQ על אוסף בזיכרון. ב-EF Core אותו LINQ מתורגם ל-SQL ורץ במסד.</aside>
+</section>
+<section id="s13" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 4 · delegates ו-LINQ</p>
+<h2 class="title">ביצוע דחוי</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><span class="ic">⁦Where⁩</span> לא מסנן מיד. הוא מחזיר "מתכון"</li><li>הסינון קורה כשעוברים על התוצאה: <span class="ic">⁦foreach⁩</span>, <span class="ic">⁦ToList⁩</span>, <span class="ic">⁦Count⁩</span></li><li>אם האוסף השתנה בינתיים, התוצאה משתנה</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">var cheap = books.Where(b =&gt; b.Copies &gt; 1);  // עוד לא רץ
+books.Add(new BookDto { Title = "חדש", Copies = 5 });
+Console.WriteLine(cheap.Count());            // כולל את "חדש"!
+var snapshot = books.Where(b =&gt; b.Copies &gt; 1).ToList(); // רץ עכשיו</pre></div>
+
+</section>
+<section id="s14" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">מה יקרה אם...?</p>
+<h2 class="title">מה יקרה אם...?</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>...נפעיל אירוע שאף אחד לא נרשם אליו, בלי <span class="ic">⁦?.⁩</span>?</li><li>...נירשם לאותו אירוע פעמיים?</li><li>...נקרא ל-<span class="ic">⁦First⁩</span> על אוסף ריק?</li><li>...נשתמש ב-<span class="ic">⁦Where⁩</span> על <span class="ic">⁦List⁩</span> של מיליון ספרים כמה פעמים בלי <span class="ic">⁦ToList⁩</span>?</li></ul></div>
+
+</section>
+<section id="s15" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">כרטיס יציאה</p>
+<h2 class="title">לפני שיוצאים</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>כתבו lambda שמחזירה <span class="ic">⁦true⁩</span> לספרים עם יותר מ-2 עותקים</li><li>מה ההבדל בין delegate לאירוע?</li></ul></div>
+
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

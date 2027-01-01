@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 7: WCF ושירותי SOAP: מה צריך לדעת</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>:root { --bg:#1D1464; --bg2:#17104F; --card:#2A2180; --card2:#241A78; --line:#3B3196; --text:#F4F2FF; --head:#00FFC5; --accent:#EC008C; --muted:#C9C3F2; }
+body { font-family:'Heebo', Arial, sans-serif; color:var(--text); }
+section { padding:128px; background:var(--bg); box-sizing:border-box; display:flex; flex-direction:column; gap:24px; line-height:1.5; }
+section.content { padding:64px 128px 128px; }
+section.cover { background:var(--bg2); justify-content:center; gap:28px; }
+.eyebrow { font-size:44px; font-weight:800; color:var(--accent); margin:0; }
+.ctitle { font-size:88px; font-weight:800; color:var(--head); line-height:1.2; margin:0; }
+.csub { font-size:40px; color:var(--text); margin:0; }
+.cmeta { display:flex; flex-direction:column; gap:4px; margin-top:24px; }
+.cline { font-size:32px; color:var(--muted); margin:0; }
+.cfoot { position:absolute; left:128px; bottom:64px; width:900px; font-size:24px; color:var(--muted); margin:0; text-align:left; }
+.pill { align-self:flex-start; font-size:24px; font-weight:700; color:var(--text); background:var(--accent); padding:4px 24px; border-radius:24px; margin:0; }
+.title { font-size:56px; font-weight:800; color:var(--head); line-height:1.2; margin:0; }
+.card { background:var(--card2); border-radius:24px; padding:32px 48px; box-sizing:border-box; }
+.plain, .txt { }
+ul.b, ol.b { margin:0; padding-inline-start:1.2em; display:flex; flex-direction:column; gap:12px; }
+ul.b li::marker { color:var(--accent); }
+ol.b li::marker { color:var(--head); }
+ul.sub, ol.sub { margin:8px 0 0; color:var(--muted); font-size:0.88em; }
+p.b { margin:0; }
+b.hl { color:var(--head); }
+.ic { color:var(--head); }
+.codebox { background:var(--card); border:2px solid var(--line); border-radius:20px; padding:20px 28px; box-sizing:border-box; }
+pre.code { font-family:'JetBrains Mono', 'Courier New', monospace; color:var(--head); margin:0; line-height:1.3; text-align:left; }
+.flow { display:flex; flex-direction:row; align-items:center; gap:0; justify-content:center; }
+.fbox { margin:0; min-height:110px; box-sizing:border-box; padding:12px 16px; background:var(--card); border:3px solid var(--head); border-radius:20px; font-weight:700; text-align:center; align-content:center; line-height:1.3; }
+.farrow { margin:0; width:56px; font-size:40px; color:var(--accent); text-align:center; }
+.tbl { width:100%; color:var(--text); background:var(--bg); }
+.tbl th { background:var(--card); color:var(--head); font-weight:700; text-align:right; }
+.tbl td { text-align:right; }
+.tbl tr:nth-child(even) td { background:var(--card2); }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/data-apps/index.html">אפליקציות משולבות נתונים</a></nav>
+<h1>יחידה 7: WCF ושירותי SOAP: מה צריך לדעת</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s01" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">יחידה 7</p>
+<h1 class="ctitle">WCF ושירותי SOAP: מה צריך לדעת</h1>
+<p class="csub">הטכנולוגיה שהתוכנית עוד מזכירה, ולמה בנינו Web API</p>
+<div class="cmeta"><p class="cline">3 שעות · מפגש כפול ושיעור</p><p class="cline">תוצר: שלוש תשובות מוכנות לבוחן</p></div>
+<p class="cfoot">אפליקציות משולבות נתונים · C#</p>
+
+</section>
+<section id="s02" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">שאלת פתיחה</p>
+<h2 class="title">אם הבוחן ישאל "למה לא WCF?"</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>מה תענו היום?</li><li>מה בכלל ההבדל בין שתי הטכנולוגיות?</li></ul></div>
+<aside>לאסוף תשובות ולא לתקן עדיין. נחזור אליהן בסוף השיעור ונבדוק מה השתנה.</aside>
+</section>
+<section id="s03" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 7 · WCF (תיאוריה)</p>
+<h2 class="title">מה זה WCF</h2>
+<div class="card" style="font-size:36px"><ul class="b"><li><b class="hl">Windows Communication Foundation:</b> טכנולוגיה של .NET Framework לבניית שירותים, מ-2006</li><li>בעיקר <b class="hl">SOAP</b>: הודעות XML במבנה קבוע, מעל HTTP או TCP</li><li>הייתה הדרך המקובלת לבנות שירות ב-C# במשך שנים, ולכן מופיעה בתוכנית</li><li><b class="hl">צד השרת של WCF לא קיים ב-.NET Core ואילך.</b> יש CoreWCF, פרויקט קהילתי, להעברת שירותים קיימים</li><li>ספריית הלקוח של WCF כן קיימת ב-.NET המודרני, כדי לצרוך שירותים ישנים</li></ul></div>
+
+</section>
+<section id="s04" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 7 · WCF (תיאוריה)</p>
+<h2 class="title">ABC: שלושת היסודות</h2>
+<table class="tbl" style="font-size:28px"><tr><th>אות</th><th>מושג</th><th>שאלה</th><th>דוגמה</th></tr><tr><td>A</td><td>Address</td><td>איפה השירות?</td><td><span class="ic">⁦http://server/LibraryService.svc⁩</span></td></tr><tr><td>B</td><td>Binding</td><td>איך מתקשרים?</td><td><span class="ic">⁦basicHttpBinding⁩</span>, <span class="ic">⁦netTcpBinding⁩</span></td></tr><tr><td>C</td><td>Contract</td><td>מה השירות יודע לעשות?</td><td>ממשק עם <span class="ic">⁦[ServiceContract]⁩</span></td></tr></table>
+<aside>ABC = Endpoint. לשירות יכולים להיות כמה Endpoints: אותו חוזה, כתובות ו-Bindings שונים.</aside>
+</section>
+<section id="s05" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 7 · WCF (תיאוריה)</p>
+<h2 class="title">חוזה בשירות WCF</h2>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:28px">[ServiceContract]
+public interface ILibraryService
+{
+    [OperationContract]
+    List&lt;BookData&gt; GetBooks();
+ 
+    [OperationContract]
+    int AddBook(BookData book);
+}
+ 
+[DataContract]
+public class BookData
+{
+    [DataMember] public int Id { get; set; }
+    [DataMember] public string Title { get; set; }
+}</pre></div>
+<aside>נקודות לשקף:
+- [ServiceContract] על הממשק
+- [OperationContract] על כל פעולה שחשופה לרשת
+- [DataContract] ו-[DataMember] על מחלקת נתונים שעוברת ברשת</aside>
+</section>
+<section id="s06" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 7 · WCF (תיאוריה)</p>
+<h2 class="title">הצד של הלקוח</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li><b class="hl">WSDL:</b> קובץ XML שמתאר את השירות: פעולות, פרמטרים, טיפוסים</li><li><b class="hl">Add Service Reference</b> ב-Visual Studio קורא את ה-WSDL ומייצר <b class="hl">Proxy</b>: מחלקה שנראית כמו השירות</li><li>הגדרות ה-Endpoint ב-<span class="ic">⁦app.config⁩</span></li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">var client = new LibraryServiceClient();   // ה-Proxy שנוצר
+List&lt;BookData&gt; books = client.GetBooks();   // נראה כמו קריאה מקומית
+client.Close();</pre></div>
+
+</section>
+<section id="s07" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 7 · WCF (תיאוריה)</p>
+<h2 class="title">WCF מול Web API</h2>
+<table class="tbl" style="font-size:24px"><tr><th>WCF</th><th>ASP.NET Core Web API</th></tr><tr><td><span class="ic">⁦[ServiceContract]⁩</span> על ממשק</td><td>Controller עם <span class="ic">⁦[Route]⁩</span></td></tr><tr><td><span class="ic">⁦[OperationContract]⁩</span></td><td>פעולה עם <span class="ic">⁦[HttpGet]⁩</span>, <span class="ic">⁦[HttpPost]⁩</span></td></tr><tr><td><span class="ic">⁦[DataContract]⁩</span></td><td>DTO רגיל</td></tr><tr><td>SOAP ו-XML</td><td>HTTP ו-JSON</td></tr><tr><td>WSDL</td><td>OpenAPI</td></tr><tr><td>Proxy מ-Add Service Reference</td><td><span class="ic">⁦HttpClient⁩</span></td></tr><tr><td>app.config, web.config</td><td>appsettings.json</td></tr><tr><td>.NET Framework, Windows</td><td>.NET 10, כל מערכת הפעלה</td></tr></table>
+
+</section>
+<section id="s08" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 7 · WCF (תיאוריה)</p>
+<h2 class="title">הודעת SOAP מול REST</h2>
+<div class="txt" style="font-size:28px"><ul class="b"><li>SOAP: תמיד POST לאותה כתובת, הפעולה כתובה בתוך ה-XML</li><li>REST: הכתובת והפועל הם הפעולה</li></ul></div>
+<div class="codebox"><pre class="code" dir="ltr" lang="en" style="font-size:30px">&lt;!-- SOAP: מעטפה סביב כל קריאה --&gt;
+&lt;s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"&gt;
+  &lt;s:Body&gt;
+    &lt;GetBooks xmlns="http://tempuri.org/" /&gt;
+  &lt;/s:Body&gt;
+&lt;/s:Envelope&gt;
+REST: אותה בקשה
+GET https://localhost:7001/api/books</pre></div>
+
+</section>
+<section id="s09" class="content" dir="rtl" lang="he">
+<p class="pill">יחידה 7 · WCF (תיאוריה)</p>
+<h2 class="title">התשובה לבוחן</h2>
+<div class="card" style="font-size:36px"><ul class="b"><li><b class="hl">WCF בצד שרת לא נתמך ב-.NET המודרני.</b> פרויקט חדש לא נבנה בו</li><li><b class="hl">REST ו-JSON נצרכים מכל פלטפורמה:</b> WPF, אתר, טלפון, JavaScript. בלי Proxy ובלי XML כבד</li><li><b class="hl">ASP.NET Core הוא הסביבה חסרת המצב</b> שהמחוון ממליץ עליה מתשפ"ח</li><li>והמושגים זהים: חוזה, נקודת קצה, הסכמת נתונים. רק השמות שונים</li></ul></div>
+
+</section>
+<section id="s10" class="content ask" dir="rtl" lang="he">
+<p class="pill kind">תרגול בזוגות</p>
+<h2 class="title">שלוש שאלות לבחינה בעל פה</h2>
+<div class="plain" style="font-size:36px"><ul class="b"><li>מה זה ABC ב-WCF? מה המקבילה של כל אחד אצלך?</li><li>מה המקבילה של OperationContract ו-DataContract בפרויקט שלך?</li><li>למה בחרת Web API ולא WCF?</li></ul></div>
+
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

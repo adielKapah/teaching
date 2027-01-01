@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרונות, יחידה 5: פרספטרון ורשת נוירונים מאפס</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/ml-deep-learning/index.html">למידת מכונה ולמידה עמוקה</a></nav>
+<p class="dl">⬇ <a href="lesson-05-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="פתרונות-יחידה-5-פרספטרון-ורשת-נוירונים-מאפס">פתרונות, יחידה 5:
+פרספטרון ורשת נוירונים מאפס</h1>
+<p>פתרונות מלאים. בשאלות פתוחות יש תשובה לדוגמה, וכל תשובה שמבטאת את
+אותו רעיון נכונה.</p>
+<h2 id="בסיס-נוירון-ופרספטרון">בסיס: נוירון ופרספטרון</h2>
+<p><strong>שאלה 1.</strong> נוירון עם מדרגה: w = (2, -1), b = -1, ופלט 1
+אם z ≥ 0. חשבו את הפלט עבור (1, 0), (0, 1), (1, 1), (2, 2).</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>z = 2x₁ - x₂ - 1. (1,0): z=1 → 1. (0,1): z=-2 → 0. (1,1): z=0 → 1.
+(2,2): z=1 → 1.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>שאלה 2.</strong> מצאו משקלות והטיה לנוירון מדרגה שמחשב OR,
+ולנוירון שמחשב NAND (לא-וגם). בדקו את ארבעת הקלטים.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>OR: w = (1, 1), b = -0.5. NAND: w = (-1, -1), b = 1.5. (יש עוד
+פתרונות נכונים.)</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>שאלה 3.</strong> בצעו ביד אפוק אחד של פרספטרון על AND מ-w =
+(0, 0), b = 0, lr = 1, בסדר (0,0), (0,1), (1,0), (1,1). כתבו w ו-b אחרי
+כל דוגמה.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>(0,0), y=0: z=0 → ŷ=1. טעות: w = (0,0) - (0,0) = (0,0), b = -1.</p>
+<p>(0,1), y=0: z=-1 → ŷ=0. נכון, אין שינוי.</p>
+<p>(1,0), y=0: z=-1 → 0. נכון.</p>
+<p>(1,1), y=1: z=-1 → 0. טעות: w = (1,1), b = 0.</p>
+<p>אחרי האפוק: w = (1, 1), b = 0. עדיין לא מושלם, צריך עוד
+אפוקים.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>שאלה 4.</strong> הסבירו במילים ובציור למה פרספטרון אחד לא
+יכול ללמוד XOR.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>הנקודות (0,1) ו-(1,0) עם תווית 1, ו-(0,0) ו-(1,1) עם 0, יושבות
+באלכסונים. כל קו שמשאיר את שתי ה-1 בצד אחד משאיר איתן לפחות אחת מה-0.
+פרספטרון מגדיר קו אחד, ולכן לא מצליח.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<h2 id="תרגול-חלחול-קדימה">תרגול: חלחול קדימה</h2>
+<p><strong>שאלה 5.</strong> רשת עם שתי יחידות נסתרות (מדרגה): h₁ =
+OR(x₁, x₂), h₂ = NAND(x₁, x₂), ויציאה = AND(h₁, h₂). חשבו את h₁, h₂
+והיציאה לארבעת הקלטים. מה הרשת מחשבת?</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>(0,0): h₁=0, h₂=1, יציאה 0</p>
+<p>(0,1): h₁=1, h₂=1, יציאה 1</p>
+<p>(1,0): h₁=1, h₂=1, יציאה 1</p>
+<p>(1,1): h₁=1, h₂=0, יציאה 0</p>
+<p>הרשת מחשבת XOR. השכבה הנסתרת מעבירה את הנקודות למקום שבו קו אחד
+מפריד.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<h2 id="תרגול-חלחול-אחורה">תרגול: חלחול אחורה</h2>
+<p><strong>שאלה 6.</strong> נוירון אחד: z = wx + b, a = σ(z), L = BCE.
+עם x = 2, w = 0.5, b = -1, y = 1: חשבו z, a, L, ואז dL/dz, dL/dw, dL/db.
+מה w אחרי עדכון עם lr = 1?</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>z = 0.5·2 - 1 = 0. a = σ(0) = 0.5. L = -ln(0.5) ≈ 0.693.</p>
+<p>dL/dz = a - y = -0.5. dL/dw = -0.5·2 = -1. dL/db = -0.5.</p>
+<p>w = 0.5 + 1 = 1.5, b = -1 + 0.5 = -0.5. עכשיו z = 2.5, a ≈ 0.92: קרוב
+יותר ל-1.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>שאלה 7.</strong> ברשת עם X בצורה (100, 8), שכבה נסתרת של 16
+נוירונים ויציאה אחת: כתבו את הצורה של W1, b1, Z1, W2, b2, A2, dZ2, dW2,
+dA1 ו-dW1.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>W1 (8,16), b1 (1,16), Z1 (100,16), W2 (16,1), b2 (1,1), A2 (100,1),
+dZ2 (100,1), dW2 = A1.T@dZ2 (16,1), dA1 = dZ2@W2.T (100,16), dW1 =
+X.T@dZ1 (8,16).</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>שאלה 8.</strong> כמה פרמטרים (משקלות והטיות) יש ברשת שבשאלה
+7?</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>שכבה נסתרת: 8·16 + 16 = 144. יציאה: 16·1 + 1 = 17. סך הכול
+161.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<h2 id="תרגול-קוד">תרגול: קוד</h2>
+<p><strong>שאלה 9.</strong> הריצו את רשת ה-XOR מהמצגת עם זרעים 0 עד 9
+ועם 4 ו-8 נוירונים נסתרים. רשמו בטבלה באילו מקרים הרשת נתקעה. מה
+המסקנה?</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>בהרצה שלנו (code/xor_seeds.py): עם 4 נוירונים זרע 0 נתקע (חיזוי [0 0
+1 1]) וכל שאר הזרעים 1-9 הצליחו. עם 8 נוירונים כל עשרת הזרעים
+הצליחו.</p>
+<p>מסקנה: האתחול משפיע, ורשת גדולה יותר נתקעת פחות. בפרויקט רושמים זרע
+קבוע ומשווים ניסויים באותו זרע.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>שאלה 10.</strong> מה יקרה אם תאתחלו את W1 ו-W2 לאפסים? נסו
+והסבירו.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>dW2 = A1.T@dZ2, וכש-W1=0 כל A1 = tanh(0) = 0, אז dW2 = 0. גם dZ1 =
+dZ2@W2.T·(...) = 0 כי W2=0. שום משקל לא זז, והרשת תקועה. גם באתחול זהה
+שאינו אפס כל הנוירונים יישארו זהים. האקראיות שוברת את הסימטריה.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<h2 id="אתגר">אתגר</h2>
+<p><strong>שאלה 11.</strong> <strong>אתגר:</strong> הפכו את רשת ה-XOR
+למחלקה TwoLayerNet עם fit(X, y, epochs, lr), predict_proba(X),
+predict(X) ו-gradient_check(). אמנו אותה על breast_cancer (מנורמל, חלוקה
+80/20) עם 16 נוירונים, דווחו דיוק על ה-test, והשוו ל-KNN מיחידה 3.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>פתרון</strong></p>
+<p>פתרון בקובץ code/two_layer_net.py. בהרצה שלנו: דיוק test כ-0.97,
+בדיקת גרדיאנט עם הפרש מקסימלי בסדר גודל של 1e-10 או פחות, ו-KNN (k=5) על
+אותה חלוקה בסביבות 0.95-0.96.</p>
+<p>מחוון: מבנה מחלקה וממשק 20, חלחול קדימה ואחורה נכונים 40, בדיקת
+גרדיאנט 15, ניסוי ודיווח 25.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+
+</main></body></html>

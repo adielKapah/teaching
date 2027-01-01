@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מצגת יחידה 3: פייתון מתקדם: OOP, קבצים, מסד נתונים וממשק</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #16212E; }
+section { padding: 128px 128px 160px; box-sizing: border-box; display: flex; flex-direction: column; line-height: 1.5; }
+section.content { background: #FBFBF8; }
+section.dark { background: #16212E; justify-content: center; gap: 32px; }
+h1, h2, h3 { font-family: 'Rubik', Arial, sans-serif; margin: 0; }
+.dt { color: #FBFBF8; font-weight: 700; line-height: 1.2; }
+h1.dt { font-size: 96px; }
+h2.dt { font-size: 80px; }
+.dsub { color: #A9C7C2; font-size: 40px; margin: 0; }
+.bigbadge { width: 160px; height: 160px; border-radius: 80px; background: #22B5A3; display: flex; align-items: center; justify-content: center; }
+.bbn { font-family: 'Rubik', Arial, sans-serif; font-size: 80px; font-weight: 700; color: #16212E; margin: 0; line-height: 1; }
+.th { display: flex; flex-direction: row; align-items: center; gap: 32px; margin-bottom: 40px; }
+.th h2 { font-size: 60px; font-weight: 700; color: #16212E; line-height: 1.2; flex: 1; }
+.badge { width: 88px; height: 88px; border-radius: 44px; background: #148F81; display: flex; align-items: center; justify-content: center; flex: none; }
+.bn { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 700; color: #FBFBF8; margin: 0; line-height: 1; }
+.foot { position: absolute; right: 128px; bottom: 64px; width: 900px; text-align: right; font-size: 24px; color: #5B6876; margin: 0; }
+.pn { position: absolute; left: 128px; bottom: 64px; width: 120px; text-align: left; font-size: 24px; color: #5B6876; margin: 0; }
+.ic { color: #A3324F; }
+.row { display: flex; flex-direction: row; gap: 48px; align-items: flex-start; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+ul { margin: 0; padding-inline-start: 1.2em; }
+li { margin-bottom: 14px; }
+li ul { margin-top: 10px; }
+li ul li { font-size: 0.85em; margin-bottom: 8px; }
+.plain { font-size: 40px; margin: 0; }
+.plain.sm { font-size: 30px; }
+.key { width: 600px; flex: none; background: #E7F6F3; border-radius: 24px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; }
+.kh { font-size: 30px; font-weight: 700; color: #137A6E; margin: 0; }
+.kt { font-size: 36px; margin: 0; color: #16212E; }
+.keyline { font-size: 28px; color: #4A5568; margin: 24px 0 0; }
+.q { background: #FDF1E3; border-radius: 24px; padding: 48px; box-sizing: border-box; display: flex; flex-direction: row; gap: 40px; align-items: flex-start; }
+.qm { font-family: 'Rubik', Arial, sans-serif; font-size: 120px; font-weight: 800; color: #B5671A; margin: 0; line-height: 1; width: 100px; flex: none; text-align: center; }
+.qi { font-size: 40px; margin: 0 0 12px; }
+.cbox { flex: none; background: #1E293B; border-radius: 20px; padding: 24px 28px; box-sizing: border-box; }
+.code { font-family: 'JetBrains Mono', 'Courier New', monospace; color: #E2E8F0; margin: 0; line-height: 1.25; text-align: left; }
+.cards { display: grid; gap: 32px; }
+.card { border-radius: 24px; padding: 36px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; }
+.card.m { background: #E7F6F3; }
+.card.a { background: #FDF1E3; }
+.card h3 { font-size: 40px; font-weight: 700; line-height: 1.25; }
+.card.m h3 { color: #137A6E; }
+.card.a h3 { color: #9A5512; }
+.cmps { display: flex; flex-direction: row; gap: 64px; }
+.cmp { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.ch { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 700; text-align: center; border-radius: 16px; padding: 12px 24px; margin: 0; }
+.ch.m { background: #148F81; color: #FBFBF8; }
+.ch.a { background: #F29E38; color: #16212E; }
+.steps { display: flex; flex-direction: row; align-items: stretch; gap: 16px; }
+.step { flex: 1; background: #E7F6F3; border-radius: 20px; padding: 28px 24px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.sn { width: 80px; height: 80px; border-radius: 40px; background: #148F81; display: flex; align-items: center; justify-content: center; flex: none; }
+.snt { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 700; color: #FBFBF8; margin: 0; line-height: 1; }
+.stx { font-size: 30px; margin: 0; text-align: right; align-self: stretch; }
+.sarr { width: 40px; height: 22px; background: #8A99A8; align-self: center; flex: none; }
+.skey { font-size: 30px; color: #4A5568; margin: 40px 0 0; }
+.tb { width: 100%; color: #16212E; }
+.tb th { background: #16212E; color: #FBFBF8; font-weight: 700; text-align: right; }
+.tb td { text-align: right; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/cyber-os/index.html">הגנת סייבר ומערכות הפעלה</a></nav>
+<h1>מצגת יחידה 3: פייתון מתקדם: OOP, קבצים, מסד נתונים וממשק</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s01" dir="rtl" lang="he" class="dark cover"><div class="bigbadge"><p class="bbn">3</p></div><h1 class="dt">פייתון מתקדם: OOP, קבצים, מסד נתונים וממשק</h1><p class="dsub">יחידה 3 · 25 שעות · מה שכל פרויקט גמר צריך</p></section><section id="s02" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">3</p></div><h2>מה בונים ביחידה</h2></div><div class="row"><div class="col" style="font-size:44px"><ul><li>מחלקות, ירושה ומחלקות מופשטות</li><li>עבודה עם קבצים ותהליכים דרך מערכת ההפעלה</li><li>מסד נתונים SQLite עם שאילתות בטוחות</li><li>ממשק גרפי עם Tkinter</li><li>הכול נפגש ב"מנהל משימות"</li></ul></div><div class="key"><p class="kh">נקודת מפתח</p><p class="kt">המחוון דורש 4 מחלקות, מסד וממשק. כאן לומדים את שלושתם.</p></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">2</p></section><section id="s03" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">3</p></div><h2>מחלקה ראשונה</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li><span class="ic">self</span> במקום <span class="ic">this</span>, תמיד פרמטר ראשון</li><li><span class="ic">__init__</span> הוא הבנאי</li><li><span class="ic">__str__</span> כמו <span class="ic">ToString</span></li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">class User:
+    def __init__(self, name, email):
+        self.name = name
+        self._email = email     # "פרטי" במוסכמה
+
+    def can(self, action):
+        return action in ("read", "write_own")
+
+    def __str__(self):
+        return f"{self.name} &lt;{self._email}&gt;"
+
+u = User("dana", "dana@school.il")
+print(u, u.can("delete"))</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">3</p></section><section id="s04" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">3</p></div><h2>property והכמסה</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li>אין <span class="ic">private</span> אמיתי: <span class="ic">_name</span> היא מוסכמה</li><li><span class="ic">@property</span> לקריאה מבוקרת</li><li>setter עם בדיקת תקינות</li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">class Account:
+    def __init__(self, owner):
+        self._balance = 0
+
+    @property
+    def balance(self):
+        return self._balance
+
+    @balance.setter
+    def balance(self, value):
+        if value &lt; 0:
+            raise ValueError("יתרה שלילית")
+        self._balance = value</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">4</p></section><section id="s05" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">3</p></div><h2>ירושה ודריסה</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li><span class="ic">class Admin(User)</span> כמו <span class="ic">Admin : User</span></li><li><span class="ic">super().__init__</span> קורא לבנאי של האב</li><li>כל פעולה ניתנת לדריסה, בלי <span class="ic">virtual</span></li></ul></div></div><div class="cbox" style="width:1248px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">class Admin(User):
+    def __init__(self, name, email, level=1):
+        super().__init__(name, email)
+        self.level = level
+
+    def can(self, action):
+        return True
+
+for u in [User("dana", "d@x"), Admin("noa", "n@x")]:
+    print(u.name, u.can("delete"))   # פולימורפיזם</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">5</p></section><section id="s06" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">3</p></div><h2>מחלקה מופשטת</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li><span class="ic">ABC</span> ו-<span class="ic">@abstractmethod</span></li><li>אי אפשר ליצור עצם ממחלקה מופשטת</li><li>כך מגדירים "ממשק" כמו <span class="ic">interface</span></li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">from abc import ABC, abstractmethod
+
+class Storage(ABC):
+    @abstractmethod
+    def add(self, task): ...
+
+    @abstractmethod
+    def all(self): ...
+
+class SqliteStorage(Storage):
+    def add(self, task): ...
+    def all(self): ...</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">6</p></section><section id="s07" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">3</p></div><h2>4 המחלקות של פרויקט טיפוסי</h2></div><div class="cards" style="grid-template-columns:repeat(2,1fr)"><div class="card m"><h3>Server</h3><div style="font-size:34px"><ul><li>מקבל חיבורים</li><li>מנהל threads</li></ul></div></div><div class="card a"><h3>ClientHandler</h3><div style="font-size:34px"><ul><li>מטפל בלקוח אחד</li></ul></div></div><div class="card m"><h3>Database</h3><div style="font-size:34px"><ul><li>כל הגישה למסד</li></ul></div></div><div class="card a"><h3>Protocol / Crypto</h3><div style="font-size:34px"><ul><li>בניית הודעות</li><li>הצפנה ופענוח</li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">7</p><aside>המחוון: לפחות 4 מחלקות שונות עם עצמים ופעולות. לא מחלקה אחת ענקית.</aside></section><section id="s08" dir="rtl" lang="he" class="dark sec"><div class="bigbadge"><p class="bbn">3</p></div><h2 class="dt">מערכת ההפעלה מתוך פייתון</h2><p class="dsub">os, sys, pathlib, subprocess</p></section><section id="s09" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">3</p></div><h2>קבצים ותיקיות עם pathlib</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li><span class="ic">Path</span> עובד גם ב-Windows וגם ב-Linux</li><li><span class="ic">/</span> מחבר חלקי נתיב</li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">from pathlib import Path
+import os, sys
+
+here = Path(__file__).parent
+data = here / "data" / "users.json"
+print(data.exists(), data.suffix)
+for p in here.rglob("*.py"):
+    print(p.name, p.stat().st_size)
+print(os.getcwd(), sys.platform)
+key = os.environ.get("APP_PEPPER")  # סוד מהסביבה</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">9</p></section><section id="s10" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">3</p></div><h2>להריץ תוכנית אחרת: subprocess</h2></div><div class="cmps"><div class="cmp"><p class="ch m">מסוכן</p><div style="font-size:36px"><ul><li><span class="ic">subprocess.run("ping " + host, shell=True)</span></li><li>משתמש כותב <span class="ic">8.8.8.8 &amp; del *</span></li><li>ה-shell מריץ שתי פקודות</li></ul></div></div><div class="cmp"><p class="ch a">בטוח</p><div style="font-size:36px"><ul><li><span class="ic">subprocess.run(["ping", host])</span></li><li>רשימת ארגומנטים, בלי shell</li><li>הקלט הוא תמיד ארגומנט אחד</li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">10</p></section><section id="s11" dir="rtl" lang="he" class="dark sec"><div class="bigbadge"><p class="bbn">3</p></div><h2 class="dt">מסד נתונים: SQLite</h2><p class="dsub">קובץ אחד, בלי שרת, מובנה בפייתון</p></section><section id="s12" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">3</p></div><h2>יצירת טבלה והוספה</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li><span class="ic">connect</span> יוצר את הקובץ אם אינו קיים</li><li><span class="ic">commit</span> שומר את השינויים</li><li><span class="ic">?</span> לכל ערך</li></ul></div></div><div class="cbox" style="width:1016px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">import sqlite3
+db = sqlite3.connect("tasks.db")
+db.execute("""CREATE TABLE IF NOT EXISTS tasks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    done INTEGER DEFAULT 0)""")
+db.execute("INSERT INTO tasks(title) VALUES (?)",
+           ("ללמוד sockets",))
+db.commit()</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">12</p></section><section id="s13" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">3</p></div><h2>שליפה, עדכון ומחיקה</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li><span class="ic">fetchall</span> מחזיר רשימת tuples</li><li><span class="ic">fetchone</span> שורה אחת או <span class="ic">None</span></li><li>שימו לב לפסיק ב-<span class="ic">(task_id,)</span></li></ul></div></div><div class="cbox" style="width:1248px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">rows = db.execute(
+    "SELECT id, title, done FROM tasks").fetchall()
+for task_id, title, done in rows:
+    print(task_id, title, bool(done))
+
+db.execute("UPDATE tasks SET done = 1 WHERE id = ?",
+           (task_id,))
+db.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+db.commit()</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">13</p></section><section id="s14" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">3</p></div><h2>SQL injection: למה תמיד ?</h2></div><div class="cmps"><div class="cmp"><p class="ch m">אסור</p><div style="font-size:36px"><ul><li><span class="ic">f"SELECT * FROM users WHERE name = '{name}'"</span></li><li>המשתמש מקליד <span class="ic">' OR '1'='1</span></li><li>השאילתה מחזירה את כל המשתמשים</li></ul></div></div><div class="cmp"><p class="ch a">חובה</p><div style="font-size:36px"><ul><li><span class="ic">"SELECT * FROM users WHERE name = ?", (name,)</span></li><li>הערך עובר בנפרד מהשאילתה</li><li>הוא לעולם לא הופך לקוד SQL</li></ul></div></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">14</p><aside>מדגימים בכיתה רק על מסד מקומי של התלמיד. זה מה שהבוחן ישאל: "איך הפרויקט שלך מוגן מ-SQL injection?"</aside></section><section id="s15" dir="rtl" lang="he" class="dark sec"><div class="bigbadge"><p class="bbn">3</p></div><h2 class="dt">ממשק גרפי: Tkinter</h2></section><section id="s16" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">3</p></div><h2>חלון ראשון</h2></div><div class="row"><div class="col"><div style="font-size:30px"><ul><li><span class="ic">Tk</span> הוא החלון, <span class="ic">mainloop</span> מחכה לאירועים</li><li><span class="ic">command</span> היא הפונקציה שרצה בלחיצה</li><li><span class="ic">StringVar</span> קושר משתנה לשדה</li></ul></div></div><div class="cbox" style="width:1248px"><pre class="code" dir="ltr" lang="en" style="font-size:32px">import tkinter as tk
+
+def greet():
+    label.config(text=f"שלום {name.get()}")
+
+root = tk.Tk()
+root.title("דוגמה")
+name = tk.StringVar()
+tk.Entry(root, textvariable=name, justify="right").pack()
+tk.Button(root, text="שלום", bg="#22b5a3",
+          command=greet).pack()
+label = tk.Label(root, text="")
+label.pack()
+root.mainloop()</pre></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">16</p></section><section id="s17" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">3</p></div><h2>כללי ממשק לפרויקט</h2></div><div class="row"><div class="col" style="font-size:44px"><ul><li>הממשק לא מדבר ישירות עם המסד: יש מחלקה באמצע</li><li>פעולה ארוכה (רשת!) לא רצה בתוך <span class="ic">command</span>, אחרת החלון קופא</li><li>ביחידה 6: thread לרשת ו-<span class="ic">root.after</span> לעדכון המסך</li><li>שגיאה למשתמש ב-<span class="ic">messagebox</span>, לא קריסה</li></ul></div><div class="key"><p class="kh">נקודת מפתח</p><p class="kt">המחוון: ממשק גרפי, אינטראקטיבי וצבעוני.</p></div></div><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">17</p></section><section id="s18" dir="rtl" lang="he" class="content"><div class="th"><div class="badge"><p class="bn">3</p></div><h2>מנהל המשימות: הפרויקט של היחידה</h2></div><div class="steps"><div class="step"><div class="sn"><p class="snt">1</p></div><p class="stx"><span class="ic">Task</span>: מחלקת נתונים עם בדיקות</p></div><x-shape kind="arrow-left" class="sarr"></x-shape><div class="step"><div class="sn"><p class="snt">2</p></div><p class="stx"><span class="ic">Storage</span>: מחלקה מופשטת</p></div><x-shape kind="arrow-left" class="sarr"></x-shape><div class="step"><div class="sn"><p class="snt">3</p></div><p class="stx"><span class="ic">SqliteStorage</span> ו-<span class="ic">JsonStorage</span></p></div><x-shape kind="arrow-left" class="sarr"></x-shape><div class="step"><div class="sn"><p class="snt">4</p></div><p class="stx"><span class="ic">TaskApp</span>: ממשק Tkinter</p></div><x-shape kind="arrow-left" class="sarr"></x-shape><div class="step"><div class="sn"><p class="snt">5</p></div><p class="stx">בדיקות והגשה</p></div></div><p class="skey">הקוד המלא בתיקיית code/task_manager. התלמידים בונים גרסה משלהם.</p><p class="foot">הגנת סייבר ומערכות הפעלה</p><p class="pn">18</p></section></div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

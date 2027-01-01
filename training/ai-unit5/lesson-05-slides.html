@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מצגת – בלוק 5: יחסים בין משתנים וקריאת גרפים</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>:root { --bg:#1D1464; --bg2:#17104F; --card:#2A2180; --line:#3D33A8; --mint:#00FFC5; --pink:#EC008C; --gold:#FFD166; --soft:#C9C4F2; --ink:#F7F6FF; }
+body { font-family:'Heebo', sans-serif; color:var(--ink); }
+section { counter-increment: page; background:var(--bg); color:var(--ink); padding:96px 128px 160px; box-sizing:border-box; font-family:'Heebo', sans-serif; line-height:1.5; }
+.t { font-size:56px; font-weight:800; color:var(--mint); margin:0 0 40px 0; line-height:1.25; }
+.answer .t { color:var(--pink); }
+.exit .t { color:var(--gold); }
+.formulas .t { color:var(--gold); }
+.body { display:flex; flex-direction:column; gap:24px; }
+.row { display:flex; flex-direction:row; gap:56px; align-items:flex-start; }
+.tcol { display:flex; flex-direction:column; gap:20px; }
+.ccol { display:flex; flex-direction:column; }
+.center { display:flex; justify-content:center; }
+.codewrap { display:flex; justify-content:center; }
+.pts { margin:0; padding-inline-start:44px; list-style-type:disc; color:var(--ink); }
+.pts li { margin:0 0 12px 0; }
+.pts li::marker { color:var(--mint); }
+.sub { margin:8px 0 0 0; padding-inline-start:40px; list-style-type:circle; color:var(--soft); }
+.pl { margin:0; color:var(--ink); }
+.hl { color:var(--mint); }
+.box .hl { color:var(--gold); }
+.ic { color:var(--mint); }
+.box { margin:0; font-size:30px; background:var(--card); border:3px solid var(--pink); border-radius:20px; padding:20px 32px; color:var(--ink); box-sizing:border-box; }
+.box.ltr { font-family:'JetBrains Mono', monospace; text-align:center; }
+.code { margin:0; font-family:'JetBrains Mono', monospace; color:var(--mint); background:var(--card); border:2px solid var(--line); border-radius:20px; padding:24px 32px; line-height:1.35; text-align:left; box-sizing:border-box; }
+.tbl { color:var(--ink); background:var(--bg2); }
+.tbl th { background:var(--pink); color:#FFFFFF; font-weight:700; text-align:center; }
+.tbl td { text-align:center; }
+.fig { object-fit:contain; border-radius:16px; background:#FFFFFF; }
+.foot { position:absolute; left:128px; bottom:64px; width:1664px; margin:0; font-size:24px; color:var(--soft); text-align:left; }
+.foot::after { content:'  ·  ' counter(page); }
+.cover { background:var(--bg); padding:128px; }
+.kicker { margin:120px 0 24px 0; font-size:34px; font-weight:700; color:var(--pink); }
+.ctitle { margin:0 0 40px 0; font-size:104px; font-weight:800; color:var(--mint); line-height:1.2; width:1300px; }
+.csub { margin:0; font-size:36px; color:var(--ink); width:1300px; }
+.lesson { background:var(--bg2); padding:128px; display:flex; flex-direction:column; justify-content:center; }
+.lnum { margin:0 0 16px 0; font-size:32px; font-weight:700; color:var(--pink); }
+.ltitle { margin:0 0 32px 0; font-size:84px; font-weight:800; color:var(--mint); line-height:1.25; }
+.lsub { margin:0; font-size:38px; color:var(--soft); }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/ai-unit5/index.html">נושאי ליבה בבינה מלאכותית (יחידה 5)</a></nav>
+<h1>מצגת – בלוק 5: יחסים בין משתנים וקריאת גרפים</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="cover" lang="he" dir="rtl">
+<p class="kicker">יחידה 5 · נושאי ליבה בבינה מלאכותית · בלוק 5</p><h1 class="ctitle">יחסים בין משתנים וקריאת גרפים</h1><p class="csub">שונות משותפת ומקדם מתאם · קורלציה מול סיבתיות · היסטוגרמה, פיזור, bar, count ו־box plot בלי כותרות · 11 שעות</p>
+</section>
+<section id="s01" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 5</p><h2 class="ltitle">שיעור 26: שונות משותפת</h2><p class="lsub">האם שני משתנים "זזים ביחד"?</p><aside>פתיחה: "תלמידים שלומדים יותר – מקבלים ציון גבוה יותר?" איך נבדוק במספרים?</aside>
+</section>
+<section id="s02" class="std content" lang="he" dir="rtl">
+<h2 class="t">שונות משותפת (covariance)</h2><div class="body"><ul class="pts" style="font-size:36px"><li>לכל דוגמה: מכפילים את הסטייה ב־x בסטייה ב־y</li><li>חיובית: כש־x מעל הממוצע, גם y מעל → עולים יחד</li><li>שלילית: כש־x עולה, y יורד</li><li>קרובה ל־0: אין קשר <b><span class="hl">לינארי</span></b></li></ul><p class="box ltr" dir="ltr" lang="en">cov(x, y) = Σ(xi − x̄)(yi − ȳ) / (n − 1)</p><p class="box">שונות משותפת וקורלציה – <b><span class="hl">מדגם</span></b> (n−1)</p></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s03" class="std content" lang="he" dir="rtl">
+<h2 class="t">חישוב ביד</h2><div class="body"><ul class="pts" style="font-size:36px"><li>x̄ = 3, ȳ = 70</li><li>חשבו את השונות המשותפת (מדגם)</li></ul><table class="tbl" style="font-size:28px"><tr><th>שעות למידה x</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>ציון y</td><td>55</td><td>60</td><td>70</td><td>75</td><td>90</td></tr></table></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s04" class="std answer" lang="he" dir="rtl">
+<h2 class="t">פתרון: חישוב ביד</h2><div class="body"><ul class="pts" style="font-size:36px"><li>חיובית: לומדים יותר → ציון גבוה יותר (בנתונים האלה)</li></ul><p class="box ltr" dir="ltr" lang="en">x − x̄: −2, −1, 0, 1, 2</p><p class="box ltr" dir="ltr" lang="en">y − ȳ: −15, −10, 0, 5, 20</p><p class="box ltr" dir="ltr" lang="en">products: 30, 10, 0, 5, 40 → sum = 85</p><p class="box ltr" dir="ltr" lang="en">cov = 85 / 4 = 21.25</p></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s05" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 5</p><h2 class="ltitle">שיעור 27: מקדם מתאם פירסון</h2>
+</section>
+<section id="s06" class="std content" lang="he" dir="rtl">
+<h2 class="t">מקדם המתאם r</h2><div class="body"><ul class="pts" style="font-size:36px"><li>השונות המשותפת תלויה ביחידות; r "מנרמל" אותה</li><li>טווח: ‎−1 עד 1</li><li>הסימן = הכיוון; הערך המוחלט = העוצמה של הקשר הלינארי</li><li>בדוגמה: <span class="ic">⁦85 / √(10 · 750) ≈ 0.98⁩</span> – קשר חיובי חזק מאוד</li></ul><p class="box ltr" dir="ltr" lang="en">r = cov(x, y) / (sx · sy)</p><p class="box ltr" dir="ltr" lang="en">r = Σ(dx·dy) / √(Σdx² · Σdy²)</p></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s07" class="std content" lang="he" dir="rtl">
+<h2 class="t">איך לקרוא את r</h2><div class="body"><div class="row"><div class="tcol" style="width:804px"><table class="tbl" style="font-size:24px"><tr><th>r</th><th>פירוש</th></tr><tr><td>קרוב ל־1</td><td>קשר חיובי חזק</td></tr><tr><td>קרוב ל־0</td><td>אין קשר לינארי</td></tr><tr><td>קרוב ל־‎−1</td><td>קשר שלילי חזק</td></tr></table><ul class="pts" style="font-size:32px"><li>r = 0 לא אומר "אין קשר בכלל": יכול להיות קשר לא לינארי (פרבולה)</li></ul></div><div class="ccol" style="width:803px"><pre class="code" dir="ltr" lang="en" style="font-size:28px">np.cov(x, y)        # 2x2 matrix, sample
+np.corrcoef(x, y)   # 2x2 matrix
+df.corr()           # matrix for all columns</pre></div></div></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s08" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 5</p><h2 class="ltitle">שיעור 28: מטריצת קורלציה וסיבתיות</h2>
+</section>
+<section id="s09" class="std content" lang="he" dir="rtl">
+<h2 class="t">מטריצת קורלציה (heatmap)</h2><div class="body"><div class="row"><div class="tcol" style="width:792px"><ul class="pts" style="font-size:30px"><li>על האלכסון תמיד 1</li><li>המטריצה סימטרית</li><li>sleep ו־screen: ‎−0.86 – קשר שלילי חזק</li><li>ל־grade אין קשר חזק לאף משתנה</li></ul></div><img class="fig" src="lesson-05-slides-img/00e1061e7fe02e0ec41f7f286da45b2a" alt="מטריצת קורלציה (heatmap)" style="width:816px;height:680px"></div></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s10" class="std content" lang="he" dir="rtl">
+<h2 class="t">קורלציה אינה סיבתיות</h2><div class="body"><ul class="pts" style="font-size:36px"><li>מכירת גלידה וטביעות בים – קורלציה חיובית חזקה</li><li>הגלידה לא גורמת לטביעה: <b><span class="hl">משתנה שלישי</span></b> (חום הקיץ) גורם לשניהם</li><li>גם הכיוון לא ידוע: האם מסכים מקצרים שינה, או שמי שלא נרדם מסתכל במסך?</li></ul><p class="box">"X טוען שגרף הפיזור מוכיח ש־A גורם ל־B" – התשובה בבגרות: לא. גרף מראה קשר, לא סיבה</p></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p><aside>מבחן 1, שאלה 3 – טענת סיבתיות מגרף פיזור.</aside>
+</section>
+<section id="s11" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 5</p><h2 class="ltitle">שיעור 29: היסטוגרמה</h2>
+</section>
+<section id="s12" class="std content" lang="he" dir="rtl">
+<h2 class="t">מה רואים בהיסטוגרמה</h2><div class="body"><ul class="pts" style="font-size:36px"><li>ציר x: טווחי ערכים (bins); ציר y: כמה דוגמאות בכל טווח</li><li><b><span class="hl">מרכז:</span></b> איפה הגבעה; <b><span class="hl">פיזור:</span></b> כמה רחבה</li><li><b><span class="hl">צורה:</span></b> סימטרית, זנב ימני, זנב שמאלי</li><li><b><span class="hl">מספר הדוגמאות</span></b> = סכום גובהי העמודות</li></ul></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s13" class="std content" lang="he" dir="rtl">
+<h2 class="t">קריאה מדויקת</h2><div class="body"><div class="row"><div class="tcol" style="width:708px"><ul class="pts" style="font-size:30px"><li>כמה דוגמאות יש?</li><li>מה השכיח? מה החציון בקירוב?</li><li>מה הצורה?</li></ul></div><img class="fig" src="lesson-05-slides-img/f21b7cde923fb461638fc0d342c0bfa1" alt="קריאה מדויקת" style="width:900px;height:572px"></div></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s14" class="std answer" lang="he" dir="rtl">
+<h2 class="t">פתרון: קריאה מדויקת</h2><div class="body"><ul class="pts" style="font-size:36px"><li>השכיח 6 (העמודה הגבוהה)</li><li>החציון: הדוגמאות ה־9 וה־10 – שתיהן 6</li><li>כמעט סימטרית</li></ul><p class="box ltr" dir="ltr" lang="en">1 + 2 + 3 + 5 + 4 + 2 + 1 = 18</p></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s15" class="std content" lang="he" dir="rtl">
+<h2 class="t">שלוש היסטוגרמות בלי כותרות</h2><div class="body"><div class="row"><div class="tcol" style="width:708px"><ul class="pts" style="font-size:30px"><li>המשתנים: ציון במתמטיקה, שעות שינה, שעות מסך ביום</li><li>איזה גרף שייך לאיזה משתנה? נמקו לפי הטווח והצורה</li></ul></div><img class="fig" src="lesson-05-slides-img/542a0750a6237ee6f5b5ac6e92a9e0e7" alt="שלוש היסטוגרמות בלי כותרות" style="width:900px;height:249px"></div></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s16" class="std answer" lang="he" dir="rtl">
+<h2 class="t">פתרון: שלוש היסטוגרמות</h2><div class="body"><ul class="pts" style="font-size:36px"><li><b><span class="hl">A = ציון:</span></b> טווח 50–100, זנב שמאלי (מעט ציונים נמוכים)</li><li><b><span class="hl">B = שעות שינה:</span></b> טווח 4.5–9, מרוכז סביב 7 – שונות קטנה</li><li><b><span class="hl">C = שעות מסך:</span></b> טווח 0–10, זנב ימני (מעט צופים הרבה)</li></ul><p class="box">מנמקים בשני דברים: <b><span class="hl">טווח הערכים</span></b> בציר x ו<b><span class="hl">הצורה</span></b></p></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s17" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 5</p><h2 class="ltitle">שיעור 30: גרף פיזור</h2>
+</section>
+<section id="s18" class="std content" lang="he" dir="rtl">
+<h2 class="t">גרף פיזור בלי שמות לצירים</h2><div class="body"><div class="row"><div class="tcol" style="width:708px"><ul class="pts" style="font-size:30px"><li>הגרף מתאר שעות שינה ושעות מסך</li><li>איזה משתנה בציר x? נמקו</li><li>מה הכיוון והעוצמה של הקשר?</li></ul></div><img class="fig" src="lesson-05-slides-img/568998ecea86bf19eb73dfce2adc1a7c" alt="גרף פיזור בלי שמות לצירים" style="width:900px;height:654px"></div></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s19" class="std answer" lang="he" dir="rtl">
+<h2 class="t">פתרון: גרף פיזור</h2><div class="body"><ul class="pts" style="font-size:36px"><li>ציר x: טווח 0–10, ציר y: טווח 4.5–9 → <b><span class="hl">x = שעות מסך, y = שעות שינה</span></b></li><li>מגמה יורדת וצפופה: קשר <b><span class="hl">שלילי חזק</span></b> (r ≈ ‎−0.86)</li><li>הנקודה ב־x ≈ 10: ערך קיצוני בשעות המסך</li></ul><p class="box">וזה עדיין לא מוכיח שמסכים <b><span class="hl">גורמים</span></b> לשינה קצרה</p></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s20" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 5</p><h2 class="ltitle">שיעור 31: bar ו־countplot</h2>
+</section>
+<section id="s21" class="std content" lang="he" dir="rtl">
+<h2 class="t">countplot מול barplot</h2><div class="body"><div class="row"><div class="tcol" style="width:708px"><ul class="pts" style="font-size:30px"><li><b><span class="hl">countplot:</span></b> כמה דוגמאות בכל קטגוריה (כאן: שכבה)</li><li><b><span class="hl">barplot:</span></b> ממוצע (או מדד אחר) של משתנה מספרי לכל קטגוריה</li><li>בגרף: 18 + 24 + 18 = 60 תלמידים; השכבה השכיחה י"א</li></ul><p class="box">תמיד לבדוק מה ציר y: "count" או ממוצע של משהו</p></div><img class="fig" src="lesson-05-slides-img/586878ccfa3c31aca3cd38a36eceffeb" alt="countplot מול barplot" style="width:900px;height:630px"></div></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s22" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 5</p><h2 class="ltitle">שיעור 32: box plot</h2>
+</section>
+<section id="s23" class="std content" lang="he" dir="rtl">
+<h2 class="t">קריאת box plot</h2><div class="body"><div class="row"><div class="tcol" style="width:708px"><ul class="pts" style="font-size:30px"><li>הקו בתוך הקופסה – <b><span class="hl">חציון</span></b> (כ־86)</li><li>קצות הקופסה – <b><span class="hl">Q1</span></b> (כ־78) ו־<b><span class="hl">Q3</span></b> (כ־91)</li><li>השפמים – עד הערך הרחוק ביותר שאינו חריג</li><li>עיגול – <b><span class="hl">חריג</span></b> (כ־53)</li></ul></div><img class="fig" src="lesson-05-slides-img/5eb04017e0a165a558ff919f6863e77e" alt="קריאת box plot" style="width:900px;height:390px"></div></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s24" class="std answer" lang="he" dir="rtl">
+<h2 class="t">פתרון: box plot – מה עוד רואים?</h2><div class="body"><ul class="pts" style="font-size:36px"><li>השפם השמאלי ארוך יותר והחציון קרוב לצד ימין של הקופסה → <b><span class="hl">זנב שמאלי</span></b></li><li>IQR ≈ 91 − 78 = 13 (בשיטת החצאים: 91.5 − 77.5 = 14)</li><li>זה אותו משתנה כמו היסטוגרמה A!</li></ul><p class="box ltr" dir="ltr" lang="en">lower fence ≈ 77.5 − 1.5·14 = 56.5 → 53 is an outlier</p></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s25" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 5</p><h2 class="ltitle">שיעור 33: שיוך גרפים בלי כותרות</h2>
+</section>
+<section id="s26" class="std content" lang="he" dir="rtl">
+<h2 class="t">אסטרטגיה לשיוך גרף למשתנה</h2><div class="body"><ul class="pts" style="font-size:36px"><li><b><span class="hl">טווח:</span></b> מה הערכים המינימלי והמקסימלי בציר?</li><li><b><span class="hl">צורה:</span></b> סימטרי או זנב? איזה משתנה צפוי להיות כזה?</li><li><b><span class="hl">פיזור:</span></b> צר או רחב? השוו לסטיית התקן ב־<span class="ic">⁦describe⁩</span></li><li><b><span class="hl">מספר דוגמאות:</span></b> סכום עמודות = count</li><li><b><span class="hl">ערכים בודדים:</span></b> חריג שמופיע בטבלה צריך להופיע גם בגרף</li></ul></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s27" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 5</p><h2 class="ltitle">שיעור 34: השוואת שונויות</h2>
+</section>
+<section id="s28" class="std content" lang="he" dir="rtl">
+<h2 class="t">איזה משתנה מפוזר יותר?</h2><div class="body"><ul class="pts" style="font-size:36px"><li>משווים פיזור <b><span class="hl">ביחס לסקאלה</span></b>: רוחב הגבעה לעומת הטווח</li><li>בגרפים עם אותו ציר x: הגבעה הרחבה = שונות גדולה</li><li>בגרפים עם צירים שונים: מסתכלים על המספרים בציר, לא על "כמה רחב זה נראה"</li></ul><p class="box">מלכודת: matplotlib משנה את הציר אוטומטית. היסטוגרמה "רחבה" יכולה להיות בטווח 7–8!</p></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s29" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 5</p><h2 class="ltitle">שיעור 35: תרגול שאלות בגרות</h2>
+</section>
+<section id="s30" class="lesson" lang="he" dir="rtl">
+<p class="lnum">בלוק 5</p><h2 class="ltitle">שיעור 36: בוחן 5</h2>
+</section>
+<section id="s31" class="std formulas" lang="he" dir="rtl">
+<h2 class="t">דף הנוסחאות של בלוק 5</h2><div class="body"><table class="tbl" style="font-size:28px"><tr><th>מושג</th><th>נוסחה</th></tr><tr><td>שונות משותפת (מדגם)</td><td><span class="ic">⁦Σ(dx·dy) / (n − 1)⁩</span></td></tr><tr><td>מקדם מתאם</td><td><span class="ic">⁦cov / (sx·sy)⁩</span></td></tr><tr><td>מקדם מתאם (קיצור)</td><td><span class="ic">⁦Σ(dx·dy) / √(Σdx²·Σdy²)⁩</span></td></tr><tr><td>מספר דוגמאות בהיסטוגרמה</td><td>סכום גובהי העמודות</td></tr><tr><td>חריג ב־box plot</td><td>עיגול מחוץ לשפמים</td></tr></table></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+<section id="s32" class="std exit" lang="he" dir="rtl">
+<h2 class="t">כרטיס יציאה – בלוק 5</h2><div class="body"><ul class="pts" style="font-size:36px"><li>למה r = 0 לא אומר בהכרח שאין קשר בין המשתנים?</li><li>איך מזהים זנב שמאלי ב־box plot?</li></ul></div><p class="foot">899271 · בלוק 5 · יחסים בין משתנים וקריאת גרפים</p>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מדריך למורה, יחידה 2: חקר נתונים ועיבוד תמונה</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/ml-deep-learning/index.html">למידת מכונה ולמידה עמוקה</a></nav>
+<p class="dl">⬇ <a href="lesson-02-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="מדריך-למורה-יחידה-2-חקר-נתונים-ועיבוד-תמונה">מדריך למורה, יחידה
+2: חקר נתונים ועיבוד תמונה</h1>
+<p>מה זה למידת מכונה, NumPy, Pandas ו-Matplotlib, ותמונה כמערך של
+מספרים</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 14%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>פרקים בתוכנית</strong></th>
+<th><strong>שעות</strong></th>
+<th><strong>דרישות קדם</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3, 4, 6</td>
+<td>40</td>
+<td>יחידה 1 (פייתון: רשימות, מילונים, פונקציות, מחלקות)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="למה-היחידה-הזאת">למה היחידה הזאת</h1>
+<p>כל פרויקט בחלופה מתחיל בנתונים, ובמחוון שלב ״איסוף, הכנה וניתוח
+הנתונים״ שווה 20 נק׳ בתיק ו-15 בבחינה בעל-פה. ביחידה הזאת התלמידים
+לומדים לטעון טבלה, להבין אותה, לנקות אותה ולצייר אותה, ומגלים שתמונה היא
+בסך הכול מערך של מספרים. NumPy חשוב במיוחד: כל רשת נוירונים היא כפל
+מטריצות, ו-80% מהבאגים בהמשך הם צורות (shapes) לא תואמות.</p>
+<h1 id="מטרות-למידה">מטרות למידה</h1>
+<p>בסוף היחידה התלמיד יודע:</p>
+<p>• להסביר מה זה למידת מכונה, ומה ההבדל בין למידה מונחית ללא מונחית
+ובין סיווג לרגרסיה.</p>
+<p>• ליצור מערכי NumPy, לקרוא את ה-shape שלהם, לבצע פעולות וקטוריות,
+broadcasting וכפל מטריצות.</p>
+<p>• לטעון טבלה ל-Pandas, לבחור עמודות ושורות, לסנן, לקבץ (groupby)
+ולטפל בערכים חסרים.</p>
+<p>• לצייר היסטוגרמה, גרף פיזור וגרף עמודות עם Matplotlib, ולהסיק מהם
+מסקנה במשפט.</p>
+<p>• לייצג תמונה בגווני אפור ובצבע כמערך דו- ותלת-ממדי, ולבצע עליה
+חיתוך, היפוך, בהירות וסף.</p>
+<p>• לכתוב ניתוח נתונים ראשוני (EDA) קצר על dataset אמיתי.</p>
+<h1 id="פריסת-השיעורים">פריסת השיעורים</h1>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 18%" />
+<col style="width: 7%" />
+<col style="width: 46%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>נושא</strong></th>
+<th><strong>ש'</strong></th>
+<th><strong>תוכן</strong></th>
+<th><strong>פעילות ותוצר</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>מה זה למידת מכונה</td>
+<td>4</td>
+<td>תוכנה רגילה מול לומדת, מונחית ולא מונחית, סיווג ורגרסיה, מאפיינים
+ותווית, דוגמאות מהחיים</td>
+<td>מיון 10 בעיות לסוגים</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>NumPy: מערכים ו-shape</td>
+<td>6</td>
+<td>array, shape, dtype, reshape, אינדקסים וחיתוך, פעולות וקטוריות,
+sum/mean לפי axis</td>
+<td>תרגול צורות</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>NumPy: broadcasting וכפל מטריצות</td>
+<td>5</td>
+<td>broadcasting, @ מול *, מוסכמה: שורה = דוגמה, עמודה = מאפיין</td>
+<td>חישוב X @ W + b ביד ובקוד</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Pandas: DataFrame</td>
+<td>6</td>
+<td>read_csv, head, info, describe, בחירת עמודות, loc/iloc, סינון בתנאי,
+value_counts</td>
+<td>חקירת Iris</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Pandas: ניקוי וקיבוץ</td>
+<td>5</td>
+<td>isna, fillna, dropna, groupby, עמודה מחושבת, המרת טקסט לקטגוריה</td>
+<td>ניקוי טבלת תלמידים</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Matplotlib</td>
+<td>4</td>
+<td>plot, hist, scatter, bar, כותרות וצירים, subplots, גרף שמספר
+סיפור</td>
+<td>שלושה גרפים ומסקנה לכל אחד</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>תמונה כמערך</td>
+<td>6</td>
+<td>פיקסלים, גווני אפור (H,W), צבע (H,W,3), uint8 ו-0..255, חיתוך,
+היפוך, בהירות, סף, נרמול ל-0..1</td>
+<td>עיבוד ספרה מ-load_digits ותמונה מצוירת</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>משימת EDA</td>
+<td>4</td>
+<td>שאלה, טעינה, תיאור, ניקוי, 3 גרפים, מסקנות</td>
+<td>דוח EDA קצר במחברת</td>
+</tr>
+</tbody>
+</table>
+<p>סה"כ 40 שעות. המצגת slides-u02.pptx עוברת על הנושאים לפי הסדר הזה,
+ובהערות הדובר של כל שקופית יש מה לומר ושאלות לכיתה.</p>
+<h1 id="רקע-למורה-מה-צריך-להבין-לפני-השיעור">רקע למורה: מה צריך להבין
+לפני השיעור</h1>
+<h2 id="מוסכמת-הצורות-שתלווה-את-כל-הקורס">מוסכמת הצורות שתלווה את כל
+הקורס</h2>
+<p>בכל החומרים: X בצורה (m, n): m דוגמאות (שורות), n מאפיינים (עמודות).
+משקלות שכבה W בצורה (n_in, n_out), ולכן Z = X @ W + b. זו המוסכמה של
+Keras ו-scikit-learn. בחלק מהספרים (למשל הקורס של Andrew Ng) הדוגמאות הן
+עמודות, ואז הכול מתהפך. כשמראים לתלמידים חומר מהרשת, אומרים את זה
+במפורש.</p>
+<p>כלל שימושי: לגרדיאנט יש תמיד את הצורה של מה שגוזרים. dW בצורת W.</p>
+<h2 id="view-מול-copy">view מול copy</h2>
+<p>חיתוך של מערך NumPy מחזיר view: שינוי בו משנה את המקור. זה שונה
+מרשימה בפייתון, שבה חיתוך מעתיק.</p>
+<pre class="csharp"><code>a = np.arange(5)
+v = a[1:3]
+v[0] = 99
+print(a) # [ 0 99 2 3 4]
+c = a[1:3].copy() # a real copy</code></pre>
+<p>בפנדס יש את האזהרה SettingWithCopyWarning מאותה סיבה. הפתרון הוא
+.copy() או df.loc[...] = ....</p>
+<h2 id="axis-בלי-לבלבל">axis בלי לבלבל</h2>
+<p>axis=0 אומר ״לאורך הציר של השורות״, כלומר מכווצים את השורות ומקבלים
+תוצאה לכל עמודה. בפועל: X.mean(axis=0) = ממוצע של כל מאפיין. זה מה שעושה
+נרמול: (X - X.mean(axis=0)) / X.std(axis=0).</p>
+<h2 id="למה-לנרמל-תמונות">למה לנרמל תמונות</h2>
+<p>רשת נוירונים לומדת טוב יותר כשהקלט קטן וממורכז. ערכים של 0..255
+יוצרים צעדי עדכון גדולים מדי. חלוקה ב-255 היא הנרמול הפשוט ביותר. בשכבת
+היישום (יחידה 10) חייבים לעשות בדיוק אותו נרמול, וזו אחת התקלות הנפוצות
+בפרויקטים.</p>
+<h2 id="מקורות-נתונים-לתלמידים">מקורות נתונים לתלמידים</h2>
+<p>• sklearn.datasets: iris, wine, breast_cancer, digits,
+california_housing (מגיעים עם הספרייה).</p>
+<p>• Kaggle: אלפי טבלאות. צריך חשבון כדי להוריד.</p>
+<p>• הלמ״ס ו-data.gov.il: נתונים ישראליים. התוכנית ממליצה על הלמ״ס.</p>
+<p>• UCI Machine Learning Repository.</p>
+<p>לפני שמחלקים dataset לתלמידים, בודקים את הרישיון ואת התוכן (במיוחד
+טבלאות עם מידע על אנשים).</p>
+<h1 id="מערכי-שיעור-לדוגמה">מערכי שיעור לדוגמה</h1>
+<h2 id="שיעור-shape-הוא-הכול-90-דקות">שיעור: shape הוא הכול (90
+דקות)</h2>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 19%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>דק'</strong></th>
+<th><strong>שלב</strong></th>
+<th><strong>מה קורה</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10</td>
+<td>פתיחה</td>
+<td>שאלה על הלוח: יש לי 100 תלמידים ו-8 ציונים לכל אחד. איך הייתם שומרים
+את זה ב-C#? (int[100,8])</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>הוראה</td>
+<td>np.array, shape, חיתוך X[0], X[:,1], ו-sum לפי axis. כל דוגמה: קודם
+מנחשים את ה-shape, אחר כך מריצים.</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>משחק</td>
+<td>״נחשו את ה-shape״: 8 ביטויים על הלוח, התלמידים כותבים תשובה, ומריצים
+יחד.</td>
+</tr>
+<tr class="even">
+<td>35</td>
+<td>תרגול</td>
+<td>דף עבודה שאלות 3-6.</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>סגירה</td>
+<td>כפל מטריצות: (3,2)@(2,3). מה קורה כשהופכים את הסדר?</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שיעור-תמונה-כמערך-90-דקות">שיעור: תמונה כמערך (90 דקות)</h2>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 19%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>דק'</strong></th>
+<th><strong>שלב</strong></th>
+<th><strong>מה קורה</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10</td>
+<td>פתיחה</td>
+<td>מציגים תמונת ספרה 8x8 עם המספרים כתובים על כל פיקסל.</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>הדגמה</td>
+<td>load_digits, imshow, הדפסת המערך, חיתוך חצי עליון, היפוך.</td>
+</tr>
+<tr class="odd">
+<td>40</td>
+<td>מעבדה</td>
+<td>בזוגות: בהירות, סף, היפוך צבעים (16 פחות הערך), ומסגרת שחורה. כל
+פעולה בשורה אחת של NumPy.</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>סגירה</td>
+<td>מראים תמונה צבעונית (H,W,3). שאלה: מה ה-shape של 100 תמונות צבע
+32x32? (100,32,32,3)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="תפיסות-שגויות-נפוצות">תפיסות שגויות נפוצות</h1>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 29%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>תפיסה שגויה</strong></th>
+<th><strong>איך מזהים</strong></th>
+<th><strong>מה אומרים או עושים</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>״axis=0 זה עמודות״</td>
+<td>ממוצע בצורה הלא נכונה</td>
+<td>axis=0 מכווץ שורות, ולכן מקבלים ערך לכל עמודה. בודקים תמיד את
+ה-shape של התוצאה.</td>
+</tr>
+<tr class="even">
+<td>* ו-@ אותו דבר</td>
+<td>תוצאה בצורה מוזרה או שגיאת broadcasting</td>
+<td>* איבר-איבר, @ כפל מטריצות. מדפיסים shape לפני ואחרי.</td>
+</tr>
+<tr class="odd">
+<td>״מחקתי שורות עם חסרים וזהו״</td>
+<td>נשארו מעט נתונים או הוטה</td>
+<td>בודקים כמה נמחק ולאיזו מחלקה. לפעמים fillna עדיף. מתעדים את
+ההחלטה.</td>
+</tr>
+<tr class="even">
+<td>״הגרף מדבר בעד עצמו״</td>
+<td>גרף בלי כותרת וצירים</td>
+<td>כל גרף בתיק מקבל כותרת, שמות צירים ומשפט מסקנה.</td>
+</tr>
+<tr class="odd">
+<td>״תמונה היא קובץ, לא מספרים״</td>
+<td>לא מבינים למה מחלקים ב-255</td>
+<td>מדפיסים את המערך, min ו-max, ומשנים פיקסל אחד ביד.</td>
+</tr>
+<tr class="even">
+<td>df["a", "b"] לבחירת שתי עמודות</td>
+<td>KeyError</td>
+<td>צריך רשימה: df[["a", "b"]].</td>
+</tr>
+</tbody>
+</table>
+<h1 id="טיפים-להוראה">טיפים להוראה</h1>
+<p>• תנו לתלמידים לנחש shape לפני כל הרצה. זה ההרגל החשוב ביותר לכל
+השנה.</p>
+<p>• אל תלמדו את כל Pandas. מה שצריך: read_csv, head/info/describe,
+סינון, value_counts, groupby, isna/fillna/dropna, ועמודה חדשה.</p>
+<p>• השתמשו בנתונים שמעניינים את התלמידים (ספורט, מוזיקה, משחקים).
+מוטיבציה שווה יותר מ-Iris.</p>
+<p>• משימת ה-EDA היא חזרה כללית על פרק הנתונים בתיק הפרויקט. שמרו את
+המחברות, הן יעזרו בי״ב.</p>
+<p>• פרק 6 בתוכנית מזכיר ספריות כמו Pillow או OpenCV. אפשר להראות
+Image.open, אבל העיקר הוא שהתמונה היא מערך.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>שאלה אתית ליחידה</strong></p>
+<p>dataset של תלמידים כולל שעות לימוד, ציונים ומגדר. מי צריך לתת הסכמה
+לפני שמשתמשים בו? אילו עמודות כדאי להסיר כדי שלא יהיה אפשר לזהות
+תלמיד?</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<h1 id="חומרים-ביחידה">חומרים ביחידה</h1>
+<table>
+<colgroup>
+<col style="width: 43%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>קובץ</strong></th>
+<th><strong>מה יש בו</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>slides-u02.pptx</td>
+<td>מצגת עם הערות דובר</td>
+</tr>
+<tr class="even">
+<td>worksheet-u02.docx</td>
+<td>דף עבודה לתלמיד, 12 שאלות מהקל לכבד</td>
+</tr>
+<tr class="odd">
+<td>worksheet-u02-answers.docx</td>
+<td>פתרונות מלאים לדף העבודה</td>
+</tr>
+<tr class="even">
+<td>quiz-u02.docx / quiz-u02-key.docx</td>
+<td>בוחן סיום יחידה ומחוון</td>
+</tr>
+<tr class="odd">
+<td>code/</td>
+<td>קבצי קוד שהורצו ונבדקו: numpy_basics.py, pandas_iris.py,
+images_as_arrays.py, eda_wine.py</td>
+</tr>
+</tbody>
+</table>
+
+</main></body></html>
