@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף תבניות למערכים – גרסה מתוקנת לבגרות</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-foundations/index.html">מדמ&quot;ח יסודות (י–י&quot;א)</a> › <a href="../../cs-foundations/arrays/index.html">מערכים</a></nav>
+<p class="dl">⬇ <a href="doc.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-תבניות-למערכים-גרסה-מתוקנת-לבגרות">דף תבניות למערכים – גרסה
+מתוקנת לבגרות</h1>
+<p>‏1 בדצמ׳ 2026‏ · @adiel</p>
+<h2 id="איך-משתמשים-בדף">איך משתמשים בדף</h2>
+<p>את הדף הזה מכניסים לבגרות. לא צריך לזכור את הפעולות בעל פה: צריך
+להבין כל תבנית, לזהות מתי היא מתאימה, ולהתאים אותה לשאלה.</p>
+<ol type="1">
+<li><p>קוראים את השאלה ומחפשים מילת מפתח: "כמה" (מונה), "האם קיים"
+(חיפוש), "האם כל" (דגל), "הגדול ביותר" (מקסימום), "רצף" (רצפים), "מערך
+חדש" (גודל מדויק).</p></li>
+<li><p>מוצאים בדף את התבנית המתאימה.</p></li>
+<li><p>משנים שם, טיפוס ותנאי לפי השאלה.</p></li>
+<li><p>כותבים את הפעולה המלאה בתשובה. גם פעולת עזר מהדף צריך לכתוב
+בתשובה.</p></li>
+</ol>
+<p>הפעולות כתובות למערך של int, אבל התבנית מתאימה לכל טיפוס (double,
+char, string).</p>
+<h2 id="פעולות-בסיסיות">1. פעולות בסיסיות</h2>
+<h3 id="הדפסת-מערך-מעבר-על-כל-האיברים">הדפסת מערך – מעבר על כל
+האיברים</h3>
+<p>מתי: כל פעם שצריך לעבור על כל המערך.</p>
+<pre class="csharp"><code>1 public static void Print(int[] arr)
+2 {
+3 for (int i = 0; i &lt; arr.Length; i++)
+4 Console.Write(arr[i] + &quot; &quot;);
+5 Console.WriteLine();
+6 }</code></pre>
+<h3 id="הדפסה-בסדר-הפוך-מעבר-מהסוף-להתחלה">הדפסה בסדר הפוך – מעבר מהסוף
+להתחלה</h3>
+<pre class="csharp"><code>1 public static void PrintRev(int[] arr)
+2 {
+3 for (int i = arr.Length - 1; i &gt;= 0; i--)
+4 Console.Write(arr[i] + &quot; &quot;);
+5 Console.WriteLine();
+6 }</code></pre>
+<h3 id="הדפסת-מקומות-זוגיים-או-איזוגיים-קפיצות-של-2">הדפסת מקומות זוגיים
+או אי־זוגיים – קפיצות של 2</h3>
+<p>mod הוא 0 למקומות הזוגיים ו־1 לאי־זוגיים.</p>
+<pre class="csharp"><code>1 public static void PrintEvenOrOdd(int[] arr, int mod)
+2 {
+3 for (int i = mod; i &lt; arr.Length; i = i + 2)
+4 Console.Write(arr[i] + &quot; &quot;);
+5 Console.WriteLine();
+6 }</code></pre>
+<h3 id="סכום-צובר">סכום – צובר</h3>
+<p>מתי: "סכום", "ממוצע", "סך הכול". לממוצע מחלקים ב־(double) כדי לא לקבל
+חלוקת שלמים.</p>
+<pre class="csharp"><code>1 public static int Sum(int[] arr)
+2 {
+3 int sum = 0;
+4 for (int i = 0; i &lt; arr.Length; i++)
+5 sum = sum + arr[i];
+6 return sum;
+7 }</code></pre>
+<h3 id="מספר-המופעים-מונה-בתנאי">מספר המופעים – מונה בתנאי</h3>
+<p>מתי: "כמה איברים...". משנים רק את התנאי בשורה 5.</p>
+<pre class="csharp"><code>1 public static int Count(int[] arr, int num)
+2 {
+3 int count = 0;
+4 for (int i = 0; i &lt; arr.Length; i++)
+5 if (arr[i] == num) // the condition
+6 count++;
+7 return count;
+8 }</code></pre>
+<h2 id="פעולות-שממלאות-ובונות-מערך">2. פעולות שממלאות ובונות מערך</h2>
+<h3 id="קליטת-ערכים-למערך-קיים">קליטת ערכים למערך קיים</h3>
+<pre class="csharp"><code>1 public static void Read(int[] arr)
+2 {
+3 Console.WriteLine($&quot;please enter {arr.Length} values&quot;);
+4 for (int i = 0; i &lt; arr.Length; i++)
+5 arr[i] = int.Parse(Console.ReadLine());
+6 }</code></pre>
+<h3 id="בניית-מערך-לפי-גודל-מהמשתמש">בניית מערך לפי גודל מהמשתמש</h3>
+<pre class="csharp"><code>1 public static int[] Build()
+2 {
+3 Console.WriteLine(&quot;please enter the array size&quot;);
+4 int size = int.Parse(Console.ReadLine());
+5 int[] arr = new int[size];
+6 Console.WriteLine($&quot;please enter {arr.Length} values&quot;);
+7 for (int i = 0; i &lt; arr.Length; i++)
+8 arr[i] = int.Parse(Console.ReadLine());
+9 return arr;
+10 }</code></pre>
+<h3 id="מילוי-כל-המערך-בערך-אחד">מילוי כל המערך בערך אחד</h3>
+<pre class="csharp"><code>1 public static void Fill(int[] arr, int num)
+2 {
+3 for (int i = 0; i &lt; arr.Length; i++)
+4 arr[i] = num;
+5 }</code></pre>
+<h3 id="מילוי-בערכים-אקראיים-בטווח-כולל-max">מילוי בערכים אקראיים בטווח
+(כולל max)</h3>
+<p>שימו לב: rnd.Next(a, b) לא מגריל את b, ולכן כותבים max + 1.</p>
+<pre class="csharp"><code>1 static Random rnd = new Random();
+2
+3 public static void FillRnd(int[] arr, int min, int max)
+4 {
+5 for (int i = 0; i &lt; arr.Length; i++)
+6 arr[i] = rnd.Next(min, max + 1);
+7 }</code></pre>
+<h3 id="מערך-חדש-באורך-מבוקש-מעתיק-את-מה-שנכנס">מערך חדש באורך מבוקש
+(מעתיק את מה שנכנס)</h3>
+<p>אם size גדול מהמערך, התאים הנוספים יהיו 0. אם קטן, נחתך הסוף.</p>
+<pre class="csharp"><code>1 public static int[] Resize(int[] arr, int size)
+2 {
+3 int[] newArr = new int[size];
+4 for (int i = 0; i &lt; Math.Min(size, arr.Length); i++)
+5 newArr[i] = arr[i];
+6 return newArr;
+7 }</code></pre>
+<h2 id="בדיקת-תנאי-במערך">3. בדיקת תנאי במערך</h2>
+<p>שתי שאלות שונות, שתי תבניות:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 24%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>השאלה</th>
+<th>הדגל מתחיל</th>
+<th>הלולאה עוצרת כש</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>"האם קיים איבר ש..."</td>
+<td>false</td>
+<td>נמצא איבר שמתאים</td>
+</tr>
+<tr class="even">
+<td>"האם כל האיברים..."</td>
+<td>true</td>
+<td>נמצא איבר שלא מתאים</td>
+</tr>
+</tbody>
+</table>
+<h3 id="האם-ערך-נמצא-במערך-חיפוש-סדרתי-קיים">האם ערך נמצא במערך – חיפוש
+סדרתי ("קיים")</h3>
+<pre class="csharp"><code>1 public static bool IsExist(int[] arr, int num)
+2 {
+3 bool found = false;
+4 for (int i = 0; i &lt; arr.Length &amp;&amp; !found; i++)
+5 found = (arr[i] == num);
+6 return found;
+7 }</code></pre>
+<p>גרסה שמחפשת רק ב־ count התאים הראשונים. משתמשים בה כשממלאים מערך חדש
+ורוצים לבדוק רק את מה שכבר נכנס (שאר התאים מלאים באפסים):</p>
+<pre class="csharp"><code>1 public static bool IsExist(int[] arr, int num, int count)
+2 {
+3 bool found = false;
+4 for (int i = 0; i &lt; count &amp;&amp; !found; i++)
+5 found = (arr[i] == num);
+6 return found;
+7 }</code></pre>
+<h3 id="המיקום-הראשון-של-ערך-או-1">המיקום הראשון של ערך (או 1−)</h3>
+<pre class="csharp"><code>1 public static int Position(int[] arr, int num)
+2 {
+3 int pos = -1; // not found yet
+4 for (int i = 0; i &lt; arr.Length &amp;&amp; pos &lt; 0; i++)
+5 if (arr[i] == num)
+6 pos = i;
+7 return pos;
+8 }</code></pre>
+<h3 id="האם-כל-האיברים-מקיימים-תנאי-לכל">האם כל האיברים מקיימים תנאי
+("לכל")</h3>
+<p>דוגמה: כל האיברים הם כפולה של 3. משנים רק את התנאי בשורה 5.</p>
+<pre class="csharp"><code>1 public static bool IsAllTrio(int[] arr)
+2 {
+3 bool isAll = true; // assume all are OK
+4 for (int i = 0; i &lt; arr.Length &amp;&amp; isAll; i++)
+5 isAll = (arr[i] % 3 == 0);
+6 return isAll;
+7 }</code></pre>
+<h3 id="האם-המערך-מסודר-בסדר-עולה-השוואה-לאיבר-הבא">האם המערך מסודר בסדר
+עולה – השוואה לאיבר הבא</h3>
+<p>הלולאה עד arr.Length - 1, כי בודקים את arr[i + 1]. סדר עולה ממש (בלי
+שווים): מחליפים &lt;= ב־&lt;.</p>
+<pre class="csharp"><code>1 public static bool IsOle(int[] arr)
+2 {
+3 bool isOle = true; // assume sorted
+4 for (int i = 0; i &lt; arr.Length - 1 &amp;&amp; isOle; i++)
+5 isOle = (arr[i] &lt;= arr[i + 1]);
+6 return isOle;
+7 }</code></pre>
+<h3 id="הערכים-המשותפים-לשני-מערכים-בלי-כפילויות">הערכים המשותפים לשני
+מערכים (בלי כפילויות)</h3>
+<p>משתמשת ב־ IsExist (שתי הגרסאות) וב־ Resize. בבגרות צריך לכתוב גם
+אותן.</p>
+<pre class="csharp"><code>1 public static int[] CommonValues(int[] arr1, int[] arr2)
+2 {
+3 int[] arr = new int[Math.Min(arr1.Length, arr2.Length)];
+4 int count = 0;
+5 for (int i = 0; i &lt; arr1.Length; i++)
+6 {
+7 if (!IsExist(arr, arr1[i], count) &amp;&amp; IsExist(arr2, arr1[i]))
+8 {
+9 arr[count] = arr1[i];
+10 count++;
+11 }
+12 }
+13 return Resize(arr, count);
+14 }</code></pre>
+<h3 id="הערכים-שמופיעים-רק-באחד-משני-המערכים">הערכים שמופיעים רק באחד
+משני המערכים</h3>
+<pre class="csharp"><code>1 public static int[] UnCommonValues(int[] arr1, int[] arr2)
+2 {
+3 int[] arr = new int[arr1.Length + arr2.Length];
+4 int count = 0;
+5 for (int i = 0; i &lt; arr1.Length; i++)
+6 if (!IsExist(arr, arr1[i], count) &amp;&amp; !IsExist(arr2, arr1[i]))
+7 {
+8 arr[count] = arr1[i];
+9 count++;
+10 }
+11 for (int i = 0; i &lt; arr2.Length; i++)
+12 if (!IsExist(arr, arr2[i], count) &amp;&amp; !IsExist(arr1, arr2[i]))
+13 {
+14 arr[count] = arr2[i];
+15 count++;
+16 }
+17 return Resize(arr, count);
+18 }</code></pre>
+<h2 id="מקסימום-ורצפים">4. מקסימום ורצפים</h2>
+<h3 id="הערך-המקסימלי">הערך המקסימלי</h3>
+<p>מאתחלים מהאיבר הראשון, לא מ־0: במערך של מספרים שליליים 0 ייתן תשובה
+שגויה.</p>
+<pre class="csharp"><code>1 public static int Max(int[] arr)
+2 {
+3 int max = arr[0]; // start from the first element
+4 for (int i = 1; i &lt; arr.Length; i++)
+5 if (arr[i] &gt; max)
+6 max = arr[i];
+7 return max;
+8 }</code></pre>
+<h3 id="המיקום-של-הערך-המקסימלי">המיקום של הערך המקסימלי</h3>
+<p>עם &gt; מוחזר המיקום הראשון של המקסימום. עם &gt;= מוחזר המיקום
+האחרון.</p>
+<pre class="csharp"><code>1 public static int IMax(int[] arr)
+2 {
+3 int imax = 0;
+4 for (int i = 1; i &lt; arr.Length; i++)
+5 if (arr[i] &gt; arr[imax])
+6 imax = i;
+7 return imax;
+8 }</code></pre>
+<h3 id="אורך-הרצף-הארוך-ביותר-של-ערכים-שווים">אורך הרצף הארוך ביותר של
+ערכים שווים</h3>
+<p>בסוף הלולאה חובה לבדוק גם את הרצף האחרון (שורה 14).</p>
+<pre class="csharp"><code>1 public static int MaxSequence(int[] arr)
+2 {
+3 int len = 1, max = 0;
+4 for (int i = 0; i &lt; arr.Length - 1; i++)
+5 {
+6 if (arr[i] == arr[i + 1]) // still in the run
+7 len++;
+8 else
+9 {
+10 max = Math.Max(max, len);
+11 len = 1;
+12 }
+13 }
+14 return Math.Max(max, len); // the last run
+15 }</code></pre>
+<h3 id="הרצף-הארוך-ביותר-של-איברים-שמקיימים-תנאי">הרצף הארוך ביותר של
+איברים שמקיימים תנאי</h3>
+<p>דוגמה: רצף של מספרים זוגיים. המונה גדל כל עוד התנאי מתקיים ומתאפס
+כשהרצף נשבר.</p>
+<pre class="csharp"><code>1 public static int LongestRun(int[] arr)
+2 {
+3 int len = 0, max = 0;
+4 for (int i = 0; i &lt; arr.Length; i++)
+5 {
+6 if (arr[i] % 2 == 0) // the condition
+7 {
+8 len++;
+9 max = Math.Max(max, len);
+10 }
+11 else
+12 len = 0;
+13 }
+14 return max;
+15 }</code></pre>
+<h2 id="הזזות">5. הזזות</h2>
+<p>כלל הזהב: מזיזים ימינה – מתחילים מהסוף. מזיזים שמאלה – מתחילים
+מההתחלה. אחרת התאים נדרסים לפני שהועתקו.</p>
+<h3 id="הזזה-מעגלית-שמאלה">הזזה מעגלית שמאלה</h3>
+<pre class="csharp"><code>1 public static void CircleLeft(int[] arr)
+2 {
+3 int tmp = arr[0];
+4 for (int i = 0; i &lt; arr.Length - 1; i++)
+5 arr[i] = arr[i + 1];
+6 arr[arr.Length - 1] = tmp;
+7 }</code></pre>
+<h3 id="הזזה-מעגלית-ימינה">הזזה מעגלית ימינה</h3>
+<pre class="csharp"><code>1 public static void CircleRight(int[] arr)
+2 {
+3 int tmp = arr[arr.Length - 1];
+4 for (int i = arr.Length - 1; i &gt; 0; i--)
+5 arr[i] = arr[i - 1];
+6 arr[0] = tmp;
+7 }</code></pre>
+<h3 id="הכנסה-לתא-0-האיבר-האחרון-נזרק">הכנסה לתא 0 (האיבר האחרון
+נזרק)</h3>
+<p>כמו הזזה ימינה, בלי לשמור את האחרון.</p>
+<pre class="csharp"><code>1 public static void InsertFirst(int[] arr, int x)
+2 {
+3 for (int i = arr.Length - 1; i &gt; 0; i--)
+4 arr[i] = arr[i - 1];
+5 arr[0] = x;
+6 }</code></pre>
+<h3 id="מחיקת-התא-במקום-k-התא-האחרון-מתאפס">מחיקת התא במקום k (התא
+האחרון מתאפס)</h3>
+<pre class="csharp"><code>1 public static void RemoveAt(int[] arr, int k)
+2 {
+3 for (int i = k; i &lt; arr.Length - 1; i++)
+4 arr[i] = arr[i + 1];
+5 arr[arr.Length - 1] = 0;
+6 }</code></pre>
+<h2 id="מערך-מונים-ומערך-חדש-בגודל-מדויק">6. מערך מונים ומערך חדש בגודל
+מדויק</h2>
+<h3 id="מערך-מונים-האינדקס-הוא-הערך">מערך מונים – האינדקס הוא הערך</h3>
+<p>מתי: "כמה פעמים יצא כל מספר", כשהערכים שלמים בטווח קטן (ספרות,
+ציונים, קובייה). גודל המערך הוא הערך הגדול פלוס 1.</p>
+<pre class="csharp"><code>1 public static int[] CountValues(int[] arr, int maxValue)
+2 {
+3 int[] count = new int[maxValue + 1];
+4 for (int i = 0; i &lt; arr.Length; i++)
+5 count[arr[i]]++; // the value is the index
+6 return count;
+7 }</code></pre>
+<p>וריאציה נפוצה – ספירת הספרות של מספר (פירוק ספרות ומערך מונים):</p>
+<pre class="csharp"><code>1 public static int[] DigitCount(int n)
+2 {
+3 int[] count = new int[10];
+4 while (n &gt; 0)
+5 {
+6 count[n % 10]++;
+7 n = n / 10;
+8 }
+9 return count;
+10 }</code></pre>
+<h3 id="מערך-חדש-בגודל-מדויק-שני-מעברים">מערך חדש בגודל מדויק – שני
+מעברים</h3>
+<p>מעבר 1 סופר, יוצרים מערך בגודל הזה, מעבר 2 ממלא. למערך החדש יש אינדקס
+נפרד (k), לא i. הדוגמה: רק המספרים הזוגיים.</p>
+<pre class="csharp"><code>1 public static int[] Evens(int[] arr)
+2 {
+3 int count = 0;
+4 for (int i = 0; i &lt; arr.Length; i++) // pass 1: count
+5 if (arr[i] % 2 == 0)
+6 count++;
+7 int[] res = new int[count];
+8 int k = 0;
+9 for (int i = 0; i &lt; arr.Length; i++) // pass 2: fill
+10 if (arr[i] % 2 == 0)
+11 {
+12 res[k] = arr[i];
+13 k++;
+14 }
+15 return res;
+16 }</code></pre>
+<p>דרך נוספת: ליצור מערך גדול מספיק, למלא עם count, ולסיים ב־return
+Resize(arr, count); (כמו ב־ CommonValues).</p>
+<h2 id="החלפה-random-ולולאה-מקוננת">7. החלפה, Random ולולאה מקוננת</h2>
+<h3 id="החלפת-שני-תאים-שלוש-השמות-עם-tmp">החלפת שני תאים – שלוש השמות עם
+tmp</h3>
+<pre class="csharp"><code>1 public static void Swap(int[] arr, int i1, int i2)
+2 {
+3 int tmp = arr[i1];
+4 arr[i1] = arr[i2];
+5 arr[i2] = tmp;
+6 }</code></pre>
+<h3 id="היפוך-מערך-במקום-רק-עד-האמצע">היפוך מערך במקום – רק עד
+האמצע</h3>
+<p>אם הלולאה רצה על כל המערך, כל זוג מתחלף פעמיים והמערך חוזר למצבו.</p>
+<pre class="csharp"><code>1 public static void Reverse(int[] arr)
+2 {
+3 for (int i = 0; i &lt; arr.Length / 2; i++)
+4 Swap(arr, i, arr.Length - 1 - i);
+5 }</code></pre>
+<h3 id="ערבוב-מערך-עם-random">ערבוב מערך עם Random</h3>
+<pre class="csharp"><code>1 public static void Shuffle(int[] arr)
+2 {
+3 for (int i = 0; i &lt; arr.Length; i++)
+4 Swap(arr, i, rnd.Next(0, arr.Length));
+5 }</code></pre>
+<h3 id="איברים-שאין-להם-כפיל-לולאה-מקוננת-עם-i-j">איברים שאין להם כפיל –
+לולאה מקוננת עם i != j</h3>
+<p>בלי i != j כל איבר "מוצא" את עצמו, ולא מודפס כלום.</p>
+<pre class="csharp"><code>1 public static void PrintUniques(int[] arr)
+2 {
+3 for (int i = 0; i &lt; arr.Length; i++)
+4 {
+5 bool hasTwin = false;
+6 for (int j = 0; j &lt; arr.Length &amp;&amp; !hasTwin; j++)
+7 if (i != j &amp;&amp; arr[i] == arr[j])
+8 hasTwin = true;
+9 if (!hasTwin)
+10 Console.Write(arr[i] + &quot; &quot;);
+11 }
+12 Console.WriteLine();
+13 }</code></pre>
+<h3 id="כל-הזוגות-j-מתחיל-מ-i-1">כל הזוגות – j מתחיל מ־ i + 1</h3>
+<p>כך כל זוג נספר פעם אחת בלבד. הדוגמה: כמה זוגות שסכומם sum.</p>
+<pre class="csharp"><code>1 public static int CountPairs(int[] arr, int sum)
+2 {
+3 int count = 0;
+4 for (int i = 0; i &lt; arr.Length; i++)
+5 for (int j = i + 1; j &lt; arr.Length; j++)
+6 if (arr[i] + arr[j] == sum)
+7 count++;
+8 return count;
+9 }</code></pre>
+<h2 id="העשרה-מחוץ-למיקוד">8. העשרה – מחוץ למיקוד</h2>
+<p>מיונים לא נדרשים בבגרות תשפ"ז. התבניות כאן מיועדות למתקדמים.</p>
+<h3 id="סידור-מערך-לפי-רצפים-ערכים-שווים-זה-ליד-זה">סידור מערך לפי רצפים
+(ערכים שווים זה ליד זה)</h3>
+<pre class="csharp"><code>1 public static void SequenceOrder(int[] arr)
+2 {
+3 for (int i = 0; i &lt; arr.Length - 1; i++)
+4 {
+5 int j = FindValue(arr, arr[i], i + 1);
+6 if (j &gt; 0)
+7 Swap(arr, i + 1, j);
+8 }
+9 }
+10
+11 // position of value starting from &#39;start&#39;, or -1
+12 public static int FindValue(int[] arr, int value, int start)
+13 {
+14 int pos = -1;
+15 for (int i = start; i &lt; arr.Length &amp;&amp; pos &lt; 0; i++)
+16 if (arr[i] == value)
+17 pos = i;
+18 return pos;
+19 }</code></pre>
+<h3 id="כיווץ-zip-זוגות-של-ערך-וכמות-רצופה">כיווץ (Zip): זוגות של ערך
+וכמות רצופה</h3>
+<p>דוגמה: 4,4,7,1,1,1 הופך ל־ 4,2,7,1,1,3.</p>
+<pre class="csharp"><code>1 public static int[] Zip(int[] arr)
+2 {
+3 int[] tmp = new int[arr.Length * 2];
+4 int p = 0, len = 1;
+5 for (int i = 0; i &lt; arr.Length - 1; i++)
+6 {
+7 if (arr[i] == arr[i + 1])
+8 len++;
+9 else
+10 {
+11 tmp[p] = arr[i];
+12 tmp[p + 1] = len;
+13 p = p + 2;
+14 len = 1;
+15 }
+16 }
+17 tmp[p] = arr[arr.Length - 1]; // the last run
+18 tmp[p + 1] = len;
+19 p = p + 2;
+20 return Resize(tmp, p);
+21 }</code></pre>
+<h3 id="פרישה-unzip">פרישה (UnZip)</h3>
+<pre class="csharp"><code>1 public static int[] UnZip(int[] arr)
+2 {
+3 int[] tmp = new int[SumOdd(arr)];
+4 int j = 0;
+5 for (int i = 0; i &lt; arr.Length; i = i + 2)
+6 {
+7 for (int n = 0; n &lt; arr[i + 1]; n++)
+8 tmp[j + n] = arr[i];
+9 j = j + arr[i + 1];
+10 }
+11 return tmp;
+12 }
+13
+14 // sum of the values in the odd places
+15 public static int SumOdd(int[] arr)
+16 {
+17 int sum = 0;
+18 for (int i = 1; i &lt; arr.Length; i = i + 2)
+19 sum = sum + arr[i];
+20 return sum;
+21 }</code></pre>
+<h3 id="מיון-בחירה-מהגדול-לקטן">מיון בחירה (מהגדול לקטן)</h3>
+<p>בכל סיבוב מוצאים את הגדול ממקום i והלאה, ומחליפים אותו עם התא i. סדר
+עולה: מחפשים את הקטן.</p>
+<pre class="csharp"><code>1 public static void SelectionSort(int[] arr)
+2 {
+3 for (int i = 0; i &lt; arr.Length; i++)
+4 Swap(arr, IMax(arr, i), i);
+5 }
+6
+7 // position of the max, starting from &#39;start&#39;
+8 public static int IMax(int[] arr, int start)
+9 {
+10 int imax = start;
+11 for (int i = start + 1; i &lt; arr.Length; i++)
+12 if (arr[i] &gt; arr[imax])
+13 imax = i;
+14 return imax;
+15 }</code></pre>
+<h3 id="מיון-בועות-סדר-עולה">מיון בועות (סדר עולה)</h3>
+<p>בכל מעבר הגדול "נדחף" לסוף, ולכן כל מעבר קצר בתא אחד.</p>
+<pre class="csharp"><code>1 public static void BubbleSort(int[] arr)
+2 {
+3 for (int i = 0; i &lt; arr.Length; i++)
+4 BubbleSort(arr, arr.Length - i);
+5 }
+6
+7 // one pass over the first &#39;end&#39; cells
+8 private static void BubbleSort(int[] arr, int end)
+9 {
+10 for (int i = 0; i &lt; end - 1; i++)
+11 if (arr[i] &gt; arr[i + 1])
+12 Swap(arr, i, i + 1);
+13 }</code></pre>
+<h1 id="מה-תוקן-לעומת-הדף-המקורי">מה תוקן לעומת הדף המקורי</h1>
+<p>כל התיקונים נבדקו בהרצה ב־C# (Mono).</p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 22%" />
+<col style="width: 37%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>מקום</th>
+<th>מה היה</th>
+<th>מה נעשה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>פתיח</td>
+<td>"תצטרכו לכתוב אותם"</td>
+<td>נוסח מחדש כהסבר על שימוש בחומר פתוח</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Print, PrintRev</td>
+<td>פסיק מיותר בסוף השורה</td>
+<td>המפריד שונה לרווח (קוסמטי)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>FillRnd</td>
+<td>rnd.Next(min, max) לא מגריל את max</td>
+<td>rnd.Next(min, max + 1)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Resize</td>
+<td>קריסה כש־ size גדול מהמערך</td>
+<td>הלולאה עד Math.Min(size, arr.Length)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>CircleLeft, CircleRight</td>
+<td>קריסה על מערך ריק</td>
+<td>הושאר (לא רלוונטי לבגרות)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>כותרת IsOle</td>
+<td>"מערך מסודרת"</td>
+<td>"מערך מסודר"</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>IsOle</td>
+<td>isOle = (arr[i] &gt; arr[i + 1]) הפוך: על 1,2,3 מחזיר False</td>
+<td>isOle = (arr[i] &lt;= arr[i + 1])</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>IsAllTrio</td>
+<td>בשורה בהערה: if (arr[i]) % 3 != 0</td>
+<td>הושארה רק השורה הפעילה התקינה</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>כותרת CommonValues</td>
+<td>כותרת משנה שהועתקה מ־ IsOle</td>
+<td>נמחקה</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>CommonValues</td>
+<td>IsExist(ary, …) בודק גם תאים ריקים (0), ולכן 0 לא נכנס לתוצאה</td>
+<td>נוספה גרסת IsExist עם count</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>UnCommonValues</td>
+<td>אותו באג עם 0</td>
+<td>אותו תיקון</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>MaxSequence</td>
+<td>מחזירה 1 על מערך ריק</td>
+<td>הושאר (מקרה קצה)</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>SequenceOrder, SequenceOrder2</td>
+<td>תקינות (נבדק על 20,000 מערכים)</td>
+<td>הועברו להעשרה; נשארה גרסה 1</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Zip</td>
+<td>ary[i] אחרי הלולאה – לא מתקמפל</td>
+<td>arr[arr.Length - 1]</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>SelectionSort</td>
+<td>לולאה חיצונית מיותרת (פעולת העזר כבר ממיינת); ממיין בסדר יורד בלי
+לציין</td>
+<td>לולאה אחת עם Swap ו־ IMax, נכתב "מהגדול לקטן"</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>BubleSort</td>
+<td>לא ממיינת: 3,1,2,0 יוצא 1,2,3,0</td>
+<td>בקריאה arr.Length - i; השם תוקן ל־ BubbleSort</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>כללי</td>
+<td>הערות בעברית בתוך הקוד מתהפכות ב־ PDF</td>
+<td>הערות בקוד באנגלית, הסבר בעברית מעל כל קטע</td>
+</tr>
+</tbody>
+</table>
+<h2 id="מה-נוסף-חסר-בדף-ונפוץ-בבגרות">מה נוסף (חסר בדף ונפוץ
+בבגרות)</h2>
+<ul>
+<li><p>טבלת "קיים" מול "לכל" בראש פרק 3.</p></li>
+<li><p>IsExist עם count, LongestRun (רצף של תנאי).</p></li>
+<li><p>InsertFirst ו־ RemoveAt (שאלה בסגנון בגרות 2024).</p></li>
+<li><p>CountValues ו־ DigitCount (מערך מונים).</p></li>
+<li><p>Evens (מערך חדש בגודל מדויק, שני מעברים).</p></li>
+<li><p>Swap כתבנית ראשית, Reverse, Shuffle, PrintUniques (i != j),
+CountPairs.</p></li>
+<li><p>פרק העשרה נפרד למיונים ול־ Zip, עם ציון שהם מחוץ למיקוד.</p></li>
+</ul>
+
+</main></body></html>

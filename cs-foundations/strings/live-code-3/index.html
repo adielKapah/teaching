@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי למחרוזות</title>
+<meta name="claude:search" content="Runnable C# live-coding project for the strings unit: five lessons and a review lesson, 29 short demos with a menu, a project download and a copy button, plus Hebrew steps for Visual Studio. קוד חי, מחרוזות, יחידה 8.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#5b2a91,#3a1c60);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי למחרוזות</h1><p>יחידה 8, מחרוזות. כל ההדגמות של חמשת השיעורים ושל שיעור החזרה, בפרויקט אחד.</p><nav><a href="#run">איך מריצים</a><a href="#code">הקוד</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">שלוש הדגמות קורסות בכוונה: 1.3, 4.5 ו־R.4. אחרי כל אחת לוחצים שוב <bdi>Ctrl+F5</bdi> וממשיכים. בהדגמה 2.3 מוחקים את שני הלוכסנים כדי לראות את השגיאה, ומחזירים אותם.</p></section>
+<section id="code"><h2>כל ההדגמות: <bdi>StringsLive</bdi></h2><p>מקלידים מספר שיעור, נקודה ומספר הדגמה, למשל 1.1 או 4.2. לשיעור החזרה מקלידים R.1 עד R.4.</p>
+<div class="row"><button class="dl" id="d0" data-n="StringsLive" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Live code: strings, lessons 1-5 and a review lesson (R).
+// Type a demo number, for example 1.1 or R.1. Type 0 to exit.
+class Program
+{
+    // ---------- Lesson 1: length, chars, loop ----------
+    static void L1_1()   // length and places
+    {
+        string s = &quot;hello&quot;;
+        Console.WriteLine(s.Length);
+        Console.WriteLine(s[0]);
+        Console.WriteLine(s[s.Length - 1]);
+    }
+    static void L1_2()   // loop over the string
+    {
+        string s = &quot;hello&quot;;
+        for (int i = 0; i &lt; s.Length; i++)
+        {
+            Console.Write(s[i] + &quot;-&quot;);
+        }
+        Console.WriteLine();
+    }
+    static void L1_3()   // BUG on purpose: &lt;= goes out of the string
+    {
+        string s = &quot;hello&quot;;
+        for (int i = 0; i &lt;= s.Length; i++)
+        {
+            Console.Write(s[i] + &quot;-&quot;);
+        }
+        Console.WriteLine();
+    }
+    static void L1_4()   // counter
+    {
+        string s = &quot;hello&quot;;
+        int count = 0;
+        for (int i = 0; i &lt; s.Length; i++)
+        {
+            if (s[i] == &#x27;l&#x27;)
+                count++;
+        }
+        Console.WriteLine(count);
+    }
+    static void L1_5()   // + with numbers
+    {
+        Console.WriteLine(&quot;x&quot; + 1 + 2);
+        Console.WriteLine(1 + 2 + &quot;x&quot;);
+    }
+
+    // ---------- Lesson 2: comparing ----------
+    static void L2_1()   // equal or not
+    {
+        string a = &quot;cat&quot;;
+        Console.WriteLine(a == &quot;cat&quot;);
+        Console.WriteLine(a.Equals(&quot;Cat&quot;));
+    }
+    static void L2_2()   // CompareTo: look only at the sign
+    {
+        Console.WriteLine(&quot;apple&quot;.CompareTo(&quot;banana&quot;) &lt; 0);
+        Console.WriteLine(&quot;dog&quot;.CompareTo(&quot;cat&quot;) &gt; 0);
+        Console.WriteLine(&quot;dog&quot;.CompareTo(&quot;dog&quot;) == 0);
+    }
+    static void L2_3()   // BUG on purpose: remove the // and see the error
+    {
+        string a = &quot;kiwi&quot;, b = &quot;mango&quot;;
+        // if (a &lt; b) Console.WriteLine(a);
+        if (a.CompareTo(b) &lt; 0) Console.WriteLine(a);
+    }
+    static void L2_4()   // which word comes first? Input: mango, kiwi
+    {
+        string a = Console.ReadLine();
+        string b = Console.ReadLine();
+        if (a.CompareTo(b) &lt; 0)
+            Console.WriteLine(a);
+        else
+            Console.WriteLine(b);
+    }
+    static void L2_5()   // strings of digits are not numbers
+    {
+        Console.WriteLine(&quot;10&quot;.CompareTo(&quot;9&quot;) &lt; 0);
+    }
+
+    // ---------- Lesson 3: searching ----------
+    static void L3_1()   // first, last, not found
+    {
+        string s = &quot;banana&quot;;
+        Console.WriteLine(s.IndexOf(&#x27;a&#x27;));
+        Console.WriteLine(s.LastIndexOf(&#x27;a&#x27;));
+        Console.WriteLine(s.IndexOf(&#x27;z&#x27;));
+    }
+    static void L3_2()   // searching a string
+    {
+        string s = &quot;banana&quot;;
+        Console.WriteLine(s.IndexOf(&quot;na&quot;));
+    }
+    static void L3_3()   // is it there? Input: dan@mail.com, then run again with hello
+    {
+        string s = Console.ReadLine();
+        if (s.IndexOf(&#x27;@&#x27;) != -1)
+            Console.WriteLine(&quot;Found&quot;);
+        else
+            Console.WriteLine(&quot;Not found&quot;);
+    }
+    static void L3_4()   // BUG on purpose: place 0 is missed
+    {
+        string s = &quot;banana&quot;;
+        if (s.IndexOf(&#x27;b&#x27;) &gt; 0)
+            Console.WriteLine(&quot;Found&quot;);
+        else
+            Console.WriteLine(&quot;Not found&quot;);
+    }
+    static void L3_5()   // BUG on purpose: &quot;exactly once&quot; is wrong for z
+    {
+        string s = &quot;hello&quot;;
+        Console.WriteLine(s.IndexOf(&#x27;h&#x27;) == s.LastIndexOf(&#x27;h&#x27;));
+        Console.WriteLine(s.IndexOf(&#x27;l&#x27;) == s.LastIndexOf(&#x27;l&#x27;));
+        Console.WriteLine(s.IndexOf(&#x27;z&#x27;) == s.LastIndexOf(&#x27;z&#x27;));
+    }
+
+    // ---------- Lesson 4: cutting ----------
+    static void L4_1()   // from a place to the end, and from the start
+    {
+        string s = &quot;computer&quot;;
+        Console.WriteLine(s.Substring(3));
+        Console.WriteLine(s.Substring(0, 4));
+    }
+    static void L4_2()   // the second number is how many
+    {
+        string s = &quot;computer&quot;;
+        Console.WriteLine(s.Substring(2, 3));
+    }
+    static void L4_3()   // the string itself does not change
+    {
+        string s = &quot;computer&quot;;
+        s.ToUpper();
+        Console.WriteLine(s);
+        s = s.ToUpper();
+        Console.WriteLine(s);
+    }
+    static void L4_4()   // IndexOf and Substring together
+    {
+        string name = &quot;dan cohen&quot;;
+        int k = name.IndexOf(&#x27; &#x27;);
+        Console.WriteLine(name.Substring(0, k));
+        Console.WriteLine(name.Substring(k + 1));
+    }
+    static void L4_5()   // BUG on purpose: asking for too many chars
+    {
+        string s = &quot;computer&quot;;
+        Console.WriteLine(s.Substring(5, 4));
+    }
+
+    // ---------- Lesson 5: Replace, Insert, Remove ----------
+    static void L5_1()   // Replace
+    {
+        string s = &quot;banana&quot;;
+        Console.WriteLine(s.Replace(&#x27;a&#x27;, &#x27;o&#x27;));
+        Console.WriteLine(s);
+    }
+    static void L5_2()   // Insert
+    {
+        string s = &quot;0501234567&quot;;
+        Console.WriteLine(s.Insert(3, &quot;-&quot;));
+    }
+    static void L5_3()   // Remove
+    {
+        string s = &quot;050-1234567&quot;;
+        Console.WriteLine(s.Remove(3, 1));
+        Console.WriteLine(s.Remove(3));
+    }
+    static void L5_4()   // how many spaces, without a loop
+    {
+        string s = &quot;I love c sharp&quot;;
+        string t = s.Replace(&quot; &quot;, &quot;&quot;);
+        Console.WriteLine(t);
+        Console.WriteLine(s.Length - t.Length);
+    }
+    static void L5_5()   // BUG on purpose: the result is lost
+    {
+        string s = &quot;banana&quot;;
+        s.Replace(&#x27;a&#x27;, &#x27;*&#x27;);
+        Console.WriteLine(s);
+    }
+
+    // ---------- Review lesson ----------
+    static void R_1()   // places and cutting
+    {
+        string s = &quot;basketball&quot;;
+        Console.WriteLine(s.Length);
+        Console.WriteLine(s.IndexOf(&#x27;b&#x27;) + &quot; &quot; + s.LastIndexOf(&#x27;b&#x27;));
+        Console.WriteLine(s.Substring(0, 6));
+        Console.WriteLine(s.Substring(6, 4));
+    }
+    static void R_2()   // a chain, and the original
+    {
+        string s = &quot;basketball&quot;;
+        Console.WriteLine(s.Replace(&quot;ball&quot;, &quot;&quot;).ToUpper());
+        Console.WriteLine(s);
+    }
+    static bool IsPalindrome(string s)
+    {
+        for (int i = 0; i &lt; s.Length / 2; i++)
+        {
+            if (s[i] != s[s.Length - 1 - i])
+                return false;
+        }
+        return true;
+    }
+    static void R_3()   // palindrome
+    {
+        Console.WriteLine(IsPalindrome(&quot;level&quot;));
+        Console.WriteLine(IsPalindrome(&quot;hello&quot;));
+    }
+    static void R_4()   // BUG on purpose: the -1 is missing
+    {
+        string s = &quot;level&quot;;
+        int i = 0;
+        Console.WriteLine(s[i] == s[s.Length - i]);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1.1-1.5   2.1-2.5   3.1-3.5   4.1-4.5   5.1-5.5   R.1-R.4   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1.1&quot;: L1_1(); break;
+                case &quot;1.2&quot;: L1_2(); break;
+                case &quot;1.3&quot;: L1_3(); break;
+                case &quot;1.4&quot;: L1_4(); break;
+                case &quot;1.5&quot;: L1_5(); break;
+                case &quot;2.1&quot;: L2_1(); break;
+                case &quot;2.2&quot;: L2_2(); break;
+                case &quot;2.3&quot;: L2_3(); break;
+                case &quot;2.4&quot;: L2_4(); break;
+                case &quot;2.5&quot;: L2_5(); break;
+                case &quot;3.1&quot;: L3_1(); break;
+                case &quot;3.2&quot;: L3_2(); break;
+                case &quot;3.3&quot;: L3_3(); break;
+                case &quot;3.4&quot;: L3_4(); break;
+                case &quot;3.5&quot;: L3_5(); break;
+                case &quot;4.1&quot;: L4_1(); break;
+                case &quot;4.2&quot;: L4_2(); break;
+                case &quot;4.3&quot;: L4_3(); break;
+                case &quot;4.4&quot;: L4_4(); break;
+                case &quot;4.5&quot;: L4_5(); break;
+                case &quot;5.1&quot;: L5_1(); break;
+                case &quot;5.2&quot;: L5_2(); break;
+                case &quot;5.3&quot;: L5_3(); break;
+                case &quot;5.4&quot;: L5_4(); break;
+                case &quot;5.5&quot;: L5_5(); break;
+                case &quot;R.1&quot;: case &quot;r.1&quot;: R_1(); break;
+                case &quot;R.2&quot;: case &quot;r.2&quot;: R_2(); break;
+                case &quot;R.3&quot;: case &quot;r.3&quot;: R_3(); break;
+                case &quot;R.4&quot;: case &quot;r.4&quot;: R_4(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.WriteLine();
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

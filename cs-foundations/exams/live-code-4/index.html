@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי לסדנת המעקב</title>
+<meta name="claude:search" content="Runnable C# live-coding projects for a bagrut review workshop on code tracing, reverse engineering, special numbers and checking a claim on a range: four lesson projects with a download and a copy button, plus Hebrew steps for Visual Studio. קוד חי, טבלת מעקב, הנדסה הפוכה, מספר מיוחד, בדיקת טענה.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#5b2a91,#3a1c60);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי לסדנת המעקב</h1><p>שבוע 14 בחזרה לבגרות: מעקב, הנדסה הפוכה, מספר מיוחד ובדיקת טענה. הקוד שמקלידים מול הכיתה, מוכן להרצה.</p><nav><a href="#run">איך מריצים</a><a href="#lesson1">שיעור 1</a><a href="#lesson2">שיעור 2</a><a href="#lesson3">שיעור 3</a><a href="#lesson4">שיעור 4</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">בכל שיעור יש הדגמה אחת עם באג מתוכנן: בשיעור 1 חלוקת שלמים, בשיעור 3 ובשיעור 4 החזרה מוקדמת מדי. אחרי הדגמה שקורסת או מחזירה תשובה שגויה, ממשיכים להדגמה הבאה.</p></section>
+<section id="lesson1"><h2>שיעור 1: טבלת מעקב</h2><p>ספרות בלולאה, הקוד שמדפיס את טבלת המעקב של עצמו, שורש בתוך לולאה, דגל על מערך, וחלוקת שלמים. מקלידים מספר מ־1 עד 5.</p>
+<div class="row"><button class="dl" id="d0" data-n="TraceLesson1" data-z="UEsDBBQAAAAIAENDmV1lKQX2YAMAAAALAAAXAAAAVHJhY2VMZXNzb24xL1Byb2dyYW0uY3PNVt+P4jYQfuev+C5ST0lhWcIPtYVy0v3sy15Vdbfqw7EP3sSAdcHmbGe51Yr/vWMnWcgCYSv1oQFCPP5mPDPfeJzcCLnA9YOxfDVptS4vcSXuORKV8jGsZomb3ij91SzVuoOMG6Mk4i5uHtYcDClfKch8dcc1wvhiFHWgNHqwCvy7sN1WkjFj8IdWC81WrccW6DKWWZHgXokUH8hAHEYkpbVTsRAWJl+NMRdZBrvk3gm6s7uMd5xAQufSmymMuUtIC4kphj/1fpnUpGSL5L26MFE53WvizVJkHKHEG/SiJ+luhUo1JTWJHxDv6fqQ/Dru3kZan/Krtdt1ofR2Lmt2tk9P75U0KuPdv7Ww/EpIHhaWA/q0C4NRobdtHc1ov8qoy6Bhq4JRrDXFYCDopzZyP7X/eUIPQwjkzKYzSwZm1isEURNcunhn9mJmXcxl/MVgPwH/F/Iag3BOp7vHxmCaqiDwIUIYfGKZKfYDMqXW4DI1zfn8lxU0qCroM7PL7vU3bSmFRqRu07sVae2Nwp1mMllyc6J84v6z4rF8bU5uvLiJO01qIT1ET/6EMqqnX8wRavzooMRPVJuraNN1FU5ZPIqTuHiO9c4/L4UjHOmpS7H2yYb0A1kMvAUv8E8vJH0fe4KsYUWWWQvNsjFxNM/YAtSqGX21Zg+HDH25JdgUjxh08LP/9jsYYbvz6k6pDHOqFbdx5q7i6nSulSPzIt5J59T8HUsQjv0J/f0K1r3icmGXeP0ar7w1krfbJ8kmFtkXcetIpH/iIb6tc/l4wFjlo9U5nxzMFm6K+sT2RbkvDFfbhgw18zCqeHj3128u+etckw6dpJQSvqAjMhX3wgh17PwqmlA/Pt5ZhztxqnJq2GD3i7JpXRaops1P4OjAwlx85+lbbyYsRNELzVWap7PxmQkZRs/CPLJZYnyoznwC9HHjjyR/TtF4AN94fIcDhvhUFbWraJKM8C5fjIveXmaWpD18pFePk90wDBxVY+wDjNXuRSdZKkHLT58U/uQs9Y4enjYl9tUUQS84VcxmI2yyrMDnyjhhhiOIg3H1VjShBsvZ18OSLpD9Etk/ixyUyMFZ5LBEDs8iRyVy1IBM+ZzlmR0fo/53RaxTctwrZHDcxLY2Osui9+0lFG7Lst22/gFQSwMEFAAAAAgAQ0OZXUDTPPmUAAAA6QAAACAAAABUcmFjZUxlc3NvbjEvVHJhY2VMZXNzb24xLmNzcHJval3PwQ6CMAyA4fuegvgAzKOH2Rt4Ao3yAhOqAaZdShfk7R2SGMKp6Zf/0JoLU4e1JLemP+6KtmYa6CFpmVVppB0olSQmRh5ZphNT8BAl2jmID1JNHiH7oNGrfQkqy0+UnO0LR+Ie3iiHdG/01pf6Ss7lxKPlBgrbERu9piUqg3P27hCadpin0X+Zz9SbO9VP5vdAfQFQSwECFAMUAAAACABDQ5ldZSkF9mADAAAACwAAFwAAAAAAAAAAAAAAgAEAAAAAVHJhY2VMZXNzb24xL1Byb2dyYW0uY3NQSwECFAMUAAAACABDQ5ldQNM8+ZQAAADpAAAAIAAAAAAAAAAAAAAAgAGVAwAAVHJhY2VMZXNzb24xL1RyYWNlTGVzc29uMS5jc3Byb2pQSwUGAAAAAAIAAgCTAAAAZwQAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Live code: tracing workshop, lesson 1. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // digit sum: fill the trace table, then run
+    {
+        int n = 4709;
+        int sum = 0;
+        int count = 0;
+        while (n &gt; 0)
+        {
+            int d = n % 10;
+            sum = sum + d;
+            count++;
+            n = n / 10;
+        }
+        Console.WriteLine(sum + " " + count);
+    }
+
+    static void Demo2()   // the same code prints its own trace table
+    {
+        int n = 4709;
+        int sum = 0;
+        int count = 0;
+        Console.WriteLine("n\td\tsum\tcount");
+        Console.WriteLine(n + "\t-\t" + sum + "\t" + count);
+        while (n &gt; 0)
+        {
+            int d = n % 10;
+            sum = sum + d;
+            count++;
+            n = n / 10;
+            Console.WriteLine(n + "\t" + d + "\t" + sum + "\t" + count);
+        }
+        Console.WriteLine("n &gt; 0 is False, the loop ends");
+        Console.WriteLine(sum + " " + count);
+    }
+
+    static void Demo3()   // Math.Sqrt inside a loop, two branches
+    {
+        int n = 12;
+        int steps = 0;
+        while (n &gt; 1)
+        {
+            int r = (int)Math.Sqrt(n);
+            if (r * r == n)
+                n = r;
+            else
+                n = n - r;
+            steps++;
+            Console.WriteLine("r=" + r + "  n=" + n + "  steps=" + steps);
+        }
+        Console.WriteLine(steps);
+    }
+
+    static void Demo4()   // spiral: a flag on an array
+    {
+        int[] a = { 3, 8, 8, 2, 5 };
+        bool found = false;
+        int pos = -1;
+        for (int i = 1; i &lt; a.Length &amp;&amp; !found; i++)
+        {
+            if (a[i] == a[i - 1])
+            {
+                found = true;
+                pos = i;
+            }
+        }
+        Console.WriteLine(found + " " + pos);
+    }
+
+    static void Demo5()   // BUG on purpose: integer division
+    {
+        int sum = 21;
+        int count = 4;
+        double avg = sum / count;
+        Console.WriteLine(avg);
+        double fixedAvg = (double)sum / count;
+        Console.WriteLine(fixedAvg);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine("1 Digit sum   2 Trace print   3 Sqrt loop   4 Flag on array   5 Bug: int division   0 Exit");
+        Console.Write("Demo: ");
+        string choice = Console.ReadLine();
+        while (choice != "0")
+        {
+            switch (choice)
+            {
+                case "1": Demo1(); break;
+                case "2": Demo2(); break;
+                case "3": Demo3(); break;
+                case "4": Demo4(); break;
+                case "5": Demo5(); break;
+                default: Console.WriteLine("No such demo"); break;
+            }
+            Console.Write("Demo: ");
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="lesson2"><h2>שיעור 2: הנדסה הפוכה</h2><p>מנחשים קלט ובודקים, המחשב מחפש את כל הקלטים, ודוגמאות על מערך ועל מחרוזת. מקלידים מספר מ־1 עד 5.</p>
+<div class="row"><button class="dl" id="d1" data-n="TraceLesson2" data-z="UEsDBBQAAAAIAENDmV0RQk4aVQMAAAoLAAAXAAAAVHJhY2VMZXNzb24yL1Byb2dyYW0uY3O9Vktv2zAMvudXcAYGOMijdhJjaNIMGLZhl24o1gE9BDmojmILdexAkpsVRf77SMlOYzuvXiYgsUSRlPh9NOlciTSC+xel+WrSal1dwa145hBmCz4GLVlI25tMPqk4W3ch4UplKQygB5I/c6k48DQSKecSFfvw52XNgcGCrzJI89Ujl+D6vaDdhUyCBzoD/lfofitMmFJwJ7NIslXrtQU48Owwy1OtYJ2wkCvYxFwabyISGoSCRxFF6FHHLMU/XmzgfQQaJXypjR+lmRYhiFTDQ8y0S5O0bbbsQTRIGMIUvMlOtIlFwsFN4TNct3fSNxNjtiSFj+B7qJXCFU1o1a5o0Qg7nUlFmOJp1uJNvt3NJNe5TCG0e9vWfiTPmVjAN4TUd9sWpyhHHmAppNJdQgINYx4+1WL8mqUqS3j/QQrNXYcu4LQnFQhIhs/+HUMq3dLgN2eLWyTVbe+pV7yZXcfA60AH3XTQNfnHiZGmpemRUAZlKMRjmK3WuUZmFWcSI1FjYEmCXvM1pcw1DtgIHZeuYTqF4SFCKX2qpC4x79wyUn+Cj5upcYjTTucUzftnVel9bZJNB9cJLx3ZW+GxQTNLmjQZKCs8WRSbsyYhp9kq0SGOzPw0Q8OSIbUWkiVdYFKyF6QmogKBb6BZG4CtZw+Fi731qMnQbI6vM74GfGNWwfwAUcIQiI8bYP1brC46xtVxrmpZzmYUnyAU57WEp8FmYn55zm8vTi9h0+viW1NimLt8pithOfXnB2pIPa1Okf9efkd1fpWmGr4jGIJewjW9lVj+La/BjmH/dKlRNeStayBxE+/Ju0AuUkNdCrIyhE9BzUoTAht/4n8DHpSA80WENY8pqnOjnm1itlkq6m26bAbeKZD3KrDveV6l+BrBBaV7NBz4FUMjuMDwE46KoREcD/8nE6lbb8EHnPvww3Q2SjPT0VBtAPemK5iWADCEL6buWPABRnBvk6sUBOjYliPA33f83HCOReQ6xMv4UKqGcSZCfiZfiy+GQvcD4uE5x3JRYQPDIArlsw0FswMc3xmXfX8Cj5Kzp2aHsZqDQnNwVnNYaA7Pao4KzdFZzaDQDE5oLviS5YkeH6L9VwYqR3Dos9E57GJbWZ1l0dztEgq3RcpuW/8AUEsDBBQAAAAIAENDmV1A0zz5lAAAAOkAAAAgAAAAVHJhY2VMZXNzb24yL1RyYWNlTGVzc29uMi5jc3Byb2pdz8EOgjAMgOH7noL4AMyjh9kbeAKN8gITqgGmXUoX5O0dkhjCqemX/9CaC1OHtSS3pj/uirZmGughaZlVaaQdKJUkJkYeWaYTU/AQJdo5iA9STR4h+6DRq30JKstPlJztC0fiHt4oh3Rv9NaX+krO5cSj5QYK2xEbvaYlKoNz9u4QmnaYp9F/mc/UmzvVT+b3QH0BUEsBAhQDFAAAAAgAQ0OZXRFCThpVAwAACgsAABcAAAAAAAAAAAAAAIABAAAAAFRyYWNlTGVzc29uMi9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAQ0OZXUDTPPmUAAAA6QAAACAAAAAAAAAAAAAAAIABigMAAFRyYWNlTGVzc29uMi9UcmFjZUxlc3NvbjIuY3Nwcm9qUEsFBgAAAAACAAIAkwAAAFwEAAAAAA==" hidden>הורדת הפרויקט</button><button class="cp alt" id="b1" data-for="c1">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c1">using System;
+
+// Live code: tracing workshop, lesson 2 - reverse engineering. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    // counts places where a digit is bigger than the digit on its left
+    static int What(int n)
+    {
+        int c = 0;
+        while (n &gt; 9)
+        {
+            if (n % 10 &gt; n / 10 % 10)
+                c++;
+            n = n / 10;
+        }
+        return c;
+    }
+
+    static void Demo1()   // guess first, then check
+    {
+        Console.Write("n = ");
+        int n = int.Parse(Console.ReadLine());
+        Console.WriteLine("What(" + n + ") = " + What(n));
+    }
+
+    static void Demo2()   // the computer searches: all n up to 9999 with What(n) == 3
+    {
+        int count = 0;
+        for (int n = 1; n &lt;= 9999; n++)
+        {
+            if (What(n) == 3)
+            {
+                count++;
+                if (count &lt;= 5)
+                    Console.Write(n + " ");
+            }
+        }
+        Console.WriteLine();
+        Console.WriteLine("count = " + count);
+    }
+
+    static void Demo3()   // spiral, arrays: give an array for count 0 and for count 4
+    {
+        int[] a = new int[5];
+        for (int i = 0; i &lt; a.Length; i++)
+        {
+            Console.Write("a[" + i + "] = ");
+            a[i] = int.Parse(Console.ReadLine());
+        }
+        int count = 0;
+        for (int i = 1; i &lt; a.Length; i++)
+        {
+            if (a[i] &gt; a[i - 1])
+                count++;
+        }
+        Console.WriteLine("count = " + count);
+    }
+
+    static void Demo4()   // spiral, strings: give a 5-letter word for 5 and for 1
+    {
+        Console.Write("s = ");
+        string s = Console.ReadLine();
+        int count = 0;
+        for (int i = 0; i &lt; s.Length; i++)
+        {
+            if (s[i] == s[s.Length - 1 - i])
+                count++;
+        }
+        Console.WriteLine("count = " + count);
+    }
+
+    static void Demo5()   // edge cases: 4-digit numbers that return 0
+    {
+        Console.WriteLine("What(1000) = " + What(1000));
+        Console.WriteLine("What(4321) = " + What(4321));
+        Console.WriteLine("What(7777) = " + What(7777));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine("1 Guess and check   2 Search all   3 Array count   4 String count   5 Count 0   0 Exit");
+        Console.Write("Demo: ");
+        string choice = Console.ReadLine();
+        while (choice != "0")
+        {
+            switch (choice)
+            {
+                case "1": Demo1(); break;
+                case "2": Demo2(); break;
+                case "3": Demo3(); break;
+                case "4": Demo4(); break;
+                case "5": Demo5(); break;
+                default: Console.WriteLine("No such demo"); break;
+            }
+            Console.Write("Demo: ");
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="lesson3"><h2>שיעור 3: מספר מיוחד</h2><p>מספר מתחלף, הדפסה בטווח, באג של החזרה מוקדמת, ומספר חזק שמשתמש בעצרת. מקלידים מספר מ־1 עד 5.</p>
+<div class="row"><button class="dl" id="d2" data-n="TraceLesson3" data-z="UEsDBBQAAAAIAENDmV1fl8HZVAMAAHMLAAAXAAAAVHJhY2VMZXNzb24zL1Byb2dyYW0uY3PdVkuP2jAQvvMrppEqkcLuEiBtBaXSbl+qtK2qbquevYkD1gY7tR3oCvHfO3YcICGBPfVQH0gYf/PwfDPj5IrxOdw9Kk2X007n6gpu2YpCJGI6AS1JZLbXQj6ohcj6kFKlBIcRXIDKaMRICjxf3lOpLuHHY0aBQEyXwgmhG1yEfh+EhAFoAfQP05edKCVKwTcp5pIsO5sO4EK/JNVUcqLR4QREHAPhMdAV5RCzOdMKNHmgoHPJFcbB8H30OnhptZVGtQjuhUjhs7reG+oyroH7FlQ4MssIM0lXMAMOz2E43e1wK7qCYLCXrRcspdDl8BYG/k66t1ZajHLpDAaDqlWLSKBrETPr2q9smiWpORokJFW0qupCRe2qvCnYbadmT8vcmdt2ykzf/PwESGKWy0wopLmAKotFmpAnItPH05m9yf+P5FKUtMH3uXtaal2yTLwfSaRtfuKm/CR4lmBvOcH+sGCG8uEUH29mEOOz16sexegl8ALYtB5LUudYaSlMI+kFBZUvQST2NcG4hMS2VaXENRf9nRuhkRS963osGIcNhXBnrbcXgPE4gwOejRAnTGZIPGLfbpwogMKa+e0VibUKphT8KpnOg32c6QtrcxdMlcCVYDHOJ4y5PkpSse7bsyzYfFE/+I5GU+iInOILEmmg+HrI5eaoeqtTi/vHJfxOcCVSevlLMk2xYXrggec3nbCCvGWcdv3WU77HYR10fdg0aFVjMsPWL7zib31v2Lr3yvenLri646F1fJToYNCH8aBVa/SUcM14GmHIrRGbPeui0ccYfRSXEiypXogYG4NoyBVVO1GN/eOAPFuroY/V4JWVG/oHlDWo7FoL+65UrMhOUxmWcWcmqXilpm4QlLc05Jm5iIOBWafqN3DVWyCfUL8uxn9Xul8I4916DzakNKhSj6BhUXPIpCR8TlEyAiyYSXHvFdcgwNgyZr9CytOhNITr46QCft58wG8br43crmfYmVROjTZMONFCsIhixkuF75TEh0c3yw1Kh32GdTHwWqflmuloUYKrbGyOuImIouAF3qQcBVO4l5Q8TFuQQ4ccnkWOHHJ0Fjl2yPFZZOiQ4QlkTBOSp3rSVAtfBQ5+TI75RvWaTWwr/86yaGN7CoVbV8fbzl9QSwMEFAAAAAgAQ0OZXUDTPPmUAAAA6QAAACAAAABUcmFjZUxlc3NvbjMvVHJhY2VMZXNzb24zLmNzcHJval3PwQ6CMAyA4fuegvgAzKOH2Rt4Ao3yAhOqAaZdShfk7R2SGMKp6Zf/0JoLU4e1JLemP+6KtmYa6CFpmVVppB0olSQmRh5ZphNT8BAl2jmID1JNHiH7oNGrfQkqy0+UnO0LR+Ie3iiHdG/01pf6Ss7lxKPlBgrbERu9piUqg3P27hCadpin0X+Zz9SbO9VP5vdAfQFQSwECFAMUAAAACABDQ5ldX5fB2VQDAABzCwAAFwAAAAAAAAAAAAAAgAEAAAAAVHJhY2VMZXNzb24zL1Byb2dyYW0uY3NQSwECFAMUAAAACABDQ5ldQNM8+ZQAAADpAAAAIAAAAAAAAAAAAAAAgAGJAwAAVHJhY2VMZXNzb24zL1RyYWNlTGVzc29uMy5jc3Byb2pQSwUGAAAAAAIAAgCTAAAAWwQAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b2" data-for="c2">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c2">using System;
+
+// Live code: tracing workshop, lesson 3 - special numbers. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    // alternating: odd and even digits take turns, like 3816
+    static bool IsAlternating(int n)
+    {
+        int prev = n % 2;
+        n = n / 10;
+        while (n &gt; 0)
+        {
+            int cur = n % 10 % 2;
+            if (cur == prev)
+                return false;
+            prev = cur;
+            n = n / 10;
+        }
+        return true;
+    }
+
+    // BUG on purpose: returns true too early
+    static bool IsAlternatingBug(int n)
+    {
+        int prev = n % 2;
+        n = n / 10;
+        while (n &gt; 0)
+        {
+            int cur = n % 10 % 2;
+            if (cur == prev)
+                return false;
+            else
+                return true;
+        }
+        return true;
+    }
+
+    static int Fact(int d)
+    {
+        int f = 1;
+        for (int i = 2; i &lt;= d; i++)
+            f = f * i;
+        return f;
+    }
+
+    // strong: the sum of the factorials of the digits equals the number, like 145
+    static bool IsStrong(int n)
+    {
+        int sum = 0;
+        int temp = n;
+        while (temp &gt; 0)
+        {
+            sum = sum + Fact(temp % 10);
+            temp = temp / 10;
+        }
+        return sum == n;
+    }
+
+    static void PrintAlternating(int low, int high)
+    {
+        for (int n = low; n &lt;= high; n++)
+        {
+            if (IsAlternating(n))
+                Console.Write(n + " ");
+        }
+        Console.WriteLine();
+    }
+
+    static void Demo1() { Console.WriteLine(IsAlternating(3816) + " " + IsAlternating(3826) + " " + IsAlternating(7)); }
+    static void Demo2() { PrintAlternating(10, 40); }
+    static void Demo3() { Console.WriteLine(IsAlternatingBug(3381) + " " + IsAlternating(3381)); }
+
+    static void Demo4()   // a method that uses a method
+    {
+        Console.WriteLine("Fact(5) = " + Fact(5));
+        Console.WriteLine("IsStrong(145) = " + IsStrong(145));
+    }
+
+    static void Demo5()   // print all strong numbers up to 100000
+    {
+        for (int n = 1; n &lt;= 100000; n++)
+        {
+            if (IsStrong(n))
+                Console.Write(n + " ");
+        }
+        Console.WriteLine();
+    }
+
+    static void Main()
+    {
+        Console.WriteLine("1 IsAlternating   2 Print a range   3 Bug: early true   4 Fact and IsStrong   5 All strong numbers   0 Exit");
+        Console.Write("Demo: ");
+        string choice = Console.ReadLine();
+        while (choice != "0")
+        {
+            switch (choice)
+            {
+                case "1": Demo1(); break;
+                case "2": Demo2(); break;
+                case "3": Demo3(); break;
+                case "4": Demo4(); break;
+                case "5": Demo5(); break;
+                default: Console.WriteLine("No such demo"); break;
+            }
+            Console.Write("Demo: ");
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="lesson4"><h2>שיעור 4: בדיקת טענה על טווח</h2><p>טענה נכונה, טענה שקרית עם דוגמה נגדית, הבאג של else return true, ואותה תבנית על מערך. מקלידים מספר מ־1 עד 5.</p>
+<div class="row"><button class="dl" id="d3" data-n="TraceLesson4" data-z="UEsDBBQAAAAIAENDmV1I3uM2gQMAALgLAAAXAAAAVHJhY2VMZXNzb240L1Byb2dyYW0uY3PNll1v2zYUhu/9K84ErLBgJ5G/YMSuW6Bt0F1kwbBu2EWRC1o6tohIpEdSSY3A/32HFOU6lmTnokCnC0kk3yORD88HC83FGr5stcF83ulcXcEtf0SIZYIzMIrFdvhJqgedyk0fMtRaChjDBcQpxg92lEGcMZ4D9TNQTKzxEv7abpBaCeYSRJEvUUF3cDEJ+yAVRGAk4DduLjtkqTX8oeRasbzz3AG6tGGGx8CFgU98zc2XIu/ahgjdcCmyl+3URQ4LiOb7zqeUZwhdAe8gCve9343cH5yRvfdAwK8wOLC3l6BRAVcv+nf7N4WmUMKal6O7jnsQOsdhBviIaguji8TOvlr+EzcpmFQhAv5bsAzcqKbHI09Qw5IspofrX0qZwUf7xdG0e7z0FWEsodBUB1E0p5e3C7i+vqa3Xq9t4daC7RcX9WG5bzgMfYhdRx0JX0GXLBdk8eaNNVuQlN6sdjSFXxaHtI9IrVim8QRJowo8idIjXCmZ25mS99DkI9pqqbHk6DaTaztKd7ISzShvaOQcTM/S/uI0TEKyd1ARWiT0e89k2IDkuQbooxRaZnj5j+IGb7nAbhDLQhhU+I3lm4xiMLA+Gs5fyfYl31eR/vD3Zxu6m0JtCOeMYjZ2DslWNA3yWIQVV7ry43asH4r1TyN7GghST5v8O5FXA9MbrljWB6YU2+qZQ6RZjrBhhpAJlwhFOVzDdSdvbPTfIV+nS1kobfF8vQfWio5bdHN6vAV2eYtibVJqnYbHvvJ7S42elKkH9z8uNP1aHiVP4BNl90E3hOcGP94nrnDuv3psOTxlWcZpq+3onK1zxlbzcc1R/SYQ6mcY92Hat/dr2M2PFMsDxfRIUZ9OfbNZSOEcuKCuDy7DsGLdNOsJLdo5YCqfIGeiyou2hiSALE59IXaV+X1DsXS55WW5/F8Ukrp7upn2ek2e2ZAzKw4tNbZMou6TYasz/854vTI0/GtQZjwXGaQY+qYLJGqPgFyP6hZT2bbSjL1G+qRAXRP4rdpEt1uYUGcEN3QoCsIWl+oG1gtoMQcCbZQ9gsWp5DES8crgT2SJm++B1p+MvJaSaBAFrSckQkn+5MXnyljMaO3BIJhVKWEOS4XsoV61SuXQK4dnlSOvHJ1Vjr1yfFY58crJCWWCK1ZkZtbkAXeSThsExx5ug+ZP7F60zu6im9trtnDnvXfX+Q9QSwMEFAAAAAgAQ0OZXUDTPPmUAAAA6QAAACAAAABUcmFjZUxlc3NvbjQvVHJhY2VMZXNzb240LmNzcHJval3PwQ6CMAyA4fuegvgAzKOH2Rt4Ao3yAhOqAaZdShfk7R2SGMKp6Zf/0JoLU4e1JLemP+6KtmYa6CFpmVVppB0olSQmRh5ZphNT8BAl2jmID1JNHiH7oNGrfQkqy0+UnO0LR+Ie3iiHdG/01pf6Ss7lxKPlBgrbERu9piUqg3P27hCadpin0X+Zz9SbO9VP5vdAfQFQSwECFAMUAAAACABDQ5ldSN7jNoEDAAC4CwAAFwAAAAAAAAAAAAAAgAEAAAAAVHJhY2VMZXNzb240L1Byb2dyYW0uY3NQSwECFAMUAAAACABDQ5ldQNM8+ZQAAADpAAAAIAAAAAAAAAAAAAAAgAG2AwAAVHJhY2VMZXNzb240L1RyYWNlTGVzc29uNC5jc3Byb2pQSwUGAAAAAAIAAgCTAAAAiAQAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b3" data-for="c3">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c3">using System;
+
+// Live code: tracing workshop, lesson 4 - checking a claim on a range. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static int DigitSum(int n)
+    {
+        int sum = 0;
+        while (n &gt; 0)
+        {
+            sum = sum + n % 10;
+            n = n / 10;
+        }
+        return sum;
+    }
+
+    // claim: every 3-digit number with three equal digits divides by 37
+    static bool Claim37()
+    {
+        for (int n = 100; n &lt;= 999; n++)
+        {
+            int a = n / 100, b = n / 10 % 10, c = n % 10;
+            if (a == b &amp;&amp; b == c &amp;&amp; n % 37 != 0)
+                return false;
+        }
+        return true;
+    }
+
+    // claim: every number from 10 to 1000 whose digit sum is 10 is even
+    static bool ClaimEven()
+    {
+        for (int n = 10; n &lt;= 1000; n++)
+        {
+            if (DigitSum(n) == 10 &amp;&amp; n % 2 != 0)
+            {
+                Console.WriteLine("counterexample: " + n);
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // BUG on purpose: decides after the first number
+    static bool ClaimEvenBug()
+    {
+        for (int n = 10; n &lt;= 1000; n++)
+        {
+            if (DigitSum(n) == 10 &amp;&amp; n % 2 != 0)
+                return false;
+            else
+                return true;
+        }
+        return true;
+    }
+
+    // spiral, arrays: the same pattern on an array
+    static bool NoEqualNeighbours(int[] a)
+    {
+        for (int i = 1; i &lt; a.Length; i++)
+        {
+            if (a[i] == a[i - 1])
+                return false;
+        }
+        return true;
+    }
+
+    static void Demo1() { Console.WriteLine(Claim37()); }
+    static void Demo2() { Console.WriteLine(ClaimEven()); }
+    static void Demo3() { Console.WriteLine(ClaimEvenBug()); }
+    static void Demo4()
+    {
+        int[] a = { 4, 7, 4, 9 };
+        int[] b = { 4, 7, 7, 9 };
+        Console.WriteLine(NoEqualNeighbours(a) + " " + NoEqualNeighbours(b));
+    }
+    static void Demo5()   // how many numbers did each claim check?
+    {
+        int count = 0;
+        for (int n = 100; n &lt;= 999; n++)
+        {
+            int a = n / 100, b = n / 10 % 10, c = n % 10;
+            if (a == b &amp;&amp; b == c)
+                count++;
+        }
+        Console.WriteLine("numbers with three equal digits: " + count);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine("1 Claim true   2 Claim false   3 Bug: early true   4 Claim on array   5 How many checked   0 Exit");
+        Console.Write("Demo: ");
+        string choice = Console.ReadLine();
+        while (choice != "0")
+        {
+            switch (choice)
+            {
+                case "1": Demo1(); break;
+                case "2": Demo2(); break;
+                case "3": Demo3(); break;
+                case "4": Demo4(); break;
+                case "5": Demo5(); break;
+                default: Console.WriteLine("No such demo"); break;
+            }
+            Console.Write("Demo: ");
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

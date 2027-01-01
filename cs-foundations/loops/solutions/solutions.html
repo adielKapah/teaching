@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>לולאות – תרגילי אתגר, פתרונות למורה</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-foundations/index.html">מדמ&quot;ח יסודות (י–י&quot;א)</a> › <a href="../../../cs-foundations/loops/index.html">לולאות</a></nav>
+<p class="dl">⬇ <a href="solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="לולאות-תרגילי-אתגר-פתרונות-למורה">לולאות – תרגילי אתגר, פתרונות
+למורה</h1>
+<p>כל הקוד כאן הורץ במהדר C#, והפלטים בדף התלמיד נלקחו מההרצות.</p>
+<h2 id="סדר-עבודה-מומלץ">סדר עבודה מומלץ</h2>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 30%" />
+<col style="width: 59%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שלב</th>
+<th>תרגילים</th>
+<th>מה חדש לתלמיד</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1, 2, 5</td>
+<td>קריאת קוד, ולולאה בתוך לולאה</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>3, 4, 6</td>
+<td>לולאה פנימית שהגבול שלה משתנה</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>7, 8</td>
+<td>שתי תבניות יחד, וחלוקה לשלבים</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>משימת הסיום</td>
+<td>תכנון תוכנית שלמה</td>
+</tr>
+</tbody>
+</table>
+<h2 id="תרגיל-1-מה-הקוד-עושה">תרגיל 1 – מה הקוד עושה?</h2>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 9%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סיבוב</th>
+<th>r</th>
+<th>a בסוף הסיבוב</th>
+<th>b בסוף הסיבוב</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>12</td>
+<td>18</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>6</td>
+<td>12</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>0</td>
+<td>6</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>א.</strong> יודפס 6.</p>
+<p><strong>ב.</strong> יודפס 1.</p>
+<p><strong>ג.</strong> הקוד מוצא את המחלק המשותף הגדול ביותר של שני
+המספרים.</p>
+<p><strong>ד.</strong> בסיבוב הראשון השארית של 18 חלקי 48 היא 18, ולכן
+המספרים פשוט מתחלפים. נוסף סיבוב אחד, והתוצאה זהה.</p>
+<h2 id="תרגיל-2-מדרגות-של-מספרים">תרגיל 2 – מדרגות של מספרים</h2>
+<pre class="csharp"><code>int n = int.Parse(Console.ReadLine());
+for (int row = 1; row &lt;= n; row++)
+{
+for (int col = 1; col &lt;= row; col++)
+Console.Write(col + &quot; &quot;);
+Console.WriteLine();
+}</code></pre>
+<p><strong>טעות נפוצה:</strong> ירידת השורה בתוך הלולאה הפנימית, ואז כל
+מספר מודפס בשורה נפרדת.</p>
+<h2 id="תרגיל-3-פירמידה">תרגיל 3 – פירמידה</h2>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 38%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>כמה רווחים</th>
+<th>כמה כוכביות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>0</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p>הנוסחאות הן n פחות מספר השורה לרווחים, ופעמיים מספר השורה פחות 1
+לכוכביות.</p>
+<pre class="csharp"><code>int n = int.Parse(Console.ReadLine());
+for (int row = 1; row &lt;= n; row++)
+{
+for (int i = 1; i &lt;= n - row; i++)
+Console.Write(&quot; &quot;);
+for (int i = 1; i &lt;= 2 * row - 1; i++)
+Console.Write(&quot;*&quot;);
+Console.WriteLine();
+}</code></pre>
+<h2 id="תרגיל-4-עד-שנשארת-ספרה-אחת">תרגיל 4 – עד שנשארת ספרה אחת</h2>
+<pre class="csharp"><code>int n = int.Parse(Console.ReadLine());
+while (n &gt; 9)
+{
+int sum = 0;
+while (n &gt; 0)
+{
+sum += n % 10;
+n = n / 10;
+}
+n = sum;
+}
+Console.WriteLine(n);</code></pre>
+<p><strong>טעות נפוצה:</strong> איפוס של sum לפני הלולאה החיצונית, ואז
+הסכום הקודם נשאר בפנים.</p>
+<h2 id="תרגיל-5-מספרים-מיוחדים">תרגיל 5 – מספרים מיוחדים</h2>
+<pre class="csharp"><code>int count = 0;
+for (int num = 100; num &lt;= 999; num++)
+{
+int a = num / 100;
+int b = num / 10 % 10;
+int c = num % 10;
+if (a * a * a + b * b * b + c * c * c == num)
+{
+Console.WriteLine(num);
+count++;
+}
+}
+Console.WriteLine(count);</code></pre>
+<p>יודפסו 153, 370, 371, 407, ואחריהם 4. לא מפספסים אף מספר, כי הלולאה
+עוברת על כל המספרים מ־100 עד 999.</p>
+<h2 id="תרגיל-6-כמה-דרכים-לשלם">תרגיל 6 – כמה דרכים לשלם?</h2>
+<pre class="csharp"><code>int total = int.Parse(Console.ReadLine());
+int count = 0;
+for (int tens = 0; tens * 10 &lt;= total; tens++)
+{
+for (int fives = 0; tens * 10 + fives * 5 &lt;= total; fives++)
+{
+int rest = total - tens * 10 - fives * 5;
+if (rest % 2 == 0)
+{
+Console.WriteLine(tens + &quot; &quot; + fives + &quot; &quot; + rest / 2);
+count++;
+}
+}
+}
+Console.WriteLine(count);</code></pre>
+<p>עבור 20 יודפס:</p>
+<pre class="csharp"><code>0 0 10
+0 2 5
+0 4 0
+1 0 5
+1 2 0
+2 0 0
+6</code></pre>
+<p><strong>שאלת ההמשך:</strong> אחרי שבחרנו כמה מטבעות של 10 ושל 5, מספר
+המטבעות של 2 כבר נקבע. צריך רק לבדוק שהשארית זוגית.</p>
+<h2 id="תרגיל-7-השפה-של-המחשב">תרגיל 7 – השפה של המחשב</h2>
+<p><strong>א.</strong></p>
+<pre class="csharp"><code>int n = int.Parse(Console.ReadLine());
+int result = 0;
+int place = 1;
+while (n &gt; 0)
+{
+result += (n % 2) * place;
+place = place * 10;
+n = n / 2;
+}
+Console.WriteLine(result);</code></pre>
+<p><strong>ב.</strong></p>
+<pre class="csharp"><code>int b = int.Parse(Console.ReadLine());
+int result = 0;
+int place = 1;
+while (b &gt; 0)
+{
+result += (b % 10) * place;
+place = place * 2;
+b = b / 10;
+}
+Console.WriteLine(result);</code></pre>
+<p><strong>ג.</strong> מודפס 1410065408. התוצאה הנכונה היא 1 ואחריו עשרה
+אפסים, והיא גדולה מהמספר הגדול ביותר שנכנס ב־int, קצת יותר מ־2 מיליארד.
+עם long זה עובד.</p>
+<p><strong>טעות נפוצה:</strong> שימוש בתבנית של הרכבת מספר, כפול 10 ועוד
+הספרה. היא נותנת את הספרות בסדר הפוך.</p>
+<h2 id="תרגיל-8-הדרך-הארוכה-ביותר-ל1">תרגיל 8 – הדרך הארוכה ביותר
+ל־1</h2>
+<pre class="csharp"><code>int best = 1;
+int bestSteps = 0;
+for (int start = 1; start &lt;= 100; start++)
+{
+int n = start;
+int steps = 0;
+while (n != 1)
+{
+if (n % 2 == 0)
+n = n / 2;
+else
+n = 3 * n + 1;
+steps++;
+}
+if (steps &gt; bestSteps)
+{
+bestSteps = steps;
+best = start;
+}
+}
+Console.WriteLine(best);
+Console.WriteLine(bestSteps);</code></pre>
+<p>יודפסו 97 ו־118.</p>
+<p><strong>טעות נפוצה:</strong> שינוי של start עצמו בתוך הלולאה הפנימית.
+הוא חוזר ל־1 בכל סיבוב, והתוכנית לא נגמרת. לכן מעתיקים אותו ל־n.</p>
+<h2 id="משימת-סיום-המחשב-מנחש">משימת סיום – המחשב מנחש</h2>
+<p>הפתרון כולל את סעיף ד:</p>
+<pre class="csharp"><code>int low = 1;
+int high = 100;
+int guesses = 0;
+int answer = 0;
+while (answer != 3 &amp;&amp; low &lt;= high)
+{
+int guess = (low + high) / 2;
+guesses++;
+Console.WriteLine(&quot;Is it &quot; + guess + &quot;? 1=higher 2=lower 3=yes&quot;);
+answer = int.Parse(Console.ReadLine());
+if (answer == 1)
+low = guess + 1;
+else if (answer == 2)
+high = guess - 1;
+}
+if (answer == 3)
+Console.WriteLine(&quot;Found in &quot; + guesses + &quot; guesses&quot;);
+else
+Console.WriteLine(&quot;You cheated!&quot;);</code></pre>
+<p>לדוגמה, אם בחרתם 73, הניחושים הם 50, 75, 62, 68, 71, 73.</p>
+<p><strong>ג.</strong> כל ניחוש מוחק לפחות חצי מהאפשרויות. מ־100 נשארות
+לכל היותר 50, ואחר כך 25, 12, 6, 3, 1. הניחוש השביעי הוא על האפשרות
+האחרונה.</p>
+<p><strong>ד.</strong> אם השחקן שיקר, המספר הקטן ביותר האפשרי נעשה גדול
+מהמספר הגדול ביותר. כלומר, לא נשארה אף אפשרות.</p>
+<p>הרעיון הזה נקרא חיפוש בינארי. הוא מחוץ למיקוד תשפ"ז, אבל מתאים מאוד
+כהעשרה.</p>
+
+</main></body></html>

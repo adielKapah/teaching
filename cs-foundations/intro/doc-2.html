@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף פקודות ותבניות – מעקב, ספרות, מספר מיוחד ובדיקת טענה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-foundations/index.html">מדמ&quot;ח יסודות (י–י&quot;א)</a> › <a href="../../cs-foundations/intro/index.html">מבוא</a></nav>
+<p class="dl">⬇ <a href="doc-2.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-פקודות-ותבניות-מעקב-ספרות-מספר-מיוחד-ובדיקת-טענה">דף פקודות
+ותבניות – מעקב, ספרות, מספר מיוחד ובדיקת טענה</h1>
+<p>הדף הזה הוא חלק מהחומר הפתוח שלכם לבגרות. כל קטע קוד כאן נבדק בהרצה.
+כשמעתיקים תבנית לתשובה, משנים את השם, את הטיפוס ואת התנאי לפי השאלה,
+וכותבים את כל פעולות העזר במלואן.</p>
+<h2 id="טבלת-מעקב-חמישה-כללים">טבלת מעקב: חמישה כללים</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 49%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>כלל</th>
+<th>למה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>עמודה לכל משתנה שהשאלה מונה, ועוד עמודה לתנאי</td>
+<td>כך כתוב בשאלון, והבודק מחפש את העמודות האלה</td>
+</tr>
+<tr class="even">
+<td>שורה ראשונה לאתחול, לפני הלולאה</td>
+<td>בלי השורה הזאת לא רואים מאיפה התחלנו</td>
+</tr>
+<tr class="odd">
+<td>ערך נכתב רק בשורה שבה הוא השתנה</td>
+<td>הטבלה מראה את סדר הביצוע, לא רק את התוצאה</td>
+</tr>
+<tr class="even">
+<td>שורה אחרונה שבה תנאי הלולאה שקרי</td>
+<td>היא מוכיחה למה הלולאה נעצרה</td>
+</tr>
+<tr class="odd">
+<td>מתחת לטבלה משפט: "קטע התוכנית מדפיס ..."</td>
+<td>התשובה הסופית שווה ניקוד משלה</td>
+</tr>
+</tbody>
+</table>
+<h2 id="פירוק-מספר-לספרות">פירוק מספר לספרות</h2>
+<table>
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 31%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה רוצים</th>
+<th>הקוד</th>
+<th>הערה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ספרת האחדות</td>
+<td>n % 10</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>להוריד את ספרת האחדות</td>
+<td>n = n / 10</td>
+<td>חלוקת שלמים</td>
+</tr>
+<tr class="odd">
+<td>ספרת העשרות</td>
+<td>n / 10 % 10</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>ספרת המאות במספר תלת־ספרתי</td>
+<td>n / 100</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>10 בחזקת k כמספר שלם</td>
+<td>(int)Math.Pow(10, k)</td>
+<td>Pow מחזירה double</td>
+</tr>
+<tr class="even">
+<td>k הספרות הימניות</td>
+<td>n % (int)Math.Pow(10, k)</td>
+<td>260043100 עם k=5 נותן 43100</td>
+</tr>
+</tbody>
+</table>
+<p>מעבר על כל הספרות. הלולאה הורסת את n, ולכן אם צריך את המספר המקורי
+שומרים עותק לפני:</p>
+<pre class="csharp"><code>1 int temp = n;
+2 while (temp &gt; 0)
+3 {
+4 int d = temp % 10;
+5 // use d here
+6 temp = temp / 10;
+7 }</code></pre>
+<p>ספירת ספרות, הספרה השמאלית, ו־k הספרות השמאליות:</p>
+<pre class="csharp"><code>1 static int CountDigits(int n)
+2 {
+3 int count = 0;
+4 while (n &gt; 0)
+5 {
+6 count++;
+7 n = n / 10;
+8 }
+9 return count;
+10 }
+11
+12 static int FirstDigit(int n)
+13 {
+14 while (n &gt; 9)
+15 n = n / 10;
+16 return n;
+17 }
+18
+19 static int LeftDigits(int n, int k)
+20 {
+21 return n / (int)Math.Pow(10, CountDigits(n) - k);
+22 }</code></pre>
+<p>היפוך מספר (משמאל לימין), ובניית מספר מחלק מהספרות באותו סדר (כאן: רק
+הספרות הזוגיות):</p>
+<pre class="csharp"><code>1 static int Reverse(int n)
+2 {
+3 int r = 0;
+4 while (n &gt; 0)
+5 {
+6 r = r * 10 + n % 10;
+7 n = n / 10;
+8 }
+9 return r;
+10 }
+11
+12 static int KeepEven(int n)
+13 {
+14 int res = 0, p = 1;
+15 while (n &gt; 0)
+16 {
+17 int d = n % 10;
+18 if (d % 2 == 0)
+19 {
+20 res = res + d * p;
+21 p = p * 10;
+22 }
+23 n = n / 10;
+24 }
+25 return res;
+26 }</code></pre>
+<h2 id="השוואה-לספרה-הקודמת-prev">השוואה לספרה הקודמת (prev)</h2>
+<pre class="csharp"><code>1 int prev = n % 10;
+2 n = n / 10;
+3 while (n &gt; 0)
+4 {
+5 int d = n % 10;
+6 if (/* d and prev break the rule */)
+7 return false;
+8 prev = d;
+9 n = n / 10;
+10 }
+11 return true;</code></pre>
+<h2 id="מספר-מיוחד-שלוש-פעולות-שבאות-יחד">"מספר מיוחד": שלוש פעולות
+שבאות יחד</h2>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 51%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סעיף</th>
+<th>מה כותבים</th>
+<th>מה חשוב</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>א</td>
+<td>static bool IsX(int n) שבודקת את ההגדרה</td>
+<td>מחזירה true או false, לא מדפיסה</td>
+</tr>
+<tr class="even">
+<td>ב</td>
+<td>פעולה שעוברת על low עד high ומדפיסה כל מספר ש־IsX מחזירה עבורו
+true</td>
+<td>קוראים ל־IsX, לא מעתיקים את הקוד שלה</td>
+</tr>
+<tr class="odd">
+<td>ג</td>
+<td>פעולה שסופרת, או בודקת טענה על טווח</td>
+<td>אותה לולאה, עם מונה או עם return</td>
+</tr>
+</tbody>
+</table>
+<pre class="csharp"><code>1 static void PrintX(int low, int high)
+2 {
+3 for (int n = low; n &lt;= high; n++)
+4 {
+5 if (IsX(n))
+6 Console.Write(n + &quot; &quot;);
+7 }
+8 Console.WriteLine();
+9 }</code></pre>
+<h2 id="בדיקת-טענה-על-טווח">בדיקת טענה על טווח</h2>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 44%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סוג הטענה</th>
+<th>בתוך הלולאה</th>
+<th>אחרי הלולאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>"כל מספר ש... מקיים ..."</td>
+<td>נמצא מספר שלא מקיים: return false</td>
+<td>return true</td>
+</tr>
+<tr class="even">
+<td>"קיים מספר ש..."</td>
+<td>נמצא מספר שמקיים: return true</td>
+<td>return false</td>
+</tr>
+<tr class="odd">
+<td>"אין מספר ש..."</td>
+<td>נמצא מספר שמקיים: return false</td>
+<td>return true</td>
+</tr>
+</tbody>
+</table>
+<pre class="csharp"><code>1 static bool ClaimAll(int low, int high)
+2 {
+3 for (int n = low; n &lt;= high; n++)
+4 {
+5 if (/* n is a counterexample */)
+6 return false;
+7 }
+8 return true;
+9 }</code></pre>
+<p>אף פעם לא כותבים else return true בתוך הלולאה: הפעולה תחליט אחרי
+המספר הראשון.</p>
+<h2 id="הנדסה-הפוכה-איך-בונים-דוגמה">הנדסה הפוכה: איך בונים דוגמה</h2>
+<ol type="1">
+<li><p>כותבים במילים מה הקוד עושה לכל קלט.</p></li>
+<li><p>מתרגמים את התוצאה המבוקשת לתנאי על הקלט.</p></li>
+<li><p>בודקים את כל הדרישות: מספר הספרות, גודל המערך, "גדול
+מ־1".</p></li>
+<li><p>בודקים את הדוגמה בטבלת מעקב קצרה בטיוטה.</p></li>
+<li><p>מקרי קצה שכדאי לנסות: 0 כספרה, ספרות זהות, מספרים שליליים, מערך
+שכל ערכיו שווים.</p></li>
+</ol>
+<h2 id="math-ומלכודות-בc">Math ומלכודות ב־C#‏</h2>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 21%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ביטוי</th>
+<th>התוצאה</th>
+<th>מה לזכור</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(int)Math.Sqrt(20)</td>
+<td>4</td>
+<td>Sqrt מחזירה double, וההמרה חותכת</td>
+</tr>
+<tr class="even">
+<td>Math.Pow(2, 3)</td>
+<td>8</td>
+<td>הטיפוס double, צריך המרה לפני השמה ל־int</td>
+</tr>
+<tr class="odd">
+<td>Math.Abs(-7)</td>
+<td>7</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Math.Max(3, 9)</td>
+<td>9</td>
+<td>יש גם Math.Min</td>
+</tr>
+<tr class="odd">
+<td>7 / 2</td>
+<td>3</td>
+<td>חלוקת שלמים</td>
+</tr>
+<tr class="even">
+<td>7 / 2.0</td>
+<td>3.5</td>
+<td>מספיק שאחד הצדדים double</td>
+</tr>
+<tr class="odd">
+<td>-5 % 3</td>
+<td>-2</td>
+<td>לשארית יש את הסימן של המחולק</td>
+</tr>
+<tr class="even">
+<td>Math.Round(2.5)</td>
+<td>2</td>
+<td>עיגול בנקאי, לזוגי הקרוב</td>
+</tr>
+<tr class="odd">
+<td>rnd.Next(1, 7)</td>
+<td>1 עד 6</td>
+<td>הגבול העליון לא נכלל</td>
+</tr>
+<tr class="even">
+<td>bool בהדפסה</td>
+<td>True או False</td>
+<td>אות גדולה</td>
+</tr>
+</tbody>
+</table>
+
+</main></body></html>

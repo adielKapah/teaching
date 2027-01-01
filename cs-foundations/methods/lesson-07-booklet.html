@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 7 – תבניות עם פעולות: חוברת עבודה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-foundations/index.html">מדמ&quot;ח יסודות (י–י&quot;א)</a> › <a href="../../cs-foundations/methods/index.html">פעולות</a></nav>
+<p class="dl">⬇ <a href="lesson-07-booklet.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-7-תבניות-עם-פעולות-חוברת-עבודה">יחידה 7 – תבניות עם
+פעולות: חוברת עבודה</h1>
+<p>שם: ____________________ כיתה: ________</p>
+<p><strong>הוראות</strong></p>
+<ul>
+<li><p>התרגילים בכל שיעור מסודרים מהקל לקשה. ליד מספר התרגיל מופיעים
+פסים שמראים את רמת הקושי.</p></li>
+<li><p>כתבו את כל הקוד ב-C#‏. אין צורך לבדוק את תקינות הקלט.</p></li>
+<li><p>ביחידה הזו כל תבנית נכתבת בתוך פעולה או בתוך Main. מותר ורצוי
+להיעזר בדף הפקודות ובדף התבניות שלכם, ובסוף כל שיעור להוסיף לדף התבניות
+את התבנית החדשה.</p></li>
+<li><p>לפני שכותבים קוד, שואלים: איזו תבנית מהדף מתאימה כאן, ומה משנים
+בה (שם, טיפוס, תנאי)?</p></li>
+<li><p>בשאלות "מה יודפס" ובטבלאות מעקב: קודם עונים על הדף, ורק אחר כך
+מריצים במחשב ובודקים.</p></li>
+<li><p>פעולות שנכתבו ביחידה 6 (למשל SumDigits) מותר להעתיק מדף התבניות.
+בבגרות כותבים בתשובה גם את הקוד של כל פעולת עזר.</p></li>
+</ul>
+<h2 id="שיעור-1-prev-השוואה-לאיבר-הקודם">שיעור 1 – prev: השוואה לאיבר
+הקודם</h2>
+<p>בתבנית prev שומרים במשתנה את האיבר הקודם, ומשווים אליו את האיבר
+הנוכחי. את האיבר הראשון קולטים <strong>לפני</strong> הלולאה, כי אין לו
+קודם. בסוף כל סיבוב מעדכנים: הנוכחי הופך לקודם.</p>
+<p>התוכנית הבאה קולטת 10 מספרים ומדפיסה כמה פעמים מספר היה גדול מהמספר
+שלפניו.</p>
+<pre class="csharp"><code>1 int count = 0;
+2 int prev = int.Parse(Console.ReadLine());
+3 for (int i = 2; i &lt;= 10; i++)
+4 {
+5 int num = int.Parse(Console.ReadLine());
+6 if (num &gt; prev)
+7 count++;
+8 prev = num;
+9 }
+10 Console.WriteLine(count);</code></pre>
+<p>אותה תבנית עובדת גם על ספרות של מספר. כאן עוברים על הספרות מימין
+לשמאל, ולכן ספרות שעולות משמאל לימין הן ספרות <strong>שיורדות</strong>
+בסדר המעבר.</p>
+<pre class="csharp"><code>1 static bool IsAscendingDigits(int n)
+2 {
+3 int prev = n % 10;
+4 n = n / 10;
+5 while (n &gt; 0)
+6 {
+7 if (n % 10 &gt;= prev)
+8 return false;
+9 prev = n % 10;
+10 n = n / 10;
+11 }
+12 return true;
+13 }</code></pre>
+<h3 id="תרגיל-1">תרגיל 1 ▂</h3>
+<p>מה תדפיס התוכנית הבאה עבור הקלט 5, 3, 8, 8, 10?</p>
+<pre class="csharp"><code>1 int count = 0;
+2 int prev = int.Parse(Console.ReadLine());
+3 for (int i = 2; i &lt;= 5; i++)
+4 {
+5 int num = int.Parse(Console.ReadLine());
+6 if (num &gt; prev)
+7 count++;
+8 prev = num;
+9 }
+10 Console.WriteLine(count);</code></pre>
+<h3 id="תרגיל-2">תרגיל 2 ▂</h3>
+<p>עקבו אחרי הקריאה IsAscendingDigits(1328) (הפעולה מתחילת השיעור). מלאו
+את הטבלה ורשמו מה הפעולה מחזירה. אחר כך ענו בלי טבלה: מה מחזירה
+IsAscendingDigits(1358)?</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 15%" />
+<col style="width: 28%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>n</th>
+<th>prev</th>
+<th>n % 10</th>
+<th>n % 10 &gt;= prev</th>
+<th>ערך מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-3">תרגיל 3 ▂</h3>
+<p>כתבו תוכנית שקולטת 10 מספרים שלמים ומדפיסה כמה מהם שווים למספר שנקלט
+לפניהם.</p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 13%" />
+<col style="width: 53%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4 4 7 7 7 2 5 5 1 1</td>
+<td>5</td>
+<td>4=4, 7=7 פעמיים, 5=5, 1=1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-4">תרגיל 4 ▂▄</h3>
+<p>התוכנית הבאה אמורה להדפיס כמה פעמים מספר היה גדול מקודמו, אבל היא
+מדפיסה 0 עבור כל קלט. מצאו את השגיאה ותקנו אותה.</p>
+<pre class="csharp"><code>1 int count = 0;
+2 int prev = int.Parse(Console.ReadLine());
+3 for (int i = 2; i &lt;= 5; i++)
+4 {
+5 int num = int.Parse(Console.ReadLine());
+6 prev = num;
+7 if (num &gt; prev)
+8 count++;
+9 }
+10 Console.WriteLine(count);</code></pre>
+<h3 id="תרגיל-5">תרגיל 5 ▂▄</h3>
+<p>כתבו פעולה CountEqualNeighbors שמקבלת מספר שלם חיובי n ומחזירה כמה
+זוגות של ספרות סמוכות שוות יש בו. היעזרו בפעולה IsAscendingDigits: מה
+משאירים בה, ומה משנים?</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 13%" />
+<col style="width: 71%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1122333</td>
+<td>4</td>
+<td>11, 22, 33, 33</td>
+</tr>
+<tr class="even">
+<td>12321</td>
+<td>0</td>
+<td>אין שתי ספרות סמוכות שוות</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>0</td>
+<td>ספרה אחת, אין זוגות</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-6">תרגיל 6 ▂▄</h3>
+<p>כתבו תוכנית שקולטת את הטמפרטורה בכל אחד מ־7 ימים ומדפיסה את העלייה
+הגדולה ביותר בין שני ימים רצופים. אם הטמפרטורה לא עלתה אף פעם, יודפס
+0.</p>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 15%" />
+<col style="width: 44%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>20 23 22 27 26 30 31</td>
+<td>5</td>
+<td>מ־22 ל־27</td>
+</tr>
+<tr class="even">
+<td>30 28 25 25 20 19 18</td>
+<td>0</td>
+<td>אין אף עלייה</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-7-מלכודת">תרגיל 7 ▂▄ – מלכודת</h3>
+<p>תלמיד כתב את התוכנית הבאה כדי לספור כמה פעמים מספר היה גדול
+מקודמו.</p>
+<pre class="csharp"><code>1 int count = 0, prev = 0;
+2 for (int i = 1; i &lt;= 5; i++)
+3 {
+4 int num = int.Parse(Console.ReadLine());
+5 if (num &gt; prev)
+6 count++;
+7 prev = num;
+8 }
+9 Console.WriteLine(count);</code></pre>
+<p>א. מה תדפיס התוכנית עבור הקלט 4, 2, 6, 1, 3? מה התשובה הנכונה?</p>
+<p>ב. מה הטעות בגישה, ואיך מתקנים אותה?</p>
+<h3 id="תרגיל-8">תרגיל 8 ▂▄▆</h3>
+<pre class="csharp"><code>1 static int Mystery(int n)
+2 {
+3 int prev = n % 10;
+4 int count = 0;
+5 n = n / 10;
+6 while (n &gt; 0)
+7 {
+8 if (n % 10 + prev == 10)
+9 count++;
+10 prev = n % 10;
+11 n = n / 10;
+12 }
+13 return count;
+14 }</code></pre>
+<p>א. עקבו בטבלה אחרי Mystery(46372). מה הפעולה מחזירה?</p>
+<p>ב. מה מבצעת הפעולה באופן כללי? תארו את המטרה, לא את השורות.</p>
+<p>ג. תנו מספר בן 4 ספרות שעבורו הפעולה מחזירה 3.</p>
+<h2 id="שיעור-2-דגל-בוליאני-ובדיקת-טענה-על-טווח">שיעור 2 – דגל בוליאני
+ובדיקת טענה על טווח</h2>
+<p>דגל הוא משתנה bool שמתחיל בערך אחד ומתהפך ברגע שמוצאים מקרה מיוחד.
+אחרי הלולאה בודקים את הדגל. משתמשים בדגל כשאי אפשר לעצור באמצע, למשל
+כשצריך לקלוט את כל הקלט, או כשהבדיקה נמצאת ב־Main ולא בפעולה.</p>
+<ul>
+<li><p><strong>"כל ..."</strong>: הדגל מתחיל ב־true, והופך ל־false
+כשמוצאים מקרה שסותר.</p></li>
+<li><p><strong>"קיים ..."</strong>: הדגל מתחיל ב־false, והופך ל־true
+כשמוצאים מקרה מתאים.</p></li>
+<li><p><strong>אסור</strong> להחזיר את הדגל לערך ההתחלתי בתוך הלולאה
+(בלי else).</p></li>
+</ul>
+<pre class="csharp"><code>1 bool allPass = true;
+2 for (int i = 1; i &lt;= 30; i++)
+3 {
+4 int grade = int.Parse(Console.ReadLine());
+5 if (grade &lt; 55)
+6 allPass = false;
+7 }
+8 if (allPass)
+9 Console.WriteLine(&quot;All passed&quot;);
+10 else
+11 Console.WriteLine(&quot;Not all passed&quot;);</code></pre>
+<p><strong>בדיקת טענה על טווח:</strong> עוברים בלולאה על כל המספרים
+בטווח, ומורידים את הדגל כשמוצאים מספר שסותר את הטענה (דוגמה נגדית). בסוף
+מדפיסים פעם אחת. הטענה כאן: לכל מספר דו־ספרתי n, ההפרש בין n לסכום
+הספרות שלו מתחלק ב־9. הפעולה SumDigits היא מיחידה 6.</p>
+<pre class="csharp"><code>1 bool ok = true;
+2 for (int n = 10; n &lt;= 99; n++)
+3 {
+4 if ((n - SumDigits(n)) % 9 != 0)
+5 ok = false;
+6 }
+7 Console.WriteLine(ok);</code></pre>
+<h3 id="תרגיל-1-1">תרגיל 1 ▂</h3>
+<p>מה יודפס? ומה יודפס אם משנים בשורה 4 את 50 ל־100?</p>
+<pre class="csharp"><code>1 bool found = false;
+2 for (int i = 1; i &lt;= 10; i++)
+3 {
+4 if (i * i &gt; 50)
+5 found = true;
+6 }
+7 Console.WriteLine(found);</code></pre>
+<h3 id="תרגיל-2-1">תרגיל 2 ▂</h3>
+<p>עקבו אחרי התוכנית שבתחילת השיעור, אבל עם 3 ציונים בלבד (בשורה 2 כתוב
+i &lt;= 3). הקלט: 70, 45, 90.</p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 20%" />
+<col style="width: 33%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>i</th>
+<th>grade</th>
+<th>grade &lt; 55</th>
+<th>allPass</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>מה יודפס?</p>
+<h3 id="תרגיל-3-1">תרגיל 3 ▂</h3>
+<p>כתבו תוכנית שקולטת 15 מספרים שלמים. אם יש ביניהם לפחות מספר שלילי
+אחד, היא מדפיסה Has negative. אחרת היא מדפיסה No negative. את כל 15
+המספרים צריך לקלוט בכל מקרה.</p>
+<table>
+<colgroup>
+<col style="width: 41%" />
+<col style="width: 18%" />
+<col style="width: 39%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3 8 −2 5 ...</td>
+<td>Has negative</td>
+<td>נמצא מספר שלילי</td>
+</tr>
+<tr class="even">
+<td>15 מספרים חיוביים</td>
+<td>No negative</td>
+<td>הדגל לא הורם</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-4-1">תרגיל 4 ▂▄</h3>
+<p>עבור הקלט 40, 80 התוכנית מדפיסה All passed, למרות שתלמיד אחד נכשל.
+מצאו את השגיאה, הסבירו אותה ותקנו.</p>
+<pre class="csharp"><code>1 bool allPass = true;
+2 for (int i = 1; i &lt;= 2; i++)
+3 {
+4 int grade = int.Parse(Console.ReadLine());
+5 if (grade &lt; 55)
+6 allPass = false;
+7 else
+8 allPass = true;
+9 }
+10 if (allPass)
+11 Console.WriteLine(&quot;All passed&quot;);</code></pre>
+<h3 id="תרגיל-5-1">תרגיל 5 ▂▄</h3>
+<p>כתבו פעולה HasDigit שמקבלת מספר שלם חיובי n וספרה d, ומחזירה true אם
+הספרה d מופיעה ב־n. זו תבנית "קיים": אפשר לכתוב אותה עם דגל, או עם
+return true מוקדם.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 18%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4072, 0</td>
+<td>true</td>
+<td>0 מופיעה</td>
+</tr>
+<tr class="even">
+<td>135, 2</td>
+<td>false</td>
+<td>2 לא מופיעה</td>
+</tr>
+<tr class="odd">
+<td>5, 5</td>
+<td>true</td>
+<td>מספר חד־ספרתי</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-6-1">תרגיל 6 ▂▄</h3>
+<p>טענה: לכל מספר דו־ספרתי n, המספר n פחות סכום הספרות שלו מתחלק ב־9.
+כתבו תוכנית שבודקת את הטענה. אם היא נכונה, התוכנית מדפיסה Claim is true.
+אם לא, היא מדפיסה את הדוגמה הנגדית הראשונה. היעזרו ב־SumDigits מדף
+התבניות.</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 21%" />
+<col style="width: 66%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>אין</td>
+<td>Claim is true</td>
+<td>אין דוגמה נגדית בין 10 ל־99</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-7-מלכודת-1">תרגיל 7 ▂▄ – מלכודת</h3>
+<p>התוכנית הבאה אמורה לבדוק את הטענה "לכל n בין 1 ל־20, השארית של n
+בריבוע בחלוקה ל־4 היא 0 או 1".</p>
+<pre class="csharp"><code>1 for (int n = 1; n &lt;= 20; n++)
+2 {
+3 if (n * n % 4 &gt; 1)
+4 Console.WriteLine(&quot;False&quot;);
+5 else
+6 Console.WriteLine(&quot;True&quot;);
+7 }</code></pre>
+<p>א. כמה שורות יודפסו, ומה יהיה כתוב בהן?</p>
+<p>ב. מה הבעיה בתוכנית? כתבו אותה מחדש עם דגל, כך שתודפס שורה אחת.</p>
+<h3 id="תרגיל-8-1">תרגיל 8 ▂▄▆</h3>
+<p>טענה: "כל מספר תלת־ספרתי שהספרות שלו עולות משמאל לימין הוא אי־זוגי".
+לדוגמה, 135 ו־279.</p>
+<p>א. כתבו תוכנית שבודקת את הטענה בעזרת הפעולה IsAscendingDigits משיעור
+1. אם הטענה לא נכונה, התוכנית מדפיסה את הדוגמה הנגדית הראשונה, ואת מספר
+הדוגמאות הנגדיות.</p>
+<p>ב. מה תדפיס התוכנית? (נסו לנחש את הדוגמה הנגדית הראשונה לפני
+שמריצים.)</p>
+<h2 id="שיעור-3-רצף-ורצף-ארוך-ביותר">שיעור 3 – רצף ורצף ארוך ביותר</h2>
+<p>רצף הוא כמה איברים <strong>ברצף</strong> שמקיימים תנאי. משתמשים במונה
+שגדל כל עוד התנאי מתקיים, ומתאפס ברגע שהרצף נשבר. הרצף הארוך ביותר הוא
+מקסימום על המונה, ואותו מעדכנים מיד אחרי שהמונה גדל, כדי לא לפספס רצף
+שמסתיים בסוף הקלט.</p>
+<p>התוכנית הבאה קולטת מספרים עד 0 ומדפיסה את אורך הרצף הארוך ביותר של
+מספרים זוגיים.</p>
+<pre class="csharp"><code>1 int count = 0, max = 0;
+2 int num = int.Parse(Console.ReadLine());
+3 while (num != 0)
+4 {
+5 if (num % 2 == 0)
+6 {
+7 count++;
+8 if (count &gt; max)
+9 max = count;
+10 }
+11 else
+12 count = 0;
+13 num = int.Parse(Console.ReadLine());
+14 }
+15 Console.WriteLine(max);</code></pre>
+<p>כשהרצף תלוי באיבר הקודם (למשל רצף עולה), משלבים את prev מהשיעור
+הראשון. אז כל איבר פותח רצף באורך 1, ולכן המונה מתחיל ב־1 ומתאפס
+ל־1.</p>
+<h3 id="תרגיל-1-2">תרגיל 1 ▂</h3>
+<p>עקבו אחרי התוכנית שבתחילת השיעור עבור הקלט 4, 6, 1, 8, 2, 2, 3, 0. מה
+תדפיס?</p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 42%" />
+<col style="width: 20%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>num</th>
+<th>num % 2 == 0</th>
+<th>count</th>
+<th>max</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-2-2">תרגיל 2 ▂</h3>
+<p>מה יודפס?</p>
+<pre class="csharp"><code>1 int count = 0, max = 0;
+2 for (int i = 1; i &lt;= 20; i++)
+3 {
+4 if (i % 4 != 0)
+5 {
+6 count++;
+7 if (count &gt; max)
+8 max = count;
+9 }
+10 else
+11 count = 0;
+12 }
+13 Console.WriteLine(max + &quot; &quot; + count);</code></pre>
+<h3 id="תרגיל-3-2">תרגיל 3 ▂</h3>
+<p>כתבו תוכנית שקולטת 20 מספרים שלמים ומדפיסה את אורך הרצף הארוך ביותר
+של מספרים חיוביים.</p>
+<table>
+<colgroup>
+<col style="width: 49%" />
+<col style="width: 9%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5 −2 3 4 7 0 1 ... (ושאר המספרים שליליים)</td>
+<td>3</td>
+<td>הרצף 3, 4, 7. האפס אינו חיובי</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-4-2">תרגיל 4 ▂▄</h3>
+<p>התוכנית הבאה אמורה להדפיס את אורך הרצף הארוך ביותר של זוגיים. עבור
+הקלט 1, 2, 4, 6, 0 היא מדפיסה 0 במקום 3. מצאו את השגיאה ותקנו.</p>
+<pre class="csharp"><code>1 int count = 0, max = 0;
+2 int num = int.Parse(Console.ReadLine());
+3 while (num != 0)
+4 {
+5 if (num % 2 == 0)
+6 count++;
+7 else
+8 {
+9 if (count &gt; max)
+10 max = count;
+11 count = 0;
+12 }
+13 num = int.Parse(Console.ReadLine());
+14 }
+15 Console.WriteLine(max);</code></pre>
+<h3 id="תרגיל-5-2">תרגיל 5 ▂▄</h3>
+<p>כתבו פעולה LongestRunOfDigit שמקבלת מספר שלם חיובי n וספרה d, ומחזירה
+את אורך הרצף הארוך ביותר של הספרה d ב־n. אם d לא מופיעה, הפעולה מחזירה
+0.</p>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 16%" />
+<col style="width: 59%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1777277, 7</td>
+<td>3</td>
+<td>777</td>
+</tr>
+<tr class="even">
+<td>1777277, 2</td>
+<td>1</td>
+<td>2 מופיעה פעם אחת</td>
+</tr>
+<tr class="odd">
+<td>123, 5</td>
+<td>0</td>
+<td>5 לא מופיעה</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-6-2">תרגיל 6 ▂▄</h3>
+<p>כתבו תוכנית שקולטת 10 מספרים ומדפיסה את אורך הרצף העולה הארוך ביותר,
+כלומר רצף שבו כל מספר גדול מהמספר שלפניו. שלבו את prev ואת תבנית
+הרצף.</p>
+<table>
+<colgroup>
+<col style="width: 39%" />
+<col style="width: 15%" />
+<col style="width: 44%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5 1 3 7 9 2 4 6 8 10</td>
+<td>5</td>
+<td>הרצף 2, 4, 6, 8, 10</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-7-מלכודת-2">תרגיל 7 ▂▄ – מלכודת</h3>
+<p>תלמיד כתב את התוכנית הבאה לתרגיל 6, עבור 5 מספרים.</p>
+<pre class="csharp"><code>1 int prev = int.Parse(Console.ReadLine());
+2 int count = 0, max = 0;
+3 for (int i = 2; i &lt;= 5; i++)
+4 {
+5 int num = int.Parse(Console.ReadLine());
+6 if (num &gt; prev)
+7 {
+8 count++;
+9 if (count &gt; max)
+10 max = count;
+11 }
+12 else
+13 count = 0;
+14 prev = num;
+15 }
+16 Console.WriteLine(max);</code></pre>
+<p>א. מה תדפיס התוכנית עבור הקלט 3, 5, 8, 1, 2? מה התשובה הנכונה?</p>
+<p>ב. מה צריך לשנות, ובאילו שורות?</p>
+<h3 id="תרגיל-8-2">תרגיל 8 ▂▄▆</h3>
+<p>א. כתבו פעולה LongestEqualRun שמקבלת מספר שלם חיובי n ומחזירה את אורך
+הרצף הארוך ביותר של ספרות זהות וסמוכות.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 73%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1222</td>
+<td>3</td>
+<td>222</td>
+</tr>
+<tr class="even">
+<td>90009</td>
+<td>3</td>
+<td>000</td>
+</tr>
+<tr class="odd">
+<td>1213</td>
+<td>1</td>
+<td>אין שתי ספרות סמוכות זהות</td>
+</tr>
+</tbody>
+</table>
+<p>ב. כתבו תוכנית שקולטת 10 מספרים שלמים חיוביים, ומדפיסה את המספר שבו
+הרצף של ספרות זהות הוא הארוך ביותר. אם יש כמה כאלה, מדפיסים את הראשון.
+חובה להשתמש בפעולה מסעיף א.</p>
+<h2 id="שיעור-4-מחלקים-ומספר-מיוחד">שיעור 4 – מחלקים ו"מספר מיוחד"</h2>
+<p>המספר i הוא מחלק של n אם n % i == 0. כדי לעבור על כל המחלקים, מריצים
+לולאה מ־1 עד n. מחלקים <strong>אמיתיים</strong> הם כל המחלקים חוץ מ־n
+עצמו, ולכן הלולאה שלהם נעצרת לפני n.</p>
+<p>בבגרות מופיעה הרבה שאלה על "מספר מיוחד": מגדירים תכונה חדשה, בסעיף א'
+כותבים פעולה שבודקת אם מספר מקיים אותה, ובסעיף ב' עוברים על טווח וקוראים
+לפעולה מסעיף א'. מספר <strong>מושלם</strong> הוא מספר ששווה לסכום
+המחלקים האמיתיים שלו. למשל 6 = 1 + 2 + 3.</p>
+<pre class="csharp"><code>1 static int SumDivisors(int n)
+2 {
+3 int sum = 0;
+4 for (int i = 1; i &lt; n; i++)
+5 if (n % i == 0)
+6 sum = sum + i;
+7 return sum;
+8 }
+9 static bool IsPerfect(int n)
+10 {
+11 return SumDivisors(n) == n;
+12 }
+13 static void ThePerfects(int low, int high)
+14 {
+15 for (int n = low; n &lt;= high; n++)
+16 if (IsPerfect(n))
+17 Console.Write(n + &quot; &quot;);
+18 Console.WriteLine();
+19 }</code></pre>
+<p>הקריאה ThePerfects(1, 1000) מדפיסה 6 28 496.</p>
+<h3 id="תרגיל-1-3">תרגיל 1 ▂</h3>
+<p>מה יודפס?</p>
+<pre class="csharp"><code>1 for (int i = 1; i &lt;= 12; i++)
+2 if (12 % i == 0)
+3 Console.Write(i + &quot; &quot;);</code></pre>
+<h3 id="תרגיל-2-3">תרגיל 2 ▂</h3>
+<pre class="csharp"><code>1 static int CountDivisors(int n)
+2 {
+3 int count = 0;
+4 for (int i = 1; i &lt;= n; i++)
+5 if (n % i == 0)
+6 count++;
+7 return count;
+8 }</code></pre>
+<p>עקבו אחרי הקריאה CountDivisors(10) ומלאו את הטבלה. מה הפעולה
+מחזירה?</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 22%" />
+<col style="width: 36%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>i</th>
+<th>n % i</th>
+<th>n % i == 0</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>(הוסיפו שורות לפי הצורך.)</p>
+<h3 id="תרגיל-3-3">תרגיל 3 ▂</h3>
+<p>בלי לכתוב קוד: מה מחזירות הקריאות SumDivisors(12), SumDivisors(28),
+SumDivisors(7) ו־SumDivisors(1)? אילו מהמספרים 12, 28 ו־7 מושלמים?</p>
+<h3 id="תרגיל-4-3">תרגיל 4 ▂▄</h3>
+<p>כתבו פעולה IsPrime שמקבלת מספר שלם חיובי n ומחזירה true אם n ראשוני.
+מספר ראשוני הוא מספר גדול מ־1 שיש לו בדיוק שני מחלקים: 1 והוא עצמו.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 69%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>13</td>
+<td>true</td>
+<td>המחלקים: 1, 13</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>false</td>
+<td>3 מחלק את 9</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>true</td>
+<td>הראשוני הזוגי היחיד</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>false</td>
+<td>ל־1 יש מחלק אחד בלבד</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-5-3">תרגיל 5 ▂▄</h3>
+<p>הפעולה הבאה מחזירה false עבור כל מספר, גם עבור 7. מצאו את השגיאה
+ותקנו.</p>
+<pre class="csharp"><code>1 static bool IsPrime(int n)
+2 {
+3 for (int i = 1; i &lt; n; i++)
+4 if (n % i == 0)
+5 return false;
+6 return true;
+7 }</code></pre>
+<h3 id="תרגיל-6-3">תרגיל 6 ▂▄</h3>
+<p>מספר <strong>שופע</strong> הוא מספר שסכום המחלקים האמיתיים שלו גדול
+ממנו. למשל 12: הסכום 1 + 2 + 3 + 4 + 6 הוא 16.</p>
+<p>א. כתבו פעולה IsAbundant שמקבלת מספר שלם חיובי ומחזירה true אם הוא
+שופע. חובה להשתמש ב־SumDivisors.</p>
+<p>ב. כתבו פעולה PrintAbundant שמקבלת שני מספרים low ו־high ומדפיסה את
+כל המספרים השופעים בטווח. חובה להשתמש בסעיף א.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 66%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1, 30</td>
+<td>12 18 20 24 30</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-7-מלכודת-3">תרגיל 7 ▂▄ – מלכודת</h3>
+<p>תלמיד כתב בשורה 5 של CountDivisors (תרגיל 2) את התנאי i % n == 0
+במקום n % i == 0. מה תחזיר הפעולה עבור 6? ועבור כל מספר אחר? הסבירו
+למה.</p>
+<h3 id="תרגיל-8-3">תרגיל 8 ▂▄▆</h3>
+<p>מספר <strong>חזק</strong> הוא מספר שכל הספרות שלו מחלקות אותו. מספר
+שיש בו הספרה 0 אינו חזק (אי אפשר לחלק ב־0). למשל 128 חזק, כי 1, 2 ו־8
+מחלקים את 128. המספר 124 חזק גם הוא. המספר 105 אינו חזק.</p>
+<p>א. כתבו פעולה IsStrong שמקבלת מספר שלם חיובי ומחזירה true אם הוא חזק.
+שימו לב: הלולאה מפרקת את המספר, ולכן צריך לשמור עותק שלו.</p>
+<p>ב. כתבו תוכנית שמדפיסה את כל המספרים החזקים הדו־ספרתיים ואת מספרם.
+חובה להשתמש בסעיף א.</p>
+<h2 id="שיעור-5-לולאה-מקוננת">שיעור 5 – לולאה מקוננת</h2>
+<p>לולאה מקוננת היא לולאה בתוך לולאה. הלולאה הפנימית רצה
+<strong>כולה</strong> בכל סיבוב של הלולאה החיצונית, ולכן השורה שבתוך
+הפנימית מתבצעת (מספר סיבובי החיצונית) כפול (מספר סיבובי הפנימית) פעמים.
+למשתנה של הלולאה הפנימית נותנים שם אחר, למשל j.</p>
+<pre class="csharp"><code>1 for (int i = 1; i &lt;= 5; i++)
+2 {
+3 for (int j = 1; j &lt;= 5; j++)
+4 Console.Write(i * j + &quot;\t&quot;);
+5 Console.WriteLine();
+6 }</code></pre>
+<p>גם קריאה לפעולה עם לולאה, מתוך לולאה, היא לולאה מקוננת. הפעולה הבאה
+מדפיסה את כל הראשוניים בטווח: הלולאה החיצונית עוברת על המספרים, והלולאה
+הפנימית נמצאת בתוך IsPrime.</p>
+<pre class="csharp"><code>1 static bool IsPrime(int n)
+2 {
+3 if (n &lt; 2)
+4 return false;
+5 for (int i = 2; i &lt; n; i++)
+6 if (n % i == 0)
+7 return false;
+8 return true;
+9 }
+10 static void PrintPrimes(int low, int high)
+11 {
+12 for (int n = low; n &lt;= high; n++)
+13 if (IsPrime(n))
+14 Console.Write(n + &quot; &quot;);
+15 Console.WriteLine();
+16 }</code></pre>
+<h3 id="תרגיל-1-4">תרגיל 1 ▂</h3>
+<p>מה יודפס?</p>
+<pre class="csharp"><code>1 for (int i = 1; i &lt;= 3; i++)
+2 {
+3 for (int j = 1; j &lt;= i; j++)
+4 Console.Write(j);
+5 Console.WriteLine();
+6 }</code></pre>
+<h3 id="תרגיל-2-4">תרגיל 2 ▂</h3>
+<p>כמה כוכביות תדפיס התוכנית? מלאו את הטבלה.</p>
+<pre class="csharp"><code>1 for (int i = 1; i &lt;= 4; i++)
+2 for (int j = i; j &lt;= 4; j++)
+3 Console.Write(&quot;*&quot;);</code></pre>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 24%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>i</th>
+<th>ערכי j</th>
+<th>כוכביות בסיבוב</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-3-4">תרגיל 3 ▂</h3>
+<p>כתבו פעולה PrintTable שמקבלת מספר שלם חיובי n ומדפיסה לוח כפל בגודל n
+על n. בין המספרים בשורה יש רווח.</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 83%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>1 2 3 / 2 4 6 / 3 6 9 (שלוש שורות)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-4-4">תרגיל 4 ▂▄</h3>
+<p>התוכנית הבאה אמורה להדפיס שלוש שורות של 123, אבל היא לא מסתיימת. מצאו
+את השגיאה והסבירו מה קורה.</p>
+<pre class="csharp"><code>1 for (int i = 1; i &lt;= 3; i++)
+2 {
+3 for (int j = 1; j &lt;= 3; i++)
+4 Console.Write(j);
+5 Console.WriteLine();
+6 }</code></pre>
+<h3 id="תרגיל-5-4">תרגיל 5 ▂▄</h3>
+<p>א. כתבו את הפעולה PrintPrimes מתחילת השיעור <strong>בלי</strong>
+לקרוא ל־IsPrime: כל הקוד בתוך פעולה אחת, עם לולאה מקוננת ודגל.</p>
+<p>ב. איזו גרסה קלה יותר לקריאה ולבדיקה? מה היתרון של פעולת עזר?</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 76%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2, 30</td>
+<td>2 3 5 7 11 13 17 19 23 29</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-6-4">תרגיל 6 ▂▄</h3>
+<p>כתבו תוכנית שמדפיסה את כל הזוגות (a, b) שבהם 1 ≤ a &lt; b ≤ 10 והסכום
+a + b ראשוני, ובסוף את מספר הזוגות. היעזרו ב־IsPrime.</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 37%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>אין</td>
+<td>(1, 2) (1, 4) ... (9, 10) ובסוף 18</td>
+<td>b מתחיל מ־a + 1, כדי שלא יהיו זוגות כפולים</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-7-מלכודת-4">תרגיל 7 ▂▄ – מלכודת</h3>
+<p>התוכנית אמורה להדפיס בכל שורה i את הסכום 1 + 2 + ... + i, כלומר 1, 3,
+6.</p>
+<pre class="csharp"><code>1 int sum = 0;
+2 for (int i = 1; i &lt;= 3; i++)
+3 {
+4 for (int j = 1; j &lt;= i; j++)
+5 sum = sum + j;
+6 Console.WriteLine(sum);
+7 }</code></pre>
+<p>א. מה היא מדפיסה בפועל?</p>
+<p>ב. העבירו שורה אחת למקום אחר כדי לתקן. איזו, ולאן?</p>
+<h3 id="תרגיל-8-4">תרגיל 8 ▂▄▆</h3>
+<p>טענה (השערת גולדבך): כל מספר זוגי גדול מ־2 הוא סכום של שני מספרים
+ראשוניים. למשל 10 = 3 + 7.</p>
+<p>א. כתבו פעולה IsSumOfTwoPrimes שמקבלת מספר זוגי n ומחזירה true אם יש
+שני ראשוניים שסכומם n. חובה להשתמש ב־IsPrime.</p>
+<p>ב. כתבו תוכנית שבודקת את הטענה לכל המספרים הזוגיים מ־4 עד 1000,
+ומדפיסה true או false. חובה להשתמש בסעיף א.</p>
+<p>ג. כמה לולאות מקוננות יש בפתרון שלכם, כולל הלולאות שבתוך הפעולות?</p>
+<h2 id="שאלות-מסכמות-בסגנון-בגרות">שאלות מסכמות בסגנון בגרות</h2>
+<p>ענו על <strong>שתיים</strong> מתוך שלוש השאלות. כל שאלה שווה 50
+נקודות. בשאלות 2 ו־3 כתבו בתשובה גם את הקוד של כל פעולת עזר, גם אם היא
+מופיעה בדף התבניות.</p>
+<h3 id="שאלה-1-מעקב-והנדסה-הפוכה">שאלה 1 – מעקב והנדסה הפוכה</h3>
+<p>לפניכם הפעולה Secret, שמקבלת מספר שלם חיובי n.</p>
+<pre class="csharp"><code>1 static int Secret(int n)
+2 {
+3 int prev = n % 10;
+4 n = n / 10;
+5 int count = 1, max = 1;
+6 while (n &gt; 0)
+7 {
+8 int d = n % 10;
+9 if (d &lt; prev)
+10 count++;
+11 else
+12 count = 1;
+13 if (count &gt; max)
+14 max = count;
+15 prev = d;
+16 n = n / 10;
+17 }
+18 return max;
+19 }</code></pre>
+<p>א. עקבו בטבלה אחרי הקריאה Secret(2513479). העמודות: n, d, prev, d
+&lt; prev, count, max. מה הפעולה מחזירה?</p>
+<p>ב. מה מחזירה הפעולה Secret באופן כללי? תארו את המטרה ולא את
+השורות.</p>
+<p>ג. תנו מספר בן 5 ספרות שעבורו הפעולה מחזירה 5, ומספר בן 5 ספרות
+שעבורו היא מחזירה 1.</p>
+<p>ד. איזה שינוי בשורה 9 יגרום לפעולה להחזיר את אורך הרצף הארוך ביותר של
+ספרות <strong>שאינן יורדות</strong> משמאל לימין (מותר גם שתי ספרות שוות
+ברצף)?</p>
+<h3 id="שאלה-2-מספרים-ראשוניים-תאומים">שאלה 2 – מספרים ראשוניים
+תאומים</h3>
+<p>שני מספרים ראשוניים נקראים <strong>תאומים</strong> אם ההפרש ביניהם
+הוא 2. לדוגמה, 11 ו־13 תאומים, וגם 5 ו־7.</p>
+<p>א. כתבו פעולה IsTwin שמקבלת מספר שלם חיובי n ומחזירה true אם n ו־n +
+2 שניהם ראשוניים. כתבו גם את הפעולה IsPrime שבה אתם משתמשים.</p>
+<p>ב. כתבו פעולה CountTwins שמקבלת שני מספרים low ו־high. הפעולה מדפיסה
+כל זוג תאומים (n, n + 2) שבו n בטווח, ומחזירה את מספר הזוגות. חובה
+להשתמש בסעיף א.</p>
+<p>למשל, הקריאה CountTwins(1, 50) מדפיסה (3, 5) (5, 7) (11, 13) (17, 19)
+(29, 31) (41, 43) ומחזירה 6.</p>
+<p>ג. טענה: "בכל זוג תאומים (n, n + 2) שבו n ≥ 5, המספר n + 1 מתחלק
+ב־6". כתבו תוכנית שבודקת את הטענה לכל n בין 5 ל־1000, ומדפיסה Claim is
+true או Claim is false. חובה להשתמש בסעיף א.</p>
+<h3 id="שאלה-3-קוד-כספת">שאלה 3 – קוד כספת</h3>
+<p>קוד של כספת הוא מספר בן 4 ספרות. קוד <strong>תקין</strong> אם
+מתקיימים שני התנאים:</p>
+<ul>
+<li><p>אין בו שתי ספרות סמוכות שוות.</p></li>
+<li><p>סכום הספרות שלו זוגי.</p></li>
+</ul>
+<p>למשל, 1357 ו־4040 תקינים. 1337 לא תקין (שתי ספרות 3 סמוכות), וגם 1235
+לא תקין (סכום הספרות 11).</p>
+<p>א. כתבו פעולה NoAdjacentEqual שמקבלת מספר שלם חיובי ומחזירה true אם
+אין בו שתי ספרות סמוכות שוות.</p>
+<p>ב. כתבו פעולה IsValidCode שמקבלת מספר שלם ומחזירה true אם הוא קוד
+תקין, כולל הבדיקה שיש לו בדיוק 4 ספרות. חובה להשתמש בסעיף א.</p>
+<p>ג. כתבו תוכנית שעוברת על כל המספרים מ־1000 עד 9999, ומדפיסה כמה קודים
+תקינים יש, ומה האורך של הרצף הארוך ביותר של קודים תקינים עוקבים (כלומר
+מספרים צמודים, כמו n ו־n + 1, שכולם תקינים). חובה להשתמש בסעיף ב.</p>
+<h1 id="פתרונות-ומחוון">פתרונות ומחוון</h1>
+<p>כל הפלטים וטבלאות המעקב בלשונית הזו נבדקו בהרצה במהדר C#‏. בתרגילי
+כתיבה יש יותר מפתרון נכון אחד; הפתרון כאן הוא דוגמה.</p>
+<h2 id="שיעור-1-prev">שיעור 1 – prev</h2>
+<p><strong>תרגיל 1.</strong> יודפס 2. ההשוואות: 3 &gt; 5 לא, 8 &gt; 3
+כן, 8 &gt; 8 לא, 10 &gt; 8 כן.</p>
+<p><strong>תרגיל 2.</strong> הפעולה מחזירה false.</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 15%" />
+<col style="width: 28%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>n</th>
+<th>prev</th>
+<th>n % 10</th>
+<th>n % 10 &gt;= prev</th>
+<th>ערך מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>132</td>
+<td>8</td>
+<td>2</td>
+<td>false</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td>2</td>
+<td>3</td>
+<td>true</td>
+<td>false</td>
+</tr>
+</tbody>
+</table>
+<p>עבור 1358 היא מחזירה true: הספרות 5, 3, 1 קטנות כל אחת מהספרה
+שמימינה.</p>
+<p><strong>תרגיל 3.</strong></p>
+<pre class="csharp"><code>1 int count = 0;
+2 int prev = int.Parse(Console.ReadLine());
+3 for (int i = 2; i &lt;= 10; i++)
+4 {
+5 int num = int.Parse(Console.ReadLine());
+6 if (num == prev)
+7 count++;
+8 prev = num;
+9 }
+10 Console.WriteLine(count);</code></pre>
+<p><strong>תרגיל 4.</strong> בשורה 6 prev מקבל את num לפני ההשוואה, ולכן
+בשורה 7 משווים את num לעצמו, והתנאי תמיד false. מתקנים: מעבירים את prev
+= num אל אחרי ה־if. עבור 5, 3, 8, 8, 10 התוכנית המתוקנת מדפיסה 2.</p>
+<p><strong>תרגיל 5.</strong> משאירים את המבנה של IsAscendingDigits,
+ומשנים שני דברים: במקום return false מוסיפים 1 למונה, והתנאי הוא
+שוויון.</p>
+<pre class="csharp"><code>1 static int CountEqualNeighbors(int n)
+2 {
+3 int count = 0;
+4 int prev = n % 10;
+5 n = n / 10;
+6 while (n &gt; 0)
+7 {
+8 if (n % 10 == prev)
+9 count++;
+10 prev = n % 10;
+11 n = n / 10;
+12 }
+13 return count;
+14 }</code></pre>
+<p><strong>תרגיל 6.</strong> שילוב של prev ומקסימום. מאתחלים את max ל־0,
+ולכן כשאין אף עלייה יודפס 0.</p>
+<pre class="csharp"><code>1 int max = 0;
+2 int prev = int.Parse(Console.ReadLine());
+3 for (int i = 2; i &lt;= 7; i++)
+4 {
+5 int t = int.Parse(Console.ReadLine());
+6 if (t - prev &gt; max)
+7 max = t - prev;
+8 prev = t;
+9 }
+10 Console.WriteLine(max);</code></pre>
+<p><strong>תרגיל 7.</strong> א. יודפס 3, והתשובה הנכונה היא 2 (רק 6 &gt;
+2 ו־3 &gt; 1). ב. האיבר הראשון מושווה ל־0, שאינו חלק מהקלט, ונספר בטעות
+כעלייה. מתקנים: קולטים את האיבר הראשון לתוך prev לפני הלולאה, והלולאה
+רצה מ־2 עד 5.</p>
+<p><strong>תרגיל 8.</strong> א. הפעולה מחזירה 2.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 41%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>n</th>
+<th>prev</th>
+<th>n % 10</th>
+<th>n % 10 + prev == 10</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4637</td>
+<td>2</td>
+<td>7</td>
+<td>false (9)</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>463</td>
+<td>7</td>
+<td>3</td>
+<td>true</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>46</td>
+<td>3</td>
+<td>6</td>
+<td>false (9)</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>6</td>
+<td>4</td>
+<td>true</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>ב. הפעולה מחזירה כמה זוגות של ספרות סמוכות יש במספר שסכומן 10. ג.
+למשל 5555, 1919 או 3737.</p>
+<h3 id="טעויות-נפוצות-בשיעור-1">טעויות נפוצות בשיעור 1</h3>
+<ul>
+<li><p>עדכון prev לפני ההשוואה (תרגיל 4).</p></li>
+<li><p>אתחול prev ל־0 במקום לאיבר הראשון (תרגיל 7).</p></li>
+<li><p>לולאה מ־1 עד 10 אחרי שכבר קלטו איבר אחד: נקלט איבר אחד יותר
+מדי.</p></li>
+</ul>
+<h2 id="שיעור-2-דגל-ובדיקת-טענה-על-טווח">שיעור 2 – דגל ובדיקת טענה על
+טווח</h2>
+<p><strong>תרגיל 1.</strong> יודפס True, כי 8 · 8 = 64 &gt; 50. עם 100
+יודפס False: גם 10 · 10 = 100 אינו גדול מ־100.</p>
+<p><strong>תרגיל 2.</strong> יודפס Not all passed.</p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 20%" />
+<col style="width: 33%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>i</th>
+<th>grade</th>
+<th>grade &lt; 55</th>
+<th>allPass</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>70</td>
+<td>false</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>45</td>
+<td>true</td>
+<td>false</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>90</td>
+<td>false</td>
+<td>false</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 3.</strong> אין לעצור באמצע, כי צריך לקלוט את כל 15
+המספרים.</p>
+<pre class="csharp"><code>1 bool hasNeg = false;
+2 for (int i = 1; i &lt;= 15; i++)
+3 {
+4 int num = int.Parse(Console.ReadLine());
+5 if (num &lt; 0)
+6 hasNeg = true;
+7 }
+8 if (hasNeg)
+9 Console.WriteLine(&quot;Has negative&quot;);
+10 else
+11 Console.WriteLine(&quot;No negative&quot;);</code></pre>
+<p><strong>תרגיל 4.</strong> ה־else בשורות 7–8 מחזיר את הדגל ל־true בכל
+ציון עובר, ולכן הדגל זוכר רק את הציון האחרון. מוחקים את שורות 7–8. כדאי
+להוסיף גם else בסוף, שמדפיס Not all passed.</p>
+<p><strong>תרגיל 5.</strong> פתרון עם דגל. גם return true בתוך הלולאה
+ו־return false בסוף הוא פתרון נכון.</p>
+<pre class="csharp"><code>1 static bool HasDigit(int n, int d)
+2 {
+3 bool found = false;
+4 while (n &gt; 0)
+5 {
+6 if (n % 10 == d)
+7 found = true;
+8 n = n / 10;
+9 }
+10 return found;
+11 }</code></pre>
+<p><strong>תרגיל 6.</strong> הפלט: Claim is true. התנאי &amp;&amp; ok
+בשורה 5 שומר את הדוגמה הנגדית הראשונה בלבד.</p>
+<pre class="csharp"><code>1 bool ok = true;
+2 int bad = 0;
+3 for (int n = 10; n &lt;= 99; n++)
+4 {
+5 if ((n - SumDigits(n)) % 9 != 0 &amp;&amp; ok)
+6 {
+7 ok = false;
+8 bad = n;
+9 }
+10 }
+11 if (ok)
+12 Console.WriteLine(&quot;Claim is true&quot;);
+13 else
+14 Console.WriteLine(&quot;Counterexample: &quot; + bad);</code></pre>
+<p><strong>תרגיל 7.</strong> א. יודפסו 20 שורות, ובכל אחת True. ב.
+התוכנית עונה על כל מספר בנפרד, ולא על הטענה כולה. הדפסה אחת אחרי
+הלולאה:</p>
+<pre class="csharp"><code>1 bool ok = true;
+2 for (int n = 1; n &lt;= 20; n++)
+3 {
+4 if (n * n % 4 &gt; 1)
+5 ok = false;
+6 }
+7 Console.WriteLine(ok);</code></pre>
+<p><strong>תרגיל 8.</strong> ב. הטענה לא נכונה. יודפס 124 34: הדוגמה
+הנגדית הראשונה היא 124, ויש 34 מספרים זוגיים כאלה (מתוך 84 מספרים
+תלת־ספרתיים עם ספרות עולות).</p>
+<pre class="csharp"><code>1 int first = 0, count = 0;
+2 for (int n = 100; n &lt;= 999; n++)
+3 {
+4 if (IsAscendingDigits(n) &amp;&amp; n % 2 == 0)
+5 {
+6 if (count == 0)
+7 first = n;
+8 count++;
+9 }
+10 }
+11 if (count == 0)
+12 Console.WriteLine(&quot;Claim is true&quot;);
+13 else
+14 Console.WriteLine(first + &quot; &quot; + count);</code></pre>
+<h3 id="טעויות-נפוצות-בשיעור-2">טעויות נפוצות בשיעור 2</h3>
+<ul>
+<li><p>else שמחזיר את הדגל לערך ההתחלתי (תרגיל 4).</p></li>
+<li><p>הדפסה בתוך הלולאה במקום אחריה (תרגיל 7).</p></li>
+<li><p>דגל "כל" שמתחיל ב־false, או דגל "קיים" שמתחיל ב־true.</p></li>
+<li><p>return מוקדם בתוך Main כשצריך לקלוט את כל הקלט.</p></li>
+</ul>
+<h2 id="שיעור-3-רצף-ורצף-ארוך-ביותר-1">שיעור 3 – רצף ורצף ארוך
+ביותר</h2>
+<p><strong>תרגיל 1.</strong> יודפס 3.</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>num</th>
+<th>num % 2 == 0</th>
+<th>count</th>
+<th>max</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4</td>
+<td>true</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>true</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>false</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>true</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>true</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>true</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>false</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>הלולאה נגמרת</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 2.</strong> יודפס 3 0. הרצפים הם 1–3, 5–7 וכן הלאה, כל
+אחד באורך 3. אחרי i = 20, שמתחלק ב־4, המונה מתאפס.</p>
+<p><strong>תרגיל 3.</strong></p>
+<pre class="csharp"><code>1 int count = 0, max = 0;
+2 for (int i = 1; i &lt;= 20; i++)
+3 {
+4 int num = int.Parse(Console.ReadLine());
+5 if (num &gt; 0)
+6 {
+7 count++;
+8 if (count &gt; max)
+9 max = count;
+10 }
+11 else
+12 count = 0;
+13 }
+14 Console.WriteLine(max);</code></pre>
+<p><strong>תרגיל 4.</strong> המקסימום מתעדכן רק כשהרצף נשבר (בשורות
+9–10). רצף שמסתיים בסוף הקלט, כמו 2, 4, 6, לא נבדק אף פעם. מתקנים:
+מעדכנים את max מיד אחרי count++, כמו בתוכנית שבתחילת השיעור. אפשרות
+אחרת: לבדוק שוב את count אחרי הלולאה.</p>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>1 static int LongestRunOfDigit(int n, int d)
+2 {
+3 int count = 0, max = 0;
+4 while (n &gt; 0)
+5 {
+6 if (n % 10 == d)
+7 {
+8 count++;
+9 if (count &gt; max)
+10 max = count;
+11 }
+12 else
+13 count = 0;
+14 n = n / 10;
+15 }
+16 return max;
+17 }</code></pre>
+<p><strong>תרגיל 6.</strong> המונה מתחיל ב־1, כי האיבר הראשון הוא רצף
+באורך 1.</p>
+<pre class="csharp"><code>1 int prev = int.Parse(Console.ReadLine());
+2 int count = 1, max = 1;
+3 for (int i = 2; i &lt;= 10; i++)
+4 {
+5 int num = int.Parse(Console.ReadLine());
+6 if (num &gt; prev)
+7 {
+8 count++;
+9 if (count &gt; max)
+10 max = count;
+11 }
+12 else
+13 count = 1;
+14 prev = num;
+15 }
+16 Console.WriteLine(max);</code></pre>
+<p><strong>תרגיל 7.</strong> א. יודפס 2, והתשובה הנכונה היא 3 (הרצף 3,
+5, 8). ב. המונה סופר עליות ולא איברים. משנים את האתחול בשורה 2 ל־count =
+1, max = 1, ואת שורה 13 ל־count = 1.</p>
+<p><strong>תרגיל 8.</strong> א.</p>
+<pre class="csharp"><code>1 static int LongestEqualRun(int n)
+2 {
+3 int prev = n % 10;
+4 n = n / 10;
+5 int count = 1, max = 1;
+6 while (n &gt; 0)
+7 {
+8 if (n % 10 == prev)
+9 {
+10 count++;
+11 if (count &gt; max)
+12 max = count;
+13 }
+14 else
+15 count = 1;
+16 prev = n % 10;
+17 n = n / 10;
+18 }
+19 return max;
+20 }</code></pre>
+<p>ב. מקסימום עם שמירת הערך. התנאי הוא &gt; ולא &gt;=, ולכן נשמר המספר
+הראשון. למשל עבור הקלט 12, 1222, 55, 90009, 7, 4411, 333, 1, 22, 3 יודפס
+1222.</p>
+<pre class="csharp"><code>1 int best = 0, bestRun = 0;
+2 for (int i = 1; i &lt;= 10; i++)
+3 {
+4 int num = int.Parse(Console.ReadLine());
+5 int run = LongestEqualRun(num);
+6 if (run &gt; bestRun)
+7 {
+8 bestRun = run;
+9 best = num;
+10 }
+11 }
+12 Console.WriteLine(best);</code></pre>
+<h3 id="טעויות-נפוצות-בשיעור-3">טעויות נפוצות בשיעור 3</h3>
+<ul>
+<li><p>עדכון המקסימום רק כשהרצף נשבר (תרגיל 4).</p></li>
+<li><p>אתחול המונה ל־0 ברצף שתלוי בקודם (תרגיל 7).</p></li>
+<li><p>שכחה לאפס את המונה ב־else, ואז הוא סופר את כל האיברים המתאימים
+ולא רצף.</p></li>
+</ul>
+<h2 id="שיעור-4-מחלקים-ומספר-מיוחד-1">שיעור 4 – מחלקים ו"מספר
+מיוחד"</h2>
+<p><strong>תרגיל 1.</strong> יודפס 1 2 3 4 6 12.</p>
+<p><strong>תרגיל 2.</strong> הפעולה מחזירה 4 (המחלקים 1, 2, 5, 10).</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 22%" />
+<col style="width: 36%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>i</th>
+<th>n % i</th>
+<th>n % i == 0</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>true</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>0</td>
+<td>true</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>1</td>
+<td>false</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>2</td>
+<td>false</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>0</td>
+<td>true</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>4</td>
+<td>false</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>3</td>
+<td>false</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>2</td>
+<td>false</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>1</td>
+<td>false</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>0</td>
+<td>true</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 3.</strong> SumDivisors(12) מחזירה 16, SumDivisors(28)
+מחזירה 28, SumDivisors(7) מחזירה 1, ו־SumDivisors(1) מחזירה 0. רק 28
+מושלם.</p>
+<p><strong>תרגיל 4.</strong> הבדיקה n &lt; 2 בהתחלה מטפלת ב־1. הלולאה
+מתחילה ב־2, כי כל מספר מתחלק ב־1.</p>
+<pre class="csharp"><code>1 static bool IsPrime(int n)
+2 {
+3 if (n &lt; 2)
+4 return false;
+5 for (int i = 2; i &lt; n; i++)
+6 if (n % i == 0)
+7 return false;
+8 return true;
+9 }</code></pre>
+<p>פתרון נכון נוסף: return CountDivisors(n) == 2; – פעולה שמשתמשת
+בפעולה.</p>
+<p><strong>תרגיל 5.</strong> הלולאה מתחילה ב־1, וכל מספר מתחלק ב־1. לכן
+כבר בסיבוב הראשון מוחזר false. מתקנים: מתחילים מ־i = 2, ומוסיפים טיפול
+ב־n &lt; 2.</p>
+<p><strong>תרגיל 6.</strong></p>
+<pre class="csharp"><code>1 static bool IsAbundant(int n)
+2 {
+3 return SumDivisors(n) &gt; n;
+4 }
+5 static void PrintAbundant(int low, int high)
+6 {
+7 for (int n = low; n &lt;= high; n++)
+8 if (IsAbundant(n))
+9 Console.Write(n + &quot; &quot;);
+10 Console.WriteLine();
+11 }</code></pre>
+<p><strong>תרגיל 7.</strong> עבור 6 הפעולה מחזירה 1, ועבור כל מספר חיובי
+אחר גם 1. התנאי i % n == 0 מתקיים רק כש־i == n, כי i קטן מ־n בכל שאר
+הסיבובים.</p>
+<p><strong>תרגיל 8.</strong> א. הלולאה מפרקת את temp, ולכן n נשאר שלם
+לבדיקה n % d. בודקים d == 0 לפני n % d, אחרת זו חלוקה ב־0.</p>
+<pre class="csharp"><code>1 static bool IsStrong(int n)
+2 {
+3 int temp = n;
+4 while (temp &gt; 0)
+5 {
+6 int d = temp % 10;
+7 if (d == 0 || n % d != 0)
+8 return false;
+9 temp = temp / 10;
+10 }
+11 return true;
+12 }</code></pre>
+<p>ב. יש 14 מספרים חזקים דו־ספרתיים: 11 12 15 22 24 33 36 44 48 55 66 77
+88 99.</p>
+<pre class="csharp"><code>1 int count = 0;
+2 for (int n = 10; n &lt;= 99; n++)
+3 {
+4 if (IsStrong(n))
+5 {
+6 Console.Write(n + &quot; &quot;);
+7 count++;
+8 }
+9 }
+10 Console.WriteLine();
+11 Console.WriteLine(count);</code></pre>
+<h3 id="טעויות-נפוצות-בשיעור-4">טעויות נפוצות בשיעור 4</h3>
+<ul>
+<li><p>i % n במקום n % i (תרגיל 7).</p></li>
+<li><p>לולאת ראשוני שמתחילה ב־1 (תרגיל 5), או שלא מטפלת ב־1.</p></li>
+<li><p>לולאת מחלקים אמיתיים עד n כולל: אז SumDivisors(6) מחזירה 12 ואף
+מספר לא יוצא מושלם.</p></li>
+<li><p>פירוק n עצמו כשצריך אותו אחר כך (תרגיל 8).</p></li>
+</ul>
+<h2 id="שיעור-5-לולאה-מקוננת-1">שיעור 5 – לולאה מקוננת</h2>
+<p><strong>תרגיל 1.</strong> שלוש שורות: 1, 12, 123.</p>
+<p><strong>תרגיל 2.</strong> 10 כוכביות, כולן בשורה אחת.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 24%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>i</th>
+<th>ערכי j</th>
+<th>כוכביות בסיבוב</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1, 2, 3, 4</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>2, 3, 4</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>3, 4</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>4</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 3.</strong></p>
+<pre class="csharp"><code>1 static void PrintTable(int n)
+2 {
+3 for (int i = 1; i &lt;= n; i++)
+4 {
+5 for (int j = 1; j &lt;= n; j++)
+6 Console.Write(i * j + &quot; &quot;);
+7 Console.WriteLine();
+8 }
+9 }</code></pre>
+<p><strong>תרגיל 4.</strong> בשורה 3 כתוב i++ במקום j++. המשתנה j נשאר
+1, ולכן התנאי j &lt;= 3 תמיד מתקיים והלולאה הפנימית לא מסתיימת. התוכנית
+מדפיסה 1 שוב ושוב (לולאה אינסופית).</p>
+<p><strong>תרגיל 5.</strong> א. הדגל מתחיל ב־(n &gt;= 2), כדי שהמספר 1
+לא יודפס.</p>
+<pre class="csharp"><code>1 static void PrintPrimes2(int low, int high)
+2 {
+3 for (int n = low; n &lt;= high; n++)
+4 {
+5 bool prime = n &gt;= 2;
+6 for (int i = 2; i &lt; n; i++)
+7 if (n % i == 0)
+8 prime = false;
+9 if (prime)
+10 Console.Write(n + &quot; &quot;);
+11 }
+12 Console.WriteLine();
+13 }</code></pre>
+<p>ב. הגרסה עם IsPrime קלה יותר: כל פעולה עושה דבר אחד, אפשר לבדוק את
+IsPrime לבד, ואפשר להשתמש בה שוב (תרגילים 6 ו־8). זה גם המבנה של סעיף א'
+וסעיף ב' בבגרות.</p>
+<p><strong>תרגיל 6.</strong> יש 18 זוגות: (1, 2) (1, 4) (1, 6) (1, 10)
+(2, 3) (2, 5) (2, 9) (3, 4) (3, 8) (3, 10) (4, 7) (4, 9) (5, 6) (5, 8)
+(6, 7) (7, 10) (8, 9) (9, 10).</p>
+<pre class="csharp"><code>1 int count = 0;
+2 for (int a = 1; a &lt;= 10; a++)
+3 {
+4 for (int b = a + 1; b &lt;= 10; b++)
+5 {
+6 if (IsPrime(a + b))
+7 {
+8 Console.Write(&quot;(&quot; + a + &quot;, &quot; + b + &quot;) &quot;);
+9 count++;
+10 }
+11 }
+12 }
+13 Console.WriteLine();
+14 Console.WriteLine(count);</code></pre>
+<p><strong>תרגיל 7.</strong> א. מודפסים 1, 4, 10, כי sum ממשיך לצבור
+מהסיבוב הקודם. ב. מעבירים את int sum = 0 משורה 1 לתוך הלולאה החיצונית,
+לפני הלולאה הפנימית. אז מודפסים 1, 3, 6.</p>
+<p><strong>תרגיל 8.</strong> א. מספיק לבדוק את a עד n / 2, כי אחרי האמצע
+הזוגות חוזרים.</p>
+<pre class="csharp"><code>1 static bool IsSumOfTwoPrimes(int n)
+2 {
+3 for (int a = 2; a &lt;= n / 2; a++)
+4 if (IsPrime(a) &amp;&amp; IsPrime(n - a))
+5 return true;
+6 return false;
+7 }</code></pre>
+<p>ב. הפלט True.</p>
+<pre class="csharp"><code>1 bool ok = true;
+2 for (int n = 4; n &lt;= 1000; n = n + 2)
+3 if (!IsSumOfTwoPrimes(n))
+4 ok = false;
+5 Console.WriteLine(ok);</code></pre>
+<p>ג. שלוש רמות של לולאות: הלולאה על n ב־Main, הלולאה על a
+ב־IsSumOfTwoPrimes, והלולאה בתוך IsPrime.</p>
+<h3 id="טעויות-נפוצות-בשיעור-5">טעויות נפוצות בשיעור 5</h3>
+<ul>
+<li><p>קידום של המשתנה החיצוני בלולאה הפנימית (תרגיל 4).</p></li>
+<li><p>צובר או דגל שמאותחלים מחוץ ללולאה החיצונית במקום בתוכה (תרגיל
+7).</p></li>
+<li><p>שתי לולאות עם אותו שם משתנה i: שגיאת קומפילציה ב־C#‏.</p></li>
+<li><p>b שמתחיל מ־1 במקום מ־a + 1, ואז כל זוג מודפס פעמיים (תרגיל
+6).</p></li>
+</ul>
+<h2 id="שאלות-מסכמות-פתרונות-ומחוון">שאלות מסכמות – פתרונות ומחוון</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>א. הפעולה מחזירה 5. שורות 3–5 קובעות prev = 9, n = 251347, count = 1,
+max = 1. בטבלה, prev הוא הערך לפני שורה 15.</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 21%" />
+<col style="width: 15%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>n</th>
+<th>d</th>
+<th>prev</th>
+<th>d &lt; prev</th>
+<th>count</th>
+<th>max</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>251347</td>
+<td>7</td>
+<td>9</td>
+<td>true</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>25134</td>
+<td>4</td>
+<td>7</td>
+<td>true</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>2513</td>
+<td>3</td>
+<td>4</td>
+<td>true</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>251</td>
+<td>1</td>
+<td>3</td>
+<td>true</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>5</td>
+<td>1</td>
+<td>false</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>2</td>
+<td>5</td>
+<td>true</td>
+<td>2</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>ב. הפעולה מחזירה את אורך הרצף הארוך ביותר של ספרות סמוכות שעולות
+משמאל לימין (כל ספרה גדולה מזו שמשמאלה). במספר 2513479 זה הרצף
+13479.</p>
+<p>ג. מחזירה 5: למשל 12345 או 13579. מחזירה 1: למשל 54321 או 11111.</p>
+<p>ד. משנים את התנאי ל־(d &lt;= prev).</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 64%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סעיף</th>
+<th>רכיב</th>
+<th>נקודות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>א</td>
+<td>ערכים התחלתיים נכונים (prev = 9, n = 251347)</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>א</td>
+<td>שש שורות המעקב (2 נק' לשורה)</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>א</td>
+<td>עצירה בזמן וערך מוחזר 5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>ב</td>
+<td>ניסוח כללי: רצף עולה, ספרות סמוכות, הארוך ביותר</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>ג</td>
+<td>כל דוגמה נכונה בת 5 ספרות</td>
+<td>5 + 5</td>
+</tr>
+<tr class="even">
+<td>ד</td>
+<td>התנאי d &lt;= prev</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>הורדות: בסעיף ב, "סופרת ספרות עולות" בלי המילה רצף (5−). כיוון הפוך,
+מימין לשמאל (3−). בסעיף ד, שינוי של שורה אחרת מלבד 9 (כל הסעיף).</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<pre class="csharp"><code>1 static bool IsPrime(int n)
+2 {
+3 if (n &lt; 2)
+4 return false;
+5 for (int i = 2; i &lt; n; i++)
+6 if (n % i == 0)
+7 return false;
+8 return true;
+9 }
+10 static bool IsTwin(int n)
+11 {
+12 return IsPrime(n) &amp;&amp; IsPrime(n + 2);
+13 }
+14 static int CountTwins(int low, int high)
+15 {
+16 int count = 0;
+17 for (int n = low; n &lt;= high; n++)
+18 {
+19 if (IsTwin(n))
+20 {
+21 Console.Write(&quot;(&quot; + n + &quot;, &quot; + (n + 2) + &quot;) &quot;);
+22 count++;
+23 }
+24 }
+25 Console.WriteLine();
+26 return count;
+27 }</code></pre>
+<p>ג. הפלט: Claim is true.</p>
+<pre class="csharp"><code>1 bool ok = true;
+2 for (int n = 5; n &lt;= 1000; n++)
+3 if (IsTwin(n) &amp;&amp; (n + 1) % 6 != 0)
+4 ok = false;
+5 if (ok)
+6 Console.WriteLine(&quot;Claim is true&quot;);
+7 else
+8 Console.WriteLine(&quot;Claim is false&quot;);</code></pre>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 64%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סעיף</th>
+<th>רכיב</th>
+<th>נקודות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>א</td>
+<td>IsPrime נכונה, כולל הטיפול ב־1</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>א</td>
+<td>IsTwin עם שתי קריאות ל־IsPrime</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>ב</td>
+<td>לולאה מ־low עד high כולל</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>ב</td>
+<td>קריאה ל־IsTwin, הדפסת הזוג בפורמט נכון</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>ב</td>
+<td>מונה ו־return</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>ג</td>
+<td>דגל שמתחיל ב־true ונכבה בדוגמה נגדית</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>ג</td>
+<td>שימוש ב־IsTwin ובתנאי (n + 1) % 6</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>ג</td>
+<td>הדפסה אחת אחרי הלולאה</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>הורדות: IsPrime שמחזירה true עבור 1 (3−). בסעיף ב בלי קריאה ל־IsTwin
+(עד 10−). בסעיף ג הדפסה בתוך הלולאה (5−).</p>
+<h3 id="שאלה-3">שאלה 3</h3>
+<pre class="csharp"><code>1 static bool NoAdjacentEqual(int n)
+2 {
+3 int prev = n % 10;
+4 n = n / 10;
+5 while (n &gt; 0)
+6 {
+7 if (n % 10 == prev)
+8 return false;
+9 prev = n % 10;
+10 n = n / 10;
+11 }
+12 return true;
+13 }
+14 static int SumDigits(int n)
+15 {
+16 int sum = 0;
+17 while (n &gt; 0)
+18 {
+19 sum = sum + n % 10;
+20 n = n / 10;
+21 }
+22 return sum;
+23 }
+24 static bool IsValidCode(int n)
+25 {
+26 if (n &lt; 1000 || n &gt; 9999)
+27 return false;
+28 return NoAdjacentEqual(n) &amp;&amp; SumDigits(n) % 2 == 0;
+29 }</code></pre>
+<p>ג. הפלט: Valid codes: 3321, ואחריו Longest run: 2. שני מספרים צמודים
+שנבדלים רק בספרת האחדות הם בעלי סכום ספרות זוגי ואי־זוגי לסירוגין, ולכן
+רצף באורך 2 קורה רק במעבר עשרת, למשל 1029 ו־1030.</p>
+<pre class="csharp"><code>1 int count = 0, run = 0, max = 0;
+2 for (int n = 1000; n &lt;= 9999; n++)
+3 {
+4 if (IsValidCode(n))
+5 {
+6 count++;
+7 run++;
+8 if (run &gt; max)
+9 max = run;
+10 }
+11 else
+12 run = 0;
+13 }
+14 Console.WriteLine(&quot;Valid codes: &quot; + count);
+15 Console.WriteLine(&quot;Longest run: &quot; + max);</code></pre>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 64%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סעיף</th>
+<th>רכיב</th>
+<th>נקודות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>א</td>
+<td>prev מאותחל מהספרה הראשונה ומתעדכן</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>א</td>
+<td>return false במקרה שסותר, return true בסוף</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>ב</td>
+<td>בדיקת 4 ספרות</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>ב</td>
+<td>קריאה לסעיף א ופעולת סכום ספרות כתובה</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>ב</td>
+<td>חיבור התנאים עם &amp;&amp;</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>ג</td>
+<td>לולאה על הטווח ומונה</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>ג</td>
+<td>רצף: מונה שמתאפס ומקסימום שמתעדכן בכל סיבוב</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>ג</td>
+<td>קריאה לסעיף ב והדפסות</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>הורדות: פעולת עזר שלא נכתבה בתשובה (עד 8−). מקסימום שמתעדכן רק כשהרצף
+נשבר (4−). בדיקה של הרצף על ספרות הקוד במקום על מספרים צמודים (כל הרכיב
+של הרצף).</p>
+
+</main></body></html>

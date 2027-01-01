@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף חזרה – משתנים, אופרטורים, תנאים ולולאות</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-foundations/index.html">מדמ&quot;ח יסודות (י–י&quot;א)</a> › <a href="../../cs-foundations/intro/index.html">מבוא</a></nav>
+<p class="dl">⬇ <a href="review.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-חזרה-מקיף-משתנים-אופרטורים-תנאים-ולולאות">דף חזרה מקיף:
+משתנים, אופרטורים, תנאים ולולאות</h1>
+<p><em>מדעי המחשב לקראת בגרות · שפת הדוגמאות: C# · הכנה לפני הנושא הבא:
+פונקציות</em></p>
+<blockquote>
+<p>הדוגמאות כתובות ב-C#. כל הקוד בדף נכתב בתוך Main, כי פונקציות עדיין
+לא נלמדו.</p>
+</blockquote>
+<h2 id="איך-עובדים-עם-הדף">איך עובדים עם הדף</h2>
+<ol type="1">
+<li><p>קוראים כל פרק ומריצים את הדוגמאות <strong>בראש ועל הנייר</strong>
+לפני שמריצים במחשב.</p></li>
+<li><p>פותרים את התרגילים בסוף <strong>לפני</strong> שמסתכלים
+בפתרונות.</p></li>
+<li><p>כל תרגיל שנתקעתם בו: בונים <strong>טבלת מעקב</strong> (פרק
+5).</p></li>
+</ol>
+<h2 id="מבנה-התוכנית">מבנה התוכנית</h2>
+<p>כרגע כל הקוד נכתב בתוך Main. בדף הזה מציגים רק את מה שבתוכה.</p>
+<pre class="csharp"><code>using System;
+
+class Program
+{
+static void Main(string[] args)
+{
+// all code in this page goes here
+}
+}</code></pre>
+<h2 id="משתנים-וטיפוסי-נתונים">1. משתנים וטיפוסי נתונים</h2>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 46%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>טיפוס</th>
+<th>משמעות</th>
+<th>דוגמה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>int</td>
+<td>מספר שלם</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>double</td>
+<td>מספר עשרוני</td>
+<td>4.5</td>
+</tr>
+<tr class="odd">
+<td>char</td>
+<td>תו בודד</td>
+<td>'A'</td>
+</tr>
+<tr class="even">
+<td>string</td>
+<td>מחרוזת</td>
+<td>"Dana"</td>
+</tr>
+<tr class="odd">
+<td>bool</td>
+<td>ערך בוליאני</td>
+<td>true / false</td>
+</tr>
+</tbody>
+</table>
+<pre class="csharp"><code>int age = 17;
+double price = 4.5;
+string name = &quot;Dana&quot;;
+bool ok = true;</code></pre>
+<p><strong>חשוב לזכור</strong></p>
+<ul>
+<li><p>= היא <strong>השמה</strong> (מכניסים ערך למשתנה), לא שוויון
+מתמטי.</p></li>
+<li><p>ב-C# חייבים להצהיר על טיפוס, ואי אפשר להצהיר פעמיים על אותו שם
+באותו תחום.</p></li>
+<li><p>כל פקודה נגמרת ב-;.</p></li>
+<li><p>החלפת ערכים בין שני משתנים דורשת משתנה עזר:</p></li>
+</ul>
+<pre class="csharp"><code>int temp = a;
+a = b;
+b = temp;</code></pre>
+<h2 id="קלט-ופלט">2. קלט ופלט</h2>
+<p>Console.ReadLine() מחזיר <strong>תמיד מחרוזת</strong>. כדי לחשב צריך
+להמיר עם int.Parse או double.Parse.</p>
+<pre class="csharp"><code>Console.WriteLine(&quot;Enter a number: &quot;);
+int n = int.Parse(Console.ReadLine());
+Console.WriteLine(&quot;Square: &quot; + n * n);</code></pre>
+<p>Console.WriteLine יורד שורה בסוף, Console.Write נשאר באותה שורה.</p>
+<h2 id="אופרטורים">3. אופרטורים</h2>
+<h3 id="אופרטורים-חשבוניים">אופרטורים חשבוניים</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 37%" />
+<col style="width: 21%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>אופרטור</th>
+<th>פעולה</th>
+<th>דוגמה</th>
+<th>תוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>+ - *</td>
+<td>חיבור, חיסור, כפל</td>
+<td>3 + 4 * 2</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>/ על שני int</td>
+<td><strong>חילוק שלם</strong></td>
+<td>7 / 2</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>/ כשאחד double</td>
+<td>חילוק רגיל</td>
+<td>7.0 / 2</td>
+<td>3.5</td>
+</tr>
+<tr class="even">
+<td>%</td>
+<td>שארית</td>
+<td>7 % 2</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Math.Pow</td>
+<td>חזקה (מחזיר double)</td>
+<td>Math.Pow(2, 3)</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>ב-C# אין // ואין **. החילוק / בין שני מספרים שלמים תמיד שלם.</p>
+<h3 id="שימושים-חשובים-של-ו-">שימושים חשובים של % ו-/</h3>
+<table>
+<colgroup>
+<col style="width: 72%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה רוצים</th>
+<th>ביטוי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>האם n זוגי</td>
+<td>n % 2 == 0</td>
+</tr>
+<tr class="even">
+<td>האם n מתחלק ב-k</td>
+<td>n % k == 0</td>
+</tr>
+<tr class="odd">
+<td>ספרת האחדות של n</td>
+<td>n % 10</td>
+</tr>
+<tr class="even">
+<td>מחיקת ספרת האחדות</td>
+<td>n / 10</td>
+</tr>
+</tbody>
+</table>
+<h3 id="אופרטורי-השוואה">אופרטורי השוואה</h3>
+<p>== שווה · != שונה · &lt; &gt; &lt;= &gt;=. התוצאה תמיד true או
+false.</p>
+<h3 id="אופרטורים-לוגיים">אופרטורים לוגיים</h3>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>A</th>
+<th>B</th>
+<th>A &amp;&amp; B</th>
+<th>A || B</th>
+<th>!A</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>true</td>
+<td>true</td>
+<td>true</td>
+<td>true</td>
+<td>false</td>
+</tr>
+<tr class="even">
+<td>true</td>
+<td>false</td>
+<td>false</td>
+<td>true</td>
+<td>false</td>
+</tr>
+<tr class="odd">
+<td>false</td>
+<td>true</td>
+<td>false</td>
+<td>true</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<td>false</td>
+<td>false</td>
+<td>false</td>
+<td>false</td>
+<td>true</td>
+</tr>
+</tbody>
+</table>
+<p>&amp;&amp; הוא "וגם", || הוא "או", ! הוא "לא".</p>
+<h3 id="סדר-עדיפויות-מהחזק-לחלש">סדר עדיפויות (מהחזק לחלש)</h3>
+<ol type="1">
+<li><p>סוגריים</p></li>
+<li><p>++ -- !</p></li>
+<li><p>* / %</p></li>
+<li><p>+ -</p></li>
+<li><p>&lt; &gt; &lt;= &gt;=</p></li>
+<li><p>== !=</p></li>
+<li><p>&amp;&amp;</p></li>
+<li><p>||</p></li>
+<li><p>השמה (=, += ...)</p></li>
+</ol>
+<p><strong>כשלא בטוחים: שמים סוגריים.</strong></p>
+<h3 id="השמה-מקוצרת-והגדלה-ב-1">השמה מקוצרת והגדלה ב-1</h3>
+<p>x += 3 שקול ל-x = x + 3. כך גם -=, *=, /=, %=. x++ שקול ל-x = x + 1,
+ו-x-- מקטין ב-1.</p>
+<h3 id="מלכודות-נפוצות">מלכודות נפוצות</h3>
+<ul>
+<li><p>double avg = sum / count; כששניהם int נותן <strong>חילוק
+שלם</strong>. נכון: (double)sum / count.</p></li>
+<li><p>if (x == 1 || 2) לא מתקמפל. נכון: x == 1 || x == 2.</p></li>
+<li><p>טווח: x &gt; 0 &amp;&amp; x &lt; 10. הכתיבה 0 &lt; x &lt; 10 לא
+קיימת ב-C#.</p></li>
+<li><p>if (x = 5) שגוי. השוואה נכתבת ==.</p></li>
+</ul>
+<h2 id="תנאים">4. תנאים</h2>
+<pre class="csharp"><code>if (grade &gt;= 90)
+{
+Console.WriteLine(&quot;A&quot;);
+}
+else if (grade &gt;= 80)
+{
+Console.WriteLine(&quot;B&quot;);
+}
+else if (grade &gt;= 60)
+{
+Console.WriteLine(&quot;C&quot;);
+}
+else
+{
+Console.WriteLine(&quot;Fail&quot;);
+}</code></pre>
+<p><strong>הכללים</strong></p>
+<ul>
+<li><p>התנאי תמיד בסוגריים ( ), והגוף בסוגריים מסולסלים { } (חובה כשיש
+יותר מפקודה אחת).</p></li>
+<li><p>נבדקים מלמעלה למטה. <strong>רק הענף הראשון שהתנאי שלו
+נכון</strong> מתבצע.</p></li>
+<li><p>else if ≠ סדרת if נפרדים. בסדרת if כל תנאי נבדק בנפרד וייתכן
+שיתבצעו כמה.</p></li>
+<li><p>הסדר חשוב: אם נכתוב קודם grade &gt;= 60, הציון 95 ייתפס
+שם.</p></li>
+<li><p>אסור לשים ; אחרי התנאי: if (x &gt; 5); מסיים את ה-if ומשאיר גוף
+ריק.</p></li>
+<li><p>מותר תנאי בתוך תנאי (מקונן):</p></li>
+</ul>
+<pre class="csharp"><code>if (n &gt; 0)
+{
+if (n % 2 == 0)
+Console.WriteLine(&quot;positive even&quot;);
+else
+Console.WriteLine(&quot;positive odd&quot;);
+}</code></pre>
+<ul>
+<li><p>אין צורך ב-== true. כותבים if (isPrime).</p></li>
+</ul>
+<h2 id="לולאות">5. לולאות</h2>
+<h3 id="לולאת-while">לולאת while</h3>
+<p>שלושה חלקים שחייבים להיות: <strong>אתחול</strong>,
+<strong>תנאי</strong>, <strong>עדכון</strong>. בלי עדכון הלולאה
+אינסופית.</p>
+<pre class="csharp"><code>int i = 1; // init
+while (i &lt;= 5) // condition
+{
+Console.WriteLine(i);
+i++; // update
+}</code></pre>
+<h3 id="לולאת-for">לולאת for</h3>
+<p>שלושת החלקים מרוכזים בשורה אחת: for (אתחול; תנאי; עדכון).</p>
+<pre class="csharp"><code>for (int i = 1; i &lt;= 5; i++)
+{
+Console.WriteLine(i);
+}</code></pre>
+<table>
+<colgroup>
+<col style="width: 71%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קוד</th>
+<th>הערכים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>for (int i = 0; i &lt; 5; i++)</td>
+<td>0,1,2,3,4</td>
+</tr>
+<tr class="even">
+<td>for (int i = 2; i &lt; 8; i++)</td>
+<td>2,3,4,5,6,7</td>
+</tr>
+<tr class="odd">
+<td>for (int i = 10; i &gt; 0; i -= 2)</td>
+<td>10,8,6,4,2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>שימו לב להבדל בין &lt; ל-&lt;= בתנאי: הוא קובע אם ערך הסיום
+נכלל.</strong></p>
+<h3 id="do-while">do-while</h3>
+<p>גוף הלולאה מתבצע <strong>לפחות פעם אחת</strong>, והתנאי נבדק בסוף
+(אחרי while יש ;).</p>
+<pre class="csharp"><code>int n;
+do
+{
+n = int.Parse(Console.ReadLine());
+} while (n &lt;= 0); // ask again until positive</code></pre>
+<h3 id="מתי-מה">מתי מה?</h3>
+<ul>
+<li><p>for: מספר החזרות <strong>ידוע מראש</strong>.</p></li>
+<li><p>while: חוזרים <strong>עד שמתקיים משהו</strong> (קלט עד ערך סיום,
+ספרות של מספר).</p></li>
+</ul>
+<h3 id="break-ו-continue">break ו-continue</h3>
+<ul>
+<li><p>break: יוצא מיד מהלולאה.</p></li>
+<li><p>continue: מדלג לסיבוב הבא.</p></li>
+</ul>
+<h3 id="לולאות-מקוננות">לולאות מקוננות</h3>
+<p>הלולאה הפנימית מתבצעת במלואה בכל סיבוב של החיצונית. אם החיצונית רצה n
+פעמים והפנימית m פעמים, גוף הפנימית מתבצע n·m פעמים.</p>
+<pre class="csharp"><code>for (int i = 1; i &lt;= 3; i++)
+{
+for (int j = 0; j &lt; i; j++)
+Console.Write(&quot;*&quot;);
+Console.WriteLine();
+}</code></pre>
+<p>פלט:</p>
+<pre class="csharp"><code>*
+**
+***</code></pre>
+<h3 id="טבלת-מעקב-הכלי-הכי-חשוב-בבגרות">טבלת מעקב (הכלי הכי חשוב
+בבגרות)</h3>
+<pre class="csharp"><code>int x = 1;
+int s = 0;
+while (x &lt;= 4)
+{
+s += x * 2;
+x++;
+}
+Console.WriteLine(s);</code></pre>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 24%" />
+<col style="width: 24%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סיבוב</th>
+<th>x לפני</th>
+<th>s אחרי</th>
+<th>x אחרי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>2</td>
+<td>6</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>3</td>
+<td>12</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>4</td>
+<td>20</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>ב-x = 5 התנאי שקרי, יוצאים, והפלט הוא <strong>20</strong>.</p>
+<h2 id="תבניות-קלאסיות">6. תבניות קלאסיות</h2>
+<p>רוב שאלות הבגרות הן שילוב של התבניות האלה.</p>
+<p><strong>סכום ומונה</strong></p>
+<pre class="csharp"><code>int total = 0;
+int count = 0;
+for (int i = 1; i &lt;= 100; i++)
+{
+if (i % 3 == 0)
+{
+total += i;
+count++;
+}
+}</code></pre>
+<p><strong>עצרת (מכפלה)</strong>: מתחילים מ-1, לא מ-0. שימו לב ש-int
+מגיע לגלישה כבר ב-13!.</p>
+<pre class="csharp"><code>int f = 1;
+for (int i = 1; i &lt;= n; i++)
+f *= i;</code></pre>
+<p><strong>מקסימום</strong>: מתחילים מהערך הראשון (לא מ-0, כי המספרים
+עלולים להיות שליליים).</p>
+<pre class="csharp"><code>int mx = int.Parse(Console.ReadLine());
+for (int i = 1; i &lt; n; i++)
+{
+int x = int.Parse(Console.ReadLine());
+if (x &gt; mx)
+mx = x;
+}</code></pre>
+<p><strong>קלט עד ערך סיום</strong>: קוראים, בודקים, מעבדים וקוראים
+שוב.</p>
+<pre class="csharp"><code>int x = int.Parse(Console.ReadLine());
+while (x != -1)
+{
+// process x
+x = int.Parse(Console.ReadLine());
+}</code></pre>
+<p><strong>ספרות של מספר</strong></p>
+<pre class="csharp"><code>while (n &gt; 0)
+{
+int digit = n % 10;
+// process digit
+n /= 10;
+}</code></pre>
+<p>היפוך מספר: בתוך הלולאה rev = rev * 10 + digit (כש-rev התחיל
+ב-0).</p>
+<p><strong>דגל (בדיקת ראשוני)</strong></p>
+<pre class="csharp"><code>bool isPrime = n &gt; 1;
+for (int i = 2; i &lt; n; i++)
+{
+if (n % i == 0)
+{
+isPrime = false;
+break;
+}
+}</code></pre>
+<p><strong>סכום מחלקים</strong></p>
+<pre class="csharp"><code>int s = 0;
+for (int i = 1; i &lt; n; i++)
+{
+if (n % i == 0)
+s += i;
+}</code></pre>
+<h2 id="טעויות-נפוצות">7. טעויות נפוצות</h2>
+<table>
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הטעות</th>
+<th>התיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>= במקום == בתנאי</td>
+<td>בתנאי תמיד ==</td>
+</tr>
+<tr class="even">
+<td>שכחו להמיר קלט</td>
+<td>int.Parse(Console.ReadLine())</td>
+</tr>
+<tr class="odd">
+<td>שכחו עדכון ב-while</td>
+<td>בדקו שהמשתנה בתנאי משתנה בגוף</td>
+</tr>
+<tr class="even">
+<td>; אחרי for, while או if</td>
+<td>בלי נקודה-פסיק לפני הגוף</td>
+</tr>
+<tr class="odd">
+<td>i &lt; n כשצריך עד n</td>
+<td>i &lt;= n</td>
+</tr>
+<tr class="even">
+<td>אתחול משתנה בתוך הלולאה</td>
+<td>אתחול (סכום, מונה) לפני הלולאה</td>
+</tr>
+<tr class="odd">
+<td>מקסימום שמתחיל מ-0</td>
+<td>מתחילים מהערך הראשון</td>
+</tr>
+<tr class="even">
+<td>חילוק בין שני int כשצריך עשרוני</td>
+<td>(double)a / b</td>
+</tr>
+<tr class="odd">
+<td>&amp;&amp; ו-|| מתחלפים</td>
+<td>בדקו עם דוגמה: "וגם" מצמצם, "או" מרחיב</td>
+</tr>
+</tbody>
+</table>
+<h2 id="תרגילים">8. תרגילים</h2>
+<h3 id="רמה-א-חימום">רמה א: חימום</h3>
+<ol type="1">
+<li><p>מה ערכם של הביטויים? 17 / 5 · 17 % 5 · 3 + 4 * 2 · 10 / 4 · 10 /
+4.0 · !(5 &gt; 3 &amp;&amp; 2 &gt; 4)</p></li>
+<li><p>קלטו מספר והדפיסו אם הוא חיובי, שלילי או אפס.</p></li>
+<li><p>הדפיסו את כל המספרים הזוגיים בין 1 ל-50.</p></li>
+<li><p>קלטו n והדפיסו את סכום המספרים מ-1 עד n.</p></li>
+</ol>
+<h3 id="רמה-ב-בינוני">רמה ב: בינוני</h3>
+<ol start="5" type="1">
+<li><p>קלטו ציונים עד שמוזן -1 והדפיסו את הממוצע (ה--1 אינו חלק
+מהממוצע). אם לא הוזנו ציונים, הדפיסו הודעה מתאימה.</p></li>
+<li><p>קלטו מספר שלם חיובי והדפיסו את סכום ספרותיו.</p></li>
+<li><p>קלטו מספר והדפיסו אם הוא ראשוני.</p></li>
+<li><p>הדפיסו משולש כוכבים הפוך בגובה n (שורה ראשונה n כוכבים, אחרונה
+כוכב אחד).</p></li>
+</ol>
+<h3 id="רמה-ג-בסגנון-בגרות">רמה ג: בסגנון בגרות</h3>
+<ol start="9" type="1">
+<li><p>קלטו מספרים חיוביים עד שמוזן 0. הדפיסו את המקסימום, כמה מהם
+זוגיים, והאם הסדרה הייתה עולה ממש (כל מספר גדול מקודמו).</p></li>
+<li><p>קלטו מספר והדפיסו אם הוא <strong>מושלם</strong> (שווה לסכום
+מחלקיו הקטנים ממנו, למשל 6 = 1+2+3).</p></li>
+<li><p>מה מדפיס הקוד? בנו טבלת מעקב ואז נסו לנסח במילים מה הוא
+מחשב.</p></li>
+</ol>
+<pre class="csharp"><code>int a = 20;
+int b = 6;
+while (b != 0)
+{
+int r = a % b;
+a = b;
+b = r;
+}
+Console.WriteLine(a);</code></pre>
+<h2 id="פתרונות">9. פתרונות</h2>
+<p><strong>1.</strong> 3 · 2 · 11 · 2 · 2.5 · true</p>
+<p><strong>2.</strong></p>
+<pre class="csharp"><code>int n = int.Parse(Console.ReadLine());
+if (n &gt; 0)
+Console.WriteLine(&quot;positive&quot;);
+else if (n &lt; 0)
+Console.WriteLine(&quot;negative&quot;);
+else
+Console.WriteLine(&quot;zero&quot;);</code></pre>
+<p><strong>3.</strong></p>
+<pre class="csharp"><code>for (int i = 2; i &lt;= 50; i += 2)
+Console.WriteLine(i);</code></pre>
+<p><strong>4.</strong></p>
+<pre class="csharp"><code>int n = int.Parse(Console.ReadLine());
+int s = 0;
+for (int i = 1; i &lt;= n; i++)
+s += i;
+Console.WriteLine(s);</code></pre>
+<p><strong>5.</strong></p>
+<pre class="csharp"><code>int total = 0;
+int count = 0;
+int x = int.Parse(Console.ReadLine());
+while (x != -1)
+{
+total += x;
+count++;
+x = int.Parse(Console.ReadLine());
+}
+if (count &gt; 0)
+Console.WriteLine((double)total / count);
+else
+Console.WriteLine(&quot;No grades&quot;);</code></pre>
+<p><strong>6.</strong></p>
+<pre class="csharp"><code>int n = int.Parse(Console.ReadLine());
+int s = 0;
+while (n &gt; 0)
+{
+s += n % 10;
+n /= 10;
+}
+Console.WriteLine(s);</code></pre>
+<p><strong>7.</strong> כמו תבנית הדגל בפרק 6, ובסוף
+Console.WriteLine(isPrime);. הערה: אפשר לעצור ב-i &lt;= n / 2
+ליעילות.</p>
+<p><strong>8.</strong></p>
+<pre class="csharp"><code>int n = int.Parse(Console.ReadLine());
+for (int i = n; i &gt;= 1; i--)
+{
+for (int j = 0; j &lt; i; j++)
+Console.Write(&quot;*&quot;);
+Console.WriteLine();
+}</code></pre>
+<p><strong>9.</strong></p>
+<pre class="csharp"><code>int x = int.Parse(Console.ReadLine());
+int mx = x;
+int evens = 0;
+bool increasing = true;
+int prev = 0;
+while (x != 0)
+{
+if (x &gt; mx)
+mx = x;
+if (x % 2 == 0)
+evens++;
+if (x &lt;= prev)
+increasing = false;
+prev = x;
+x = int.Parse(Console.ReadLine());
+}
+Console.WriteLine(mx + &quot; &quot; + evens + &quot; &quot; + increasing);</code></pre>
+<p>שימו לב: הפתרון מניח שהמספרים חיוביים (לכן prev מתחיל ב-0). אם המספר
+הראשון הוא 0, אין סדרה כלל, וכדאי להוסיף בדיקה לכך.</p>
+<p><strong>10.</strong> סכום מחלקים לפי הפרק 6, ואז if (s == n) מדפיסים
+"perfect", אחרת "not perfect". הערה: עבור n = 1 הסכום 0, לכן אינו
+מושלם.</p>
+<p><strong>11.</strong> טבלת מעקב:</p>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סיבוב</th>
+<th>a</th>
+<th>b</th>
+<th>r</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>התחלה</td>
+<td>20</td>
+<td>6</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>6</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>הפלט הוא <strong>2</strong>. הקוד מחשב את <strong>המחלק המשותף הגדול
+ביותר</strong> של שני המספרים (האלגוריתם של אוקלידס).</p>
+<h2 id="מבט-קדימה-פונקציות">10. מבט קדימה: פונקציות</h2>
+<p>אין צורך להכיר כלום מזה עדיין. זה רק כדי להבין למה החזרה הזו
+חשובה.</p>
+<p>בתרגיל 10 כתבתם קוד שמחשב סכום מחלקים. מה אם תצטרכו אותו בעשרה מקומות
+בתוכנית? פונקציה היא דרך <strong>לתת שם</strong> לקטע קוד כזה ולהשתמש בו
+שוב ושוב:</p>
+<pre class="csharp"><code>static int SumDivisors(int n)
+{
+int s = 0;
+for (int i = 1; i &lt; n; i++)
+{
+if (n % i == 0)
+s += i;
+}
+return s;
+}</code></pre>
+<p>כל הגוף של הפונקציה הוא בדיוק מה שלמדתם כאן: משתנים, תנאים ולולאות.
+מי ששולט בחומר הזה יגלה שפונקציות הן בעיקר ארגון מחדש של דברים
+מוכרים.</p>
+<h2 id="בדיקה-עצמית-לפני-שממשיכים">בדיקה עצמית לפני שממשיכים</h2>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />אני יודע להסביר מה ההבדל בין / על
+שלמים, / על עשרוניים ו-%.</label></p></li>
+<li><p><label><input type="checkbox" />אני יודע לבנות טבלת מעקב
+ללולאה.</label></p></li>
+<li><p><label><input type="checkbox" />אני יודע מתי for ומתי
+while.</label></p></li>
+<li><p><label><input type="checkbox" />אני מזהה את התבניות: סכום, מונה,
+מקסימום, דגל, ספרות.</label></p></li>
+<li><p><label><input type="checkbox" />פתרתי לפחות תרגיל אחד מכל רמה ללא
+עזרה.</label></p></li>
+</ul>
+
+</main></body></html>

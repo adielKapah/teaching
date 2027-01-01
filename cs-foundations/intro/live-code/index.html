@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי למבוא, לפי שיעורים</title>
+<meta name="claude:search" content="Runnable C# live-coding projects for the five lessons of the intro unit (printing, variables, input, division, remainder): five short demos each, with a project download, a copy button and Hebrew steps for Visual Studio. קוד חי, מבוא, הדפסה, יחידה 1.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#5b2a91,#3a1c60);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי למבוא, לפי שיעורים</h1><p>חמישה שיעורים, חמש הדגמות בכל שיעור. זה הקוד שמקלידים מול התלמיד, מוכן להרצה.</p><nav><a href="#run">איך מריצים</a><a href="#i1">שיעור 1</a><a href="#i2">שיעור 2</a><a href="#i3">שיעור 3</a><a href="#i4">שיעור 4</a><a href="#i5">שיעור 5</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">בקוד המלא יש תפריט עם חומר שעוד לא נלמד. הוא נועד רק לבחירת הדגמה, ולא צריך להסביר אותו.</p></section>
+<section id="i1"><h2>מבוא, שיעור 1: תוכנית ראשונה והדפסה</h2><p>הדפסה ראשונה, שתי שורות, הדפסה באותה שורה, טקסט מול חישוב, והבאג של הסוגריים החסרים. אין קלט.</p>
+<div class="row"><button class="dl" id="d0" data-n="IntroLesson1" data-z="UEsDBBQAAAAIAMVdnV1YrLeBywEAAMsFAAAXAAAASW50cm9MZXNzb24xL1Byb2dyYW0uY3OVlMFum0AQhu88xV9OoLi2MXDByqVNpapKq7aJ1PMGJmFb2El3l9hW5Xev2CxuLBnTcEPzzey3MwOdkeoBNztjqV0HwWKBa/lEKLmiAlJZzTM0ZAwrJHPc7h4JAhW1DNW1d6QRJW/zeAbWWMIyaCvtPCgbYQy+an7Qog3+BABgrLCyxBPLClfUchLFABYL2JpwL7WxePQJPf6c1D/vWRluaP5DS0vXUlEUfqSm4TBeO2YfnKy/OtTfMBqpyMwgFVhXpF95wghzJZSYkEgHCZfWh3cGrNydjWjJiZ2z8SZ4hcoI8m5HE7LZoWO0tX2vfnds+7aVoim7RljJChtpa+6sj003MsUFsvNqDjmvlg9qP1mqfmOdolAVhF/EaZObri0Q4gIvz5tivdy43WchVRRPn57geZDACrfDRgJI/WoAGb65ngLI8YmlArDEh620o+2Lwr45xdF2GKv7BpU1y5JweUj4TqJyKi/YTS0bQuTZN5cIl2F8iP67j6u7kbasBzg+ih2T/VMKQwiTsBi+9TXuNIlf6xFy5cnVJJl6Mp0kM09mk2TuyfwMWdG96BpbnBruF4bpytr9GMPTJfZHb5NTdG7/M8K9X8x98BdQSwMEFAAAAAgAxV2dXUrd/HmaAAAA8wAAACAAAABJbnRyb0xlc3NvbjEvSW50cm9MZXNzb24xLmNzcHJval2PQQqDMBRE94HcIXgA02UXaXbalVaqF0jNb1HT/vBNsN6+KFLE1TCPt5hRFWEPbRC1HS5J0bWEIz5DWmZNWtsh0ZxxJoSqCD1QmK+E0esFCaFuMfgYmtmDzr6g5K5vRmPoBSEn84YJadAfCOf0pOSRb/odncuRJkNWF6ZHUnKPNquMzpmHA227cUkl/2TdKo9jOVvZ8lNz9gNQSwECFAMUAAAACADFXZ1dWKy3gcsBAADLBQAAFwAAAAAAAAAAAAAAgAEAAAAASW50cm9MZXNzb24xL1Byb2dyYW0uY3NQSwECFAMUAAAACADFXZ1dSt38eZoAAADzAAAAIAAAAAAAAAAAAAAAgAEAAgAASW50cm9MZXNzb24xL0ludHJvTGVzc29uMS5jc3Byb2pQSwUGAAAAAAIAAgCTAAAA2AIAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Live code: intro, lesson 1. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // the first program
+    {
+        Console.WriteLine(&quot;Hello&quot;);
+    }
+
+    static void Demo2()   // two lines, in order
+    {
+        Console.WriteLine(&quot;Hello&quot;);
+        Console.WriteLine(&quot;Dana&quot;);
+    }
+
+    static void Demo3()   // Write stays on the same line
+    {
+        Console.Write(&quot;Hello &quot;);
+        Console.WriteLine(&quot;Dana&quot;);
+        Console.WriteLine(&quot;Bye&quot;);
+    }
+
+    static void Demo4()   // text in quotes, calculation without quotes
+    {
+        Console.WriteLine(&quot;3 + 4&quot;);
+        Console.WriteLine(3 + 4);
+    }
+
+    static void Demo5()   // joining text and a number
+    {
+        Console.WriteLine(&quot;Sum: &quot; + 3 + 4);
+        Console.WriteLine(&quot;Sum: &quot; + (3 + 4));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Hello   2 Two lines   3 Write   4 Quotes   5 Join   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+<section id="i2"><h2>מבוא, שיעור 2: משתנים וטיפוסים</h2><p>הדפסת משתנה, שינוי ערך, שלושה טיפוסים, העתקה, והבאג בהחלפה. אין קלט.</p>
+<div class="row"><button class="dl" id="d2" data-n="IntroLesson2" data-z="UEsDBBQAAAAIAGlenV3OBzhKRwIAACkHAAAXAAAASW50cm9MZXNzb24yL1Byb2dyYW0uY3OlVctu2zAQvOsrpjzZiOu3ksKGL3WKXtIiaFr0TElbiYhEqiRlxSj874FejuXYloHyIJDc4XJmd7nKjJAhnrbGUrJ0nNEID2JD8FVACwhptRogJmOUxHSADdeCezGZIX5uUwJHQImCzBKPNHqTj25/AKUxhlWgF2GHjh9zY/CoVah54vxzAMBYboWPjRIB7ilRk14fwGgEDskTQi5spDKLv5myZJBqIa2BjQgbHmdU+qg8FUNICx4SVpi4y/3uWkmjYhr+1sLSg5DU4yH1L9kZD4nViJ1zkuj0gCjlFRtoSmPuU0VQxQGUvI5ivXN7PenqRPG9weS6Y2eUzBolNtJEsNuUzBFpY3VRG2VGVmD3XHK27JAUqMyLCRGJMLKFbXh7MSel8xswMNzUuqp55eGyhnmjwcMzUWogrIHKJXyVbk9lACu4bQVeEc6D+GKFTxfjuifoXebmNtw+//oKJZFmOlWGFuDItZIhTM7TQVEyEhy+0pp8e65ysMLsPe+7Nm/vbXmkqktGy82s7eaufa+lJH0fsqOrC9B/B/EbF7LXP4rGiUc7waOugtQ0JwBTrCMuw2I6KzuVATDHWqVbAC6ecp4CGOPLi7DsXFfosSKTCxwC6kfhR0r4RfE3B34QD0pCB9g8EjGhV2M/rMDGrL+3vqkq/ebC+lED7rdsbWQxfG4IbMIWTftcwtPEn5dnkNMaOe1EzmrkrBM5r5HzTqRbI90LyID+8Cy2i1Mp/q5gMj8q/zXstItda9WZxZLbNSnc1eW5c14BUEsDBBQAAAAIAGlenV1K3fx5mgAAAPMAAAAgAAAASW50cm9MZXNzb24yL0ludHJvTGVzc29uMi5jc3Byb2pdj0EKgzAURPeB3CF4ANNlF2l22pVWqhdIzW9R0/7wTbDevihSxNUwj7eYURVhD20QtR0uSdG1hCM+Q1pmTVrbIdGccSaEqgg9UJivhNHrBQmhbjH4GJrZg86+oOSub0Zj6AUhJ/OGCWnQHwjn9KTkkW/6HZ3LkSZDVhemR1JyjzarjM6ZhwNtu3FJJf9k3SqPYzlb2fJTc/YDUEsBAhQDFAAAAAgAaV6dXc4HOEpHAgAAKQcAABcAAAAAAAAAAAAAAIABAAAAAEludHJvTGVzc29uMi9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAaV6dXUrd/HmaAAAA8wAAACAAAAAAAAAAAAAAAIABfAIAAEludHJvTGVzc29uMi9JbnRyb0xlc3NvbjIuY3Nwcm9qUEsFBgAAAAACAAIAkwAAAFQDAAAAAA==" hidden>הורדת הפרויקט</button><button class="cp alt" id="b2" data-for="c2">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c2">using System;
+
+// Live code: intro, lesson 2, variables. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // a name without quotes prints the value
+    {
+        int age = 15;
+        Console.WriteLine(age);
+        Console.WriteLine(&quot;age&quot;);
+    }
+
+    static void Demo2()   // a new value replaces the old one
+    {
+        int age = 15;
+        age = 16;
+        Console.WriteLine(age);
+        age = age + 1;
+        Console.WriteLine(age);
+    }
+
+    static void Demo3()   // three types
+    {
+        string name = &quot;Dana&quot;;
+        int age = 15;
+        double height = 1.65;
+        Console.WriteLine(name + &quot; &quot; + age + &quot; &quot; + height);
+    }
+
+    static void Demo4()   // b keeps its own copy
+    {
+        int a = 5;
+        int b = a;
+        a = 8;
+        Console.WriteLine(a + &quot; &quot; + b);
+    }
+
+    static void Demo5()   // BUG on purpose: a wrong swap, then a correct one
+    {
+        int a = 3;
+        int b = 7;
+        a = b;
+        b = a;
+        Console.WriteLine(a + &quot; &quot; + b);
+
+        a = 3;
+        b = 7;
+        int temp = a;
+        a = b;
+        b = temp;
+        Console.WriteLine(a + &quot; &quot; + b);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Print a variable   2 Change   3 Types   4 Copy   5 Swap   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+<section id="i3"><h2>מבוא, שיעור 3: קלט והמרות</h2><p>קליטת טקסט, באג של חיבור טקסטים, המרה לשלם, המרה למספר עם נקודה, וקלט לא תקין. בהדגמות 2 ו־3 מקלידים 3 ואז 4, ובהדגמה 4 מקלידים 2.5. הדגמה 5 עוצרת את התוכנית בכוונה, ולכן מריצים אותה אחרונה.</p>
+<div class="row"><button class="dl" id="d3" data-n="IntroLesson3" data-z="UEsDBBQAAAAIAGlenV30DFt29AEAAHcGAAAXAAAASW50cm9MZXNzb24zL1Byb2dyYW0uY3OllDtv2zAURnf9iq+cpMb124uNLG6LdkiDIGnRmZJuLKISKZBXdoLC/73Qy4ldRU5TbhSPiHNfLJzSG9w9OqZs5XmjEa7UlhCZmJZQmq0ZICXnjMZsAKXzgof4/pgTJGLKDHSRhWThTz4sggGMxRhsQA+Kh16USudwY83Gysz77QGAY8kqwtaoGJ8oMxM/ADAawZKMwfTAFVbD5fpotDMpDX9axeSLa5nREiJYHQDHtoxBy4xwecBvScZXSpP/jDy6qjoUXylNDQQuqv8bdu91qk5b1fWPLzAaeWFz42gJTgiuyGDuwTtTBeFOomgk5RnDBgv/ORCJC4T9+rNWPzJ6S5bLOil9mm6lubJUmoc30jry/xZ5ZlLi4evxN4nPO8RjU4QpnbjXH5FbFZWtUG/fplXf8R7TfrVFq8bVSIRR3Qx53fJwbHKHneIEUoOsNbYr3Rv6rwxuevr2m1TaD/pGqp6DCW7b+QMwxbrYAJg9WQGYH2UUwAJrGdePAoAxPj8oFi+5+qJMWOfoRompK9bX87tEpQS/Yd9dQoxFcDh9Cq66d6c4Slo4ODo7JssVSUcQE7FsH6QVQkvy1+oFctqQ07PkrCFnZ8l5Q87PkouGXPSQMd3LIuVlV6WvDVwRJdXrLbqv2B/tzlaxcntNCfdNl+69P1BLAwQUAAAACABpXp1dSt38eZoAAADzAAAAIAAAAEludHJvTGVzc29uMy9JbnRyb0xlc3NvbjMuY3Nwcm9qXY9BCoMwFET3gdwheADTZRdpdtqVVqoXSM1vUdP+8E2w3r4oUsTVMI+3mFEVYQ9tELUdLknRtYQjPkNaZk1a2yHRnHEmhKoIPVCYr4TR6wUJoW4x+Bia2YPOvqDkrm9GY+gFISfzhglp0B8I5/Sk5JFv+h2dy5EmQ1YXpkdSco82q4zOmYcDbbtxSSX/ZN0qj2M5W9nyU3P2A1BLAQIUAxQAAAAIAGlenV30DFt29AEAAHcGAAAXAAAAAAAAAAAAAACAAQAAAABJbnRyb0xlc3NvbjMvUHJvZ3JhbS5jc1BLAQIUAxQAAAAIAGlenV1K3fx5mgAAAPMAAAAgAAAAAAAAAAAAAACAASkCAABJbnRyb0xlc3NvbjMvSW50cm9MZXNzb24zLmNzcHJvalBLBQYAAAAAAgACAJMAAAABAwAAAAA=" hidden>הורדת הפרויקט</button><button class="cp alt" id="b3" data-for="c3">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c3">using System;
+
+// Live code: intro, lesson 3, input. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // read text
+    {
+        Console.Write(&quot;Name: &quot;);
+        string name = Console.ReadLine();
+        Console.WriteLine(&quot;Hello &quot; + name);
+    }
+
+    static void Demo2()   // BUG on purpose: the sum of two texts
+    {
+        string a = Console.ReadLine();
+        string b = Console.ReadLine();
+        Console.WriteLine(a + b);
+    }
+
+    static void Demo3()   // convert to int
+    {
+        int a = int.Parse(Console.ReadLine());
+        int b = int.Parse(Console.ReadLine());
+        Console.WriteLine(a + b);
+    }
+
+    static void Demo4()   // convert to double
+    {
+        double price = double.Parse(Console.ReadLine());
+        Console.WriteLine(price * 2);
+    }
+
+    static void Demo5()   // type abc: the program stops with an error
+    {
+        int age = int.Parse(Console.ReadLine());
+        Console.WriteLine(age);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Read text   2 Bug   3 int.Parse   4 double.Parse   5 Bad input   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+<section id="i4"><h2>מבוא, שיעור 4: חישובים וחילוק</h2><p>חילוק שלמים, חילוק עם נקודה, באג של חיתוך, המרה, וממוצע. אין קלט.</p>
+<div class="row"><button class="dl" id="d4" data-n="IntroLesson4" data-z="UEsDBBQAAAAIAGlenV3uPb/6/gEAAEUGAAAXAAAASW50cm9MZXNzb240L1Byb2dyYW0uY3OllF1v0zAUhu/zK15ylYjSpGmqQapesIG4GQjxIa6d+KyxSO3KdrpVqP99cj62FtoEab6K7cc+j89xXBsh1/i+N5Y2S8+LItyKHaFQnDIIabWaoCJjlEQ6ARc7YYSSU/zYbwkMnDYKst7kpBHM3izCCZRGDKtAD8JOvaJixuCrVmvNNt4fDwCMZVYU2CnB8YE2ahaEAKLIxWtCcOLI967b8O0q126UNKqi6S8tLN0KScEVIiThsiEO3tntk357JQlc1XlFEAYkVb0uxwNM46MQAxLTeFhj3mtc//wEJbGt9VYZymBLgiZTV9ZpFbVFTndKE0QzYKzSxP/ydJliWOFqeTKUY4Xkeag7rMYKDBHyoTPoYfu0ty+YsU0mjeDk6twGealf0H6HL/Vc9J5sR5qtKcOWaZK2JEMGTHJXqAuyb+N/bd/NhmQYXiM/Kf55rgXD0Yt0xA1dp89MyCAcvbr+rDlG+18BSdfrsg7McV2vAaS4cUUFFnjfZg1AjI8PwvqXdAPfZTvDMWCsdo9JUSpREFZPC74R443QEXtfiooQdOyrFfzYD59mn0/V7HsvbFH2cHgyd0q6VjBD8Gd+1r8tS+Sa2O/lBTLpyGSUnHfkfJRMOzIdJRcduRggOd2xurLZuRJ/UTB1UTYPsX9+i8NJb7SKjdv/lPDQXc+D9whQSwMEFAAAAAgAaV6dXUrd/HmaAAAA8wAAACAAAABJbnRyb0xlc3NvbjQvSW50cm9MZXNzb240LmNzcHJval2PQQqDMBRE94HcIXgA02UXaXbalVaqF0jNb1HT/vBNsN6+KFLE1TCPt5hRFWEPbRC1HS5J0bWEIz5DWmZNWtsh0ZxxJoSqCD1QmK+E0esFCaFuMfgYmtmDzr6g5K5vRmPoBSEn84YJadAfCOf0pOSRb/odncuRJkNWF6ZHUnKPNquMzpmHA227cUkl/2TdKo9jOVvZ8lNz9gNQSwECFAMUAAAACABpXp1d7j2/+v4BAABFBgAAFwAAAAAAAAAAAAAAgAEAAAAASW50cm9MZXNzb240L1Byb2dyYW0uY3NQSwECFAMUAAAACABpXp1dSt38eZoAAADzAAAAIAAAAAAAAAAAAAAAgAEzAgAASW50cm9MZXNzb240L0ludHJvTGVzc29uNC5jc3Byb2pQSwUGAAAAAAIAAgCTAAAACwMAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b4" data-for="c4">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c4">using System;
+
+// Live code: intro, lesson 4, division. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // int divided by int
+    {
+        Console.WriteLine(7 / 2);
+    }
+
+    static void Demo2()   // one double is enough
+    {
+        Console.WriteLine(7.0 / 2);
+        Console.WriteLine(7 / 2.0);
+    }
+
+    static void Demo3()   // BUG on purpose: the result is cut before it is stored
+    {
+        int a = 7;
+        int b = 2;
+        double r = a / b;
+        Console.WriteLine(r);
+    }
+
+    static void Demo4()   // cast one side to double
+    {
+        int a = 7;
+        int b = 2;
+        double r = (double)a / b;
+        Console.WriteLine(r);
+    }
+
+    static void Demo5()   // average: parentheses and 2.0
+    {
+        int a = 80;
+        int b = 91;
+        Console.WriteLine(a + b / 2.0);
+        Console.WriteLine((a + b) / 2);
+        Console.WriteLine((a + b) / 2.0);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 int / int   2 int / double   3 Bug   4 Cast   5 Average   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+<section id="i5"><h2>מבוא, שיעור 5: שארית</h2><p>מנה ושארית, חלוקת סוכריות, דקות לשעות, מקרים מיוחדים, ובאג של דריסת המספר. בהדגמה 3 מקלידים 135.</p>
+<div class="row"><button class="dl" id="d5" data-n="IntroLesson5" data-z="UEsDBBQAAAAIAGlenV28sNMoQgIAACgHAAAXAAAASW50cm9MZXNzb241L1Byb2dyYW0uY3OtlUFv2kAQhe/+Fa8rIdkKxYBxK4G4JI16SauoSdXz4p3gVexdurtOgir+e2XjDXFDcKXWJ7PzzXjevLGprFRr3Gyto3IRBHGMK/lAyLSgOaRyRg9RkLVaIR3CUMmlEmRGuN1uCByCSg1VlSsyCCfv02gIbTCG06An6UZBVnBrcW302vAy+BUAgHXcyQwPWgp8olJPwghAHONnpZ0k5cCVODysydln1teFVlYXNPphpKMrqSicfESMNFqcRgbPyC442sbUt2FzbuqxZFwJSfaP50vlfARLTJNFJ3IvRX08O9UMu+RZPgfD2XOhuEk8KYFd0Z3rZg1eZr2hKvGqSqkqR7a2JteVsc2Q28MjEp12vMCyvh9dc2Mp9C19Iy6ajqKoq31fdtmmxvgw7sZ9B54YdIjXivf1zsD2lYeNdl+kPm7v2ekJzPwElD4s1bCRz2FLXhR+g4V8kIIEVltwrOQaWlHv9k3HL1brOJL07mfSv56pl3H+/TO0wqYyG21p3g5TWmQ5V2sScFqDuCm2J2ydJOmhH3/4v4zbU/9k3BcuVRj1Dp9NEDdODgBMcdG+GECCW1kSgBluNpRJXiDjtgmlOK/WAMa4fJKOveVLyOqpz/ESsG7/Yci1zAhLvH4lDuxjLgtC2LLvlmBjFj1HD6Kauo/SZbmHo06sS9ZXLQRswub+67nAyhC/X7xBTlty2ksmLZn0krOWnPWSaUumJ0hBd7wq3PyYw181bJXlzV8NO15i1/nV62LT299YuGu3cxf8BlBLAwQUAAAACABpXp1dSt38eZoAAADzAAAAIAAAAEludHJvTGVzc29uNS9JbnRyb0xlc3NvbjUuY3Nwcm9qXY9BCoMwFET3gdwheADTZRdpdtqVVqoXSM1vUdP+8E2w3r4oUsTVMI+3mFEVYQ9tELUdLknRtYQjPkNaZk1a2yHRnHEmhKoIPVCYr4TR6wUJoW4x+Bia2YPOvqDkrm9GY+gFISfzhglp0B8I5/Sk5JFv+h2dy5EmQ1YXpkdSco82q4zOmYcDbbtxSSX/ZN0qj2M5W9nyU3P2A1BLAQIUAxQAAAAIAGlenV28sNMoQgIAACgHAAAXAAAAAAAAAAAAAACAAQAAAABJbnRyb0xlc3NvbjUvUHJvZ3JhbS5jc1BLAQIUAxQAAAAIAGlenV1K3fx5mgAAAPMAAAAgAAAAAAAAAAAAAACAAXcCAABJbnRyb0xlc3NvbjUvSW50cm9MZXNzb241LmNzcHJvalBLBQYAAAAAAgACAJMAAABPAwAAAAA=" hidden>הורדת הפרויקט</button><button class="cp alt" id="b5" data-for="c5">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c5">using System;
+
+// Live code: intro, lesson 5, remainder. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // quotient and remainder
+    {
+        Console.WriteLine(17 / 5);
+        Console.WriteLine(17 % 5);
+    }
+
+    static void Demo2()   // sharing candies
+    {
+        int candies = 23;
+        int kids = 4;
+        Console.WriteLine(&quot;Each: &quot; + candies / kids);
+        Console.WriteLine(&quot;Left: &quot; + candies % kids);
+    }
+
+    static void Demo3()   // minutes to hours and minutes
+    {
+        int total = int.Parse(Console.ReadLine());
+        int hours = total / 60;
+        int minutes = total % 60;
+        Console.WriteLine(hours + &quot; hours, &quot; + minutes + &quot; minutes&quot;);
+    }
+
+    static void Demo4()   // no remainder, and a small number divided by a big one
+    {
+        Console.WriteLine(20 % 5);
+        Console.WriteLine(3 / 5);
+        Console.WriteLine(3 % 5);
+    }
+
+    static void Demo5()   // BUG on purpose: total is changed too early
+    {
+        int total = 135;
+        total = total / 60;
+        int minutes = total % 60;
+        Console.WriteLine(total + &quot; hours, &quot; + minutes + &quot; minutes&quot;);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 / and %   2 Candies   3 Time   4 Special cases   5 Bug   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

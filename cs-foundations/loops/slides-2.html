@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>לולאת while – יחידת הוראה</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>:root {
+  --ink: #1B2A41;
+  --paper: #F7F5F0;
+  --paper2: #ECE8DF;
+  --accent: #E07A2E;
+  --soft: #4A5568;
+  --codebg: #1E2433;
+  --codefg: #E6E9EF;
+  --lnum: #7D89A0;
+  --kw: #F2A65A;
+  --str: #9FD3A0;
+  --good: #2F7D4F;
+}
+
+body { font-family: 'Rubik', Arial, sans-serif; color: var(--ink); }
+
+section {
+  padding: 128px;
+  direction: rtl;
+  text-align: right;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+section.alt { background: var(--paper2); }
+
+section.dark {
+  background: var(--ink);
+  color: var(--paper);
+  justify-content: center;
+}
+
+section.ticket {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+h1 { font-size: 120px; font-weight: 700; line-height: 1.1; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.15; }
+h3 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.45; }
+
+.eyebrow { font-size: 28px; font-weight: 600; color: var(--accent); letter-spacing: 1px; }
+section.dark .eyebrow { color: var(--kw); }
+section.ticket .eyebrow { color: var(--ink); }
+.sub { font-size: 40px; color: #C9D3E0; line-height: 1.35; }
+.lead { font-size: 36px; color: var(--soft); line-height: 1.4; }
+.small { font-size: 26px; color: var(--soft); }
+
+.cols { display: flex; flex-direction: row-reverse; gap: 64px; align-items: flex-start; }
+.cols3 { display: flex; flex-direction: row-reverse; gap: 40px; align-items: stretch; }
+.cols > div, .cols3 > div { flex: 1; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 24px; }
+
+.code {
+  direction: ltr;
+  text-align: left;
+  background: var(--codebg);
+  border-radius: 16px;
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+}
+.code p { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; line-height: 1.5; color: var(--codefg); white-space: nowrap; }
+.code .ln { color: var(--lnum); }
+.code .kw { color: var(--kw); }
+.code .st { color: var(--str); }
+
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; direction: ltr; text-align: left; }
+
+.card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 32px;
+  border-top: 8px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+section.alt .card { background: var(--paper); }
+.card p { font-size: 30px; color: var(--soft); }
+.card .big { font-size: 56px; font-weight: 700; color: var(--accent); }
+
+.answer {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 16px;
+  padding: 24px 36px;
+  font-size: 36px;
+  font-weight: 600;
+}
+section.ticket .answer { background: var(--paper); color: var(--ink); }
+
+.warn {
+  background: #FBE3D0;
+  border-right: 10px solid var(--accent);
+  border-radius: 12px;
+  padding: 24px 32px;
+  font-size: 32px;
+}
+
+table { font-size: 30px; color: var(--ink); }
+tr.head { background: var(--ink); color: var(--paper); }
+.ltr-table { direction: ltr; }
+
+.steps { display: flex; flex-direction: column; gap: 20px; }
+.step { display: flex; flex-direction: row-reverse; gap: 28px; align-items: center; }
+.step .n {
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 32px;
+  font-weight: 700;
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.step .t { font-size: 32px; }
+
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 400ms ease; }
+
+.rise { animation: rise 500ms ease both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-foundations/index.html">מדמ&quot;ח יסודות (י–י&quot;א)</a> › <a href="../../cs-foundations/loops/index.html">לולאות</a></nav>
+<h1>לולאת while – יחידת הוראה</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="dark">
+<p class="eyebrow">⁧מדעי המחשב · C#&#8206; · הכנה לבגרות⁩</p>
+<h1>⁧לולאת while⁩</h1>
+<p class="sub">⁧ארבעה שיעורים: לולאה עם תנאי, ערך זקיף, פירוק ספרות והרכבת מספר.⁩</p>
+<aside>שער היחידה. היחידה כוללת 4 שיעורי הקניה. בכל שיעור יש שקף "מה יודפס?" וכרטיס יציאה. החוברת המלווה כוללת 36 תרגילים ו־3 שאלות בגרות.</aside>
+</section>
+<section id="l1-open" class="dark">
+<p class="eyebrow">⁧שיעור 1⁩</p>
+<h1>⁧לולאה עם תנאי⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו מתי לבחור while ולא for, לזהות לולאה אינסופית ולהמיר for ל־while.⁩</p>
+<aside>חימום (5 דקות): מה יודפס? for (int i = 1; i &lt;= 20; i *= 3) Console.Write(i + " "); התשובה: 1 3 9. שאלו: כמה פעמים רצה הלולאה, ואיך ידעתם? מכאן עוברים לשאלה מה עושים כשלא יודעים מראש כמה פעמים.</aside>
+</section>
+<section id="l1-why">
+<h2>⁧for או while?⁩</h2>
+<div class="cols">
+<div class="card"><p class="big">for</p><p class="lead">⁧יודעים מראש כמה פעמים.⁩</p><p class="lead">⁧דוגמה: קליטת 10 ציונים.⁩</p></div>
+<div class="card"><p class="big">while</p><p class="lead">⁧לא יודעים כמה פעמים. ממשיכים כל עוד תנאי מתקיים.⁩</p><p class="lead">⁧דוגמה: מכפילים ב־2 עד שעוברים את 1000.⁩</p></div>
+</div>
+<p class="warn">⁧השאלה שכדאי לשאול: האם אפשר לדעת את מספר הסיבובים לפני שהלולאה מתחילה?⁩</p>
+<aside>שאלו את הכיתה על עוד שתי דוגמאות: "קולטים מספרים עד שמגיע 0" (while), "מדפיסים את 1 עד n" (for). כל for אפשר לכתוב כ־while, וזה מה שנעשה בסוף השיעור.</aside>
+</section>
+<section id="l1-syntax" class="alt">
+<h2>⁧מבנה הלולאה⁩</h2>
+<div class="cols">
+<div class="stack">
+<div class="steps">
+<div class="step rise" style="--i:0"><p class="n">1</p><p class="t">⁧לפני הלולאה: נותנים למשתנה ערך התחלתי.⁩</p></div>
+<div class="step rise" style="--i:1"><p class="n">2</p><p class="t">⁧בודקים את התנאי. אם הוא false, יוצאים.⁩</p></div>
+<div class="step rise" style="--i:2"><p class="n">3</p><p class="t">⁧מבצעים את גוף הלולאה.⁩</p></div>
+<div class="step rise" style="--i:3"><p class="n">4</p><p class="t">⁧בתוך הגוף משנים את המשתנה שבתנאי.⁩</p></div>
+<div class="step rise" style="--i:4"><p class="n">5</p><p class="t">⁧חוזרים לבדיקת התנאי.⁩</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> x = 1;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">while</span> (x &lt;= 1000)</p>
+<p><span class="ln">3&#160;&#160;</span>{</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;x = x * 2;</p>
+<p><span class="ln">5&#160;&#160;</span>}</p>
+<p><span class="ln">6&#160;&#160;</span>Console.WriteLine(x);</p>
+</div>
+</div>
+</div>
+<aside>הדגישו שהתנאי נבדק לפני כל סיבוב, בדיוק כמו ב־for. אם התנאי false כבר בהתחלה, הגוף לא מתבצע אף פעם.</aside>
+</section>
+<section id="l1-example">
+<h2>⁧דוגמה: הכפלה ב־2 עד שעוברים 1000⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧בכל סיבוב x מוכפל ב־2. הלולאה נגמרת כשהתנאי x &lt;= 1000 כבר לא מתקיים.⁩</p>
+<p class="lead">⁧מה יודפס? וכמה פעמים רצה הלולאה?⁩</p>
+<p class="answer fragment">⁧יודפס 1024, והלולאה רצה 10 פעמים.⁩</p>
+<p class="lead fragment">⁧הערך האחרון 512 עוד עבר את התנאי, ולכן הוכפל ל־1024.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> x = 1;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">int</span> times = 0;</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">while</span> (x &lt;= 1000)</p>
+<p><span class="ln">4&#160;&#160;</span>{</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;x = x * 2;</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;times++;</p>
+<p><span class="ln">7&#160;&#160;</span>}</p>
+<p><span class="ln">8&#160;&#160;</span>Console.WriteLine(x);</p>
+</div>
+</div>
+</div>
+<aside>עשו את המעקב על הלוח: 1, 2, 4, ..., 512, 1024. שאלת המשך: מה ישתנה אם התנאי יהיה x &lt; 1024? (שום דבר.) ואם x &lt; 512? (יודפס 512.)</aside>
+</section>
+<section id="l1-infinite" class="alt">
+<h2>⁧לולאה אינסופית⁩</h2>
+<p class="lead">⁧לולאה שהתנאי שלה אף פעם לא נעשה false, ולכן התוכנית "נתקעת" ולא מגיעה לשורה שאחרי הלולאה.⁩</p>
+<div class="cols3">
+<div class="card"><p class="big">1</p><p class="lead">⁧שכחו לשנות בגוף את המשתנה שבתנאי.⁩</p></div>
+<div class="card"><p class="big">2</p><p class="lead">⁧נקודה־פסיק אחרי הסוגריים של התנאי: הגוף ריק.⁩</p></div>
+<div class="card"><p class="big">3</p><p class="lead">⁧תנאי עם != שהמשתנה מדלג מעליו, למשל קפיצות של 2 מ־1 עד 10.⁩</p></div>
+</div>
+<aside>תרגילים 1.3, 1.6 ו־1.8 בחוברת מבוססים על שלוש הסיבות האלה. אם תלמיד מריץ ולא רואה כלום, הבדיקה הראשונה היא האם המשתנה שבתנאי משתנה.</aside>
+</section>
+<section id="l1-convert">
+<h2>⁧המרת for ל־while⁩</h2>
+<div class="cols">
+<div class="stack">
+<h3>⁧for⁩</h3>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">for</span> (<span class="kw">int</span> i = 10; i &gt;= 0; i -= 2)</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;Console.Write(i + <span class="st">" "</span>);</p>
+</div>
+<p class="lead">⁧ההתחלה עוברת לפני הלולאה. התנאי נשאר. הקידום עובר לסוף הגוף.⁩</p>
+</div>
+<div class="stack">
+<h3>⁧while⁩</h3>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> i = 10;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">while</span> (i &gt;= 0)</p>
+<p><span class="ln">3&#160;&#160;</span>{</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;Console.Write(i + <span class="st">" "</span>);</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;i -= 2;</p>
+<p><span class="ln">6&#160;&#160;</span>}</p>
+</div>
+</div>
+</div>
+<aside>שתי הגרסאות מדפיסות 10 8 6 4 2 0. סמנו בצבע את שלושת החלקים בשתי הגרסאות. זה תרגיל 1.2 בחוברת.</aside>
+</section>
+<section id="l1-what">
+<p class="eyebrow">⁧שיעור 1 · בדיקת הבנה⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> n = 100;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">while</span> (n &gt; 10)</p>
+<p><span class="ln">3&#160;&#160;</span>{</p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;n = n / 3;</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;Console.Write(n + <span class="st">" "</span>);</p>
+<p><span class="ln">6&#160;&#160;</span>}</p>
+</div>
+<p class="lead">⁧כתבו את התשובה במחברת לפני שחושפים.⁩</p>
+<div class="answer fragment"><p class="mono" style="font-size:40px">33 11 3</p></div>
+<p class="lead fragment">⁧הערך 3 מודפס, כי ההדפסה נמצאת אחרי החלוקה. רק אחר כך התנאי נבדק ונכשל.⁩</p>
+<aside>טעות נפוצה: לעצור ב־11. הדגישו שהבדיקה מתבצעת רק בתחילת הסיבוב הבא, לא באמצע הגוף. חלוקת שלמים: 100 / 3 הוא 33.</aside>
+</section>
+<section id="l1-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 1⁩</p>
+<h2>⁧כמה פעמים רצה הלולאה, ומה יודפס?⁩</h2>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> k = 5;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">while</span> (k &lt; 30)</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;k = k + 6;</p>
+<p><span class="ln">4&#160;&#160;</span>Console.WriteLine(k);</p>
+</div>
+<p class="answer fragment">⁧התשובה: 5 פעמים, ויודפס 35.⁩</p>
+<aside>הערכים של k: 5, 11, 17, 23, 29, 35. תלמיד שכתב 29 לא הבין שהתנאי נבדק אחרי הקידום. תלמיד שכתב 4 פעמים ספר את הערכים במקום את הסיבובים.</aside>
+</section>
+<section id="l2-open" class="dark">
+<p class="eyebrow">⁧שיעור 2⁩</p>
+<h1>⁧ערך זקיף⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לקלוט נתונים עד ערך מיוחד שמסמן סוף, ולחשב מהם מונה, סכום וממוצע.⁩</p>
+<aside>חימום (5 דקות): תבנית המונה מיחידת for. כתבו לולאה שקולטת 5 מספרים וסופרת כמה מהם זוגיים. בדקו שהמונה מאותחל לפני הלולאה ומודפס אחריה.</aside>
+</section>
+<section id="l2-idea" class="alt">
+<h2>⁧מה זה ערך זקיף?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧ערך מיוחד שמסמן "אין יותר נתונים". הוא לא חלק מהנתונים, ולכן לא נכנס לחישוב.⁩</p>
+<p class="lead">⁧דוגמאות: ציון 1− (אין ציון כזה), מחיר 0, שם ריק.⁩</p>
+</div>
+<div class="stack">
+<div class="steps">
+<div class="step rise" style="--i:0"><p class="n">1</p><p class="t">⁧קולטים את הערך הראשון לפני הלולאה.⁩</p></div>
+<div class="step rise" style="--i:1"><p class="n">2</p><p class="t">⁧התנאי בודק שהערך אינו הזקיף.⁩</p></div>
+<div class="step rise" style="--i:2"><p class="n">3</p><p class="t">⁧בגוף: מעבדים את הערך (סופרים, צוברים).⁩</p></div>
+<div class="step rise" style="--i:3"><p class="n">4</p><p class="t">⁧בסוף הגוף: קולטים את הערך הבא.⁩</p></div>
+</div>
+</div>
+</div>
+<aside>הסדר בגוף הוא העיקר: קודם מעבדים, ורק בסוף קולטים. כך הזקיף נבדק בתנאי לפני שהוא מגיע לחישוב.</aside>
+</section>
+<section id="l2-code">
+<h2>⁧דוגמה: ממוצע ציונים עד 1−⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧שורות 2–3 קולטות את הציון הראשון. שורות 8–9 קולטות את הבא, בסוף הגוף.⁩</p>
+<p class="lead">⁧עבור הקלט 85, 90, 72, 80, 1− יודפס:⁩</p>
+<div class="answer fragment"><p class="mono" style="font-size:40px">81.75</p></div>
+<p class="lead fragment">⁧הסכום 327 מחולק ב־4. ה־1− לא נספר ולא נסכם.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> sum = 0, count = 0;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">int</span> grade =</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">4&#160;&#160;</span><span class="kw">while</span> (grade != -1)</p>
+<p><span class="ln">5&#160;&#160;</span>{</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;sum = sum + grade;</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;count++;</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;grade =</p>
+<p><span class="ln">9&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">10&#160;</span>}</p>
+<p><span class="ln">11&#160;</span><span class="kw">double</span> avg = (<span class="kw">double</span>)sum / count;</p>
+<p><span class="ln">12&#160;</span>Console.WriteLine(avg);</p>
+</div>
+</div>
+</div>
+<aside>הקליטה מפוצלת לשתי שורות רק כדי שתיכנס בשקף. שאלו: למה צריך (double)? (בלעדיו יודפס 81.) מספרי השורות בשקף: הקליטה הראשונה בשורות 2–3 והקליטה בגוף בשורות 8–9.</aside>
+</section>
+<section id="l2-wrong" class="alt">
+<h2>⁧מה קורה אם קולטים בתחילת הגוף?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧הקלט 10, 20, 30, 1−. הקליטה קורית לפני הבדיקה, ולכן ה־1− נכנס לסכום.⁩</p>
+<p class="answer fragment">⁧יודפס 59 ולא 60.⁩</p>
+<p class="warn fragment">⁧הכלל: הזקיף נבדק בתנאי לפני שמשתמשים בו.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> sum = 0;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">int</span> num = 0;</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">while</span> (num != -1)</p>
+<p><span class="ln">4&#160;&#160;</span>{</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;num =</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;sum = sum + num;</p>
+<p><span class="ln">8&#160;&#160;</span>}</p>
+<p><span class="ln">9&#160;&#160;</span>Console.WriteLine(sum);</p>
+</div>
+</div>
+</div>
+<aside>זו הטעות הנפוצה ביותר בשיעור. תרגיל 2.4 בחוברת הוא בדיוק הקוד הזה. תרגיל 2.8 מראה גרסה מסוכנת יותר, שבה גם המספר הראשון הולך לאיבוד.</aside>
+</section>
+<section id="l2-zero">
+<h2>⁧ומה אם אין אף ציון?⁩</h2>
+<p class="lead">⁧אם הקלט הראשון הוא 1−, הלולאה לא רצה, וגם sum וגם count שווים 0. חלוקה של 0 ב־0 מדפיסה NaN (לא מספר).⁩</p>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">if</span> (count == 0)</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;Console.WriteLine(<span class="st">"No grades"</span>);</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">else</span></p>
+<p><span class="ln">4&#160;&#160;</span>&#160;&#160;&#160;&#160;Console.WriteLine((<span class="kw">double</span>)sum / count);</p>
+</div>
+<p class="warn">⁧הפתרון: בודקים את המונה לפני החלוקה.⁩</p>
+<aside>בבגרות לעתים כתוב "הניחו שנקלט לפחות ערך אחד". כשזה לא כתוב, בודקים. זה תרגיל 2.6 בחוברת.</aside>
+</section>
+<section id="l2-what">
+<p class="eyebrow">⁧שיעור 2 · בדיקת הבנה⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧הקלט: 15, 8, 30, 10, 0, 50⁩</p>
+<p class="lead">⁧כתבו את התשובה במחברת לפני שחושפים.⁩</p>
+<div class="answer fragment"><p class="mono" style="font-size:40px">2</p></div>
+<p class="lead fragment">⁧נספרו 15 ו־30. הערך 10 אינו גדול מ־10. הערך 50 לא נקלט בכלל, כי הלולאה נעצרה ב־0.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> count = 0;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">int</span> x =</p>
+<p><span class="ln">3&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">4&#160;&#160;</span><span class="kw">while</span> (x != 0)</p>
+<p><span class="ln">5&#160;&#160;</span>{</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (x &gt; 10)</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count++;</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;x =</p>
+<p><span class="ln">9&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">10&#160;</span>}</p>
+<p><span class="ln">11&#160;</span>Console.WriteLine(count);</p>
+</div>
+</div>
+</div>
+<aside>שתי מלכודות: ערך הגבול 10, והמספר 50 שמגיע אחרי הזקיף. שאלו: מה יודפס אם נחליף את 0 ב־1−? (3, כי 50 נספר.)</aside>
+</section>
+<section id="l2-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 2⁩</p>
+<h2>⁧מוחקים את שורה 7. מה יקרה?⁩</h2>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> sum = 0;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">int</span> num = <span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">while</span> (num != 0)</p>
+<p><span class="ln">4&#160;&#160;</span>{</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;sum = sum + num;</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;Console.WriteLine(sum);</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;num = <span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">8&#160;&#160;</span>}</p>
+</div>
+<p class="answer fragment">⁧לולאה אינסופית: num לא משתנה, והסכום הולך וגדל בלי סוף. אם הקלט הראשון הוא 0, לא קורה כלום.⁩</p>
+<aside>תלמיד שזיהה את הלולאה האינסופית אבל לא את מקרה הקצה של 0 קיבל את רוב הנקודות. חזרו על כך בתחילת השיעור הבא.</aside>
+</section>
+<section id="l3-open" class="dark">
+<p class="eyebrow">⁧שיעור 3⁩</p>
+<h1>⁧פירוק ספרות בלולאה⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לעבור על כל הספרות של מספר, גם כשלא יודעים כמה ספרות יש בו.⁩</p>
+<aside>חימום (5 דקות): מיחידה 2. כמה זה 473 % 10? כמה זה 473 / 10? ואיך מקבלים את ספרת העשרות? התשובות: 3, 47, ו־473 / 10 % 10 שווה 7.</aside>
+</section>
+<section id="l3-recall" class="alt">
+<h2>⁧שתי פעולות שחוזרות על עצמן⁩</h2>
+<div class="cols">
+<div class="card"><p class="big mono" style="text-align:right">n % 10</p><p class="lead">⁧הספרה האחרונה (האחדות).⁩</p><p class="mono" style="font-size:30px">473 % 10 = 3</p></div>
+<div class="card"><p class="big mono" style="text-align:right">n / 10</p><p class="lead">⁧המספר בלי הספרה האחרונה.⁩</p><p class="mono" style="font-size:30px">473 / 10 = 47</p></div>
+</div>
+<p class="warn">⁧ביחידה 2 ידענו כמה ספרות יש. עכשיו חוזרים על שתי הפעולות עד ש־n מגיע ל־0.⁩</p>
+<aside>כתבו על הלוח את הרצף 473, 47, 4, 0 ואת הספרות 3, 7, 4. התלמידים רואים שהספרות יוצאות מימין לשמאל.</aside>
+</section>
+<section id="l3-sum">
+<h2>⁧דוגמה: סכום הספרות⁩</h2>
+<div class="cols">
+<div class="stack">
+<table class="ltr-table">
+<tr class="head"><th style="width:34%">n</th><th style="width:33%">n % 10</th><th style="width:33%">sum</th></tr>
+<tr><td>473</td><td></td><td>0</td></tr>
+<tr><td>47</td><td>3</td><td>3</td></tr>
+<tr><td>4</td><td>7</td><td>10</td></tr>
+<tr><td>0</td><td>4</td><td>14</td></tr>
+</table>
+<p class="answer fragment">⁧עבור 473 יודפס 14.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> n =</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">int</span> sum = 0;</p>
+<p><span class="ln">4&#160;&#160;</span><span class="kw">while</span> (n &gt; 0)</p>
+<p><span class="ln">5&#160;&#160;</span>{</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;sum = sum + n % 10;</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;n = n / 10;</p>
+<p><span class="ln">8&#160;&#160;</span>}</p>
+<p><span class="ln">9&#160;&#160;</span>Console.WriteLine(sum);</p>
+</div>
+</div>
+</div>
+<aside>שורה בטבלה לכל סיבוב. בעמודה n כתוב הערך בסוף הסיבוב, ובעמודה n % 10 הספרה שנוספה באותו סיבוב. זה צובר רגיל, רק שהערכים מגיעים מהספרות ולא מהקלט.</aside>
+</section>
+<section id="l3-seven" class="alt">
+<h2>⁧דוגמה: כמה ספרות שוות ל־7?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧אותה לולאה, ובגוף מונה עם תנאי על הספרה.⁩</p>
+<p class="lead">⁧עבור 7172 יודפס 2. עבור 370 יודפס 1.⁩</p>
+<p class="warn fragment">⁧כל תבנית מהיחידה הקודמת (מונה, צובר, מקסימום) עובדת גם על הספרות.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> n =</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">int</span> count = 0;</p>
+<p><span class="ln">4&#160;&#160;</span><span class="kw">while</span> (n &gt; 0)</p>
+<p><span class="ln">5&#160;&#160;</span>{</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (n % 10 == 7)</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count++;</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;n = n / 10;</p>
+<p><span class="ln">9&#160;&#160;</span>}</p>
+<p><span class="ln">10&#160;</span>Console.WriteLine(count);</p>
+</div>
+</div>
+</div>
+<aside>שאלת המשך: מה צריך לשנות כדי לספור ספרות זוגיות? (התנאי n % 10 % 2 == 0.) ואיך מוצאים את הספרה הגדולה? (תבנית מקסימום.) תרגיל 3.6 בחוברת עוסק בבחירת התבנית.</aside>
+</section>
+<section id="l3-destroy">
+<h2>⁧הלולאה הורסת את המספר⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧בסוף הלולאה n שווה 0. אם צריך את המספר המקורי אחר כך, שומרים עותק לפני הלולאה ומפרקים את העותק.⁩</p>
+<p class="warn">⁧מקרי קצה: עבור 0 ועבור מספר שלילי הלולאה לא רצה בכלל. לשלילי משתמשים ב־Math.Abs לפני הלולאה.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> n =</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">int</span> temp = n;</p>
+<p><span class="ln">4&#160;&#160;</span><span class="kw">int</span> sum = 0;</p>
+<p><span class="ln">5&#160;&#160;</span><span class="kw">while</span> (temp &gt; 0)</p>
+<p><span class="ln">6&#160;&#160;</span>{</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;sum = sum + temp % 10;</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;temp = temp / 10;</p>
+<p><span class="ln">9&#160;&#160;</span>}</p>
+<p><span class="ln">10&#160;</span>Console.WriteLine(n + <span class="st">": "</span> + sum);</p>
+</div>
+</div>
+</div>
+<aside>תרגיל 3.5 בחוברת מראה את הבאג: מודפס Sum of digits of 0. תרגיל 3.8 עוסק במקרי הקצה 0 ומספר שלילי.</aside>
+</section>
+<section id="l3-what">
+<p class="eyebrow">⁧שיעור 3 · בדיקת הבנה⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> n = 9061;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">int</span> p = 1;</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">while</span> (n &gt; 0)</p>
+<p><span class="ln">4&#160;&#160;</span>{</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;p = p * (n % 10);</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;n = n / 10;</p>
+<p><span class="ln">7&#160;&#160;</span>}</p>
+<p><span class="ln">8&#160;&#160;</span>Console.WriteLine(p);</p>
+</div>
+<p class="lead">⁧כתבו את התשובה במחברת לפני שחושפים.⁩</p>
+<div class="answer fragment"><p class="mono" style="font-size:40px">0</p></div>
+<p class="lead fragment">⁧אחת הספרות היא 0, וכל מכפלה עם 0 שווה 0. צובר של מכפלה מתחיל ב־1.⁩</p>
+<aside>רבים יכתבו 54. שאלו: מה היה מודפס עבור 961? (54.) ואם p היה מאותחל ל־0? (תמיד 0.)</aside>
+</section>
+<section id="l3-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 3⁩</p>
+<h2>⁧מה יודפס, ומה הקוד סופר?⁩</h2>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> n = 2580;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">int</span> c = 0;</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">while</span> (n &gt; 0)</p>
+<p><span class="ln">4&#160;&#160;</span>{</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (n % 10 &gt; 4)</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;c++;</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;n = n / 10;</p>
+<p><span class="ln">8&#160;&#160;</span>}</p>
+<p><span class="ln">9&#160;&#160;</span>Console.WriteLine(c);</p>
+</div>
+<p class="answer fragment">⁧יודפס 2. הקוד סופר את הספרות הגדולות מ־4: הספרות 8 ו־5.⁩</p>
+<aside>תלמיד שכתב 3 ספר גם את 0 או את 2. תלמיד שלא הצליח לתאר את המטרה במילים צריך עוד תרגול בהנדסה הפוכה, שהיא נושא השיעור הבא.</aside>
+</section>
+<section id="l4-open" class="dark">
+<p class="eyebrow">⁧שיעור 4⁩</p>
+<h1>⁧הרכבת מספר⁩</h1>
+<p class="sub">⁧בסוף השיעור תדעו לבנות מספר מספרות, להפוך מספר, ולפתור שאלות מעקב והנדסה הפוכה.⁩</p>
+<aside>חימום (5 דקות): מה יודפס עבור 6024 בקוד של סכום הספרות מהשיעור הקודם? (12.) ומה עבור 0? (0, והלולאה לא רצה.)</aside>
+</section>
+<section id="l4-build" class="alt">
+<h2>⁧איך מוסיפים ספרה מימין?⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧מכפילים ב־10, וכך מתפנה מקום ספרת האחדות. מוסיפים את הספרה.⁩</p>
+<p class="mono" style="font-size:36px">num = num * 10 + digit</p>
+<p class="lead">⁧בונים את 528 מהספרות 5, 2, 8 לפי הסדר.⁩</p>
+</div>
+<div class="stack">
+<table class="ltr-table">
+<tr class="head"><th style="width:50%">num</th><th style="width:50%">digit</th></tr>
+<tr><td>0</td><td></td></tr>
+<tr><td>5</td><td>5</td></tr>
+<tr><td>52</td><td>2</td></tr>
+<tr><td>528</td><td>8</td></tr>
+</table>
+</div>
+</div>
+<aside>הראו את ההקבלה לפירוק: n % 10 לוקח ספרה מימין, ו־num * 10 + digit מוסיף ספרה מימין. שאלו: מאיזה ערך מתחילים, ולמה? (0, כי 0 * 10 + 5 שווה 5.)</aside>
+</section>
+<section id="l4-reverse">
+<h2>⁧דוגמה: היפוך מספר⁩</h2>
+<div class="cols">
+<div class="stack">
+<table class="ltr-table">
+<tr class="head"><th style="width:34%">n</th><th style="width:33%">digit</th><th style="width:33%">rev</th></tr>
+<tr><td>4821</td><td></td><td>0</td></tr>
+<tr><td>482</td><td>1</td><td>1</td></tr>
+<tr><td>48</td><td>2</td><td>12</td></tr>
+<tr><td>4</td><td>8</td><td>128</td></tr>
+<tr><td>0</td><td>4</td><td>1284</td></tr>
+</table>
+<p class="answer fragment">⁧עבור 4821 יודפס 1284.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> n =</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">int</span> rev = 0;</p>
+<p><span class="ln">4&#160;&#160;</span><span class="kw">while</span> (n &gt; 0)</p>
+<p><span class="ln">5&#160;&#160;</span>{</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> digit = n % 10;</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;rev = rev * 10 + digit;</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;n = n / 10;</p>
+<p><span class="ln">9&#160;&#160;</span>}</p>
+<p><span class="ln">10&#160;</span>Console.WriteLine(rev);</p>
+</div>
+</div>
+</div>
+<aside>מפרקים מימין ומרכיבים מימין, ולכן הסדר מתהפך. שאלו: מה יודפס עבור 1200? (21. האפסים נעלמים.) תרגיל 4.8 בחוברת עוסק בזה.</aside>
+</section>
+<section id="l4-even" class="alt">
+<h2>⁧דוגמה: מספר מהספרות הזוגיות בלבד⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧מוסיפים ל־num רק ספרה שמקיימת תנאי.⁩</p>
+<p class="lead">⁧עבור 52846 יודפס 6482, ולא 2846.⁩</p>
+<p class="warn fragment">⁧הספרות נכנסות בסדר הפוך. אם צריך את הסדר המקורי, הופכים שוב בלולאה שנייה.⁩</p>
+</div>
+<div class="stack">
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> n =</p>
+<p><span class="ln">2&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span>.Parse(Console.ReadLine());</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">int</span> num = 0;</p>
+<p><span class="ln">4&#160;&#160;</span><span class="kw">while</span> (n &gt; 0)</p>
+<p><span class="ln">5&#160;&#160;</span>{</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">int</span> digit = n % 10;</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (digit % 2 == 0)</p>
+<p><span class="ln">8&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;num = num * 10 + digit;</p>
+<p><span class="ln">9&#160;&#160;</span>&#160;&#160;&#160;&#160;n = n / 10;</p>
+<p><span class="ln">10&#160;</span>}</p>
+<p><span class="ln">11&#160;</span>Console.WriteLine(num);</p>
+</div>
+</div>
+</div>
+<aside>ביקשו מהתלמידים לנחש מה יודפס לפני שאתם חושפים. רבים יכתבו 2846. הפתרון עם הפיכה כפולה מופיע בתרגיל 4.7 בחוברת.</aside>
+</section>
+<section id="l4-reverse-eng">
+<h2>⁧הנדסה הפוכה⁩</h2>
+<div class="cols">
+<div class="stack">
+<p class="lead">⁧הקוד מהשקף הקודם. במקום לשאול מה יודפס, שואלים איזה קלט נותן פלט מסוים.⁩</p>
+<p class="lead">⁧א. תנו קלט שעבורו יודפס 0.⁩</p>
+<p class="answer fragment">⁧למשל 1357: אין בו ספרות זוגיות.⁩</p>
+<p class="lead">⁧ב. תנו קלט שעבורו יודפס 42.⁩</p>
+<p class="answer fragment">⁧למשל 1234: הספרות הזוגיות מימין לשמאל הן 4 ואחריה 2.⁩</p>
+</div>
+<div class="stack">
+<table class="ltr-table">
+<tr class="head"><th style="width:50%">⁧קלט⁩</th><th style="width:50%">num</th></tr>
+<tr><td>1357</td><td>0</td></tr>
+<tr><td>1234</td><td>42</td></tr>
+<tr><td>304</td><td>40</td></tr>
+</table>
+</div>
+</div>
+<aside>כך נראית שאלה 1 בבגרות: מעקב, מטרה, ואז קלט שנותן פלט מסוים. שאלת המשך: תנו מספר תלת־ספרתי שיודפס עבורו 40. (למשל 304.) שאלה 1 בשאלות המסכמות בחוברת בנויה כך.</aside>
+</section>
+<section id="l4-what">
+<p class="eyebrow">⁧שיעור 4 · בדיקת הבנה⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> n = 6253;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">int</span> num = 0;</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">while</span> (n &gt; 0)</p>
+<p><span class="ln">4&#160;&#160;</span>{</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;<span class="kw">if</span> (n % 10 != 5)</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;num = num * 10 + n % 10;</p>
+<p><span class="ln">7&#160;&#160;</span>&#160;&#160;&#160;&#160;n = n / 10;</p>
+<p><span class="ln">8&#160;&#160;</span>}</p>
+<p><span class="ln">9&#160;&#160;</span>Console.WriteLine(num);</p>
+</div>
+<p class="lead">⁧כתבו את התשובה במחברת לפני שחושפים.⁩</p>
+<div class="answer fragment"><p class="mono" style="font-size:40px">326</p></div>
+<p class="lead fragment">⁧הספרה 5 מדולגת, והשאר נכנסות בסדר הפוך: 3, 2, 6.⁩</p>
+<aside>טעות נפוצה: 623, כלומר לשכוח שהסדר מתהפך. בקשו מהתלמידים לבנות טבלת מעקב עם העמודות n, n % 10 ו־num.</aside>
+</section>
+<section id="l4-exit" class="ticket">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 4⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="code">
+<p><span class="ln">1&#160;&#160;</span><span class="kw">int</span> n = 4071;</p>
+<p><span class="ln">2&#160;&#160;</span><span class="kw">int</span> num = 0;</p>
+<p><span class="ln">3&#160;&#160;</span><span class="kw">while</span> (n &gt; 0)</p>
+<p><span class="ln">4&#160;&#160;</span>{</p>
+<p><span class="ln">5&#160;&#160;</span>&#160;&#160;&#160;&#160;num = num * 10 + n % 10 + 1;</p>
+<p><span class="ln">6&#160;&#160;</span>&#160;&#160;&#160;&#160;n = n / 10;</p>
+<p><span class="ln">7&#160;&#160;</span>}</p>
+<p><span class="ln">8&#160;&#160;</span>Console.WriteLine(num);</p>
+</div>
+<p class="answer fragment">⁧יודפס 2815: כל ספרה גדלה ב־1, והסדר מתהפך.⁩</p>
+<aside>הערכים של num: 2, 28, 281, 2815. תלמיד שכתב 1704 שכח את ה־1+. תלמיד שכתב 5182 שכח שהסדר מתהפך.</aside>
+</section>
+<section id="summary" class="alt" style="gap:32px">
+<h2>⁧סיכום היחידה: לדף התבניות⁩</h2>
+<table>
+<tr class="head"><th style="width:30%;text-align:right">⁧שימו לב⁩</th><th style="width:26%;text-align:right">⁧בתוך הלולאה⁩</th><th style="width:24%;text-align:right">⁧לפני הלולאה⁩</th><th style="width:20%;text-align:right">⁧תבנית⁩</th></tr>
+<tr><td>⁧הקליטה הבאה בסוף הגוף⁩</td><td>while (x != END)</td><td>⁧קליטה לפני הלולאה⁩</td><td>⁧ערך זקיף⁩</td></tr>
+<tr><td>⁧n נהרס: לעבוד על עותק⁩</td><td>n % 10, n / 10</td><td>while (n &gt; 0)</td><td>⁧פירוק ספרות⁩</td></tr>
+<tr><td>⁧הסדר מתהפך⁩</td><td>num = num * 10 + d</td><td>num = 0</td><td>⁧הרכבת מספר⁩</td></tr>
+<tr><td>⁧לבדוק שהמשתנה בתנאי משתנה⁩</td><td>while (cond)</td><td>⁧ערך התחלתי⁩</td><td>⁧לולאה עם תנאי⁩</td></tr>
+</table>
+<p class="lead">⁧בוחרים for כשיודעים כמה פעמים, ו־while כשממשיכים עד שתנאי נשבר.⁩</p>
+<aside>זהו השקף לצילום או להדפסה. עודדו את התלמידים להעתיק אותו לדף התבניות שהם מכינים לבגרות.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

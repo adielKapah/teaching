@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math, Random ו־char, שיעורים 1–3 – מצגת</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #14213D; }
+section { padding: 128px 128px 160px; direction: rtl; text-align: right; background: #FBFBF8; color: #14213D; counter-increment: page; display: flex; flex-direction: column; gap: 36px; }
+section::after { content: counter(page); position: absolute; bottom: 64px; left: 128px; width: 120px; font-size: 24px; color: #6B7488; direction: ltr; text-align: left; }
+h1 { font-family: 'Rubik', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.1; }
+h2 { font-family: 'Rubik', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.15; color: #14213D; }
+h3 { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.45; color: #3D4760; }
+li { font-size: 32px; line-height: 1.45; color: #3D4760; }
+.eyebrow { font-size: 28px; font-weight: 700; color: #B86E0B; letter-spacing: 1px; }
+.lead { font-size: 44px; line-height: 1.35; color: #14213D; }
+
+/* dark opener */
+.dark { background: #14213D; color: #FBFBF8; justify-content: center; }
+.dark h1, .dark h2 { color: #FBFBF8; }
+.dark p { color: #C9D3E6; }
+.dark .eyebrow { color: #F2A541; }
+.dark .lead { color: #FBFBF8; }
+.dark::after { color: #8D9AB5; }
+.goal { font-size: 28px; color: #C9D3E6; border-top: 2px solid #3A4A6B; padding-top: 24px; }
+
+/* accent exit ticket */
+.accent { background: #F2A541; color: #14213D; }
+.accent h2 { color: #14213D; }
+.accent p { color: #14213D; }
+.accent .eyebrow { color: #14213D; }
+.accent::after { color: #14213D; }
+
+/* code */
+.code { direction: ltr; text-align: left; background: #1E2A44; border-radius: 16px; padding: 28px 40px; display: flex; flex-direction: column; }
+.code p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 26px; line-height: 1.5; color: #E8EDF5; direction: ltr; text-align: left; white-space: nowrap; }
+.code .ln { color: #7C8BA6; }
+.code .cm { color: #F2A541; }
+.code-sm p { font-size: 24px; }
+
+/* layout */
+.row { display: flex; flex-direction: row; gap: 56px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.col-code { flex: 1.6; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.card { background: #EEF1F6; border-radius: 16px; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+.card h3 { color: #14213D; }
+.card p { font-size: 30px; }
+.warn { background: #FCEBD3; }
+.ok { background: #DDEFE9; }
+
+/* cells diagram */
+.cells { direction: ltr; display: flex; flex-direction: row; gap: 12px; }
+.cell { width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cell .box { width: 150px; height: 110px; border: 4px solid #14213D; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; box-sizing: border-box; }
+.cell .box p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; font-weight: 700; }
+.cell .idx { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 28px; color: #B86E0B; }
+.cell.hl .box { background: #F2A541; }
+
+/* answer reveal */
+.answer { background: #14213D; color: #FBFBF8; border-radius: 16px; padding: 24px 36px; font-size: 36px; font-weight: 700; }
+.accent .answer { background: #14213D; color: #FBFBF8; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.35s ease; }
+
+/* table */
+.tbl { font-size: 30px; color: #14213D; width: 100%; }
+.tbl-ltr { direction: ltr; }
+
+/* map */
+.lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+.lesson { display: flex; flex-direction: row; gap: 24px; align-items: center; border-bottom: 2px solid #D9DEE8; padding-bottom: 14px; }
+.lesson .num { font-family: 'Rubik', Arial, sans-serif; font-size: 44px; font-weight: 800; color: #B86E0B; width: 56px; }
+.lesson p { font-size: 30px; color: #14213D; }
+.out { direction: ltr; text-align: left; font-family: 'Source Code Pro', 'Courier New', monospace; }
+
+/* lesson 2 deck: layout that does not depend on direction */
+section { direction: ltr; }
+.row { flex-direction: row-reverse; }
+.trio { display: flex; flex-direction: row-reverse; gap: 32px; }
+.trio .card { flex: 1; }
+.cell { width: 200px; }
+.cell .box { width: 200px; }
+.cell .name { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 30px; color: #14213D; }
+.cells { justify-content: center; }
+.answer { text-align: right; }
+.answer.out { text-align: left; }
+.tbl th, .tbl td { text-align: left; vertical-align: middle; }
+.tbl td { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 32px; background: #FFFFFF; }
+.tbl th { background: #14213D; color: #FBFBF8; font-size: 32px; }
+.tbl .he { font-family: 'Heebo', Arial, sans-serif; text-align: right; font-size: 36px; }
+
+/* lesson 3 deck */
+.side { text-align: right; color: #14213D; }
+.cap { text-align: right; font-size: 32px; color: #14213D; }
+.tbl b { color: #B86E0B; }
+
+.mono { font-family: 'Source Code Pro', 'Courier New', monospace; }
+/* loops decks */
+.tbl .c { text-align: center; }
+.big { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-foundations/index.html">מדמ&quot;ח יסודות (י–י&quot;א)</a> › <a href="../../cs-foundations/math-random-char/index.html">Math, Random ו־char</a></nav>
+<h1>Math, Random ו־char, שיעורים 1–3 – מצגת</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="l1-open" class="dark">
+<p class="eyebrow">⁧Math, Random ו־char · שיעור 1⁩</p>
+<h1>⁧המחלקה Math⁩</h1>
+<p class="lead">⁧איך מחשבים שורש, חזקה ומרחק, בלי לכתוב את החישוב בעצמנו?⁩</p>
+<p class="goal">⁧בסוף השיעור: משתמשים בחמש פעולות מוכנות, ויודעים מה כל אחת מחזירה ומאיזה טיפוס.⁩</p>
+<aside>המצגת קצרה בכוונה. רוב השיעור הוא קוד חי ב-Visual Studio.</aside>
+</section>
+<section id="l1-problem">
+<p class="eyebrow">⁧שיעור 1 · חימום⁩</p>
+<h2>⁧מחשבון בראש⁩</h2>
+<div class="trio">
+<div class="card"><h3>⁧1. שבע בריבוע?⁩</h3><p>⁧כופלים את המספר בעצמו.⁩</p></div>
+<div class="card"><h3>⁧2. השורש של 81?⁩</h3><p>⁧איזה מספר כפול עצמו נותן 81?⁩</p></div>
+<div class="card"><h3>⁧3. מה רחוק יותר מאפס?⁩</h3><p>⁧מינוס 8 או 5?⁩</p></div>
+</div>
+<p class="lead">⁧ואיך אומרים את זה למחשב?⁩</p>
+<p class="answer fragment">⁧49, אחר כך 9, ואז מינוס 8. לכל שאלה כזו יש פעולה מוכנה במחלקה Math⁩</p>
+<aside>לשמוע תשובות מכמה תלמידים. בשאלה 3 לשאול למה מינוס 8 רחוק יותר, אף שהוא קטן יותר. זה הרעיון של ערך מוחלט.</aside>
+</section>
+<section id="l1-sqrtpow">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 2⁩</p>
+<h2>⁧שורש וחזקה⁩</h2>
+<table class="tbl">
+<tr><th style="width:46%">code</th><th style="width:16%">output</th><th class="he" style="width:38%">⁧למה⁩</th></tr>
+<tr><td><span class="mono">Math.Sqrt(25)</span></td><td><span class="mono">5</span></td><td class="he">⁧double שלם מודפס בלי נקודה⁩</td></tr>
+<tr><td><span class="mono">Math.Sqrt(2.25)</span></td><td><span class="mono">1.5</span></td><td class="he">⁧גם שבר מקבל שורש⁩</td></tr>
+<tr><td><span class="mono">Math.Pow(2, 10)</span></td><td><span class="mono">1024</span></td><td class="he">⁧הבסיס קודם, אחריו המעריך⁩</td></tr>
+<tr><td><span class="mono">Math.Pow(5, 0)</span></td><td><span class="mono">1</span></td><td class="he">⁧כל מספר בחזקת אפס⁩</td></tr>
+</table>
+<p class="lead">⁧מחליפים את שני המספרים בשורה השלישית. מה יודפס עכשיו?⁩</p>
+<p class="answer fragment">⁧100. עשר בחזקת שתיים, ולא שתיים בחזקת עשר⁩</p>
+<aside>הסדר בחזקה הוא הטעות הנפוצה. לבקש ניחוש לפני שחושפים.</aside>
+</section>
+<section id="l1-absmax">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 4⁩</p>
+<h2>⁧מרחק, גדול וקטן⁩</h2>
+<table class="tbl">
+<tr><th style="width:52%">code</th><th style="width:14%">output</th><th class="he" style="width:34%">⁧למה⁩</th></tr>
+<tr><td><span class="mono">Math.Abs(3 - 10)</span></td><td><span class="mono">7</span></td><td class="he">⁧מרחק, בלי סימן⁩</td></tr>
+<tr><td><span class="mono">Math.Max(8, 3)</span></td><td><span class="mono">8</span></td><td class="he">⁧הגדול מבין השניים⁩</td></tr>
+<tr><td><span class="mono">Math.Min(8, 3)</span></td><td><span class="mono">3</span></td><td class="he">⁧הקטן מבין השניים⁩</td></tr>
+<tr><td><span class="mono">Math.Max(Math.Max(8, 3), 11)</span></td><td><span class="mono">11</span></td><td class="he">⁧קודם הפנימית⁩</td></tr>
+</table>
+<p class="lead">⁧איך מוצאים את הקטן מבין x, y ו־z?⁩</p>
+<p class="answer out fragment">Math.Min(Math.Min(x, y), z)</p>
+<aside>להראות שהפעולה הפנימית מחזירה מספר, והחיצונית מקבלת אותו כמו כל מספר אחר.</aside>
+</section>
+<section id="l1-types">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 5⁩</p>
+<h2>⁧למה השורה הזו לא עוברת?⁩</h2>
+<div class="row">
+<div class="col">
+<h3 class="side">⁧שגיאת קומפילציה⁩</h3>
+<div class="code">
+<p><span class="ln">1 </span> <span class="cm">int</span> r = Math.Sqrt(16);</p>
+</div>
+<p class="answer fragment">⁧השורש מוחזר כ־double, ואי אפשר לשים double בתוך int⁩</p>
+</div>
+<div class="col">
+<h3 class="side">⁧שני תיקונים⁩</h3>
+<div class="code">
+<p><span class="ln">1 </span> <span class="cm">double</span> r = Math.Sqrt(16);</p>
+<p><span class="ln">2 </span> int k = <span class="cm">(int)</span>Math.Sqrt(30);</p>
+<p><span class="ln">3 </span> Console.WriteLine(k);</p>
+</div>
+<p class="answer out fragment">5</p>
+</div>
+</div>
+<div class="card warn"><h3>⁧ההמרה חותכת, לא מעגלת⁩</h3><p>⁧השורש של 30 הוא בערך 5.48, ואחרי ההמרה נשאר 5.⁩</p></div>
+<aside>Sqrt ו-Pow מחזירות double תמיד. Abs, Max ו-Min מחזירות את הטיפוס שקיבלו.</aside>
+</section>
+<section id="l1-summary">
+<p class="eyebrow">⁧שיעור 1 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧Math במבט אחד⁩</h2>
+<table class="tbl">
+<tr><th style="width:34%">code</th><th class="he" style="width:40%">⁧מה מחזירה⁩</th><th style="width:26%">type</th></tr>
+<tr><td><span class="mono">Math.Sqrt(x)</span></td><td class="he">⁧שורש ריבועי⁩</td><td><span class="mono">double</span></td></tr>
+<tr><td><span class="mono">Math.Pow(x, n)</span></td><td class="he">⁧x בחזקת n⁩</td><td><span class="mono">double</span></td></tr>
+<tr><td><span class="mono">Math.Abs(x)</span></td><td class="he">⁧ערך מוחלט⁩</td><td class="he">⁧כמו x⁩</td></tr>
+<tr><td><span class="mono">Math.Max(a, b)</span></td><td class="he">⁧הגדול מביניהם⁩</td><td class="he">⁧כמו a ו־b⁩</td></tr>
+<tr><td><span class="mono">Math.Min(a, b)</span></td><td class="he">⁧הקטן מביניהם⁩</td><td class="he">⁧כמו a ו־b⁩</td></tr>
+</table>
+<div class="card warn"><h3>⁧לפני שמריצים, בודקים⁩</h3><p>⁧שהתוצאה של שורש או חזקה נשמרת במשתנה מטיפוס double.⁩</p></div>
+<aside>השקף נשאר מוקרן כל 20 דקות התרגול.</aside>
+</section>
+<section id="l1-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 1⁩</p>
+<h2>⁧שתי שאלות, בלי להריץ⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧1. מה יודפס?⁩</p>
+<div class="code">
+<p><span class="ln">1 </span> Console.WriteLine(Math.Max(Math.Abs(-9), 5));</p>
+</div>
+<p class="answer out fragment">9</p>
+</div>
+<div class="col">
+<p class="lead">⁧2. איזו שורה לא עוברת, ולמה?⁩</p>
+<div class="code">
+<p><span class="ln">1 </span> double x = Math.Sqrt(9);</p>
+<p><span class="ln">2 </span> int y = Math.Sqrt(9);</p>
+</div>
+<p class="answer fragment">⁧שורה 2. השורש הוא double, וצריך המרה ל־int⁩</p>
+</div>
+</div>
+<aside>מי שטעה בשאלה 1 חוזר לשקף 4, ומי שטעה בשאלה 2 חוזר לשקף 5.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי – בגרויות תשפ״ד ותשפ״ה</title>
+<meta name="claude:search" content="Runnable C# solutions for two past bagrut exams in computer science 899371 (summer 2024 and summer 2025): tracing, arrays, Random shuffle, classes on an existing object array, digit sums, narcissistic and perfect numbers. בגרות, פתרונות, למידה עצמית, קוד חי.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#5a2d1e,#3b1d13);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי לבגרויות קיץ תשפ״ד ותשפ״ה</h1><p>חבילת הלמידה העצמית: פרויקט פתרונות לכל בגרות. מריצים, מקלידים מספר שאלה מ־1 עד 6, ומשווים לפתרון שכתבתם במחברת.</p><nav><a href="#run">איך מריצים</a><a href="#b24">תשפ״ד</a><a href="#b25">תשפ״ה</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">כדאי לפתוח את הפרויקט רק אחרי שפתרתם את הבגרות בזמן אמת על דף. בשאלה 6 של תשפ״ה יש גם גרסה מהירה של IsPerfect, כי הגרסה מהבגרות איטית מאוד עד 999999.</p></section>
+<section id="b24"><h2>פתרונות בגרות קיץ תשפ״ד</h2><p>מעקב על ספרת העשרות, GetPass, ערבוב עם Random, TourPackage, Lesson וסכום עמוק.</p>
+<div class="row"><button class="dl" id="d0" data-n="Bagrut2024" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Summer 2024 (899371): our own solutions, one demo per question. Type 1-6, or 0 to exit.
+class TourPackage
+{
+    private int id, price, maxTime, maxData, extra;
+
+    public TourPackage(int id, int price, int maxTime, int maxData)
+    {
+        this.id = id;
+        this.price = price;
+        this.maxTime = maxTime;
+        this.maxData = maxData;
+        this.extra = 0;
+    }
+
+    public int GetId() { return id; }
+    public int GetExtra() { return extra; }
+
+    public void SetExtra(int minutes, int usage)
+    {
+        if (minutes &gt; maxTime)
+            extra += minutes - maxTime;
+        if (usage &gt; maxData)
+            extra += (usage - maxData) * 2;
+    }
+}
+
+class Lesson
+{
+    private int id, hh, mm, duration;
+    public Lesson(int id, int hh, int mm, int duration) { this.id = id; this.hh = hh; this.mm = mm; this.duration = duration; }
+    public int GetId() { return id; }
+    public int GetHh() { return hh; }
+    public int GetMm() { return mm; }
+    public int GetDuration() { return duration; }
+
+    public bool IsLater(Lesson other)
+    {
+        return hh * 60 + mm &gt; other.GetHh() * 60 + other.GetMm();
+    }
+}
+
+class Program
+{
+    static Random rnd = new Random();
+
+    static void Q1()
+    {
+        int[] arr = { 30, 141, 324, 623, 8004, 458, 6 };
+        Console.WriteLine(Count(arr) + " " + Count(new int[] { 50, 50, 50, 50 }) + " " + Count(new int[] { 1, 10, 20, 30 }));
+    }
+
+    static int Count(int[] arr)
+    {
+        int count = 0;
+        for (int i = 0; i &lt; arr.Length; i++)
+        {
+            int num = arr[i] / 10;
+            int digit = num % 10;
+            if (digit == i)
+                count++;
+        }
+        return count;
+    }
+
+    static bool GetPass(int[] arr, int password)
+    {
+        for (int i = 0; i &lt; arr.Length; i++)
+            if (arr[i] == password)
+                return false;
+        for (int i = arr.Length - 1; i &gt; 0; i--)
+            arr[i] = arr[i - 1];
+        arr[0] = password;
+        return true;
+    }
+
+    static void Q2()
+    {
+        int[] arr = { 1223, 134, 245, 300, 111, 101, 777, 900, 195, 1234 };
+        Console.WriteLine(GetPass(arr, 300));
+        Console.WriteLine(GetPass(arr, 8888));
+        for (int i = 0; i &lt; arr.Length; i++)
+            Console.Write(arr[i] + " ");
+        Console.WriteLine();
+    }
+
+    static void Shuffle(int[] arr)
+    {
+        int count = 0;
+        while (count &lt; 30)
+        {
+            int a = rnd.Next(0, arr.Length);
+            int b = rnd.Next(0, arr.Length);
+            if (a != b)
+            {
+                int temp = arr[a];
+                arr[a] = arr[b];
+                arr[b] = temp;
+                count++;
+            }
+        }
+        for (int i = 0; i &lt; arr.Length; i++)
+            Console.WriteLine(arr[i]);
+    }
+
+    static void Q3()
+    {
+        int[] arr = { 1, 2, 3, 4, 5 };
+        Shuffle(arr);
+        int sum = 0;
+        for (int i = 0; i &lt; arr.Length; i++)
+            sum += arr[i];
+        Console.WriteLine("sum still " + sum);
+    }
+
+    static int Calculate(TourPackage[] packages)
+    {
+        int count = 0;
+        for (int i = 0; i &lt; packages.Length; i++)
+            if (packages[i].GetExtra() &gt; 0)
+                count++;
+        return count;
+    }
+
+    static int[] Customers(TourPackage[] packages)
+    {
+        int[] ids = new int[Calculate(packages)];
+        int j = 0;
+        for (int i = 0; i &lt; packages.Length; i++)
+            if (packages[i].GetExtra() &gt; 0)
+            {
+                ids[j] = packages[i].GetId();
+                j++;
+            }
+        return ids;
+    }
+
+    static void Q4()
+    {
+        TourPackage a = new TourPackage(11, 100, 60, 5);
+        TourPackage b = new TourPackage(22, 150, 120, 10);
+        TourPackage c = new TourPackage(33, 80, 30, 2);
+        a.SetExtra(75, 7);
+        b.SetExtra(100, 10);
+        c.SetExtra(30, 3);
+        Console.WriteLine(a.GetExtra() + " " + b.GetExtra() + " " + c.GetExtra());
+        int[] ids = Customers(new TourPackage[] { a, b, c });
+        Console.WriteLine(Calculate(new TourPackage[] { a, b, c }) + ": " + ids[0] + " " + ids[1]);
+    }
+
+    static void Last(Lesson[] arr)
+    {
+        Lesson last = arr[0];
+        for (int i = 1; i &lt; arr.Length; i++)
+            if (arr[i].IsLater(last))
+                last = arr[i];
+        Console.WriteLine(last.GetId());
+    }
+
+    static int SumDuration(Lesson[] arr, int id)
+    {
+        int sum = 0;
+        for (int i = 0; i &lt; arr.Length; i++)
+            if (arr[i].GetId() == id)
+                sum += arr[i].GetDuration();
+        return sum;
+    }
+
+    static int Longest(Lesson[] arr)
+    {
+        int best = arr[0].GetId();
+        for (int i = 1; i &lt; arr.Length; i++)
+            if (SumDuration(arr, arr[i].GetId()) &gt; SumDuration(arr, best))
+                best = arr[i].GetId();
+        return best;
+    }
+
+    static void Q5()
+    {
+        Lesson[] arr = { new Lesson(5, 8, 0, 45), new Lesson(7, 9, 30, 90), new Lesson(5, 13, 15, 70), new Lesson(2, 12, 50, 100) };
+        Last(arr);
+        Console.WriteLine(SumDuration(arr, 5) + " " + Longest(arr));
+    }
+
+    static int DigitSum(int num1)
+    {
+        int sum = 0;
+        while (num1 &gt; 0)
+        {
+            sum += num1 % 10;
+            num1 = num1 / 10;
+        }
+        return sum;
+    }
+
+    static int DeepSum(int num1)
+    {
+        while (num1 &gt; 9)
+            num1 = DigitSum(num1);
+        return num1;
+    }
+
+    static bool IsCorrect()
+    {
+        int even = 0, odd = 0;
+        for (int n = 1; n &lt;= 999999; n++)
+        {
+            if (DeepSum(n) % 2 == 0)
+                even++;
+            else
+                odd++;
+        }
+        return even &gt; odd;
+    }
+
+    static bool DigitExists(int num, int digit)
+    {
+        while (num &gt; 0)
+        {
+            if (num % 10 == digit)
+                return true;
+            num = num / 10;
+        }
+        return false;
+    }
+
+    static bool InBoth(int num1, int num2)
+    {
+        return DigitExists(num2, DeepSum(num1)) &amp;&amp; DigitExists(num1, DeepSum(num2));
+    }
+
+    static void Q6()
+    {
+        Console.WriteLine(DeepSum(5) + " " + DeepSum(36) + " " + DeepSum(942378));
+        Console.WriteLine(IsCorrect());
+        Console.WriteLine(InBoth(36, 942378) + " " + InBoth(36, 12));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine("1 Trace   2 Passwords   3 Shuffle   4 Packages   5 Lessons   6 Deep sum   0 Exit");
+        Console.Write("Question: ");
+        string choice = Console.ReadLine();
+        while (choice != "0")
+        {
+            switch (choice)
+            {
+                case "1": Q1(); break;
+                case "2": Q2(); break;
+                case "3": Q3(); break;
+                case "4": Q4(); break;
+                case "5": Q5(); break;
+                case "6": Q6(); break;
+                default: Console.WriteLine("No such question"); break;
+            }
+            Console.Write("Question: ");
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="b25"><h2>פתרונות בגרות קיץ תשפ״ה</h2><p>מה הפעולה מחזירה, סידור יציב, מספר נרקיסיסטי, Transport, רשת חברתית ומספר מושלם.</p>
+<div class="row"><button class="dl" id="d1" data-n="Bagrut2025" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b1" data-for="c1">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c1">using System;
+
+// Summer 2025 (899371): our own solutions, one demo per question. Type 1-6, or 0 to exit.
+class Transport
+{
+    private string name;
+    private bool toSchool;
+    private int num;
+    private int day;
+
+    public Transport(string name, int num, int day)
+    {
+        this.name = name;
+        this.toSchool = true;
+        this.num = num;
+        this.day = day;
+    }
+
+    public Transport(int num)
+    {
+        this.name = "Aviv";
+        this.toSchool = false;
+        this.day = 4;
+        if (num &gt;= 1 &amp;&amp; num &lt;= 50)
+            this.num = num;
+        else
+            this.num = 1;
+    }
+
+    public bool GetToSchool() { return toSchool; }
+    public int GetNum() { return num; }
+    public int GetDay() { return day; }
+}
+
+class User
+{
+    private string name;
+    private int id;
+    private int[] friends;
+    public User(string name, int id, int[] friends) { this.name = name; this.id = id; this.friends = friends; }
+    public int[] GetFriends() { return friends; }
+
+    public int Mutual(User other)
+    {
+        int[] o = other.GetFriends();
+        int count = 0;
+        for (int i = 0; i &lt; friends.Length; i++)
+            for (int j = 0; j &lt; o.Length; j++)
+                if (friends[i] == o[j])
+                    count++;
+        return count;
+    }
+}
+
+class SocialNetwork
+{
+    private User[] users;
+    public SocialNetwork(User[] users) { this.users = users; }
+
+    public bool ExactOne(User other)
+    {
+        for (int i = 0; i &lt; users.Length; i++)
+            if (users[i].Mutual(other) == 1)
+                return true;
+        return false;
+    }
+}
+
+class Program
+{
+    static int What(int[] arr)
+    {
+        int y = 0;
+        int x = arr[0];
+        for (int i = 0; i &lt; arr.Length; i++)
+        {
+            y += arr[i];
+            x = Math.Max(x, y);
+            y = Math.Max(y, 0);
+        }
+        return x;
+    }
+
+    static void Q1()
+    {
+        Console.WriteLine(What(new int[] { 3, 4, -8, 10, -6, 8 }) + " " + What(new int[] { -5, -2, -9 }));
+    }
+
+    static void Arrange(int[] arr)
+    {
+        int[] temp = new int[arr.Length];
+        int j = 0;
+        for (int i = 0; i &lt; arr.Length; i++)
+            if (arr[i] &gt;= 0)
+            {
+                temp[j] = arr[i];
+                j++;
+            }
+        for (int i = 0; i &lt; arr.Length; i++)
+            if (arr[i] &lt; 0)
+            {
+                temp[j] = arr[i];
+                j++;
+            }
+        for (int i = 0; i &lt; arr.Length; i++)
+            arr[i] = temp[i];
+    }
+
+    static void Q2()
+    {
+        int[] arr = { 7, -2, -5, 61, 4, -1, 0, 33 };
+        Arrange(arr);
+        for (int i = 0; i &lt; arr.Length; i++)
+            Console.Write(arr[i] + " ");
+        Console.WriteLine();
+    }
+
+    static bool IsNarc(int num)
+    {
+        int len = 0;
+        int temp = num;
+        while (temp &gt; 0)
+        {
+            len++;
+            temp = temp / 10;
+        }
+        int sum = 0;
+        temp = num;
+        while (temp &gt; 0)
+        {
+            sum += (int)Math.Pow(temp % 10, len);
+            temp = temp / 10;
+        }
+        return sum == num;
+    }
+
+    static void TheNarc(int n)
+    {
+        for (int i = 1; i &lt;= n; i++)
+            if (IsNarc(i))
+                Console.Write(i + " ");
+        Console.WriteLine();
+    }
+
+    static void Q3()
+    {
+        Console.WriteLine(IsNarc(407) + " " + IsNarc(58));
+        TheNarc(10000);
+    }
+
+    static int DayReport(Transport[] arr, int day, bool forward)
+    {
+        int sum = 0;
+        for (int i = 0; i &lt; arr.Length; i++)
+            if (arr[i].GetDay() == day &amp;&amp; arr[i].GetToSchool() == forward)
+                sum += arr[i].GetNum();
+        return sum;
+    }
+
+    static void MoreForward(Transport[] arr)
+    {
+        for (int day = 1; day &lt;= 6; day++)
+            if (DayReport(arr, day, true) &gt; DayReport(arr, day, false))
+                Console.Write(day + " ");
+        Console.WriteLine();
+    }
+
+    static void Q4()
+    {
+        Transport[] arr = {
+            new Transport("Oz", 30, 1), new Transport("Tal", 12, 1), new Transport(40),
+            new Transport("Oz", 25, 4), new Transport("Oz", 20, 2), new Transport(70) };
+        Console.WriteLine(DayReport(arr, 4, false) + " " + DayReport(arr, 1, true));
+        MoreForward(arr);
+    }
+
+    static void Q5()
+    {
+        User a = new User("Dana", 1, new int[] { 2, 3, 4 });
+        User b = new User("Noam", 2, new int[] { 1, 3 });
+        User c = new User("Lior", 5, new int[] { 3, 4, 9 });
+        Console.WriteLine(a.Mutual(c) + " " + a.Mutual(b));
+        SocialNetwork net = new SocialNetwork(new User[] { a, c });
+        Console.WriteLine(net.ExactOne(b) + " " + net.ExactOne(new User("Tom", 8, new int[] { 7 })));
+    }
+
+    static bool IsPerfect(int num)
+    {
+        int sum = 0;
+        for (int d = 1; d &lt;= num / 2; d++)
+            if (num % d == 0)
+                sum += d;
+        return sum == num;
+    }
+
+    static void ThePerfects(int low, int high)
+    {
+        for (int n = low; n &lt;= high; n++)
+            if (IsPerfect(n))
+                Console.Write(n + " ");
+        Console.WriteLine();
+    }
+
+    // Faster check for the run: divisors in pairs up to the square root
+    static bool IsPerfectFast(int num)
+    {
+        int sum = 1;
+        for (int d = 2; d * d &lt;= num; d++)
+            if (num % d == 0)
+            {
+                sum += d;
+                if (d != num / d)
+                    sum += num / d;
+            }
+        return sum == num;
+    }
+
+    static bool NoOdd()
+    {
+        for (int n = 3; n &lt;= 999999; n += 2)
+            if (IsPerfectFast(n))
+                return false;
+        return true;
+    }
+
+    static void Q6()
+    {
+        ThePerfects(4, 10);
+        ThePerfects(3, 10000);
+        Console.WriteLine(IsPerfect(28) + " " + IsPerfect(8) + " " + NoOdd());
+    }
+
+    static void Main()
+    {
+        Console.WriteLine("1 Trace   2 Arrange   3 Narcissistic   4 Transport   5 Users   6 Perfect   0 Exit");
+        Console.Write("Question: ");
+        string choice = Console.ReadLine();
+        while (choice != "0")
+        {
+            switch (choice)
+            {
+                case "1": Q1(); break;
+                case "2": Q2(); break;
+                case "3": Q3(); break;
+                case "4": Q4(); break;
+                case "5": Q5(); break;
+                case "6": Q6(); break;
+                default: Console.WriteLine("No such question"); break;
+            }
+            Console.Write("Question: ");
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

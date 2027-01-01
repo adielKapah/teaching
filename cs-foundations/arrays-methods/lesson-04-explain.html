@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מערכים עם פעולות, שיעור 4 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-foundations/index.html">מדמ&quot;ח יסודות (י–י&quot;א)</a> › <a href="../../cs-foundations/arrays-methods/index.html">מערכים עם פעולות</a></nav>
+<p class="dl">⬇ <a href="lesson-04-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="מערכים-עם-פעולות-שיעור-4-הסבר">מערכים עם פעולות, שיעור 4 –
+הסבר</h1>
+<p>שם: ______________ כיתה: ________</p>
+<p>היום לומדים שני דברים יחד: איך בנויה פעולה, ואיך משווים כל תא במערך
+<strong>לתא שאחריו</strong>.</p>
+<h2 id="פעולה-היא-מכונה-קטנה">פעולה היא מכונה קטנה</h2>
+<pre class="csharp"><code>1 public static int Diff(int a, int b)
+2 {
+3 return b - a;
+4 }</code></pre>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>חלק בכותרת</th>
+<th>מה הוא אומר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>int</td>
+<td>סוג הערך שהפעולה מחזירה</td>
+</tr>
+<tr class="even">
+<td>Diff</td>
+<td>שם הפעולה</td>
+</tr>
+<tr class="odd">
+<td>(int a, int b)</td>
+<td>מה הפעולה צריכה לקבל, ובאיזה סדר</td>
+</tr>
+</tbody>
+</table>
+<p>כדי להפעיל את הפעולה מזמנים אותה, למשל מתוך Main:</p>
+<pre class="csharp"><code>1 int d = Diff(14, 17);
+2 Console.WriteLine(d);</code></pre>
+<p>הערך 14 נכנס ל־a והערך 17 נכנס ל־b. הפעולה מחזירה 3, ולכן יודפס
+3.</p>
+<h2 id="להדפיס-או-להחזיר">להדפיס או להחזיר?</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 50%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הכותרת מתחילה ב־</th>
+<th>מה הפעולה עושה</th>
+<th>איך מזמנים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>void</td>
+<td>מבצעת משהו, למשל מדפיסה</td>
+<td>ShowDiff(14, 17);</td>
+</tr>
+<tr class="even">
+<td>int</td>
+<td>מחזירה מספר</td>
+<td>int d = Diff(14, 17);</td>
+</tr>
+<tr class="odd">
+<td>bool</td>
+<td>מחזירה true או false</td>
+<td>if (IsRising(t))</td>
+</tr>
+</tbody>
+</table>
+<p>אם צריך להמשיך לעבוד עם התוצאה, הפעולה חייבת <strong>להחזיר</strong>
+אותה. מספר שרק הודפס למסך כבר לא נמצא בידיים של התוכנית.</p>
+<h2 id="משווים-כל-תא-לתא-שאחריו">משווים כל תא לתא שאחריו</h2>
+<p>במערך temps נמצאות הטמפרטורות של שבוע אחד. כמה פעמים הטמפרטורה עלתה
+מיום ליום?</p>
+<pre class="csharp"><code>1 public static int CountRises(int[] t)
+2 {
+3 int count = 0;
+4 for (int i = 0; i &lt; t.Length - 1; i++)
+5 {
+6 if (Diff(t[i], t[i + 1]) &gt; 0)
+7 count++;
+8 }
+9 return count;
+10 }</code></pre>
+<ol type="1">
+<li><p><strong>שורה 4:</strong> עוצרים תא אחד לפני הסוף, כי לתא האחרון
+אין תא אחריו.</p></li>
+<li><p><strong>שורה 6:</strong> הפעולה CountRises משתמשת בפעולה Diff.
+היא שולחת לה שני תאים סמוכים, ומקבלת בחזרה את ההפרש.</p></li>
+<li><p><strong>שורה 9:</strong> מחזירים אחרי הלולאה.</p></li>
+</ol>
+<pre class="csharp"><code>1 int[] temps = { 14, 17, 16, 19, 21, 21, 18 };
+2 Console.WriteLine(CountRises(temps));</code></pre>
+<p>יודפס 3. המעבר מ־21 ל־21 לא נספר, כי ההפרש הוא 0.</p>
+<h2 id="פעולה-חדשה-בשורה-אחת">פעולה חדשה בשורה אחת</h2>
+<p>האם הטמפרטורה עלתה <strong>בכל</strong> יום? במערך עם Length תאים יש
+Length פחות 1 מעברים. אם כולם עליות, התשובה היא כן.</p>
+<pre class="csharp"><code>1 public static bool IsRising(int[] t)
+2 {
+3 return CountRises(t) == t.Length - 1;
+4 }</code></pre>
+<h2 id="שימו-לב">שימו לב</h2>
+<ul>
+<li><p>בזימון כותבים רק את שם המערך: CountRises(temps), בלי סוגריים
+מרובעים ובלי int.</p></li>
+<li><p>סדר הערכים בזימון חשוב. Diff(14, 17) מחזירה 3, ו־Diff(17, 14)
+מחזירה ‎-3.</p></li>
+<li><p>אם כתוב בתוך הלולאה t[i + 1], תנאי הלולאה הוא עד t.Length -
+1.</p></li>
+<li><p>פקודת return מסיימת את הפעולה מיד. לא שמים אותה בתוך הלולאה אם
+עוד לא סיימנו לבדוק.</p></li>
+</ul>
+
+</main></body></html>

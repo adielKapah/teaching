@@ -1,0 +1,245 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>מעבדת תנאים</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a classroom projector tool
+   IDEA a ride at an amusement park: doors and locks decide who gets on
+   PICTURE live doors: && is one door with two locks, || is two doors side by side, nested is two doors in a row
+   COLOUR white ground, ultramarine band and doors, green for true, red for false, warm light behind an open door
+   TYPE Rubik for headings, Assistant for text, JetBrains Mono for code
+   LAYOUT laptop: band with tabs, then controls across, doors right and code left; phone: doors, controls, code */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1016);--ink:light-dark(#16151a,#ececf2);--mut:light-dark(#5d5b66,#a3a1ad);--line:light-dark(#e2e0ea,#2b2b38);--band:light-dark(#1b3bd1,#16206b);--door:light-dark(#1b3bd1,#3550e6);--yes:light-dark(#0c8a5c,#3fd49a);--no:light-dark(#c62f2b,#ff7d75);--hl:light-dark(#fff1b8,#3e3510);--panel:light-dark(#f3f3f8,#181922);--code:#12131a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,system-ui,sans-serif;overflow-x:clip;direction:rtl;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.top{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
+h1{font:800 clamp(32px,5vw,52px)/1.05 Rubik,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+h2{font:700 clamp(22px,2.6vw,28px)/1.2 Rubik,sans-serif;margin:0 0 12px}
+.sub{margin:0 0 20px;font-size:18px;max-width:62ch;opacity:.92}
+.tabs{display:flex;flex-wrap:wrap;gap:10px}
+.tabs button{font:600 16px Rubik,sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:var(--band);border-color:#fff}
+.tabs button:focus-visible,.tog:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
+.stage{display:grid;gap:18px;grid-template-areas:"pic" "in" "code"}
+@media(min-width:860px){.stage{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"in in" "pic code"}}
+#ins{grid-area:in;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 18px}
+.rng{flex:1 1 260px;display:flex;align-items:center;gap:14px}
+.rng label{white-space:nowrap;font-weight:600}
+.rng input{flex:1;height:44px;accent-color:var(--door)}
+.tog{font:600 16px Assistant,sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tog[aria-pressed=true]{border-color:var(--door);background:color-mix(in srgb,var(--door) 14%,var(--bg))}
+.pic{grid-area:pic;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 14px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.row{display:flex;gap:14px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.mid{align-self:center;font:800 24px Rubik,sans-serif;color:var(--mut);margin-top:-60px}
+.door{width:clamp(118px,28vw,176px);display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .3s}
+.door.skip{opacity:.4}
+.frame{position:relative;width:100%;aspect-ratio:3/4.2;border:6px solid var(--ink);border-bottom-width:10px;border-radius:90px 90px 6px 6px;overflow:hidden;background:#1d1f29;perspective:700px}
+.door.skip .frame{border-style:dashed}
+.glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 75%,#fff3b0,#ffc93c 45%,#e98a00);opacity:0;transition:opacity .5s}
+.door.open .glow{opacity:1}
+.leaf{position:absolute;inset:0;background:var(--door);transform-origin:right center;transition:transform .7s cubic-bezier(.3,.7,.3,1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:inset 0 0 0 10px rgba(255,255,255,.14)}
+.door.open .leaf{transform:rotateY(68deg)}
+.knob{position:absolute;left:14px;top:55%;width:12px;height:12px;border-radius:50%;background:#ffc93c}
+.lk{width:34px;height:42px}
+.lk path{fill:none;stroke:#fff;stroke-width:5;transition:transform .4s}
+.lk rect{stroke:#fff;stroke-width:2}
+.lk.on rect{fill:var(--yes)}
+.lk.on path{transform:translateY(-7px)}
+.lk.off rect{fill:var(--no)}
+.lk.skip{opacity:.45}
+.lk.skip rect{fill:#8a8a99}
+.cap{font:600 15px Rubik,sans-serif;color:var(--mut);text-align:center}
+.chip{width:100%;display:grid;gap:2px;text-align:center;border:2px solid;border-radius:12px;padding:6px 6px 7px;background:var(--bg)}
+.chip span{font:600 13.5px "JetBrains Mono",monospace}
+.chip small{font-size:14px;color:var(--mut)}
+.chip b{font:600 15px "JetBrains Mono",monospace}
+.chip.on{border-color:var(--yes)}
+.chip.on b{color:var(--yes)}
+.chip.off{border-color:var(--no)}
+.chip.off b{color:var(--no)}
+.chip.skip{border-style:dashed;border-color:var(--mut)}
+.chip.skip b{font-family:Assistant,sans-serif;color:var(--mut)}
+.res{margin-top:20px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:center;font:800 clamp(24px,3vw,32px) Rubik,sans-serif;padding:10px 22px;border-radius:14px}
+.res span{font:600 16px "JetBrains Mono",monospace}
+.res.yes{color:var(--yes);background:color-mix(in srgb,var(--yes) 15%,transparent)}
+.res.no{color:var(--no);background:color-mix(in srgb,var(--no) 13%,transparent)}
+.codecol{grid-area:code;display:flex;flex-direction:column;gap:12px}
+.term{background:var(--code);color:#e8e8ef;border-radius:16px;overflow:hidden}
+.term pre{margin:0;padding:12px 0;font:14px/1.7 "JetBrains Mono",monospace;overflow-x:auto}
+.ln{display:block;padding-inline:14px;white-space:pre;transition:opacity .3s}
+.ln i{font-style:normal;color:#6d6f7d;display:inline-block;width:2.2em}
+.ln.run{box-shadow:inset 4px 0 #ffc93c;background:rgba(255,201,60,.08)}
+.ln.dim{opacity:.35}
+.tk{border-radius:5px;padding:1px 4px;font-weight:600}
+.tk.on{color:#5ee0a4;background:rgba(94,224,164,.13)}
+.tk.off{color:#ff8a80;background:rgba(255,138,128,.13)}
+.tk.skip{color:#8a8a99;text-decoration:line-through}
+.ev,.out{padding:10px 14px;border-top:1px solid #2b2d38;font:14px/1.6 "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.out span{color:#8a8a99}
+#note{margin:0;font-size:17px}
+#note code{font:600 15px "JetBrains Mono",monospace}
+.q{max-width:1240px;margin:18px auto 0;padding:12px 18px;border-inline-start:5px solid #ffc93c;background:var(--hl);border-radius:8px;font-weight:600}
+.two{display:grid;gap:28px}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.venn svg{width:100%;height:auto;display:block}
+.venn text{font:600 17px Assistant,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.venn .lab{font:600 18px "JetBrains Mono",monospace}
+.ring{fill:none;stroke:var(--ink);stroke-width:3}
+.shade{fill:color-mix(in srgb,var(--door) 16%,transparent)}
+.kid{cursor:pointer}
+.kid circle{stroke:var(--bg);stroke-width:3}
+.kid.yes circle{fill:var(--yes)}
+.kid.no circle{fill:var(--no)}
+.kid.cur circle{stroke:#ffc93c;stroke-width:6}
+.kid:focus-visible{outline:none}
+.kid:focus-visible circle{stroke:var(--ink);stroke-width:5}
+.mut{color:var(--mut);font-size:15px;margin:6px 0 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--line)}
+th{font:700 16px Rubik,sans-serif}
+th small{display:block;font:400 13px "JetBrains Mono",monospace;color:var(--mut)}
+td{font:600 15px "JetBrains Mono",monospace}
+td.t{color:var(--yes)}
+td.f{color:var(--no)}
+tr.cur td{background:var(--hl)}
+.col{box-shadow:inset 0 0 0 2px var(--door)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 4px}td{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.leaf,.glow,.lk path,.ln{transition:none}}
+</style>
+
+<header class="band top">
+  <div class="wrap">
+    <h1>תנאים מורכבים ומקוננים</h1>
+    <p class="sub">מתקן בלונה פארק. משנים את הגובה ואת המלווה, ורואים איך <bdi dir="ltr">C#</bdi> מחליט מי עולה.</p>
+    <div class="tabs" role="tablist" aria-label="סוג התנאי">
+      <button role="tab" data-m="and">&amp;&amp; וגם</button>
+      <button role="tab" data-m="or">|| או</button>
+      <button role="tab" data-m="nest">if בתוך if</button>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap stage">
+    <div id="ins">
+      <div class="rng"><label for="h">גובה: <b id="hv">135</b> ס"מ</label><input type="range" id="h" min="100" max="190" value="135"></div>
+      <button class="tog" id="adult" aria-pressed="true">מלווה מבוגר: <b>כן</b></button>
+      <button class="tog" id="neg" aria-pressed="false">הפיכת התנאי השני עם !</button>
+    </div>
+    <div class="pic" id="pic" aria-live="polite"></div>
+    <div class="codecol">
+      <div class="term">
+        <pre dir="ltr" id="code"></pre>
+        <div class="ev" dir="ltr" id="ev"></div>
+        <div class="out" dir="ltr" id="out"></div>
+      </div>
+      <p id="note"></p>
+    </div>
+  </div>
+  <p class="q" id="q"></p>
+</section>
+
+<section class="band" style="padding-top:8px">
+  <div class="wrap two">
+    <div>
+      <h2 id="vh"></h2>
+      <div class="venn"><svg viewBox="0 0 640 360" id="venn" role="img" aria-label="דיאגרמת ון של התלמידים"></svg></div>
+      <p class="mut">התלמידים בדוגמה בדויים. לחיצה על תלמיד מכניסה את הנתונים שלו למעלה.</p>
+    </div>
+    <div>
+      <h2>טבלת אמת</h2>
+      <div class="scroll"><table id="tt"></table></div>
+      <p class="mut">&amp;&amp; נותן true רק כששני החלקים true. || נותן false רק כששני החלקים false. השורה המודגשת היא המצב הנוכחי.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S={m:'and',h:135,a:true,n:false};
+const KIDS=[['נועה',152,1],['איתי',135,1],['מאיה',128,0],['עומר',145,0],['שירה',160,1],['יונתן',120,1],['תמר',141,0],['דניאל',138,0],['ליאור',140,1],['רוני',131,1],['אדם',155,0],['הילה',125,0]];
+const SLOTS={AB:[[320,135],[320,190],[320,245],[300,215]],A:[[450,140],[475,195],[450,250],[425,190]],B:[[190,140],[165,195],[190,250],[215,190]],N:[[50,150],[590,150],[50,300],[590,300]]};
+const tf=v=>v?'true':'false';
+const st=(v,skip)=>skip?'skip':v?'on':'off';
+const tok=(t,s)=>`<span class="tk ${s}">${t}</span>`;
+const Q={and:'שאלה לכיתה: מה הגובה הנמוך ביותר שמאפשר לעלות? האם הגובה לבדו מספיק?',or:'שאלה לכיתה: ילד בגובה 120 בלי מלווה רוצה לעלות. מה צריך לשנות כדי שיעלה?',nest:'שאלה לכיתה: אותם תלמידים עולים כמו ב־&&. אז מתי עדיף if בתוך if? רמז: כשכל סיבה צריכה הודעה משלה.'};
+
+function render(){
+  const m=S.m,A=S.h>=140,B=S.n?!S.a:S.a;
+  const pass=m==='or'?A||B:A&&B;
+  const skipB=m==='or'?A:!A;
+  const bT=S.n?'!withAdult':'withAdult',hT='height &gt;= 140';
+  const op=m==='or'?'||':'&amp;&amp;';
+  $('hv').textContent=S.h;
+  $('adult').setAttribute('aria-pressed',S.a);
+  $('adult').querySelector('b').textContent=S.a?'כן':'לא';
+  $('neg').setAttribute('aria-pressed',S.n);
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
+
+  const hHeb=`גובה ${S.h} ס"מ`,base=S.a?'יש מלווה':'אין מלווה',bHeb=S.n?'הפוך: '+base:base;
+  const chip=(t,v,skip,heb)=>`<div class="chip ${st(v,skip)}"><span dir="ltr">${t}</span><small>${heb}</small><b>${skip?'לא נבדק':tf(v)}</b></div>`;
+  const lk=(v,skip)=>`<svg class="lk ${st(v,skip)}" viewBox="0 0 40 50" aria-hidden="true"><path d="M11 24V15a9 9 0 0 1 18 0v9"/><rect x="4" y="24" width="32" height="24" rx="5"/></svg>`;
+  const door=(open,skip,inner,cap,chips)=>`<div class="door${open?' open':''}${skip?' skip':''}"><div class="frame"><div class="glow"></div><div class="leaf"><i class="knob"></i>${inner}</div></div><div class="cap">${cap}</div>${chips}</div>`;
+  let pic;
+  if(m==='and')pic=`<div class="row">${door(pass,0,lk(A,0)+lk(B,skipB),'דלת אחת, שני מנעולים',chip(hT,A,0,hHeb)+chip(bT,B,skipB,bHeb))}</div>`;
+  else if(m==='or')pic=`<div class="row">${door(A,0,lk(A,0),'דלת 1',chip(hT,A,0,hHeb))}<div class="mid">או</div>${door(!skipB&&B,skipB,lk(B,skipB),'דלת 2',chip(bT,B,skipB,bHeb))}</div>`;
+  else pic=`<div class="row">${door(A,0,lk(A,0),'דלת 1: גובה',chip(hT,A,0,hHeb))}<div class="mid">←</div>${door(A&&B,!A,lk(B,!A),'דלת 2: מלווה',chip(bT,B,!A,bHeb))}</div>`;
+  const out=m==='nest'?(!A?'Too short':B?'Ride':'No ride'):(pass?'Ride':'No ride');
+  $('pic').innerHTML=pic+`<div class="res ${pass?'yes':'no'}">${pass?'עולה למתקן':'לא עולה'}<span dir="ltr">${out}</span></div>`;
+
+  let L;
+  if(m==='nest')L=[[`if (${tok(hT,st(A,0))})`,1],['{',A],[`    if (${tok(bT,st(B,!A))})`,A],['    {',A&&B],['        Console.WriteLine("Ride");',A&&B],['    }',A&&B],['    else',A&&!B],['    {',A&&!B],['        Console.WriteLine("No ride");',A&&!B],['    }',A&&!B],['}',A],['else',!A],['{',!A],['    Console.WriteLine("Too short");',!A],['}',!A]];
+  else L=[[`if (${tok(hT,st(A,0))} ${op} ${tok(bT,st(B,skipB))})`,1],['{',pass],['    Console.WriteLine("Ride");',pass],['}',pass],['else',!pass],['{',!pass],['    Console.WriteLine("No ride");',!pass],['}',!pass]];
+  $('code').innerHTML=L.map((l,i)=>`<span class="ln ${l[1]?'run':'dim'}"><i>${i+1}</i>${l[0]}</span>`).join('');
+  $('ev').innerHTML=m==='nest'
+    ?`outer: ${tok(tf(A),st(A,0))} &nbsp; inner: ${A?tok(tf(B),st(B,0)):tok('not reached','skip')}`
+    :`${tok(tf(A),st(A,0))} ${op} ${skipB?tok('not checked','skip'):tok(tf(B),st(B,0))} → ${tok(tf(pass),st(pass,0))}`;
+  $('out').innerHTML=`<span>Output:</span> ${out}`;
+
+  let note;
+  if(m==='and')note=!A?'קיצור דרך: החלק הראשון false, ולכן כל הביטוי false. <bdi dir="ltr">C#</bdi> לא בודק בכלל את החלק השני.':pass?'שני החלקים true, ולכן הדלת נפתחת.':'מספיק שחלק אחד false כדי שהדלת תישאר סגורה.';
+  else if(m==='or')note=A?'קיצור דרך: החלק הראשון true, ולכן כל הביטוי true. <bdi dir="ltr">C#</bdi> לא בודק בכלל את החלק השני.':pass?'מספיק שחלק אחד true כדי לעבור.':'שני החלקים false, ולכן אף דלת לא נפתחת.';
+  else note=!A?'התנאי החיצוני false, ולכן מדלגים על כל הבלוק ולא מגיעים לתנאי הפנימי.':B?'עברו את שתי הדלתות, אחת אחרי השנייה.':'עברו את הדלת הראשונה, ונעצרו בשנייה עם הודעה אחרת.';
+  if(S.n)note+=` הסימן ! הופך את הערך: ${S.a?'יש מלווה, ולכן':'אין מלווה, ולכן'} <code dir="ltr">!withAdult</code> הוא ${tf(B)}.`;
+  $('note').innerHTML=note;
+  $('q').textContent=Q[m];
+
+  const used={AB:0,A:0,B:0,N:0};let cnt=0;
+  const dots=KIDS.map((k,i)=>{
+    const a=k[1]>=140,b=S.n?!k[2]:!!k[2],r=a&&b?'AB':a?'A':b?'B':'N';
+    const [x,y]=SLOTS[r][used[r]++],p=m==='or'?a||b:a&&b;
+    if(p)cnt++;
+    const cur=k[1]===S.h&&!!k[2]===S.a;
+    return `<g class="kid ${p?'yes':'no'}${cur?' cur':''}" data-i="${i}" tabindex="0" role="button" aria-label="${k[0]}, ${k[1]} ס&quot;מ"><circle cx="${x}" cy="${y}" r="15"/><text x="${x}" y="${y+36}" text-anchor="middle">${k[0]}</text></g>`;
+  }).join('');
+  const shade=m==='or'?'<circle class="shade" cx="400" cy="190" r="120"/><circle class="shade" cx="240" cy="190" r="120"/>':'<circle class="shade" cx="240" cy="190" r="120" clip-path="url(#cA)"/>';
+  $('venn').innerHTML=`<defs><clipPath id="cA"><circle cx="400" cy="190" r="120"/></clipPath></defs>${shade}<circle class="ring" cx="400" cy="190" r="120"/><circle class="ring" cx="240" cy="190" r="120"/><text class="lab" x="420" y="45" text-anchor="middle" direction="ltr">height &gt;= 140</text><text class="lab" x="220" y="45" text-anchor="middle" direction="ltr">${bT}</text>${dots}`;
+  $('vh').textContent=`${cnt} מתוך 12 תלמידים עולים למתקן`;
+
+  const col=m==='or'?3:2;
+  const rows=[[1,1],[1,0],[0,1],[0,0]].map(([a,b])=>{
+    const v=[a,b,a&&b,a||b];
+    return `<tr class="${!!a===A&&!!b===B?'cur':''}">${v.map((x,j)=>`<td class="${x?'t':'f'}${j===col?' col':''}">${tf(x)}</td>`).join('')}</tr>`;
+  }).join('');
+  $('tt').innerHTML=`<thead><tr><th>A<small dir="ltr">height &gt;= 140</small></th><th>B<small dir="ltr">${bT}</small></th><th class="${col===2?'col':''}" dir="ltr">A &amp;&amp; B</th><th class="${col===3?'col':''}" dir="ltr">A || B</th></tr></thead><tbody>${rows}</tbody>`;
+}
+
+$('h').addEventListener('input',e=>{S.h=+e.target.value;render()});
+$('adult').addEventListener('click',()=>{S.a=!S.a;render()});
+$('neg').addEventListener('click',()=>{S.n=!S.n;render()});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.m=b.dataset.m;render()}});
+const pick=g=>{const k=KIDS[+g.dataset.i];S.h=k[1];S.a=!!k[2];$('h').value=k[1];render()};
+$('venn').addEventListener('click',e=>{const g=e.target.closest('.kid');if(g)pick(g)});
+$('venn').addEventListener('keydown',e=>{const g=e.target.closest('.kid');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g)}});
+render();
+}
+</script>
+
+</body></html>

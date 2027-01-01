@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מערכים, שיעור 6 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-foundations/index.html">מדמ&quot;ח יסודות (י–י&quot;א)</a> › <a href="../../cs-foundations/arrays/index.html">מערכים</a></nav>
+<p class="dl">⬇ <a href="lesson-06-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="מערכים-שיעור-6-הסבר-מערך-חדש-בגודל-מדויק">מערכים, שיעור 6 –
+הסבר: מערך חדש בגודל מדויק</h1>
+<p>שם: ____________________ כיתה: ______</p>
+<h2 id="הבעיה">הבעיה</h2>
+<p>יש מערך של מספרים, ורוצים מערך חדש רק עם חלק מהם, למשל רק הזוגיים.
+הבעיה היא שכשיוצרים מערך עם new צריך לתת לו גודל מיד, ועוד לא יודעים כמה
+מספרים יתאימו.</p>
+<h2 id="הפתרון-שני-מעברים">הפתרון: שני מעברים</h2>
+<ol type="1">
+<li><p><strong>מעבר ראשון:</strong> סופרים כמה איברים מתאימים (תבנית
+המונה).</p></li>
+<li><p>יוצרים מערך חדש בגודל שספרנו.</p></li>
+<li><p><strong>מעבר שני:</strong> עוברים שוב ומעתיקים את המתאימים, עם
+אינדקס נפרד j למערך החדש.</p></li>
+</ol>
+<pre class="csharp"><code>1 int[] arr = { 4, 7, 10, 3, 8 };
+2 int count = 0;
+3 for (int i = 0; i &lt; arr.Length; i++)
+4 if (arr[i] % 2 == 0)
+5 count++;
+6 int[] evens = new int[count];
+7 int j = 0;
+8 for (int i = 0; i &lt; arr.Length; i++)
+9 if (arr[i] % 2 == 0)
+10 {
+11 evens[j] = arr[i];
+12 j++;
+13 }</code></pre>
+<p>בסוף evens מכיל 4 10 8, והאורך שלו 3.</p>
+<h2 id="למה-צריך-שני-אינדקסים">למה צריך שני אינדקסים</h2>
+<p>האינדקס i רץ על המערך המקורי, והאינדקס j מצביע על התא הפנוי הבא במערך
+החדש. j גדל רק כשמעתיקים איבר.</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 13%" />
+<col style="width: 21%" />
+<col style="width: 22%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>i</th>
+<th>arr[i]</th>
+<th>זוגי?</th>
+<th>j לפני</th>
+<th>מה קורה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>4</td>
+<td>כן</td>
+<td>0</td>
+<td>evens[0] = 4</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>7</td>
+<td>לא</td>
+<td>1</td>
+<td>כלום</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>10</td>
+<td>כן</td>
+<td>1</td>
+<td>evens[1] = 10</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>3</td>
+<td>לא</td>
+<td>2</td>
+<td>כלום</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>8</td>
+<td>כן</td>
+<td>2</td>
+<td>evens[2] = 8</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שתי-טעויות-שכדאי-להכיר">שתי טעויות שכדאי להכיר</h2>
+<p><strong>גודל גדול מדי.</strong> אם יוצרים את המערך החדש בגודל של
+המערך המקורי, בסוף יש בו אפסים מיותרים:</p>
+<pre class="csharp"><code>1 int[] evens = new int[arr.Length]; // prints 4 10 8 0 0</code></pre>
+<p><strong>אינדקס לא נכון.</strong> אם כותבים evens[i] במקום evens[j],
+מנסים לכתוב לתא שלא קיים, והתוכנית קורסת עם
+IndexOutOfRangeException.</p>
+<h2 id="פעולה-שמחזירה-מערך">פעולה שמחזירה מערך</h2>
+<p>את כל זה נוח לשים בפעולה שמחזירה את המערך החדש:</p>
+<pre class="csharp"><code>1 public static int[] Above(int[] arr, int limit)
+2 {
+3 int count = 0;
+4 for (int i = 0; i &lt; arr.Length; i++)
+5 if (arr[i] &gt; limit)
+6 count++;
+7 int[] result = new int[count];
+8 int j = 0;
+9 for (int i = 0; i &lt; arr.Length; i++)
+10 if (arr[i] &gt; limit)
+11 {
+12 result[j] = arr[i];
+13 j++;
+14 }
+15 return result;
+16 }</code></pre>
+<p>אם אף איבר לא מתאים, הפעולה מחזירה מערך באורך 0. זה תקין, והלולאה
+שמדפיסה אותו פשוט לא מתבצעת.</p>
+<h2 id="כשהגודל-ידוע-מראש">כשהגודל ידוע מראש</h2>
+<p>לפעמים לא צריך מעבר ראשון, כי אפשר לחשב את הגודל:</p>
+<table>
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 51%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה רוצים</th>
+<th>הגודל של המערך החדש</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>לחבר שני מערכים a ו־b</td>
+<td>a.Length + b.Length</td>
+</tr>
+<tr class="even">
+<td>העתקה הפוכה</td>
+<td>arr.Length</td>
+</tr>
+<tr class="odd">
+<td>כל תא שני, מתחילים בתא 0</td>
+<td>(arr.Length + 1) / 2</td>
+</tr>
+<tr class="even">
+<td>הספרות של מספר</td>
+<td>מספר הספרות, שסופרים בלולאה</td>
+</tr>
+</tbody>
+</table>
+<h2 id="בקיצור">בקיצור</h2>
+<ul>
+<li><p>לא יודעים כמה? סופרים קודם, ורק אז יוצרים.</p></li>
+<li><p>i למערך הישן, j למערך החדש, ו־j גדל רק כשמעתיקים.</p></li>
+<li><p>אפשר להיעזר בדף התבניות: המעבר הראשון הוא תבנית המונה, והשני הוא
+העתקה עם תנאי.</p></li>
+</ul>
+
+</main></body></html>

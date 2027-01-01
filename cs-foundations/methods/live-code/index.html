@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי לפעולות, לפי שיעורים</title>
+<meta name="claude:search" content="Runnable C# live-coding projects for methods (unit 6 of the 899371 fundamentals plan): five short demos per lesson, with a project download, a copy button and Hebrew steps for Visual Studio. קוד חי, פעולות, יחידה 6.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#5b2a91,#3a1c60);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי לפעולות, לפי שיעורים</h1><p>חמישה שיעורים, חמש הדגמות בכל שיעור. זה הקוד שמקלידים מול התלמיד, מוכן להרצה.</p><nav><a href="#run">איך מריצים</a><a href="#i1">שיעור 1</a><a href="#i2">שיעור 2</a><a href="#i3">שיעור 3</a><a href="#i4">שיעור 4</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר הדגמה ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">בקוד המלא יש תפריט עם חומר שעוד לא נלמד. הוא נועד רק לבחירת הדגמה, ולא צריך להסביר אותו.</p></section>
+<section id="i1"><h2>פעולות, שיעור 1: פעולת void ופרמטרים</h2><p>פעולה בלי פרמטרים שנקראת שלוש פעמים, פרמטר אחד, שני פרמטרים, קריאה מתוך לולאה, ופרמטר מחרוזת. אין קלט.</p>
+<div class="row"><button class="dl" id="d0" data-n="MethodsLesson1" data-z="UEsDBBQAAAAIAEsMIV63Z4DafgIAAEMIAAAZAAAATWV0aG9kc0xlc3NvbjEvUHJvZ3JhbS5jc61VTXPaMBC9+1ds3UNMcQjmowdTTk2n7UzaZCAzPQt7E2uwJUYS0EyG/571FxjjgGdaXWRJb6W3u2/Xa83FM8xftMFkYlk3N3DHNwiBDNGHBE0kQ+1CjFpLAZ4LG8nDch+YCGHFFKM1Kt2Dx5cVAoMQEwlinSxQgeNdjzsuSAV9MBLwLzc9K4iZ1vCg5DPZWq8W0FitFzEPQBtmaMqeeVBcmDsu0OlkkByYjq9SaBlj74/iBjOEfb0fdmeSAXfW2Yvnhint0AeI+vVPRDc74TCF/oSmLyBo6nY7e8wJDcf+VL7cTLEdrZncOkHEFASRC/+RXRD9G7nvCtE42qhUL4JS3iInPzCOJdjQzQ0uPXFLuvGcDh2SDFmhMthyE4GQFaG5ELA4xhBMRKTA8AR1jUxFOue8tme4kspU89ZoebJ53olB6YQUeODtE1+EDYvXCFxTia04+UAXU7E00c8FOqzTyLfHle1UC0vSwqARuaTwe61oD0vaZlsNt0/VG1Ipp9Vu0gpPmKH9JsqpeK8+XrkwqrPOTqZ08rkVlVFJJc10qri9HLig71jK1bmq8LKqmMKooSyqxd+Ky/ggyUL++9jUOOQ1Yt8ywaqSKqy2kSRq9n2Cyp7UbOjsIpdfjIs2ndCD30X6NAEGcF+KkFZDeNxWDkfwswwnrcYwz5kCNetv1Knf7WfkIwXGhwYvg0jyAMnR0mCGLKzX0zbiMYJTYD9QVPr2IUuvR/nS1ACCqAQf5/IYmY6AaQTbs/2ym0xgoZAtJ+8gBwVycBE5LJDDi8hRgRxdRI4L5PgMMsQnto6N35RqSrReU3DSP67dfMXu3B/rNIsZtzYp3BVq3VlvUEsDBBQAAAAIAEsMIV5A0zz5lAAAAOkAAAAkAAAATWV0aG9kc0xlc3NvbjEvTWV0aG9kc0xlc3NvbjEuY3Nwcm9qXc/BDoIwDIDh+56C+ADMo4fZG3gCjfICE6oBpl1KF+TtHZIYwqnpl//QmgtTh7Ukt6Y/7oq2ZhroIWmZVWmkHSiVJCZGHlmmE1PwECXaOYgPUk0eIfug0at9CSrLT5Sc7QtH4h7eKId0b/TWl/pKzuXEo+UGCtsRG72mJSqDc/buEJp2mKfRf5nP1Js71U/m90B9AVBLAQIUAxQAAAAIAEsMIV63Z4DafgIAAEMIAAAZAAAAAAAAAAAAAACAAQAAAABNZXRob2RzTGVzc29uMS9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgASwwhXkDTPPmUAAAA6QAAACQAAAAAAAAAAAAAAIABtQIAAE1ldGhvZHNMZXNzb24xL01ldGhvZHNMZXNzb24xLmNzcHJvalBLBQYAAAAAAgACAJkAAACLAwAAAAA=" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Live code: methods, lesson 1, void methods and parameters. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    public static void PrintLine()
+    {
+        Console.WriteLine(&quot;----------&quot;);
+    }
+
+    public static void PrintStars(int n)
+    {
+        for (int i = 0; i &lt; n; i++)
+            Console.Write(&quot;*&quot;);
+        Console.WriteLine();
+    }
+
+    public static void PrintRow(char ch, int n)
+    {
+        for (int i = 0; i &lt; n; i++)
+            Console.Write(ch);
+        Console.WriteLine();
+    }
+
+    public static void Greet(string name)
+    {
+        Console.WriteLine(&quot;Hello &quot; + name);
+    }
+
+    public static void Demo1()   // a method with no parameters, called three times
+    {
+        PrintLine();
+        Console.WriteLine(&quot;Report&quot;);
+        PrintLine();
+        PrintLine();
+    }
+
+    public static void Demo2()   // one parameter: the value is copied into n
+    {
+        PrintStars(3);
+        PrintStars(5);
+        int k = 2;
+        PrintStars(k + 1);
+    }
+
+    public static void Demo3()   // two parameters: order and type matter
+    {
+        PrintRow(&#x27;#&#x27;, 4);
+        PrintRow(&#x27;=&#x27;, 6);
+    }
+
+    public static void Demo4()   // calling a method in a loop
+    {
+        for (int i = 1; i &lt;= 4; i++)
+            PrintStars(i);
+    }
+
+    public static void Demo5()   // a string parameter
+    {
+        Greet(&quot;Dana&quot;);
+        string who = &quot;Omer&quot;;
+        Greet(who);
+    }
+
+    public static void Main()
+    {
+        Console.WriteLine(&quot;1 No params   2 One param   3 Two params   4 In a loop   5 String   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i2"><h2>פעולות, שיעור 2: פעולה שמחזירה ערך</h2><p>שימוש בערך המוחזר, קריאה שהתוצאה שלה נזרקת, החזרת double, לולאה בתוך פעולה, ו־Max עם שני return. אין קלט.</p>
+<div class="row"><button class="dl" id="d1" data-n="MethodsLesson2" data-z="UEsDBBQAAAAIAEsMIV5IIzIQxQIAAJoIAAAZAAAATWV0aG9kc0xlc3NvbjIvUHJvZ3JhbS5jc41V247aMBB95yumkSolXcolEFFArFR1+7ZbVd2t+mySgVib2DR2gFXFv3ccHC5ZSLAUJWOfGZ+5JldcLOH5TWlMp61WtwuPfI0QyggnkKKOZaTakKBSUoDfLrdAx0xDhjrPBDBYsyTHDry8rZCkCFMJIk/nmIHb/xx4bZAZ9EBLwC3XnVaYMKXgZyaXGUtb/1pAa5XPEx6C0kzTiwsNz39zlqFrPrdegdkjzbI3b+ETbKfF7q51wUwkSUT4usaMLfemWLswPr9i0WVwR4fQBb/Tq7FcEMzTB77kWhWGRdWi2VR5CjOwhszaxJwIuQLuoecddo9KZhmluxkI+Aj9E1WzBJj97tn+ruoD6Tcwf2Lb2mDwhQnEfXlQsc+m1RvnNfetJY/ggUqi73p0SBWmY7SKGO1LB7iCXJHEBawSFiLIRQELWZJcCiuFwZbH0Duy+SaFkgl2/mRc4yMX6KraU2ti4FHO7bfvebf44pe+sIIipVUq45TKE22c0XEmNxSpDXur0Lf3BLXEnB9Sx6YxVxm5S3FZUAMdNJ2bKA5KirYJ9hGfmLqGV8SVKgK8yFiouRQVlu8plT007rVhFHi19E+xX3q3RXR4jGgi5YrSrHiENDkE2hqRuW5keWzJ4cg/JWmqRkvNElM5B9B4XKT+IPdr3Sr0b3ImOJT6Rh66kjCYotA0T5mIysrZ+2mlRv9M447a0PfrE2Bg5hm0YUzTN2hOwRPjwq2OgQuF2YffVOhc06kPL8cqJ3kAD/tKAxjC4zGHJAdm4tC7B9/pB+Bc4+46JngTOAUonZlGCGPJaSzMDgq/kEUFJe/dcLXYDzNwes7VIbvhOoxL8PmcO0eaFTLy2uk7k3KSTWGeIXudXkH6Fuk3IgcWOWhEDi1y2IgMLDKoQUa4YDSsJpenD/1DKDjmR+5cNrE7kxqzWHC7JYU7W6e71n9QSwMEFAAAAAgASwwhXkDTPPmUAAAA6QAAACQAAABNZXRob2RzTGVzc29uMi9NZXRob2RzTGVzc29uMi5jc3Byb2pdz8EOgjAMgOH7noL4AMyjh9kbeAKN8gITqgGmXUoX5O0dkhjCqemX/9CaC1OHtSS3pj/uirZmGughaZlVaaQdKJUkJkYeWaYTU/AQJdo5iA9STR4h+6DRq30JKstPlJztC0fiHt4oh3Rv9NaX+krO5cSj5QYK2xEbvaYlKoNz9u4QmnaYp9F/mc/UmzvVT+b3QH0BUEsBAhQDFAAAAAgASwwhXkgjMhDFAgAAmggAABkAAAAAAAAAAAAAAIABAAAAAE1ldGhvZHNMZXNzb24yL1Byb2dyYW0uY3NQSwECFAMUAAAACABLDCFeQNM8+ZQAAADpAAAAJAAAAAAAAAAAAAAAgAH8AgAATWV0aG9kc0xlc3NvbjIvTWV0aG9kc0xlc3NvbjIuY3Nwcm9qUEsFBgAAAAACAAIAmQAAANIDAAAAAA==" hidden>הורדת הפרויקט</button><button class="cp alt" id="b1" data-for="c1">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c1">using System;
+
+// Live code: methods, lesson 2, methods that return a value. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    public static int Square(int x)
+    {
+        return x * x;
+    }
+
+    public static double Average(int a, int b)
+    {
+        return (a + b) / 2.0;
+    }
+
+    public static int SumDigits(int n)
+    {
+        int sum = 0;
+        while (n &gt; 0)
+        {
+            sum += n % 10;
+            n = n / 10;
+        }
+        return sum;
+    }
+
+    public static int Max(int a, int b)
+    {
+        if (a &gt; b)
+            return a;
+        return b;
+    }
+
+    public static void Demo1()   // the returned value is used in place of the call
+    {
+        int s = Square(4);
+        Console.WriteLine(s);
+        Console.WriteLine(Square(3) + Square(2));
+    }
+
+    public static void Demo2()   // a call whose result is thrown away
+    {
+        Square(5);
+        Console.WriteLine(&quot;Nothing printed for Square(5)&quot;);
+    }
+
+    public static void Demo3()   // double return: 2.0 keeps the fraction
+    {
+        Console.WriteLine(Average(90, 75));
+        Console.WriteLine(Average(90, 80));
+    }
+
+    public static void Demo4()   // a loop inside, one value out
+    {
+        Console.WriteLine(SumDigits(472));
+        int total = SumDigits(99) + SumDigits(1);
+        Console.WriteLine(total);
+    }
+
+    public static void Demo5()   // two return statements, and a call inside a call
+    {
+        Console.WriteLine(Max(7, 12));
+        Console.WriteLine(Max(Max(3, 9), 5));
+    }
+
+    public static void Main()
+    {
+        Console.WriteLine(&quot;1 Use it   2 Thrown away   3 Double   4 Loop inside   5 Max   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i3"><h2>פעולות, שיעור 3: פעולה בוליאנית</h2><p>החזרת תנאי, שימוש בקריאה בתוך if ובמונה, בדיקת טווח, דגל בתוך פעולה, ובדיקת ראשוני עם החזרת שקר מוקדמת. אין קלט.</p>
+<div class="row"><button class="dl" id="d2" data-n="MethodsLesson3" data-z="UEsDBBQAAAAIAEsMIV5SnPi8AAMAAN8JAAAZAAAATWV0aG9kc0xlc3NvbjMvUHJvZ3JhbS5jc5VWUW/aMBB+51dcIxUlgrUkwKqS0pe10yp1U9VN2rMhB1gNdhU70Kriv+/sJEDSQJhf7Nifz3fffWcnVVzM4fe70rgMW63LS3jkK4SpjHAES9QLGakuxKiUFNDvwkTKGJkoli7gz/srAoMIlxJEupxgAq7/Zeh1QSbQAy0B37i+aE1jphQ8JXKesGXrowXUXtNJzKegNNPUGdPwoO5XKFwuNAjPgjKoaQnqNBEg4BwCGI+hF9qlTeuwsQfxzMQcrb23LpgulutssODzxYEj3uB2bIDQbtP4ZmyxTaf9YOqOz7nOnM/OiKoHWORMpiKCMcxYrDDcrq0XPEZwBdwScXTymcV52/WdFdP4zEDPwe8ZLvZgRStO0Um6d4hpgmYFXNLW3fymyoHd3szwU8KXWJ+vzMMbCMq+FfbLwc9ILtaMcTkIqbsBQV2n49WGHVkFfI663no+u6OiNqSV5BHckZJ916NFKga9MLUgIq456Z9rhfEMuLLzmU2MYMXiFCuxf5NCUaVc/E24xkcu0M2V/dXzwmbUVYE67mdQ+MkqhUniUzxCwxYT2y9GsaRCY1JNFNFuV2BbVKWUcJr3Q+qoEkgzwOuSUlSu9zkn1nancyxux2wegQOdDL1HkjF+llu/rlivMXRt8iOjyDmJwf4u0wkivDK6nZAYUpa3dvuEtBZ3jD/sEjtdCHpNKS52BP+9w6DLO46HN9gJZBazeSEEI99MKI3xbW+1Qe/K78LVcU8r6OFpXg4LL/eLF5gCJanqqF8jvAi5rjhbq8/gsD7zq6pGoKVAXE4idMA5GmhjXD8ZF271RqyRq58/ebQawIMwrgL0waabRgP4bvIGMATrPo16cE8v6kH3XMdQOir5r3RinvnpQvIpElnFhmdk0X44puWvUI49G4PTcw69QWrN9XRRgMu8fny+Bhhl1fGdUXHHhjBJkL2EB5BBjgwakf0c2W9EDnLkoBE5zJHDI8gIZyyN9agusb8kqJTIMX9GTr2JTemrMYvWt1NSuMm1uWn9A1BLAwQUAAAACABLDCFeQNM8+ZQAAADpAAAAJAAAAE1ldGhvZHNMZXNzb24zL01ldGhvZHNMZXNzb24zLmNzcHJval3PwQ6CMAyA4fuegvgAzKOH2Rt4Ao3yAhOqAaZdShfk7R2SGMKp6Zf/0JoLU4e1JLemP+6KtmYa6CFpmVVppB0olSQmRh5ZphNT8BAl2jmID1JNHiH7oNGrfQkqy0+UnO0LR+Ie3iiHdG/01pf6Ss7lxKPlBgrbERu9piUqg3P27hCadpin0X+Zz9SbO9VP5vdAfQFQSwECFAMUAAAACABLDCFeUpz4vAADAADfCQAAGQAAAAAAAAAAAAAAgAEAAAAATWV0aG9kc0xlc3NvbjMvUHJvZ3JhbS5jc1BLAQIUAxQAAAAIAEsMIV5A0zz5lAAAAOkAAAAkAAAAAAAAAAAAAACAATcDAABNZXRob2RzTGVzc29uMy9NZXRob2RzTGVzc29uMy5jc3Byb2pQSwUGAAAAAAIAAgCZAAAADQQAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b2" data-for="c2">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c2">using System;
+
+// Live code: methods, lesson 3, boolean methods. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    public static bool IsEven(int n)
+    {
+        return n % 2 == 0;
+    }
+
+    public static bool IsInRange(int x, int low, int high)
+    {
+        return x &gt;= low &amp;&amp; x &lt;= high;
+    }
+
+    public static bool HasDigit(int n, int d)
+    {
+        bool found = false;
+        while (n &gt; 0 &amp;&amp; !found)
+        {
+            if (n % 10 == d)
+                found = true;
+            n = n / 10;
+        }
+        return found;
+    }
+
+    public static bool IsPrime(int n)
+    {
+        if (n &lt; 2)
+            return false;
+        for (int d = 2; d &lt; n; d++)
+            if (n % d == 0)
+                return false;
+        return true;
+    }
+
+    public static void Demo1()   // the condition itself is the returned value
+    {
+        Console.WriteLine(IsEven(6));
+        Console.WriteLine(IsEven(7));
+    }
+
+    public static void Demo2()   // a boolean method inside if and inside a counter
+    {
+        int count = 0;
+        for (int i = 1; i &lt;= 10; i++)
+            if (IsEven(i))
+                count++;
+        Console.WriteLine(&quot;Even: &quot; + count);
+        if (!IsEven(9))
+            Console.WriteLine(&quot;9 is odd&quot;);
+    }
+
+    public static void Demo3()   // three parameters and &amp;&amp;
+    {
+        Console.WriteLine(IsInRange(15, 10, 20));
+        Console.WriteLine(IsInRange(25, 10, 20));
+        Console.WriteLine(IsInRange(10, 10, 20));
+    }
+
+    public static void Demo4()   // a flag inside the method
+    {
+        Console.WriteLine(HasDigit(4071, 7));
+        Console.WriteLine(HasDigit(4071, 5));
+    }
+
+    public static void Demo5()   // return false as soon as we know
+    {
+        for (int i = 1; i &lt;= 20; i++)
+            if (IsPrime(i))
+                Console.Write(i + &quot; &quot;);
+        Console.WriteLine();
+    }
+
+    public static void Main()
+    {
+        Console.WriteLine(&quot;1 IsEven   2 In if   3 Range   4 Flag   5 Prime   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i4"><h2>פעולות, שיעור 4: פעולה שמשתמשת בפעולה</h2><p>פעולה שקוראת לפעולה, שרשרת של שלוש פעולות, מחפש מספרי מזל, פתרון מלמעלה למטה, וסדר הפעולות בקובץ. אין קלט.</p>
+<div class="row"><button class="dl" id="d3" data-n="MethodsLesson4" data-z="UEsDBBQAAAAIAEsMIV4Bp0zdWQMAAGwLAAAZAAAATWV0aG9kc0xlc3NvbjQvUHJvZ3JhbS5jc61W30/bMBB+719xiwRK1gBN2mqjpbzAJk1iDA2kPTuJSy0SG8UOBaH+7zs7TmjSH+mk+aF2L9/Zd58/n11Ixh/h/k0qmk17vbMzuGEvFGKR0AlkVC1EIn1IqZSCw8gHYo2gFkRBIakEwoVa0Nx+OIWHt2eKuIRmAniRRfjJDU7Gng8ihwEoAfSVqdNenBIp4S4XjznJeu89wPZcRCmLQSqisGNcwX2RXbNHpqSr/3HPwEqwbtooiwxmMJjWxuWCpRRcDpcw8Grrh5Nu2qk/Aw5HEKy56sZB288a9lU9yqkqcq79y6+r3pbIIyFS+CFvivjpzQaOGGTXMFbn1ErGTv2RMnodwReY1dltXUzPfyUKrq7ZC5Mi30NVrGFNsua4K8YhQXswxe4C08e+3/catLC5pvRI42brvFbNzN3vT9vpGHs3V3c5y+gmV43EtvPVzB29Mb7wEL7MkiVbxDfmaH1pG9M/0sjQTqbYIY0R9ttorLP1/h+NL4IlcI2HLnBtEoLT6rTGJE3rk9pK6EpwKVJ6+idnit4wTt1KuMOR500PwY0r3P7IwioyjALiBWF8sr4RcHJZca6H+3Z+M5amCIKwK/JyA4Lhfty6TAIfwsFhiQ6rRAmkmqGqDs4ZT2juQ1SwVME8F5mhQma4PVW13SK3OUaR7JEbFqpSb+fncHxs4Rcw3qk+W5da6nvf0GKDEJdBHxxwvOkGzqy4rtmSot28HsTiqJaLeD5JxBLVstQzwE9UDnKZS+Vr/rgh0dIHDAsIpVt5jKg0p9Y3o9v2tdHk1FI6HOxgsVVxPbxs9KxdlNoY2t6bnH6EyA7ntXLSG7UgEn/75YrakNjlnIPYH9dlJEfNIn+G5bm+WROBhxVrCWREqQPqycOSxdT9uNbGX72950jvQemjR6/ti8wWxBA+w2tXJloqbnuCzQidoLqt8XMIV7o24WgI382JxeEIHqwK8c8YfuWleQDf8DHj7CoirqOpnDQOjVS5fnPFC4EZGimUDr8pSdYPh272JWOxn2bgDJydL5olU/GiAnfpMCaSghM4k+rOmEKUU/K0KcQSGVpk2IkcWuSwEzmyyFEncmyR4z3IhM5JkarJtu29FfhgQ3L0o9TZPsWq8a9zF01sh2zhyip01fsLUEsDBBQAAAAIAEsMIV5A0zz5lAAAAOkAAAAkAAAATWV0aG9kc0xlc3NvbjQvTWV0aG9kc0xlc3NvbjQuY3Nwcm9qXc/BDoIwDIDh+56C+ADMo4fZG3gCjfICE6oBpl1KF+TtHZIYwqnpl//QmgtTh7Ukt6Y/7oq2ZhroIWmZVWmkHSiVJCZGHlmmE1PwECXaOYgPUk0eIfug0at9CSrLT5Sc7QtH4h7eKId0b/TWl/pKzuXEo+UGCtsRG72mJSqDc/buEJp2mKfRf5nP1Js71U/m90B9AVBLAQIUAxQAAAAIAEsMIV4Bp0zdWQMAAGwLAAAZAAAAAAAAAAAAAACAAQAAAABNZXRob2RzTGVzc29uNC9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgASwwhXkDTPPmUAAAA6QAAACQAAAAAAAAAAAAAAIABkAMAAE1ldGhvZHNMZXNzb240L01ldGhvZHNMZXNzb240LmNzcHJvalBLBQYAAAAAAgACAJkAAABmBAAAAAA=" hidden>הורדת הפרויקט</button><button class="cp alt" id="b3" data-for="c3">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c3">using System;
+
+// Live code: methods, lesson 4, a method that uses another method. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    public static int SumDigits(int n)
+    {
+        int sum = 0;
+        while (n &gt; 0)
+        {
+            sum += n % 10;
+            n = n / 10;
+        }
+        return sum;
+    }
+
+    public static bool IsLucky(int n)   // uses SumDigits
+    {
+        return SumDigits(n) % 7 == 0;
+    }
+
+    public static int CountDivisors(int n)
+    {
+        int count = 0;
+        for (int d = 1; d &lt;= n; d++)
+            if (n % d == 0)
+                count++;
+        return count;
+    }
+
+    public static bool IsPrime(int n)   // uses CountDivisors
+    {
+        return CountDivisors(n) == 2;
+    }
+
+    public static int CountPrimes(int a, int b)   // uses IsPrime
+    {
+        int count = 0;
+        for (int i = a; i &lt;= b; i++)
+            if (IsPrime(i))
+                count++;
+        return count;
+    }
+
+    public static void Demo1()   // one method calls another
+    {
+        Console.WriteLine(IsLucky(34));
+        Console.WriteLine(IsLucky(35));
+    }
+
+    public static void Demo2()   // the chain: CountPrimes -&gt; IsPrime -&gt; CountDivisors
+    {
+        Console.WriteLine(CountDivisors(12));
+        Console.WriteLine(IsPrime(13));
+        Console.WriteLine(CountPrimes(1, 20));
+    }
+
+    public static void Demo3()   // a lucky number finder, built from the small methods
+    {
+        int found = 0;
+        for (int i = 10; i &lt;= 99 &amp;&amp; found &lt; 5; i++)
+            if (IsLucky(i))
+            {
+                Console.Write(i + &quot; &quot;);
+                found++;
+            }
+        Console.WriteLine();
+    }
+
+    public static void Demo4()   // top-down: write Main first, then the methods it needs
+    {
+        int best = 0, bestNum = 0;
+        for (int i = 1; i &lt;= 30; i++)
+            if (CountDivisors(i) &gt; best)
+            {
+                best = CountDivisors(i);
+                bestNum = i;
+            }
+        Console.WriteLine(bestNum + &quot; has &quot; + best + &quot; divisors&quot;);
+    }
+
+    public static void Demo5()   // order in the file does not matter
+    {
+        Console.WriteLine(Twice(SumDigits(58)));
+    }
+
+    public static int Twice(int x)
+    {
+        return 2 * x;
+    }
+
+    public static void Main()
+    {
+        Console.WriteLine(&quot;1 IsLucky   2 Chain   3 Finder   4 Top-down   5 Order   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

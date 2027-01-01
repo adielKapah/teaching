@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פעולות, שיעור 4 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-foundations/index.html">מדמ&quot;ח יסודות (י–י&quot;א)</a> › <a href="../../cs-foundations/methods/index.html">פעולות</a></nav>
+<p class="dl">⬇ <a href="lesson-04-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="פעולות-שיעור-4-הסבר-פעולה-שמשתמשת-בפעולה">פעולות, שיעור 4 –
+הסבר: פעולה שמשתמשת בפעולה</h1>
+<p>שם: ____________________ כיתה: ______</p>
+<h2 id="פעולות-קטנות-בונות-פעולה-גדולה">פעולות קטנות בונות פעולה
+גדולה</h2>
+<p>פעולה יכולה לקרוא לפעולה אחרת, בדיוק כמו ש־Main קורא לה. כך פותרים
+בעיה גדולה: כותבים פעולה קטנה לכל חלק, ומרכיבים מהן את הפתרון.</p>
+<pre class="csharp"><code>1 public static int SumDigits(int n)
+2 {
+3 int sum = 0;
+4 while (n &gt; 0)
+5 {
+6 sum += n % 10;
+7 n = n / 10;
+8 }
+9 return sum;
+10 }
+11
+12 public static bool IsLucky(int n)
+13 {
+14 return SumDigits(n) % 7 == 0;
+15 }</code></pre>
+<p>מספר "מזל" כאן הוא מספר שסכום הספרות שלו מתחלק ב־7. הפעולה IsLucky לא
+מפרקת ספרות בעצמה: היא מבקשת מ־SumDigits את הסכום.</p>
+<h2 id="שרשרת-של-קריאות">שרשרת של קריאות</h2>
+<pre class="csharp"><code>1 public static bool IsPrime(int n)
+2 {
+3 return CountDivisors(n) == 2;
+4 }
+5
+6 public static int CountPrimes(int a, int b)
+7 {
+8 int count = 0;
+9 for (int i = a; i &lt;= b; i++)
+10 if (IsPrime(i))
+11 count++;
+12 return count;
+13 }</code></pre>
+<p>כש־Main קורא ל־CountPrimes, היא קוראת ל־IsPrime בכל סיבוב, והיא קוראת
+ל־CountDivisors. כל פעולה חוזרת למי שקרא לה, עם הערך שלה.</p>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 40%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מי קורא</th>
+<th>למי</th>
+<th>מה חוזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Main</td>
+<td>CountPrimes(1, 20)</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>CountPrimes</td>
+<td>IsPrime(13)</td>
+<td>True</td>
+</tr>
+<tr class="odd">
+<td>IsPrime</td>
+<td>CountDivisors(13)</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="מלמעלה-למטה-top-down">מלמעלה למטה (Top-Down)</h2>
+<p>כששאלה נראית גדולה, כותבים קודם את הפעולה הראשית כאילו פעולות העזר
+כבר קיימות, ורק אחר כך כותבים אותן. שאלה כמו "כמה מספרים ראשוניים בטווח"
+מתפרקת ל:</p>
+<ol type="1">
+<li><p>לולאה על הטווח עם מונה.</p></li>
+<li><p>שאלה על כל מספר: האם הוא ראשוני? זו פעולת עזר.</p></li>
+<li><p>כדי לענות, סופרים מחלקים. עוד פעולת עזר.</p></li>
+</ol>
+<h2 id="הסדר-בקובץ-לא-חשוב">הסדר בקובץ לא חשוב</h2>
+<p>פעולה יכולה לקרוא לפעולה שכתובה אחריה בקובץ. התוכנית מתחילה תמיד
+ב־Main, ומשם קופצת לפי הקריאות.</p>
+<h2 id="בקיצור">בקיצור</h2>
+<ul>
+<li><p>פעולה קוראת לפעולה אחרת כמו ש־Main קורא לה, ומשתמשת בערך
+שחוזר.</p></li>
+<li><p>פותרים מלמעלה למטה: קודם הפעולה הראשית, אחר כך פעולות
+העזר.</p></li>
+<li><p>בבגרות כתוב לפעמים בסעיף ב' "יש להשתמש בפעולה מסעיף א'". פתרון
+שכותב הכול מחדש מאבד נקודות.</p></li>
+<li><p>אפשר להיעזר בדף התבניות: כל תבנית שם יכולה להיות פעולת
+עזר.</p></li>
+</ul>
+
+</main></body></html>

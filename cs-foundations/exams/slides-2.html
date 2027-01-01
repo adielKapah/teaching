@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תחנות חיזוק וסימולציה 2 – מצגת</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#2b2b30;overflow-x:hidden}
+#vbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#1d1d22;color:#eee;font:15px Arial,sans-serif;z-index:10;direction:rtl}
+#vbar a{color:#9db4ff;text-decoration:none} #vbar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+.vwrap{position:relative;overflow:hidden;margin:56px auto 0}
+.deck{width:1920px;height:1080px;transform-origin:top left;position:absolute;top:0;left:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck :is(h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,pre){margin:0} .deck ul,.deck ol{padding-inline-start:1.2em}
+.deck aside{display:none}
+body.grid .vwrap{height:auto!important;width:auto!important;overflow:visible} body.grid .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+body.grid .deck>section{position:relative;zoom:.24}
+body.list .vwrap{height:auto!important;width:auto!important;overflow:visible;margin-top:56px} body.list .deck{position:static;transform:none!important;width:auto;height:auto;display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:16px} body.list .deck>section{position:relative;display:flex!important;zoom:var(--z,.2)} body.list #prev,body.list #next,body.list #all{display:none} .deck{will-change:transform}
+@media print{#vbar{display:none} .vwrap{margin:0;height:auto!important} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #14213D; }
+section { padding: 128px 128px 160px; direction: rtl; text-align: right; background: #FBFBF8; color: #14213D; counter-increment: page; display: flex; flex-direction: column; gap: 36px; }
+section::after { content: counter(page); position: absolute; bottom: 64px; left: 128px; width: 120px; font-size: 24px; color: #6B7488; direction: ltr; text-align: left; }
+h1 { font-family: 'Rubik', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.1; }
+h2 { font-family: 'Rubik', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.15; color: #14213D; }
+h3 { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.45; color: #3D4760; }
+li { font-size: 32px; line-height: 1.45; color: #3D4760; }
+.eyebrow { font-size: 28px; font-weight: 700; color: #B86E0B; letter-spacing: 1px; }
+.lead { font-size: 44px; line-height: 1.35; color: #14213D; }
+
+/* dark opener */
+.dark { background: #14213D; color: #FBFBF8; justify-content: center; }
+.dark h1, .dark h2 { color: #FBFBF8; }
+.dark p { color: #C9D3E6; }
+.dark .eyebrow { color: #F2A541; }
+.dark .lead { color: #FBFBF8; }
+.dark::after { color: #8D9AB5; }
+.goal { font-size: 28px; color: #C9D3E6; border-top: 2px solid #3A4A6B; padding-top: 24px; }
+
+/* accent exit ticket */
+.accent { background: #F2A541; color: #14213D; }
+.accent h2 { color: #14213D; }
+.accent p { color: #14213D; }
+.accent .eyebrow { color: #14213D; }
+.accent::after { color: #14213D; }
+
+/* code */
+.code { direction: ltr; text-align: left; background: #1E2A44; border-radius: 16px; padding: 28px 40px; display: flex; flex-direction: column; }
+.code p { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 26px; line-height: 1.5; color: #E8EDF5; direction: ltr; text-align: left; white-space: nowrap; }
+.code .ln { color: #7C8BA6; }
+.code .cm { color: #F2A541; }
+.code-sm p { font-size: 24px; }
+
+/* layout */
+.row { display: flex; flex-direction: row; gap: 56px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.col-code { flex: 1.6; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.card { background: #EEF1F6; border-radius: 16px; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+.card h3 { color: #14213D; }
+.card p { font-size: 30px; }
+.warn { background: #FCEBD3; }
+.ok { background: #DDEFE9; }
+
+/* cells diagram */
+.cells { direction: ltr; display: flex; flex-direction: row; gap: 12px; }
+.cell { width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cell .box { width: 150px; height: 110px; border: 4px solid #14213D; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; box-sizing: border-box; }
+.cell .box p { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 40px; color: #14213D; font-weight: 700; }
+.cell .idx { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; color: #B86E0B; }
+.cell.hl .box { background: #F2A541; }
+
+/* answer reveal */
+.answer { background: #14213D; color: #FBFBF8; border-radius: 16px; padding: 24px 36px; font-size: 36px; font-weight: 700; }
+.accent .answer { background: #14213D; color: #FBFBF8; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.35s ease; }
+
+/* table */
+.tbl { font-size: 30px; color: #14213D; width: 100%; }
+.tbl-ltr { direction: ltr; }
+
+/* map */
+.lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+.lesson { display: flex; flex-direction: row; gap: 24px; align-items: center; border-bottom: 2px solid #D9DEE8; padding-bottom: 14px; }
+.lesson .num { font-family: 'Rubik', Arial, sans-serif; font-size: 44px; font-weight: 800; color: #B86E0B; width: 56px; }
+.lesson p { font-size: 30px; color: #14213D; }
+.out { direction: ltr; text-align: left; font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+/* live code badge */
+.live { font-size: 26px; font-weight: 700; color: #14213D; background: #DDEFE9; border-radius: 12px; padding: 12px 24px; align-self: flex-start; }
+.hint { font-size: 28px; color: #6B7488; }
+.code-sm p { line-height: 1.35; }
+</style><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(()=>{});</script></head>
+<body>
+<div id="vbar"><a href="../../cs-foundations/15-bagrut-review/index.html">→ חזרה</a><span class="t">תחנות חיזוק וסימולציה 2 – מצגת</span><button id="prev" title="הקודם">▶</button><span id="ctr"></span><button id="next" title="הבא">◀</button><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="dark">
+<p class="eyebrow">⁧מדעי המחשב · חזרה לבגרות · שבוע 17⁩</p>
+<h1>⁧תחנות חיזוק וסימולציה 2⁩</h1>
+<p class="lead">⁧שעתיים בתחנות לפי מה שהסימולציה הראשונה הראתה, ואחר כך סימולציה שנייה.⁩</p>
+<p class="goal">⁧כל אחד מתקן את שתי החולשות שלו לפני הסימולציה השנייה.⁩</p>
+</section><section id="map">
+<p class="eyebrow">⁧חמש התחנות⁩</p>
+<h2>⁧כל אחד בוחר שתיים⁩</h2>
+<div class="lessons">
+<div class="lesson"><p class="num">1</p><p>⁧מעקב והנדסה הפוכה⁩</p></div>
+<div class="lesson"><p class="num">2</p><p>⁧מערך⁩</p></div>
+<div class="lesson"><p class="num">3</p><p>⁧מחרוזות⁩</p></div>
+<div class="lesson"><p class="num">4</p><p>⁧מחלקות ומערך עצמים קיים⁩</p></div>
+<div class="lesson"><p class="num">5</p><p>⁧ספרות ומספר מיוחד⁩</p></div>
+</div>
+<aside>הבחירה לפי טבלת הבדיקה העצמית של סימולציה 1.</aside>
+</section><section id="how">
+<p class="eyebrow">⁧הדגמה · איך עובדת תחנה⁩</p>
+<h2>⁧PASS או FAIL⁩</h2>
+<p class="live">⁧קוד חי · מקלידים, עוצרים, מנחשים, ורק אז Ctrl+F5⁩</p>
+<div class="row">
+<div class="col col-code">
+<div class="code code-sm">
+<p><span class="ln">1 </span> static bool NoTwins(string s)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;for (int i = 1; i &lt; s.Length; i++)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (s[i] == s[i - 1])</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return false;</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;return true;</p>
+<p><span class="ln">7 </span> }</p>
+<p><span class="ln">8 </span> </p>
+<p><span class="ln">9 </span> Check("NoTwins(\"abab\") is True", NoTwins("abab"));</p>
+</div>
+</div>
+<div class="col">
+<p>⁧לפני שכותבים: כל הבדיקות של הפעולה נכשלות.⁩</p>
+<p class="answer out fragment">FAIL · PASS</p>
+<p class="fragment">⁧כותבים את הפעולה, מריצים שוב, וקוראים כל שורה. בדיקה שנכשלת אומרת איזה מקרה עוד לא עובד.⁩</p>
+</div>
+</div>
+<aside>מדגימים על תחנה 3 משימה 4. אחר כך מוסיפים שורת הדפסה זמנית ומראים איך מחפשים טעות.</aside>
+</section><section id="debug">
+<p class="eyebrow">⁧כשמשהו נכשל⁩</p>
+<h2>⁧שלושה צעדים⁩</h2>
+<div class="cards">
+<div class="card"><h3>⁧1. קוראים⁩</h3><p>⁧איזו בדיקה נכשלה, ומה הקלט שלה.⁩</p></div>
+<div class="card"><h3>⁧2. מדפיסים⁩</h3><p>⁧שורת הדפסה זמנית בתוך הפעולה, עם הערכים בכל סיבוב.⁩</p></div>
+<div class="card"><h3>⁧3. מתקנים⁩</h3><p>⁧מוצאים את השורה, מתקנים, ומוחקים את ההדפסה.⁩</p></div>
+</div>
+
+</section><section id="extend">
+<p class="eyebrow">⁧כשכל הבדיקות עוברות⁩</p>
+<h2>⁧שאלת הרחבה על דף⁩</h2>
+<div class="cards">
+<div class="card"><h3>⁧למה על דף⁩</h3><p>⁧בבגרות אין מחשב. כותבים, ורק אחר כך מקלידים ובודקים.⁩</p></div>
+<div class="card"><h3>⁧מה בודקים⁩</h3><p>⁧כותרת, return בכל מסלול, פעולות עזר מלאות.⁩</p></div>
+<div class="card"><h3>⁧מתי עוברים⁩</h3><p>⁧אחרי 50 דקות עוברים לתחנה השנייה, גם באמצע.⁩</p></div>
+</div>
+
+</section><section id="sim2">
+<p class="eyebrow">⁧סימולציה 2 · שעתיים וחמישים דקות⁩</p>
+<h2>⁧מבנה אחר, אותו כלל⁩</h2>
+<div class="cards">
+<div class="card"><h3>⁧ארבע מתוך שש⁩</h3><p>⁧25 נקודות לכל שאלה, מכל הפרקים.⁩</p></div>
+<div class="card"><h3>⁧עשר דקות⁩</h3><p>⁧קוראים הכול, מסמנים חובה, ובוחרים.⁩</p></div>
+<div class="card"><h3>⁧שלוש הטעויות שלי⁩</h3><p>⁧כותבים אותן בראש הדף וקוראים לפני שמתחילים.⁩</p></div>
+<div class="card"><h3>⁧עשרים דקות בסוף⁩</h3><p>⁧רשימת הבדיקה ותיקונים.⁩</p></div>
+</div>
+
+<aside>המבנה של המועד החלופי שונה מהקיץ. מסבירים שהבגרות עשויה להיות במבנה של סימולציה 1.</aside>
+</section><section id="peer">
+<p class="eyebrow">⁧השבוע הבא · בדיקת עמיתים⁩</p>
+<h2>⁧בודקים מחברת של חבר⁩</h2>
+<div class="cards">
+<div class="card"><h3>⁧עט בצבע אחר⁩</h3><p>⁧מסמנים לפי המחוון, רכיב אחרי רכיב.⁩</p></div>
+<div class="card"><h3>⁧מה חסר⁩</h3><p>⁧כותבים במילים, לא רק כמה נקודות.⁩</p></div>
+<div class="card"><h3>⁧שיחה⁩</h3><p>⁧יושבים יחד חמש דקות על מה שנמצא.⁩</p></div>
+<div class="card"><h3>⁧דבר טוב⁩</h3><p>⁧כל בודק כותב דבר אחד שהחבר עשה טוב יותר.⁩</p></div>
+</div>
+
+</section><section class="" dir="rtl" lang="he"><p class="eyebrow">למורה בלבד</p><h2><img src="https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_32dp.png" alt="Google Drive" style="height:1em;width:auto;vertical-align:-0.15em"> המבחן והפתרון ב-Drive (למורה בלבד)</h2><p style="font-size:40px"><a href="https://drive.google.com/drive/folders/19jcw1EnzG11Lch3PXbccSV5f6YzaXKYy" target="_blank" rel="noopener">פתיחת התיקייה ב-Drive</a></p></section><section id="exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה⁩</p>
+<h2>⁧באיזו תחנה תתרגלו בבית השבוע, ולמה?⁩</h2>
+<p class="answer fragment">⁧כותבים את מספר התחנה ואת הרכיב שעוד לא בטוח. בחבילת הלמידה העצמית יש לוח שבועי לכל התחנות.⁩</p>
+</section></div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;slides.forEach((s,k)=>s.style.counterSet='page '+(k+1));
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){var nar=window.innerWidth<900&&window.innerWidth<window.innerHeight;document.body.classList.toggle('list',nar);document.documentElement.style.setProperty('--z',((window.innerWidth-16)/1920).toFixed(4));if(nar){stage.style.transform='';stage.parentElement.style.height='';stage.parentElement.style.width='';slides.forEach(s=>s.style.display='flex');return;}if(document.body.classList.contains('grid')){stage.style.transform='';return;}const w=window.innerWidth-16,h=window.innerHeight-64;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';stage.parentElement.style.width=(1920*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));if(document.body.classList.contains('list')){ctr.textContent=slides.length+' שקפים';return;}slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',function(){fit();show(i);});window.addEventListener('pageshow',function(){fit();show(i);});window.addEventListener('load',function(){fit();show(i);});requestAnimationFrame(function(){fit();show(i);});fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי לתחנות החיזוק ולסימולציה 2</title>
+<meta name="claude:search" content="Runnable C# station projects for a bagrut review lesson, each with built-in PASS and FAIL tests (tracing, arrays, strings, classes, digits), plus solutions for a mock bagrut (899371, alternative date 2026). תחנות חיזוק, בדיקות אוטומטיות, סימולציה, קוד חי.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#2d5a1e,#1d3b13);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head><body>
+<header><h1>קוד חי לתחנות החיזוק ולסימולציה 2</h1><p>שבוע 17 בחזרה לבגרות: חמישה פרויקטים לתחנות, עם בדיקות שמדפיסות PASS או FAIL, ופרויקט הפתרונות של סימולציה 2.</p><nav><a href="#run">איך מריצים</a><a href="#st1">תחנה 1</a><a href="#st2">תחנה 2</a><a href="#st3">תחנה 3</a><a href="#st4">תחנה 4</a><a href="#st5">תחנה 5</a><a href="#sim2">סימולציה 2</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">בפרויקטים של התחנות הפעולות ריקות, וכל הבדיקות נכשלות עד שהתלמיד כותב אותן. את פרויקט הפתרונות של סימולציה 2 כדאי להראות רק אחרי הסימולציה. בשאלות 2 ו־6 שלו מודגמות שתי הטעויות מסעיף "מצאו את הבאג".</p></section>
+<section id="st1"><h2>תחנה 1: מעקב והנדסה הפוכה</h2><p>ממלאים ניחושים וקלטים ב־Main, והמחשב בודק אותם.</p>
+<div class="row"><button class="dl" id="d0" data-n="Station1Trace" data-z="UEsDBBQAAAAIAAxImV3vy0M6fAIAAF8GAAAYAAAAU3RhdGlvbjFUcmFjZS9Qcm9ncmFtLmNzlVRda+JAFH3PrzgIW5I1amIMZbV2KYKw0ELBhX0ofZjGqQ7GicxMKm7xv/dOYrSxaaFDIPORe885955JroVcYLbThq9HjtPrYWaYEZlEOIRRLOFgcg7FX7jSHFwuhORcUVAXU5GmEBK7LFdY5Fzr4ttiKeQmNz7MkktslD2aGJW2p3HXSVJGy3uVLRRbO68OaGgLmlCUwZ3lonaunUuvOC2/scNuKowRjI5b26VIOVyJawTecfcUUoXNKUziB8J3scXZM9w57fcxHiP0amd2WDiFnxSHNub1WFnk7NVy7o8zxU2uJFR5tnfOlU6yXBqr8+ERrElpUlf6nCkUZRG0H47odQXWvaWemCWt2m3vgzD2IB6pMPRCB+Ejyeh/VJi026Nz0kkT6ZdMzDFZ8mTlamM9AMnW3MdTlqXIVucSJpnUWcq7/5Qw/JZ847rZCr/Rur+ZzYAWhmhNb/7c0tSj2tpc3qewd0xI9xyB7PqX6dXJq5V54v5lFHogG2/YhquDEbeWiJ2ST/WWKyy54rWKFy4Oqbyd8FSSUnGrQqpjtPxj0PjsiMR8YNofgmHQmYuFIHvn6ydiYftKLk6WVfyhCRpRWGMn+3VDvCdGiQco0mq/IQ/RpOhr8k0QBLi4sKurMX7RsKuKuOx7VgeRb+AefYt7UKcefU49+op6YJlHNeZRI/OoYB40ER9U9ihunHXFKyIflz5iH2HoIwqw/55HBl94hOAOQM+IcImYMAiicsrA8izvvuRblPe/gVCjf2LqgQRTiu1sei3+cyreqQsl8LHv74nbv0xMtF8R+NWDfbMEgilT++cZSQWLDz8dK2Rgm1CqYXFpnuMl3jtvUEsDBBQAAAAIAAxImV1A0zz5lAAAAOkAAAAiAAAAU3RhdGlvbjFUcmFjZS9TdGF0aW9uMVRyYWNlLmNzcHJval3PwQ6CMAyA4fuegvgAzKOH2Rt4Ao3yAhOqAaZdShfk7R2SGMKp6Zf/0JoLU4e1JLemP+6KtmYa6CFpmVVppB0olSQmRh5ZphNT8BAl2jmID1JNHiH7oNGrfQkqy0+UnO0LR+Ie3iiHdG/01pf6Ss7lxKPlBgrbERu9piUqg3P27hCadpin0X+Zz9SbO9VP5vdAfQFQSwECFAMUAAAACAAMSJld78tDOnwCAABfBgAAGAAAAAAAAAAAAAAAgAEAAAAAU3RhdGlvbjFUcmFjZS9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgADEiZXUDTPPmUAAAA6QAAACIAAAAAAAAAAAAAAIABsgIAAFN0YXRpb24xVHJhY2UvU3RhdGlvbjFUcmFjZS5jc3Byb2pQSwUGAAAAAAIAAgCWAAAAhgMAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Station 1: trace and reverse engineering. Fill in your guess and your input, then press Ctrl+F5.
+class Program
+{
+    static int Mystery(int n)
+    {
+        int r = 0;
+        while (n &gt; 0)
+        {
+            int d = n % 10;
+            if (d % 2 == 1)
+                r = r * 10 + d;
+            n = n / 10;
+        }
+        return r;
+    }
+
+    static int Count(int[] a)
+    {
+        int c = 0;
+        for (int i = 1; i &lt; a.Length; i++)
+            if (a[i] &gt; a[i - 1] * 2)
+                c++;
+        return c;
+    }
+
+    static void Check(string name, bool ok)
+    {
+        Console.WriteLine((ok ? "PASS  " : "FAIL  ") + name);
+    }
+
+    static void Main()
+    {
+        // Task 1: trace Mystery(52731) on paper, then write the answer here
+        int guess1 = -1;
+        Check("Task 1: Mystery(52731)", guess1 == Mystery(52731));
+
+        // Task 2: a 4-digit number for which Mystery returns 31
+        int n2 = 0;
+        Check("Task 2: 4 digits, Mystery returns 31", n2 &gt;= 1000 &amp;&amp; n2 &lt;= 9999 &amp;&amp; Mystery(n2) == 31);
+
+        // Task 3: a 4-digit number for which Mystery returns 0
+        int n3 = 0;
+        Check("Task 3: 4 digits, Mystery returns 0", n3 &gt;= 1000 &amp;&amp; n3 &lt;= 9999 &amp;&amp; Mystery(n3) == 0);
+
+        // Task 4: trace Count on { 3, 7, 5, 11, 30 }, then write the answer here
+        int guess4 = -1;
+        Check("Task 4: Count of 3 7 5 11 30", guess4 == Count(new int[] { 3, 7, 5, 11, 30 }));
+
+        // Task 5: an array of size 4 for which Count returns 3
+        int[] a5 = { 0, 0, 0, 0 };
+        Check("Task 5: size 4, Count returns 3", a5.Length == 4 &amp;&amp; Count(a5) == 3);
+    }
+}
+</code></pre></section><section id="st2"><h2>תחנה 2: מערך</h2><p>מעל הממוצע, לפחות חצי, מונה ספרות ורצף עולה.</p>
+<div class="row"><button class="dl" id="d1" data-n="Station2Arrays" data-z="UEsDBBQAAAAIAAxImV0C1xRD2QIAABMHAAAZAAAAU3RhdGlvbjJBcnJheXMvUHJvZ3JhbS5jc41UXW/aMBR951ec8TAREdFA+FBh1YTYqk1iUjUq7aHiwSQmWCQ2sg2oq/rfd+1QxEcpCyiJfa/POT6+N2sjZIbJs7G8GFQqNzeYWGaFkmj1wbRmz6aBP1pYDs6SBQpuFyoNYRdcYqW5MRhZndfvO2AyheYsdTE8DCcTP3M//DlGLiQ3jUqSM8p/0CrTrKi8VEAXMT4ys0ST6CD5tiTFVtiFByLmwmAmsoxrmmDSz7IN1yzjIYSE0inXHss46QnN2acphjO14cMyr1ZOEXTgE0tqd2lu11p6YpcTTQc+9Fo5EkdeWL0mMXMwi5wzY7Fg+RxqfiCSaTJpw+WhlplSOYZ27Jb8oBXfKX5VzZzlhr8rJHYuJWotLblROkUSjPjL0Yz6SHieI8VC5amh+xYFk8+wouAGqciEpSBbrTjTxjknz1375rJGjsA4mZBXDGtecKzd98bkXGZ0kDubciUzTtZp4atOryVqvqqcf2dnrCTHjM+V5sGJToxLoN/CXD/a6EjfDsRY7RQ8vK0+XbuLG9yhWh3sp0kMvC2CAtGAHl/AGmO/SRrV68E+1aOgfgf2JKaoo4oDnJ0003jUoqgF7yncKJFitODJsrYTI1lBBe8LSi1PBY+UNCrnDd+qY2q3Wk0t8RVV34jE3kfVtyKqAalxWJdpfzEha2cMXkv1qK3auEUT3QDC0Fu3GpKjRwlvZTLFC9ohbkM0Q3TxGgS4I2vdmmDwIUUH9PMEvFjZZ6K4SNAJ/Z/Qd0fiOKJ38E/asYUY7R3JI7W54zhJOaRphYhDtxvH9H/oJfa9a2sC/3Qd/QS6DCZUdIf92YviuHcu4DyFenGrEJvQP3v0dL0VkZTkKZ46l1r4/JkGvcNB5AfNctCZXjDzsBU7lF2aGfkNt4nhMH5yWFQKey8j2rBjaH/MEHuGNpXQrWfooOY+Fe5LQh9m98plGnxAG7/REmeXCnJH29k3w2vlH1BLAwQUAAAACAAMSJldQNM8+ZQAAADpAAAAJAAAAFN0YXRpb24yQXJyYXlzL1N0YXRpb24yQXJyYXlzLmNzcHJval3PwQ6CMAyA4fuegvgAzKOH2Rt4Ao3yAhOqAaZdShfk7R2SGMKp6Zf/0JoLU4e1JLemP+6KtmYa6CFpmVVppB0olSQmRh5ZphNT8BAl2jmID1JNHiH7oNGrfQkqy0+UnO0LR+Ie3iiHdG/01pf6Ss7lxKPlBgrbERu9piUqg3P27hCadpin0X+Zz9SbO9VP5vdAfQFQSwECFAMUAAAACAAMSJldAtcUQ9kCAAATBwAAGQAAAAAAAAAAAAAAgAEAAAAAU3RhdGlvbjJBcnJheXMvUHJvZ3JhbS5jc1BLAQIUAxQAAAAIAAxImV1A0zz5lAAAAOkAAAAkAAAAAAAAAAAAAACAARADAABTdGF0aW9uMkFycmF5cy9TdGF0aW9uMkFycmF5cy5jc3Byb2pQSwUGAAAAAAIAAgCZAAAA5gMAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b1" data-for="c1">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c1">using System;
+
+// Station 2: arrays. Write each method, then press Ctrl+F5 and read the PASS and FAIL lines.
+class Program
+{
+    // Task 1: a new array with the items bigger than the average, in order
+    static int[] AboveAverage(int[] arr)
+    {
+        return new int[0];
+    }
+
+    // Task 2: true if at least half of the items are even
+    static bool AtLeastHalfEven(int[] arr)
+    {
+        return false;
+    }
+
+    // Task 3: a counter array of size 10: cell d holds how many times digit d appears in n
+    static int[] DigitCounts(int n)
+    {
+        return new int[10];
+    }
+
+    // Task 4: the length of the longest rising run (each item bigger than the one before)
+    static int LongestRise(int[] arr)
+    {
+        return 0;
+    }
+
+    static string P(int[] a)
+    {
+        string s = "";
+        for (int i = 0; i &lt; a.Length; i++)
+            s += a[i] + " ";
+        return s.Trim();
+    }
+
+    static void Check(string name, bool ok)
+    {
+        Console.WriteLine((ok ? "PASS  " : "FAIL  ") + name);
+    }
+
+    static void Main()
+    {
+        Check("AboveAverage(4 9 1 6) is 9 6", P(AboveAverage(new int[] { 4, 9, 1, 6 })) == "9 6");
+        Check("AboveAverage(5 5 5) is empty", AboveAverage(new int[] { 5, 5, 5 }).Length == 0);
+        Check("AtLeastHalfEven(2 3 4 5) is True", AtLeastHalfEven(new int[] { 2, 3, 4, 5 }));
+        Check("AtLeastHalfEven(2 3 5) is False", !AtLeastHalfEven(new int[] { 2, 3, 5 }));
+        int[] c = DigitCounts(70337);
+        Check("DigitCounts(70337): two 3s, two 7s, one 0", c[3] == 2 &amp;&amp; c[7] == 2 &amp;&amp; c[0] == 1 &amp;&amp; c[5] == 0);
+        Check("LongestRise(5 1 2 3 4 0) is 4", LongestRise(new int[] { 5, 1, 2, 3, 4, 0 }) == 4);
+        Check("LongestRise(3 1 2 4 6 9) is 5 (the run at the end)", LongestRise(new int[] { 3, 1, 2, 4, 6, 9 }) == 5);
+    }
+}
+</code></pre></section><section id="st3"><h2>תחנה 3: מחרוזות</h2><p>ספירת מילה, הסרת תנועות, אותן אותיות, בלי צמודים זהים.</p>
+<div class="row"><button class="dl" id="d2" data-n="Station3Strings" data-z="UEsDBBQAAAAIAAxImV08qjvOPwIAAP8FAAAaAAAAU3RhdGlvbjNTdHJpbmdzL1Byb2dyYW0uY3ONlE9P20AQxe/+FK97SoQFlLYXEKpQJKRKtEINKpdcxvaAV7F3o901Jqr47h2vnX+EQJ1Ldvbt772djNN4bR4xXfrA9UWSnJxgGihoa/DlHD442fXHuHc6MJjyEjWH0hYpQskGC8feYxJcdXT9DWQKOKai28Pt1XQaK9dXP25QacP+OMkrEv2ts4+O6uRvAnnE8o78HJ/PUdoWNZklgq7ZowUtFkzOQxt4jBaacynXtIR9YlfRYhwJvkuciyhgYhsT7q0rRn12+HS4Bdpe3Jt2j+PQOIPTi1h5SXbSnMnt0Wq5axPifSoOgSUKpeAUOoVN0WzbDza/uZZwf2zLlV+HOGCt1Jve0vngGoZ+AMs9l8hLcrAPIOjYiyw2dncvG/ZoO1NmbYUp1XzTp18FonVXsgPRHqjy/Ga6r5t0xiK0Fob1Y5nZpuuO49gtL54x2l6aX/au1ebD1uz7D5AnqwtMSs7nK4QRr7SH2/lr3MQabys+jhN8I1M4Gtk5vkPF+YTCOVScUKgxjiJrfND2J2kz2nOIWdRm8mYqIyOfmUoxU/HLuPtxzmS9UQ0iqXUSUVxe4mywPoClbEBm+YA83UVSFnFZ3uNO93E70zlTXDR5fNsH3kwVeZCFYHaUG2FPjjK1j98etZmqtPyrmD4zm2412NzJ/Eh1Wz2Iu/y9VI0/wtOmH+9wadWU/wB2fe2BxUC87sZQap92mdLhyCzegq4mvOO8jrbai1sfHc7odYqt4xm9f/z5gPHz+thL8pL8A1BLAwQUAAAACAAMSJldQNM8+ZQAAADpAAAAJgAAAFN0YXRpb24zU3RyaW5ncy9TdGF0aW9uM1N0cmluZ3MuY3Nwcm9qXc/BDoIwDIDh+56C+ADMo4fZG3gCjfICE6oBpl1KF+TtHZIYwqnpl//QmgtTh7Ukt6Y/7oq2ZhroIWmZVWmkHSiVJCZGHlmmE1PwECXaOYgPUk0eIfug0at9CSrLT5Sc7QtH4h7eKId0b/TWl/pKzuXEo+UGCtsRG72mJSqDc/buEJp2mKfRf5nP1Js71U/m90B9AVBLAQIUAxQAAAAIAAxImV08qjvOPwIAAP8FAAAaAAAAAAAAAAAAAACAAQAAAABTdGF0aW9uM1N0cmluZ3MvUHJvZ3JhbS5jc1BLAQIUAxQAAAAIAAxImV1A0zz5lAAAAOkAAAAmAAAAAAAAAAAAAACAAXcCAABTdGF0aW9uM1N0cmluZ3MvU3RhdGlvbjNTdHJpbmdzLmNzcHJvalBLBQYAAAAAAgACAJwAAABPAwAAAAA=" hidden>הורדת הפרויקט</button><button class="cp alt" id="b2" data-for="c2">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c2">using System;
+
+// Station 3: strings. Write each method, then press Ctrl+F5 and read the PASS and FAIL lines.
+class Program
+{
+    // Task 1: how many times w appears in s (pieces may overlap)
+    static int CountWord(string s, string w)
+    {
+        return 0;
+    }
+
+    // Task 2: s without the letters a, e, i, o, u
+    static string RemoveVowels(string s)
+    {
+        return "";
+    }
+
+    // Task 3: true if every char of a is in b and every char of b is in a
+    static bool SameLetters(string a, string b)
+    {
+        return false;
+    }
+
+    // Task 4: true if no two neighbours are the same char
+    static bool NoTwins(string s)
+    {
+        return false;
+    }
+
+    static void Check(string name, bool ok)
+    {
+        Console.WriteLine((ok ? "PASS  " : "FAIL  ") + name);
+    }
+
+    static void Main()
+    {
+        Check("CountWord(\"banana\", \"ana\") is 2", CountWord("banana", "ana") == 2);
+        Check("CountWord(\"ab\", \"abc\") is 0", CountWord("ab", "abc") == 0);
+        Check("RemoveVowels(\"education\") is \"dctn\"", RemoveVowels("education") == "dctn");
+        Check("SameLetters(\"listen\", \"enlist\") is True", SameLetters("listen", "enlist"));
+        Check("SameLetters(\"aab\", \"ab\") is True", SameLetters("aab", "ab"));
+        Check("SameLetters(\"abc\", \"abd\") is False", !SameLetters("abc", "abd"));
+        Check("NoTwins(\"abab\") is True", NoTwins("abab"));
+        Check("NoTwins(\"abba\") is False", !NoTwins("abba"));
+        Check("NoTwins(\"x\") is True", NoTwins("x"));
+    }
+}
+</code></pre></section><section id="st4"><h2>תחנה 4: מחלקות ומערך עצמים קיים</h2><p>המחלקה Segment, ושתי פעולות חיצוניות על מערך קטעים.</p>
+<div class="row"><button class="dl" id="d3" data-n="Station4Classes" data-z="UEsDBBQAAAAIAAxImV3NW2EN+wIAAGkIAAAaAAAAU3RhdGlvbjRDbGFzc2VzL1Byb2dyYW0uY3OdVG1v2jAQ/s6vuPKhStSUAoV+AKGpQ+o2qZMqsWmbKj4YuIJHsDvbackq/vvOjkMSXjS2SBDnfPc8955oLuYwSrXBVb9Wu7qCkWGGSwGdHkxjpjVqYGJGP8A118aqM6VYCvIJ5OQnTo1uwDfFDQKy6QJWaBZyFoFZoIBnhVrD0Kj44q7bqDlAeJBcmNpbDeh5VvyFkSlJYB1B2s+kySTm00wx8Ff2lYbwRsBcN9YwgHU/O6d0TvuwKZta7Q9ovgfWQqFJlLD6h3R+lHV2cSZSxvBJj9gKA+cOSApMlVFhMMiEDU94fg5pRUgMFnZT8wkY4XyFeynI4FkEEyqEvaBifGF6Ca2eTSZMpdBGJVMjVdlDDxZszbPDJHRKGcWmtpdWG/ltOXK2E/lW631Za9LPwXLv2pl3MYq5WdimsF/aR1jCm0l6I9w7vaDsnX08fLNf9jenuCYKlVCTPFE9iATFTMOCvWDGRbWB9EDRPkrFf0thWHyM7onFGg9SdgpKV0ai0wWbeZXOCduVgNwpSDVDdax1fJF885zgzLZXHpScK7byvZK714UA1waVYHHYg4V8hRUTaZ52mliFJM3Dd6baznXW9EOZCFPKjvfucWwB9D+V5uYvjrgqCemT6MWUSGaAFwk96OBXwX8l+D/OeaQXyWcwXOB0GdDg2MUliCvKCiOXu1BDmi8ZY8PtsnsuMAjkEt5B/eF2NAKoQw/qd7ef7ukYwoXDCo/SfmZc7HVdNRTaWsWVfQS+bqfZnrP114ygGUZQCK4j6IRhdIJpK4J2xfTGCk4ydSRlU+fGSaaXRNut2LatIIRNv8i1q0p9WKw0WCI+Zx1hJ6seuRw9NscNv4LOBiCSOLbbtXqTr13auNfhHsX9di9RCM3wkiLrhLb3uiWKfClZjO4+BiWyTZY39G8ti8HKIVrjRnXdWC/PcvTq1QH4qmPbLUMbxwkvnULJXb9U3Gd7vEtW3LXGB9h2ht8ytgl7dye4YbP5aB+ByMazYu4nds/UrrM/UEsDBBQAAAAIAAxImV1A0zz5lAAAAOkAAAAmAAAAU3RhdGlvbjRDbGFzc2VzL1N0YXRpb240Q2xhc3Nlcy5jc3Byb2pdz8EOgjAMgOH7noL4AMyjh9kbeAKN8gITqgGmXUoX5O0dkhjCqemX/9CaC1OHtSS3pj/uirZmGughaZlVaaQdKJUkJkYeWaYTU/AQJdo5iA9STR4h+6DRq30JKstPlJztC0fiHt4oh3Rv9NaX+krO5cSj5QYK2xEbvaYlKoNz9u4QmnaYp9F/mc/UmzvVT+b3QH0BUEsBAhQDFAAAAAgADEiZXc1bYQ37AgAAaQgAABoAAAAAAAAAAAAAAIABAAAAAFN0YXRpb240Q2xhc3Nlcy9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgADEiZXUDTPPmUAAAA6QAAACYAAAAAAAAAAAAAAIABMwMAAFN0YXRpb240Q2xhc3Nlcy9TdGF0aW9uNENsYXNzZXMuY3Nwcm9qUEsFBgAAAAACAAIAnAAAAAsEAAAAAA==" hidden>הורדת הפרויקט</button><button class="cp alt" id="b3" data-for="c3">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c3">using System;
+
+// Station 4: classes and an existing array of objects. Write each method, then press Ctrl+F5.
+class Point
+{
+    private int x, y;
+    public Point(int x, int y) { this.x = x; this.y = y; }
+    public int GetX() { return x; }
+    public int GetY() { return y; }
+    public bool IsSame(Point other) { return x == other.GetX() &amp;&amp; y == other.GetY(); }
+}
+
+class Segment
+{
+    private Point a, b;
+
+    // Task 1: the constructor
+    public Segment(Point a, Point b)
+    {
+    }
+
+    public Point GetA() { return a; }
+    public Point GetB() { return b; }
+
+    // Task 2: the length of the segment
+    public double Length()
+    {
+        return 0;
+    }
+
+    // Task 3: true if both ends have the same y
+    public bool IsHorizontal()
+    {
+        return false;
+    }
+
+    // Task 4: true if other has the same two ends, in either order
+    public bool IsSame(Segment other)
+    {
+        return false;
+    }
+}
+
+class Program
+{
+    // Task 5 (external): how many segments are horizontal
+    static int CountHorizontal(Segment[] segs)
+    {
+        return 0;
+    }
+
+    // Task 6 (external): how many segments have no other segment that is the same
+    static int CountUnique(Segment[] segs)
+    {
+        return 0;
+    }
+
+    static void Check(string name, bool ok)
+    {
+        Console.WriteLine((ok ? "PASS  " : "FAIL  ") + name);
+    }
+
+    static void Main()
+    {
+        Segment[] segs = {
+            new Segment(new Point(0, 0), new Point(3, 4)),
+            new Segment(new Point(1, 2), new Point(6, 2)),
+            new Segment(new Point(3, 4), new Point(0, 0)),
+            new Segment(new Point(-1, 5), new Point(2, 5)) };
+        Check("Constructor keeps the ends", segs[0].GetB() != null &amp;&amp; segs[0].GetB().GetX() == 3);
+        Check("Length of (0,0)-(3,4) is 5", segs[0].Length() == 5);
+        Check("(1,2)-(6,2) is horizontal", segs[1].IsHorizontal() &amp;&amp; !segs[0].IsHorizontal());
+        Check("(0,0)-(3,4) is the same as (3,4)-(0,0)", segs[0].IsSame(segs[2]) &amp;&amp; !segs[0].IsSame(segs[1]));
+        Check("CountHorizontal is 2", CountHorizontal(segs) == 2);
+        Check("CountUnique is 2", CountUnique(segs) == 2);
+    }
+}
+</code></pre></section><section id="st5"><h2>תחנה 5: ספרות ומספר מיוחד</h2><p>סכום ספרות, מספר הרשד, ספירה בטווח, בדיקת טענה והיפוך.</p>
+<div class="row"><button class="dl" id="d4" data-n="Station5Digits" data-z="UEsDBBQAAAAIAAxImV02eE2uCgIAABoFAAAZAAAAU3RhdGlvbjVEaWdpdHMvUHJvZ3JhbS5jc5VTYWvbMBD97l9x84eSUOPaScMylzJKRlihhbJk7LMSX2IRSwqSnBFG//tOstfYiTuowdi607v39O5UGS63sDgai+IuCG5uYGGZ5UrCJIOcb7k1wGQODMwe15yVICuxQh3DL80tArJ1AQJtofIIbIES9hqNgZnV5fV8EgfrktHyRautZiL4EwA9xLJkZgdp5iBgKgFq438bRlpJv9M4MWvg0sKiEt98duBWcujzdT33aLSVlpDc+chr0CEaZXSA70ybguXNAYjqwHM0sDq2RTj2WkQMPw2eWOO2npVSJTyapuJ/BW1YabBX1DiDQv0GweTxTJtxijQCo3ejlYCS9lkFBd8Wtaw37vjcppmqpG0LI2zkMw79IdduM6DucZEBHlAfQVSl5fsSnU9pUiujLwlLkyQBbi5MvvBs5uotUZrBO0qsrvrdmtSz0jRPsBx7ZobOSYVILFmkdN4V4Dz4USc/MEIN+KB4DrMC17uBsdrdGckERvWp1O681ExJo0qM/SV54hIHA7WDrxC+PCwWACFkEM4fHp/odwjXvtbwXdpnxuWFX7WW8HQrbj8nX4auCaMkjOA8fn9P8YaiBT/NcDr14CX5H7VGO61rzt0Uh50E7b+6gk+drZcEnXFMkwjGiS84pWK9ORI67Slzmpu2nHaYgP6uXYL/NT0dNeTjUUrgbpjgFH5rwmvwF1BLAwQUAAAACAAMSJldQNM8+ZQAAADpAAAAJAAAAFN0YXRpb241RGlnaXRzL1N0YXRpb241RGlnaXRzLmNzcHJval3PwQ6CMAyA4fuegvgAzKOH2Rt4Ao3yAhOqAaZdShfk7R2SGMKp6Zf/0JoLU4e1JLemP+6KtmYa6CFpmVVppB0olSQmRh5ZphNT8BAl2jmID1JNHiH7oNGrfQkqy0+UnO0LR+Ie3iiHdG/01pf6Ss7lxKPlBgrbERu9piUqg3P27hCadpin0X+Zz9SbO9VP5vdAfQFQSwECFAMUAAAACAAMSJldNnhNrgoCAAAaBQAAGQAAAAAAAAAAAAAAgAEAAAAAU3RhdGlvbjVEaWdpdHMvUHJvZ3JhbS5jc1BLAQIUAxQAAAAIAAxImV1A0zz5lAAAAOkAAAAkAAAAAAAAAAAAAACAAUECAABTdGF0aW9uNURpZ2l0cy9TdGF0aW9uNURpZ2l0cy5jc3Byb2pQSwUGAAAAAAIAAgCZAAAAFwMAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b4" data-for="c4">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c4">using System;
+
+// Station 5: digits and a special number. Write each method, then press Ctrl+F5.
+class Program
+{
+    // Task 1: the sum of the digits of n
+    static int SumDigits(int n)
+    {
+        return 0;
+    }
+
+    // Task 2: a Harshad number divides by the sum of its digits. Use SumDigits.
+    static bool IsHarshad(int n)
+    {
+        return false;
+    }
+
+    // Task 3: how many Harshad numbers there are from low to high. Use IsHarshad.
+    static int CountHarshad(int low, int high)
+    {
+        return 0;
+    }
+
+    // Task 4: claim: every multiple of 10 from 10 to 1000 is a Harshad number
+    static bool ClaimTens()
+    {
+        return true;
+    }
+
+    // Task 5: the number made of the digits of n in reverse order
+    static int Reverse(int n)
+    {
+        return 0;
+    }
+
+    static void Check(string name, bool ok)
+    {
+        Console.WriteLine((ok ? "PASS  " : "FAIL  ") + name);
+    }
+
+    static void Main()
+    {
+        Check("SumDigits(4709) is 20", SumDigits(4709) == 20);
+        Check("IsHarshad(18) is True, IsHarshad(19) is False", IsHarshad(18) &amp;&amp; !IsHarshad(19));
+        Check("CountHarshad(10, 30) is 8", CountHarshad(10, 30) == 8);
+        Check("ClaimTens() is False", ClaimTens() == false);
+        Check("Reverse(1230) is 321", Reverse(1230) == 321);
+    }
+}
+</code></pre></section><section id="sim2"><h2>פתרונות סימולציה 2</h2><p class="lock"><img src="https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_32dp.png" alt="Google Drive" style="height:1em;width:auto;vertical-align:-0.15em"> המבחן והפתרון ב-Drive (למורה בלבד): <a href="https://drive.google.com/drive/folders/19jcw1EnzG11Lch3PXbccSV5f6YzaXKYy" target="_blank" rel="noopener">פתיחת התיקייה</a></p></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

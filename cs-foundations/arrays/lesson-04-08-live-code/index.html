@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי למערכים, שיעורים 4–8</title>
+<meta name="claude:search" content="Runnable C# live-coding projects for one-dimensional arrays, lessons 4-8 (unit 9 of the 899371 fundamentals plan): five short demos per lesson, with a project download, a copy button and Hebrew steps for Visual Studio. קוד חי, מערכים, יחידה 9.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#5b2a91,#3a1c60);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי למערכים, שיעורים 4–8</h1><p>חמישה שיעורים, חמש הדגמות בכל שיעור. זה הקוד שמקלידים מול התלמיד, מוכן להרצה.</p><nav><a href="#run">איך מריצים</a><a href="#i1">שיעור 4</a><a href="#i2">שיעור 5</a><a href="#i3">שיעור 6</a><a href="#i4">שיעור 7</a><a href="#i5">שיעור 8</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר הדגמה ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">בקוד המלא יש תפריט עם חומר שעוד לא נלמד. הוא נועד רק לבחירת הדגמה, ולא צריך להסביר אותו.</p></section>
+<section id="i1"><h2>מערכים, שיעור 4: הזזה וסיבוב</h2><p>הזזה שמאלה, סיבוב שמאלה, סיבוב ימינה, הבאג של הלולאה בכיוון הלא נכון, וסיבוב בכמה מקומות בעזרת פעולה. אין קלט.</p>
+<div class="row"><button class="dl" id="d0" data-n="ArraysLesson4" data-z="UEsDBBQAAAAIAKMJIV6ZiRcduAIAAL0JAAAYAAAAQXJyYXlzTGVzc29uNC9Qcm9ncmFtLmNzzVZNb9pAEL37V0x9MoohmI+qgqaXtjdaVUmkHKIcFnuMV9jeaHdJiiL+e2f8EYIBhzRS1ZWQWe/zzLw34xmvjMwXcLU2FrOp45yfw0w+IIQqwgmoHLuRzDA3UuUiBaG1WPuQojEqh5EPJpGxZQMij0ArK3jTg+v1PYKACDMF+SqbowYv6I47PigNfbAK8Le0PSdMhTHwS6uFFpnz5AAtw0ZCeFAyohOZW49+t3fsu1MAShivmKzxKUi4gP6ULp8Z1pthvrAJ7c/OOs9gXl9VblSKvRstLXoEvZV3cAYuuJ2pcxA0kzl61eHG2QvwkinjDOOWKDnAWGpjKUh22b+bnsgAuhAcYFHFXVqTFH/wwiLf27XAyML/URbfKE+B16G7lP4ipZTi2E7AJliF/iDSFYI0kCpjfcphqDI0xA2ELWCYR/u8S0HI/xMMffjkQ+DDRx9GsPn3EvS3gLKsOFWtkgxqSYrCxkoTI+j1aAozR6JR3k6Vuv87Jf6zQnmDUsOGUloukqp8WA5YKKqVWKvsfaXC/Klj1Po0oj8i1p5K8KUQsNttFau7J1afD9n9m+UZ1fIw+/lqMdn2zUIpeJQUneC4H4WO3lFCO8yDEzpiK+sT6Y0b2Z+vYTmBUKRpQThDm6gIlmBpkphWXsRo4DM7Gi3jZuaXBBkcoKrLN0IT1SVdmgxftOgtkxPZ/RAy95r9fH8+uAFcPXdNQgwqp/V+WO/LbAPl7LqsBPo/rg9ZNtr34TvNxqMDyXNZ8snOxDJWcy2FiZIhkhr1A5coopcDjNdjIlMEr8J+uAC3724Fe9qRzlBdhkkN3pV1F8krFAbBDdxJPU+mMNcoltMjyEGFHLyKHFbI4avIUYUcvYocV8hxCzLCWKxSamQHUv5TgVmROPyN4x42sWn59jiQxSK2U1K4qcp14/wBUEsDBBQAAAAIAKMJIV5A0zz5lAAAAOkAAAAiAAAAQXJyYXlzTGVzc29uNC9BcnJheXNMZXNzb240LmNzcHJval3PwQ6CMAyA4fuegvgAzKOH2Rt4Ao3yAhOqAaZdShfk7R2SGMKp6Zf/0JoLU4e1JLemP+6KtmYa6CFpmVVppB0olSQmRh5ZphNT8BAl2jmID1JNHiH7oNGrfQkqy0+UnO0LR+Ie3iiHdG/01pf6Ss7lxKPlBgrbERu9piUqg3P27hCadpin0X+Zz9SbO9VP5vdAfQFQSwECFAMUAAAACACjCSFemYkXHbgCAAC9CQAAGAAAAAAAAAAAAAAAgAEAAAAAQXJyYXlzTGVzc29uNC9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAowkhXkDTPPmUAAAA6QAAACIAAAAAAAAAAAAAAIAB7gIAAEFycmF5c0xlc3NvbjQvQXJyYXlzTGVzc29uNC5jc3Byb2pQSwUGAAAAAAIAAgCWAAAAwgMAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Live code: one-dimensional array, lesson 4, shifting and rotating. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Print(int[] arr)
+    {
+        for (int i = 0; i &lt; arr.Length; i++)
+            Console.Write(arr[i] + &quot; &quot;);
+        Console.WriteLine();
+    }
+
+    static void RotateLeft(int[] arr)
+    {
+        int first = arr[0];
+        for (int i = 0; i &lt; arr.Length - 1; i++)
+            arr[i] = arr[i + 1];
+        arr[arr.Length - 1] = first;
+    }
+
+    static void Demo1()   // shift left: the first value is lost, 0 comes in at the end
+    {
+        int[] arr = { 3, 8, 1, 6, 4 };
+        for (int i = 0; i &lt; arr.Length - 1; i++)
+            arr[i] = arr[i + 1];
+        arr[arr.Length - 1] = 0;
+        Print(arr);
+    }
+
+    static void Demo2()   // rotate left: save the first value before the loop
+    {
+        int[] arr = { 3, 8, 1, 6, 4 };
+        int first = arr[0];
+        for (int i = 0; i &lt; arr.Length - 1; i++)
+            arr[i] = arr[i + 1];
+        arr[arr.Length - 1] = first;
+        Print(arr);
+    }
+
+    static void Demo3()   // rotate right: the loop goes from the end
+    {
+        int[] arr = { 3, 8, 1, 6, 4 };
+        int last = arr[arr.Length - 1];
+        for (int i = arr.Length - 1; i &gt; 0; i--)
+            arr[i] = arr[i - 1];
+        arr[0] = last;
+        Print(arr);
+    }
+
+    static void Demo4()   // the bug: shifting right with a forward loop
+    {
+        int[] arr = { 3, 8, 1, 6, 4 };
+        for (int i = 1; i &lt; arr.Length; i++)
+            arr[i] = arr[i - 1];
+        Print(arr);
+    }
+
+    static void Demo5()   // rotate by k: call the method k times
+    {
+        int[] arr = { 1, 2, 3, 4, 5 };
+        int k = 2;
+        for (int r = 0; r &lt; k; r++)
+            RotateLeft(arr);
+        Print(arr);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Shift left   2 Rotate left   3 Rotate right   4 The bug   5 Rotate by k   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i2"><h2>מערכים, שיעור 5: מערך מונים</h2><p>ספירת ספרות, ציונים לפי עשרות, שש מאות הטלות קובייה, הספרה הנפוצה, וספירת אותיות. בהדגמה 3 המספרים משתנים בכל הרצה. אין קלט.</p>
+<div class="row"><button class="dl" id="d1" data-n="ArraysLesson5" data-z="UEsDBBQAAAAIAKMJIV4Zvs/qSwMAAKkKAAAYAAAAQXJyYXlzTGVzc29uNS9Qcm9ncmFtLmNzzVZbb5swFH7PrzhDmgpLmgK59EKzl23aS1pNXaU9VHlwsEmsgV1hp2kU5b/vGJMLudHHEbXA8efvHL7PPjBTXEzg90JplkWNxtUVDPkbg1hSdgdSsEvKMyYUl4KkQPKcLFqQMqWkgF4LCAJnQrPcDrXhefHKMEpZJkHMsjGOuMFlz2uBzMEHLYG9c91uxClRCn7lcpKTrLFsAB5KE81jeJOcwnckCFwPo1hRkQP0lAHlE64VyARzWPq7bRy4Km64oOy9YLS85uBIIGAAnSDsRLvRl1FJPwDB5kUk8EdbyHzKUwaugK/ge5voltgcBcGLgM+AU5vNqDJosgq4wqFtfLW5SlAW1xRHEeZHeLo3SKDNpleh4Qm4Ng8dVWtZH9+kUDJl7T8512zIBXMpNMG5AwdP66meLWLVOKp4uFYcXaFMwXgBGs2/28pqNC4Giyc6FBnlLOcOYAm3uERuwhZc3+AZ/26DFvR9WNU6EOw4sJGIW4k4SmRztIdMTPQUQ/tq2ce1qBc+KoqtOLMhNWn7EZ7uB4Xwep/qUFYNXxBqtFW74uoacTtrcfu+jws2ZpDLNEUKK6xvJiwUsOxVL/aEfSKCygxyQUuRbMD16oS8rtERSzmpHmZrP7J37aJp115FPcOiZlnBc8ifYDyI8HRfSJvs0i9rtE32l2wy8qr7yeY1/7eQYzvrkNt5lpqklhznn3eru3bLLP1MKo3Jsgy7XtFqdncENqMCQ071nO4t/v6npmMKGzOlT/hHrX8fbUX20vCNDptSmYZG53x52Mpr3TGzztvTW9uTMo2vn/0WFU/hEi7IxZ4jSufmbTeXuXlGZ0wE/pw6a8J+zS4yfHW9yGBMJyrKOt6KYssYI2OI+yY+rXv84VeAG09J7rmY02wXb393xWd61gPhwvX2FDziXgDf7VsZIISftvkDdDCKLQ6gCzv24n0PhtYyvPbhB34NON6J1eE6xmqsdwdQWhhPpaEfbCY8MUKLeryDbVRiP6HjvnNqO6k517hqSnBV2uWB0DFRDJwAtSw/VCIY54z8jU4gwxIZ1iI7JbJTi+yWyG4tslcie2eQlCVklmJjO+Lwo8R+ieKYrzrnOMWqclfrYlHbRyxclatz1fgHUEsDBBQAAAAIAKMJIV5A0zz5lAAAAOkAAAAiAAAAQXJyYXlzTGVzc29uNS9BcnJheXNMZXNzb241LmNzcHJval3PwQ6CMAyA4fuegvgAzKOH2Rt4Ao3yAhOqAaZdShfk7R2SGMKp6Zf/0JoLU4e1JLemP+6KtmYa6CFpmVVppB0olSQmRh5ZphNT8BAl2jmID1JNHiH7oNGrfQkqy0+UnO0LR+Ie3iiHdG/01pf6Ss7lxKPlBgrbERu9piUqg3P27hCadpin0X+Zz9SbO9VP5vdAfQFQSwECFAMUAAAACACjCSFeGb7P6ksDAACpCgAAGAAAAAAAAAAAAAAAgAEAAAAAQXJyYXlzTGVzc29uNS9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAowkhXkDTPPmUAAAA6QAAACIAAAAAAAAAAAAAAIABgQMAAEFycmF5c0xlc3NvbjUvQXJyYXlzTGVzc29uNS5jc3Byb2pQSwUGAAAAAAIAAgCWAAAAVQQAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b1" data-for="c1">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c1">using System;
+
+// Live code: one-dimensional array, lesson 5, a counter array. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // count the digits of a number: the digit is the index
+    {
+        int n = 3123;
+        int[] count = new int[10];
+        while (n &gt; 0)
+        {
+            count[n % 10]++;
+            n = n / 10;
+        }
+        for (int d = 0; d &lt; 10; d++)
+            if (count[d] &gt; 0)
+                Console.WriteLine(d + &quot;: &quot; + count[d]);
+    }
+
+    static void Demo2()   // grades by tens: the index is grade / 10
+    {
+        int[] grades = { 95, 82, 78, 88, 91, 60 };
+        int[] count = new int[11];
+        for (int i = 0; i &lt; grades.Length; i++)
+            count[grades[i] / 10]++;
+        for (int t = 6; t &lt;= 10; t++)
+            Console.WriteLine(t * 10 + &quot;s: &quot; + count[t]);
+    }
+
+    static void Demo3()   // 600 dice rolls: index 0 stays empty
+    {
+        Random rnd = new Random();
+        int[] count = new int[7];
+        for (int i = 0; i &lt; 600; i++)
+            count[rnd.Next(1, 7)]++;
+        int sum = 0;
+        for (int f = 1; f &lt;= 6; f++)
+        {
+            Console.WriteLine(f + &quot;: &quot; + count[f]);
+            sum = sum + count[f];
+        }
+        Console.WriteLine(&quot;Total: &quot; + sum);
+    }
+
+    static void Demo4()   // the most common digit: the index of the max
+    {
+        int n = 49494;
+        int[] count = new int[10];
+        while (n &gt; 0)
+        {
+            count[n % 10]++;
+            n = n / 10;
+        }
+        int best = 0;
+        for (int d = 1; d &lt; 10; d++)
+            if (count[d] &gt; count[best])
+                best = d;
+        Console.WriteLine(&quot;Most common: &quot; + best);
+    }
+
+    static void Demo5()   // letters: the index is ch - &#x27;a&#x27;
+    {
+        string word = &quot;banana&quot;;
+        int[] count = new int[26];
+        for (int i = 0; i &lt; word.Length; i++)
+            count[word[i] - &#x27;a&#x27;]++;
+        for (int c = 0; c &lt; 26; c++)
+            if (count[c] &gt; 0)
+                Console.WriteLine((char)(&#x27;a&#x27; + c) + &quot;: &quot; + count[c]);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Digits   2 Grades   3 Dice   4 Most common   5 Letters   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i3"><h2>מערכים, שיעור 6: מערך חדש בגודל מדויק</h2><p>ספירה ואז העתקה עם אינדקס נפרד, גודל לא נכון שמשאיר אפסים, פעולה שמחזירה מערך, חיבור שני מערכים, וכל תא שני. אין קלט.</p>
+<div class="row"><button class="dl" id="d2" data-n="ArraysLesson6" data-z="UEsDBBQAAAAIAKMJIV6lBE8EXwMAAFUMAAAYAAAAQXJyYXlzTGVzc29uNi9Qcm9ncmFtLmNz5VZdb9owFH3nV9xFmhRGSiFA18I6adr6MrXTtFXqQ8WDSS6NWWJXsYHSiv++6zhAaAJUlbqXReIj8cn1veccX3uquLiD3wulMRnUasfHcMlnCIEMsQ9S4FHIExSKS8FiYGnKFh7EqJQUcOIBA4Fz+xjkGHSEgA8s0KD4IzbhenGPhAkxkSCmyQhTcNtHvboHMoUWaElorpu1IGZKwc9U3qUsqT3VgC6lmeYBzCQPaYQL7dLndmgmq2cACzPXmKKZUeBwDq0B/XwysOYlijsd0X2jUV+DzfVVCiVjbN6kXKNL0Fs+hAY44NQHtUrQJRfo5oPLWjFBm9WXkZzhJkPPPIaYJ1w/T9YMBHJK3ybX19fAx7DK/HNxpuKVzdNoDIqTU4Ipqmls5jfimUcZbrgFg8kb5/dUytamdTsZ0gz2zUEJMylWY8XYvK6nqcijVCmVWekbebHt1ukpWV3PJdyT9VD1c03GPFXaM0YW9D+OYc51RBZWGEgREjEhPpQFtaJT2k/Q9eCjB+2WBx0PTmE5eEvh34MP5/TWi5XHGa3lfyd8dX5l5bO0Xi287Q5ZjMoVutbdX+tOfWqeSmp8pk/14RFTqYBp28BE+HqFKzjekPXfEN1ZEc0gQR3JkIgldu0KVRnL632jkmvaB0JUGd1nPeLbJ6ZPPTgh0k/bZcq1vCes7cH2VcK1Cr3cZk6wvf3dsVT3aSNomJg59ftr7a5qnUguzF5qmkpWGTUVU6mxGHBbtZom1d7KSm17JGOpuFE2RpYjAs4qhiU1qILb8qSpglHZdpUe2+0wE9vYi9yy5ZWqMKMDYQqJZRFHWxGtQAa4n+3eim1yYbpYteUA43ibbGZyTKYx27uUyVon3m5qIxaPC9S6m9VIRbTrcAz+AVJMhN28mNGcXlqMPnyAMiUGs5uSK8aF+/yEUWHsNlyvtzpC+HCz7n5024Eru0oBuvCdbEx/enBRZBjouHZBZ7WdByTXMfL0t05QSqdmQQSR5AFSlasXfiELiwcqc80jHiO4OfbdOTgtZ8PWdidTtCkH0Qp8qOcFTCE4bae/2vsHMEqR/Sm3Pov0c6R/ENnJkZ2DyG6O7B5E9nJkbw8yxDGjM06/SukfkpoMkWPO3E51iOXW3UEVs9xeIuEyd+my9hdQSwMEFAAAAAgAowkhXkDTPPmUAAAA6QAAACIAAABBcnJheXNMZXNzb242L0FycmF5c0xlc3NvbjYuY3Nwcm9qXc/BDoIwDIDh+56C+ADMo4fZG3gCjfICE6oBpl1KF+TtHZIYwqnpl//QmgtTh7Ukt6Y/7oq2ZhroIWmZVWmkHSiVJCZGHlmmE1PwECXaOYgPUk0eIfug0at9CSrLT5Sc7QtH4h7eKId0b/TWl/pKzuXEo+UGCtsRG72mJSqDc/buEJp2mKfRf5nP1Js71U/m90B9AVBLAQIUAxQAAAAIAKMJIV6lBE8EXwMAAFUMAAAYAAAAAAAAAAAAAACAAQAAAABBcnJheXNMZXNzb242L1Byb2dyYW0uY3NQSwECFAMUAAAACACjCSFeQNM8+ZQAAADpAAAAIgAAAAAAAAAAAAAAgAGVAwAAQXJyYXlzTGVzc29uNi9BcnJheXNMZXNzb242LmNzcHJvalBLBQYAAAAAAgACAJYAAABpBAAAAAA=" hidden>הורדת הפרויקט</button><button class="cp alt" id="b2" data-for="c2">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c2">using System;
+
+// Live code: one-dimensional array, lesson 6, a new array of the exact size. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Print(int[] arr)
+    {
+        for (int i = 0; i &lt; arr.Length; i++)
+            Console.Write(arr[i] + &quot; &quot;);
+        Console.WriteLine();
+    }
+
+    static int[] Above(int[] arr, int limit)
+    {
+        int count = 0;
+        for (int i = 0; i &lt; arr.Length; i++)
+            if (arr[i] &gt; limit)
+                count++;
+        int[] result = new int[count];
+        int j = 0;
+        for (int i = 0; i &lt; arr.Length; i++)
+            if (arr[i] &gt; limit)
+            {
+                result[j] = arr[i];
+                j++;
+            }
+        return result;
+    }
+
+    static void Demo1()   // two passes: count first, then fill with a second index
+    {
+        int[] arr = { 4, 7, 10, 3, 8 };
+        int count = 0;
+        for (int i = 0; i &lt; arr.Length; i++)
+            if (arr[i] % 2 == 0)
+                count++;
+        int[] evens = new int[count];
+        int j = 0;
+        for (int i = 0; i &lt; arr.Length; i++)
+            if (arr[i] % 2 == 0)
+            {
+                evens[j] = arr[i];
+                j++;
+            }
+        Print(evens);
+    }
+
+    static void Demo2()   // the wrong size: zeros at the end
+    {
+        int[] arr = { 4, 7, 10, 3, 8 };
+        int[] evens = new int[arr.Length];
+        int j = 0;
+        for (int i = 0; i &lt; arr.Length; i++)
+            if (arr[i] % 2 == 0)
+            {
+                evens[j] = arr[i];
+                j++;
+            }
+        Print(evens);
+    }
+
+    static void Demo3()   // a method that returns the new array
+    {
+        int[] grades = { 95, 72, 88, 60, 81 };
+        int[] top = Above(grades, 80);
+        Print(top);
+        Console.WriteLine(&quot;Length: &quot; + top.Length);
+    }
+
+    static void Demo4()   // joining two arrays: the size is the sum
+    {
+        int[] a = { 1, 2 };
+        int[] b = { 7, 8, 9 };
+        int[] both = new int[a.Length + b.Length];
+        for (int i = 0; i &lt; a.Length; i++)
+            both[i] = a[i];
+        for (int i = 0; i &lt; b.Length; i++)
+            both[a.Length + i] = b[i];
+        Print(both);
+    }
+
+    static void Demo5()   // every second cell: the size is a formula
+    {
+        int[] arr = { 5, 6, 7, 8, 9 };
+        int[] half = new int[(arr.Length + 1) / 2];
+        for (int i = 0; i &lt; half.Length; i++)
+            half[i] = arr[2 * i];
+        Print(half);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Two passes   2 Wrong size   3 Method   4 Join   5 Every second   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i4"><h2>מערכים, שיעור 7: החלפה, היפוך וערבוב</h2><p>החלפה עם משתנה עזר ובלעדיו, היפוך עד האמצע, היפוך עד הסוף שמחזיר את המערך למקומו, וערבוב עם Random. בהדגמה 5 הסדר משתנה בכל הרצה. אין קלט.</p>
+<div class="row"><button class="dl" id="d3" data-n="ArraysLesson7" data-z="UEsDBBQAAAAIAKMJIV5smHUp5QIAAH8JAAAYAAAAQXJyYXlzTGVzc29uNy9Qcm9ncmFtLmNzvVbJbtswEL3rK151kmDF8drFrk9tb2lQxAF6CHKgJdpiIokGKdkxAv97h1oSS97SAC0BwRLncfjezHDoTItkgelGpzweW9blJa7EisOXAR9BJvwiEDFPtJAJi8CUYhsPEddaJvjkQa/Z0oPiK640B0sC6DCbzyPexu1mSTMIeCyRZPGMKzjdi6HrQSp0kErwJ5G2LT9iWuOXkgvFYuvZAg2dslT4WEkRkEUkqUPP3b3Z380BBcyMOXkzVghM0BnTz1cDa1/xZJGG9N1quS9gM77JREsi+FuJlDsEvRP3aMGG7Y6tg6ArkXCnNG6tPYJTisErPw85meLnocnWTFKgl8S12Pl1y5JJYXhoGB6MwSw8yuI7xbnruDRLKTRpwVqkISXArJKKqQ1WTAk2i/g+p4I6bfGMoYfPHnoevmA7Psa706DXqXj3G4Z+nbcZRT5NJk9q6VVa0pBjli1GuailKVYjTGYFoXdoOU+4KfGNlPsV5eo8iATLiPm84I4lE0ojW5raN6piEQRnstHN6fc9DDwMd0WcLntconeg9PNKLWrU20VfoEuPcP9a8WAvSQtpMsSiKJ9as00VDI10Lfx/ovZ/KB2+HK2iv5Up5cwP4XOSW542RT1QxvnUQakB9x/3tXr4uCv3pnCiqJ1OkPB1OeG4pyNifB8OyXMtOGaZIUH+29f8KXU63u7anV1eQmnMeSwfd6zbRhANyK33DJ3FOb938s4zQS5akxxU65f7LdqeZvGIGnnLrDmezp9MJE6zMR/w1s2lk62Ha1l0P6CPm/JwAwPcSok5U/Q+xLQoDHrv4AfdbEevE8c2BTWq3Tc6Vebc+KGkM0KRqRbccBbsXj9mrENB2zgl9sMEdsc+lmpNZUkVWoLrga0jzfAZ6bK79qi6TcaYKc4ex0eQvRLZO4vsl8j+WeSgRA7OIoclcngCGfA5y6J0dCi/lFSdUXDMPxT7sItt7etsFnNub0nhtqzNrfUHUEsDBBQAAAAIAKMJIV5A0zz5lAAAAOkAAAAiAAAAQXJyYXlzTGVzc29uNy9BcnJheXNMZXNzb243LmNzcHJval3PwQ6CMAyA4fuegvgAzKOH2Rt4Ao3yAhOqAaZdShfk7R2SGMKp6Zf/0JoLU4e1JLemP+6KtmYa6CFpmVVppB0olSQmRh5ZphNT8BAl2jmID1JNHiH7oNGrfQkqy0+UnO0LR+Ie3iiHdG/01pf6Ss7lxKPlBgrbERu9piUqg3P27hCadpin0X+Zz9SbO9VP5vdAfQFQSwECFAMUAAAACACjCSFebJh1KeUCAAB/CQAAGAAAAAAAAAAAAAAAgAEAAAAAQXJyYXlzTGVzc29uNy9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAowkhXkDTPPmUAAAA6QAAACIAAAAAAAAAAAAAAIABGwMAAEFycmF5c0xlc3NvbjcvQXJyYXlzTGVzc29uNy5jc3Byb2pQSwUGAAAAAAIAAgCWAAAA7wMAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b3" data-for="c3">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c3">using System;
+
+// Live code: one-dimensional array, lesson 7, swap, reverse and shuffle. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Print(int[] arr)
+    {
+        for (int i = 0; i &lt; arr.Length; i++)
+            Console.Write(arr[i] + &quot; &quot;);
+        Console.WriteLine();
+    }
+
+    static void Swap(int[] arr, int i, int j)
+    {
+        int temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+    }
+
+    static void Demo1()   // swap with a temporary variable
+    {
+        int[] arr = { 5, 8, 2, 9 };
+        int temp = arr[0];
+        arr[0] = arr[3];
+        arr[3] = temp;
+        Print(arr);
+    }
+
+    static void Demo2()   // the bug: swapping without temp
+    {
+        int[] arr = { 5, 8, 2, 9 };
+        arr[0] = arr[3];
+        arr[3] = arr[0];
+        Print(arr);
+    }
+
+    static void Demo3()   // reverse in place: swap pairs up to the middle
+    {
+        int[] arr = { 1, 2, 3, 4, 5 };
+        for (int i = 0; i &lt; arr.Length / 2; i++)
+            Swap(arr, i, arr.Length - 1 - i);
+        Print(arr);
+    }
+
+    static void Demo4()   // the bug: going all the way reverses twice
+    {
+        int[] arr = { 1, 2, 3, 4, 5 };
+        for (int i = 0; i &lt; arr.Length; i++)
+            Swap(arr, i, arr.Length - 1 - i);
+        Print(arr);
+    }
+
+    static void Demo5()   // shuffle: swap each cell with a random cell
+    {
+        int[] deck = { 1, 2, 3, 4, 5, 6 };
+        Random rnd = new Random();
+        for (int i = 0; i &lt; deck.Length; i++)
+        {
+            int k = rnd.Next(0, deck.Length);
+            Swap(deck, i, k);
+        }
+        Print(deck);
+        int sum = 0;
+        for (int i = 0; i &lt; deck.Length; i++)
+            sum += deck[i];
+        Console.WriteLine(&quot;Sum: &quot; + sum);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Swap   2 No temp   3 Reverse   4 Too far   5 Shuffle   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i5"><h2>מערכים, שיעור 8: שכנים ורצפים</h2><p>ספירת עליות מול התא הקודם, לולאה שמתחילה מאפס וקורסת, בדיקה אם המערך ממוין, רצף נוכחי ורצף ארוך ביותר. אין קלט.</p>
+<div class="row"><button class="dl" id="d4" data-n="ArraysLesson8" data-z="UEsDBBQAAAAIAKMJIV6vBghPLAMAAJkKAAAYAAAAQXJyYXlzTGVzc29uOC9Qcm9ncmFtLmNz1VbJbtswEL37K151KGTYTiwvXeymPXQBCqQL0gI9FDnQ0lgmKpMpSTVxjfx7h1rcOLaVtOilggBR4uPM8L0ZjnIrVYpPK+toOW21jo9xKn8QYp3QBFpRL5FLUlZqJTIIY8Sqi4ys1QpPulAk08VMGwuhEphc2SN8Xl0QBBJaaqh8OSODMOqN211ogz6cBl1Jd9SKM2EtPhqdGrFsrVvgyzrhZIwfWiZ4xQaisM1fOahYLy+EIZCIF4gpy3Ap3QJuQT5IzGiueVa6wkppy19Sua/nPmycYI1hF+PiHnTxBNfTmzDkF5ZB/d8f2SJCPyP5ezTlxzNv6eiUVOoW/N7ptDfgwsocIQO+ynM8RzFAD9H5Nshf7KrT+e3opVZWZ3T0xUhHp1JRGJxJS3aCAB0PbpfY69ZejgY1R56MWZ5OPMI4L6twTLghkdginl50/g/5cWZV+TWr41g4FkarbIVvRAz1wXDi5D4pFMeyWbbeomOL5P49SP4joveQ/SeEl6TXo3KL4VuV0NWH3H2YnwmV0uurmC4cl0f7wA73OHtphF1MmFW2hF4U7Lg7oPSwVlqW/BblCKuNo+QFl9w8EylPsOqxUKUYLjcKc5FZalQ+6mJU3I+7eHRT+ZnWWeWBgc7kdN8CwcOH1cLmUnnWqODGdbGHxpr5VEBLDctlzXUz2pwtuTHE2+BMnSA1+tL6k6ooIq6bVEjVyN3jgrVBfT+9XThstuDn7w6W9SHeTk4aiWOvt9Oe6iy4hduObofd0EM6TOtunu5Xopn2cU17prl8bMmPnoO+59xhNg3lX1De5b7ADv4z8r0bP/G8iH7XeLUnhtxPjuC0JLqsjMLmQYHecbKH7Vvc7zEZoTgweXKAN0Yv8ZOM5rchyirk4QhnvAlgjMo/j/t4za3/Zh5tZ1rgE2SylWjWGd/J4oWWMfG26wVn3NVuZpu/LhcyI4QV9sEJgn5wSEzL/w/+OC/B2yyvdziPhSUEUTCp/0qmmHFf/TY9gBxUyMGdyGGFHN6JHFXI0Z3IcYUcNyATmos846TYo+57DZszOf4XLthv4nrr7U4Vi9juI2Hd/65bvwBQSwMEFAAAAAgAowkhXkDTPPmUAAAA6QAAACIAAABBcnJheXNMZXNzb244L0FycmF5c0xlc3NvbjguY3Nwcm9qXc/BDoIwDIDh+56C+ADMo4fZG3gCjfICE6oBpl1KF+TtHZIYwqnpl//QmgtTh7Ukt6Y/7oq2ZhroIWmZVWmkHSiVJCZGHlmmE1PwECXaOYgPUk0eIfug0at9CSrLT5Sc7QtH4h7eKId0b/TWl/pKzuXEo+UGCtsRG72mJSqDc/buEJp2mKfRf5nP1Js71U/m90B9AVBLAQIUAxQAAAAIAKMJIV6vBghPLAMAAJkKAAAYAAAAAAAAAAAAAACAAQAAAABBcnJheXNMZXNzb244L1Byb2dyYW0uY3NQSwECFAMUAAAACACjCSFeQNM8+ZQAAADpAAAAIgAAAAAAAAAAAAAAgAFiAwAAQXJyYXlzTGVzc29uOC9BcnJheXNMZXNzb244LmNzcHJvalBLBQYAAAAAAgACAJYAAAA2BAAAAAA=" hidden>הורדת הפרויקט</button><button class="cp alt" id="b4" data-for="c4">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c4">using System;
+
+// Live code: one-dimensional array, lesson 8, neighbors and runs. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // compare each cell with the one before it
+    {
+        int[] arr = { 3, 5, 5, 2, 8 };
+        int ups = 0;
+        for (int i = 1; i &lt; arr.Length; i++)
+            if (arr[i] &gt; arr[i - 1])
+                ups++;
+        Console.WriteLine(&quot;Rises: &quot; + ups);
+    }
+
+    static void Demo2()   // the bug: starting at 0 reads arr[-1]
+    {
+        int[] arr = { 3, 5, 5, 2, 8 };
+        int ups = 0;
+        try   // try/catch only keeps the menu running
+        {
+            for (int i = 0; i &lt; arr.Length; i++)
+                if (arr[i] &gt; arr[i - 1])
+                    ups++;
+            Console.WriteLine(&quot;Rises: &quot; + ups);
+        }
+        catch (IndexOutOfRangeException)
+        {
+            Console.WriteLine(&quot;Crash: index -1&quot;);
+        }
+    }
+
+    static void Demo3()   // is the array sorted? a flag that can only turn false
+    {
+        int[] arr = { 1, 4, 4, 7, 6 };
+        bool sorted = true;
+        for (int i = 1; i &lt; arr.Length &amp;&amp; sorted; i++)
+            if (arr[i] &lt; arr[i - 1])
+                sorted = false;
+        Console.WriteLine(&quot;Sorted: &quot; + sorted);
+    }
+
+    static void Demo4()   // current run: grows or starts again
+    {
+        int[] arr = { 7, 7, 2, 2, 2, 9 };
+        int run = 1;
+        for (int i = 1; i &lt; arr.Length; i++)
+        {
+            if (arr[i] == arr[i - 1])
+                run++;
+            else
+                run = 1;
+            Console.Write(run + &quot; &quot;);
+        }
+        Console.WriteLine();
+    }
+
+    static void Demo5()   // longest run of equal neighbors
+    {
+        int[] arr = { 7, 7, 2, 2, 2, 9 };
+        int run = 1, best = 1;
+        for (int i = 1; i &lt; arr.Length; i++)
+        {
+            if (arr[i] == arr[i - 1])
+                run++;
+            else
+                run = 1;
+            if (run &gt; best)
+                best = run;
+        }
+        Console.WriteLine(&quot;Longest: &quot; + best);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Rises   2 From zero   3 Sorted   4 Run   5 Longest   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

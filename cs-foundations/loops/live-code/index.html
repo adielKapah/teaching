@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי ללולאות, לפי שיעורים</title>
+<meta name="claude:search" content="Runnable C# live-coding projects for the for and while loop units: nine lessons, five short demos each, with a project download and a copy button, plus Hebrew steps for Visual Studio. קוד חי, לולאות, יחידות 4 ו־5.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#5b2a91,#3a1c60);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי ללולאות, לפי שיעורים</h1><p>חמישה שיעורי for וארבעה שיעורי while, חמש הדגמות בכל שיעור. זה הקוד שמקלידים מול הכיתה, מוכן להרצה.</p><nav><a href="#run">איך מריצים</a><a href="#f1">for 1</a><a href="#f2">for 2</a><a href="#f3">for 3</a><a href="#f4">for 4</a><a href="#f5">for 5</a><a href="#w1">while 1</a><a href="#w2">while 2</a><a href="#w3">while 3</a><a href="#w4">while 4</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">כל קלט מקלידים בשורה נפרדת, ואחריו <bdi>Enter</bdi>. שתי הדגמות לא נגמרות בכוונה: הדגמה 3 בשיעור while 1 והדגמה 4 בשיעור while 3. עוצרים אותן ב־<bdi>Ctrl+C</bdi>, ואז לוחצים שוב <bdi>Ctrl+F5</bdi>.</p></section>
+<section id="f1"><h2>for, שיעור 1: מבנה הלולאה</h2><p>לולאה רגילה, קטן ממש, קפיצות, ספירה לאחור ובאג. אין קלט.</p>
+<div class="row"><button class="dl" id="d0" data-n="ForLesson1" data-z="UEsDBBQAAAAIAIRSnV2GKrGW7QEAAIYGAAAVAAAARm9yTGVzc29uMS9Qcm9ncmFtLmNzxZRNc9MwEIbv/hVvdbInTRo78SVuOBSYMkxgGD6Gs2IrscCWPJbc0GHy31kldmnATcIB2Ivi+JH8aHelxki1xod7Y0WZeN7VFRbyTiDVmZhhpWsUWleXKIQxWiEc4eN9JcCRiVJDNeVS1PDDYRxcguAxrIb4Ju3ISwtuDN7Vel3z0vvugcJYbmWKOy0zvKAFQj+gf+mbNhdYckPv3Od27H6GC2fhS2UhMUeY0HA9R0zjYBA8QD9xF8+1MroQo8+1tMKXGICBBckDs/V6yYVUwm+xrderHHXK15CKksYz6BUJnXb+b8qTTvlLU1bG6UbnZDgcux+DOaJ/rzztlFPdKOs6NNMbdczaJRfP9vbD4d8wZrf6gh3Xjjvtm0+3oONSNXWlDR2kBHxl6aS4PncdjpwaR9R/0OjJOTvae76Sv2+pR/gNl8oPflHoWS7EwhkDERZ0C9AeuKKnCV7v2gmY0iyq0q5E9BjjplnTOMZLuggeqxxmn7mMzQ7Sb2ztap3mWqaCctBNeE/Zetw1Lja5LAT8lr2Yg43ZU2U3G2nTvIODg3eHpIuUGwEWsll3RyVY1oJ/TZ4go5aMTpKTlpycJKctOT1Jxi0ZHyEzseJNYWd95X2rYRpKjrvQWf8S2yNnqKeKO7dzSti15tb7AVBLAwQUAAAACACEUp1dSt38eZgAAADzAAAAHAAAAEZvckxlc3NvbjEvRm9yTGVzc29uMS5jc3Byb2pdz0EOgjAQBdA9CXcgHIC6dFG7A1egUS5QYTRAdZphGuT2toQYwmryX/7ij7wS9tBwcm+HU1p2DeGIT86qvM48pSqO4ihJpK9ZIJ7PhM6qQB4vjq3jerag8i9Isclro9b0Ai5Iv2FCGtQH+JgdpNj7Wr+hMQXSpKlVpe6RpNjS2qqcMfphQLXdGK4Uf1m2iv3YOFos/OnTD1BLAQIUAxQAAAAIAIRSnV2GKrGW7QEAAIYGAAAVAAAAAAAAAAAAAACAAQAAAABGb3JMZXNzb24xL1Byb2dyYW0uY3NQSwECFAMUAAAACACEUp1dSt38eZgAAADzAAAAHAAAAAAAAAAAAAAAgAEgAgAARm9yTGVzc29uMS9Gb3JMZXNzb24xLmNzcHJvalBLBQYAAAAAAgACAI0AAADyAgAAAAA=" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Live code: for loop, lesson 1. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // the basic loop
+    {
+        for (int i = 1; i &lt;= 5; i++)
+        {
+            Console.Write(i + &quot; &quot;);
+        }
+        Console.WriteLine();
+    }
+
+    static void Demo2()   // &lt; instead of &lt;=
+    {
+        for (int i = 1; i &lt; 5; i++)
+        {
+            Console.Write(i + &quot; &quot;);
+        }
+        Console.WriteLine();
+    }
+
+    static void Demo3()   // jumps of 2
+    {
+        for (int i = 1; i &lt;= 10; i += 2)
+        {
+            Console.Write(i + &quot; &quot;);
+        }
+        Console.WriteLine();
+    }
+
+    static void Demo4()   // counting down
+    {
+        for (int i = 5; i &gt;= 1; i--)
+        {
+            Console.Write(i + &quot; &quot;);
+        }
+        Console.WriteLine(&quot;Go!&quot;);
+    }
+
+    static void Demo5()   // BUG on purpose: ; after the loop header
+    {
+        for (int i = 1; i &lt;= 5; i++);
+        {
+            Console.WriteLine(&quot;Hi&quot;);
+        }
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Loop   2 Less than   3 Jumps   4 Count down   5 Bug   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+<section id="f2"><h2>for, שיעור 2: קלט ומונה</h2><p>קלט, מונה, ערך גבול, באג באיפוס, ומספר סיבובים לפי המשתמש. בכל הדגמה מקלידים 4 מחירים, למשל 120, 80, 100, 250.</p>
+<div class="row"><button class="dl" id="d1" data-n="ForLesson2" data-z="UEsDBBQAAAAIAIRSnV1nR0xfWAIAAHoKAAAVAAAARm9yTGVzc29uMi9Qcm9ncmFtLmNz3ZZLb9NAFIX3/hUHr2ylpHluElJEABWkgiIeYu3at82oyUw0M06JUP47d8Y2qfNoygIFmIVt2efeuf7OvHIj5C0+r4yl+TAIzs9xJZaEVGU0wI3SmCm1OMOMjFESnSa+rBaEBBnNFWQ+vyaNqP28H5+BxS1YBfoubDNIZ4kxmGh1q5N58CMAN2MTK1IslcjwhhO0o5jfcp9CLnLLVyMygp2S79WHFIGuuWIiIVmGEdpDvr0Yocf3RiP+JdrIXXutpFEzan7TwlIUTrRICSEaHNtAOEAYD2t6l33hRSP33Jwk2lBUZflESXYlJEXxVlitG68IL5X1HflsD+TroLjuxdGpcKQql5b0AFN1j3kiV0Ueg0Qz+2vFBrVbrS0+rngfyMW3hv8ANnGDqAi7cL8T1z7WK3LN/1ujUc+xDnafdu3woWXvB9h3K/YXIwz8ECxK48KKng0PbfUfIR+dnnmvYj7+egleXRa5XihDBf5yDkATh2nGLyRoSXoFzV+yP+bEniynMej0/vQrf5wfuWEzMkp5hTabdcl7YbbM2GL1rhKnubFqTtq8rOFyqOTTMf2O1fIvm3Sn9fRDImQUP2ZWsXm18d7vx0CHPxfTEOhirHTmH3sY57d87+OVudsMBvD+/5Y3/4fcthi7YVUHa6x2J5B0qgqwuzg32vupmBGiUvtshLAVHjLX3AubTivxUeiJYevbbHp5LhniWlNyNzyg7JTKzlFlt1R2jyp7pbJ3VNkvlf1HlBndJPnMDvYZ/FHB5AzHHeLC/SnWj82UXRd9bU+xsDoArYOfUEsDBBQAAAAIAIRSnV1K3fx5mAAAAPMAAAAcAAAARm9yTGVzc29uMi9Gb3JMZXNzb24yLmNzcHJval3PQQ6CMBAF0D0JdyAcgLp0UbsDV6BRLlBhNEB1mmEa5Pa2hBjCavJf/uKPvBL20HByb4dTWnYN4YhPzqq8zjylKo7iKEmkr1kgns+EzqpAHi+OreN6tqDyL0ixyWuj1vQCLki/YUIa1Af4mB2k2Ptav6ExBdKkqVWl7pGk2NLaqpwx+mFAtd0YrhR/WbaK/dg4Wiz86dMPUEsBAhQDFAAAAAgAhFKdXWdHTF9YAgAAegoAABUAAAAAAAAAAAAAAIABAAAAAEZvckxlc3NvbjIvUHJvZ3JhbS5jc1BLAQIUAxQAAAAIAIRSnV1K3fx5mAAAAPMAAAAcAAAAAAAAAAAAAACAAYsCAABGb3JMZXNzb24yL0Zvckxlc3NvbjIuY3Nwcm9qUEsFBgAAAAACAAIAjQAAAF0DAAAAAA==" hidden>הורדת הפרויקט</button><button class="cp alt" id="b1" data-for="c1">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c1">using System;
+
+// Live code: for loop, lesson 2. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // input inside the loop
+    {
+        for (int i = 1; i &lt;= 4; i++)
+        {
+            Console.Write(&quot;Price &quot; + i + &quot;: &quot;);
+            int price = int.Parse(Console.ReadLine());
+            Console.WriteLine(&quot;Got &quot; + price);
+        }
+    }
+
+    static void Demo2()   // counter: how many prices are above 100
+    {
+        int count = 0;
+        for (int i = 1; i &lt;= 4; i++)
+        {
+            Console.Write(&quot;Price &quot; + i + &quot;: &quot;);
+            int price = int.Parse(Console.ReadLine());
+            if (price &gt; 100)
+            {
+                count++;
+            }
+        }
+        Console.WriteLine(count);
+    }
+
+    static void Demo3()   // &gt;= : the price 100 counts too
+    {
+        int count = 0;
+        for (int i = 1; i &lt;= 4; i++)
+        {
+            Console.Write(&quot;Price &quot; + i + &quot;: &quot;);
+            int price = int.Parse(Console.ReadLine());
+            if (price &gt;= 100)
+            {
+                count++;
+            }
+        }
+        Console.WriteLine(count);
+    }
+
+    static void Demo4()   // BUG on purpose: the counter restarts in every round
+    {
+        int count = 0;
+        for (int i = 1; i &lt;= 4; i++)
+        {
+            count = 0;
+            Console.Write(&quot;Price &quot; + i + &quot;: &quot;);
+            int price = int.Parse(Console.ReadLine());
+            if (price &gt; 100)
+            {
+                count++;
+            }
+        }
+        Console.WriteLine(count);
+    }
+
+    static void Demo5()   // the user decides how many rounds
+    {
+        Console.Write(&quot;How many customers? &quot;);
+        int n = int.Parse(Console.ReadLine());
+        int count = 0;
+        for (int i = 1; i &lt;= n; i++)
+        {
+            Console.Write(&quot;Price &quot; + i + &quot;: &quot;);
+            int price = int.Parse(Console.ReadLine());
+            if (price &gt; 100)
+            {
+                count++;
+            }
+        }
+        Console.WriteLine(count);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Input   2 Counter   3 Border   4 Bug   5 Ask how many   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+<section id="f3"><h2>for, שיעור 3: צובר</h2><p>סכום, ממוצע עם באג ותיקון, סכום עד n, ומכפלה עם באג ותיקון. בהדגמות 1 ו־2 מקלידים 80, 90, 75, 60.</p>
+<div class="row"><button class="dl" id="d2" data-n="ForLesson3" data-z="UEsDBBQAAAAIAIRSnV07Sa0rYwIAAJIIAAAVAAAARm9yTGVzc29uMy9Qcm9ncmFtLmNz5ZVNc9owEIbv/hVbn+xCAYO5QDk0/cgl7WSadnoWlmw0tSVGkkkyHf57do0dYmo+ZtpDZ+qLsfTssvvualVaqTK4e7ROFHPPGw7hRm4EJJqLGaTaQK71ug+5sFYrmAzg2+NaAAMuCg2qLJbCQBC9mYZ9QHgEToN4kG7gJTmzFm6NzgwrvF8e4GMdczKBjZYcPqCDKAhxFf/TlgXoFNxKgFTr0lX0zoYeqVyFLGA0f16k4ALakbgezfH1dgExvnu98Bna+6DnvVZW52Lww0gnAv/aMC7Ahx7a9sCfgR/OWzx5zypoQb8Ht8xYETRevgrGb6QSQXhgRqH2FjvL/c7W6wyj8oAWtY+t16nUuFGKbYRhGdaGYuNyI63Uqk/KqUq+VD78b+L5V2U2wx2KhayHEL/w2cF/kg+Czyo+4Lpc5iJs2x0pwqQpgtK7Np1VktMJAca5RSWksyJPDypwoJxqa0U6qcs1uryc6mQ5a53lX2rQuNHm6vs14KRYl2atLfYpg7XRvEwcasUc2RlnITW6gFFHpxZl/sedSj5eX5wa0qdTmzapUbGbZF7mER3NI/pX8vjMpArCU325OxoR3GFfAIzh3W7QQLAsM2CK02QhHSYVEdGgV/gZ04ivFCGQgOl+JaWDRmsj+IiXgn/sWAY+6dw+FtYZupmSlZYJjZDfD8WevV/JHCOt2VcL8Ef+0b6/ly5ZNXDY2muT9CTM4pCLcLzV99Uclkawn/Mj5Lgmx2fJSU1OzpJxTcZnyWlNTk+QXKSszHF0dVT/i8axgOLQ5e53u9i2vs5WsYrtkhJu687dek9QSwMEFAAAAAgAhFKdXUrd/HmYAAAA8wAAABwAAABGb3JMZXNzb24zL0Zvckxlc3NvbjMuY3Nwcm9qXc9BDoIwEAXQPQl3IByAunRRuwNXoFEuUGE0QHWaYRrk9raEGMJq8l/+4o+8EvbQcHJvh1Nadg3hiE/OqrzOPKUqjuIoSaSvWSCez4TOqkAeL46t43q2oPIvSLHJa6PW9AIuSL9hQhrUB/iYHaTY+1q/oTEF0qSpVaXukaTY0tqqnDH6YUC13RiuFH9Ztor92DhaLPzp0w9QSwECFAMUAAAACACEUp1dO0mtK2MCAACSCAAAFQAAAAAAAAAAAAAAgAEAAAAARm9yTGVzc29uMy9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAhFKdXUrd/HmYAAAA8wAAABwAAAAAAAAAAAAAAIABlgIAAEZvckxlc3NvbjMvRm9yTGVzc29uMy5jc3Byb2pQSwUGAAAAAAIAAgCNAAAAaAMAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b2" data-for="c2">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c2">using System;
+
+// Live code: for loop, lesson 3. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // sum of the input
+    {
+        int sum = 0;
+        for (int i = 1; i &lt;= 4; i++)
+        {
+            Console.Write(&quot;Grade &quot; + i + &quot;: &quot;);
+            int grade = int.Parse(Console.ReadLine());
+            sum += grade;
+        }
+        Console.WriteLine(sum);
+    }
+
+    static void Demo2()   // average: int division, then the fix
+    {
+        int sum = 0;
+        for (int i = 1; i &lt;= 4; i++)
+        {
+            Console.Write(&quot;Grade &quot; + i + &quot;: &quot;);
+            int grade = int.Parse(Console.ReadLine());
+            sum += grade;
+        }
+        Console.WriteLine(&quot;Bug:   &quot; + sum / 4);
+        Console.WriteLine(&quot;Fixed: &quot; + (double)sum / 4);
+    }
+
+    static void Demo3()   // no input: the loop adds i itself
+    {
+        Console.Write(&quot;n: &quot;);
+        int n = int.Parse(Console.ReadLine());
+        int sum = 0;
+        for (int i = 1; i &lt;= n; i++)
+        {
+            sum += i;
+        }
+        Console.WriteLine(sum);
+    }
+
+    static void Demo4()   // BUG on purpose: a product that starts from 0
+    {
+        int mul = 0;
+        for (int i = 1; i &lt;= 4; i++)
+        {
+            mul *= i;
+        }
+        Console.WriteLine(mul);
+    }
+
+    static void Demo5()   // the product starts from 1
+    {
+        int mul = 1;
+        for (int i = 1; i &lt;= 4; i++)
+        {
+            mul *= i;
+        }
+        Console.WriteLine(mul);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Sum   2 Average (bug and fix)   3 Sum 1 to n   4 Product (bug)   5 Product (fixed)   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+<section id="f4"><h2>for, שיעור 4: מקסימום ומינימום</h2><p>מקסימום עם באג, תיקון, מינימום, מי האלוף, ומה קורה בשוויון. בהדגמות 1 עד 3 מקלידים ‎-5, ‎-2, ‎-9, ‎-4. בהדגמות 4 ו־5 מקלידים 70, 95, 80, 95.</p>
+<div class="row"><button class="dl" id="d3" data-n="ForLesson4" data-z="UEsDBBQAAAAIAIRSnV1dG8K5ZgIAAIcKAAAVAAAARm9yTGVzc29uNC9Qcm9ncmFtLmNz5VZLc9owEL77V2x9sieU8DAXE3LoY3pJOpk0nZyFveCdGouR5ADT4b93JWwSBwJJuTRTHSxL+vah71vZKjUVU/ix0gZnQ887P4crekBIZIoxTKSCXMp5C3LUWhYQteFuNUcQkOJMQlHOxqgg6H4chC1gcAeMBFySaXtJLrSGGyWnSsy83x5w00YYSuBBUgpf2EE3CHmWY376+Q3Y/bxUc6k58EwsLVgZDRMlZ9Bx5hsntlFhHGYEneF20mYb2BXi+e6Qu4sRRNyfnYVb0KOP2g9vgvH81r4RSmPwWRZa5ti+RZFeUYFBGA6bRhMIrNGlTSFsLDW927bJkuFNH2tv960OfK/IoIvsX4tlDD6cuUgbD2tvL5W9msrn1JkMYUJKm0qtF5l8JQMNlnv/Gcv9LctUxFyx+crxm5LCxBBXcJKJYop6H8lU/LskX9j0jpLsdvDXJFvGHMkc6SDJUU3yIpMwlcZRnNE0Qy5i/pqkeGoNW4N5LhJ0H4pTWXcpvZ33jdkbytsZDHcW643QybXPT7/FcpQp8rbspPN9WK1BrdblCGLmgP8NhrDlRONfgOFTgrCgYu+ZeK+ijd6zateCiiB8JseeIF1GLiEYl1OrcG8zmtASUzvuA59o7iO4zyjJtgkADOCOkPsOfOWbgP+ExUaQwLflw9t4AtBG2etIkkly7Oxq8ohdZJQjBBX2wwj8jv+S4npBhnOswMeES4RG8Lt+XF9ShjBWKH7tqrhB9ipk7yiyXyH7R5FRhYyOIgcVcnAAmeJElLmJ98n8XYIumRx7o/P3u1g3RkdVdLm9RsJ1VaJr7w9QSwMEFAAAAAgAhFKdXUrd/HmYAAAA8wAAABwAAABGb3JMZXNzb240L0Zvckxlc3NvbjQuY3Nwcm9qXc9BDoIwEAXQPQl3IByAunRRuwNXoFEuUGE0QHWaYRrk9raEGMJq8l/+4o+8EvbQcHJvh1Nadg3hiE/OqrzOPKUqjuIoSaSvWSCez4TOqkAeL46t43q2oPIvSLHJa6PW9AIuSL9hQhrUB/iYHaTY+1q/oTEF0qSpVaXukaTY0tqqnDH6YUC13RiuFH9Ztor92DhaLPzp0w9QSwECFAMUAAAACACEUp1dXRvCuWYCAACHCgAAFQAAAAAAAAAAAAAAgAEAAAAARm9yTGVzc29uNC9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAhFKdXUrd/HmYAAAA8wAAABwAAAAAAAAAAAAAAIABmQIAAEZvckxlc3NvbjQvRm9yTGVzc29uNC5jc3Byb2pQSwUGAAAAAAIAAgCNAAAAawMAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b3" data-for="c3">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c3">using System;
+
+// Live code: for loop, lesson 4. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // BUG on purpose: max starts from 0
+    {
+        int max = 0;
+        for (int i = 1; i &lt;= 4; i++)
+        {
+            int num = int.Parse(Console.ReadLine());
+            if (num &gt; max)
+            {
+                max = num;
+            }
+        }
+        Console.WriteLine(&quot;Max: &quot; + max);
+    }
+
+    static void Demo2()   // max starts from the first number
+    {
+        int max = int.Parse(Console.ReadLine());
+        for (int i = 2; i &lt;= 4; i++)
+        {
+            int num = int.Parse(Console.ReadLine());
+            if (num &gt; max)
+            {
+                max = num;
+            }
+        }
+        Console.WriteLine(&quot;Max: &quot; + max);
+    }
+
+    static void Demo3()   // min: only the direction changes
+    {
+        int min = int.Parse(Console.ReadLine());
+        for (int i = 2; i &lt;= 4; i++)
+        {
+            int num = int.Parse(Console.ReadLine());
+            if (num &lt; min)
+            {
+                min = num;
+            }
+        }
+        Console.WriteLine(&quot;Min: &quot; + min);
+    }
+
+    static void Demo4()   // who got the highest grade
+    {
+        int max = int.Parse(Console.ReadLine());
+        int place = 1;
+        for (int i = 2; i &lt;= 4; i++)
+        {
+            int grade = int.Parse(Console.ReadLine());
+            if (grade &gt; max)
+            {
+                max = grade;
+                place = i;
+            }
+        }
+        Console.WriteLine(&quot;Max: &quot; + max + &quot;, student &quot; + place);
+    }
+
+    static void Demo5()   // &gt;= : in a tie, the last one wins
+    {
+        int max = int.Parse(Console.ReadLine());
+        int place = 1;
+        for (int i = 2; i &lt;= 4; i++)
+        {
+            int grade = int.Parse(Console.ReadLine());
+            if (grade &gt;= max)
+            {
+                max = grade;
+                place = i;
+            }
+        }
+        Console.WriteLine(&quot;Max: &quot; + max + &quot;, student &quot; + place);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Max (bug)   2 Max (fixed)   3 Min   4 Which student   5 Tie   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+<section id="f5"><h2>for, שיעור 5: שילוב תבניות</h2><p>ממוצע, גם מקסימום, גם נכשלים, באג במספר הראשון, וקוד תעלומה. מקלידים 80, 45, 92, 60. בהדגמה 4 מתחילים מ־45. בהדגמה 5 מקלידים 5, 8, 3, 9, 5.</p>
+<div class="row"><button class="dl" id="d4" data-n="ForLesson5" data-z="UEsDBBQAAAAIAIRSnV0m+SHZnAIAACwLAAAVAAAARm9yTGVzc29uNS9Qcm9ncmFtLmNz1VbJbtswEL3rK6Y6SXDqXRc5bpF0u8RF0AU909LYIiKJBkl5QeB/79CS7CqWN9RIUV1Icd4Mh+8Nl0zxdArfV0pjMrCsVgse+BwhECH6MBESYiFmNxCjUiIFrwk/VjMEBiEmAtIsGaMEp/PWc2+AwG3QAnDJddMKYqYUPEoxlSyxni2gT2mmeQBzwUP4SAE6jkujNOeES6VhxrRGmfqgsgRYGgKbo2RT3PjmEczHU71BDKE92A6aVB1j4TTeGVBzO4Q+tY2GuwXtYpRxKLkQyYP6zUcmFTofRKpEjM1vyMIHnqLjuoOKm5m6Mcw9d5b1tlcG+CW5xk0E+y5fhw82NMAJRTaO0TVxWtAvoq+tWoa6JUMKA0GMFBRRvqAjBMUS3CjkQ8KWNTxduL4dtS+WZww0w76hwnv3LN6vxvkmsQk4ecB3JkG3YjRfbdZ/q9YBzxFb5l4mk6O69kpddcRluKv8SCzIOV3BhPEYw3+hqDGY2av7a8fzLXhelWaDbjT+95o4tcq6lb5eHR1AfqaEcqhJ7XjN9cuau//5Begwn2VyJhTlZ06S/ATO184VpEjJQxBh8HStKtyvqdepk6tqegnfXsl3Ym5XufJhETENoUAFXNMVm6X6fQ237DJegzNI9U5ehOPLSR3T9mL7fAbnkhkcpm/EeOq4L7ipkaMDxSYjc3fbN08Hs8UBenBHfSOVor8+3GdTaj0Y5YpQvw2f6LliH9pljm2UJMX/ACgtzZspiAQPTC3uk7XDLiI6xsEpsG+GYLftQzKoBddBVIKrxD7v08wUgt2x/fIlNYCxRPY0OIDsFsjuSWSvQPZOIvsFsn8S6RVI7wgyxAnLYu3XCf1V0HlP5Jhnp10fYl35O6niJrdzJFwXRbq2fgNQSwMEFAAAAAgAhFKdXUrd/HmYAAAA8wAAABwAAABGb3JMZXNzb241L0Zvckxlc3NvbjUuY3Nwcm9qXc9BDoIwEAXQPQl3IByAunRRuwNXoFEuUGE0QHWaYRrk9raEGMJq8l/+4o+8EvbQcHJvh1Nadg3hiE/OqrzOPKUqjuIoSaSvWSCez4TOqkAeL46t43q2oPIvSLHJa6PW9AIuSL9hQhrUB/iYHaTY+1q/oTEF0qSpVaXukaTY0tqqnDH6YUC13RiuFH9Ztor92DhaLPzp0w9QSwECFAMUAAAACACEUp1dJvkh2ZwCAAAsCwAAFQAAAAAAAAAAAAAAgAEAAAAARm9yTGVzc29uNS9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAhFKdXUrd/HmYAAAA8wAAABwAAAAAAAAAAAAAAIABzwIAAEZvckxlc3NvbjUvRm9yTGVzc29uNS5jc3Byb2pQSwUGAAAAAAIAAgCNAAAAoQMAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b4" data-for="c4">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c4">using System;
+
+// Live code: for loop, lesson 5. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // first pattern: sum and average
+    {
+        int sum = 0;
+        for (int i = 1; i &lt;= 4; i++)
+        {
+            int grade = int.Parse(Console.ReadLine());
+            sum += grade;
+        }
+        Console.WriteLine(&quot;Average: &quot; + (double)sum / 4);
+    }
+
+    static void Demo2()   // second pattern in the same loop: max
+    {
+        int grade = int.Parse(Console.ReadLine());
+        int sum = grade;
+        int max = grade;
+        for (int i = 2; i &lt;= 4; i++)
+        {
+            grade = int.Parse(Console.ReadLine());
+            sum += grade;
+            if (grade &gt; max)
+                max = grade;
+        }
+        Console.WriteLine(&quot;Average: &quot; + (double)sum / 4);
+        Console.WriteLine(&quot;Max: &quot; + max);
+    }
+
+    static void Demo3()   // third pattern: how many failed
+    {
+        int grade = int.Parse(Console.ReadLine());
+        int sum = grade;
+        int max = grade;
+        int fail = 0;
+        if (grade &lt; 55)
+            fail++;
+        for (int i = 2; i &lt;= 4; i++)
+        {
+            grade = int.Parse(Console.ReadLine());
+            sum += grade;
+            if (grade &gt; max)
+                max = grade;
+            if (grade &lt; 55)
+                fail++;
+        }
+        Console.WriteLine(&quot;Average: &quot; + (double)sum / 4);
+        Console.WriteLine(&quot;Max: &quot; + max);
+        Console.WriteLine(&quot;Fail: &quot; + fail);
+    }
+
+    static void Demo4()   // BUG on purpose: the first grade is never checked
+    {
+        int grade = int.Parse(Console.ReadLine());
+        int fail = 0;
+        for (int i = 2; i &lt;= 4; i++)
+        {
+            grade = int.Parse(Console.ReadLine());
+            if (grade &lt; 55)
+                fail++;
+        }
+        Console.WriteLine(&quot;Fail: &quot; + fail);
+    }
+
+    static void Demo5()   // mystery: what does it count?
+    {
+        int a = int.Parse(Console.ReadLine());
+        int c = 0;
+        for (int i = 2; i &lt;= 5; i++)
+        {
+            int b = int.Parse(Console.ReadLine());
+            if (b &gt; a)
+                c++;
+        }
+        Console.WriteLine(c);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Average   2 Average and max   3 And fails   4 Bug   5 Mystery   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+<section id="w1"><h2>while, שיעור 1: כל עוד</h2><p>לולאת for, אותה לולאה עם while, לולאה אינסופית, הכפלה וחיסכון. הדגמה 3 לא נגמרת בכוונה. עוצרים ב־Ctrl+C ומריצים שוב.</p>
+<div class="row"><button class="dl" id="d5" data-n="WhileLesson1" data-z="UEsDBBQAAAAIAIRSnV2IVeMWagIAAN4HAAAXAAAAV2hpbGVMZXNzb24xL1Byb2dyYW0uY3O9VU1vm0AQvfMrXjnhkjrgj4s/LnWiXNIqSlrlvIaNvTKwFrvEtSr/986y4IQYf6iqupINXt7Mzrz3GBdKZAs8bZXm6dhxrq9xL145IhnzETZLkXAkUq6vkHClZIawix/bNQdDzFOJrEjnPIcXfhl2riBzBNAS/JfQXSdKmFJ4yOUiZ6nz2wEtpZkWEV6liHFDCUKvQ7t0ql5yvFC8OQwbjlUmN2WEjTPLPPZEpiEwRTimy2SKIV19v7MHvcHNmslMyYR3n3OhuSfgw4XbGe8xO6cVeS8y7lWwndNaeO994YqlvKpc6KWl7UPxb3Xvtyy7nm3jbzsoc/v+v2ipX7f09ecdSOp1ka+lIhvwLDbqlx128aTrPmc6T/zZf2p0d6r0QV06OScmV0pdGghL+qQs2yKXRRarllLJwM1izWZEaE3bwUEPBj5BGATH2rD5zPdn9JoylVkvlcqlFCOiwDe53tHQgrS9WXB5xmmZhzVXe3I2nK8UKFAkhsCcs2hZ+nohWfKBs6ZM7h0hRg2dDH8mjlig2+4DyxX36qhHzmLrxA8Rqcz4tsm42baVtQlhAyblUce0sBifTBc0lSjTXqzEs0FbesvA4/R+YyLzOqcYsxnDcpYBvaoboI/b6iXz5sXCCDTAjSzmiZnOwBBP7JVuFd0HuKXx6h7zhOcakZuaKJ2bPNFSiogTnYdyHPBbYT9N4QbuMYIVjQGySgXuNJ41kWZFTHG4oTuqJ/8Yc/LaanwE2auQvbPIfoXsn0UOKuTgLHJYIYcnkDF/YUWiR20af5dQBZFj/ibd9hS7xq+zKpa1XSJhPSp3zh9QSwMEFAAAAAgAhFKdXUrd/HmYAAAA8wAAACAAAABXaGlsZUxlc3NvbjEvV2hpbGVMZXNzb24xLmNzcHJval3PQQ6CMBAF0D0JdyAcgLp0UbsDV6BRLlBhNEB1mmEa5Pa2hBjCavJf/uKPvBL20HByb4dTWnYN4YhPzqq8zjylKo7iKEmkr1kgns+EzqpAHi+OreN6tqDyL0ixyWuj1vQCLki/YUIa1Af4mB2k2Ptav6ExBdKkqVWl7pGk2NLaqpwx+mFAtd0YrhR/WbaK/dg4Wiz86dMPUEsBAhQDFAAAAAgAhFKdXYhV4xZqAgAA3gcAABcAAAAAAAAAAAAAAIABAAAAAFdoaWxlTGVzc29uMS9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAhFKdXUrd/HmYAAAA8wAAACAAAAAAAAAAAAAAAIABnwIAAFdoaWxlTGVzc29uMS9XaGlsZUxlc3NvbjEuY3Nwcm9qUEsFBgAAAAACAAIAkwAAAHUDAAAAAA==" hidden>הורדת הפרויקט</button><button class="cp alt" id="b5" data-for="c5">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c5">using System;
+
+// Live code: while loop, lesson 1. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // the for loop we know
+    {
+        for (int i = 1; i &lt;= 5; i++)
+        {
+            Console.Write(i + &quot; &quot;);
+        }
+        Console.WriteLine();
+    }
+
+    static void Demo2()   // the same loop with while
+    {
+        int i = 1;
+        while (i &lt;= 5)
+        {
+            Console.Write(i + &quot; &quot;);
+            i++;
+        }
+        Console.WriteLine();
+    }
+
+    static void Demo3()   // BUG on purpose: endless loop. Stop with Ctrl+C
+    {
+        int i = 1;
+        while (i &lt;= 5)
+        {
+            Console.Write(i + &quot; &quot;);
+        }
+    }
+
+    static void Demo4()   // we do not know how many rounds
+    {
+        int num = 1;
+        int count = 0;
+        while (num &lt; 100)
+        {
+            num = num * 2;
+            count++;
+        }
+        Console.WriteLine(&quot;num: &quot; + num);
+        Console.WriteLine(&quot;rounds: &quot; + count);
+    }
+
+    static void Demo5()   // how many weeks until we reach the goal
+    {
+        Console.Write(&quot;Goal: &quot;);
+        int goal = int.Parse(Console.ReadLine());
+        int money = 0;
+        int weeks = 0;
+        while (money &lt; goal)
+        {
+            money += 50;
+            weeks++;
+        }
+        Console.WriteLine(&quot;Weeks: &quot; + weeks);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 for   2 while   3 Endless (bug)   4 Doubling   5 Savings   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+<section id="w2"><h2>while, שיעור 2: ערך זקיף</h2><p>ספירה עם באג, תיקון, סכום, ממוצע ובדיקת קלט. מקלידים 70, 40, 85, ‎-1. בהדגמה 5 מקלידים 120, ‎-5, 88.</p>
+<div class="row"><button class="dl" id="d6" data-n="WhileLesson2" data-z="UEsDBBQAAAAIAIRSnV0EefgQowIAAPQJAAAXAAAAV2hpbGVMZXNzb24yL1Byb2dyYW0uY3O9Vsly2zAMvesrUJ2ksePI28WuM9NtcmiaZpouZ1qCbY5p0UNSdjKN/72gKDmR90nS8CRB4APw8EAq0zwdw+29Njjre975OVzxBUIsE+zBcsIFgpByXgeBWssUWg34eT9HYJDgTEKazYaoIGiedcM6SAURGAl4x03DiwXTGm6UHCs28/56QEsbZngMC8kT+EwAzSAkK0X9+OsSCH6eqbnUFNpMEDSmhqcogGtKKEsNJjmIg7KLp8Z9gQFE/YqZgiZYNbtyAvfl3QDOmuH62yOmXeVmAmrcMKUx+CRTLQU2fiBLriipIAz7lS15GrXao3G1fir3/lHcYL45dy4AVt5OZlolM4oiwhBHUmHOimsHSxNgY8ZTYCY3IxnkCJDFE1AE/wyqTqz2dBq3OHkGty+ksV3SqNmMFDVFgUamddDZjDIg1bOcNicvtYMz6/h2jNlotYHD/2+0UZDDpHVK0tgCFRvTOMYTjKekMyc2UuKSaas8gUwbGlx0+Z3K31sLcT+trytRPgInSriAKKxgbrchSGQ2FBja5M7hqZbtQqHxCIB/LV2q2j/cz+66n3panBoUjIv84HDF0hE7RLNETOkIt4dLM4o2ullJIPAv7b4e+OHr9fA9xX54KCAubAr7GrqRy7U0sGCCJ3VXXjWtF7V0B+3fv4IPNQe5n/hvlEcQHuLQoTXJaBUTDLOxbVOrfB/xO0yspQ23JBGADnxw80jPXfht66V65pmh9wi+0KX7tOoNiqwOqrRoo+zdH08kjy0124RstanwpVnzI3/vsC25oUuocK5OQdXTrphpBL/p98r/gT4M6cqb9vd4tgrP1lHPduHZPurZKTw7Rz27hWf3gGeCI5YJ09szsTojcuzPk78bYnVI6NtdzHM7pYWrQqgr7x9QSwMEFAAAAAgAhFKdXUrd/HmYAAAA8wAAACAAAABXaGlsZUxlc3NvbjIvV2hpbGVMZXNzb24yLmNzcHJval3PQQ6CMBAF0D0JdyAcgLp0UbsDV6BRLlBhNEB1mmEa5Pa2hBjCavJf/uKPvBL20HByb4dTWnYN4YhPzqq8zjylKo7iKEmkr1kgns+EzqpAHi+OreN6tqDyL0ixyWuj1vQCLki/YUIa1Af4mB2k2Ptav6ExBdKkqVWl7pGk2NLaqpwx+mFAtd0YrhR/WbaK/dg4Wiz86dMPUEsBAhQDFAAAAAgAhFKdXQR5+BCjAgAA9AkAABcAAAAAAAAAAAAAAIABAAAAAFdoaWxlTGVzc29uMi9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAhFKdXUrd/HmYAAAA8wAAACAAAAAAAAAAAAAAAIAB2AIAAFdoaWxlTGVzc29uMi9XaGlsZUxlc3NvbjIuY3Nwcm9qUEsFBgAAAAACAAIAkwAAAK4DAAAAAA==" hidden>הורדת הפרויקט</button><button class="cp alt" id="b6" data-for="c6">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c6">using System;
+
+// Live code: while loop, lesson 2. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // BUG on purpose: the sentinel is counted
+    {
+        int count = 0;
+        int grade = 0;
+        while (grade != -1)
+        {
+            grade = int.Parse(Console.ReadLine());
+            count++;
+        }
+        Console.WriteLine(count);
+    }
+
+    static void Demo2()   // read before the loop, and again at the end of each round
+    {
+        int count = 0;
+        int grade = int.Parse(Console.ReadLine());
+        while (grade != -1)
+        {
+            count++;
+            grade = int.Parse(Console.ReadLine());
+        }
+        Console.WriteLine(count);
+    }
+
+    static void Demo3()   // same skeleton, sum instead of counter
+    {
+        int sum = 0;
+        int grade = int.Parse(Console.ReadLine());
+        while (grade != -1)
+        {
+            sum += grade;
+            grade = int.Parse(Console.ReadLine());
+        }
+        Console.WriteLine(sum);
+    }
+
+    static void Demo4()   // average: check that there was at least one grade
+    {
+        int sum = 0;
+        int count = 0;
+        int grade = int.Parse(Console.ReadLine());
+        while (grade != -1)
+        {
+            sum += grade;
+            count++;
+            grade = int.Parse(Console.ReadLine());
+        }
+        if (count &gt; 0)
+            Console.WriteLine((double)sum / count);
+        else
+            Console.WriteLine(&quot;No grades&quot;);
+    }
+
+    static void Demo5()   // ask again until the grade is between 0 and 100
+    {
+        Console.Write(&quot;Grade: &quot;);
+        int grade = int.Parse(Console.ReadLine());
+        while (grade &lt; 0 || grade &gt; 100)
+        {
+            Console.Write(&quot;Not valid, again: &quot;);
+            grade = int.Parse(Console.ReadLine());
+        }
+        Console.WriteLine(&quot;OK &quot; + grade);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Count (bug)   2 Count (fixed)   3 Sum   4 Average   5 Valid input   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+<section id="w3"><h2>while, שיעור 3: פירוק ספרות</h2><p>הדפסת הספרות, סכום, ספירה, לולאה אינסופית וספרות זוגיות. הדגמה 4 לא נגמרת בכוונה. עוצרים ב־Ctrl+C ומריצים שוב.</p>
+<div class="row"><button class="dl" id="d7" data-n="WhileLesson3" data-z="UEsDBBQAAAAIAIRSnV2mrbtMQwIAAPMHAAAXAAAAV2hpbGVMZXNzb24zL1Byb2dyYW0uY3O9VV2Lm0AUffdXnAoLBtPEfEghIS00G/qyLaVp2WejkzhUZ8QZky5L/vveMZpNWvOxLV0JAa/nHuecO2csFBcrzB+UZunYsrpd3PE1QygjNsIm5glDImXWRsKUkgKDDr4/ZAwBIpZKiCJdsBxO763fakPm8KAl2C+uO1aYBErhay5XeZBajxboUjrQPMRa8gi3RNBzWlSlt2Y5Fxo6Zoj4imvVxjKXKXK+irWhTNhSlww7HnOZBoEJhu/6/nhf3a3ZEXgPr7WvPneZayqFkgnr3OdcM4LeoOfBhQ27NT4CGnqBLj1+rm+tRpo7LphTtW+tRrH9WqwqUshlpbSD+zjQ4KrUSKogPlyl1FQN0wTey+SbJtcIuzkS9jeCbeIakXGuIT0wrwEpdjhx3qNB7VEsN0gD8VC5dLUjoSzo/8WelG2u+29ulCTn9Q1rfR9/fALlKSvyTCrKGhORiViZtg7mWmbYcB1jqvPEnb7u1t+eU+DXCkq1FP5ymQHdiohrTprotw/y/56baY3QvJn5Ek5E9T4mk0OG15z554ALp/WbCw3p6OG23Of0tI85BRQYEM54Agwxq3aHsyhWxn4fszUTVTbo3sOMzlz7VAId20xudDRkpXNz9Iex5CEj0XXDNxZEh4fZwSQq7JsJbM8+ebrQfgjjGnzs+uOfMwgUg92zR/XnYIxFzoKf4xPIfoXsX0QOKuTgInJYIYcXkX6F9M8gI7YMikSPmqb8RdI5SeaYb6fdTLE9E9eGKZZru2aEdaa31hNQSwMEFAAAAAgAhFKdXUrd/HmYAAAA8wAAACAAAABXaGlsZUxlc3NvbjMvV2hpbGVMZXNzb24zLmNzcHJval3PQQ6CMBAF0D0JdyAcgLp0UbsDV6BRLlBhNEB1mmEa5Pa2hBjCavJf/uKPvBL20HByb4dTWnYN4YhPzqq8zjylKo7iKEmkr1kgns+EzqpAHi+OreN6tqDyL0ixyWuj1vQCLki/YUIa1Af4mB2k2Ptav6ExBdKkqVWl7pGk2NLaqpwx+mFAtd0YrhR/WbaK/dg4Wiz86dMPUEsBAhQDFAAAAAgAhFKdXaatu0xDAgAA8wcAABcAAAAAAAAAAAAAAIABAAAAAFdoaWxlTGVzc29uMy9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAhFKdXUrd/HmYAAAA8wAAACAAAAAAAAAAAAAAAIABeAIAAFdoaWxlTGVzc29uMy9XaGlsZUxlc3NvbjMuY3Nwcm9qUEsFBgAAAAACAAIAkwAAAE4DAAAAAA==" hidden>הורדת הפרויקט</button><button class="cp alt" id="b7" data-for="c7">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c7">using System;
+
+// Live code: while loop, lesson 3. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // print the digits, from right to left
+    {
+        int n = 4725;
+        while (n &gt; 0)
+        {
+            Console.Write(n % 10 + &quot; &quot;);
+            n = n / 10;
+        }
+        Console.WriteLine();
+    }
+
+    static void Demo2()   // sum of digits. What is left in n?
+    {
+        int n = 4725;
+        int sum = 0;
+        while (n &gt; 0)
+        {
+            sum += n % 10;
+            n = n / 10;
+        }
+        Console.WriteLine(&quot;sum: &quot; + sum);
+        Console.WriteLine(&quot;n: &quot; + n);
+    }
+
+    static void Demo3()   // how many digits
+    {
+        int n = 4725;
+        int count = 0;
+        while (n &gt; 0)
+        {
+            count++;
+            n = n / 10;
+        }
+        Console.WriteLine(count);
+    }
+
+    static void Demo4()   // BUG on purpose: endless loop. Stop with Ctrl+C
+    {
+        int n = 4725;
+        while (n &gt; 0)
+        {
+            Console.Write(n % 10 + &quot; &quot;);
+        }
+    }
+
+    static void Demo5()   // counter with a condition on the digit
+    {
+        int n = 4725;
+        int count = 0;
+        while (n &gt; 0)
+        {
+            int d = n % 10;
+            if (d % 2 == 0)
+                count++;
+            n = n / 10;
+        }
+        Console.WriteLine(count);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Digits   2 Sum   3 Count   4 Endless (bug)   5 Even digits   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+<section id="w4"><h2>while, שיעור 4: הרכבת מספר</h2><p>בניית מספר, היפוך, באג, פלינדרום עם באג ותיקון. בהדגמה 1 מקלידים 5, 2, 8. בהדגמות 2 ו־3 מקלידים 472. בהדגמות 4 ו־5 מקלידים 1331.</p>
+<div class="row"><button class="dl" id="d8" data-n="WhileLesson4" data-z="UEsDBBQAAAAIAIRSnV2xZ0cuWAIAAOAIAAAXAAAAV2hpbGVMZXNzb240L1Byb2dyYW0uY3PNlkuP0zAUhff5FYdISAkd+u6moSwGEJsBVQOItZs4rdU0jmynTIX637nOozTTtB2BEJNF4jrnHtvfja+ba5Eu8WWnDd8EjtPr4U5sOUIZ8Sl+rETCkUiZ3SDhWssU4y6+7jIOhohvJNJ8s+AK3uD1xL+BVOjDSPAHYbpOmDCtMVdyqdjG+emALm2YESG2UkR4TwYDz6deGnWRiyQi18owVnKDSCyF0UVcGW0vkRorwgz94NAZ08iefSOofxDQ480MI3p2Ov5B9Nuj9ikGoAhqd+dMae69k6mWCe/ecxbdiZR7vh80wsqh7f0VBn10So+mpjb5roThhYtLAVO4JKfGkePeKe+tbIY1G8PWBDxjyoClUYlqCsW3nKbchufpS7JyMmrSLNPupXiL/kV8lgReEofm+ktDe68ZPWJYxPUacftD65QeOVVTPkNqVJO6/fYR9JFmucqkth+wMCuZm2IezxrUv2c0PscohdBgiaJV72j7stjQ/jOrct//J2gnX1AbvT9AhBmFXOY0qTmtOc+oIIUy20HGBZGyOP09E6moaKQssQt45rTqqZ6H9omJ1PMfQWkpgQPcFjUeGOK+rF3UHlHvkp5jzFki0ojqPi13kS9tFiaNzlg88Mh29/GBDhj3CGpjOM+1eaRyeyTQRtlzLlxJEXIicZqiE+SV9sUMbt89h15ThQlXtdhvvGsq7RUyWrM7cKf12RdgQftuHZxRDivl8KpyVClHV5XjSjm+qpxUyskFZcRjlidm2pbwzxI6Jzj2j4LbbrFv/LqaxWJuT0lhfa7unV9QSwMEFAAAAAgAhFKdXUrd/HmYAAAA8wAAACAAAABXaGlsZUxlc3NvbjQvV2hpbGVMZXNzb240LmNzcHJval3PQQ6CMBAF0D0JdyAcgLp0UbsDV6BRLlBhNEB1mmEa5Pa2hBjCavJf/uKPvBL20HByb4dTWnYN4YhPzqq8zjylKo7iKEmkr1kgns+EzqpAHi+OreN6tqDyL0ixyWuj1vQCLki/YUIa1Af4mB2k2Ptav6ExBdKkqVWl7pGk2NLaqpwx+mFAtd0YrhR/WbaK/dg4Wiz86dMPUEsBAhQDFAAAAAgAhFKdXbFnRy5YAgAA4AgAABcAAAAAAAAAAAAAAIABAAAAAFdoaWxlTGVzc29uNC9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAhFKdXUrd/HmYAAAA8wAAACAAAAAAAAAAAAAAAIABjQIAAFdoaWxlTGVzc29uNC9XaGlsZUxlc3NvbjQuY3Nwcm9qUEsFBgAAAAACAAIAkwAAAGMDAAAAAA==" hidden>הורדת הפרויקט</button><button class="cp alt" id="b8" data-for="c8">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c8">using System;
+
+// Live code: while loop, lesson 4. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // build a number from digits
+    {
+        int num = 0;
+        for (int i = 1; i &lt;= 3; i++)
+        {
+            int digit = int.Parse(Console.ReadLine());
+            num = num * 10 + digit;
+            Console.WriteLine(&quot;num: &quot; + num);
+        }
+    }
+
+    static void Demo2()   // take apart and build: reverse
+    {
+        int n = int.Parse(Console.ReadLine());
+        int rev = 0;
+        while (n &gt; 0)
+        {
+            int d = n % 10;
+            rev = rev * 10 + d;
+            n = n / 10;
+        }
+        Console.WriteLine(rev);
+    }
+
+    static void Demo3()   // BUG on purpose: without * 10
+    {
+        int n = int.Parse(Console.ReadLine());
+        int rev = 0;
+        while (n &gt; 0)
+        {
+            int d = n % 10;
+            rev = rev + d;
+            n = n / 10;
+        }
+        Console.WriteLine(rev);
+    }
+
+    static void Demo4()   // BUG on purpose: n is already 0 after the loop
+    {
+        int n = int.Parse(Console.ReadLine());
+        int rev = 0;
+        while (n &gt; 0)
+        {
+            rev = rev * 10 + n % 10;
+            n = n / 10;
+        }
+        Console.WriteLine(rev == n);
+    }
+
+    static void Demo5()   // keep a copy of the number
+    {
+        int n = int.Parse(Console.ReadLine());
+        int original = n;
+        int rev = 0;
+        while (n &gt; 0)
+        {
+            rev = rev * 10 + n % 10;
+            n = n / 10;
+        }
+        Console.WriteLine(rev == original);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Build   2 Reverse   3 Bug   4 Palindrome (bug)   5 Palindrome (fixed)   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

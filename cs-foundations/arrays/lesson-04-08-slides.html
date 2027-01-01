@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מערכים, שיעורים 4–8 – מצגת</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #14213D; }
+section { padding: 128px 128px 160px; direction: rtl; text-align: right; background: #FBFBF8; color: #14213D; counter-increment: page; display: flex; flex-direction: column; gap: 36px; }
+section::after { content: counter(page); position: absolute; bottom: 64px; left: 128px; width: 120px; font-size: 24px; color: #6B7488; direction: ltr; text-align: left; }
+h1 { font-family: 'Rubik', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.1; }
+h2 { font-family: 'Rubik', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.15; color: #14213D; }
+h3 { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.45; color: #3D4760; }
+li { font-size: 32px; line-height: 1.45; color: #3D4760; }
+.eyebrow { font-size: 28px; font-weight: 700; color: #B86E0B; letter-spacing: 1px; }
+.lead { font-size: 44px; line-height: 1.35; color: #14213D; }
+
+/* dark opener */
+.dark { background: #14213D; color: #FBFBF8; justify-content: center; }
+.dark h1, .dark h2 { color: #FBFBF8; }
+.dark p { color: #C9D3E6; }
+.dark .eyebrow { color: #F2A541; }
+.dark .lead { color: #FBFBF8; }
+.dark::after { color: #8D9AB5; }
+.goal { font-size: 28px; color: #C9D3E6; border-top: 2px solid #3A4A6B; padding-top: 24px; }
+
+/* accent exit ticket */
+.accent { background: #F2A541; color: #14213D; }
+.accent h2 { color: #14213D; }
+.accent p { color: #14213D; }
+.accent .eyebrow { color: #14213D; }
+.accent::after { color: #14213D; }
+
+/* code */
+.code { direction: ltr; text-align: left; background: #1E2A44; border-radius: 16px; padding: 28px 40px; display: flex; flex-direction: column; }
+.code p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 26px; line-height: 1.5; color: #E8EDF5; direction: ltr; text-align: left; white-space: nowrap; }
+.code .ln { color: #7C8BA6; }
+.code .cm { color: #F2A541; }
+.code-sm p { font-size: 24px; }
+
+/* layout */
+.row { display: flex; flex-direction: row; gap: 56px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.col-code { flex: 1.6; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.card { background: #EEF1F6; border-radius: 16px; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+.card h3 { color: #14213D; }
+.card p { font-size: 30px; }
+.warn { background: #FCEBD3; }
+.ok { background: #DDEFE9; }
+
+/* cells diagram */
+.cells { direction: ltr; display: flex; flex-direction: row; gap: 12px; }
+.cell { width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cell .box { width: 150px; height: 110px; border: 4px solid #14213D; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; box-sizing: border-box; }
+.cell .box p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; font-weight: 700; }
+.cell .idx { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 28px; color: #B86E0B; }
+.cell.hl .box { background: #F2A541; }
+
+/* answer reveal */
+.answer { background: #14213D; color: #FBFBF8; border-radius: 16px; padding: 24px 36px; font-size: 36px; font-weight: 700; }
+.accent .answer { background: #14213D; color: #FBFBF8; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.35s ease; }
+
+/* table */
+.tbl { font-size: 30px; color: #14213D; width: 100%; }
+.tbl-ltr { direction: ltr; }
+
+/* map */
+.lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+.lesson { display: flex; flex-direction: row; gap: 24px; align-items: center; border-bottom: 2px solid #D9DEE8; padding-bottom: 14px; }
+.lesson .num { font-family: 'Rubik', Arial, sans-serif; font-size: 44px; font-weight: 800; color: #B86E0B; width: 56px; }
+.lesson p { font-size: 30px; color: #14213D; }
+.out { direction: ltr; text-align: left; font-family: 'Source Code Pro', 'Courier New', monospace; }
+
+/* lesson 2 deck: layout that does not depend on direction */
+section { direction: ltr; }
+.row { flex-direction: row-reverse; }
+.trio { display: flex; flex-direction: row-reverse; gap: 32px; }
+.trio .card { flex: 1; }
+.cell { width: 200px; }
+.cell .box { width: 200px; }
+.cell .name { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 30px; color: #14213D; }
+.cells { justify-content: center; }
+.answer { text-align: right; }
+.answer.out { text-align: left; }
+.tbl th, .tbl td { text-align: left; vertical-align: middle; }
+.tbl td { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 32px; background: #FFFFFF; }
+.tbl th { background: #14213D; color: #FBFBF8; font-size: 32px; }
+.tbl .he { font-family: 'Heebo', Arial, sans-serif; text-align: right; font-size: 36px; }
+
+/* lesson 3 deck */
+.side { text-align: right; color: #14213D; }
+.cap { text-align: right; font-size: 32px; color: #14213D; }
+.tbl b { color: #B86E0B; }
+
+.mono { font-family: 'Source Code Pro', 'Courier New', monospace; }
+/* loops decks */
+.tbl .c { text-align: center; }
+.big { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-foundations/index.html">מדמ&quot;ח יסודות (י–י&quot;א)</a> › <a href="../../cs-foundations/arrays/index.html">מערכים</a></nav>
+<h1>מערכים, שיעורים 4–8 – מצגת</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="a4-open" class="dark">
+<p class="eyebrow">⁧מערכים · שיעור 4⁩</p>
+<h1>⁧הזזה וסיבוב⁩</h1>
+<p class="lead">⁧כל ערך עובר תא אחד שמאלה או ימינה, בלי לאבד אף אחד.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים סיבוב שמאלה וימינה, ובוחרים את כיוון הלולאה הנכון.⁩</p>
+<aside>זו התבנית שמאחורי הוצאה מרשימה והכנסה לרשימה.</aside>
+</section><section id="a4-problem">
+<p class="eyebrow">⁧שיעור 4 · חימום⁩</p>
+<h2>⁧התור זז קדימה⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int[] line = { 3, 8, 1, 6, 4 };</p>
+<p><span class="ln">2 </span> // the first one is served</p>
+<p><span class="ln">3 </span> // everyone moves one step</p>
+<p><span class="ln">4 </span> <span class="cm">// ? ? ? ? ?</span></p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧הראשון בתור קיבל שירות. מה יהיה במערך אחרי שכולם זזים צעד אחד קדימה?⁩</p>
+<p class="answer out fragment">8 1 6 4 0</p>
+</div>
+</div>
+<aside>משפט המעבר: כל תא לוקח את הערך של השכן שלו, והשאלה היא מאיזה צד מתחילים.</aside>
+</section><section id="a4-left">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 2⁩</p>
+<h2>⁧שמאלה: הזזה וסיבוב⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧הזזה⁩</h3><p>⁧הערך הראשון נעלם, ובתא האחרון שמים אפס.⁩</p></div>
+<div class="card ok"><h3>⁧סיבוב⁩</h3><p>⁧שומרים את הערך הראשון לפני הלולאה, ומחזירים אותו לתא האחרון.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> <span class="cm">int first = arr[0];</span></p>
+<p><span class="ln">2 </span> for (int i = 0; i &lt; arr.Length - 1; i++)</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;arr[i] = arr[i + 1];</p>
+<p><span class="ln">4 </span> <span class="cm">arr[arr.Length - 1] = first;</span></p>
+<p><span class="ln">5 </span> // 3 8 1 6 4  -&gt;  8 1 6 4 3</p>
+</div>
+</div>
+</div>
+<aside>הלולאה עוצרת תא אחד לפני הסוף, כי לתא האחרון אין שכן מימין.</aside>
+</section><section id="a4-right">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 4⁩</p>
+<h2>⁧ימינה: הלולאה הולכת מהסוף⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card ok"><h3>⁧הדגמה 3⁩</h3><p>⁧מתחילים מהתא האחרון, וכל תא לוקח את השכן שמשמאלו.⁩</p></div>
+<div class="card warn"><h3>⁧הדגמה 4⁩</h3><p>⁧בלולאה מההתחלה הערך הראשון מועתק הלאה, וכל המערך מתמלא בו.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int last = arr[arr.Length - 1];</p>
+<p><span class="ln">2 </span> for (int i = arr.Length - 1; i &gt; 0; i--)</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;arr[i] = arr[i - 1];</p>
+<p><span class="ln">4 </span> arr[0] = last;        // 4 3 8 1 6</p>
+<p><span class="ln">5 </span> </p>
+<p><span class="ln">6 </span> // wrong direction:</p>
+<p><span class="ln">7 </span> <span class="cm">for (int i = 1; i &lt; arr.Length; i++)</span></p>
+<p><span class="ln">8 </span> <span class="cm">&#160;&#160;&#160;&#160;arr[i] = arr[i - 1];  // 3 3 3 3 3</span></p>
+</div>
+</div>
+</div>
+<aside>הולכים תמיד לכיוון שממנו באים הערכים.</aside>
+</section><section id="a4-k">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 5⁩</p>
+<h2>⁧סיבוב בכמה מקומות⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧כותבים פעם אחת פעולה שמסובבת במקום אחד, וקוראים לה כמה פעמים שצריך.⁩</p>
+<p class="answer out fragment">3 4 5 1 2</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int[] arr = { 1, 2, 3, 4, 5 };</p>
+<p><span class="ln">2 </span> int k = 2;</p>
+<p><span class="ln">3 </span> for (int r = 0; r &lt; k; r++)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;RotateLeft(arr);</p>
+<p><span class="ln">5 </span> Print(arr);</p>
+</div>
+</div>
+</div>
+<aside>הפעולה היא void, כי היא משנה את אותו מערך שיש בתוכנית הראשית.</aside>
+</section><section id="a4-summary">
+<p class="eyebrow">⁧שיעור 4 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧כלל הכיוון⁩</h2>
+<div class="sgrid" style="grid-template-columns:1.3fr 1.3fr 1.2fr;">
+<div class="sg head"><p>⁧ימינה⁩</p></div><div class="sg head"><p>⁧שמאלה⁩</p></div><div class="sg head"><p></p></div>
+<div class="sg"><p>arr[i - 1]</p></div><div class="sg"><p>arr[i + 1]</p></div><div class="sg"><p>⁧כל תא מקבל⁩</p></div>
+<div class="sg"><p>⁧מהסוף להתחלה⁩</p></div><div class="sg"><p>⁧מההתחלה לסוף⁩</p></div><div class="sg"><p>⁧כיוון הלולאה⁩</p></div>
+<div class="sg"><p>⁧את התא האחרון⁩</p></div><div class="sg"><p>⁧את התא הראשון⁩</p></div><div class="sg"><p>⁧שומרים בסיבוב⁩</p></div>
+</div>
+<aside>את שתי פעולות הסיבוב כדאי להעתיק לדף התבניות.</aside>
+</section><section id="a4-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 4⁩</p>
+<h2>⁧לאן זז כל ערך?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int[] e = { 1, 2, 3, 4, 5 };</p>
+<p><span class="ln">2 </span> int t = e[e.Length - 1];</p>
+<p><span class="ln">3 </span> for (int i = e.Length - 1; i &gt; 0; i--)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;e[i] = e[i - 1];</p>
+<p><span class="ln">5 </span> e[0] = t;</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה יהיה במערך?⁩</p>
+<p class="answer out fragment">5 1 2 3 4</p>
+<p class="lead">⁧2. למה הלולאה הולכת מהסוף?⁩</p>
+<p class="answer fragment">⁧כדי שכל ערך יועתק לפני שדורסים אותו.⁩</p>
+</div>
+</div>
+<aside>מי שענה 1 1 1 1 1 בדק את הקוד כאילו הלולאה הולכת קדימה.</aside>
+</section><section id="a5-open" class="dark">
+<p class="eyebrow">⁧מערכים · שיעור 5⁩</p>
+<h1>⁧מערך מונים⁩</h1>
+<p class="lead">⁧האינדקס הוא הערך שסופרים, והתא הוא כמה פעמים הוא הופיע.⁩</p>
+<p class="goal">⁧בסוף השיעור: סופרים ספרות, ציונים ואותיות במערך אחד, ומוצאים את הנפוץ.⁩</p>
+<aside>מערך מונים חוזר בבגרות כמעט בכל שאלה על ספרות או על סקר.</aside>
+</section><section id="a5-problem">
+<p class="eyebrow">⁧שיעור 5 · חימום⁩</p>
+<h2>⁧עשרה מונים?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int c0 = 0, c1 = 0, c2 = 0, c3 = 0, c4 = 0,</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0;</p>
+<p><span class="ln">3 </span> if (d == 0) c0++;</p>
+<p><span class="ln">4 </span> else if (d == 1) c1++;</p>
+<p><span class="ln">5 </span> <span class="cm">// ... eight more lines</span></p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧כדי לספור כל ספרה במספר צריך עשרה מונים ועשרה תנאים. איך מקצרים?⁩</p>
+<p class="answer fragment">⁧מערך של עשרה תאים, והספרה עצמה היא האינדקס.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: במקום לשאול איזו ספרה יצאה, משתמשים בה כדי להגיע לתא שלה.</aside>
+</section><section id="a5-digits">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 1⁩</p>
+<h2>⁧הספרה היא האינדקס⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧גודל⁩</h3><p>⁧כמספר הערכים האפשריים: עשרה תאים לעשר ספרות.⁩</p></div>
+<div class="card"><h3>⁧ספירה⁩</h3><p>⁧מעבר אחד, ובכל צעד התא של הערך גדל באחד.⁩</p></div>
+<div class="card"><h3>⁧שימוש⁩</h3><p>⁧מעבר על המונים: להדפיס, לחפש מקסימום, לבדוק אפסים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int n = 3123;</p>
+<p><span class="ln">2 </span> int[] count = new int[10];</p>
+<p><span class="ln">3 </span> while (n &gt; 0)</p>
+<p><span class="ln">4 </span> {</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;count[n % 10]++;</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;n = n / 10;</p>
+<p><span class="ln">7 </span> }</p>
+<p><span class="ln">8 </span> // count[1] = 1, count[2] = 1, count[3] = 2</p>
+</div>
+</div>
+</div>
+<aside>מערך חדש של int מתחיל באפסים, ולכן אין צורך לאפס אותו.</aside>
+</section><section id="a5-index">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 3⁩</p>
+<h2>⁧כשהערך אינו האינדקס עצמו⁩</h2>
+<div class="sgrid" style="grid-template-columns:1.2fr 1.1fr 1.5fr;">
+<div class="sg head"><p>⁧האינדקס⁩</p></div><div class="sg head"><p>⁧גודל⁩</p></div><div class="sg head"><p>⁧מה סופרים⁩</p></div>
+<div class="sg"><p>n % 10</p></div><div class="sg"><p>10</p></div><div class="sg"><p>⁧ספרות⁩</p></div>
+<div class="sg"><p>grade / 10</p></div><div class="sg"><p>11</p></div><div class="sg"><p>⁧ציונים לפי עשרות⁩</p></div>
+<div class="sg"><p>rnd.Next(1, 7)</p></div><div class="sg"><p>7</p></div><div class="sg"><p>⁧קובייה, התא הראשון ריק⁩</p></div>
+<div class="sg"><p>ch - 'a'</p></div><div class="sg"><p>26</p></div><div class="sg"><p>⁧אותיות קטנות⁩</p></div>
+</div>
+<aside>בהדגמה 3 המספרים משתנים בכל הרצה, אבל הסכום תמיד שש מאות.</aside>
+</section><section id="a5-max">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 5⁩</p>
+<h2>⁧הנפוץ ביותר הוא אינדקס⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card ok"><h3>⁧הדגמה 4⁩</h3><p>⁧שומרים את האינדקס של התא הגדול, ולא את הערך שבתוכו.⁩</p></div>
+<div class="card"><h3>⁧הדגמה 5⁩</h3><p>⁧בהדפסה ממירים את האינדקס חזרה לאות.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int best = 0;</p>
+<p><span class="ln">2 </span> for (int d = 1; d &lt; 10; d++)</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (count[d] &gt; count[best])</p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;best = d;</span></p>
+<p><span class="ln">5 </span> // 49494 -&gt; 4</p>
+<p><span class="ln">6 </span> </p>
+<p><span class="ln">7 </span> (char)('a' + c)   // 0 -&gt; a, 13 -&gt; n</p>
+</div>
+</div>
+</div>
+<aside>אם יש תיקו, הקוד מחזיר את הקטן מבין הערכים.</aside>
+</section><section id="a5-summary">
+<p class="eyebrow">⁧שיעור 5 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧שלושה צעדים⁩</h2>
+<div class="lessons" style="grid-template-columns:1fr;">
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">1</p><p class="side">⁧גודל: כמספר הערכים האפשריים.⁩</p></div>
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">2</p><p class="side">⁧ספירה: בכל צעד התא של הערך גדל באחד.⁩</p></div>
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">3</p><p class="side">⁧שימוש: עוברים על המונים, ומדפיסים את האינדקס יחד עם הספירה.⁩</p></div>
+</div>
+<aside>ערך שלילי או גדול מגודל המערך מקריס את התוכנית.</aside>
+</section><section id="a5-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 5⁩</p>
+<h2>⁧מה יש במערך המונים?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int[] e = new int[4];</p>
+<p><span class="ln">2 </span> int[] a = { 3, 0, 3, 2, 3 };</p>
+<p><span class="ln">3 </span> for (int i = 0; i &lt; a.Length; i++)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;e[a[i]]++;</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה יהיה במערך?⁩</p>
+<p class="answer out fragment">1 0 1 3</p>
+<p class="lead">⁧2. ומה קורה אם במערך השני יש ארבע?⁩</p>
+<p class="answer fragment">⁧אין תא כזה, והתוכנית קורסת.⁩</p>
+</div>
+</div>
+<aside>מי שכתב 3 0 3 2 3 העתיק את המערך השני במקום לספור.</aside>
+</section><section id="a6-open" class="dark">
+<p class="eyebrow">⁧מערכים · שיעור 6⁩</p>
+<h1>⁧מערך חדש בגודל מדויק⁩</h1>
+<p class="lead">⁧כשלא יודעים כמה איברים ייכנסו, סופרים קודם ויוצרים אחר כך.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים פעולה שמחזירה מערך חדש בלי תאים מיותרים.⁩</p>
+<aside>בבגרות מבקשים הרבה פעמים להחזיר מערך חדש בגודל מדויק. זה שיעור התבנית הזאת.</aside>
+</section><section id="a6-problem">
+<p class="eyebrow">⁧שיעור 6 · חימום⁩</p>
+<h2>⁧כמה תאים צריך?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int[] arr = { 4, 7, 10, 3, 8 };</p>
+<p><span class="ln">2 </span> int[] evens = new int[ ? ];</p>
+<p><span class="ln">3 </span> <span class="cm">// only the even numbers go in</span></p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧רוצים מערך חדש רק עם המספרים הזוגיים. איזה מספר כותבים בתוך הסוגריים?⁩</p>
+<p class="answer fragment">⁧שלושה, אבל בשביל לדעת את זה צריך קודם לספור.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: המחשב לא יודע מראש כמה זוגיים יש, ולכן גם אנחנו סופרים לפני שיוצרים.</aside>
+</section><section id="a6-twopass">
+<p class="eyebrow">⁧שיעור 6 · אחרי הדגמה 1⁩</p>
+<h2>⁧שני מעברים ושני אינדקסים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מעבר ראשון⁩</h3><p>⁧תבנית המונה: כמה איברים מתאימים.⁩</p></div>
+<div class="card"><h3>⁧יצירה⁩</h3><p>⁧מערך חדש בגודל של המונה.⁩</p></div>
+<div class="card"><h3>⁧מעבר שני⁩</h3><p>⁧מעתיקים עם אינדקס נפרד, שגדל רק כשמעתיקים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int[] evens = new int[count];</p>
+<p><span class="ln">2 </span> int j = 0;</p>
+<p><span class="ln">3 </span> for (int i = 0; i &lt; arr.Length; i++)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;if (arr[i] % 2 == 0)</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;evens[j] = arr[i];</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;j++;</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">9 </span> <span class="cm">// evens: 4 10 8</span></p>
+</div>
+</div>
+</div>
+<aside>האינדקס i רץ על המערך הישן, והאינדקס j מצביע על התא הפנוי הבא במערך החדש.</aside>
+</section><section id="a6-method">
+<p class="eyebrow">⁧שיעור 6 · אחרי הדגמה 3⁩</p>
+<h2>⁧גודל לא נכון, ופעולה שמחזירה מערך⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card warn"><h3>⁧הדגמה 2⁩</h3><p>⁧מערך בגודל של המקורי משאיר אפסים בסוף.⁩</p></div>
+<div class="card ok"><h3>⁧הדגמה 3⁩</h3><p>⁧הפעולה מחזירה את המערך, והקורא מקבל גם את האורך שלו.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> <span class="cm">new int[arr.Length]   // 4 10 8 0 0</span></p>
+<p><span class="ln">2 </span> </p>
+<p><span class="ln">3 </span> public static int[] Above(int[] arr,</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;int limit)</p>
+<p><span class="ln">5 </span> ...</p>
+<p><span class="ln">6 </span> int[] top = Above(grades, 80);</p>
+<p><span class="ln">7 </span> <span class="cm">// 95 88 81, Length: 3</span></p>
+</div>
+</div>
+</div>
+<aside>אם אף איבר לא מתאים, חוזר מערך באורך אפס. זה תקין ולא קורס.</aside>
+</section><section id="a6-known">
+<p class="eyebrow">⁧שיעור 6 · אחרי הדגמה 5⁩</p>
+<h2>⁧כשאפשר לחשב את הגודל⁩</h2>
+<div class="sgrid" style="grid-template-columns:1.6fr 1.5fr;">
+<div class="sg head"><p>⁧הגודל⁩</p></div><div class="sg head"><p>⁧מה רוצים⁩</p></div>
+<div class="sg"><p>a.Length + b.Length</p></div><div class="sg"><p>⁧חיבור שני מערכים⁩</p></div>
+<div class="sg"><p>arr.Length</p></div><div class="sg"><p>⁧העתקה הפוכה⁩</p></div>
+<div class="sg"><p>(arr.Length + 1) / 2</p></div><div class="sg"><p>⁧כל תא שני⁩</p></div>
+<div class="sg"><p>count</p></div><div class="sg"><p>⁧לפי תנאי, אחרי ספירה⁩</p></div>
+</div>
+<aside>בהדגמה 4 המערך השני נכנס החל מהתא שמספרו כאורך הראשון.</aside>
+</section><section id="a6-summary">
+<p class="eyebrow">⁧שיעור 6 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧ארבעה צעדים⁩</h2>
+<div class="lessons" style="grid-template-columns:1fr;">
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">1</p><p class="side">⁧סופרים כמה איברים מתאימים.⁩</p></div>
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">2</p><p class="side">⁧יוצרים מערך חדש בגודל הספירה.⁩</p></div>
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">3</p><p class="side">⁧עוברים שוב ומעתיקים, עם אינדקס נפרד למערך החדש.⁩</p></div>
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">4</p><p class="side">⁧מחזירים את המערך החדש.⁩</p></div>
+</div>
+<aside>הטעות הנפוצה: כתיבה לתא לפי האינדקס של המערך הישן, שמקריסה את התוכנית.</aside>
+</section><section id="a6-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 6⁩</p>
+<h2>⁧מה יהיה במערך החדש?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int[] a = { 10, 15, 20, 25 };</p>
+<p><span class="ln">2 </span> // copy only the numbers</p>
+<p><span class="ln">3 </span> // that divide by 10</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה יהיה בו אחרי שני מעברים?⁩</p>
+<p class="answer out fragment">10 20</p>
+<p class="lead">⁧2. ומה יהיה בו אם יוצרים אותו בגודל של המקורי?⁩</p>
+<p class="answer out fragment">10 20 0 0</p>
+</div>
+</div>
+<aside>מי שענה 10 0 20 0 העתיק לפי האינדקס של המערך הישן.</aside>
+</section><section id="a7-open" class="dark">
+<p class="eyebrow">⁧מערכים · שיעור 7⁩</p>
+<h1>⁧החלפה, היפוך וערבוב⁩</h1>
+<p class="lead">⁧פעולה אחת קטנה של החלפה בונה גם היפוך של מערך וגם ערבוב של חפיסה.⁩</p>
+<p class="goal">⁧בסוף השיעור: מחליפים שני תאים, הופכים מערך במקום ומערבבים אותו.⁩</p>
+<aside>הפעולה Swap תחזור בשיעורים הבאים ובמיונים למתקדמים.</aside>
+</section><section id="a7-problem">
+<p class="eyebrow">⁧שיעור 7 · חימום⁩</p>
+<h2>⁧שתי כוסות⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int[] arr = { 5, 8, 2, 9 };</p>
+<p><span class="ln">2 </span> arr[0] = arr[3];</p>
+<p><span class="ln">3 </span> arr[3] = arr[0];</p>
+<p><span class="ln">4 </span> <span class="cm">// swapped?</span></p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧בכוס אחת מיץ ובשנייה מים. איך מחליפים ביניהן?⁩</p>
+<p class="answer fragment">⁧בעזרת כוס שלישית. בלי משתנה עזר הערך הראשון נדרס, ובשני התאים יוצא אותו מספר.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: המחשב צריך כוס שלישית, וקוראים לה temp.</aside>
+</section><section id="a7-swap">
+<p class="eyebrow">⁧שיעור 7 · אחרי הדגמה 2⁩</p>
+<h2>⁧החלפה עם משתנה עזר⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card ok"><h3>⁧שלוש שורות⁩</h3><p>⁧שומרים, דורסים, ומחזירים מהשמירה.⁩</p></div>
+<div class="card"><h3>⁧פעולה⁩</h3><p>⁧הפעולה משנה את המערך עצמו, ולכן היא לא מחזירה דבר.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public static void Swap(int[] arr,</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;int i, int j)</p>
+<p><span class="ln">3 </span> {</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;int temp = arr[i];</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;arr[i] = arr[j];</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;arr[j] = temp;</p>
+<p><span class="ln">7 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 1 יצא 9 8 2 5, ובהדגמה 2, בלי עזר, יצא 9 8 2 9.</aside>
+</section><section id="a7-reverse">
+<p class="eyebrow">⁧שיעור 7 · אחרי הדגמה 4⁩</p>
+<h2>⁧היפוך: רק עד האמצע⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧זוגות מהקצוות⁩</h3><p>⁧הראשון עם האחרון, השני עם הלפני אחרון.⁩</p></div>
+<div class="card warn"><h3>⁧עד הסוף⁩</h3><p>⁧כל זוג מוחלף פעמיים, והמערך חוזר להיות כמו שהיה.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> for (int i = 0; i &lt; arr.Length / 2; i++)</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;Swap(arr, i, arr.Length - 1 - i);</p>
+<p><span class="ln">3 </span> <span class="cm">// 1 2 3 4 5  -&gt;  5 4 3 2 1</span></p>
+</div>
+</div>
+</div>
+<aside>במערך של חמישה תאים התא האמצעי לא זז, והלולאה רצה פעמיים בלבד.</aside>
+</section><section id="a7-shuffle">
+<p class="eyebrow">⁧שיעור 7 · אחרי הדגמה 5⁩</p>
+<h2>⁧ערבוב: החלפה עם תא אקראי⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧בכל צעד⁩</h3><p>⁧בוחרים תא אקראי ומחליפים איתו.⁩</p></div>
+<div class="card ok"><h3>⁧מה לא משתנה⁩</h3><p>⁧אותם איברים ואותו סכום, רק בסדר אחר.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Random rnd = new Random();</p>
+<p><span class="ln">2 </span> for (int i = 0; i &lt; deck.Length; i++)</p>
+<p><span class="ln">3 </span> {</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;int k = rnd.Next(0, deck.Length);</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;Swap(deck, i, k);</p>
+<p><span class="ln">6 </span> }</p>
+<p><span class="ln">7 </span> <span class="cm">// Sum: 21 every run</span></p>
+</div>
+</div>
+</div>
+<aside>הגבול העליון של Next לא נכלל, ולכן האורך הוא בדיוק הגבול הנכון.</aside>
+</section><section id="a7-summary">
+<p class="eyebrow">⁧שיעור 7 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧שלוש פעולות⁩</h2>
+<div class="lessons" style="grid-template-columns:1fr;">
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">1</p><p class="side">⁧החלפה: שומרים במשתנה עזר, דורסים, ומחזירים.⁩</p></div>
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">2</p><p class="side">⁧היפוך: מחליפים זוגות מהקצוות פנימה, עד חצי מהאורך.⁩</p></div>
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">3</p><p class="side">⁧ערבוב: כל תא מתחלף עם תא שנבחר באקראי.⁩</p></div>
+</div>
+<aside>מותר להשתמש בפעולה Swap מדף ההסבר בכל התרגילים.</aside>
+</section><section id="a7-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 7⁩</p>
+<h2>⁧מה יהיה במערך?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int[] e = { 2, 4, 6, 8 };</p>
+<p><span class="ln">2 </span> for (int i = 0; i &lt; e.Length / 2; i++)</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;Swap(e, i, e.Length - 1 - i);</p>
+<p><span class="ln">4 </span> </p>
+<p><span class="ln">5 </span> int[] s = { 9, 5 };</p>
+<p><span class="ln">6 </span> s[0] = s[1];</p>
+<p><span class="ln">7 </span> s[1] = s[0];</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה יש במערך הראשון?⁩</p>
+<p class="answer out fragment">8 6 4 2</p>
+<p class="lead">⁧2. ומה יש במערך השני?⁩</p>
+<p class="answer out fragment">5 5</p>
+</div>
+</div>
+<aside>מי שענה 9 5 בשאלה השנייה חשב שהשורות מחליפות. חוזרים על הכוס השלישית.</aside>
+</section><section id="a8-open" class="dark">
+<p class="eyebrow">⁧מערכים · שיעור 8⁩</p>
+<h1>⁧שכנים ורצפים⁩</h1>
+<p class="lead">⁧משווים כל תא לתא שלפניו, ומזהים עליות, סדר ורצפים.⁩</p>
+<p class="goal">⁧בסוף השיעור: בודקים אם מערך ממוין, ומוצאים את הרצף הארוך ביותר.⁩</p>
+<aside>אלה התבניות של יחידה 7, prev ורצף ארוך ביותר, הפעם על מערך. שאלות כאלה חוזרות בבגרות.</aside>
+</section><section id="a8-problem">
+<p class="eyebrow">⁧שיעור 8 · חימום⁩</p>
+<h2>⁧איפה הקודם?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int prev = num;</p>
+<p><span class="ln">2 </span> <span class="cm">// unit 7: keep the last number</span></p>
+<p><span class="ln">3 </span> </p>
+<p><span class="ln">4 </span> arr[i - 1]</p>
+<p><span class="ln">5 </span> <span class="cm">// in an array: it is already there</span></p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧ביחידה 7 שמרנו את המספר הקודם במשתנה. מה משתנה כשהמספרים כבר נמצאים במערך?⁩</p>
+<p class="answer fragment">⁧לא צריך משתנה. התא הקודם תמיד נמצא אחד לפני התא הנוכחי.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: אם כל תא מושווה לתא שלפניו, מאיזה תא הלולאה צריכה להתחיל?</aside>
+</section><section id="a8-prev">
+<p class="eyebrow">⁧שיעור 8 · אחרי הדגמה 2⁩</p>
+<h2>⁧מתחילים מהתא השני⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card ok"><h3>⁧הדגמה 1⁩</h3><p>⁧בכל צעד משווים את התא לתא שלפניו. יש שתי עליות.⁩</p></div>
+<div class="card warn"><h3>⁧הדגמה 2⁩</h3><p>⁧לולאה שמתחילה מאפס קוראת תא שלא קיים, והתוכנית קורסת.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int[] arr = { 3, 5, 5, 2, 8 };</p>
+<p><span class="ln">2 </span> int ups = 0;</p>
+<p><span class="ln">3 </span> for (int i = 1; i &lt; arr.Length; i++)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;if (arr[i] &gt; arr[i - 1])</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;ups++;</p>
+<p><span class="ln">6 </span> <span class="cm">// Rises: 2</span></p>
+</div>
+</div>
+</div>
+<aside>בין 5 ל־5 אין עלייה, ולכן יש שתיים ולא שלוש.</aside>
+</section><section id="a8-sorted">
+<p class="eyebrow">⁧שיעור 8 · אחרי הדגמה 3⁩</p>
+<h2>⁧האם המערך ממוין?⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧דגל⁩</h3><p>⁧מתחיל באמת, והופך לשקר בזוג הראשון שיורד.⁩</p></div>
+<div class="card"><h3>⁧עצירה⁩</h3><p>⁧הדגל נמצא גם בתנאי הלולאה, ולכן היא נעצרת מיד.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> bool sorted = true;</p>
+<p><span class="ln">2 </span> for (int i = 1; i &lt; arr.Length &amp;&amp; sorted; i++)</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (arr[i] &lt; arr[i - 1])</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;sorted = false;</p>
+<p><span class="ln">5 </span> <span class="cm">// 1 4 4 7 6  -&gt;  False</span></p>
+</div>
+</div>
+</div>
+<aside>שני ערכים שווים צמודים לא מקלקלים את הסדר, כי התנאי בודק רק ירידה.</aside>
+</section><section id="a8-run">
+<p class="eyebrow">⁧שיעור 8 · אחרי הדגמה 5⁩</p>
+<h2>⁧רצף נוכחי ורצף ארוך ביותר⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧הרצף הנוכחי⁩</h3><p>⁧גדל באחד אם התא ממשיך, ומתחיל מחדש מאחד אם לא.⁩</p></div>
+<div class="card ok"><h3>⁧הארוך ביותר⁩</h3><p>⁧נבדק אחרי כל צעד, גם כשהרצף עוד לא נגמר.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int run = 1, best = 1;</p>
+<p><span class="ln">2 </span> for (int i = 1; i &lt; arr.Length; i++)</p>
+<p><span class="ln">3 </span> {</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;if (arr[i] == arr[i - 1])</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run++;</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;else</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run = 1;</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;if (run &gt; best)</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;best = run;</p>
+<p><span class="ln">10 </span> }</p>
+<p><span class="ln">11 </span> <span class="cm">// 7 7 2 2 2 9  -&gt;  3</span></p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 4 הרצף הנוכחי הודפס בכל צעד, וזה מה שהכיתה עקבה אחריו.</aside>
+</section><section id="a8-summary">
+<p class="eyebrow">⁧שיעור 8 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧שלושה כללים⁩</h2>
+<div class="lessons" style="grid-template-columns:1fr;">
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">1</p><p class="side">⁧משווים לתא הקודם, ולכן הלולאה מתחילה מהתא השני.⁩</p></div>
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">2</p><p class="side">⁧בדיקה על כל המערך: דגל שמתחיל באמת ונעצר בזוג הראשון שנכשל.⁩</p></div>
+<div class="lesson" style="flex-direction:row-reverse;"><p class="num">3</p><p class="side">⁧רצף: גדל או מתחיל מחדש, ואחרי כל צעד בודקים אם הוא השיא.⁩</p></div>
+</div>
+<aside>שאלה שבודקת תנאי על התא עצמו, למשל מספרים חיוביים, מתחילה דווקא מהתא הראשון.</aside>
+</section><section id="a8-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 8⁩</p>
+<h2>⁧עולה או לא?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int[] a = { 2, 3, 3, 5 };</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. האם כל תא גדול ממש מקודמו?⁩</p>
+<p class="answer fragment">⁧לא, כי יש שני תאים צמודים ששווים שלוש.⁩</p>
+<p class="lead">⁧2. מה האורך של הרצף העולה הארוך ביותר?⁩</p>
+<p class="answer out fragment">2</p>
+</div>
+</div>
+<aside>מי שענה 4 בשאלה השנייה ספר גם זוג שווה כעלייה.</aside>
+</section></div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

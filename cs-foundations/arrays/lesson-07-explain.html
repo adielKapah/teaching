@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מערכים, שיעור 7 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-foundations/index.html">מדמ&quot;ח יסודות (י–י&quot;א)</a> › <a href="../../cs-foundations/arrays/index.html">מערכים</a></nav>
+<p class="dl">⬇ <a href="lesson-07-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="מערכים-שיעור-7-הסבר-החלפה-היפוך-וערבוב">מערכים, שיעור 7 – הסבר:
+החלפה, היפוך וערבוב</h1>
+<p>שם: ____________________ כיתה: ______</p>
+<h2 id="החלפה-בין-שני-תאים">החלפה בין שני תאים</h2>
+<p>כדי להחליף בין שני תאים צריך משתנה עזר. בלי משתנה עזר, הערך הראשון
+נדרס לפני שהספקנו להעביר אותו.</p>
+<pre class="csharp"><code>1 int[] arr = { 5, 8, 2, 9 };
+2 int temp = arr[0];
+3 arr[0] = arr[3];
+4 arr[3] = temp;
+5 // arr: 9 8 2 5</code></pre>
+<p>אם מוותרים על temp, אחרי השורה הראשונה שני התאים כבר מכילים 9, והמערך
+יוצא 9 8 2 9.</p>
+<p>נוח לכתוב פעולה אחת ולהשתמש בה בכל מקום:</p>
+<pre class="csharp"><code>1 public static void Swap(int[] arr, int i, int j)
+2 {
+3 int temp = arr[i];
+4 arr[i] = arr[j];
+5 arr[j] = temp;
+6 }</code></pre>
+<p>הפעולה משנה את המערך עצמו, ולכן היא void ולא מחזירה כלום.</p>
+<h2 id="היפוך-במקום">היפוך במקום</h2>
+<p>מחליפים את התא הראשון עם האחרון, את השני עם הלפני אחרון, וכך הלאה,
+<strong>עד האמצע</strong>.</p>
+<pre class="csharp"><code>1 for (int i = 0; i &lt; arr.Length / 2; i++)
+2 Swap(arr, i, arr.Length - 1 - i);</code></pre>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 55%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>i</th>
+<th>מחליפים בין התאים</th>
+<th>המערך אחרי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td>1 2 3 4 5</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>0 ו־4</td>
+<td>5 2 3 4 1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>1 ו־3</td>
+<td>5 4 3 2 1</td>
+</tr>
+</tbody>
+</table>
+<p>במערך של חמישה תאים התא האמצעי נשאר במקומו. אם הלולאה רצה עד הסוף ולא
+עד האמצע, כל זוג מוחלף פעמיים, והמערך חוזר להיות כמו שהיה.</p>
+<h2 id="ערבוב">ערבוב</h2>
+<p>עוברים על כל התאים, ומחליפים כל תא עם תא שנבחר באקראי:</p>
+<pre class="csharp"><code>1 Random rnd = new Random();
+2 for (int i = 0; i &lt; deck.Length; i++)
+3 {
+4 int k = rnd.Next(0, deck.Length);
+5 Swap(deck, i, k);
+6 }</code></pre>
+<p>הסדר משתנה בכל הרצה, אבל האיברים עצמם לא משתנים: אף איבר לא נעלם ואף
+איבר לא מוכפל. לכן הסכום נשאר אותו סכום.</p>
+<h2 id="בקיצור">בקיצור</h2>
+<ul>
+<li><p>החלפה: משתנה עזר ושלוש שורות, או הפעולה Swap.</p></li>
+<li><p>היפוך: החלפה של זוגות מהקצוות פנימה, רק עד האמצע.</p></li>
+<li><p>ערבוב: כל תא מתחלף עם תא אקראי, ו־rnd.Next לא כולל את הגבול
+העליון.</p></li>
+<li><p>אפשר להיעזר בדף התבניות: ההיפוך הוא החלפה בתוך לולאה על חצי
+מהמערך.</p></li>
+</ul>
+
+</main></body></html>

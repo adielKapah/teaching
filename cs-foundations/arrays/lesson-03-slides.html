@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מערכים, שיעור 3 – מצגת</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #14213D; }
+section { padding: 128px 128px 160px; direction: rtl; text-align: right; background: #FBFBF8; color: #14213D; counter-increment: page; display: flex; flex-direction: column; gap: 36px; }
+section::after { content: counter(page); position: absolute; bottom: 64px; left: 128px; width: 120px; font-size: 24px; color: #6B7488; direction: ltr; text-align: left; }
+h1 { font-family: 'Rubik', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.1; }
+h2 { font-family: 'Rubik', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.15; color: #14213D; }
+h3 { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.45; color: #3D4760; }
+li { font-size: 32px; line-height: 1.45; color: #3D4760; }
+.eyebrow { font-size: 28px; font-weight: 700; color: #B86E0B; letter-spacing: 1px; }
+.lead { font-size: 44px; line-height: 1.35; color: #14213D; }
+
+/* dark opener */
+.dark { background: #14213D; color: #FBFBF8; justify-content: center; }
+.dark h1, .dark h2 { color: #FBFBF8; }
+.dark p { color: #C9D3E6; }
+.dark .eyebrow { color: #F2A541; }
+.dark .lead { color: #FBFBF8; }
+.dark::after { color: #8D9AB5; }
+.goal { font-size: 28px; color: #C9D3E6; border-top: 2px solid #3A4A6B; padding-top: 24px; }
+
+/* accent exit ticket */
+.accent { background: #F2A541; color: #14213D; }
+.accent h2 { color: #14213D; }
+.accent p { color: #14213D; }
+.accent .eyebrow { color: #14213D; }
+.accent::after { color: #14213D; }
+
+/* code */
+.code { direction: ltr; text-align: left; background: #1E2A44; border-radius: 16px; padding: 28px 40px; display: flex; flex-direction: column; }
+.code p { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 26px; line-height: 1.5; color: #E8EDF5; direction: ltr; text-align: left; white-space: nowrap; }
+.code .ln { color: #7C8BA6; }
+.code .cm { color: #F2A541; }
+.code-sm p { font-size: 24px; }
+
+/* layout */
+.row { display: flex; flex-direction: row; gap: 56px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.col-code { flex: 1.6; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.card { background: #EEF1F6; border-radius: 16px; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+.card h3 { color: #14213D; }
+.card p { font-size: 30px; }
+.warn { background: #FCEBD3; }
+.ok { background: #DDEFE9; }
+
+/* cells diagram */
+.cells { direction: ltr; display: flex; flex-direction: row; gap: 12px; }
+.cell { width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cell .box { width: 150px; height: 110px; border: 4px solid #14213D; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; box-sizing: border-box; }
+.cell .box p { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 40px; color: #14213D; font-weight: 700; }
+.cell .idx { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; color: #B86E0B; }
+.cell.hl .box { background: #F2A541; }
+
+/* answer reveal */
+.answer { background: #14213D; color: #FBFBF8; border-radius: 16px; padding: 24px 36px; font-size: 36px; font-weight: 700; }
+.accent .answer { background: #14213D; color: #FBFBF8; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.35s ease; }
+
+/* table */
+.tbl { font-size: 30px; color: #14213D; width: 100%; }
+.tbl-ltr { direction: ltr; }
+
+/* map */
+.lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+.lesson { display: flex; flex-direction: row; gap: 24px; align-items: center; border-bottom: 2px solid #D9DEE8; padding-bottom: 14px; }
+.lesson .num { font-family: 'Rubik', Arial, sans-serif; font-size: 44px; font-weight: 800; color: #B86E0B; width: 56px; }
+.lesson p { font-size: 30px; color: #14213D; }
+.out { direction: ltr; text-align: left; font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+/* lesson 2 deck: layout that does not depend on direction */
+section { direction: ltr; }
+.row { flex-direction: row-reverse; }
+.trio { display: flex; flex-direction: row-reverse; gap: 32px; }
+.trio .card { flex: 1; }
+.cell { width: 200px; }
+.cell .box { width: 200px; }
+.cell .name { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 30px; color: #14213D; }
+.cells { justify-content: center; }
+.answer { text-align: right; }
+.answer.out { text-align: left; }
+.tbl th, .tbl td { text-align: left; vertical-align: middle; }
+.tbl td { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 32px; background: #FFFFFF; }
+.tbl th { background: #14213D; color: #FBFBF8; font-size: 32px; }
+.tbl .he { font-family: 'Heebo', Arial, sans-serif; text-align: right; font-size: 36px; }
+
+/* lesson 3 deck */
+.side { text-align: right; color: #14213D; }
+.cap { text-align: right; font-size: 32px; color: #14213D; }
+.tbl b { color: #B86E0B; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-foundations/index.html">מדמ&quot;ח יסודות (י–י&quot;א)</a> › <a href="../../cs-foundations/arrays/index.html">מערכים</a></nav>
+<h1>מערכים, שיעור 3 – מצגת</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="open" class="dark">
+<p class="eyebrow">⁧מערכים · שיעור 3⁩</p>
+<h1>⁧חיפוש ודגל⁩</h1>
+<p class="lead">⁧האם הכרטיס ברשימה, של מי הוא, והאם כולם עברו?⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים פעולה שמחפשת במערך, ועוצרת ברגע שהתשובה ידועה.⁩</p>
+<aside>המצגת קצרה בכוונה. רוב השיעור הוא קוד חי ב-Visual Studio.</aside>
+</section>
+<section id="problem">
+<p class="eyebrow">⁧שיעור 3 · חימום⁩</p>
+<h2>⁧כמה תאים חייבים לבדוק?⁩</h2>
+<div class="cells">
+<div class="cell"><p class="name">Dana</p><div class="box"><p>412</p></div><p class="idx">0</p></div>
+<div class="cell"><p class="name">Omer</p><div class="box"><p>305</p></div><p class="idx">1</p></div>
+<div class="cell"><p class="name">Noa</p><div class="box"><p>778</p></div><p class="idx">2</p></div>
+<div class="cell"><p class="name">Yael</p><div class="box"><p>150</p></div><p class="idx">3</p></div>
+</div>
+<div class="trio">
+<div class="card"><h3>⁧האם קיים?⁩</h3><p>⁧האם כרטיס 778 ברשימה? וכרטיס 999?⁩</p></div>
+<div class="card"><h3>⁧באיזה מקום?⁩</h3><p>⁧של מי כרטיס 778?⁩</p></div>
+<div class="card"><h3>⁧האם כולם?⁩</h3><p>⁧האם כל המספרים ברשימה זוגיים?⁩</p></div>
+</div>
+<aside>התשובות: 778 נמצא אחרי שלושה תאים. 999 לא נמצא, ורק אחרי ארבעה תאים אפשר לדעת. הכרטיס של Noa. לא כולם זוגיים, ואפשר לעצור כבר ב-305, בתא השני.</aside>
+</section>
+<section id="trap">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 2⁩</p>
+<h2>⁧מה עושה else לדגל?⁩</h2>
+<div class="row">
+<div class="col">
+<h3 class="side">⁧בלי else⁩</h3>
+<div class="code">
+<p><span class="ln">1 </span> if (arr[i] == num)</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;exist = true;</p>
+<p>&#160;</p>
+<p>&#160;</p>
+</div>
+</div>
+<div class="col">
+<h3 class="side">⁧עם else⁩</h3>
+<div class="code">
+<p><span class="ln">1 </span> if (arr[i] == num)</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;exist = true;</p>
+<p><span class="ln">3 </span> <span class="cm">else</span></p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;<span class="cm">exist = false;</span></p>
+</div>
+</div>
+</div>
+<p class="cap">⁧מחפשים את 778. הערך של הדגל אחרי כל תא:⁩</p>
+<div class="fragment">
+<table class="tbl">
+<tr><th style="width:22%">exist</th><th style="width:15%">412</th><th style="width:15%">305</th><th style="width:15%">778</th><th style="width:15%">150</th><th>return</th></tr>
+<tr><td>no else</td><td>False</td><td>False</td><td><b>True</b></td><td><b>True</b></td><td><b>True</b></td></tr>
+<tr><td>with else</td><td>False</td><td>False</td><td><b>True</b></td><td>False</td><td>False</td></tr>
+</table>
+</div>
+<aside>לבקש ניחוש לפני שחושפים את הטבלה. התא האחרון מוחק את התשובה. לכן הבאג לא מתגלה כשמחפשים את 150, שנמצא בתא האחרון.</aside>
+</section>
+<section id="versus">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 4⁩</p>
+<h2>⁧האם קיים, או האם כולם?⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧האם קיים?⁩</h3><p>⁧מחפשים דוגמה אחת שמתאימה.⁩</p></div>
+<div class="code">
+<p><span class="ln">1 </span> bool exist = <span class="cm">false</span>;</p>
+<p><span class="ln">2 </span> if (arr[i] == num)</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;exist = <span class="cm">true</span>;</p>
+</div>
+<p class="answer fragment">⁧מילים בשאלה: יש, מישהו, לפחות אחד⁩</p>
+</div>
+<div class="col">
+<div class="card"><h3>⁧האם כולם?⁩</h3><p>⁧מחפשים דוגמה אחת שסותרת.⁩</p></div>
+<div class="code">
+<p><span class="ln">1 </span> bool all = <span class="cm">true</span>;</p>
+<p><span class="ln">2 </span> if (grades[i] &lt; 55)</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;all = <span class="cm">false</span>;</p>
+</div>
+<p class="answer fragment">⁧מילים בשאלה: כל, כולם, אף אחד לא⁩</p>
+</div>
+</div>
+<aside>לפני החשיפה לשאול: אילו מילים בשאלה מגלות באיזו תבנית לבחור? גם "אף אחד לא נכשל" היא שאלה מסוג "כולם": מתחילים מ-true ומחפשים מישהו שנכשל.</aside>
+</section>
+<section id="place">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 5⁩</p>
+<h2>⁧ומה אם הערך לא נמצא?⁩</h2>
+<div class="cells">
+<div class="cell"><p class="name">Dana</p><div class="box"><p>412</p></div><p class="idx">0</p></div>
+<div class="cell"><p class="name">Omer</p><div class="box"><p>305</p></div><p class="idx">1</p></div>
+<div class="cell hl"><p class="name">Noa</p><div class="box"><p>778</p></div><p class="idx">2</p></div>
+<div class="cell"><p class="name">Yael</p><div class="box"><p>150</p></div><p class="idx">3</p></div>
+</div>
+<table class="tbl">
+<tr><th style="width:40%">code</th><th style="width:16%">result</th><th class="he">⁧מה קיבלנו⁩</th></tr>
+<tr><td>Position(codes, 778)</td><td>2</td><td class="he">⁧המקום של הכרטיס⁩</td></tr>
+<tr><td>names[2]</td><td>Noa</td><td class="he">⁧השם של בעלת הכרטיס⁩</td></tr>
+<tr><td>Position(codes, 999)</td><td>-1</td><td class="he">⁧סימן שהכרטיס לא נמצא⁩</td></tr>
+<tr><td>names[-1]</td><td>crash</td><td class="he">⁧אין מקום כזה, ולכן בודקים קודם⁩</td></tr>
+</table>
+<aside>למה דווקא מינוס 1? כי 0 הוא מקום אמיתי, של Dana. צריך מספר שלא יכול להיות מקום.</aside>
+</section>
+<section id="summary">
+<p class="eyebrow">⁧שיעור 3 · נשאר על הלוח בזמן התרגול⁩</p>
+<h2>⁧שלוש תבניות חיפוש⁩</h2>
+<table class="tbl">
+<tr><th style="width:29%">start</th><th style="width:33%">inside the loop</th><th style="width:20%">continue while</th><th class="he">⁧השאלה⁩</th></tr>
+<tr><td>bool exist = false;</td><td>if (arr[i] == num)<br>&#160;&#160;exist = true;</td><td>!exist</td><td class="he">⁧האם קיים?⁩</td></tr>
+<tr><td>bool all = true;</td><td>if (grades[i] &lt; 55)<br>&#160;&#160;all = false;</td><td>all</td><td class="he">⁧האם כולם?⁩</td></tr>
+<tr><td>int place = -1;</td><td>if (arr[i] == num)<br>&#160;&#160;place = i;</td><td>place == -1</td><td class="he">⁧באיזה מקום?⁩</td></tr>
+</table>
+<div class="code">
+<p><span class="ln">1 </span> for (int i = 0; i &lt; arr.Length <span class="cm">&amp;&amp; !exist</span>; i++)</p>
+</div>
+<aside>העמודה השלישית היא מה שמוסיפים לתנאי הלולאה, אחרי הסימן וגם. השקף נשאר מוקרן כל 20 דקות התרגול.</aside>
+</section>
+<section id="exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 3⁩</p>
+<h2>⁧שתי שאלות, כל אחד לבד⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧1. מחפשים את 3. מה ערך הדגל בסוף, ומה היה צריך להיות?⁩</p>
+<div class="code">
+<p><span class="ln">1 </span> int[] arr = { 6, 3, 8 };</p>
+<p><span class="ln">2 </span> // inside the loop:</p>
+<p><span class="ln">3 </span> if (arr[i] == 3) exist = true;</p>
+<p><span class="ln">4 </span> else exist = false;</p>
+</div>
+<p class="answer fragment">⁧יוצא False, והיה צריך להיות True⁩</p>
+</div>
+<div class="col">
+<p class="lead">⁧2. החיפוש החזיר מינוס 1. מה זה אומר, ומה יקרה בשורה 3?⁩</p>
+<div class="code">
+<p><span class="ln">1 </span> int place = Position(codes, 999);</p>
+<p><span class="ln">2 </span> // place is -1</p>
+<p><span class="ln">3 </span> Console.WriteLine(names[place]);</p>
+<p>&#160;</p>
+</div>
+<p class="answer fragment">⁧הכרטיס לא נמצא, והתוכנית תקרוס⁩</p>
+</div>
+</div>
+<aside>מי שטעה בשאלה 1 חוזר לשקף 3. מי שטעה בשאלה 2 חוזר לשקף 5.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

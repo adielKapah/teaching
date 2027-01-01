@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי לסדנת מערך, מחרוזות ומחלקות</title>
+<meta name="claude:search" content="Runnable C# live-coding projects for a bagrut review workshop on arrays, strings and classes: shifting, counter arrays, exact-size arrays, runs, Substring, palindromes, a composite class and loops over an existing array of objects. Three lesson projects with a download and a copy button. קוד חי, מערך, מחרוזות, מחלקות, מערך עצמים.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#0f5c6e,#0a3d49);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי לסדנת מערך, מחרוזות ומחלקות</h1><p>שבוע 15 בחזרה לבגרות: תבניות מערך, מחרוזות, ומחלקות עם מערך עצמים קיים. הקוד שמקלידים מול הכיתה, מוכן להרצה.</p><nav><a href="#run">איך מריצים</a><a href="#lesson1">שיעור 1</a><a href="#lesson2">שיעור 2</a><a href="#lesson3">שיעור 3</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">בכל שיעור יש הדגמות עם באג מתוכנן: בשיעור 1 הזזה מההתחלה ורצף אחרון שלא נבדק, בשיעור 2 הפרמטר השני של Substring (התוכנית ממשיכה אחרי החריגה), ובשיעור 3 השוואת עצמים עם הסימן == ולולאה בלי התנאי שהאינדקסים שונים.</p></section>
+<section id="lesson1"><h2>שיעור 1: מערך – תבניות הבגרות</h2><p>הזזה ימינה והכנסה לתא הראשון, באג של הזזה מההתחלה, מערך מונים, מערך חדש בגודל מדויק, ובאג של הרצף האחרון. מקלידים מספר מ־1 עד 5.</p>
+<div class="row"><button class="dl" id="d0" data-n="ArraysLesson" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Live code: arrays, strings and classes workshop, lesson 1 (arrays). Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Print(int[] arr)
+    {
+        for (int i = 0; i &lt; arr.Length; i++)
+            Console.Write(arr[i] + " ");
+        Console.WriteLine();
+    }
+
+    // Shift right from the end, then put x in cell 0 (if x is not there yet)
+    static void InsertFront(int[] arr, int x)
+    {
+        for (int i = 0; i &lt; arr.Length; i++)
+            if (arr[i] == x)
+                return;
+        for (int i = arr.Length - 1; i &gt; 0; i--)
+            arr[i] = arr[i - 1];
+        arr[0] = x;
+    }
+
+    static void Demo1()   // shift right and insert at the front
+    {
+        int[] arr = { 1, 2, 3, 4, 5 };
+        InsertFront(arr, 9);
+        Print(arr);
+        InsertFront(arr, 3);
+        Print(arr);
+    }
+
+    static void Demo2()   // planned bug: the shift loop runs forward
+    {
+        int[] arr = { 1, 2, 3, 4, 5 };
+        for (int i = 1; i &lt; arr.Length; i++)
+            arr[i] = arr[i - 1];
+        arr[0] = 9;
+        Print(arr);
+    }
+
+    // Counter array: counts[d] holds how many times the digit d appears
+    static int MostCommonDigit(int[] arr)
+    {
+        int[] counts = new int[10];
+        for (int i = 0; i &lt; arr.Length; i++)
+            counts[arr[i]]++;
+        int best = 0;
+        for (int d = 1; d &lt; 10; d++)
+            if (counts[d] &gt; counts[best])
+                best = d;
+        return best;
+    }
+
+    static void Demo3()   // counter array by index
+    {
+        Console.WriteLine(MostCommonDigit(new int[] { 4, 7, 4, 1, 7, 9 }));
+        Console.WriteLine(MostCommonDigit(new int[] { 5, 5, 2, 2, 2 }));
+    }
+
+    // New array of the exact size: count, create, fill with a separate index
+    static int[] EvensOnly(int[] arr)
+    {
+        int count = 0;
+        for (int i = 0; i &lt; arr.Length; i++)
+            if (arr[i] % 2 == 0)
+                count++;
+        int[] res = new int[count];
+        int j = 0;
+        for (int i = 0; i &lt; arr.Length; i++)
+            if (arr[i] % 2 == 0)
+            {
+                res[j] = arr[i];
+                j++;
+            }
+        return res;
+    }
+
+    static void Demo4()   // new array of the exact size
+    {
+        Print(EvensOnly(new int[] { 3, 8, 5, 2, 2, 7 }));
+        Console.WriteLine(EvensOnly(new int[] { 1, 3 }).Length);
+    }
+
+    static int LongestRun(int[] arr)
+    {
+        int len = 1, max = 1;
+        for (int i = 1; i &lt; arr.Length; i++)
+        {
+            if (arr[i] == arr[i - 1])
+                len++;
+            else
+                len = 1;
+            if (len &gt; max)
+                max = len;
+        }
+        return max;
+    }
+
+    static int LongestRunBug(int[] arr)   // checks max only when a run breaks
+    {
+        int len = 1, max = 1;
+        for (int i = 1; i &lt; arr.Length; i++)
+        {
+            if (arr[i] == arr[i - 1])
+                len++;
+            else
+            {
+                if (len &gt; max)
+                    max = len;
+                len = 1;
+            }
+        }
+        return max;
+    }
+
+    static void Demo5()   // planned bug: the last run is never checked
+    {
+        int[] a = { 2, 2, 5, 5, 5, 1, 5, 5 };
+        int[] b = { 1, 4, 4, 6, 6, 6, 6 };
+        Console.WriteLine(LongestRunBug(a) + " " + LongestRunBug(b));
+        Console.WriteLine(LongestRun(a) + " " + LongestRun(b));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine("1 Insert front   2 Bug: forward shift   3 Counter array   4 Exact-size array   5 Bug: last run   0 Exit");
+        Console.Write("Demo: ");
+        string choice = Console.ReadLine();
+        while (choice != "0")
+        {
+            switch (choice)
+            {
+                case "1": Demo1(); break;
+                case "2": Demo2(); break;
+                case "3": Demo3(); break;
+                case "4": Demo4(); break;
+                case "5": Demo5(); break;
+                default: Console.WriteLine("No such demo"); break;
+            }
+            Console.Write("Demo: ");
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="lesson2"><h2>שיעור 2: מחרוזות</h2><p>פקודות בסיס ומלכודת התווים, באג של Substring, פלינדרום באורך 3, דחיסה ואנגרמה עם מערך מונים. מקלידים מספר מ־1 עד 5.</p>
+<div class="row"><button class="dl" id="d1" data-n="StringsLesson" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b1" data-for="c1">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c1">using System;
+
+// Live code: arrays, strings and classes workshop, lesson 2 (strings). Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static void Demo1()   // Substring(start, length), IndexOf, the last char, and a char trap
+    {
+        string s = "computer";
+        Console.WriteLine(s.Substring(3, 2) + " " + s.IndexOf('t') + " " + s[s.Length - 1]);
+        char a = 'a';
+        char b = 'b';
+        Console.WriteLine(a + b);
+        Console.WriteLine("" + a + b);
+    }
+
+    static void Demo2()   // planned bug: the second parameter of Substring is a length
+    {
+        string s = "xxabxx";
+        int count = 0;
+        for (int i = 0; i &lt; s.Length - 1; i++)
+            if (s.Substring(i, i + 2) == "ab")
+                count++;
+        Console.WriteLine(count);
+    }
+
+    static bool IsPal(string s)
+    {
+        for (int i = 0; i &lt; s.Length / 2; i++)
+            if (s[i] != s[s.Length - 1 - i])
+                return false;
+        return true;
+    }
+
+    // Uses IsPal on every piece of length 3
+    static int CountPal3(string s)
+    {
+        int count = 0;
+        for (int i = 0; i &lt;= s.Length - 3; i++)
+            if (IsPal(s.Substring(i, 3)))
+                count++;
+        return count;
+    }
+
+    static void Demo3()   // a method that uses a method
+    {
+        Console.WriteLine(CountPal3("abacaba") + " " + CountPal3("aaaa") + " " + CountPal3("ab"));
+    }
+
+    // A run of equal chars becomes the char and its count
+    static string Compress(string s)
+    {
+        string res = "";
+        int count = 1;
+        for (int i = 1; i &lt; s.Length; i++)
+        {
+            if (s[i] == s[i - 1])
+                count++;
+            else
+            {
+                res = res + s[i - 1] + count;
+                count = 1;
+            }
+        }
+        res = res + s[s.Length - 1] + count;
+        return res;
+    }
+
+    static void Demo4()   // runs in a string (spiral: lesson 1)
+    {
+        Console.WriteLine(Compress("aaabcc") + " " + Compress("x") + " " + Compress("abbb"));
+    }
+
+    // Counter array of 26 letters: +1 for a, -1 for b
+    static bool IsAnagram(string a, string b)
+    {
+        if (a.Length != b.Length)
+            return false;
+        int[] counts = new int[26];
+        for (int i = 0; i &lt; a.Length; i++)
+        {
+            counts[a[i] - 'a']++;
+            counts[b[i] - 'a']--;
+        }
+        for (int i = 0; i &lt; 26; i++)
+            if (counts[i] != 0)
+                return false;
+        return true;
+    }
+
+    static void Demo5()   // a counter array on letters (spiral: lesson 1)
+    {
+        Console.WriteLine(IsAnagram("listen", "silent") + " " + IsAnagram("aab", "abb"));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine("1 Basics   2 Bug: Substring   3 Pal of length 3   4 Compress   5 Anagram   0 Exit");
+        Console.Write("Demo: ");
+        string choice = Console.ReadLine();
+        while (choice != "0")
+        {
+            try
+            {
+                switch (choice)
+                {
+                    case "1": Demo1(); break;
+                    case "2": Demo2(); break;
+                    case "3": Demo3(); break;
+                    case "4": Demo4(); break;
+                    case "5": Demo5(); break;
+                    default: Console.WriteLine("No such demo"); break;
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("Crash: " + e.GetType().Name);
+            }
+            Console.Write("Demo: ");
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="lesson3"><h2>שיעור 3: מחלקות ומערך עצמים קיים</h2><p>מחלקת שעה עם בדיקת תקינות, טיסה כמחלקה מורכבת, באג של השוואה עם הסימן ==, לולאה מקוננת, הטיסה הארוכה ביותר ותכונה שהיא מערך. מקלידים מספר מ־1 עד 5.</p>
+<div class="row"><button class="dl" id="d2" data-n="ClassesLesson" data-z="UEsDBBQAAAAIAIpFmV2oyyLrbwYAAJUXAAAYAAAAQ2xhc3Nlc0xlc3Nvbi9Qcm9ncmFtLmNz1VhZc9s2EH73r9joIUNWjKKzSXx0JnaaNDNOJlO70+l4/ACRkAhHAlQC9DEe//cuDpLgIcltn4IHH8Bi98MeHxbMJeNLuHiQiq6PDg5ev4ZzdkshFgk9BJJl5EFGIFWGUhIITyBeESmphDuRfZep2ESwolIKDhMI3Fo4gMuHDQUCCV0L4Pl6TjMIRq9mYQQigyEoAfSeqcGB2QGXbE0PHg8AxyZjt0RRYFxBKvJMHrWm14zniuKCWUHEn/ktWbEE8GeOyOY0FmsKQ7sxn69YbCwEpc7I1xMaOWtdD7aAwEjBLycI9eVLuweOT2A8CUsxPVTK5MCunvho9aArSbcLD49q9hyU0mLxP9qcveuwWayfVM7Ybbfa4Cw/Hfju0e74RNVvGl0QwiNkVOUZd2dC4bbsF6vRly6wNJTPhVjBZ3lBMAQ6DiBUSrOm232LcHJihQYeKM8t/nKJo+tczvQpXYhsl/Eq5i/aluv+r+E8bgkfNQ9UhvKZkLV7ncCl2O+voOWnn+DnIfQ7rIXwqjilkykqoAuHuKVZxhLqih8uxYX5I2gCcetrzK1er1LaneDHMBrW/Wn2Dc3Glu8s2D70Dr31pwMEannj44otU9VgDodHM1idO4wvE7rpmEWiO6qd3moOPF1RuT8q9zRdYUpNC+OZKvvlCu7FhRJBOY+acN5gaMfBQcBAnqFGv9yMhXptGmAo+oFufEltsiPNPuQZUUzwVkirbYMqFfV5awCRec/EekMyjKtKM5EvU1fmEXCh4I6pFEu1VY9aAgGSDI3QwHp6Z45rHI4/yqw2JwxbGXGh8oTyLSnBUUPrOrm6hmVGkvI+cUidosDbam8N3hl0vY4xrCzoYfXqaXpnTPHrrgjfCry7Lqj6pMXNJcWsqaUOoVVyxa5Rz7IZxUTgbwrvsVbJkrbiqJXIfF2/b5AKwVox8/jr2BkZnFO+VClO9fv1ItVK+icVllalBhZJqAVfN9RtIbkzkXP1fo48Y9Dcd4GPtcz/h68ZqPLjL4UtfxhL/X7rYGa+lWbfMoH61i7NsBAuU2q7JWASlthB8QiIxDNgelCYk2WWKyMrFZZcwS+Ye6eCZEkrcOXywvyhc+ixBllnlOOo3vlfo15kZkyX8zaCyTD0JkbjCIZhGO1QMPYVjIZa3p8YRTCa7dYw2Q1hshfCtAZh2oTwxqgM4akVIeeiWpo5L5vK+oA96AjZ0MQpFhwrOo8VZpHhJwKmd2TqAeKUxt+j8qLTNcixb11TlYpENiJkmFaNXHEbjO8imHn3v5UY+xLakdNhS2biy4xnEbzxZc4QsljRwZ8ZU/SccRqgWbwTQd+JarJHclB2P2ocVttGHrHjQrjTe+PCe5sVQZckMM+Xh7oJiwv6z+iCZpTHVFrqt5341qTG87q83wV+cTW8HlR31H7Z+sWyuBpfP2NTeVviefSW9uVS1Pg3zAolTUEXZalSgjeCsLeXm8X3ELlFn+CKFpX6ZlD6gdN07R+c/Z1XgGXQrPomK3RRnxPt5r46Z5jLNzdGcT9WgXdV1dTfWPU3HepvmtSqh6ZXpjvnG92kuy3ItM2AuIWb67CtQ48S24LgI6YOTtuw6+29tcgGnv2qaTKJ7yXD04602F4MzYid5st20GyyYFJYl/xAMfzhI9cLKE/C3m42mxRsxqlUSGYrITb2LugMWKtKHXN5kLrSoi5VkchHxhPLISvBl4gAEsdwkZ7lujXVLEOxpXsoGMWiU63jGEY6t3r2sof55EHudZCcn2v0uqXDGj0jRTvyp9KL7RZabYe+DoU9A8pzqmU3FKT4Tiz/IQ3/DW3orJsWWafPrd/WQLj+BiaVfl7Y1lEsQMxvaKyaN2ctzp2Z1TQ3K8wR+8HONTvcZIG1RhS2OXPsARrG3MsHiodL8RLqfRUEe7Sp5wQ5KJ8t2DO+HXYvYdPzbta9NG70Ot4Sdoyj4e4+SA7Kh0/Z2ciB9654O9vhpi+EtV++HZwysl0awBhOXd8DMHFkgX9OwUWmqFaAGbyvuxjnhvDrPVNbUyjo6bAd1nKs+PqQChZrci02/E5J4qecHncpw4dg4GRfmG8q2y4RickQp4VwvRweW8URE0mhN+odFp30EcwzSr4fbZEcO8nxXsmJk5zslZw6yeleyZmTnO2QTOiC5Ct12BXtrwIfu+gc/eW6163iqfbf3igabM8J4VP5yvwHUEsDBBQAAAAIAIpFmV1A0zz5lAAAAOkAAAAiAAAAQ2xhc3Nlc0xlc3Nvbi9DbGFzc2VzTGVzc29uLmNzcHJval3PwQ6CMAyA4fuegvgAzKOH2Rt4Ao3yAhOqAaZdShfk7R2SGMKp6Zf/0JoLU4e1JLemP+6KtmYa6CFpmVVppB0olSQmRh5ZphNT8BAl2jmID1JNHiH7oNGrfQkqy0+UnO0LR+Ie3iiHdG/01pf6Ss7lxKPlBgrbERu9piUqg3P27hCadpin0X+Zz9SbO9VP5vdAfQFQSwECFAMUAAAACACKRZldqMsi628GAACVFwAAGAAAAAAAAAAAAAAAgAEAAAAAQ2xhc3Nlc0xlc3Nvbi9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAikWZXUDTPPmUAAAA6QAAACIAAAAAAAAAAAAAAIABpQYAAENsYXNzZXNMZXNzb24vQ2xhc3Nlc0xlc3Nvbi5jc3Byb2pQSwUGAAAAAAIAAgCWAAAAeQcAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b2" data-for="c2">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c2">using System;
+
+// Live code: arrays, strings and classes workshop, lesson 3 (classes). Type a demo number (1-5), or 0 to exit.
+class Time
+{
+    private int hours;
+    private int minutes;
+
+    // Invalid values become 0
+    public Time(int hours, int minutes)
+    {
+        if (hours &gt;= 0 &amp;&amp; hours &lt;= 23)
+            this.hours = hours;
+        else
+            this.hours = 0;
+        if (minutes &gt;= 0 &amp;&amp; minutes &lt;= 59)
+            this.minutes = minutes;
+        else
+            this.minutes = 0;
+    }
+
+    public int GetHours() { return hours; }
+    public int GetMinutes() { return minutes; }
+
+    public bool IsSame(Time other)
+    {
+        return hours == other.GetHours() &amp;&amp; minutes == other.GetMinutes();
+    }
+
+    public bool IsBefore(Time other)
+    {
+        if (hours != other.GetHours())
+            return hours &lt; other.GetHours();
+        return minutes &lt; other.GetMinutes();
+    }
+
+    public int MinutesTo(Time other)
+    {
+        return (other.GetHours() * 60 + other.GetMinutes()) - (hours * 60 + minutes);
+    }
+
+    public override string ToString()
+    {
+        string m = "" + minutes;
+        if (minutes &lt; 10)
+            m = "0" + m;
+        return hours + ":" + m;
+    }
+}
+
+class Flight
+{
+    private string code;
+    private Time dep;
+    private Time arr;
+
+    public Flight(string code, Time dep, Time arr)
+    {
+        this.code = code;
+        this.dep = dep;
+        this.arr = arr;
+    }
+
+    public string GetCode() { return code; }
+    public Time GetDep() { return dep; }
+
+    public int Duration()
+    {
+        return dep.MinutesTo(arr);
+    }
+
+    // Compares through IsSame, not with ==
+    public bool SameDeparture(Flight other)
+    {
+        return dep.IsSame(other.GetDep());
+    }
+}
+
+class Student
+{
+    private string name;
+    private int[] grades;
+
+    public Student(string name, int n)
+    {
+        this.name = name;
+        grades = new int[n];
+    }
+
+    public void SetGrade(int i, int g) { grades[i] = g; }
+
+    public double Average()
+    {
+        int sum = 0;
+        for (int i = 0; i &lt; grades.Length; i++)
+            sum += grades[i];
+        return (double)sum / grades.Length;
+    }
+
+    public int CountAbove(int x)
+    {
+        int count = 0;
+        for (int i = 0; i &lt; grades.Length; i++)
+            if (grades[i] &gt; x)
+                count++;
+        return count;
+    }
+}
+
+class Program
+{
+    // The array is given, as in the bagrut
+    static Flight[] Board()
+    {
+        Flight[] flights = {
+            new Flight("LY1", new Time(8, 30), new Time(12, 0)),
+            new Flight("LY2", new Time(10, 0), new Time(11, 15)),
+            new Flight("LY3", new Time(8, 30), new Time(13, 0)),
+            new Flight("LY4", new Time(14, 0), new Time(17, 30)) };
+        return flights;
+    }
+
+    static void Demo1()   // constructor with a validity check, ToString, inner methods
+    {
+        Time t1 = new Time(9, 5);
+        Time t2 = new Time(11, 40);
+        Time t3 = new Time(25, 70);
+        Console.WriteLine(t1 + " " + t3);
+        Console.WriteLine(t1.IsBefore(t2) + " " + t1.MinutesTo(t2));
+    }
+
+    static void Demo2()   // planned bug: == compares references, not values
+    {
+        Flight[] f = Board();
+        Console.WriteLine(f[0].Duration());
+        Console.WriteLine(f[0].SameDeparture(f[2]));
+        Console.WriteLine(f[0].GetDep() == f[2].GetDep());
+    }
+
+    // Prints the flights that no other flight leaves at the same time
+    static void UniqueDepartures(Flight[] flights)
+    {
+        for (int i = 0; i &lt; flights.Length; i++)
+        {
+            bool unique = true;
+            for (int j = 0; j &lt; flights.Length; j++)
+                if (i != j &amp;&amp; flights[i].SameDeparture(flights[j]))
+                    unique = false;
+            if (unique)
+                Console.Write(flights[i].GetCode() + " ");
+        }
+        Console.WriteLine();
+    }
+
+    static void UniqueDeparturesBug(Flight[] flights)   // no i != j
+    {
+        for (int i = 0; i &lt; flights.Length; i++)
+        {
+            bool unique = true;
+            for (int j = 0; j &lt; flights.Length; j++)
+                if (flights[i].SameDeparture(flights[j]))
+                    unique = false;
+            if (unique)
+                Console.Write(flights[i].GetCode() + " ");
+        }
+        Console.WriteLine("(end)");
+    }
+
+    static void Demo3()   // nested loop with i != j
+    {
+        UniqueDepartures(Board());
+        UniqueDeparturesBug(Board());
+    }
+
+    // Finds the longest duration, then prints every flight with it
+    static void PrintLongest(Flight[] flights)
+    {
+        int max = flights[0].Duration();
+        for (int i = 1; i &lt; flights.Length; i++)
+            if (flights[i].Duration() &gt; max)
+                max = flights[i].Duration();
+        for (int i = 0; i &lt; flights.Length; i++)
+            if (flights[i].Duration() == max)
+                Console.Write(flights[i].GetCode() + " ");
+        Console.WriteLine();
+    }
+
+    static void Demo4()   // max over an existing array of objects
+    {
+        PrintLongest(Board());
+    }
+
+    static void Demo5()   // a class with an int array attribute
+    {
+        Student s = new Student("Noa", 4);
+        s.SetGrade(0, 80);
+        s.SetGrade(1, 95);
+        s.SetGrade(2, 70);
+        s.SetGrade(3, 100);
+        Console.WriteLine(s.Average() + " " + s.CountAbove(85));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine("1 Time   2 Bug: ==   3 i != j   4 Longest flight   5 Array attribute   0 Exit");
+        Console.Write("Demo: ");
+        string choice = Console.ReadLine();
+        while (choice != "0")
+        {
+            switch (choice)
+            {
+                case "1": Demo1(); break;
+                case "2": Demo2(); break;
+                case "3": Demo3(); break;
+                case "4": Demo4(); break;
+                case "5": Demo5(); break;
+                default: Console.WriteLine("No such demo"); break;
+            }
+            Console.Write("Demo: ");
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

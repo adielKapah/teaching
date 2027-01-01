@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 10 – מערך דו־ממדי: חוברת עבודה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-foundations/index.html">מדמ&quot;ח יסודות (י–י&quot;א)</a> › <a href="../../cs-foundations/arrays-2d/index.html">מערך דו־ממדי</a></nav>
+<p class="dl">⬇ <a href="lesson-10-booklet.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-10-מערך-דוממדי-חוברת-עבודה">יחידה 10 – מערך דו־ממדי: חוברת
+עבודה</h1>
+<p>שם: ____________________ כיתה: ________</p>
+<p><strong>הוראות</strong></p>
+<ul>
+<li><p>התרגילים בכל שיעור מסודרים מהקל לקשה. ליד מספר התרגיל מופיעים
+פסים שמראים את רמת הקושי.</p></li>
+<li><p>כתבו את כל הקוד ב-C#‏. אין צורך לבדוק את תקינות הקלט.</p></li>
+<li><p>מותר ורצוי להיעזר בדף הפקודות ובדף התבניות שלכם. בסוף כל שיעור
+הוסיפו לדף התבניות את הפעולות החדשות שכתבתם.</p></li>
+<li><p>בשאלות "מה יודפס" ובטבלאות מעקב: קודם עונים על הדף, ורק אחר כך
+מריצים במחשב ובודקים.</p></li>
+</ul>
+<h2 id="שיעור-1-הגדרה-גישה-ו-getlength">שיעור 1 – הגדרה, גישה
+ו-GetLength</h2>
+<p>מערך דו־ממדי הוא טבלה של תאים מאותו טיפוס, עם <strong>שורות</strong>
+ו<strong>עמודות</strong>. לכל תא יש שני אינדקסים: קודם השורה ואחריה
+העמודה. גם כאן המספור מתחיל ב-0.</p>
+<pre class="csharp"><code>1 int[,] mat = new int[3, 4]; // 3 rows, 4 columns, all cells are 0
+2 mat[1, 2] = 7; // row 1, column 2
+3 int rows = mat.GetLength(0); // 3
+4 int cols = mat.GetLength(1); // 4
+5 int all = mat.Length; // 12 = all the cells
+6 int[,] m = { { 4, 7, 1 }, { 2, 0, 5 } }; // 2 rows, 3 columns</code></pre>
+<p>כדי לעבור על כל התאים משתמשים בלולאה מקוננת: הלולאה החיצונית עוברת על
+השורות, והפנימית על העמודות.</p>
+<pre class="csharp"><code>1 for (int r = 0; r &lt; mat.GetLength(0); r++)
+2 {
+3 for (int c = 0; c &lt; mat.GetLength(1); c++)
+4 Console.Write(mat[r, c] + &quot; &quot;);
+5 Console.WriteLine();
+6 }</code></pre>
+<h3 id="תרגיל-1">תרגיל 1 ▂</h3>
+<p>נתון המערך הבא. כתבו את הערך של כל ביטוי בטבלה.</p>
+<pre class="csharp"><code>1 int[,] m = { { 4, 7, 1, 9 },
+2 { 2, 0, 5, 3 },
+3 { 8, 6, 2, 1 } };</code></pre>
+<table>
+<colgroup>
+<col style="width: 69%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ביטוי</th>
+<th>ערך</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>m[0, 3]</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>m[2, 0]</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>m[1, 1] + m[2, 2]</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>m.GetLength(0)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>m.GetLength(1)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>m.Length</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-2">תרגיל 2 ▂</h3>
+<p>ציירו את המערך a אחרי ביצוע הקוד: טבלה של 2 שורות ו-3 עמודות, ובכל תא
+הערך שלו.</p>
+<pre class="csharp"><code>1 int[,] a = new int[2, 3];
+2 a[0, 0] = 5;
+3 a[1, 2] = a[0, 0] * 2;
+4 a[0, 1] = a[1, 2] - 3;</code></pre>
+<h3 id="תרגיל-3">תרגיל 3 ▂</h3>
+<p>מה יודפס?</p>
+<pre class="csharp"><code>1 int[,] t = new int[3, 4];
+2 for (int r = 0; r &lt; 3; r++)
+3 for (int c = 0; c &lt; 4; c++)
+4 t[r, c] = r * 10 + c;
+5 for (int r = 0; r &lt; 3; r++)
+6 {
+7 for (int c = 0; c &lt; 4; c++)
+8 Console.Write(t[r, c] + &quot; &quot;);
+9 Console.WriteLine();
+10 }</code></pre>
+<h3 id="תרגיל-4">תרגיל 4 ▂▄</h3>
+<p>בקוד הבא יש <strong>שלוש</strong> שגיאות. לכל שגיאה כתבו את מספר
+השורה, האם זו שגיאת קומפילציה או שגיאה בזמן ריצה, ואיך מתקנים.</p>
+<pre class="csharp"><code>1 int[,] m = new int[3, 4];
+2 m[3, 0] = 1;
+3 Console.WriteLine(m[1][2]);
+4 for (int r = 0; r &lt; m.GetLength(1); r++)
+5 for (int c = 0; c &lt; m.GetLength(0); c++)
+6 m[r, c] = 0;</code></pre>
+<h3 id="תרגיל-5">תרגיל 5 ▂▄</h3>
+<p>כתבו תוכנית שיוצרת מערך של 4 שורות ו-5 עמודות, ממלאת אותו במספרים
+אקראיים בין 1 ל-9 (כולל), ומדפיסה אותו כטבלה: כל שורה של המערך בשורה
+נפרדת.</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 37%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>אין</td>
+<td>4 שורות של 5 מספרים, למשל 3 9 1 4 7</td>
+<td>המספרים מוגרלים, לכן הפלט משתנה בכל הרצה</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-6">תרגיל 6 ▂▄</h3>
+<p>כתבו תוכנית ששומרת לוח כפל של 5 על 5 במערך דו־ממדי: בתא [r, c] נמצאת
+המכפלה של r + 1 ב-c + 1. אחר כך התוכנית קולטת שני מספרים בין 1 ל-5
+ומדפיסה את המכפלה שלהם <strong>מתוך המערך</strong>, בלי לחשב אותה
+מחדש.</p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 65%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4, 5</td>
+<td>20</td>
+<td>הערך נמצא בתא [3, 4]</td>
+</tr>
+<tr class="even">
+<td>3, 3</td>
+<td>9</td>
+<td>הערך נמצא בתא [2, 2]</td>
+</tr>
+</tbody>
+</table>
+<p>איזה תא במערך שומר את התוצאה של 2 כפול 4? ואיזה את התוצאה של 4 כפול
+2?</p>
+<h3 id="תרגיל-7">תרגיל 7 ▂▄</h3>
+<p>מה יודפס? (מלכודת)</p>
+<pre class="csharp"><code>1 int[,] m = new int[2, 3];
+2 for (int r = 0; r &lt; 2; r++)
+3 for (int c = 0; c &lt; 3; c++)
+4 m[r, c] = r + c;
+5 Console.WriteLine(m.Length + &quot; &quot; + m.GetLength(1) + &quot; &quot; + m[1, 2]);</code></pre>
+<h3 id="תרגיל-8">תרגיל 8 ▂▄▆</h3>
+<p>עקבו אחרי הקוד ומלאו את טבלת המעקב. בסוף ציירו את המערך s.</p>
+<pre class="csharp"><code>1 int[,] s = new int[3, 3];
+2 int k = 1;
+3 for (int r = 0; r &lt; 3; r++)
+4 for (int c = 0; c &lt; 3; c++)
+5 {
+6 if (r % 2 == 0)
+7 s[r, c] = k;
+8 else
+9 s[r, 2 - c] = k;
+10 k++;
+11 }</code></pre>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 39%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>r</th>
+<th>c</th>
+<th>k (לפני שורה 10)</th>
+<th>התא שקיבל ערך</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>s[0, 0]</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>למה לדעתכם קוראים לצורת המילוי הזו "נחש"?</p>
+<h2 id="שיעור-2-מעבר-על-שורות-ועל-עמודות">שיעור 2 – מעבר על שורות ועל
+עמודות</h2>
+<p>יש שתי דרכים לעבור על כל התאים. כשהלולאה החיצונית היא על השורות,
+עוברים שורה אחרי שורה. כשהלולאה החיצונית היא על העמודות, עוברים עמודה
+אחרי עמודה. בשתי הדרכים מבקרים בכל תא פעם אחת, ובשתיהן כותבים mat[r, c]:
+האינדקס של השורה תמיד ראשון.</p>
+<pre class="csharp"><code>1 // row by row
+2 for (int r = 0; r &lt; mat.GetLength(0); r++)
+3 for (int c = 0; c &lt; mat.GetLength(1); c++)
+4 Console.Write(mat[r, c] + &quot; &quot;);
+5
+6 // column by column
+7 for (int c = 0; c &lt; mat.GetLength(1); c++)
+8 for (int r = 0; r &lt; mat.GetLength(0); r++)
+9 Console.Write(mat[r, c] + &quot; &quot;);</code></pre>
+<p>אם המערך מגיע כפרמטר לפעולה, כותבים בכותרת int[,] mat. הפעולה מקבלת
+את המערך עצמו, ולכן שינוי של תא בתוך הפעולה נשמר גם ב-Main.</p>
+<h3 id="תרגיל-1-1">תרגיל 1 ▂</h3>
+<p>נתון המערך m. מה תדפיס כל אחת משתי הלולאות?</p>
+<pre class="csharp"><code>1 int[,] m = { { 3, 8, 1 },
+2 { 6, 2, 9 } };
+3 for (int r = 0; r &lt; 2; r++)
+4 for (int c = 0; c &lt; 3; c++)
+5 Console.Write(m[r, c] + &quot; &quot;);
+6 Console.WriteLine();
+7 for (int c = 0; c &lt; 3; c++)
+8 for (int r = 0; r &lt; 2; r++)
+9 Console.Write(m[r, c] + &quot; &quot;);</code></pre>
+<h3 id="תרגיל-2-1">תרגיל 2 ▂</h3>
+<p>כתבו פעולה CountEven שמקבלת מערך דו־ממדי של מספרים שלמים ומחזירה כמה
+מהתאים מכילים מספר זוגי. היעזרו בתבנית המונה מדף התבניות.</p>
+<table>
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 9%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>המערך מתרגיל 1 בשיעור 1</td>
+<td>6</td>
+<td>הזוגיים הם 4, 2, 0, 8, 6, 2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-3-1">תרגיל 3 ▂</h3>
+<p>כתבו פעולה Sum שמקבלת מערך דו־ממדי ומחזירה את סכום כל התאים.</p>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 10%" />
+<col style="width: 57%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>{ { 3, 8, 1 }, { 6, 2, 9 } }</td>
+<td>29</td>
+<td>12 בשורה הראשונה ועוד 17 בשנייה</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-4-1">תרגיל 4 ▂▄</h3>
+<p>הפעולה הבאה אמורה להחזיר כמה פעמים מופיע x במערך, אבל יש בה
+<strong>שתי</strong> טעויות. עבור המערך שלמטה ו-x = 5 היא מחזירה 1 במקום
+5. מצאו את הטעויות והסבירו כל אחת.</p>
+<pre class="csharp"><code>1 static int CountX(int[,] mat, int x)
+2 {
+3 int count = 0;
+4 for (int r = 0; r &lt; mat.GetLength(0); r++)
+5 {
+6 count = 0;
+7 for (int c = 0; c &lt; mat.GetLength(0); c++)
+8 if (mat[r, c] == x)
+9 count++;
+10 }
+11 return count;
+12 }</code></pre>
+<pre class="csharp"><code>1 int[,] bx = { { 1, 5, 2, 5 },
+2 { 5, 5, 0, 1 },
+3 { 3, 1, 5, 7 } };</code></pre>
+<h3 id="תרגיל-5-1">תרגיל 5 ▂▄</h3>
+<p>כתבו פעולה PrintColumns שמקבלת מערך דו־ממדי ומדפיסה כל
+<strong>עמודה</strong> בשורה נפרדת.</p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 30%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>המערך מתרגיל 1 בשיעור 1</td>
+<td>4 2 8, ואחר כך 7 0 6, 1 5 2, 9 3 1</td>
+<td>4 שורות פלט, אחת לכל עמודה</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-6-1">תרגיל 6 ▂▄</h3>
+<p>כתבו פעולה Contains שמקבלת מערך דו־ממדי ומספר x, ומחזירה true אם x
+נמצא במערך, ו-false אחרת. אפשר להחזיר true מיד כשמוצאים את x. איזו תבנית
+מהיחידה על מערך חד־ממדי זו?</p>
+<table>
+<colgroup>
+<col style="width: 54%" />
+<col style="width: 9%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>המערך מתרגיל 1 בשיעור 1, x = 5</td>
+<td>True</td>
+<td>5 נמצא בתא [1, 2]</td>
+</tr>
+<tr class="even">
+<td>המערך מתרגיל 1 בשיעור 1, x = 10</td>
+<td>False</td>
+<td>10 לא נמצא באף תא</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-7-1">תרגיל 7 ▂▄</h3>
+<p>מה יודפס? שימו לב מאיפה מתחילה הלולאה הפנימית. סמנו בציור של המערך את
+התאים שנכנסו לסכום.</p>
+<pre class="csharp"><code>1 int[,] sq = { { 1, 2, 3 },
+2 { 4, 5, 6 },
+3 { 7, 8, 9 } };
+4 int sum = 0;
+5 for (int r = 0; r &lt; 3; r++)
+6 for (int c = r; c &lt; 3; c++)
+7 sum += sq[r, c];
+8 Console.WriteLine(sum);</code></pre>
+<h3 id="תרגיל-8-1">תרגיל 8 ▂▄▆</h3>
+<p>שורה <strong>עולה</strong> היא שורה שבה כל מספר גדול מהמספר שמשמאלו.
+כתבו פעולה AllRowsIncreasing שמקבלת מערך דו־ממדי ומחזירה true אם כל
+השורות שלו עולות. איזו תבנית מיחידה 7 מתאימה להשוואה של תא לתא שלפניו,
+ומה משנים בה?</p>
+<table>
+<colgroup>
+<col style="width: 44%" />
+<col style="width: 9%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>{ { 1, 2, 3 }, { 4, 5, 6 }, { 7, 8, 9 } }</td>
+<td>True</td>
+<td>כל שורה עולה</td>
+</tr>
+<tr class="even">
+<td>המערך מתרגיל 1 בשיעור 1</td>
+<td>False</td>
+<td>בשורה הראשונה 1 קטן מ-7 שלפניו</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שיעור-3-סכום-ומקסימום-בשורה-או-בעמודה">שיעור 3 – סכום ומקסימום
+בשורה או בעמודה</h2>
+<p>כדי לעבוד על <strong>שורה אחת</strong> מקבעים את r, ולולאה אחת עוברת
+על העמודות. כדי לעבוד על <strong>עמודה אחת</strong> מקבעים את c, ולולאה
+אחת עוברת על השורות. אלה אותן תבניות של צובר ומקסימום, רק על חלק
+מהמערך.</p>
+<pre class="csharp"><code>1 static int RowSum(int[,] mat, int r)
+2 {
+3 int sum = 0;
+4 for (int c = 0; c &lt; mat.GetLength(1); c++)
+5 sum += mat[r, c];
+6 return sum;
+7 }</code></pre>
+<h3 id="תרגיל-1-2">תרגיל 1 ▂</h3>
+<p>נתון המערך m, ובו 4 שורות ו-3 עמודות. כתבו בלי להריץ: מה מחזירה
+RowSum(m, 2)? ומה יהיה סכום העמודה שהאינדקס שלה 1?</p>
+<pre class="csharp"><code>1 int[,] m = { { 5, 1, 4 },
+2 { 2, 7, 3 },
+3 { 6, 0, 8 },
+4 { 1, 9, 2 } };</code></pre>
+<h3 id="תרגיל-2-2">תרגיל 2 ▂</h3>
+<p>כתבו פעולה ColSum שמקבלת מערך דו־ממדי ומספר עמודה c, ומחזירה את סכום
+העמודה. מה משנים בפעולה RowSum?</p>
+<table>
+<colgroup>
+<col style="width: 61%" />
+<col style="width: 14%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>המערך m מתרגיל 1, c = 1</td>
+<td>17</td>
+<td>1 + 7 + 0 + 9</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-3-2">תרגיל 3 ▂▄</h3>
+<p>כתבו פעולה RowMax שמקבלת מערך דו־ממדי ומספר שורה r, ומחזירה את המספר
+הגדול ביותר בשורה. האם מותר לאתחל את המקסימום ל-0? בדקו עם השורה { -4,
+-2, -9 }.</p>
+<table>
+<colgroup>
+<col style="width: 44%" />
+<col style="width: 10%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>המערך m מתרגיל 1, r = 1</td>
+<td>7</td>
+<td>בשורה 2, 7, 3</td>
+</tr>
+<tr class="even">
+<td>{ { -4, -2, -9 } }, r = 0</td>
+<td>-2</td>
+<td>כל המספרים שליליים</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-4-2">תרגיל 4 ▂▄</h3>
+<p>הפעולה הבאה אמורה להחזיר את המספר הגדול ביותר בעמודה c. עבור המערך m
+מתרגיל 1 ו-c = 2 היא מחזירה תשובה נכונה, 8. עבור המערך cm ו-c = 1 היא
+מחזירה 9, אבל התשובה הנכונה היא 5. מצאו את הטעות והסבירו למה בדוגמה
+הראשונה היא לא נראתה.</p>
+<pre class="csharp"><code>1 static int ColMax(int[,] mat, int c)
+2 {
+3 int max = mat[0, 0];
+4 for (int r = 1; r &lt; mat.GetLength(0); r++)
+5 if (mat[r, c] &gt; max)
+6 max = mat[r, c];
+7 return max;
+8 }</code></pre>
+<pre class="csharp"><code>1 int[,] cm = { { 9, 2 },
+2 { 1, 4 },
+3 { 3, 5 } };</code></pre>
+<h3 id="תרגיל-5-2">תרגיל 5 ▂▄</h3>
+<p>כתבו פעולה RowSums שמקבלת מערך דו־ממדי ומחזירה <strong>מערך
+חד־ממדי</strong> חדש, שבו בתא r נמצא סכום השורה r. חובה להשתמש בפעולה
+RowSum. מה יהיה אורך המערך החדש?</p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 21%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>המערך m מתרגיל 1</td>
+<td>{ 10, 12, 14, 12 }</td>
+<td>סכום של כל אחת מ-4 השורות</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-6-2">תרגיל 6 ▂▄</h3>
+<p>כתבו פעולה BestRow שמקבלת מערך דו־ממדי ומחזירה את מספר השורה שהסכום
+שלה הכי גדול. חובה להשתמש בפעולה RowSum. אם יש כמה שורות כאלה, מחזירים
+את הראשונה.</p>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 9%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>המערך m מתרגיל 1</td>
+<td>2</td>
+<td>סכום שורה 2 הוא 14, הגדול ביותר</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-7-2">תרגיל 7 ▂▄▆</h3>
+<p>נתונה הפעולה Mystery.</p>
+<pre class="csharp"><code>1 static int Mystery(int[,] mat)
+2 {
+3 int count = 0;
+4 for (int c = 0; c &lt; mat.GetLength(1); c++)
+5 {
+6 int max = mat[0, c];
+7 for (int r = 1; r &lt; mat.GetLength(0); r++)
+8 if (mat[r, c] &gt; max)
+9 max = mat[r, c];
+10 if (max == mat[mat.GetLength(0) - 1, c])
+11 count++;
+12 }
+13 return count;
+14 }</code></pre>
+<p>א. עקבו אחרי הפעולה עבור המערך הבא ומלאו את הטבלה. כתבו את הערך של
+max בסוף כל סיבוב של הלולאה הפנימית.</p>
+<pre class="csharp"><code>1 int[,] my = { { 3, 8, 2 },
+2 { 5, 1, 2 },
+3 { 7, 4, 6 } };</code></pre>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 28%" />
+<col style="width: 17%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>c</th>
+<th>r</th>
+<th>mat[r, c]</th>
+<th>max</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>ב. מה מחזירה הפעולה? מה היא בודקת, באופן כללי?</p>
+<p>ג. כתבו מערך של 3 על 3 שעבורו הפעולה מחזירה 0, ומערך של 3 על 3 שעבורו
+היא מחזירה 3.</p>
+<h3 id="תרגיל-8-2">תרגיל 8 ▂▄▆</h3>
+<p>ברשת חנויות יש 3 סניפים. במערך sales שורה היא סניף ועמודה היא חודש,
+ובכל תא סכום המכירות. כתבו פעולה ColMaxIndex שמקבלת מערך ומספר עמודה
+ומחזירה את <strong>מספר השורה</strong> של המקסימום בעמודה. אחר כך כתבו
+קוד שמדפיס לכל חודש את מספר הסניף שמכר הכי הרבה, כשהסניפים ממוספרים
+מ-1.</p>
+<pre class="csharp"><code>1 int[,] sales = { { 120, 90, 200 },
+2 { 150, 80, 170 },
+3 { 100, 95, 210 } };</code></pre>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 11%" />
+<col style="width: 63%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>המערך sales</td>
+<td>2 3 3</td>
+<td>בחודש הראשון 150 בסניף 2, בשני 95 ובשלישי 210 בסניף 3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שיעור-4-אלכסונים-ושאלת-בגרות">שיעור 4 – אלכסונים ושאלת
+בגרות</h2>
+<p>במערך <strong>ריבועי</strong> (n שורות ו-n עמודות) יש שני אלכסונים.
+באלכסון הראשי מספר השורה שווה למספר העמודה. באלכסון המשני סכום האינדקסים
+הוא n - 1. לכל אלכסון יש n תאים, ולכן מספיקה לולאה אחת.</p>
+<pre class="csharp"><code>1 int n = mat.GetLength(0);
+2 for (int i = 0; i &lt; n; i++)
+3 {
+4 Console.Write(mat[i, i] + &quot; &quot;); // main diagonal
+5 Console.Write(mat[i, n - 1 - i] + &quot; &quot;); // secondary diagonal
+6 }</code></pre>
+<p>מעל האלכסון הראשי נמצאים התאים שבהם r &lt; c, ומתחתיו התאים שבהם r
+&gt; c.</p>
+<h3 id="תרגיל-1-3">תרגיל 1 ▂</h3>
+<p>במערך הבא כתבו את התאים של האלכסון הראשי ואת התאים של האלכסון המשני,
+ואת הסכום של כל אלכסון.</p>
+<pre class="csharp"><code>1 int[,] m4 = { { 1, 2, 3, 4 },
+2 { 5, 6, 7, 8 },
+3 { 9, 10, 11, 12 },
+4 { 13, 14, 15, 16 } };</code></pre>
+<h3 id="תרגיל-2-3">תרגיל 2 ▂</h3>
+<p>כתבו פעולה MainDiagSum שמקבלת מערך ריבועי ומחזירה את סכום האלכסון
+הראשי. השתמשו בלולאה אחת בלבד.</p>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 14%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>המערך m4 מתרגיל 1</td>
+<td>34</td>
+<td>1 + 6 + 11 + 16</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-3-3">תרגיל 3 ▂▄</h3>
+<p>כתבו פעולה SecDiagSum שמקבלת מערך ריבועי ומחזירה את סכום האלכסון
+המשני. מה יקרה אם נכתוב mat[i, n - i] במקום mat[i, n - 1 - i]?</p>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 14%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>המערך m4 מתרגיל 1</td>
+<td>34</td>
+<td>4 + 7 + 10 + 13</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-4-3">תרגיל 4 ▂▄</h3>
+<p>הקוד הבא אמור להדפיס את סכום כל התאים שנמצאים על אחד האלכסונים לפחות.
+מה הוא מדפיס עבור המערך c3? מה התשובה הנכונה? תקנו את הקוד כך שיעבוד גם
+כש-n אי־זוגי.</p>
+<pre class="csharp"><code>1 int[,] c3 = { { 2, 0, 1 },
+2 { 0, 5, 0 },
+3 { 3, 0, 4 } };
+4 int n = c3.GetLength(0);
+5 int sum = 0;
+6 for (int i = 0; i &lt; n; i++)
+7 sum += c3[i, i] + c3[i, n - 1 - i];
+8 Console.WriteLine(sum);</code></pre>
+<h3 id="תרגיל-5-3">תרגיל 5 ▂▄</h3>
+<p>מה יודפס?</p>
+<pre class="csharp"><code>1 for (int r = 0; r &lt; 4; r++)
+2 {
+3 for (int c = 0; c &lt; 4; c++)
+4 {
+5 if (r == c)
+6 Console.Write(&#39;X&#39;);
+7 else if (r &lt; c)
+8 Console.Write(&#39;&gt;&#39;);
+9 else
+10 Console.Write(&#39;.&#39;);
+11 }
+12 Console.WriteLine();
+13 }</code></pre>
+<h3 id="תרגיל-6-3">תרגיל 6 ▂▄</h3>
+<p>מערך ריבועי הוא <strong>סימטרי</strong> אם לכל r ו-c מתקיים mat[r, c]
+== mat[c, r], כלומר הוא נראה אותו דבר משני צדי האלכסון הראשי. כתבו פעולה
+IsSymmetric שמחזירה true אם המערך סימטרי.</p>
+<table>
+<colgroup>
+<col style="width: 39%" />
+<col style="width: 9%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>{ { 1, 7, 3 }, { 7, 4, 5 }, { 3, 5, 0 } }</td>
+<td>True</td>
+<td>7, 3 ו-5 מופיעים בשני הצדדים</td>
+</tr>
+<tr class="even">
+<td>{ { 1, 2, 3 }, { 4, 5, 6 }, { 7, 8, 9 } }</td>
+<td>False</td>
+<td>בתא [0, 1] יש 2 ובתא [1, 0] יש 4</td>
+</tr>
+</tbody>
+</table>
+<p>הפעולה שלכם משווה כל זוג תאים פעמיים. איך משנים את הלולאה הפנימית כך
+שכל זוג יושווה פעם אחת בלבד? (רמז: תרגיל 7 בשיעור 2)</p>
+<h3 id="תרגיל-7-3">תרגיל 7 ▂▄▆</h3>
+<p><strong>ריבוע קסם</strong> הוא מערך ריבועי שבו הסכום של כל שורה, של
+כל עמודה ושל שני האלכסונים שווה. כתבו פעולה IsMagic שמחזירה true אם
+המערך הוא ריבוע קסם. חובה להשתמש בפעולות RowSum ו-ColSum משיעור 3,
+ובפעולות של האלכסונים מתרגילים 2 ו-3.</p>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 9%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>{ { 2, 7, 6 }, { 9, 5, 1 }, { 4, 3, 8 } }</td>
+<td>True</td>
+<td>כל הסכומים שווים ל-15</td>
+</tr>
+<tr class="even">
+<td>{ { 1, 2, 3 }, { 4, 5, 6 }, { 7, 8, 9 } }</td>
+<td>False</td>
+<td>סכום השורה הראשונה 6 ואילו האלכסון 15</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-8-העשרה-איקסעיגול">תרגיל 8 ▂▄▆ (העשרה: איקס־עיגול)</h3>
+<p>לוח איקס־עיגול הוא מערך char של 3 על 3. בכל תא יש 'X', 'O' או '-' לתא
+ריק. כתבו פעולה IsWinner שמקבלת לוח ותו ch, ומחזירה true אם ch מילא שורה
+שלמה, עמודה שלמה או אלכסון שלם.</p>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 9%" />
+<col style="width: 51%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>הלוח X O X / O X O / O - X, ch = 'X'</td>
+<td>True</td>
+<td>האלכסון הראשי מלא ב-X</td>
+</tr>
+<tr class="even">
+<td>אותו לוח, ch = 'O'</td>
+<td>False</td>
+<td>אין ל-O שורה, עמודה או אלכסון</td>
+</tr>
+</tbody>
+</table>
+<p>למי שרוצה להמשיך: כתבו תוכנית לשני שחקנים שקולטת בכל תור שורה ועמודה,
+מדפיסה את הלוח ועוצרת כשיש מנצח או כשהלוח מלא.</p>
+<h2 id="שאלות-מסכמות-בסגנון-בגרות">שאלות מסכמות בסגנון בגרות</h2>
+<p>ענו על <strong>2 מתוך 3</strong> השאלות. כל שאלה שווה 50 נקודות. מותר
+להשתמש בדף הפקודות ובדף התבניות.</p>
+<h3 id="שאלה-1-מעקב-והנדסה-הפוכה-50-נק">שאלה 1 – מעקב והנדסה הפוכה (50
+נק')</h3>
+<p>נתונה הפעולה What.</p>
+<pre class="csharp"><code>1 static int What(int[,] mat)
+2 {
+3 int res = 0;
+4 for (int r = 0; r &lt; mat.GetLength(0); r++)
+5 {
+6 int c = 0;
+7 while (c &lt; mat.GetLength(1) &amp;&amp; mat[r, c] % 2 == 0)
+8 c++;
+9 if (c == mat.GetLength(1))
+10 res++;
+11 }
+12 return res;
+13 }</code></pre>
+<p>א. (20 נק') עקבו אחרי הפעולה עבור המערך הבא. בטבלה כתבו שורה לכל
+בדיקה של התנאי בשורה 7.</p>
+<pre class="csharp"><code>1 int[,] w = { { 4, 2, 8, 6 },
+2 { 2, 7, 4, 0 },
+3 { 0, 0, 2, 10 } };</code></pre>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 19%" />
+<col style="width: 45%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>r</th>
+<th>c</th>
+<th>mat[r, c]</th>
+<th>התנאי בשורה 7</th>
+<th>res</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>מה מחזירה הפעולה?</p>
+<p>ב. (10 נק') מה הפעולה מחזירה, באופן כללי?</p>
+<p>ג. (14 נק') כתבו מערך של 3 על 3 שיש בו <strong>בדיוק שלושה</strong>
+מספרים אי־זוגיים והפעולה מחזירה עבורו 2. כתבו מערך נוסף של 3 על 3 עם
+בדיוק שלושה מספרים אי־זוגיים, שהפעולה מחזירה עבורו 0.</p>
+<p>ד. (6 נק') מחליפים את סדר התנאים בשורה 7, כך שהתנאי mat[r, c] % 2 ==
+0 בא קודם. עבור איזה מערך מהסעיפים הקודמים תהיה שגיאה בזמן ריצה,
+ולמה?</p>
+<h3 id="שאלה-2-אולם-קולנוע-50-נק">שאלה 2 – אולם קולנוע (50 נק')</h3>
+<p>המושבים באולם קולנוע שמורים במערך דו־ממדי hall. כל שורה של המערך היא
+שורת מושבים באולם, ושורה 0 היא הקרובה ביותר למסך. בכל תא יש 0 אם המושב
+פנוי, ו-1 אם הוא תפוס.</p>
+<pre class="csharp"><code>1 int[,] hall = { { 1, 1, 0, 1, 1, 1 },
+2 { 0, 1, 1, 0, 1, 0 },
+3 { 0, 0, 1, 0, 0, 1 },
+4 { 1, 1, 1, 1, 1, 1 } };</code></pre>
+<p>א. (20 נק') כתבו פעולה CountFree שמקבלת את המערך hall ומספר שורה row,
+ומחזירה כמה מושבים פנויים יש בשורה.</p>
+<p>דוגמה: עבור המערך שלמעלה, CountFree(hall, 2) מחזירה 4.</p>
+<p>ב. (30 נק') קבוצה של k אנשים רוצה לשבת באותה שורה (לא בהכרח צמוד).
+כתבו פעולה FindRow שמקבלת את hall ומספר k, ומחזירה את מספר השורה
+<strong>הקרובה ביותר למסך</strong> שיש בה לפחות k מושבים פנויים. אם אין
+שורה כזו, הפעולה מחזירה -1. <strong>חובה להשתמש בפעולה מסעיף
+א.</strong></p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 30%" />
+<col style="width: 60%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>k</th>
+<th>הערך המוחזר</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>1</td>
+<td>בשורה 0 יש מושב פנוי אחד, ובשורה 1 יש 3</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>-1</td>
+<td>בשורה עם הכי הרבה מקומות פנויים יש 4</td>
+</tr>
+</tbody>
+</table>
+<p>הערה: אין צורך לבדוק את תקינות הקלט.</p>
+<h3 id="שאלה-3-טבלת-ציונים-50-נק">שאלה 3 – טבלת ציונים (50 נק')</h3>
+<p>הציונים של כיתה שמורים במערך דו־ממדי grades. כל שורה היא תלמיד וכל
+עמודה היא מבחן. כל הציונים בין 0 ל-100.</p>
+<pre class="csharp"><code>1 int[,] grades = { { 70, 95, 60, 80 },
+2 { 85, 78, 75, 72 },
+3 { 90, 66, 80, 79 } };</code></pre>
+<p>א. (20 נק') כתבו פעולה TestMax שמקבלת את המערך grades ומספר מבחן t
+(מספר עמודה), ומחזירה את הציון הגבוה ביותר במבחן.</p>
+<p>דוגמה: עבור המערך שלמעלה, TestMax(grades, 1) מחזירה 95.</p>
+<p>ב. (30 נק') מבחן נחשב <strong>קשה</strong> אם אף תלמיד לא קיבל בו
+ציון גבוה מ-80. כתבו פעולה HardTests שמקבלת את המערך grades, מדפיסה את
+המספרים של המבחנים הקשים כשהם ממוספרים מ-1, ומחזירה כמה מבחנים קשים יש.
+<strong>חובה להשתמש בפעולה מסעיף א.</strong></p>
+<p>דוגמה: עבור המערך שלמעלה הפעולה מדפיסה 3 4 ומחזירה 2.</p>
+<p>הסבר: במבחן השלישי הציון הגבוה הוא 80, ובמבחן הרביעי 80. במבחן הראשון
+יש 90 ובשני 95.</p>
+<h1 id="פתרונות-ומחוון-יחידה-10">פתרונות ומחוון – יחידה 10</h1>
+<p>כל הקוד בלשונית הזו הורץ במהדר C#‏, וכל הפלטים והטבלאות נבדקו
+בהרצה.</p>
+<h2 id="שיעור-1">שיעור 1</h2>
+<p><strong>תרגיל 1.</strong> הערכים: 9, 8, 2 (כי 0 + 2), 3, 4, 12.</p>
+<p>טעות נפוצה: לחשוב ש-m.Length הוא מספר השורות. הוא מספר כל התאים.</p>
+<p><strong>תרגיל 2.</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עמודה 2</th>
+<th>עמודה 1</th>
+<th>עמודה 0</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>7</td>
+<td>5</td>
+<td>שורה 0</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>0</td>
+<td>0</td>
+<td>שורה 1</td>
+</tr>
+</tbody>
+</table>
+<p>תאים שלא קיבלו ערך נשארים 0.</p>
+<p><strong>תרגיל 3.</strong></p>
+<pre class="csharp"><code>1 0 1 2 3
+2 10 11 12 13
+3 20 21 22 23</code></pre>
+<p>ספרת העשרות היא מספר השורה, וספרת האחדות היא מספר העמודה.</p>
+<p><strong>תרגיל 4.</strong></p>
+<table>
+<colgroup>
+<col style="width: 52%" />
+<col style="width: 35%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תיקון</th>
+<th>סוג</th>
+<th>שורה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>השורות הן 0 עד 2, ולכן מותר לכל היותר m[2, 0]</td>
+<td>שגיאה בזמן ריצה (IndexOutOfRangeException)</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>כותבים m[1, 2]. הכתיב [1][2] שייך לסוג אחר של מערך</td>
+<td>שגיאת קומפילציה</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>מחליפים: GetLength(0) בלולאת השורות ו-GetLength(1) בלולאת העמודות.
+אחרת r מגיע ל-3 ויש חריגה</td>
+<td>שגיאה בזמן ריצה</td>
+<td>4–5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>1 Random rnd = new Random();
+2 int[,] mat = new int[4, 5];
+3 for (int r = 0; r &lt; mat.GetLength(0); r++)
+4 for (int c = 0; c &lt; mat.GetLength(1); c++)
+5 mat[r, c] = rnd.Next(1, 10);
+6 for (int r = 0; r &lt; mat.GetLength(0); r++)
+7 {
+8 for (int c = 0; c &lt; mat.GetLength(1); c++)
+9 Console.Write(mat[r, c] + &quot; &quot;);
+10 Console.WriteLine();
+11 }</code></pre>
+<p>טעויות נפוצות: rnd.Next(1, 9), שלא כולל את 9; שורת WriteLine בתוך
+הלולאה הפנימית, ואז כל מספר מודפס בשורה משלו.</p>
+<p><strong>תרגיל 6.</strong></p>
+<pre class="csharp"><code>1 int[,] table = new int[5, 5];
+2 for (int r = 0; r &lt; 5; r++)
+3 for (int c = 0; c &lt; 5; c++)
+4 table[r, c] = (r + 1) * (c + 1);
+5 int a = int.Parse(Console.ReadLine());
+6 int b = int.Parse(Console.ReadLine());
+7 Console.WriteLine(table[a - 1, b - 1]);</code></pre>
+<p>התוצאה של 2 כפול 4 נמצאת בתא [1, 3], והתוצאה של 4 כפול 2 בתא [3, 1].
+הערכים שווים, אבל אלה שני תאים שונים. טעות נפוצה: table[a, b] בלי להחסיר
+1.</p>
+<p><strong>תרגיל 7.</strong> יודפס 6 3 3. המלכודת: m.Length הוא 6, מספר
+כל התאים, ולא 2. בתא [1, 2] נמצא 1 + 2.</p>
+<p><strong>תרגיל 8.</strong></p>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 39%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>התא שקיבל ערך</th>
+<th>k (לפני שורה 10)</th>
+<th>c</th>
+<th>r</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>s[0, 0]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>s[0, 1]</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>s[0, 2]</td>
+<td>3</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>s[1, 2]</td>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>s[1, 1]</td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>s[1, 0]</td>
+<td>6</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>s[2, 0]</td>
+<td>7</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>s[2, 1]</td>
+<td>8</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>s[2, 2]</td>
+<td>9</td>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<pre class="csharp"><code>1 1 2 3
+2 6 5 4
+3 7 8 9</code></pre>
+<p>בשורות האי־זוגיות המילוי הולך מימין לשמאל, ולכן המספרים מתפתלים כמו
+נחש.</p>
+<h2 id="שיעור-2">שיעור 2</h2>
+<p><strong>תרגיל 1.</strong> הלולאה הראשונה מדפיסה 3 8 1 6 2 9, והשנייה
+מדפיסה 3 6 8 2 1 9.</p>
+<p><strong>תרגיל 2.</strong></p>
+<pre class="csharp"><code>1 static int CountEven(int[,] mat)
+2 {
+3 int count = 0;
+4 for (int r = 0; r &lt; mat.GetLength(0); r++)
+5 for (int c = 0; c &lt; mat.GetLength(1); c++)
+6 if (mat[r, c] % 2 == 0)
+7 count++;
+8 return count;
+9 }</code></pre>
+<p><strong>תרגיל 3.</strong> כמו תרגיל 2, עם צובר: sum += mat[r, c]
+במקום התנאי והמונה.</p>
+<p><strong>תרגיל 4.</strong></p>
+<ul>
+<li><p>שורה 6: count מתאפס בתחילת כל שורה, ולכן נספרת רק השורה האחרונה.
+מוחקים את השורה.</p></li>
+<li><p>שורה 7: לולאת העמודות רצה עד GetLength(0), כלומר 3, ולכן עמודה 3
+לא נבדקת. מתקנים ל-GetLength(1).</p></li>
+</ul>
+<p>למה מתקבל 1: רק השורה האחרונה נספרת, ורק העמודות 0 עד 2 שלה (3, 1,
+5). בעמודה 3 של השורה האחרונה יש 7, ולכן הפספוס לא משנה כאן את התוצאה.
+במערך ריבועי הטעות בשורה 7 לא הייתה נראית בכלל, ולכן חשוב לבדוק עם מערך
+לא ריבועי.</p>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>1 static void PrintColumns(int[,] mat)
+2 {
+3 for (int c = 0; c &lt; mat.GetLength(1); c++)
+4 {
+5 for (int r = 0; r &lt; mat.GetLength(0); r++)
+6 Console.Write(mat[r, c] + &quot; &quot;);
+7 Console.WriteLine();
+8 }
+9 }</code></pre>
+<p><strong>תרגיל 6.</strong> זו תבנית החיפוש הסדרתי, עם לולאה
+מקוננת.</p>
+<pre class="csharp"><code>1 static bool Contains(int[,] mat, int x)
+2 {
+3 for (int r = 0; r &lt; mat.GetLength(0); r++)
+4 for (int c = 0; c &lt; mat.GetLength(1); c++)
+5 if (mat[r, c] == x)
+6 return true;
+7 return false;
+8 }</code></pre>
+<p>טעות נפוצה: else return false בתוך הלולאה, שעוצר אחרי התא הראשון.</p>
+<p><strong>תרגיל 7.</strong> יודפס 26. הלולאה הפנימית מתחילה מ-r, ולכן
+נסכמים רק התאים שעל האלכסון הראשי ומעליו: 1, 2, 3, 5, 6, 9.</p>
+<p><strong>תרגיל 8.</strong> התבנית היא prev: התא הקודם בשורה הוא mat[r,
+c - 1], ולכן הלולאה הפנימית מתחילה מ-1.</p>
+<pre class="csharp"><code>1 static bool AllRowsIncreasing(int[,] mat)
+2 {
+3 for (int r = 0; r &lt; mat.GetLength(0); r++)
+4 for (int c = 1; c &lt; mat.GetLength(1); c++)
+5 if (mat[r, c] &lt;= mat[r, c - 1])
+6 return false;
+7 return true;
+8 }</code></pre>
+<p>טעויות נפוצות: c מתחיל מ-0, ואז mat[r, -1] זורק חריגה; השוואה עם &lt;
+במקום &lt;=, ואז שני מספרים שווים נחשבים עלייה.</p>
+<h2 id="שיעור-3">שיעור 3</h2>
+<p><strong>תרגיל 1.</strong> RowSum(m, 2) מחזירה 14 (6 + 0 + 8). סכום
+העמודה שהאינדקס שלה 1 הוא 17.</p>
+<p><strong>תרגיל 2.</strong> מחליפים את התפקידים: c קבוע, והלולאה עוברת
+על השורות.</p>
+<pre class="csharp"><code>1 static int ColSum(int[,] mat, int c)
+2 {
+3 int sum = 0;
+4 for (int r = 0; r &lt; mat.GetLength(0); r++)
+5 sum += mat[r, c];
+6 return sum;
+7 }</code></pre>
+<p><strong>תרגיל 3.</strong></p>
+<pre class="csharp"><code>1 static int RowMax(int[,] mat, int r)
+2 {
+3 int max = mat[r, 0];
+4 for (int c = 1; c &lt; mat.GetLength(1); c++)
+5 if (mat[r, c] &gt; max)
+6 max = mat[r, c];
+7 return max;
+8 }</code></pre>
+<p>אסור לאתחל ל-0: עבור השורה { -4, -2, -9 } הפעולה תחזיר 0, שלא נמצא
+בשורה בכלל.</p>
+<p><strong>תרגיל 4.</strong> הטעות בשורה 3: max = mat[0, 0] במקום mat[0,
+c]. בדוגמה הראשונה 8 גדול מ-5, ולכן הערך הלא נכון הוחלף. במערך cm הערך 9
+שבתא [0, 0] גדול מכל העמודה, ולכן הוא נשאר.</p>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>1 static int[] RowSums(int[,] mat)
+2 {
+3 int[] arr = new int[mat.GetLength(0)];
+4 for (int r = 0; r &lt; arr.Length; r++)
+5 arr[r] = RowSum(mat, r);
+6 return arr;
+7 }</code></pre>
+<p>אורך המערך החדש הוא מספר השורות, כלומר GetLength(0).</p>
+<p><strong>תרגיל 6.</strong></p>
+<pre class="csharp"><code>1 static int BestRow(int[,] mat)
+2 {
+3 int best = 0;
+4 for (int r = 1; r &lt; mat.GetLength(0); r++)
+5 if (RowSum(mat, r) &gt; RowSum(mat, best))
+6 best = r;
+7 return best;
+8 }</code></pre>
+<p>שומרים את <strong>המיקום</strong> של המקסימום ולא את הסכום. בגלל
+ההשוואה &gt; (ולא &gt;=) חוזרת השורה הראשונה מבין השוות.</p>
+<p><strong>תרגיל 7.</strong></p>
+<p>א.</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 17%" />
+<col style="width: 28%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>count</th>
+<th>max</th>
+<th>mat[r, c]</th>
+<th>r</th>
+<th>c</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>5</td>
+<td>5</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>7</td>
+<td>7</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>8</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>8</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>6</td>
+<td>6</td>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>בכל עמודה max מתחיל בערך של שורה 0 (3, 8, 2). הערך של count בטבלה הוא
+אחרי שורה 11.</p>
+<p>ב. הפעולה מחזירה 2. היא סופרת כמה עמודות יש שבהן המקסימום נמצא בשורה
+האחרונה.</p>
+<p>ג. לדוגמה, הפעולה מחזירה 0 עבור { { 9, 9, 9 }, { 1, 1, 1 }, { 0, 0, 0
+} }, ו-3 עבור { { 1, 1, 1 }, { 2, 2, 2 }, { 3, 3, 3 } }. כל תשובה שבה
+בכל עמודה השורה האחרונה קטנה מאיבר אחר (או, בהתאמה, גדולה או שווה לכל
+העמודה) מתקבלת.</p>
+<p><strong>תרגיל 8.</strong></p>
+<pre class="csharp"><code>1 static int ColMaxIndex(int[,] mat, int c)
+2 {
+3 int idx = 0;
+4 for (int r = 1; r &lt; mat.GetLength(0); r++)
+5 if (mat[r, c] &gt; mat[idx, c])
+6 idx = r;
+7 return idx;
+8 }
+9
+10 for (int c = 0; c &lt; sales.GetLength(1); c++)
+11 Console.Write((ColMaxIndex(sales, c) + 1) + &quot; &quot;);</code></pre>
+<p>הפלט: 2 3 3.</p>
+<h2 id="שיעור-4">שיעור 4</h2>
+<p><strong>תרגיל 1.</strong> באלכסון הראשי: 1, 6, 11, 16, והסכום 34.
+באלכסון המשני: 4, 7, 10, 13, והסכום גם 34.</p>
+<p><strong>תרגילים 2 ו-3.</strong></p>
+<pre class="csharp"><code>1 static int MainDiagSum(int[,] mat)
+2 {
+3 int sum = 0;
+4 for (int i = 0; i &lt; mat.GetLength(0); i++)
+5 sum += mat[i, i];
+6 return sum;
+7 }
+8
+9 static int SecDiagSum(int[,] mat)
+10 {
+11 int n = mat.GetLength(0);
+12 int sum = 0;
+13 for (int i = 0; i &lt; n; i++)
+14 sum += mat[i, n - 1 - i];
+15 return sum;
+16 }</code></pre>
+<p>עם mat[i, n - i] כבר בסיבוב הראשון ניגשים לעמודה n, שלא קיימת, ונזרקת
+חריגה בזמן ריצה.</p>
+<p><strong>תרגיל 4.</strong> הקוד מדפיס 20, אבל התשובה הנכונה היא 15 (2,
+5, 4, 1, 3). כש-n אי־זוגי, התא שבמרכז נמצא על שני האלכסונים ונסכם
+פעמיים. תיקון אפשרי, אחרי הלולאה:</p>
+<pre class="csharp"><code>1 if (n % 2 == 1)
+2 sum -= c3[n / 2, n / 2];</code></pre>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>1 X&gt;&gt;&gt;
+2 .X&gt;&gt;
+3 ..X&gt;
+4 ...X</code></pre>
+<p><strong>תרגיל 6.</strong></p>
+<pre class="csharp"><code>1 static bool IsSymmetric(int[,] mat)
+2 {
+3 int n = mat.GetLength(0);
+4 for (int r = 0; r &lt; n; r++)
+5 for (int c = r + 1; c &lt; n; c++)
+6 if (mat[r, c] != mat[c, r])
+7 return false;
+8 return true;
+9 }</code></pre>
+<p>כשהלולאה הפנימית מתחילה מ-r + 1, נבדקים רק התאים שמעל האלכסון, וכל
+זוג מושווה פעם אחת.</p>
+<p><strong>תרגיל 7.</strong></p>
+<pre class="csharp"><code>1 static bool IsMagic(int[,] mat)
+2 {
+3 int n = mat.GetLength(0);
+4 int target = MainDiagSum(mat);
+5 if (SecDiagSum(mat) != target)
+6 return false;
+7 for (int i = 0; i &lt; n; i++)
+8 {
+9 if (RowSum(mat, i) != target)
+10 return false;
+11 if (ColSum(mat, i) != target)
+12 return false;
+13 }
+14 return true;
+15 }</code></pre>
+<p>במערך ריבועי מספר השורות שווה למספר העמודות, ולכן אותה לולאה בודקת את
+השורה i ואת העמודה i.</p>
+<p><strong>תרגיל 8 (העשרה).</strong></p>
+<pre class="csharp"><code>1 static bool IsWinner(char[,] b, char ch)
+2 {
+3 for (int i = 0; i &lt; 3; i++)
+4 {
+5 if (b[i, 0] == ch &amp;&amp; b[i, 1] == ch &amp;&amp; b[i, 2] == ch)
+6 return true;
+7 if (b[0, i] == ch &amp;&amp; b[1, i] == ch &amp;&amp; b[2, i] == ch)
+8 return true;
+9 }
+10 if (b[0, 0] == ch &amp;&amp; b[1, 1] == ch &amp;&amp; b[2, 2] == ch)
+11 return true;
+12 if (b[0, 2] == ch &amp;&amp; b[1, 1] == ch &amp;&amp; b[2, 0] == ch)
+13 return true;
+14 return false;
+15 }</code></pre>
+<h2 id="שאלות-מסכמות-פתרונות-ומחוון">שאלות מסכמות: פתרונות ומחוון</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>א. טבלת המעקב. שורה לכל בדיקה של התנאי בשורה 7. כש-c שווה 4 החלק
+הראשון של התנאי שקר, והחלק השני לא נבדק כלל.</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 41%" />
+<col style="width: 25%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>res</th>
+<th>התנאי בשורה 7</th>
+<th>mat[r, c]</th>
+<th>c</th>
+<th>r</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>true</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>true</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>true</td>
+<td>8</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>true</td>
+<td>6</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>false</td>
+<td>לא נבדק</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>true</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>false</td>
+<td>7</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>true</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>true</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>true</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>true</td>
+<td>10</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>false</td>
+<td>לא נבדק</td>
+<td>4</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>הפעולה מחזירה 2.</p>
+<p>ב. הפעולה מחזירה את מספר השורות שכל המספרים בהן זוגיים.</p>
+<p>ג. החזרה של 2: שלושת האי־זוגיים באותה שורה, למשל { { 1, 3, 5 }, { 2,
+4, 6 }, { 8, 0, 2 } }. החזרה של 0: אי־זוגי אחד בכל שורה, למשל { { 1, 2,
+4 }, { 2, 3, 6 }, { 8, 0, 5 } }. שתי הדוגמאות נבדקו בהרצה.</p>
+<p>ד. במערך מסעיף א, בשורות 0 ו-2 כל המספרים זוגיים, ולכן c מגיע ל-4. אם
+הבדיקה mat[r, c] % 2 == 0 באה ראשונה, ניגשים ל-mat[0, 4], שלא קיים,
+ונזרקת חריגה. בסדר המקורי הבדיקה c &lt; mat.GetLength(1) נכשלת קודם,
+והחלק השני לא מחושב (קצר־חשמלי).</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 49%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הורדה</th>
+<th>רכיב</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2 נק' לכל שורה שגויה, עד 12</td>
+<td>טבלת מעקב (סעיף א)</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>ערך מוחזר 2 (סעיף א)</td>
+</tr>
+<tr class="odd">
+<td>10, או 5 לתיאור של הקוד במקום המטרה</td>
+<td>תיאור המטרה (סעיף ב)</td>
+</tr>
+<tr class="even">
+<td>7 לכל מערך</td>
+<td>שני מערכים נכונים (סעיף ג)</td>
+</tr>
+<tr class="odd">
+<td>3 לתשובה בלי הסבר, 6 בלי השורה הנכונה</td>
+<td>חריגה והסבר (סעיף ד)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-2">שאלה 2</h3>
+<pre class="csharp"><code>1 static int CountFree(int[,] hall, int row)
+2 {
+3 int count = 0;
+4 for (int c = 0; c &lt; hall.GetLength(1); c++)
+5 if (hall[row, c] == 0)
+6 count++;
+7 return count;
+8 }
+9
+10 static int FindRow(int[,] hall, int k)
+11 {
+12 for (int r = 0; r &lt; hall.GetLength(0); r++)
+13 if (CountFree(hall, r) &gt;= k)
+14 return r;
+15 return -1;
+16 }</code></pre>
+<p>בדיקה בהרצה: מספרי המושבים הפנויים בשורות הם 1, 3, 4, 0.
+FindRow(hall, 3) מחזירה 1, ו-FindRow(hall, 5) מחזירה -1.</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 78%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הורדה</th>
+<th>רכיב</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4</td>
+<td>כותרת נכונה ל-CountFree</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>לולאה על העמודות עם GetLength(1) ושורה קבועה</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>מונה ותנאי על 0</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>כותרת נכונה ל-FindRow</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>לולאה מהשורה הקרובה למסך, ועצירה בשורה הראשונה שמתאימה</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>שימוש ב-CountFree (בלי שימוש: עד 15 נק' בסעיף ב)</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>החזרה של -1 רק אחרי הלולאה</td>
+</tr>
+</tbody>
+</table>
+<p>טעויות נפוצות: else return -1 בתוך הלולאה; החזרת השורה עם הכי הרבה
+מקומות במקום הקרובה ביותר; תנאי &gt; k במקום &gt;= k.</p>
+<h3 id="שאלה-3">שאלה 3</h3>
+<pre class="csharp"><code>1 static int TestMax(int[,] grades, int t)
+2 {
+3 int max = grades[0, t];
+4 for (int s = 1; s &lt; grades.GetLength(0); s++)
+5 if (grades[s, t] &gt; max)
+6 max = grades[s, t];
+7 return max;
+8 }
+9
+10 static int HardTests(int[,] grades)
+11 {
+12 int count = 0;
+13 for (int t = 0; t &lt; grades.GetLength(1); t++)
+14 if (TestMax(grades, t) &lt;= 80)
+15 {
+16 Console.Write((t + 1) + &quot; &quot;);
+17 count++;
+18 }
+19 Console.WriteLine();
+20 return count;
+21 }</code></pre>
+<p>בדיקה בהרצה: המקסימום בכל מבחן הוא 90, 95, 80, 80. הפעולה מדפיסה 3 4
+ומחזירה 2.</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 78%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הורדה</th>
+<th>רכיב</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4</td>
+<td>כותרת נכונה ל-TestMax</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>אתחול max מהתא grades[0, t], לא 0 ולא grades[0, 0]</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>לולאה על השורות ועדכון המקסימום</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>לולאה על המבחנים עם GetLength(1)</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>שימוש ב-TestMax ותנאי &lt;= 80</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>הדפסה של t + 1</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>מונה והחזרתו</td>
+</tr>
+</tbody>
+</table>
+<p>טעויות נפוצות: תנאי &lt; 80 במקום &lt;= 80 (אז מבחנים 3 ו-4 לא
+נספרים); הדפסה של t במקום t + 1; return בתוך הלולאה.</p>
+
+</main></body></html>
