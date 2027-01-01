@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – OOP ב&#x27; שיעור 8: מעקב, הסתרה והעמסה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/oop-b/index.html">OOP ב&#x27;</a></nav>
+<p class="dl">⬇ <a href="lesson-08-worksheet-2.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-oop-ב-שיעור-8-מעקב-הסתרה-והעמסה">דף עבודה – OOP ב'
+שיעור 8: מעקב, הסתרה והעמסה</h1>
+<p>הכלל לכל השאלות: הסתרה והעמסה נבחרות לפי טיפוס ההפניה. רק דריסה
+(virtual + override) הולכת לעצם. בהעמסה, C# בודקת קודם את הפעולות
+שהוגדרו לראשונה במחלקת ההפניה, ורק אחר כך עולה לאב.</p>
+<h2 id="רמה-א-הסתרה-בקטעים">רמה א' – הסתרה בקטעים</h2>
+<h3 id="שאלה-1-t-ו-u">שאלה 1 ▂ – T ו-U</h3>
+<pre class="csharp"><code> 1 public class T
+2 {
+3 public string A() { return &quot;TA&quot;; }
+4 public virtual string B() { return &quot;TB&quot;; }
+5 public string C() { return A() + B(); }
+6 }
+7 public class U : T
+8 {
+9 public new string A() { return &quot;UA&quot;; }
+10 public override string B() { return &quot;UB&quot;; }
+11 public new string C() { return A() + B() + &quot;!&quot;; }
+12 }</code></pre>
+<p>בתוכנית נכתב: T t = new T(); T tu = new U(); U u = new U();. מה תדפיס
+כל שורה?</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 70%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>השורה</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Console.WriteLine(tu.A());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Console.WriteLine(u.A());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Console.WriteLine(tu.C());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Console.WriteLine(u.C());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Console.WriteLine(((T)u).C());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Console.WriteLine(t.C());</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-2-איזה-add">שאלה 2 ▂ – איזה Add?</h3>
+<pre class="csharp"><code>1 public class Calc2
+2 {
+3 public string Add(int a, int b) { return &quot;ii&quot;; }
+4 public string Add(double a, double b) { return &quot;dd&quot;; }
+5 public string Add(int a, double b) { return &quot;id&quot;; }
+6 public string Add(object a, object b) { return &quot;oo&quot;; }
+7 }</code></pre>
+<p>בתוכנית נכתב Calc2 c = new Calc2();. מה תחזיר כל קריאה?</p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 44%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>הקריאה</th>
+<th>מחזירה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>c.Add(1, 2)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>c.Add(1.0, 2)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>c.Add(1, 2.0)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>c.Add("a", 1)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>c.Add(1, 'c')</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>c.Add(2L, 3)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="רמה-ב-הנדסה-הפוכה">רמה ב' – הנדסה הפוכה</h2>
+<h3 id="שאלה-3-השלימו-את-הטיפוס">שאלה 3 ▂▄ – השלימו את הטיפוס</h3>
+<p>בשאלה הזו משתמשים במחלקות T ו-U של שאלה 1.</p>
+<pre class="csharp"><code>1 ____ x = new ____();
+2 Console.WriteLine(x.C());</code></pre>
+<p>השלימו את שני הטיפוסים כך שיודפס:</p>
+<p>א. TAUB</p>
+<p>ב. UAUB!</p>
+<p>ג. TATB</p>
+<p>ד. תלמיד רוצה שיודפס UATB. הסבירו למה אין צירוף של טיפוסים שמדפיס את
+זה.</p>
+<h2 id="רמה-ג-בסגנון-בגרות">רמה ג' – בסגנון בגרות</h2>
+<p>לשאלה 40 דקות, בלי רמזים.</p>
+<h3 id="שאלה-4-מעקב-25-נק">שאלה 4 ▂▄▆ – מעקב (25 נק')</h3>
+<pre class="csharp"><code> 1 public class K
+2 {
+3 protected int v;
+4 public K(int v) { this.v = v; }
+5 public virtual int Get() { return v; }
+6 public int Get(K o) { return v + o.Get(); }
+7 public string Name() { return &quot;K&quot;; }
+8 public virtual string Info() { return Name() + Get(); }
+9 }
+10 public class L : K
+11 {
+12 public L(int v) : base(v * 3) { }
+13 public override int Get() { return v + 1; }
+14 public int Get(L o) { return v * o.v; }
+15 public new string Name() { return &quot;L&quot;; }
+16 public override string Info() { return Name() + base.Info(); }
+17 }</code></pre>
+<p>בתוכנית הראשית נכתבו השורות:</p>
+<pre class="csharp"><code>K k1 = new K(2);
+K k2 = new L(1);
+L l3 = new L(2);</code></pre>
+<p>א. (24 נק') לכל קטע כתבו את הפלט, או את סוג השגיאה ולמה. כל קטע נבדק
+לבד.</p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 70%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>הקטע</th>
+<th>תשובה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Console.WriteLine(k1.Get() + " " + k2.Get());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Console.WriteLine(k2.Info());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Console.WriteLine(k1.Get(k2));</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Console.WriteLine(k2.Get(k1));</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Console.WriteLine(l3.Get(l3));</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Console.WriteLine(l3.Get(k1));</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Console.WriteLine(k2.Get(l3));</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Console.WriteLine(l3.Name() + k2.Name());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Console.WriteLine(((L)k2).Get((L)k2));</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Console.WriteLine(((L)k1).Info());</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Console.WriteLine(l3.Get());</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Console.WriteLine(l3.Info());</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>ב. (1 נק') בקטע 2, Info של L קוראת ל-base.Info(). הסבירו למה בתוך
+Info של K מודפס K ולא L, אבל Get נותנת 4 ולא 3.</p>
+
+</main></body></html>

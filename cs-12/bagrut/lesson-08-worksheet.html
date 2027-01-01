@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שיעור 8 – תחנות חיזוק, פרק שני (OOP): דף עבודה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/bagrut/index.html">בגרות, סימולציות ומבחנים</a></nav>
+<p class="dl">⬇ <a href="lesson-08-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="שיעור-8-תחנות-חיזוק-פרק-שני-oop">שיעור 8 – תחנות חיזוק, פרק שני
+(OOP)</h1>
+<h2 id="תחנה-ב-בנאים">תחנה ב – בנאים</h2>
+<p><strong>הכלל:</strong> בנאי הבן מפעיל קודם את בנאי האב, ורק אחר כך את
+הגוף שלו. אם לא כתוב : base(...), C# קורא לבנאי של האב בלי פרמטרים. אם
+אין לאב בנאי כזה – שגיאת הידור.</p>
+<h3 id="תרגיל-1-בסיס">תרגיל 1 (בסיס)</h3>
+<pre class="csharp"><code>1 public class A
+2 {
+3 public A(int x) { Console.WriteLine(&quot;A&quot; + x); }
+4 }
+5 public class B : A
+6 {
+7 public B() : base(5) { Console.WriteLine(&quot;B&quot;); }
+8 }
+9 public class C : B
+10 {
+11 public C(int y) { Console.WriteLine(&quot;C&quot; + y); }
+12 }</code></pre>
+<p>א. מה יודפס בעקבות new C(7);?</p>
+<p>ב. מה יודפס בעקבות new B();?</p>
+<p>ג. מוחקים משורה 7 את : base(5). מה יקרה? באיזה שלב (הידור או
+ריצה)?</p>
+<p>ד. בשורה 11 לא כתוב base. לאיזה בנאי של B היא קוראת, ולמה זה
+תקין?</p>
+<h3 id="תרגיל-2-רמת-בגרות">תרגיל 2 (רמת בגרות)</h3>
+<p>במחלקה Item (פריט) יש שתי תכונות פרטיות: name (שם, מחרוזת) ו-price
+(מחיר, שלם), ופעולות GetName() ו-GetPrice().</p>
+<p>המחלקה Book (ספר) יורשת מ-Item, ויש לה תכונה פרטית נוספת: author
+(סופר, מחרוזת).</p>
+<p>בתרשים העצמים יש עצם b מטיפוס Book, ובו name = "Dune", price = 60,
+author = "Herbert".</p>
+<p>א. כתבו את הבנאי של Item, שמקבל שם ומחיר.</p>
+<p>ב. כתבו את הבנאי של Book, שמקבל שם, מחיר וסופר. אין לגשת ישירות
+לתכונות של Item.</p>
+<p>ג. כתבו בנאי מעתיק ב-Book, שמקבל ספר other ויוצר ספר חדש עם אותם
+ערכים.</p>
+<p>ד. כתבו את השורה שיוצרת את העצם b מתרשים העצמים.</p>
+<h3 id="בדיקה-עצמית">בדיקה עצמית</h3>
+<ul>
+<li><p>הפלט בתרגיל 1א מתחיל ב-A5?</p></li>
+<li><p>בתרגיל 2ג, איך ניגשים ל-name של other אם התכונה פרטית ב-Item?
+ואיך ניגשים ל-author שלו?</p></li>
+</ul>
+<h2 id="תחנה-ה-הרשאות">תחנה ה – הרשאות</h2>
+<p><strong>הכלל:</strong> private – רק בתוך המחלקה עצמה. protected –
+במחלקה ובמחלקות שיורשות ממנה, לא ב-Main. public – בכל מקום. במחלקה יורשת
+ניגשים לתכונה private של האב רק דרך פעולת Get.</p>
+<h3 id="תרגיל-1-בסיס-1">תרגיל 1 (בסיס)</h3>
+<pre class="csharp"><code>1 public class Course
+2 {
+3 private int room;
+4 protected int hours;
+5 public string name;
+6 public Course(int room, int hours, string name)
+7 {
+8 this.room = room; this.hours = hours; this.name = name;
+9 }
+10 public int GetRoom() { return this.room; }
+11 }
+12 public class ArtCourse : Course
+13 {
+14 public ArtCourse() : base(12, 4, &quot;Art&quot;) { }
+15 public void Show()
+16 {
+17 Console.WriteLine(this.name);
+18 Console.WriteLine(this.hours);
+19 Console.WriteLine(this.room);
+20 Console.WriteLine(this.GetRoom());
+21 }
+22 }</code></pre>
+<p>א. אילו מהשורות 17–20 לא עוברות הידור? למה?</p>
+<p>ב. לכל שורה ב-Main כתבו: עוברת הידור, או שגיאת הידור ולמה. כל שורה
+נבדקת לבד.</p>
+<pre class="csharp"><code>1 Course c = new ArtCourse();
+2 Console.WriteLine(c.name);
+3 Console.WriteLine(c.hours);
+4 Console.WriteLine(c.GetRoom());
+5 c.Show();
+6 ((ArtCourse)c).Show();</code></pre>
+<h3 id="תרגיל-2-רמת-בגרות-1">תרגיל 2 (רמת בגרות)</h3>
+<p>נתונה רק המחלקה Gym, שיורשת מהמחלקה Place. את Place לא רואים.</p>
+<pre class="csharp"><code>1 public class Gym : Place
+2 {
+3 private int extra;
+4 public Gym(int capacity, int extra) : base(capacity)
+5 {
+6 this.extra = extra;
+7 }
+8 public override int Size()
+9 {
+10 return base.Size() + this.extra;
+11 }
+12 public bool IsBig()
+13 {
+14 return this.capacity &gt; 100;
+15 }
+16 }</code></pre>
+<p>כתבו מה חייב להיות במחלקה Place כדי ש-Gym תעבור הידור. לכל דרישה
+ציינו את השורה ב-Gym שמחייבת אותה, ואת ההרשאה המדויקת. בסוף כתבו את
+המחלקה Place הקצרה ביותר שמתאימה.</p>
+<h3 id="בדיקה-עצמית-1">בדיקה עצמית</h3>
+<ul>
+<li><p>בתרגיל 1ב, כמה שורות נכשלות מסיבה שלא קשורה להרשאות?</p></li>
+<li><p>בתרגיל 2, האם הפעולה Size ב-Place יכולה להיות abstract? הסתכלו על
+שורה 10.</p></li>
+</ul>
+<h2 id="תחנה-ד-דריסה-מול-הסתרה">תחנה ד – דריסה מול הסתרה</h2>
+<p><strong>הכלל:</strong> פעולה virtual שנדרסה ב-override נבחרת לפי
+העצם, בזמן ריצה. פעולה בלי virtual, או פעולה עם new בבן, נבחרת לפי טיפוס
+ההפניה, בזמן הידור. בתוך פעולה של האב, ההפניה this היא מטיפוס האב.</p>
+<h3 id="תרגיל-1-בסיס-2">תרגיל 1 (בסיס)</h3>
+<pre class="csharp"><code>1 public class A
+2 {
+3 public virtual string F() { return &quot;A.F&quot;; }
+4 public string G() { return &quot;A.G&quot;; }
+5 public string H() { return F() + &quot; &quot; + G(); }
+6 }
+7 public class B : A
+8 {
+9 public override string F() { return &quot;B.F&quot;; }
+10 public new string G() { return &quot;B.G&quot;; }
+11 }</code></pre>
+<p>ב-Main כתוב:</p>
+<pre class="csharp"><code>1 A a = new B();
+2 B b = new B();
+3 Console.WriteLine(a.F());
+4 Console.WriteLine(a.G());
+5 Console.WriteLine(a.H());
+6 Console.WriteLine(((B)a).G());
+7 Console.WriteLine(b.G());
+8 Console.WriteLine(b.H());</code></pre>
+<p>כתבו את הפלט של כל אחת משורות 3–8, וליד כל פלט: "לפי העצם" או "לפי
+ההפניה".</p>
+<h3 id="תרגיל-2-רמת-בגרות-פלט-נתון-כתבו-קוד">תרגיל 2 (רמת בגרות: פלט
+נתון, כתבו קוד)</h3>
+<pre class="csharp"><code>1 public class Animal
+2 {
+3 public ____ string Sound() { return &quot;...&quot;; }
+4 public string Describe() { return &quot;I say &quot; + Sound(); }
+5 }
+6 public class Dog : Animal
+7 {
+8 public ____ string Sound() { return &quot;Woof&quot;; }
+9 }</code></pre>
+<p>ב-Main כתוב:</p>
+<pre class="csharp"><code>1 Animal x = new Dog();
+2 Console.WriteLine(x.Describe());
+3 Console.WriteLine(x.Sound());</code></pre>
+<p>א. השלימו את המקומות הריקים בשורות 3 ו-8 כך שיודפס I say Woof ואחריו
+Woof.</p>
+<p>ב. השלימו אחרת כך שיודפס I say ... ואחריו .... מותר להשאיר מקום
+ריק.</p>
+<p>ג. האם אפשר להשלים כך שיודפס I say ... ואחריו Woof? נמקו.</p>
+<h3 id="בדיקה-עצמית-2">בדיקה עצמית</h3>
+<ul>
+<li><p>בתרגיל 1, האם שורות 5 ו-8 מדפיסות אותו דבר? למה?</p></li>
+<li><p>עכשיו הריצו את תרגיל 1 במחשב שבתחנה, והשוו למה שכתבתם.</p></li>
+</ul>
+<h2 id="תחנה-ע-העמסה">תחנה ע – העמסה</h2>
+<p><strong>הכלל:</strong> שלושה שלבים, בסדר הזה. (1) איפה מחפשים: במחלקה
+של טיפוס ההפניה, רק בפעולות שהוגדרו בה עצמה (פעולת override לא נחשבת
+הגדרה חדשה). (2) איזו חתימה: אם יש שם פעולה מתאימה, בוחרים את המתאימה
+ביותר מביניהן, גם אם באב יש התאמה טובה יותר; אם אין, עולים לאב. (3)
+דריסה: אם החתימה שנבחרה virtual, בזמן ריצה רצה הגרסה של העצם.</p>
+<h3 id="תרגיל-1-בסיס-3">תרגיל 1 (בסיס)</h3>
+<pre class="csharp"><code>1 public class X
+2 {
+3 public virtual void P(X o) { Console.WriteLine(&quot;X.P(X)&quot;); }
+4 public void Q(Y o) { Console.WriteLine(&quot;X.Q(Y)&quot;); }
+5 }
+6 public class Y : X
+7 {
+8 public override void P(X o) { Console.WriteLine(&quot;Y.P(X)&quot;); }
+9 public void P(Y o) { Console.WriteLine(&quot;Y.P(Y)&quot;); }
+10 public void Q(object o) { Console.WriteLine(&quot;Y.Q(object)&quot;); }
+11 }</code></pre>
+<p>ב-Main כתוב:</p>
+<pre class="csharp"><code>1 X x = new Y();
+2 Y y = new Y();
+3 X xx = new X();
+4 x.P(y);
+5 y.P(y);
+6 y.P(x);
+7 xx.P(y);
+8 y.Q(y);
+9 x.Q(y);</code></pre>
+<p>מלאו את הטבלה לשורות 4–9.</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 38%" />
+<col style="width: 29%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>איפה מחפשים (מחלקה)</th>
+<th>החתימה שנבחרה</th>
+<th>מה מודפס</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-2-רמת-בגרות-2">תרגיל 2 (רמת בגרות)</h3>
+<p>א. בשורות 4 ו-5 אותו פרמטר, ושתי ההפניות מצביעות על עצם מטיפוס Y. למה
+הפלט שונה?</p>
+<p>ב. מה צריך לשנות ב-X וב-Y כדי ששורה 4 תדפיס Y.P(Y)? כתבו את השורות
+החדשות.</p>
+<p>ג. בשורה 8, איזו פעולה הייתה נבחרת ב-Java? למה ב-C# נבחרת פעולה
+אחרת?</p>
+<h3 id="בדיקה-עצמית-3">בדיקה עצמית</h3>
+<ul>
+<li><p>בשורה 6 עליתם ל-X? בדקו: האם P(Y) מתאימה לפרמטר מטיפוס
+X?</p></li>
+<li><p>הריצו במחשב שבתחנה רק אחרי שהטבלה מלאה.</p></li>
+</ul>
+<h2 id="תחנה-ס-הסבות">תחנה ס – הסבות</h2>
+<p><strong>הכלל:</strong> שתי בדיקות. הקומפיילר מסתכל רק על טיפוסי
+ההפניות: הסבה למעלה תקינה בלי סוגריים; הסבה למטה דורשת (T); בין מחלקות
+שאינן באותו קו ירושה – שגיאת הידור. בזמן ריצה בודקים את העצם עצמו: אם
+הוא לא T (ולא מחלקה שיורשת מ-T) – שגיאת ריצה.</p>
+<h3 id="תרגיל-1-בסיס-4">תרגיל 1 (בסיס)</h3>
+<p>נתונות המחלקות Animal, Dog ו-Cat שיורשות מ-Animal, ו-Puppy שיורשת
+מ-Dog. לכל שורה כתבו: תקינה, שגיאת הידור או שגיאת ריצה, ונמקו בקצרה.
+הניחו שכל שורה שלפניה עברה בהצלחה.</p>
+<pre class="csharp"><code>1 Animal a = new Puppy();
+2 Dog d = (Dog)a;
+3 Puppy p = d;
+4 Cat c = (Cat)a;
+5 Puppy p2 = (Puppy)new Dog();
+6 Cat c2 = (Cat)d;
+7 object o = new Cat();
+8 Animal a2 = (Animal)o;
+9 Dog d2 = (Dog)o;</code></pre>
+<h3 id="תרגיל-2-רמת-בגרות-הסקה">תרגיל 2 (רמת בגרות: הסקה)</h3>
+<p>נתונות שתי מחלקות Y ו-Z, וידוע ש:</p>
+<pre class="csharp"><code>1 Z z = new Y(); // עוברת הידור ורצה
+2 Y y = (Y)new Z(); // עוברת הידור, נכשלת בזמן ריצה</code></pre>
+<p>א. מה הקשר בין Y ל-Z? נמקו מכל אחת מהשורות.</p>
+<p>ב. האם ייתכן ש-Z יורשת מ-Y? נמקו.</p>
+<p>ג. נתונה מחלקה שלישית W, והשורה W w = (W)z; עוברת הידור ורצה (כאשר z
+משורה 1). ציירו שני תרשימי ירושה אפשריים של Y, Z ו-W.</p>
+<h3 id="בדיקה-עצמית-4">בדיקה עצמית</h3>
+<ul>
+<li><p>בתרגיל 1 סימנתם שתי שגיאות הידור ושלוש שגיאות ריצה?</p></li>
+<li><p>בשורה 5: העצם נוצר כ-Dog. האם Dog הוא Puppy?</p></li>
+</ul>
+<h2 id="תחנה-ש-static">תחנה ש – static</h2>
+<p><strong>הכלל:</strong> תכונה static קיימת פעם אחת לכל המחלקה, ולא בכל
+עצם. כל new של מחלקה יורשת מפעיל קודם את בנאי האב (גם בלי base), ולכן גם
+המונה של האב עולה. ליד כל new כותבים את כל הבנאים שרצים, לפי הסדר.</p>
+<h3 id="תרגיל-1-בסיס-5">תרגיל 1 (בסיס)</h3>
+<pre class="csharp"><code>1 public class S
+2 {
+3 private static int count = 0;
+4 private int id;
+5 public S() { count++; this.id = count; }
+6 public static int GetCount() { return count; }
+7 public int GetId() { return this.id; }
+8 }
+9 public class T : S
+10 {
+11 private static int countT = 10;
+12 public T() { countT++; }
+13 public static int GetCountT() { return countT; }
+14 }</code></pre>
+<p>ב-Main כתוב:</p>
+<pre class="csharp"><code>1 S s1 = new S();
+2 T t1 = new T();
+3 T t2 = new T();
+4 Console.WriteLine(S.GetCount());
+5 Console.WriteLine(T.GetCountT());
+6 Console.WriteLine(t1.GetId());
+7 Console.WriteLine(t2.GetId());
+8 Console.WriteLine(s1.GetId());</code></pre>
+<p>א. מה הפלט?</p>
+<p>ב. מוחקים את המילה static בשורה 3, ובשורה 6 הופכים את GetCount לפעולה
+רגילה (בלי static). מה יחזיר עכשיו t2.GetId()? למה?</p>
+<h3 id="תרגיל-2-רמת-בגרות-3">תרגיל 2 (רמת בגרות)</h3>
+<p>באולם מופעים כל כרטיס מקבל מספר סידורי. הכרטיס הראשון שנוצר מקבל
+1001, הבא 1002, וכן הלאה.</p>
+<p>א. כתבו את המחלקה Ticket (כרטיס): תכונות, בנאי בלי פרמטרים, הפעולה
+GetSerial() שמחזירה את המספר הסידורי של הכרטיס, והפעולה HowMany()
+שמחזירה כמה כרטיסים נוצרו עד עכשיו. החליטו אילו תכונות ופעולות הן
+static.</p>
+<p>ב. כתבו את המחלקה VipTicket (כרטיס VIP), שיורשת מ-Ticket, עם הפעולה
+VipCount() שמחזירה כמה כרטיסי VIP נוצרו.</p>
+<p>ג. יוצרים שני כרטיסים רגילים ואחריהם שלושה כרטיסי VIP. מה יחזירו
+HowMany() ו-VipCount()? מה המספר הסידורי של כרטיס ה-VIP האחרון?</p>
+<h3 id="בדיקה-עצמית-5">בדיקה עצמית</h3>
+<ul>
+<li><p>בתרגיל 1, האם countT מתחיל מ-0 או מ-10?</p></li>
+<li><p>בתרגיל 2, האם כרטיס VIP מקבל מספר סידורי? איזו שורה בקוד שלכם
+נותנת לו אותו?</p></li>
+</ul>
+
+</main></body></html>

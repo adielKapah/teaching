@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – OOP ג&#x27; שיעור 2: מחלקות ופעולות מופשטות</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/oop-c/index.html">OOP ג&#x27;</a></nav>
+<p class="dl">⬇ <a href="lesson-02-worksheet-2.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-oop-ג-שיעור-2-מחלקות-ופעולות-מופשטות">דף עבודה – OOP ג'
+שיעור 2: מחלקות ופעולות מופשטות</h1>
+<h2 id="רמה-א-מה-מתקמפל-ומעקב">רמה א' – מה מתקמפל ומעקב</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>נתונות המחלקות:</p>
+<pre class="csharp"><code> 1 public abstract class Shape
+2 {
+3 private string color;
+4 public Shape(string color) { this.color = color; }
+5 public abstract double Area();
+6 public string GetColor() { return color; }
+7 }
+8 public class Rect : Shape
+9 {
+10 protected double w, h;
+11 public Rect(string color, double w, double h) : base(color)
+12 {
+13 this.w = w;
+14 this.h = h;
+15 }
+16 public override double Area() { return w * h; }
+17 }</code></pre>
+<p>כל שורה בטבלה נבדקת לבד. השורות "בתוכנית" נכתבות ב-Main, והשורות
+"מחלקה חדשה" נוספות לקובץ. כתבו אם השורה מתקמפלת או שיש בה שגיאת הידור,
+ונמקו במשפט אחד. בשורה 5 משתמשים ב-s משורה 2.</p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 18%" />
+<col style="width: 38%" />
+<col style="width: 20%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>איפה</th>
+<th>השורה</th>
+<th>מתקמפלת?</th>
+<th>נימוק</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>בתוכנית</td>
+<td>Shape s = new Shape("red");</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>בתוכנית</td>
+<td>Shape s = new Rect("red", 2, 3);</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>בתוכנית</td>
+<td>Shape[] all = new Shape[4];</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>בתוכנית</td>
+<td>Rect r = new Shape("blue");</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>בתוכנית</td>
+<td>Console.WriteLine(s.Area());</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>מחלקה חדשה</td>
+<td>public class Circle : Shape { private double r; public Circle(string
+c, double r) : base(c) { this.r = r; } }</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>מחלקה חדשה</td>
+<td>public class Square : Rect { public Square(string c, double a) :
+base(c, a, a) { } }</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>מחלקה חדשה</td>
+<td>public class Dot : Shape { public Dot() { } public override double
+Area() { return 0; } }</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>מחלקה חדשה</td>
+<td>public abstract class Solid : Shape { public Solid(string c) :
+base(c) { } }</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>בשורה 5, אם היא מתקמפלת: מה יודפס?</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<pre class="csharp"><code> 1 public abstract class Item
+2 {
+3 private static int count = 0;
+4 protected int price;
+5 public Item(int price) { count++; this.price = price; }
+6 public abstract int Tax();
+7 public int Total() { return price + Tax(); }
+8 public static int GetCount() { return count; }
+9 }
+10 public class Food : Item
+11 {
+12 public Food(int price) : base(price) { }
+13 public override int Tax() { return 0; }
+14 }
+15 public class Gadget : Item
+16 {
+17 public Gadget(int price) : base(price) { }
+18 public override int Tax() { return price / 5; }
+19 }
+20 public class Phone : Gadget
+21 {
+22 public Phone(int price) : base(price + 100) { }
+23 public override int Tax() { return base.Tax() * 2; }
+24 }</code></pre>
+<pre class="csharp"><code>25 Item[] cart = { new Food(30), new Gadget(200), new Phone(400), new Food(12) };
+26 int sum = 0;
+27 for (int i = 0; i &lt; cart.Length; i++)
+28 {
+29 Console.Write(cart[i].Total() + &quot; &quot;);
+30 sum += cart[i].Total();
+31 }
+32 Console.WriteLine();
+33 Console.WriteLine(sum + &quot; &quot; + Item.GetCount());</code></pre>
+<p>א. מה יודפס? בטבלה: לכל איבר בעגלה, price ו-Tax.</p>
+<p>ב. הפעולה Total כתובה רק ב-Item. איך היא יודעת איזה מס לחשב?</p>
+<p>ג. (שאלה הפוכה) מוסיפים לעגלה איבר חמישי, בלי לשנות את המחלקות, כך
+שבשורה 33 יודפס 1102 5. הציעו שתי אפשרויות ממחלקות שונות.</p>
+<h2 id="רמה-ב-כתיבה-מ-is-ל-virtual-מציאת-שגיאות">רמה ב' – כתיבה, מ-is
+ל-virtual, מציאת שגיאות</h2>
+<h3 id="שאלה-3-ציור-של-צורות">שאלה 3 – ציור של צורות</h3>
+<p>המשיכו את המחלקות Shape ו-Rect משאלה 1.</p>
+<p>א. כתבו מחלקה Circle (צבע ורדיוס; השטח הוא Math.PI * r * r) ומחלקה
+Square שיורשת מ-Rect (צבע ואורך צלע). ב-Square אל תכתבו את Area. למה זה
+מותר?</p>
+<p>ב. במחלקה Drawing יש התכונות private Shape[] shapes = new Shape[50];
+ו-private int n = 0;. כתבו בה:</p>
+<ol type="1">
+<li><p>int CountBig(double min) – כמה צורות שטחן גדול מ-min.</p></li>
+<li><p>string ColorOfMax() – הצבע של הצורה עם השטח הגדול ביותר (הראשונה
+אם יש כמה), או null אם אין צורות.</p></li>
+</ol>
+<p>אסור להשתמש ב-is. מהי סיבוכיות זמן הריצה של כל פעולה? נמקו.</p>
+<p>ג. בציור יש מלבן אדום 2 על 3, עיגול כחול ברדיוס 2 וריבוע ירוק בצלע 3.
+מה יחזירו CountBig(8) ו-ColorOfMax()?</p>
+<h3 id="שאלה-4-מ-is-לפולימורפיזם">שאלה 4 – מ-is לפולימורפיזם</h3>
+<p>בקולנוע יש כרטיס רגיל ושלושה סוגי הנחות:</p>
+<pre class="csharp"><code> 1 public class Ticket
+2 {
+3 protected int basePrice;
+4 public Ticket(int basePrice) { this.basePrice = basePrice; }
+5 public int GetBasePrice() { return basePrice; }
+6 }
+7 public class Student : Ticket { public Student(int b) : base(b) { } }
+8 public class Senior : Ticket { public Senior(int b) : base(b) { } }
+9 public class Vip : Ticket
+10 {
+11 private int extras;
+12 public Vip(int b, int extras) : base(b) { this.extras = extras; }
+13 public int GetExtras() { return extras; }
+14 }</code></pre>
+<p>ובמחלקה Cinema (עם Ticket[] tickets ו-int n):</p>
+<pre class="csharp"><code>15 public int Income()
+16 {
+17 int sum = 0;
+18 for (int i = 0; i &lt; n; i++)
+19 {
+20 Ticket t = tickets[i];
+21 if (t is Student)
+22 sum += t.GetBasePrice() / 2;
+23 else if (t is Senior)
+24 sum += t.GetBasePrice() * 7 / 10;
+25 else if (t is Vip)
+26 sum += t.GetBasePrice() * 2 + ((Vip)t).GetExtras();
+27 else
+28 sum += t.GetBasePrice();
+29 }
+30 return sum;
+31 }</code></pre>
+<p>א. כתבו את הקוד מחדש בלי is: הוסיפו פעולה int Price() במחלקות
+המתאימות, וכתבו את Income מחדש.</p>
+<p>ב. האם Ticket צריכה להיות מחלקה מופשטת, ו-Price פעולה מופשטת? נמקו
+לפי שורה 28.</p>
+<p>ג. מוסיפים כרטיס חייל, שמחירו 0. מה צריך לשנות בכל אחת משתי
+הגרסאות?</p>
+<p>ד. בקולנוע 4 כרטיסים, כולם במחיר בסיס 40: רגיל, סטודנט, גמלאי ו-VIP
+עם 15 תוספות. מה מחזירה Income()?</p>
+<h3 id="שאלה-5-מצאו-את-השגיאות">שאלה 5 – מצאו את השגיאות</h3>
+<p>בקוד יש 4 שגיאות הידור. מצאו אותן, הסבירו כל אחת במשפט, ותקנו.</p>
+<pre class="csharp"><code> 1 public abstract class Account
+2 {
+3 protected double balance;
+4 public Account(double b) { balance = b; }
+5 public abstract double Fee();
+6 public abstract void Show() { Console.WriteLine(balance); }
+7 }
+8 public class Basic : Account
+9 {
+10 public Basic(double b) { balance = b; }
+11 public double Fee() { return 5; }
+12 }
+13 public class Premium : Account
+14 {
+15 public Premium(double b) : base(b) { }
+16 public override double Fee() { if (balance &gt; 10000) return 0; return 2; }
+17 public override void Show() { Console.WriteLine(&quot;Premium &quot; + balance); }
+18 }</code></pre>
+<pre class="csharp"><code>19 Account a = new Account(100);</code></pre>
+<h2 id="רמה-ג-שאלת-בגרות-מלאה-25-נק-40-דקות">רמה ג' – שאלת בגרות מלאה
+(25 נק', 40 דקות)</h2>
+<h3 id="שאלה-6-חניון">שאלה 6 – חניון</h3>
+<p>בחניון חונים כלי רכב. לכל כלי רכב שומרים מספר רישוי (מחרוזת) ומספר
+שעות חניה (מספר שלם, לפחות 1). התשלום תלוי בסוג הרכב:</p>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 27%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סוג</th>
+<th>תכונות נוספות</th>
+<th>תשלום (₪)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>רכב פרטי</td>
+<td>–</td>
+<td>12 לשעה</td>
+</tr>
+<tr class="even">
+<td>אופנוע</td>
+<td>–</td>
+<td>6 לשעה, ולכל היותר 40</td>
+</tr>
+<tr class="odd">
+<td>משאית</td>
+<td>מספר סרנים (לפחות 2)</td>
+<td>20 לשעה, ועוד 10 לכל סרן</td>
+</tr>
+<tr class="even">
+<td>משאית קירור</td>
+<td>כמו משאית</td>
+<td>כמו משאית, ועוד 50 קבוע</td>
+</tr>
+</tbody>
+</table>
+<p>אין בחניון כלי רכב שאינם מאחד הסוגים האלה. <strong>בכל השאלה אסור
+להשתמש ב-is וב-as.</strong></p>
+<p><strong>א.</strong> (6 נק') ציירו תרשים ירושה של המחלקות Vehicle,
+Car, Motorcycle, Truck ו-ColdTruck. לכל מחלקה כתבו כותרת, תכונות ופעולה
+בונה. ציינו איזו מחלקה מופשטת, ולמה.</p>
+<p><strong>ב.</strong> (6 נק') כתבו את הפעולה int Payment() בכל המחלקות
+שצריך. ב-ColdTruck אל תחשבו מחדש את תשלום המשאית.</p>
+<p><strong>ג.</strong> (5 נק') במחלקה Parking יש התכונה private
+Vehicle[] spots = new Vehicle[100];. תא ריק הוא null, ותאים ריקים יכולים
+להיות בכל מקום במערך.</p>
+<ol type="1">
+<li><p>(2 נק') כתבו פעולה int Income() שמחזירה את סכום התשלומים של כל
+כלי הרכב בחניון.</p></li>
+<li><p>(3 נק') כתבו פעולה int Leave(string license) שמוציאה מהחניון את
+כלי הרכב עם מספר הרישוי ומחזירה את התשלום שלו. אם אין כזה, מחזירה
+-1.</p></li>
+</ol>
+<p><strong>ד.</strong> (3 נק') מהי סיבוכיות זמן הריצה של Income ושל
+Leave, כתלות ב-n, מספר התאים בחניון? נמקו.</p>
+<p><strong>ה.</strong> (5 נק')</p>
+<ol type="1">
+<li><p>(3 נק') בחניון יש בדיוק 2 כלי רכב, ואחד מהם משאית קירור. Income()
+מחזירה 102. מה היו שני כלי הרכב (סוג, שעות וסרנים)? מצאו את כל
+האפשרויות, ונמקו למה אין עוד.</p></li>
+<li><p>(2 נק') מתכנת כתבה ב-Vehicle את public virtual int Payment() {
+return 0; } במקום פעולה מופשטת, ושכחה לכתוב את Payment במחלקה חדשה Bus.
+מה יקרה? ומה היה קורה עם פעולה מופשטת?</p></li>
+</ol>
+
+</main></body></html>

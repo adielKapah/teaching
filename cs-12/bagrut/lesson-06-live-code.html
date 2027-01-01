@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – מעבדת טעויות, פרק שני OOP (תקופת בגרויות, שיעור 6)</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/bagrut/index.html">בגרות, סימולציות ומבחנים</a></nav>
+<p class="dl">⬇ <a href="lesson-06-live-code.docx" download>הורדה כקובץ Word</a></p><h1 id="מעבדת-טעויות-פרק-שני-oop">מעבדת טעויות – פרק שני (OOP)</h1>
+<p>הדף בנוי על חצי הבחינה משיעורים 4–5. עובדים עם המבחן הבדוק.</p>
+<h2 id="רמה-א-מאבחנים-את-הטעויות">רמה א' – מאבחנים את הטעויות</h2>
+<h3 id="ניתוח-עצמי">1. ניתוח עצמי</h3>
+<p>מלאו את הטבלה לפי המבחן הבדוק. בעמודה "סוג הטעות" כתבו את האות
+המתאימה מהרשימה שמתחת לטבלה. אפשר יותר מאות אחת.</p>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 18%" />
+<col style="width: 11%" />
+<col style="width: 16%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סעיף</th>
+<th>ניקוד שקיבלתי</th>
+<th>מתוך</th>
+<th>ההערכה העצמית שלי (V / ~ / X)</th>
+<th>סוג הטעות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1א: תרשים, כותרות ותכונות</td>
+<td></td>
+<td>10</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1ב: בנאים</td>
+<td></td>
+<td>8</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1ג: Price</td>
+<td></td>
+<td>12</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1ד: Add</td>
+<td></td>
+<td>14</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1ה: ToString</td>
+<td></td>
+<td>6</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2א: מעקב</td>
+<td></td>
+<td>16</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>2ב: תקינות</td>
+<td></td>
+<td>12</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2ג: השלמת המערך</td>
+<td></td>
+<td>10</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>2ד: המחלקה D</td>
+<td></td>
+<td>12</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>סוגי הטעויות:</p>
+<ul>
+<li><p><strong>ב – בנאים:</strong> base(...) חסר, סדר פרמטרים שגוי, או
+בנאי של האב שרץ בלי ששמתם לב.</p></li>
+<li><p><strong>ה – הרשאות:</strong> גישה מהבן לתכונה private של
+האב.</p></li>
+<li><p><strong>ד – דריסה מול הסתרה:</strong> virtual, override או new
+במקום הלא נכון.</p></li>
+<li><p><strong>ע – העמסה:</strong> נבחרה חתימה לא נכונה.</p></li>
+<li><p><strong>ס – הסבות:</strong> בלבול בין שגיאת הידור לשגיאת
+ריצה.</p></li>
+<li><p><strong>ש – static:</strong> מונה שלא עקבתם אחריו בכל
+בנאי.</p></li>
+<li><p><strong>ז – זמן:</strong> לא הספקתי.</p></li>
+</ul>
+<p>סמנו את שני הסעיפים שבהם הפסדתם הכי הרבה נקודות. בכל שורה שבה ההערכה
+העצמית שלכם הייתה V והניקוד נמוך: כתבו במשפט אחד מה לא ראיתם.</p>
+<h3 id="מצאו-את-הבאג">2. מצאו את הבאג</h3>
+<p>בכל קטע קוד יש טעות. עבור כל קטע: איפה הטעות, מה קורה בגללה (שגיאת
+הידור, או פלט שגוי עם דוגמה), ואיך מתקנים.</p>
+<p><strong>באג 1 – בנאי.</strong> תלמיד כתב כך את הבנאי של ArtCourse.
+הקוד לא מתקמפל. מצאו <strong>שתי</strong> סיבות.</p>
+<pre class="csharp"><code>1 public ArtCourse(int code, string title, int meetings, double pricePerMeeting,
+2 Teacher teacher, int room, double materialFee)
+3 {
+4 this.code = code;
+5 this.title = title;
+6 this.meetings = meetings;
+7 this.pricePerMeeting = pricePerMeeting;
+8 this.teacher = teacher;
+9 this.room = room;
+10 this.materialFee = materialFee;
+11 }</code></pre>
+<p>במחלקה StudioCourse התכונה room היא private, והבנאי היחיד שלה מקבל
+שישה פרמטרים.</p>
+<p><strong>באג 2 – Price.</strong> תלמיד כתב כך את Price, ואת ToString
+כמו בפתרון:</p>
+<pre class="csharp"><code>1 // במחלקה Course
+2 public double Price()
+3 {
+4 double p = this.meetings * this.pricePerMeeting;
+5 if (this.teacher.GetYears() &gt;= 10)
+6 p += 100;
+7 return p;
+8 }
+9
+10 // במחלקה OnlineCourse
+11 public double Price()
+12 {
+13 return base.Price() * 0.8;
+14 }</code></pre>
+<p>הקוד מתקמפל (עם אזהרה). מה ידפיס Console.WriteLine(onl), כאשר onl הוא
+חוג Python מהמבחן? מה היה צריך להיות מודפס, ולמה?</p>
+<p><strong>באג 3 – Add.</strong> המחלקות של החוגים נכונות.</p>
+<pre class="csharp"><code>1 public bool Add(Course c)
+2 {
+3 if (this.count == this.courses.Length)
+4 return false;
+5 int i = 0;
+6 while (i &lt; this.count &amp;&amp; this.courses[i].Group() &lt;= c.Group())
+7 i++;
+8 for (int j = i; j &lt; this.count; j++)
+9 this.courses[j + 1] = this.courses[j];
+10 this.courses[i] = c;
+11 this.count++;
+12 return true;
+13 }</code></pre>
+<p>במערך בגודל 5 נמצאים החוגים 105 (מקוון), 210 (סטודיו) ו-301 (אמנות).
+מה יהיה במערך אחרי הוספת החוג המקוון 106?</p>
+<p><strong>באג 4 – מעקב.</strong> בסעיף 2א תלמיד כתב:</p>
+<ul>
+<li><p>שורה 10, a3.K();: "מודפס C.K, כי העצם הוא C".</p></li>
+<li><p>שורה 12, b1.P(b1);: "מודפס A.P(B), כי P(B) מתאימה בדיוק לארגומנט
+מטיפוס B".</p></li>
+</ul>
+<p>לכל שורה: מה הטעות בנימוק? כתבו נימוק נכון בשלושה שלבים: איפה מחפשים,
+איזו חתימה נבחרת, האם יש דריסה בזמן ריצה.</p>
+<h2 id="רמה-ב-מעקב-מקביל">רמה ב' – מעקב מקביל</h2>
+<p>אותם נושאים כמו בשאלה 2, על מחלקות חדשות. בכל שורה כתבו גם נימוק
+קצר.</p>
+<pre class="csharp"><code>1 public class X
+2 {
+3 public static int n = 0;
+4 protected int v;
+5
+6 public X() { v = 2; n++; }
+7 public X(int v) { this.v = v; }
+8 public virtual void Say() { Console.WriteLine(&quot;X.Say &quot; + v); }
+9 public void Run() { Console.Write(&quot;X.Run &gt; &quot;); Say(); }
+10 public void Get(Y y) { Console.WriteLine(&quot;X.Get(Y)&quot;); }
+11 }
+12
+13 public class Y : X
+14 {
+15 public Y() { v = v + 10; }
+16 public Y(int v) : base(v * 3) { n += 5; }
+17 public override void Say() { Console.WriteLine(&quot;Y.Say &quot; + v); }
+18 public void Get(X x) { Console.WriteLine(&quot;Y.Get(X)&quot;); }
+19 public new void Run() { Console.WriteLine(&quot;Y.Run&quot;); }
+20 }
+21
+22 public class Z : Y
+23 {
+24 public Z() : base(1) { }
+25 public new virtual void Say() { Console.WriteLine(&quot;Z.Say &quot; + v); }
+26 public void Get(Z z) { Console.WriteLine(&quot;Z.Get(Z)&quot;); }
+27 }</code></pre>
+<p>שימו לב: Console.Write בשורה 9 לא יורד שורה, ולכן הפלט של Run ושל Say
+שבתוכה מודפס באותה שורה.</p>
+<p><strong>ב1. מעקב.</strong> בתחילת התוכנית X.n שווה 0. מה יודפס?</p>
+<pre class="csharp"><code>1 X a = new Y();
+2 X b = new Z();
+3 Y c = new Y(2);
+4 Console.WriteLine(X.n);
+5 a.Run();
+6 b.Run();
+7 ((Z)b).Say();
+8 ((Y)b).Run();
+9 c.Get(c);
+10 ((Z)b).Get(c);
+11 ((Z)b).Get(b);
+12 a.Get((Y)a);</code></pre>
+<p><strong>ב2. תקינות.</strong> כל קטע עומד בפני עצמו. שגיאת הידור,
+שגיאת ריצה, או מה יודפס?</p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 81%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קטע</th>
+<th>קוד</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>X a = new Y(); Z z = (Z)a;</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>X b = new Z(); Y y = b;</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>X a = new Y(); a.Get(a);</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>X b = new Z(); ((Z)b).Get((Z)b);</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>X b = new Z(); ((Y)b).Say();</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב3. פלט נתון.</strong> השלימו את המערך כך שהלולאה תדפיס בדיוק
+את הפלט שמתחת.</p>
+<pre class="csharp"><code>1 X[] arr = { ________, ________, ________ };
+2 for (int i = 0; i &lt; arr.Length; i++)
+3 arr[i].Run();</code></pre>
+<pre class="csharp"><code>X.Run &gt; X.Say 2
+X.Run &gt; Y.Say 12
+X.Run &gt; Y.Say 3</code></pre>
+<ol type="1">
+<li><p>מצאו שתי אפשרויות שונות לתא השלישי.</p></li>
+<li><p>אם X.n שווה 0 לפני שורה 1, מה ערכו אחריה? האם התשובה תלויה
+באפשרות שבחרתם?</p></li>
+</ol>
+<h2 id="רמה-ג-שאלה-ברמת-בגרות-25-נקודות">רמה ג' – שאלה ברמת בגרות (25
+נקודות)</h2>
+<p>חברת משלוחים מטפלת בארבעה סוגי משלוחים. לכל משלוח יש מספר מזהה (מספר
+שלם), מרחק בק"מ ומשקל בק"ג (מספרים ממשיים).</p>
+<ul>
+<li><p><strong>משלוח רגיל:</strong> המחיר הוא 10 ועוד 2 ש"ח לכל
+ק"מ.</p></li>
+<li><p><strong>משלוח אקספרס:</strong> יש לו גם מספר שעות עד המסירה.
+המחיר כמו של משלוח רגיל, ואם מספר השעות הוא 2 או פחות, מוסיפים
+30.</p></li>
+<li><p><strong>משלוח שביר:</strong> יש לו גם סכום ביטוח. המחיר כמו של
+משלוח רגיל, ועוד הביטוח.</p></li>
+<li><p><strong>משלוח קרור</strong> הוא משלוח שביר שיש לו גם טמפרטורה
+(מספר שלם). המחיר כמו של משלוח שביר, ועוד 15.</p></li>
+</ul>
+<p>המחלקות יקראו Delivery, ExpressDelivery, FragileDelivery
+ו-ColdDelivery. שליח מיוצג במחלקה:</p>
+<pre class="csharp"><code>1 public class Courier
+2 {
+3 private string name;
+4 private Delivery[] list; // המשלוחים של השליח
+5 private int count; // מספר המשלוחים במערך
+6 ...
+7 }</code></pre>
+<p><strong>סעיף א (7 נקודות).</strong> שרטטו תרשים ירושה של ארבע מחלקות
+המשלוחים. כתבו לכל מחלקה כותרת ותכונות, ואת הבנאי של ColdDelivery. הניחו
+שלכל מחלקה יש בנאי שמקבל ערך לכל התכונות של העצם, בסדר שבו הן מופיעות
+כאן.</p>
+<p><strong>סעיף ב (8 נקודות).</strong> כתבו את הפעולה public double
+Price() בכל מחלקה שבה צריך אותה. אין לחזור על חישוב שכבר נכתב במחלקת
+אב.</p>
+<p>דוגמאות: משלוח אקספרס של 10 ק"מ ו-2 שעות עולה 60. משלוח קרור של 10
+ק"מ עם ביטוח 40 עולה 85.</p>
+<p><strong>סעיף ג (6 נקודות).</strong> כתבו במחלקה Courier את
+הפעולה:</p>
+<pre class="csharp"><code>1 public double AvgPrice(int kind)</code></pre>
+<p>kind הוא קוד הסוג: 1 רגיל, 2 אקספרס, 3 שביר, 4 קרור. הפעולה מחזירה את
+ממוצע המחירים של המשלוחים מהסוג הזה בדיוק (משלוח קרור אינו נספר כשביר),
+או 0 אם אין כאלה. <strong>אין להשתמש ב-is, ב-as או ב-GetType.</strong>
+מותר להוסיף פעולות למחלקות המשלוחים, ויש לכתוב אותן.</p>
+<p>דוגמה: לשליחה נועה ששה משלוחים: רגיל (5 ק"מ), אקספרס (10 ק"מ,
+שעתיים), אקספרס (4 ק"מ, 5 שעות), שביר (3 ק"מ, ביטוח 50), קרור (10 ק"מ,
+ביטוח 40) ועוד שביר זהה לשביר הראשון. AvgPrice(2) מחזירה 39, AvgPrice(3)
+מחזירה 66, ו-AvgPrice(5) מחזירה 0.</p>
+<p><strong>סעיף ד (4 נקודות).</strong> כתבו במחלקה FragileDelivery בנאי
+מעתיק:</p>
+<pre class="csharp"><code>1 public FragileDelivery(FragileDelivery other)</code></pre>
+<p>הבנאי יוצר משלוח שביר חדש עם אותם ערכים בדיוק כמו other. אין לשנות את
+המחלקה Delivery.</p>
+
+</main></body></html>

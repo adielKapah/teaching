@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – שיעור 9: שתי שרשראות</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/linked-list/index.html">שרשרת חוליות</a></nav>
+<p class="dl">⬇ <a href="lesson-09-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-שיעור-9-שתי-שרשראות">דף עבודה – שיעור 9: שתי
+שרשראות</h1>
+<h2 id="רמה-א-מעבר-מקביל">רמה א' – מעבר מקביל</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>כתבו פעולה bool Equal(Node&lt;int&gt; a, Node&lt;int&gt; b) שמחזירה
+true אם בשתי השרשראות אותם ערכים, באותו סדר ובאותו אורך. שתי שרשראות
+ריקות שוות.</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 27%" />
+<col style="width: 44%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>a</th>
+<th>b</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1,2,3</td>
+<td>1,2,3</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<td>1,2,3</td>
+<td>1,2</td>
+<td>false</td>
+</tr>
+<tr class="odd">
+<td>1,2</td>
+<td>1,5</td>
+<td>false</td>
+</tr>
+</tbody>
+</table>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. אחרי הלולאה, מה צריך לבדוק כדי שהשורה השנייה בטבלה תחזיר
+false?</p>
+<p>ג. מהי סיבוכיות זמן הריצה? נמקו עם n ו-m.</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>כתבו פעולה int SamePlace(Node&lt;int&gt; a, Node&lt;int&gt; b)
+שמחזירה בכמה מקומות יש בשתי השרשראות אותו ערך באותו מקום (הראשונה עם
+הראשונה, השנייה עם השנייה וכן הלאה). הספירה נעצרת כשאחת השרשראות
+נגמרת.</p>
+<p>עבור השרשראות הבאות מוחזר 3 (במקומות 1, 3 ו-4):</p>
+<pre class="csharp"><code>a → 3 → 8 → 5 → 1 → null
+b → 3 → 2 → 5 → 1 → 9 → null</code></pre>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static Node&lt;int&gt; Mystery(Node&lt;int&gt; a, Node&lt;int&gt; b)
+{
+Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+Node&lt;int&gt; tail = dummy;
+while (a != null || b != null)
+{
+int x = 0;
+if (a != null)
+{
+x = x + a.GetValue();
+a = a.GetNext();
+}
+if (b != null)
+{
+x = x + b.GetValue();
+b = b.GetNext();
+}
+tail.SetNext(new Node&lt;int&gt;(x));
+tail = tail.GetNext();
+}
+return dummy.GetNext();
+}</code></pre>
+<p>א. עקבו בטבלה אחרי Mystery(a, b) עבור a → 1 → 2 → 3 → null ו-b → 10 →
+20 → null. מה מוחזר?</p>
+<p>ב. מה הפעולה עושה באופן כללי? מה אורך השרשרת שמוחזרת?</p>
+<p>ג. הפעולה מקדמת את a ואת b עצמם. האם השרשראות של המזמן משתנות?
+הסבירו.</p>
+<p>ד. למה בתנאי הלולאה כתוב || ולא &amp;&amp;?</p>
+<h2 id="רמה-ב-איחוד-סדר-ובאג-במיזוג">רמה ב' – איחוד, סדר ובאג
+במיזוג</h2>
+<h3 id="שאלה-4">שאלה 4</h3>
+<p>כתבו פעולה Node&lt;int&gt; Union(Node&lt;int&gt; a, Node&lt;int&gt;
+b) שמחזירה שרשרת <strong>חדשה</strong> עם כל הערכים שמופיעים בלפחות אחת
+מהשרשראות, כל ערך פעם אחת. קודם הערכים מ-a ואחר כך החדשים מ-b, לפי סדר
+ההופעה הראשונה. מותר להשתמש ב-Contains משיעור 7.</p>
+<p>עבור a → 5 → 3 → 5 → null ו-b → 3 → 8 → 8 → 1 → null מוחזר
+5,3,8,1,.</p>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. מהי סיבוכיות זמן הריצה, כתלות ב-n וב-m? נמקו.</p>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p>כתבו פעולה bool InOrder(Node&lt;int&gt; a, Node&lt;int&gt; b) שמחזירה
+true אם כל הערכים של a מופיעים ב-b באותו סדר, לא בהכרח צמודים. ערך
+שמופיע פעמיים ב-a צריך להופיע פעמיים ב-b. שרשרת a ריקה מופיעה תמיד.</p>
+<p>עבור b → 4 → 7 → 2 → 1 → 9 → null:</p>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>a</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4,2,9</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<td>2,4</td>
+<td>false</td>
+</tr>
+</tbody>
+</table>
+<p>א. כתבו את הפעולה במעבר אחד על שתי השרשראות.</p>
+<p>ב. מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h3 id="שאלה-6-מצאו-את-הבאג">שאלה 6 – מצאו את הבאג</h3>
+<p>תלמיד כתב פעולה שממזגת שתי שרשראות ממוינות לשרשרת חדשה ממוינת:</p>
+<pre class="csharp"><code>public static Node&lt;int&gt; MergeBug(Node&lt;int&gt; a, Node&lt;int&gt; b)
+{
+Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+Node&lt;int&gt; tail = dummy;
+Node&lt;int&gt; p = a;
+Node&lt;int&gt; q = b;
+while (p != null &amp;&amp; q != null)
+{
+if (p.GetValue() &lt;= q.GetValue())
+{
+tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+p = p.GetNext();
+}
+else
+{
+tail.SetNext(new Node&lt;int&gt;(q.GetValue()));
+q = q.GetNext();
+}
+tail = tail.GetNext();
+}
+return dummy.GetNext();
+}</code></pre>
+<p>א. עקבו אחרי הפעולה עבור a → 1 → 4 → 7 → null ו-b → 2 → 4 → 9 → null.
+מה מוחזר, ומה היה צריך להיות מוחזר?</p>
+<p>ב. האם יש שתי שרשראות לא ריקות שעבורן הפעולה מחזירה תוצאה נכונה?
+נמקו.</p>
+<p>ג. תקנו את הפעולה.</p>
+<h2 id="רמה-ג-בנוסח-בגרות">רמה ג' – בנוסח בגרות</h2>
+<h3 id="שאלה-7">שאלה 7</h3>
+<p>בשאלה זו כל השרשראות ממוינות בסדר עולה ממש, ואין בהן ערכים כפולים.
+אין להשתמש במערך, ואין לשנות את השרשראות שהפעולות מקבלות.</p>
+<p><strong>א.</strong> כתבו פעולה Node&lt;int&gt;
+CommonSorted(Node&lt;int&gt; a, Node&lt;int&gt; b) שמחזירה שרשרת
+<strong>חדשה</strong> וממוינת של הערכים שמופיעים בשתי השרשראות. הפעולה
+צריכה לעבור על כל שרשרת פעם אחת לכל היותר.</p>
+<p>עבור a → 1 → 3 → 5 → 8 → 9 → null ו-b → 2 → 3 → 8 → 10 → null מוחזר
+3,8,.</p>
+<p><strong>ב.</strong> כתבו פעולה int CountCommon3(Node&lt;int&gt; a,
+Node&lt;int&gt; b, Node&lt;int&gt; c) שמחזירה כמה ערכים מופיעים בכל שלוש
+השרשראות. חובה להשתמש בפעולה מסעיף א'. עבור a ו-b מסעיף א' ו-c → 3 → 4 →
+8 → null מוחזר 2.</p>
+<p><strong>ג.</strong> מהי סיבוכיות זמן הריצה של כל אחת מהפעולות? נמקו.
+השתמשו ב-n, m ו-k לאורכי השרשראות.</p>
+<p><strong>ד.</strong> הציגו שתי שרשראות, כל אחת עם 4 חוליות, שעבורן
+CommonSorted מחזירה שרשרת ריקה, והלולאה שלה מבצעת את מספר הסיבובים הגדול
+ביותר האפשרי. כמה סיבובים יהיו? ומהי דוגמה לשתי שרשראות כאלה שעבורן
+מוחזרת שרשרת ריקה במספר הסיבובים הקטן ביותר?</p>
+
+</main></body></html>

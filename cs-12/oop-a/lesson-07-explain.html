@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP א&#x27;, שיעור 7 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/oop-a/index.html">OOP א&#x27;</a></nav>
+<p class="dl">⬇ <a href="lesson-07-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="oop-א-שיעור-7-הסבר">OOP א', שיעור 7 – הסבר</h1>
+<p>שם: ______________ כיתה: ________</p>
+<p>נושא השיעור: שאלות בגרות על בנאים, ובעיקר על בנאי מעתיק.</p>
+<h2 id="שלושה-סוגי-בנאים">שלושה סוגי בנאים</h2>
+<pre class="csharp"><code>1 public Book(string title, int pages) // regular
+2 {
+3 this.title = title;
+4 this.pages = pages;
+5 }
+6 public Book() : this(&quot;None&quot;, 0) // default, calls the regular one
+7 {
+8 }
+9 public Book(Book other) // copy constructor
+10 {
+11 this.title = other.title;
+12 this.pages = other.pages;
+13 }</code></pre>
+<ul>
+<li><p><strong>בנאי ברירת מחדל</strong> לא מקבל פרמטרים. בעזרת this הוא
+קורא לבנאי הרגיל עם ערכים קבועים.</p></li>
+<li><p><strong>בנאי מעתיק</strong> מקבל עצם מאותה מחלקה, ויוצר עצם חדש
+עם אותם ערכים.</p></li>
+<li><p>בתוך המחלקה מותר לגשת לתכונות הפרטיות של עצם אחר מאותה מחלקה,
+ולכן כותבים other.title.</p></li>
+</ul>
+<h2 id="העתק-מול-הפניה-נוספת">העתק מול הפניה נוספת</h2>
+<pre class="csharp"><code>1 Book a = new Book(&quot;Dune&quot;, 400);
+2 Book b = new Book(a); // a new object
+3 Book c = a; // the same object</code></pre>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 40%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הפקודה</th>
+<th>כמה עצמים יש אחריה</th>
+<th>מה קורה כשמשנים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>new Book(a)</td>
+<td>עצם חדש</td>
+<td>השינוי לא משפיע על a</td>
+</tr>
+<tr class="even">
+<td>c = a</td>
+<td>אותו עצם, שני שמות</td>
+<td>השינוי משפיע גם על a</td>
+</tr>
+</tbody>
+</table>
+<p>בשאלת מעקב סופרים כמה פעמים כתוב new. זה מספר העצמים.</p>
+<h2 id="בנאי-מעתיק-במחלקה-יורשת">בנאי מעתיק במחלקה יורשת</h2>
+<pre class="csharp"><code>1 public Ebook(Ebook other) : base(other)
+2 {
+3 this.size = other.size;
+4 }</code></pre>
+<p>הבן מעביר את העצם כולו לבנאי המעתיק של האב. האב מעתיק את התכונות שלו,
+והבן מעתיק את שלו. אם שוכחים את base(other), C#‎ קורא לבנאי ברירת המחדל
+של האב, והשם והעמודים נשארים None ו־0.</p>
+<h2 id="העתקה-של-מחלקה-שמחזיקה-מערך-עצמים">העתקה של מחלקה שמחזיקה מערך
+עצמים</h2>
+<ul>
+<li><p><strong>העתקה רדודה:</strong> מערך חדש, אבל בכל תא אותו עצם.
+שינוי בספר משפיע על שני המדפים.</p></li>
+<li><p><strong>העתקה עמוקה:</strong> מערך חדש, ובכל תא ספר חדש שנבנה
+בבנאי המעתיק. המדפים לא תלויים זה בזה.</p></li>
+</ul>
+<pre class="csharp"><code>1 for (int i = 0; i &lt; count; i++)
+2 this.books[i] = new Book(other.books[i]); // deep</code></pre>
+
+</main></body></html>

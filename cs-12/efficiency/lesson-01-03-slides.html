@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יעילות, שיעורים 1–3 – מצגת</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #14213D; }
+section { padding: 128px 128px 160px; direction: rtl; text-align: right; background: #FBFBF8; color: #14213D; counter-increment: page; display: flex; flex-direction: column; gap: 36px; }
+section::after { content: counter(page); position: absolute; bottom: 64px; left: 128px; width: 120px; font-size: 24px; color: #6B7488; direction: ltr; text-align: left; }
+h1 { font-family: 'Rubik', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.1; }
+h2 { font-family: 'Rubik', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.15; color: #14213D; }
+h3 { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.45; color: #3D4760; }
+li { font-size: 32px; line-height: 1.45; color: #3D4760; }
+.eyebrow { font-size: 28px; font-weight: 700; color: #B86E0B; letter-spacing: 1px; }
+.lead { font-size: 44px; line-height: 1.35; color: #14213D; }
+
+/* dark opener */
+.dark { background: #14213D; color: #FBFBF8; justify-content: center; }
+.dark h1, .dark h2 { color: #FBFBF8; }
+.dark p { color: #C9D3E6; }
+.dark .eyebrow { color: #F2A541; }
+.dark .lead { color: #FBFBF8; }
+.dark::after { color: #8D9AB5; }
+.goal { font-size: 28px; color: #C9D3E6; border-top: 2px solid #3A4A6B; padding-top: 24px; }
+
+/* accent exit ticket */
+.accent { background: #F2A541; color: #14213D; }
+.accent h2 { color: #14213D; }
+.accent p { color: #14213D; }
+.accent .eyebrow { color: #14213D; }
+.accent::after { color: #14213D; }
+
+/* code */
+.code { direction: ltr; text-align: left; background: #1E2A44; border-radius: 16px; padding: 28px 40px; display: flex; flex-direction: column; }
+.code p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 26px; line-height: 1.5; color: #E8EDF5; direction: ltr; text-align: left; white-space: nowrap; }
+.code .ln { color: #7C8BA6; }
+.code .cm { color: #F2A541; }
+.code-sm p { font-size: 24px; }
+
+/* layout */
+.row { display: flex; flex-direction: row; gap: 56px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.col-code { flex: 1.6; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.card { background: #EEF1F6; border-radius: 16px; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+.card h3 { color: #14213D; }
+.card p { font-size: 30px; }
+.warn { background: #FCEBD3; }
+.ok { background: #DDEFE9; }
+
+/* cells diagram */
+.cells { direction: ltr; display: flex; flex-direction: row; gap: 12px; }
+.cell { width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cell .box { width: 150px; height: 110px; border: 4px solid #14213D; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; box-sizing: border-box; }
+.cell .box p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; font-weight: 700; }
+.cell .idx { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 28px; color: #B86E0B; }
+.cell.hl .box { background: #F2A541; }
+
+/* answer reveal */
+.answer { background: #14213D; color: #FBFBF8; border-radius: 16px; padding: 24px 36px; font-size: 36px; font-weight: 700; }
+.accent .answer { background: #14213D; color: #FBFBF8; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.35s ease; }
+
+/* table */
+.tbl { font-size: 30px; color: #14213D; width: 100%; }
+.tbl-ltr { direction: ltr; }
+
+/* map */
+.lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+.lesson { display: flex; flex-direction: row; gap: 24px; align-items: center; border-bottom: 2px solid #D9DEE8; padding-bottom: 14px; }
+.lesson .num { font-family: 'Rubik', Arial, sans-serif; font-size: 44px; font-weight: 800; color: #B86E0B; width: 56px; }
+.lesson p { font-size: 30px; color: #14213D; }
+.out { direction: ltr; text-align: left; font-family: 'Source Code Pro', 'Courier New', monospace; }
+
+/* lesson 2 deck: layout that does not depend on direction */
+section { direction: ltr; }
+.row { flex-direction: row-reverse; }
+.trio { display: flex; flex-direction: row-reverse; gap: 32px; }
+.trio .card { flex: 1; }
+.cell { width: 200px; }
+.cell .box { width: 200px; }
+.cell .name { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 30px; color: #14213D; }
+.cells { justify-content: center; }
+.answer { text-align: right; }
+.answer.out { text-align: left; }
+.tbl th, .tbl td { text-align: left; vertical-align: middle; }
+.tbl td { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 32px; background: #FFFFFF; }
+.tbl th { background: #14213D; color: #FBFBF8; font-size: 32px; }
+.tbl .he { font-family: 'Heebo', Arial, sans-serif; text-align: right; font-size: 36px; }
+
+/* lesson 3 deck */
+.side { text-align: right; color: #14213D; }
+.cap { text-align: right; font-size: 32px; color: #14213D; }
+.tbl b { color: #B86E0B; }
+
+.mono { font-family: 'Source Code Pro', 'Courier New', monospace; }
+/* loops decks */
+.tbl .c { text-align: center; }
+.big { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; }
+
+.sgrid { display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; margin: 16px 0 40px; }
+.sgrid .sg { border: 2px solid #14213D; background: #FBFBF8; padding: 16px 24px; box-sizing: border-box; }
+.sgrid .sg p { font-size: 32px; color: #14213D; text-align: right; margin: 0; }
+.sgrid .sg.head { background: #14213D; }
+.sgrid .sg.head p { color: #FBFBF8; font-weight: 700; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/efficiency/index.html">יעילות</a></nav>
+<h1>יעילות, שיעורים 1–3 – מצגת</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="e1-open" class="dark">
+<p class="eyebrow">⁧יעילות · שיעור 1⁩</p>
+<h1>⁧כמה צעדים עושה הקוד?⁩</h1>
+<p class="lead">⁧לא סופרים שניות. בודקים איך מספר הצעדים גדל כשהקלט גדל.⁩</p>
+<p class="goal">⁧בסוף השיעור: קובעים יעילות של קוד עם לולאות, ומנמקים במשפט.⁩</p>
+<aside>בבגרות של י"ב כמעט כל שאלת כתיבה מבקשת גם את היעילות של הפתרון.</aside>
+</section><section id="e1-problem">
+<p class="eyebrow">⁧שיעור 1 · חימום⁩</p>
+<h2>⁧כמה פעמים גדל המונה?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧מערך באורך 10, ואחר כך מערך באורך 100.⁩</p>
+<p class="answer out fragment">10 100</p>
+<p class="answer fragment">⁧המונה גדל באותו יחס כמו אורך המערך⁩</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int Sum(int[] a)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;int sum = 0;</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;for (int i = 0; i &lt; a.Length; i++)</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;steps++;</span></p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;sum += a[i];</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;return sum;</p>
+<p><span class="ln">10 </span> }</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧איך יודעים כמה צעדים יש, בלי להריץ את הקוד?⁩</p></div>
+<aside>המונה steps הוא שדה סטטי בתוכנית. מאפסים אותו לפני כל הרצה.</aside>
+</section><section id="e1-table">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 2⁩</p>
+<h2>⁧ארבע יעילויות⁩</h2>
+<table class="tbl">
+<tr><th style="width:22%">O</th><th class="he" style="width:38%">⁧כשהקלט גדל פי עשרה⁩</th><th class="he" style="width:40%">⁧דוגמה⁩</th></tr>
+<tr><td><span class="mono">O(1)</span></td><td class="he">⁧העבודה לא משתנה⁩</td><td class="he">⁧לולאה של מאה סיבובים קבועים⁩</td></tr>
+<tr><td><span class="mono">O(log n)</span></td><td class="he">⁧נוסף צעד אחד בערך⁩</td><td class="he">⁧המשתנה מוכפל בשתיים בכל סיבוב⁩</td></tr>
+<tr><td><span class="mono">O(n)</span></td><td class="he">⁧העבודה גדלה פי עשרה⁩</td><td class="he">⁧לולאה אחת על המערך⁩</td></tr>
+<tr><td><span class="mono">O(n²)</span></td><td class="he">⁧העבודה גדלה פי מאה⁩</td><td class="he">⁧לולאה בתוך לולאה, שתיהן עד n⁩</td></tr>
+</table>
+<aside>בהדגמה 2 ראינו 100 ואחר כך 10000 צעדים: פי מאה, ולכן ריבועית.</aside>
+</section><section id="e1-nested">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 3⁩</p>
+<h2>⁧מכפילים או מחברים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧לולאה בתוך לולאה⁩</h3><p>⁧כופלים את מספר הסיבובים. גם כשהפנימית מתחילה מהאינדקס החיצוני, היעילות ריבועית.⁩</p></div>
+<div class="card warn"><h3>⁧לולאה אחרי לולאה⁩</h3><p>⁧מחברים. משאירים רק את האיבר הגדול ביותר, ומוחקים מקדמים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> for (int i = 0; i &lt; n; i++)</p>
+<p><span class="ln">2 </span> <span class="cm">&#160;&#160;&#160;&#160;for (int j = i; j &lt; n; j++)</span></p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;steps++;</p>
+<p><span class="ln">4 </span> </p>
+<p><span class="ln">5 </span> // n = 10:  55</p>
+<p><span class="ln">6 </span> // n = 100: 5050</p>
+<p><span class="ln">7 </span> // n(n+1)/2  is  O(n^2)</p>
+</div>
+</div>
+</div>
+<aside>שואלים: למה חצי מריבוע n הוא עדיין ריבועי? כי בהגדלה פי עשרה העבודה גדלה פי מאה.</aside>
+</section><section id="e1-log">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 5⁩</p>
+<h2>⁧הכפלה בשתיים, וגבול קבוע⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧לוגריתמית⁩</h3><p>⁧המשתנה מוכפל בכל סיבוב, ולכן כאלף סיבובים הופכים לעשרה בלבד.⁩</p></div>
+<div class="card warn"><h3>⁧גבול קבוע בפנים⁩</h3><p>⁧לולאה פנימית של חמישה סיבובים לא מוסיפה n. הכל לינארי.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> <span class="cm">for (int i = 1; i &lt;= n; i *= 2)</span></p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;steps++;</p>
+<p><span class="ln">3 </span> // n = 16: 5   n = 1000: 10</p>
+<p><span class="ln">4 </span> </p>
+<p><span class="ln">5 </span> for (int i = 0; i &lt; n; i++)</p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;for (int j = 0; j &lt; 5; j++)</span></p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;steps++;</p>
+<p><span class="ln">8 </span> // 5n  is  O(n)</p>
+</div>
+</div>
+</div>
+<aside>פירוק מספר לספרות הוא גם לוגריתמי: מחלקים בעשר בכל סיבוב.</aside>
+</section><section id="e1-summary">
+<p class="eyebrow">⁧שיעור 1 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧שלושה צעדים לקביעת יעילות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧1. כמה סיבובים⁩</h3><p>⁧לכל לולאה, כפונקציה של n.⁩</p></div>
+<div class="card"><h3>⁧2. כופלים או מחברים⁩</h3><p>⁧מקוננות כופלים, אחת אחרי השנייה מחברים.⁩</p></div>
+<div class="card warn"><h3>⁧3. האיבר הגדול⁩</h3><p>⁧מוחקים מקדמים ואיברים קטנים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // 5n          is O(n)</p>
+<p><span class="ln">2 </span> // n*n + n     is O(n^2)</p>
+<p><span class="ln">3 </span> // 100         is O(1)</p>
+<p><span class="ln">4 </span> // digits of n is O(log n)</p>
+</div>
+</div>
+</div>
+<aside>השקף נשאר מוקרן כל זמן התרגול.</aside>
+</section><section id="e1-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 1⁩</p>
+<h2>⁧מה היעילות של כל קוד?⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> // code A</p>
+<p><span class="ln">2 </span> for (int i = 0; i &lt; n; i++) s++;</p>
+<p><span class="ln">3 </span> for (int j = 0; j &lt; n; j++) s++;</p>
+<p><span class="ln">4 </span> </p>
+<p><span class="ln">5 </span> // code B</p>
+<p><span class="ln">6 </span> for (int i = 0; i &lt; n; i++)</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;for (int j = 0; j &lt; i; j++)</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;s++;</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. היעילות של כל קוד⁩</p>
+<p class="answer fragment">⁧קוד A לינארי, קוד B ריבועי⁩</p>
+<p class="lead">⁧2. מספר הצעדים כש־n שווה 10⁩</p>
+<p class="answer out fragment">20 45</p>
+</div>
+</div>
+<aside>מי שכתב שקוד A ריבועי כפל במקום לחבר. שתי לולאות זו אחרי זו מחברים.</aside>
+</section><section id="e2-open" class="dark">
+<p class="eyebrow">⁧יעילות · שיעור 2⁩</p>
+<h1>⁧לולאה שקוראת לפעולה⁩</h1>
+<p class="lead">⁧קריאה לפעולה היא לא צעד אחד. סופרים גם את מה שקורה בתוכה.⁩</p>
+<p class="goal">⁧בסוף השיעור: קובעים יעילות של קוד עם פעולות עזר, ומשפרים קוד ריבועי ללינארי.⁩</p>
+<aside>זו הטעות הנפוצה ביותר בשאלות יעילות בבגרות: מתעלמים מהלולאה שבתוך פעולת העזר.</aside>
+</section><section id="e2-problem">
+<p class="eyebrow">⁧שיעור 2 · חימום⁩</p>
+<h2>⁧כמה צעדים בקטע הזה?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧הפעולה Count עוברת על כל המערך.⁩</p>
+<p class="answer out fragment">n = 10: 200</p>
+<p class="answer fragment">⁧בכל סיבוב יש שתי קריאות, וכל קריאה עוברת על המערך⁩</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int MostFrequent(int[] a)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;int best = a[0];</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;for (int i = 0; i &lt; a.Length; i++)</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (Count(a, a[i]) &gt; Count(a, best))</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;best = a[i];</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;return best;</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧מתי קריאה בתוך לולאה הופכת קוד לריבועי?⁩</p></div>
+<aside>בהדגמה 1 רואים 200 צעדים במערך של 10, ו־20000 במערך של 100.</aside>
+</section><section id="e2-calls">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 1⁩</p>
+<h2>⁧כמה עולה כל קריאה⁩</h2>
+<table class="tbl">
+<tr><th class="he" style="width:30%">⁧יעילות⁩</th><th class="he" style="width:70%">⁧מה בקוד⁩</th></tr>
+<tr><td class="he">⁧לינארית⁩</td><td class="he">⁧קריאה אחת לפעולה לינארית, ואחריה לולאה⁩</td></tr>
+<tr><td class="he">⁧ריבועית⁩</td><td class="he">⁧קריאה לפעולה לינארית בתוך לולאה⁩</td></tr>
+<tr><td class="he">⁧לינארית⁩</td><td class="he">⁧מספר קבוע של קריאות, כמו מקסימום ומינימום⁩</td></tr>
+</table>
+<div class="card warn"><h3>⁧קודם פעולת העזר⁩</h3><p>⁧קובעים את היעילות של כל פעולה שקוראים לה, ורק אז של הקוד כולו.⁩</p></div>
+<aside>שתי קריאות בתנאי אחד הן עדיין מספר קבוע. מה שקובע הוא כמה פעמים התנאי רץ.</aside>
+</section><section id="e2-once">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 3⁩</p>
+<h2>⁧מוציאים מהלולאה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧לפני⁩</h3><p>⁧המקסימום מחושב מחדש בכל סיבוב: 9900 צעדים.⁩</p></div>
+<div class="card warn"><h3>⁧אחרי⁩</h3><p>⁧המקסימום מחושב פעם אחת לפני הלולאה: 199 צעדים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // O(n^2)</p>
+<p><span class="ln">2 </span> for (int i = 0; i &lt; a.Length; i++)</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;if (a[i] == Max(a))</span></p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;c++;</p>
+<p><span class="ln">5 </span> </p>
+<p><span class="ln">6 </span> // O(n)</p>
+<p><span class="ln">7 </span> <span class="cm">int m = Max(a);</span></p>
+<p><span class="ln">8 </span> for (int i = 0; i &lt; a.Length; i++)</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;if (a[i] == m)</p>
+<p><span class="ln">10 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;c++;</p>
+</div>
+</div>
+</div>
+<aside>כלל אצבע: מה שלא משתנה בין סיבוב לסיבוב, מחשבים פעם אחת לפני הלולאה.</aside>
+</section><section id="e2-counts">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 5⁩</p>
+<h2>⁧מערך מונים במקום חיפוש⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מעבר אחד⁩</h3><p>⁧כשהערכים הם ספרות, תא אחד לכל ספרה סופר את ההופעות שלה.⁩</p></div>
+<div class="card warn"><h3>⁧מעברים קבועים⁩</h3><p>⁧מקסימום ואחריו מינימום הם שני מעברים, ועדיין לינארי.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int[] counts = new int[10];</p>
+<p><span class="ln">2 </span> for (int i = 0; i &lt; a.Length; i++)</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;counts[a[i]]++;</span></p>
+<p><span class="ln">4 </span> </p>
+<p><span class="ln">5 </span> int best = 0;</p>
+<p><span class="ln">6 </span> for (int d = 1; d &lt; 10; d++)</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;if (counts[d] &gt; counts[best])</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;best = d;</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 4: 10 ו־100 צעדים. הלולאה על עשר הספרות היא קבועה ולא תלויה באורך המערך. בהדגמה 5: 198 צעדים.</aside>
+</section><section id="e2-summary">
+<p class="eyebrow">⁧שיעור 2 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧לפני שכותבים יעילות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧1. פעולות העזר⁩</h3><p>⁧לכל פעולה שנקראת: כמה היא עולה.⁩</p></div>
+<div class="card"><h3>⁧2. כמה פעמים נקראת⁩</h3><p>⁧פעם אחת, מספר קבוע, או בכל סיבוב.⁩</p></div>
+<div class="card warn"><h3>⁧3. אפשר לשפר?⁩</h3><p>⁧להוציא מהלולאה, או מערך מונים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // once + loop      O(n)</p>
+<p><span class="ln">2 </span> // in every round   O(n^2)</p>
+<p><span class="ln">3 </span> // ten calls        O(n)</p>
+</div>
+</div>
+</div>
+<aside>השקף נשאר מוקרן כל זמן התרגול.</aside>
+</section><section id="e2-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 2⁩</p>
+<h2>⁧מה היעילות, ואיך משפרים?⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> for (int i = 0; i &lt; a.Length; i++)</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;if (Count(a, a[i]) == 1)</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Console.Write(a[i] + " ");</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. היעילות של הקטע⁩</p>
+<p class="answer fragment">⁧ריבועית, כי בכל סיבוב יש מעבר על המערך⁩</p>
+<p class="lead">⁧2. המערך מכיל ספרות. במה מחליפים?⁩</p>
+<p class="answer fragment">⁧מערך מונים שממולא במעבר אחד⁩</p>
+</div>
+</div>
+<aside>מי שענה לינארית לא ספר את הלולאה שבתוך פעולת הספירה.</aside>
+</section><section id="e3-open" class="dark">
+<p class="eyebrow">⁧יעילות · שיעור 3⁩</p>
+<h1>⁧יעילות של רקורסיה ושל תור⁩</h1>
+<p class="lead">⁧ברקורסיה סופרים קריאות. בתור סופרים הוצאות והכנסות.⁩</p>
+<p class="goal">⁧בסוף השיעור: קובעים יעילות של פעולה רקורסיבית ושל קוד על תור, ומנמקים.⁩</p>
+<aside>שיעור הסיכום של היחידה. הוא מחבר אותה ליחידת הרקורסיה וליחידת התור.</aside>
+</section><section id="e3-problem">
+<p class="eyebrow">⁧שיעור 3 · חימום⁩</p>
+<h2>⁧כמה קריאות?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧קריאה אחת עם עשר, ואחר כך עם מאה.⁩</p>
+<p class="answer out fragment">11 101</p>
+<p class="answer fragment">⁧קריאה לכל מספר מהקלט עד אפס, ולכן לינארית⁩</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int SumTo(int n)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;calls++;</span></p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;if (n == 0)</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;return n + SumTo(n - 1);</p>
+<p><span class="ln">7 </span> }</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧מה סופרים כשאין לולאה בכלל?⁩</p></div>
+<aside>המונה calls הוא שדה סטטי, כמו steps בשיעורים הקודמים.</aside>
+</section><section id="e3-rec">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 2⁩</p>
+<h2>⁧מה קטן בכל קריאה⁩</h2>
+<table class="tbl">
+<tr><th class="he" style="width:30%">⁧יעילות⁩</th><th class="he" style="width:70%">⁧הקריאה הרקורסיבית⁩</th></tr>
+<tr><td class="he">⁧לינארית⁩</td><td class="he">⁧קריאה אחת, והקלט קטן באחד⁩</td></tr>
+<tr><td class="he">⁧לוגריתמית⁩</td><td class="he">⁧קריאה אחת, והקלט מתחלק בעשר או בשתיים⁩</td></tr>
+<tr><td class="he">⁧מעריכית⁩</td><td class="he">⁧שתי קריאות, והקלט קטן באחד בכל אחת⁩</td></tr>
+</table>
+<div class="card warn"><h3>⁧בהדגמה 2⁩</h3><p>⁧סכום הספרות של מספר בן ארבע ספרות עושה חמש קריאות, ושל מספר בן שמונה ספרות עושה תשע.⁩</p></div>
+<aside>הקלט גדל פי עשרת אלפים, ונוספו רק ארבע קריאות.</aside>
+</section><section id="e3-fib">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 3⁩</p>
+<h2>⁧שתי קריאות שמכפילות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧הקריאות⁩</h3><p>⁧בעשר יש 177 קריאות. בעשרים יש 21891 קריאות.⁩</p></div>
+<div class="card warn"><h3>⁧מעריכית⁩</h3><p>⁧כל רמה בעץ הקריאות כמעט מכפילה את מספר הקריאות.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int Fib(int n)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;calls++;</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;if (n &lt;= 1)</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return n;</p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;return Fib(n - 1) + Fib(n - 2);</span></p>
+<p><span class="ln">7 </span> }</p>
+</div>
+</div>
+</div>
+<aside>חוזרים לעץ הקריאות של Fib(5) משיעור 2 ברקורסיה: אותן קריאות מחושבות כמה פעמים.</aside>
+</section><section id="e3-queue">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 5⁩</p>
+<h2>⁧ספירה בתור⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧ספירה אחת⁩</h3><p>⁧מעבירים לתור עזר ובחזרה: עשרים צעדים לעשרה איברים.⁩</p></div>
+<div class="card warn"><h3>⁧ספירה בתנאי של לולאה⁩</h3><p>⁧בכל סיבוב סופרים מחדש: 110 צעדים, וזה ריבועי. בודקים אם התור ריק בפעולה IsEmpty.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // O(n^2)</p>
+<p><span class="ln">2 </span> <span class="cm">while (Size(q) &gt; 0)</span></p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;q.Remove();</p>
+<p><span class="ln">4 </span> </p>
+<p><span class="ln">5 </span> // O(n)</p>
+<p><span class="ln">6 </span> <span class="cm">while (!q.IsEmpty())</span></p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;q.Remove();</p>
+</div>
+</div>
+</div>
+<aside>הפעולות של התור עצמו, הכנסה, הוצאה, ראש ובדיקה אם ריק, עולות צעד אחד.</aside>
+</section><section id="e3-summary">
+<p class="eyebrow">⁧שיעור 3 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧יעילות של רקורסיה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧1. כמה קריאות⁩</h3><p>⁧לפי מה שקטן בכל קריאה, ולפי מספר הקריאות בכל שלב.⁩</p></div>
+<div class="card"><h3>⁧2. כמה עולה כל קריאה⁩</h3><p>⁧צעד אחד, או לולאה עד n שבתוכה.⁩</p></div>
+<div class="card warn"><h3>⁧3. כופלים⁩</h3><p>⁧מספר הקריאות כפול העלות של כל אחת.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // n - 1, one call     O(n)</p>
+<p><span class="ln">2 </span> // n / 10, one call    O(log n)</p>
+<p><span class="ln">3 </span> // n - 1, two calls    O(2^n)</p>
+<p><span class="ln">4 </span> // loop inside, n - 1  O(n^2)</p>
+</div>
+</div>
+</div>
+<aside>השקף נשאר מוקרן כל זמן התרגול.</aside>
+</section><section id="e3-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 3⁩</p>
+<h2>⁧שתי פעולות רקורסיביות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> static int SumDigits(int n)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (n == 0)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;return n % 10 + SumDigits(n / 10);</p>
+<p><span class="ln">6 </span> }</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. היעילות של סכום הספרות⁩</p>
+<p class="answer fragment">⁧לוגריתמית, קריאה לכל ספרה⁩</p>
+<p class="lead">⁧2. בפיבונאצ'י, כש־n גדל באחד⁩</p>
+<p class="answer fragment">⁧מספר הקריאות כמעט מוכפל⁩</p>
+</div>
+</div>
+<aside>מי שכתב לינארית בשאלה 1 חושב על n כמספר הספרות. מזכירים ש־n הוא המספר עצמו.</aside>
+</section></div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

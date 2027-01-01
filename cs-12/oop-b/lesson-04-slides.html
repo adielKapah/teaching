@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP ב&#x27; – שיעור 4: הסבות</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>
+:root{--dark:#14213D;--light:#F7F5EF;--ink:#1C2430;--soft:#4A5568;--acc:#B4521A;--acc2:#1F6F7F;--ans:#E9F2F1;--code:#1E2433;--codeink:#E8EDF5;--exit:#F2C14E;}
+body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;background:var(--light);direction:rtl;text-align:right;display:flex;flex-direction:column;gap:28px;font-family:'Rubik',Arial,sans-serif;}
+section.dark{background:var(--dark);color:#F2F4F8;}
+section.ans{background:var(--ans);}
+section.exit{background:var(--exit);}
+section.cover{background:var(--dark);color:#F2F4F8;justify-content:center;}
+h1{font-size:96px;font-weight:700;line-height:1.1;}
+h2{font-size:56px;font-weight:700;line-height:1.15;color:var(--dark);}
+section.dark h2,section.cover h2{color:#F2F4F8;}
+h3{font-size:36px;font-weight:600;line-height:1.2;color:var(--dark);}
+p{font-size:36px;line-height:1.45;}
+.eyebrow{font-size:26px;font-weight:600;color:var(--acc);letter-spacing:1px;}
+section.ans .eyebrow{color:var(--acc2);}
+section.dark .eyebrow,section.cover .eyebrow{color:#F2C14E;}
+section.exit .eyebrow{color:#5A3A00;}
+.sub{font-size:36px;color:#BFD8D5;}
+.big{font-size:46px;font-weight:600;line-height:1.3;}
+.muted{color:var(--soft);font-size:30px;}
+.ic{color:#1F5F99;}
+section.dark .ic,section.cover .ic{color:#9CC9FF;}
+ul.bl{font-size:36px;line-height:1.5;padding-right:44px;}
+ul.bl li{margin-bottom:12px;}
+.code{direction:ltr;text-align:left;background:var(--code);border-radius:14px;padding:24px 32px;align-self:flex-start;}
+.code p{white-space:nowrap;font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.5;color:var(--codeink);direction:ltr;text-align:left;}
+.code.sm p{font-size:24px;line-height:1.4;}
+.code.xs p{line-height:1.3;}
+.code .cm{color:#8FA3BF;}
+.codelbl{font-size:26px;font-weight:600;color:var(--soft);}
+.out{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:6px 18px;color:var(--ink);}
+.rowline{display:flex;flex-direction:row;align-items:center;gap:20px;}
+.cols{display:flex;flex-direction:row;gap:56px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.colnar{display:flex;flex-direction:column;gap:20px;}
+.card{background:#FFFFFF;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc2);}
+section.ans .card{background:#FBFDFD;}
+.chain{direction:ltr;display:flex;flex-direction:row;align-items:flex-start;gap:14px;align-self:flex-start;}
+.ncol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.hv{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;font-weight:700;color:var(--acc2);padding:14px 4px;}
+.node{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;font-weight:700;background:#FFFFFF;border:3px solid var(--dark);border-radius:12px;padding:10px 26px;color:var(--ink);text-align:center;}
+.node.lost{border:3px dashed #A0AEC0;color:#8A94A6;background:#EEF0F3;}
+.node.hl{background:#FDE7C8;}
+.arr{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;color:var(--dark);padding:12px 0;}
+.nul{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;color:var(--soft);padding:14px 0;}
+.plab{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;font-weight:700;color:var(--acc);text-align:center;}
+.trow{display:flex;flex-direction:row;gap:0;border-bottom:2px solid #D5DCE3;align-items:stretch;}
+.trow.th{border-bottom:3px solid var(--dark);}
+.tc{padding:10px 16px;font-size:30px;line-height:1.35;}
+.trow.th .tc{font-weight:700;color:var(--dark);}
+.tc.l{direction:ltr;text-align:left;font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tbl{display:flex;flex-direction:column;align-self:stretch;}
+.pill{font-size:28px;font-weight:600;background:var(--dark);color:#F2F4F8;border-radius:40px;padding:6px 22px;align-self:flex-start;}
+.rule{font-size:44px;font-weight:700;color:var(--dark);background:#FFFFFF;border-right:12px solid var(--acc);padding:24px 32px;border-radius:8px;}
+.code.tiny p{font-size:20px;line-height:1.28;}
+.tc.c{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tree{direction:ltr;align-self:flex-start;}
+.trees{display:flex;flex-direction:row;gap:56px;align-items:flex-end;direction:rtl;align-self:flex-start;}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.tlab{font-family:'Rubik',Arial,sans-serif;font-size:28px;font-weight:600;color:var(--acc2);text-align:center;direction:rtl;}
+
+.small{font-size:30px;line-height:1.4;}
+.tc p{font-size:inherit;line-height:inherit;}
+.steps{display:flex;flex-direction:row;gap:28px;align-self:stretch;}
+.step{flex:1;background:#FFFFFF;border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--acc);}
+.step .num{font-family:'JetBrains Mono','Courier New',monospace;font-size:56px;font-weight:700;color:var(--acc);}
+.step p{font-size:32px;line-height:1.4;}
+.verdict{font-size:40px;font-weight:700;color:var(--acc2);}
+.code .ln{color:#6B7A90;}
+.objrow{display:flex;flex-direction:row;gap:28px;align-items:stretch;align-self:flex-start;}
+.obj{background:#FFFFFF;border:3px solid var(--dark);border-radius:14px;padding:18px 28px;display:flex;flex-direction:column;gap:6px;}
+.obj.cls{background:var(--dark);border-color:var(--dark);}
+.obj .on{font-size:28px;font-weight:600;color:var(--acc2);}
+.obj.cls .on{color:#F2C14E;}
+.obj .ov{font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;font-weight:700;color:var(--ink);direction:ltr;text-align:left;}
+.obj.cls .ov{color:#F2F4F8;}
+.ok{color:#1F6F4A;font-weight:700;}
+.bad{color:#A3361A;font-weight:700;}
+section.dark .card p{color:var(--ink);}
+section.dark .card .ic{color:#1F5F99;}
+.tc.n{text-align:center;direction:ltr;font-family:'JetBrains Mono','Courier New',monospace;}
+.tc.hc{text-align:center;}
+.fragment{opacity:0;}
+.fragment.visible{opacity:1;}
+.trow.hl{background:#FDE7C8;}
+.err{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:26px;color:#A3361A;background:#FBEDE8;border-radius:10px;padding:10px 18px;}
+.qs p{font-size:32px;line-height:1.4;}
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/oop-b/index.html">OOP ב&#x27;</a></nav>
+<h1>OOP ב&#x27; – שיעור 4: הסבות</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s001" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">OOP ב' · י"ב</p>
+<h1>שיעור 4 – הסבות</h1>
+<p class="sub">איך מגיעים לפעולה שיש רק בעצם</p></section>
+<section id="s002" class="" dir="rtl" lang="he">
+<p class="eyebrow">חזרה מרווחת · 10 דקות</p>
+<h2>משיעור 3: כלב בהפניה של חיה</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>Animal&nbsp;a&nbsp;=&nbsp;new&nbsp;Dog("Rex");</p><p>Console.WriteLine(a.Speak());</p><p>Console.WriteLine(a.Fetch());</p><p>Dog&nbsp;d&nbsp;=&nbsp;a;</p></div></div>
+<div class="col qs"><p>1. מה מדפיסה שורה 2?</p><p>2. למה שורות 3 ו-4 לא מתקמפלות?</p><p>3. בתוך a יש כלב. איך בכל זאת נגיע ל-Fetch?</p></div></div><aside>1) Woof, כי Speak היא virtual. 2) הקומפיילר מכיר רק את Animal: אין בה Fetch (CS1061), ולא כל חיה היא כלב (CS0266). 3) זה הנושא של היום: הסבה. הרצנו.</aside></section>
+<section id="s003" class="" dir="rtl" lang="he">
+<p class="eyebrow">שני כיוונים</p>
+<h2>הסבה למעלה והסבה למטה</h2>
+<div class="tbl "><div class="trow th"><div class="tc hc" style="flex:0 0 330px"><p>הכיוון</p></div><div class="tc l" style="flex:0 0 640px"><p>דוגמה</p></div><div class="tc " style="flex:1"><p>מתי מותר</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 330px"><p>למעלה: מבן לאב</p></div><div class="tc l" style="flex:0 0 640px"><p>Animal a = new Dog("Rex");</p></div><div class="tc " style="flex:1"><p>תמיד, ולבד. כלב הוא תמיד חיה</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 330px"><p>למטה: מאב לבן</p></div><div class="tc l" style="flex:0 0 640px"><p>Dog d = (Dog)a;</p></div><div class="tc " style="flex:1"><p>רק עם סוגריים, ורק אם העצם באמת כלב</p></div></div></div><p class="rule">הסבה לא משנה את העצם. היא משנה רק את טיפוס ההפניה שדרכה מסתכלים עליו.</p><aside>למעלה זה מה שעשינו מתחילת הבלוק בלי לקרוא לזה בשם. למטה זו הבטחה לקומפיילר: "אני יודע שיש כאן כלב".</aside></section>
+<section id="s004" class="" dir="rtl" lang="he">
+<p class="eyebrow">הסבה למטה</p>
+<h2>עכשיו Fetch מתקמפלת</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;class&nbsp;Animal</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;string&nbsp;name;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Animal(string&nbsp;name)&nbsp;{&nbsp;this.name&nbsp;=&nbsp;name;&nbsp;}</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;virtual&nbsp;string&nbsp;Speak()&nbsp;{&nbsp;return&nbsp;"...";&nbsp;}</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;class&nbsp;Dog&nbsp;:&nbsp;Animal</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Dog(string&nbsp;name)&nbsp;:&nbsp;base(name)&nbsp;{&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;Speak()&nbsp;{&nbsp;return&nbsp;"Woof";&nbsp;}</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;Fetch()&nbsp;{&nbsp;return&nbsp;name&nbsp;+&nbsp;"&nbsp;fetches";&nbsp;}</p><p><span class="ln">12</span>&nbsp;&nbsp;}</p><p><span class="ln">13</span>&nbsp;&nbsp;class&nbsp;Cat&nbsp;:&nbsp;Animal&nbsp;{&nbsp;/*&nbsp;Speak:&nbsp;Meow&nbsp;*/&nbsp;}</p></div></div>
+<div class="col"><div class="code sm"><p>Animal&nbsp;a&nbsp;=&nbsp;new&nbsp;Dog("Rex");</p><p>Dog&nbsp;d&nbsp;=&nbsp;(Dog)a;</p><p>Console.WriteLine(d.Fetch());</p><p>Console.WriteLine(((Dog)a).Fetch());</p></div><div class="out">Rex fetches</div><div class="out">Rex fetches</div><p>d ו-a מצביעות על אותו עצם. ל-d יש טיפוס הפניה Dog, ולכן הקומפיילר מכיר את Fetch.</p></div></div><aside>הרצנו. אפשר לשמור את ההסבה במשתנה (שורה 2) או להסב בתוך הביטוי (שורה 4). שימו לב לסוגריים הכפולים בשורה 4.</aside></section>
+<section id="s005" class="" dir="rtl" lang="he">
+<p class="eyebrow">כשההבטחה שקרית</p>
+<h2>חתול בתחפושת של כלב</h2>
+<div class="code sm"><p>Animal&nbsp;c&nbsp;=&nbsp;new&nbsp;Cat("Tom");</p><p>Dog&nbsp;d2&nbsp;=&nbsp;(Dog)c;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;compiles</p></div><div class="err">InvalidCastException</div><div class="steps"><div class="step"><p class="num">1</p><p><b>בזמן הידור</b> הקומפיילר רואה Animal. חיה יכולה להיות כלב, ולכן הוא מאשר.</p></div><div class="step"><p class="num">2</p><p><b>בזמן ריצה</b> בודקים את העצם. הוא Cat, לא Dog, והתוכנית נעצרת.</p></div></div><aside>הרצנו ב-C# וקיבלנו InvalidCastException. אותם שני שלבים משיעור 3: קודם ההפניה, אחר כך העצם.</aside></section>
+<section id="s006" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">ארבעה מקרים</p>
+<h2>מתקמפל? רץ?</h2>
+<div class="tbl "><div class="trow th"><div class="tc l" style="flex:0 0 820px"><p>השורה</p></div><div class="tc hc" style="flex:0 0 230px"><p>הידור</p></div><div class="tc " style="flex:1"><p>ריצה</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 820px"><p>Animal a = new Dog("Rex");</p></div><div class="tc hc" style="flex:0 0 230px"><p><span class="ok">עובר</span></p></div><div class="tc " style="flex:1"><p><span class="ok">תקין</span></p></div></div><div class="trow"><div class="tc l" style="flex:0 0 820px"><p>Dog d = (Dog)a;</p></div><div class="tc hc" style="flex:0 0 230px"><p><span class="ok">עובר</span></p></div><div class="tc " style="flex:1"><p><span class="ok">תקין</span>, העצם כלב</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 820px"><p>Dog d2 = (Dog)c;   // c = new Cat</p></div><div class="tc hc" style="flex:0 0 230px"><p><span class="ok">עובר</span></p></div><div class="tc " style="flex:1"><p><span class="bad">InvalidCastException</span></p></div></div><div class="trow"><div class="tc l" style="flex:0 0 820px"><p>Dog d3 = a;</p></div><div class="tc hc" style="flex:0 0 230px"><p><span class="bad">שגיאה</span></p></div><div class="tc " style="flex:1"><p>חסרה הסבה</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 820px"><p>Cat t = (Cat)d;   // d is a Dog</p></div><div class="tc hc" style="flex:0 0 230px"><p><span class="bad">שגיאה</span></p></div><div class="tc " style="flex:1"><p>כלב אף פעם לא חתול</p></div></div></div><aside>השגיאות: CS0266 בשורה Dog d3 = a, ו-CS0030 בשורה של Cat, כי Dog ו-Cat אחים ואין עצם שהוא גם וגם. בדקנו בהידור.</aside></section>
+<section id="s007" class="" dir="rtl" lang="he">
+<p class="eyebrow">לבדוק לפני שמסבים</p>
+<h2>האופרטור is</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>Animal&nbsp;a&nbsp;=&nbsp;new&nbsp;Dog("Rex");</p><p>Animal&nbsp;c&nbsp;=&nbsp;new&nbsp;Cat("Tom");</p><p>Animal&nbsp;p&nbsp;=&nbsp;new&nbsp;Puppy("Bo");&nbsp;//&nbsp;Puppy&nbsp;:&nbsp;Dog</p><p></p><p>Console.WriteLine(a&nbsp;is&nbsp;Dog);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;True</p><p>Console.WriteLine(c&nbsp;is&nbsp;Dog);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;False</p><p>Console.WriteLine(a&nbsp;is&nbsp;Animal);&nbsp;&nbsp;//&nbsp;True</p><p>Console.WriteLine(p&nbsp;is&nbsp;Dog);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;True</p></div></div>
+<div class="col"><p><span class="ic">&lrm;x is T&lrm;</span> בודק את העצם, לא את ההפניה.</p><p>התשובה true אם העצם מטיפוס T או מטיפוס שיורש ממנו.</p><p class="small">גור הוא כלב, ולכן p is Dog מחזיר true.</p></div></div><aside>הרצנו את כל ארבע השורות. is רץ בזמן ריצה, כמו הבדיקה של ההסבה, רק שהוא מחזיר false במקום לעצור את התוכנית.</aside></section>
+<section id="s008" class="" dir="rtl" lang="he">
+<p class="eyebrow">התבנית לבגרות</p>
+<h2>is ואז הסבה, בתוך לולאה</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;Animal[]&nbsp;zoo&nbsp;=&nbsp;{&nbsp;new&nbsp;Dog("Rex"),&nbsp;new&nbsp;Cat("Tom"),</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new&nbsp;Puppy("Bo"),&nbsp;new&nbsp;Animal("Bob")&nbsp;};</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;int&nbsp;dogs&nbsp;=&nbsp;0;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;for&nbsp;(int&nbsp;i&nbsp;=&nbsp;0;&nbsp;i&nbsp;&lt;&nbsp;zoo.Length;&nbsp;i++)</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(zoo[i]&nbsp;is&nbsp;Dog)</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dogs++;</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine(((Dog)zoo[i]).Fetch());</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;Console.WriteLine(dogs);</p></div></div>
+<div class="col"><div class="out">Rex fetches</div><div class="out">Bo fetches</div><div class="out">2</div><p>בלי ה-if, ההסבה של Tom תעצור את התוכנית.</p><p class="rule">is קודם, הסבה אחר כך.</p></div></div><aside>הרצנו. בבגרות זו התבנית הכי נפוצה: מערך של האב, וצריך פעולה שיש רק לאחד הבנים. Bo נספר כי גור הוא כלב.</aside></section>
+<section id="s009" class="" dir="rtl" lang="he">
+<p class="eyebrow">דרך נוספת</p>
+<h2>האופרטור as</h2>
+<div class="code sm"><p>Dog&nbsp;d&nbsp;=&nbsp;c&nbsp;as&nbsp;Dog;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;c&nbsp;=&nbsp;new&nbsp;Cat</p><p>Console.WriteLine(d&nbsp;==&nbsp;null);&nbsp;&nbsp;&nbsp;//&nbsp;True</p></div><ul class="bl"><li><span class="ic">&lrm;as&lrm;</span> מנסה להסב. אם לא מתאים, מחזיר null במקום חריגה.</li><li>אחרי as חייבים לבדוק null, אחרת NullReferenceException.</li><li>בבגרות כותבים is ואז הסבה. as טוב לדעת.</li></ul><aside>הרצנו. as עובד רק עם טיפוסי הפניה. אם התלמידים מכירים את is עם משתנה (if (a is Dog dog)), זה תקין ב-C# חדש, אבל לא בכל סביבות הבגרות. עדיף להישאר בתבנית הקלאסית.</aside></section>
+<section id="s010" class="" dir="rtl" lang="he">
+<p class="eyebrow">מלכודות</p>
+<h2>סוגריים, ומה ההסבה לא עושה</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>Animal&nbsp;a&nbsp;=&nbsp;new&nbsp;Dog("Rex");</p><p>Dog&nbsp;d&nbsp;=&nbsp;new&nbsp;Dog("Max");</p><p></p><p>string&nbsp;s&nbsp;=&nbsp;(Dog)a.Fetch();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;error</p><p>string&nbsp;t&nbsp;=&nbsp;((Dog)a).Fetch();&nbsp;&nbsp;&nbsp;//&nbsp;ok</p><p></p><p>Console.WriteLine(((Animal)d).Speak());</p></div></div>
+<div class="col"><p><b>סוגריים:</b> הנקודה קודמת להסבה. בשורה 4 הקומפיילר מחפש Fetch ב-Animal.</p><div class="err">error CS1061</div><p><b>הסבה למעלה לא "מקלקלת" את העצם:</b> שורה 7 מדפיסה Woof. Speak היא virtual והעצם עדיין כלב.</p></div></div><aside>הרצנו את שורה 7 ובדקנו בהידור את השגיאה בשורה 4. הטעות בסוגריים חוזרת הרבה בבגרות בשאלות "השלימו את הקוד".</aside></section>
+<section id="s011" class="" dir="rtl" lang="he">
+<p class="eyebrow">מה יודפס?</p>
+<h2>גור, כלב וחיה</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p><span class="ln">1</span>&nbsp;&nbsp;class&nbsp;Puppy&nbsp;:&nbsp;Dog</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Puppy(string&nbsp;name)&nbsp;:&nbsp;base(name)&nbsp;{&nbsp;}</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;Speak()&nbsp;{&nbsp;return&nbsp;"Yip";&nbsp;}</p><p><span class="ln">5</span>&nbsp;&nbsp;}</p></div><div class="code sm"><p>Animal&nbsp;p&nbsp;=&nbsp;new&nbsp;Puppy("Bo");</p><p>Console.WriteLine(p&nbsp;is&nbsp;Dog);</p><p>Console.WriteLine(((Dog)p).Fetch()&nbsp;+&nbsp;"&nbsp;"&nbsp;+&nbsp;p.Speak());</p><p>Animal&nbsp;x&nbsp;=&nbsp;new&nbsp;Animal("Bob");</p><p>Dog&nbsp;y&nbsp;=&nbsp;(Dog)x;</p></div></div>
+<div class="col"><div class="fragment"><div class="out">True</div><div class="out">Bo fetches Yip</div><div class="err">InvalidCastException</div><p class="small">השורה האחרונה: חיה סתם היא לא כלב. היא מתקמפלת ונופלת בריצה.</p></div></div></div><aside>הרצנו את שלוש השורות הראשונות ואת ההסבה של Bob. Fetch של Dog משתמשת ב-name, ולכן Bo fetches. Speak של Puppy מחזירה Yip.</aside></section>
+<section id="s012" class="" dir="rtl" lang="he">
+<p class="eyebrow">איפה טועים</p>
+<h2>הטעויות הנפוצות</h2>
+<div class="tbl "><div class="trow th"><div class="tc " style="flex:0 0 960px"><p>הטעות</p></div><div class="tc " style="flex:1"><p>הנכון</p></div></div><div class="trow"><div class="tc " style="flex:0 0 960px"><p>"ההסבה הופכת את החתול לכלב"</p></div><div class="tc " style="flex:1"><p>ההסבה לא משנה את העצם, רק את ההפניה</p></div></div><div class="trow"><div class="tc " style="flex:0 0 960px"><p>"אם זה מתקמפל, זה ירוץ"</p></div><div class="tc " style="flex:1"><p>הסבה למטה נבדקת שוב בזמן ריצה</p></div></div><div class="trow"><div class="tc " style="flex:0 0 960px"><p>(Dog)a.Fetch()</p></div><div class="tc " style="flex:1"><p>((Dog)a).Fetch()</p></div></div><div class="trow"><div class="tc " style="flex:0 0 960px"><p>מסבים בלולאה בלי is</p></div><div class="tc " style="flex:1"><p>קודם is, אחר כך הסבה</p></div></div><div class="trow"><div class="tc " style="flex:0 0 960px"><p>"x is Animal בודק את ההפניה"</p></div><div class="tc " style="flex:1"><p>is בודק את העצם</p></div></div><div class="trow"><div class="tc " style="flex:0 0 960px"><p>"אחרי (Animal)d רצה Speak של Animal"</p></div><div class="tc " style="flex:1"><p>virtual נבחרת לפי העצם, גם אחרי הסבה</p></div></div></div></section>
+<section id="s013" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">סיכום</p>
+<h2>הסבות</h2>
+<p class="big">הסבה משנה את ההפניה, לא את העצם.</p><ul class="bl"><li>למעלה: אוטומטית ותמיד תקינה.</li><li>למטה: עם (T). הקומפיילר מאשר אם זה אפשרי, והריצה בודקת את העצם.</li><li>בין אחים: שגיאת הידור.</li><li>במערך של האב: is ואז הסבה.</li></ul></section>
+<section id="s014" class="exit" dir="rtl" lang="he">
+<p class="eyebrow">כרטיס יציאה</p>
+<h2>חתול אחד, שלוש שורות</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>Animal&nbsp;x&nbsp;=&nbsp;new&nbsp;Cat("Tom");</p><p>Cat&nbsp;t&nbsp;=&nbsp;(Cat)x;</p><p>Console.WriteLine(t.Speak());</p><p>Dog&nbsp;d&nbsp;=&nbsp;(Dog)x;</p><p>Console.WriteLine(x&nbsp;is&nbsp;Cat&nbsp;&amp;&amp;&nbsp;!(x&nbsp;is&nbsp;Dog));</p></div></div>
+<div class="col qs"><p>לכל שורה: מתקמפלת? רצה? מה מודפס?</p><p class="small">מה ההבדל בין השגיאה בשורה 4 לבין Dog d = x; ?</p></div></div><aside>שורה 3: Meow. שורה 4 מתקמפלת ונופלת בריצה עם InvalidCastException. אם מדלגים עליה, שורה 5 מדפיסה True. Dog d = x נעצרת כבר בהידור (CS0266). הרצנו.</aside></section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

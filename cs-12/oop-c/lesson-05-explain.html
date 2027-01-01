@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP ג&#x27;, שיעור 5 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/oop-c/index.html">OOP ג&#x27;</a></nav>
+<p class="dl">⬇ <a href="lesson-05-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="oop-ג-שיעור-5-הסבר">OOP ג', שיעור 5 – הסבר</h1>
+<p>שאלות הסקה: עובר הידור, נופל בריצה, או מדפיס.</p>
+<h2 id="שני-טיפוסים-לכל-קריאה">שני טיפוסים לכל קריאה</h2>
+<p>בשורה A a = new C() יש שני טיפוסים. הטיפוס של המשתנה הוא A, והוא ידוע
+כבר בזמן ההידור. הטיפוס של העצם הוא C, והוא נקבע רק כשהתוכנית רצה. כל
+שאלת הסקה נפתרת בעזרת שני כללים:</p>
+<ol type="1">
+<li><p><strong>המשתנה קובע מה מותר לכתוב.</strong> המהדר בודק רק את
+הטיפוס של המשתנה. אם לטיפוס הזה אין את הפעולה, השורה לא עוברת
+הידור.</p></li>
+<li><p><strong>העצם קובע איזו גרסה רצה.</strong> בזמן ריצה, פעולה
+וירטואלית או מופשטת רצה בגרסה של העצם, גם אם קוראים לה מפעולה של
+האב.</p></li>
+</ol>
+<p>המחלקות שבהמשך:</p>
+<pre class="csharp"><code>1 abstract class A
+2 {
+3 public virtual string F() { return &quot;A.F&quot;; }
+4 public string G() { return &quot;A.G &quot; + F(); }
+5 public abstract int H();
+6 }
+7 class B : A
+8 {
+9 public override string F() { return &quot;B.F&quot;; }
+10 public override int H() { return 1; }
+11 public string K() { return &quot;B.K&quot;; }
+12 }
+13 class C : B
+14 {
+15 public override string F() { return &quot;C.F&quot;; }
+16 public override int H() { return base.H() + 1; }
+17 }</code></pre>
+<pre class="csharp"><code>1 A a = new C();
+2 Console.WriteLine(a.F()); // C.F
+3 Console.WriteLine(a.G()); // A.G C.F
+4 // a.K(); // error CS1061: A has no K</code></pre>
+<p>בשורה 3 הפעולה G כתובה רק ב־A, אבל היא קוראת ל־F, והקריאה מגיעה לגרסה
+של העצם.</p>
+<h2 id="המרות-מתי-מותר-ומתי-נופל">המרות: מתי מותר ומתי נופל</h2>
+<table>
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>השורה</th>
+<th>מה קורה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A a = new C();</td>
+<td>עובר. עצם של בן נכנס למשתנה של אב בלי המרה.</td>
+</tr>
+<tr class="even">
+<td>C c = new B();</td>
+<td>לא עובר הידור (CS0266). אב לא נכנס למשתנה של בן.</td>
+</tr>
+<tr class="odd">
+<td>((B)a).K() כש־a מצביע על C</td>
+<td>עובר ומדפיס B.K, כי C הוא גם B.</td>
+</tr>
+<tr class="even">
+<td>C c = (C)a2; כש־a2 מצביע על B</td>
+<td>עובר הידור, ונופל בזמן ריצה (InvalidCastException).</td>
+</tr>
+</tbody>
+</table>
+<p>המרה למטה עוברת הידור אם הטיפוסים קשורים בירושה. בזמן ריצה היא מצליחה
+רק אם העצם באמת מהטיפוס שאליו ממירים, או מבן שלו. לכן בודקים קודם עם
+is:</p>
+<pre class="csharp"><code>1 A a2 = new B();
+2 Console.WriteLine((a2 is C) + &quot; &quot; + (a2 is B)); // False True</code></pre>
+<h2 id="base-בשרשרת">base בשרשרת</h2>
+<p>הקריאה base.H() רצה בגרסה של האב הישיר, גם כשהעצם מבן נכד. ב־C הפעולה
+H מחזירה את H של B ועוד 1, ולכן גם c.H() וגם a.H() מחזירות 2.</p>
+<h2 id="איך-עונים-על-שאלת-הסקה">איך עונים על שאלת הסקה</h2>
+<p>לכל שורה עוברים על שלוש שאלות, בסדר הזה:</p>
+<ol type="1">
+<li><p><strong>הידור:</strong> האם לטיפוס של המשתנה יש את הפעולה? האם
+ההשמה היא מבן לאב, או עם המרה מפורשת?</p></li>
+<li><p><strong>ריצה:</strong> אם יש המרה, האם העצם באמת מהטיפוס הזה או
+מבן שלו?</p></li>
+<li><p><strong>פלט:</strong> איזו גרסה של הפעולה רצה לפי העצם, ומה היא
+קוראת בדרך.</p></li>
+</ol>
+<p>בבגרות כותבים ליד כל שורה את אחת משלוש התשובות: שגיאת הידור, שגיאת
+ריצה, או הפלט. כשיש שגיאה מסבירים במשפט אחד למה.</p>
+
+</main></body></html>

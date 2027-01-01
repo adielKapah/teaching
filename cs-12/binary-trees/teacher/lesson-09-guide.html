@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עצים בינאריים, שיעור 9 עם קוד חי – מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="lesson-09-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="עצים-בינאריים-שיעור-9-עם-קוד-חי-מדריך-למורה">עצים בינאריים,
+שיעור 9 עם קוד חי – מדריך למורה</h1>
+<p>שיעור על פעולה רקורסיבית שקוראת, בכל צומת, לפעולה רקורסיבית אחרת, ועל
+המחיר של זה. שאלות בגרות רבות שואלות גם מה הסיבוכיות, והתשובה הנפוצה היא
+O(n²).</p>
+<h2 id="עם-מה-התלמיד-יוצא-מהשיעור">עם מה התלמיד יוצא מהשיעור</h2>
+<ol type="1">
+<li><p><strong>חובה:</strong> כותב פעולה שבודקת תנאי על תתי העצים בכל
+צומת, בעזרת Height, Count או Sum.</p></li>
+<li><p><strong>חובה:</strong> מנמק למה הסיבוכיות בעץ שרוך היא
+O(n²).</p></li>
+<li><p>זוכר לקרוא לפעולה על הבנים, ולא רק לבדוק את השורש.</p></li>
+<li><p>מכיר את הרעיון של פעולה שמחזירה שני דברים במעבר אחד, כדי להגיע
+ל־O(n).</p></li>
+</ol>
+<p><strong>מה חוזר:</strong> Height משיעור 4, Sum ו־Count משיעור 3,
+והסיבוכיות מיחידת היעילות.</p>
+<h2 id="מהלך-השיעור">מהלך השיעור</h2>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 65%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זמן</th>
+<th>מה עושים</th>
+<th>שקף</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5 דק'</td>
+<td>חימום: האם t1 מאוזן?</td>
+<td>57–58</td>
+</tr>
+<tr class="even">
+<td>15 דק'</td>
+<td>קוד חי: חמש הדגמות</td>
+<td>59–61</td>
+</tr>
+<tr class="odd">
+<td>20 דק'</td>
+<td>תרגול בדף העבודה</td>
+<td>62</td>
+</tr>
+<tr class="even">
+<td>5 דק'</td>
+<td>כרטיס יציאה</td>
+<td>63</td>
+</tr>
+</tbody>
+</table>
+<h2 id="לפני-השיעור">לפני השיעור</h2>
+<ul>
+<li><p><a href="../lesson-01-10-live-code/index.html">דף
+הקוד החי</a>, שיעור 9: מורידים את הפרויקט Trees9.</p></li>
+<li><p><a
+href="../lesson-01-10-slides.html">המצגת</a>,
+שקפים 57–63.</p></li>
+<li><p><a href="../lesson-09-explain.html">דף
+ההסבר</a>, <a
+href="../lesson-09-worksheet.html">דף העבודה</a>
+ו<a href="../lesson-09-homework.html">שיעורי
+הבית</a>.</p></li>
+</ul>
+<h2 id="חימום">חימום</h2>
+<p>שקף 58. מגדירים עץ מאוזן, ושואלים אם t1 מאוזן. בשורש הגבהים הם 2 ו־1,
+ולכן השורש תקין. אחר כך שואלים: האם זה מספיק? התשובה: לא, צריך לבדוק כל
+צומת, ובכל צומת לחשב שני גבהים.</p>
+<p><strong>משפט המעבר:</strong> "בכל צומת אנחנו צריכים משהו על כל תת־העץ
+שלו. אז בכל צומת קוראים לפעולה רקורסיבית נוספת."</p>
+<h2 id="קוד-חי">קוד חי</h2>
+<h3 id="הדגמה-1-עץ-מאוזן">הדגמה 1: עץ מאוזן</h3>
+<p>IsBalanced מדפיסה True True False עבור t1, t2 והעץ השרוך.</p>
+<ul>
+<li><p><strong>שואלים:</strong> למה העץ השרוך לא מאוזן?
+<strong>תשובה:</strong> בשורש הגובה משמאל מינוס 1 ומימין 2, הפרש של
+3.</p></li>
+<li><p><strong>מדגישים:</strong> שורה אחת בודקת את הצומת, והשורה שאחריה
+ממשיכה לבנים. זו תבנית לכל משיעור 5.</p></li>
+</ul>
+<p>אחרי ההדגמה עוברים לשקף 59.</p>
+<h3 id="הדגמה-2-תנאי-על-סכומים">הדגמה 2: תנאי על סכומים</h3>
+<p>LeftHeavy מדפיסה 2 3.</p>
+<ul>
+<li><p><strong>שואלים:</strong> אילו צמתים נספרו ב־t1?
+<strong>תשובה:</strong> 5, שבו 21 משמאל ו־8 מימין, ו־7, שבו 1 משמאל ו־0
+מימין.</p></li>
+<li><p><strong>מדגישים:</strong> זו תבנית הספירה לפי תנאי, והתנאי עצמו
+קורא לרקורסיה אחרת.</p></li>
+</ul>
+<h3 id="הדגמה-3-עבודה-שחוזרת">הדגמה 3: עבודה שחוזרת</h3>
+<p>Sizes מדפיסה לכל צומת ב־t2 את הגודל של שני תתי העצים: 3 עם 3 ו־2, 8
+עם 1 ו־1, 5 עם 1 ו־0, והעלים עם 0 ו־0.</p>
+<ul>
+<li><p><strong>שואלים:</strong> כמה פעמים נספר העלה 2?
+<strong>תשובה:</strong> פעמיים, פעם מהצומת 3 ופעם מהצומת 8. כל צומת נספר
+פעם אחת לכל אחד מהאבות שלו.</p></li>
+<li><p><strong>מדגישים:</strong> ככל שהעץ עמוק יותר, יש יותר אבות ויותר
+עבודה שחוזרת.</p></li>
+</ul>
+<p>אחרי ההדגמה עוברים לשקף 60.</p>
+<h3 id="הדגמה-4-קריאות-בשרוך">הדגמה 4: קריאות בשרוך</h3>
+<p>LeftHeavy על שרוך של 10, 20 ו־40 צמתים: 110, 420 ו־1640 קריאות
+ל־Sum.</p>
+<ul>
+<li><p><strong>שואלים:</strong> מה קורה למספר הקריאות כשמכפילים את n?
+<strong>תשובה:</strong> הוא גדל בערך פי 4, וזה הסימן של O(n²).</p></li>
+<li><p><strong>מדגישים:</strong> בשרוך לצומת העמוק ביותר יש בערך n אבות,
+וכל אחד מהם סוכם אותו שוב.</p></li>
+</ul>
+<h3 id="הדגמה-5-עץ-מלא-מול-שרוך">הדגמה 5: עץ מלא מול שרוך</h3>
+<p>אותם 15 צמתים: בעץ מלא 98 קריאות ל־Sum, ובשרוך 240.</p>
+<ul>
+<li><p><strong>שואלים:</strong> למה בעץ המלא פחות?
+<strong>תשובה:</strong> בעץ מלא לכל צומת יש רק כמה אבות, כמספר
+הרמות.</p></li>
+<li><p><strong>מדגישים:</strong> בבגרות עונים על המקרה הגרוע, עץ שרוך,
+ולכן O(n²).</p></li>
+</ul>
+<p>אחרי ההדגמה עוברים לשקף 61, ואחריו לשקף הסיכום 62.</p>
+<h2 id="תרגול">תרגול</h2>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 12%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תרגיל</th>
+<th>רמה</th>
+<th>מה מתרגלים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>▂</td>
+<td>גובה שני תתי העצים בכל צומת</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>▂▄</td>
+<td>מצא את השגיאה: בדיקה רק של השורש</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>▂▄</td>
+<td>צמתים גדולים מסכום הצאצאים</td>
+</tr>
+<tr class="even">
+<td>אתגר</td>
+<td>▂▄▆</td>
+<td>בדיקת איזון ב־O(n)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="פתרונות">פתרונות</h3>
+<p><strong>תרגיל 1:</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>צומת</th>
+<th>5</th>
+<th>9</th>
+<th>4</th>
+<th>7</th>
+<th>1</th>
+<th>2</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>גובה שמאלי</td>
+<td>2</td>
+<td>0</td>
+<td>-1</td>
+<td>0</td>
+<td>-1</td>
+<td>-1</td>
+<td>-1</td>
+</tr>
+<tr class="even">
+<td>גובה ימני</td>
+<td>1</td>
+<td>1</td>
+<td>-1</td>
+<td>-1</td>
+<td>-1</td>
+<td>0</td>
+<td>-1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 2:</strong> הפעולה בודקת רק את השורש. דוגמה שבה היא
+טועה: השורש 1, משמאלו שרוך של בנים שמאליים 2, 3, 4, ומימינו שרוך של בנים
+ימניים 5, 6, 7. בשורש שני הגבהים 2, והפעולה מחזירה True. אבל בצומת 2
+הגבהים הם 1 ומינוס 1, והעץ לא מאוזן. התיקון: מוסיפים בשורה 5 את שתי
+הקריאות לבנים, מחוברות ב־&amp;&amp;.</p>
+<p><strong>תרגיל 3:</strong></p>
+<pre class="csharp"><code>1 static int CountBig(BinNode&lt;int&gt; t)
+2 {
+3 if (t == null)
+4 return 0;
+5 int me = 0;
+6 if (t.GetValue() &gt; Sum(t.GetLeft()) + Sum(t.GetRight()))
+7 me = 1;
+8 return me + CountBig(t.GetLeft()) + CountBig(t.GetRight());
+9 }</code></pre>
+<p><strong>אתגר:</strong></p>
+<pre class="csharp"><code>1 static int BalancedHeight(BinNode&lt;int&gt; t)
+2 {
+3 if (t == null)
+4 return -1;
+5 int left = BalancedHeight(t.GetLeft());
+6 if (left == -2)
+7 return -2;
+8 int right = BalancedHeight(t.GetRight());
+9 if (right == -2)
+10 return -2;
+11 if (Math.Abs(left - right) &gt; 1)
+12 return -2;
+13 return 1 + Math.Max(left, right);
+14 }</code></pre>
+<p>העץ מאוזן אם הפעולה מחזירה ערך שונה ממינוס 2. כל צומת נבדק פעם אחת,
+ולכן O(n).</p>
+<h3 id="טעויות-נפוצות">טעויות נפוצות</h3>
+<ul>
+<li><p>בודקים רק את השורש ולא קוראים לפעולה על הבנים.</p></li>
+<li><p>קוראים ל־Sum על t עצמו במקום על הבנים, וכך הערך של הצומת נכנס
+לסכום.</p></li>
+<li><p>עונים O(n) על הסיבוכיות, כי כל פעולה לבד היא O(n).</p></li>
+</ul>
+<h2 id="כרטיס-יציאה">כרטיס יציאה</h2>
+<p>שקף 63.</p>
+<ol type="1">
+<li><p>3. הצמתים שנספרים הם העלים 4, 1 ו־6.</p></li>
+<li><p>O(n²). בכל צומת Count עוברת על כל תת־העץ שלו, ובשרוך זה בערך n²
+חלקי 2.</p></li>
+</ol>
+<p><strong>מה עושים עם התוצאות:</strong> מי שענה O(n) חוזר להדגמה 4
+ומסביר במילים שלו למה המספר גדל פי 4.</p>
+<h2 id="פתרון-שיעורי-הבית">פתרון שיעורי הבית</h2>
+<p><strong>שאלה 1:</strong> 3: שמאל 3, ימין 2. 8: 1 ו־1. 5: 1 ו־0. העלים
+2, 1 ו־4: 0 ו־0.</p>
+<p><strong>שאלה 2:</strong> ספירה לפי תנאי, עם Height של הבן השמאלי גדול
+מ־Height של הימני. הסיבוכיות במקרה הגרוע O(n²), בעץ שרוך.</p>
+<p><strong>שאלה 3:</strong> כמו CountWithQueue משיעור 8, עם צובר שמוסיף
+את הערך של כל צומת שיוצא.</p>
+<h2 id="פתרון-התרגול-הנוסף">פתרון התרגול הנוסף</h2>
+<p><strong>תרגיל 4:</strong> ספירה לפי תנאי עם שוויון הגבהים. ב־t1
+נספרים רק העלים, וב־t2 נספרים 3, 8 והעלים.</p>
+<p><strong>תרגיל 5:</strong> בשרוך O(n²), כי לצומת בעומק d יש d אבות,
+וכל אחד מהם סוכם אותו. בעץ מלא לכל צומת יש רק כמספר הרמות אבות, והעבודה
+היא O(n log n).</p>
+<p><strong>תרגיל 6:</strong></p>
+<pre class="csharp"><code>1 static bool IsPerfect(BinNode&lt;int&gt; t)
+2 {
+3 if (t == null)
+4 return true;
+5 return Height(t.GetLeft()) == Height(t.GetRight())
+6 &amp;&amp; IsPerfect(t.GetLeft()) &amp;&amp; IsPerfect(t.GetRight());
+7 }</code></pre>
+<p><strong>תרגיל 7:</strong></p>
+<pre class="csharp"><code>1 static int Diameter(BinNode&lt;int&gt; t)
+2 {
+3 if (t == null)
+4 return 0;
+5 int through = Height(t.GetLeft()) + Height(t.GetRight()) + 2;
+6 return Math.Max(through, Math.Max(Diameter(t.GetLeft()), Diameter(t.GetRight())));
+7 }</code></pre>
+<p>שורה 5 סופרת את הקשתות של המסלול שעובר דרך הצומת: הגובה משמאל, הגובה
+מימין, ועוד שתי הקשתות לבנים.</p>
+<h2 id="שעת-תרגול-אחרי-השיעור">שעת תרגול אחרי השיעור</h2>
+<ul>
+<li><p>מתחילים מתרגילים 4–5, ואז 6–7.</p></li>
+<li><p>תלמיד שסיים: כותב את CountBig ב־O(n), עם פעולת עזר שמחזירה את
+סכום תת־העץ ומעדכנת מונה סטטי.</p></li>
+<li><p>תלמיד שמתקשה: ממלא טבלה של Height משמאל ומימין לכל צומת ב־t2, ורק
+אחר כך כותב קוד.</p></li>
+</ul>
+
+</main></body></html>

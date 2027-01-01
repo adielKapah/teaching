@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP א&#x27;, שיעורים 1–7 עם קוד חי – מצגת</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #14213D; }
+section { padding: 128px 128px 160px; direction: rtl; text-align: right; background: #FBFBF8; color: #14213D; counter-increment: page; display: flex; flex-direction: column; gap: 36px; }
+section::after { content: counter(page); position: absolute; bottom: 64px; left: 128px; width: 120px; font-size: 24px; color: #6B7488; direction: ltr; text-align: left; }
+h1 { font-family: 'Rubik', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.1; }
+h2 { font-family: 'Rubik', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.15; color: #14213D; }
+h3 { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.45; color: #3D4760; }
+li { font-size: 32px; line-height: 1.45; color: #3D4760; }
+.eyebrow { font-size: 28px; font-weight: 700; color: #B86E0B; letter-spacing: 1px; }
+.lead { font-size: 44px; line-height: 1.35; color: #14213D; }
+
+/* dark opener */
+.dark { background: #14213D; color: #FBFBF8; justify-content: center; }
+.dark h1, .dark h2 { color: #FBFBF8; }
+.dark p { color: #C9D3E6; }
+.dark .eyebrow { color: #F2A541; }
+.dark .lead { color: #FBFBF8; }
+.dark::after { color: #8D9AB5; }
+.goal { font-size: 28px; color: #C9D3E6; border-top: 2px solid #3A4A6B; padding-top: 24px; }
+
+/* accent exit ticket */
+.accent { background: #F2A541; color: #14213D; }
+.accent h2 { color: #14213D; }
+.accent p { color: #14213D; }
+.accent .eyebrow { color: #14213D; }
+.accent::after { color: #14213D; }
+
+/* code */
+.code { direction: ltr; text-align: left; background: #1E2A44; border-radius: 16px; padding: 28px 40px; display: flex; flex-direction: column; }
+.code p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 26px; line-height: 1.5; color: #E8EDF5; direction: ltr; text-align: left; white-space: nowrap; }
+.code .ln { color: #7C8BA6; }
+.code .cm { color: #F2A541; }
+.code-sm p { font-size: 24px; }
+
+/* layout */
+.row { display: flex; flex-direction: row; gap: 56px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.col-code { flex: 1.6; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.card { background: #EEF1F6; border-radius: 16px; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+.card h3 { color: #14213D; }
+.card p { font-size: 30px; }
+.warn { background: #FCEBD3; }
+.ok { background: #DDEFE9; }
+
+/* cells diagram */
+.cells { direction: ltr; display: flex; flex-direction: row; gap: 12px; }
+.cell { width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cell .box { width: 150px; height: 110px; border: 4px solid #14213D; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; box-sizing: border-box; }
+.cell .box p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; font-weight: 700; }
+.cell .idx { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 28px; color: #B86E0B; }
+.cell.hl .box { background: #F2A541; }
+
+/* answer reveal */
+.answer { background: #14213D; color: #FBFBF8; border-radius: 16px; padding: 24px 36px; font-size: 36px; font-weight: 700; }
+.accent .answer { background: #14213D; color: #FBFBF8; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.35s ease; }
+
+/* table */
+.tbl { font-size: 30px; color: #14213D; width: 100%; }
+.tbl-ltr { direction: ltr; }
+
+/* map */
+.lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+.lesson { display: flex; flex-direction: row; gap: 24px; align-items: center; border-bottom: 2px solid #D9DEE8; padding-bottom: 14px; }
+.lesson .num { font-family: 'Rubik', Arial, sans-serif; font-size: 44px; font-weight: 800; color: #B86E0B; width: 56px; }
+.lesson p { font-size: 30px; color: #14213D; }
+.out { direction: ltr; text-align: left; font-family: 'Source Code Pro', 'Courier New', monospace; }
+
+/* lesson 2 deck: layout that does not depend on direction */
+section { direction: ltr; }
+.row { flex-direction: row-reverse; }
+.trio { display: flex; flex-direction: row-reverse; gap: 32px; }
+.trio .card { flex: 1; }
+.cell { width: 200px; }
+.cell .box { width: 200px; }
+.cell .name { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 30px; color: #14213D; }
+.cells { justify-content: center; }
+.answer { text-align: right; }
+.answer.out { text-align: left; }
+.tbl th, .tbl td { text-align: left; vertical-align: middle; }
+.tbl td { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 32px; background: #FFFFFF; }
+.tbl th { background: #14213D; color: #FBFBF8; font-size: 32px; }
+.tbl .he { font-family: 'Heebo', Arial, sans-serif; text-align: right; font-size: 36px; }
+
+/* lesson 3 deck */
+.side { text-align: right; color: #14213D; }
+.cap { text-align: right; font-size: 32px; color: #14213D; }
+.tbl b { color: #B86E0B; }
+
+.mono { font-family: 'Source Code Pro', 'Courier New', monospace; }
+/* loops decks */
+.tbl .c { text-align: center; }
+.big { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; }
+
+.sgrid { display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; margin: 16px 0 40px; }
+.sgrid .sg { border: 2px solid #14213D; background: #FBFBF8; padding: 16px 24px; box-sizing: border-box; }
+.sgrid .sg p { font-size: 32px; color: #14213D; text-align: right; margin: 0; }
+.sgrid .sg.head { background: #14213D; }
+.sgrid .sg.head p { color: #FBFBF8; font-weight: 700; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/oop-a/index.html">OOP א&#x27;</a></nav>
+<h1>OOP א&#x27;, שיעורים 1–7 עם קוד חי – מצגת</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="oa1-open" class="dark">
+<p class="eyebrow">⁧OOP א' · שיעור 1⁩</p>
+<h1>⁧ירושה⁩</h1>
+<p class="lead">⁧מחלקה חדשה מקבלת את כל מה שיש במחלקה קיימת, ומוסיפה משהו משלה.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים מחלקה יורשת, ויודעים מתי מותר לגשת לתכונה של מחלקת האב.⁩</p>
+<aside>בשיעור הזה אין בנאים עם פרמטרים. שרשור בנאים בשיעור הבא.</aside>
+</section><section id="oa1-problem">
+<p class="eyebrow">⁧שיעור 1 · חימום⁩</p>
+<h2>⁧עובד ומנהל⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> class Employee</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;private string name;</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;protected int salary;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;public void SetName(string name)</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;public void SetSalary(int salary)</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;public void Raise(int amount)</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;public string Info()</p>
+<p><span class="ln">9 </span> }</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧למנהל יש שם, משכורת ובונוס. מה צריך לכתוב שוב, אם בונים לו מחלקה חדשה?⁩</p>
+<p class="answer fragment">⁧את כל מה שיש לעובד. בירושה כותבים רק את מה שחדש: את הבונוס.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: כל מנהל הוא עובד. כשאפשר לומר את המשפט הזה, משתמשים בירושה.</aside>
+</section><section id="oa1-inherit">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 2⁩</p>
+<h2>⁧מחלקה יורשת⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧הנקודתיים⁩</h3><p>⁧אחרי שם המחלקה כותבים נקודתיים ואת שם מחלקת האב.⁩</p></div>
+<div class="card warn"><h3>⁧מה עובר⁩</h3><p>⁧כל התכונות וכל הפעולות של העובד. מוסיפים רק את מה שחדש.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> <span class="cm">class Manager : Employee</span></p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;private int bonus;</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;public void SetBonus(int bonus)</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;this.bonus = bonus;</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;public int TotalPay()</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">10 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return salary + bonus;</span></p>
+<p><span class="ln">11 </span> &#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">12 </span> }</p>
+</div>
+</div>
+</div>
+<aside>הקריאה m.SetSalary עובדת על מנהל, אף שלא כתבנו את הפעולה במחלקה Manager.</aside>
+</section><section id="oa1-access">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 3⁩</p>
+<h2>⁧מי רשאי לגשת⁩</h2>
+<div class="sgrid" style="grid-template-columns:1fr 1fr 1fr 1fr;">
+<div class="sg head"><p>⁧בתוכנית הראשית⁩</p></div><div class="sg head"><p>⁧במחלקה יורשת⁩</p></div><div class="sg head"><p>⁧בתוך המחלקה⁩</p></div><div class="sg head"><p>⁧הרשאה⁩</p></div>
+<div class="sg"><p>⁧לא⁩</p></div><div class="sg"><p>⁧לא⁩</p></div><div class="sg"><p>⁧כן⁩</p></div><div class="sg"><p>private</p></div>
+<div class="sg"><p>⁧לא⁩</p></div><div class="sg"><p>⁧כן⁩</p></div><div class="sg"><p>⁧כן⁩</p></div><div class="sg"><p>protected</p></div>
+<div class="sg"><p>⁧כן⁩</p></div><div class="sg"><p>⁧כן⁩</p></div><div class="sg"><p>⁧כן⁩</p></div><div class="sg"><p>public</p></div>
+</div>
+<p class="lead">⁧את השם של העובד מקבלים במחלקה Manager דרך הפעולה GetName.⁩</p>
+<aside>גישה לתכונה פרטית היא שגיאת קומפילציה. מראים אותה בקוד החי, ומתקנים.</aside>
+</section><section id="oa1-raise">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 5⁩</p>
+<h2>⁧פעולה שעוברת בירושה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧על איזה עצם⁩</h3><p>⁧הפעולה Raise משנה את המשכורת של העצם שקרא לה, גם כשהוא מנהל.⁩</p></div>
+<div class="card warn"><h3>⁧בכיוון אחד⁩</h3><p>⁧לעובד אין בונוס, ולכן אין לו את הפעולה SetBonus.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Manager m = new Manager();</p>
+<p><span class="ln">2 </span> m.SetSalary(12000);</p>
+<p><span class="ln">3 </span> m.SetBonus(3000);</p>
+<p><span class="ln">4 </span> <span class="cm">m.Raise(500);</span></p>
+<p><span class="ln">5 </span> Console.WriteLine(m.TotalPay());</p>
+<p><span class="ln">6 </span> </p>
+<p><span class="ln">7 </span> // 15500</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 5 סכום המשכורות של עובד אחד ושני מנהלים הוא 37000.</aside>
+</section><section id="oa1-summary">
+<p class="eyebrow">⁧שיעור 1 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧כותבים מחלקה יורשת⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧1. הכותרת⁩</h3><p>⁧שם המחלקה, נקודתיים, ושם מחלקת האב.⁩</p></div>
+<div class="card"><h3>⁧2. רק מה שחדש⁩</h3><p>⁧תכונות ופעולות שאין במחלקת האב.⁩</p></div>
+<div class="card warn"><h3>⁧3. גישה⁩</h3><p>⁧לתכונה פרטית של האב ניגשים דרך פעולה.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> <span class="cm">class Driver : Employee</span></p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;private int km;</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;public int Pay()</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return salary + km * 2;</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בתרגיל 3 כותבים את המחלקה הזאת במלואה.</aside>
+</section><section id="oa1-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 1⁩</p>
+<h2>⁧איזו שורה לא עוברת קומפילציה?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Manager x = new Manager();</p>
+<p><span class="ln">2 </span> x.SetName("Shir");</p>
+<p><span class="ln">3 </span> x.SetSalary(8000);</p>
+<p><span class="ln">4 </span> x.SetBonus(500);</p>
+<p><span class="ln">5 </span> x.salary = 5000;</p>
+<p><span class="ln">6 </span> x.Raise(1000);</p>
+<p><span class="ln">7 </span> x.SetBonus(x.GetBonus() * 2);</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. איזו שורה, ולמה?⁩</p>
+<p class="answer fragment">⁧שורה 5. התכונה מוגנת, ובתוכנית הראשית אי אפשר לגשת אליה.⁩</p>
+<p class="lead">⁧2. בלי השורה הזאת, מה מחזירה TotalPay?⁩</p>
+<p class="answer out fragment">10000</p>
+</div>
+</div>
+<aside>משכורת 9000 אחרי ההעלאה, ובונוס 1000 אחרי ההכפלה.</aside>
+</section><section id="oa2-open" class="dark">
+<p class="eyebrow">⁧OOP א' · שיעור 2⁩</p>
+<h1>⁧שרשור בנאים⁩</h1>
+<p class="lead">⁧הבנאי של המחלקה היורשת מעביר ערכים לבנאי של האב, ובנאי יכול לקרוא לבנאי אחר באותה מחלקה.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים בנאי עם base ובנאי עם this, ויודעים באיזה סדר הבנאים רצים.⁩</p>
+<aside>שאלות מעקב על סדר הבנאים חוזרות בבגרות כמעט בכל שנה.</aside>
+</section><section id="oa2-problem">
+<p class="eyebrow">⁧שיעור 2 · חימום⁩</p>
+<h2>⁧מי שומר את השם?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public Employee(string name, int salary)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;this.name = name;</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;this.salary = salary;</p>
+<p><span class="ln">5 </span> }</p>
+<p><span class="ln">6 </span> </p>
+<p><span class="ln">7 </span> // in Manager:</p>
+<p><span class="ln">8 </span> public Manager(string name, int salary,</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;int bonus)</p>
+<p><span class="ln">10 </span> {</p>
+<p><span class="ln">11 </span> &#160;&#160;&#160;&#160;this.bonus = bonus;</p>
+<p><span class="ln">12 </span> }</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧בבנאי של המנהל אי אפשר לכתוב this.name, כי התכונה פרטית. איך השם יישמר?⁩</p>
+<p class="answer fragment">⁧הבנאי של המנהל מעביר את השם ואת המשכורת לבנאי של העובד.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: מי שמחזיק את התכונה הוא מי שמאתחל אותה. העובד מאתחל את השם, והמנהל רק מעביר אותו.</aside>
+</section><section id="oa2-base">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 1⁩</p>
+<h2>⁧המילה base⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧אחרי הנקודתיים⁩</h3><p>⁧כותבים base ואת הערכים שעוברים לבנאי של האב.⁩</p></div>
+<div class="card warn"><h3>⁧בלי base⁩</h3><p>⁧נקרא הבנאי בלי הפרמטרים של האב. אם אין כזה, זו שגיאת קומפילציה.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public Manager(string name, int salary,</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;int bonus)</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;: base(name, salary)</span></p>
+<p><span class="ln">4 </span> {</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;this.bonus = bonus;</p>
+<p><span class="ln">6 </span> }</p>
+</div>
+</div>
+</div>
+<aside>במחלקה שלנו יש לעובד גם בנאי בלי פרמטרים, ולכן בלי base המנהל היה נוצר בשם New ובמשכורת 5000. זה תרגיל 2.</aside>
+</section><section id="oa2-order">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 2⁩</p>
+<h2>⁧האב רץ קודם⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> class A</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;public A() { Write("A()"); }</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;public A(int x) { Write("A(" + x + ")"); }</p>
+<p><span class="ln">5 </span> }</p>
+<p><span class="ln">6 </span> class B : A</p>
+<p><span class="ln">7 </span> {</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;public B() { Write("B()"); }</p>
+<p><span class="ln">9 </span> <span class="cm">&#160;&#160;&#160;&#160;public B(int x) : base(x * 2)</span></p>
+<p><span class="ln">10 </span> &#160;&#160;&#160;&#160;{ Write("B(" + x + ")"); }</p>
+<p><span class="ln">11 </span> }</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧הקריאה new B(5) מדפיסה:⁩</p>
+<p class="answer out fragment">A(10)<br>B(5)</p>
+<p class="lead">⁧והקריאה new B() מדפיסה:⁩</p>
+<p class="answer out fragment">A()<br>B()</p>
+</div>
+</div>
+<aside>בקוד החי זה Console.WriteLine. בשקף קיצרנו ל־Write כדי שהשורות ייכנסו.</aside>
+</section><section id="oa2-this">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 4⁩</p>
+<h2>⁧המילה this בבנאי⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧באותה מחלקה⁩</h3><p>⁧בנאי אחד קורא לבנאי אחר, ומשלים ערכי ברירת מחדל.⁩</p></div>
+<div class="card warn"><h3>⁧הסדר⁩</h3><p>⁧קודם רץ הבנאי שנקרא, ורק אחריו הגוף של הבנאי שקרא לו.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public Manager(string name, int salary)</p>
+<p><span class="ln">2 </span> <span class="cm">&#160;&#160;&#160;&#160;: this(name, salary, 1000)</span></p>
+<p><span class="ln">3 </span> {</p>
+<p><span class="ln">4 </span> }</p>
+<p><span class="ln">5 </span> </p>
+<p><span class="ln">6 </span> <span class="cm">public Employee() : this("New", 5000)</span></p>
+<p><span class="ln">7 </span> {</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<aside>המנהל Noa שנוצר עם משכורת בלבד מקבל בונוס 1000. עובד שנוצר בלי פרמטרים מודפס New 5000.</aside>
+</section><section id="oa2-summary">
+<p class="eyebrow">⁧שיעור 2 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧כותבים בנאי במחלקה יורשת⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧1. מה שייך לאב⁩</h3><p>⁧עובר לבנאי של האב, אחרי הנקודתיים.⁩</p></div>
+<div class="card"><h3>⁧2. מה שחדש⁩</h3><p>⁧מאתחלים בגוף הבנאי.⁩</p></div>
+<div class="card warn"><h3>⁧3. מעקב⁩</h3><p>⁧עוקבים אחרי השרשרת עד האב העליון, ומדפיסים בדרך חזרה.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public Driver(string name, int salary,</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;int km)</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;: base(name, salary)</span></p>
+<p><span class="ln">4 </span> {</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;this.km = km;</p>
+<p><span class="ln">6 </span> }</p>
+<p><span class="ln">7 </span> public Driver(string name)</p>
+<p><span class="ln">8 </span> <span class="cm">&#160;&#160;&#160;&#160;: this(name, 7000, 0)</span></p>
+<p><span class="ln">9 </span> {</p>
+<p><span class="ln">10 </span> }</p>
+</div>
+</div>
+</div>
+<aside>זה הפתרון של תרגיל 3. אפשר להסתיר את הקוד ולהשאיר רק את שלושת הכרטיסים.</aside>
+</section><section id="oa2-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 2⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> class X</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;public X(int a) { Write("X" + a + " "); }</p>
+<p><span class="ln">4 </span> }</p>
+<p><span class="ln">5 </span> class Y : X</p>
+<p><span class="ln">6 </span> {</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;public Y() : this(4) { Write("Y "); }</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;public Y(int b) : base(b + 1)</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;{ Write("Y" + b + " "); }</p>
+<p><span class="ln">10 </span> }</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה מודפס בקריאה new Y()?⁩</p>
+<p class="answer out fragment">X5 Y4 Y</p>
+<p class="lead">⁧2. מוחקים את הקריאה לבנאי של X בשורה 8. מה קורה?⁩</p>
+<p class="answer fragment">⁧שגיאת קומפילציה, כי למחלקה X אין בנאי בלי פרמטרים.⁩</p>
+</div>
+</div>
+<aside>מי שכתב Y לפני X עוד חושב שהבנאי של הבן רץ קודם.</aside>
+</section><section id="oa3-open" class="dark">
+<p class="eyebrow">⁧OOP א' · שיעור 3⁩</p>
+<h1>⁧תכנון היררכייה⁩</h1>
+<p class="lead">⁧מתיאור במילים לשלוש מחלקות: מה עולה לאב, מה נשאר בבן, ומתי אין ירושה בכלל.⁩</p>
+<p class="goal">⁧בסוף השיעור: מתכננים מחלקת אב ומחלקות יורשות מתוך תיאור, ומנמקים כל החלטה.⁩</p>
+<aside>בבגרות סעיף התכנון שווה נקודות גם בלי קוד. מבקשים מהתלמידים לנמק במשפט.</aside>
+</section><section id="oa3-problem">
+<p class="eyebrow">⁧שיעור 3 · חימום⁩</p>
+<h2>⁧אותו קוד, פעמיים⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> class CarOld</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;private string plate;</span></p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;private int km;</span></p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;private int seats;</p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;public void Drive(int distance)</span></p>
+<p><span class="ln">7 </span> }</p>
+<p><span class="ln">8 </span> class TruckOld</p>
+<p><span class="ln">9 </span> {</p>
+<p><span class="ln">10 </span> <span class="cm">&#160;&#160;&#160;&#160;private string plate;</span></p>
+<p><span class="ln">11 </span> <span class="cm">&#160;&#160;&#160;&#160;private int km;</span></p>
+<p><span class="ln">12 </span> &#160;&#160;&#160;&#160;private int maxLoad;</p>
+<p><span class="ln">13 </span> <span class="cm">&#160;&#160;&#160;&#160;public void Drive(int distance)</span></p>
+<p><span class="ln">14 </span> }</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧מה חוזר בשתי המחלקות, ומה שונה?⁩</p>
+<p class="answer fragment">⁧מספר הרישוי, הקילומטראז' והנסיעה חוזרים. המושבים והמטען שונים.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: מה שחוזר הוא בדיוק מה שעולה למחלקת האב.</aside>
+</section><section id="oa3-split">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 2⁩</p>
+<h2>⁧מה עולה ומה נשאר⁩</h2>
+<div class="sgrid" style="grid-template-columns:2fr 1.4fr 1fr;">
+<div class="sg head"><p>⁧פעולות⁩</p></div><div class="sg head"><p>⁧תכונות⁩</p></div><div class="sg head"><p>⁧מחלקה⁩</p></div>
+<div class="sg"><p>Drive, Info</p></div><div class="sg"><p>plate, km</p></div><div class="sg"><p>Vehicle</p></div>
+<div class="sg"><p>GetSeats</p></div><div class="sg"><p>seats</p></div><div class="sg"><p>Car</p></div>
+<div class="sg"><p>Load, ServiceDue</p></div><div class="sg"><p>maxLoad, load</p></div><div class="sg"><p>Truck</p></div>
+</div>
+<p class="lead">⁧כל מה שיש לשני הסוגים עולה לרכב. מה שיש רק לאחד נשאר אצלו.⁩</p>
+<aside>הפלט של הדגמה 2 זהה לזה של הדגמה 1. התכנון החדש לא שינה שום דבר בהתנהגות.</aside>
+</section><section id="oa3-protected">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 4⁩</p>
+<h2>⁧איזו הרשאה לתת לתכונה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧הבן צריך לשנות⁩</h3><p>⁧הקילומטראז' נבדק במשאית, ולכן הוא מוגן.⁩</p></div>
+<div class="card warn"><h3>⁧הבן רק קורא⁩</h3><p>⁧מספר הרישוי פרטי, ומקבלים אותו דרך פעולה.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> class Vehicle</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;private string plate;</p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;protected int km;</span></p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;...</p>
+<p><span class="ln">6 </span> }</p>
+<p><span class="ln">7 </span> // in Truck:</p>
+<p><span class="ln">8 </span> public bool ServiceDue()</p>
+<p><span class="ln">9 </span> {</p>
+<p><span class="ln">10 </span> <span class="cm">&#160;&#160;&#160;&#160;return km &gt;= 20000;</span></p>
+<p><span class="ln">11 </span> }</p>
+</div>
+</div>
+</div>
+<aside>אחרי 15000 ק"מ הפעולה מחזירה False, ואחרי עוד 6000 היא מחזירה True.</aside>
+</section><section id="oa3-isa">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 5⁩</p>
+<h2>⁧המבחן: כל X הוא Y?⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧נכון⁩</h3><p>⁧כל משאית היא רכב, ולכן המשאית יורשת את הרכב.⁩</p></div>
+<div class="card warn"><h3>⁧לא נכון⁩</h3><p>⁧משאית היא לא מכונית. אם היא יורשת אותה, יש לה מושבים.⁩</p></div>
+<div class="card"><h3>⁧יש לו⁩</h3><p>⁧למכונית יש גלגל. זו תכונה, לא ירושה. נלמד בשיעור הבא.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> <span class="cm">class BadTruck : Car</span></p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;public BadTruck(string plate)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;: base(plate, 2) { }</p>
+<p><span class="ln">5 </span> }</p>
+<p><span class="ln">6 </span> </p>
+<p><span class="ln">7 </span> // 55-555-55 0km, seats 2</p>
+</div>
+</div>
+</div>
+<aside>הקוד עובר קומפילציה ורץ. הבעיה היא בתכנון, לא בשפה.</aside>
+</section><section id="oa3-summary">
+<p class="eyebrow">⁧שיעור 3 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧ארבעה שלבים לתכנון⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧1. משותף⁩</h3><p>⁧מה שיש לכל הסוגים עולה לאב.⁩</p></div>
+<div class="card"><h3>⁧2. מיוחד⁩</h3><p>⁧מה שיש לסוג אחד נשאר בו.⁩</p></div>
+</div>
+<div class="col">
+<div class="card"><h3>⁧3. המבחן⁩</h3><p>⁧כל בן הוא גם אב? אם לא, אין ירושה.⁩</p></div>
+<div class="card warn"><h3>⁧4. הרשאות⁩</h3><p>⁧הבן משנה את התכונה? מוגנת. אחרת פרטית.⁩</p></div>
+</div>
+</div>
+<aside>תרגילים 1 ו־2 הם בלי קוד. מוודאים שכולם עוברים אותם לפני תרגיל 3.</aside>
+</section><section id="oa3-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 3⁩</p>
+<h2>⁧גן החיות⁩</h2>
+<p class="lead">⁧לציפור יש שם וכנפיים, לכלב שם ורגליים, ולדג שם וסנפירים.⁩</p>
+<div class="row">
+<div class="col">
+<p class="lead">⁧1. מה נכנס למחלקת האב?⁩</p>
+<p class="answer fragment">⁧השם.⁩</p>
+</div>
+<div class="col">
+<p class="lead">⁧2. האם הכלב יורש את הציפור?⁩</p>
+<p class="answer fragment">⁧לא. כלב הוא לא ציפור, ואז היו לו כנפיים.⁩</p>
+</div>
+</div>
+<aside>מי שענה שהשם והרגליים עולים לאב לא בדק שהתכונה קיימת אצל כל הסוגים.</aside>
+</section><section id="oa4-open" class="dark">
+<p class="eyebrow">⁧OOP א' · שיעור 4⁩</p>
+<h1>⁧הכלה⁩</h1>
+<p class="lead">⁧מחלקה שמחזיקה עצמים של מחלקה אחרת: עצם אחד כתכונה, או מערך של עצמים עם מונה.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים מחלקה עם מערך של עצמים, ופעולות שעוברות עליהם.⁩</p>
+<aside>זו התבנית של רוב שאלות המחלקות בבגרות, גם בלי ירושה.</aside>
+</section><section id="oa4-problem">
+<p class="eyebrow">⁧שיעור 4 · חימום⁩</p>
+<h2>⁧הוא, או יש לו?⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מנהל ועובד⁩</h3><p>⁧כל מנהל הוא עובד.⁩</p></div>
+<div class="card warn"><h3>⁧מחלקה ועובד⁩</h3><p>⁧מחלקה היא לא עובד. למחלקה יש עובדים.⁩</p></div>
+</div>
+<div class="col">
+<p class="lead">⁧איך כותבים את זה בקוד?⁩</p>
+<p class="answer fragment">⁧הראשון בירושה. השני בתכונה: מערך של עובדים בתוך המחלקה.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: כשהמשפט הוא יש לו, העצם השני הוא תכונה.</aside>
+</section><section id="oa4-array">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 1⁩</p>
+<h2>⁧מערך ומונה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧הבנאי⁩</h3><p>⁧יוצר מערך ריק בגודל שהתקבל, והמונה מתחיל באפס.⁩</p></div>
+<div class="card warn"><h3>⁧לפני הוספה⁩</h3><p>⁧בודקים שיש מקום. העובד הרביעי במחלקה של שלושה לא נכנס.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> private Employee[] staff;</p>
+<p><span class="ln">2 </span> private int count;</p>
+<p><span class="ln">3 </span> </p>
+<p><span class="ln">4 </span> public bool Add(Employee e)</p>
+<p><span class="ln">5 </span> {</p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;if (count == staff.Length)</span></p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return false;</p>
+<p><span class="ln">8 </span> <span class="cm">&#160;&#160;&#160;&#160;staff[count] = e;</span></p>
+<p><span class="ln">9 </span> <span class="cm">&#160;&#160;&#160;&#160;count++;</span></p>
+<p><span class="ln">10 </span> &#160;&#160;&#160;&#160;return true;</p>
+<p><span class="ln">11 </span> }</p>
+</div>
+</div>
+</div>
+<aside>הפלט: True שלוש פעמים, False, והמונה 3.</aside>
+</section><section id="oa4-loop">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 3⁩</p>
+<h2>⁧עוברים עד המונה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧עד המונה⁩</h3><p>⁧אחרי העובד האחרון יש בתאים null. לולאה עד אורך המערך נופלת עליו.⁩</p></div>
+<div class="card warn"><h3>⁧דרך פעולה⁩</h3><p>⁧המשכורת פרטית בעובד, ולכן קוראים לפעולה GetSalary.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public int TotalSalary()</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;int sum = 0;</p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;for (int i = 0; i &lt; count; i++)</span></p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;sum = sum + staff[i].GetSalary();</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;return sum;</p>
+<p><span class="ln">7 </span> }</p>
+</div>
+</div>
+</div>
+<aside>במחלקה Sales הסכום 32000, והעובד עם המשכורת הגבוהה ביותר הוא Avi 12000.</aside>
+</section><section id="oa4-ref">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 5⁩</p>
+<h2>⁧הפניות, לא עותקים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧אותו עצם⁩</h3><p>⁧בתוך המחלקה ומחוצה לה יש הפניה לאותו עובד.⁩</p></div>
+<div class="card warn"><h3>⁧שינוי מבחוץ⁩</h3><p>⁧העלאה למשתנה שבחוץ נראית גם בסכום שבפנים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Employee dana = new Employee("Dana", 9000);</p>
+<p><span class="ln">2 </span> d.Add(dana);</p>
+<p><span class="ln">3 </span> <span class="cm">d.RaiseAll(500);</span></p>
+<p><span class="ln">4 </span> // dana outside: Dana 9500</p>
+<p><span class="ln">5 </span> <span class="cm">dana.Raise(100);</span></p>
+<p><span class="ln">6 </span> // total inside: 9600</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 5 ראש המחלקה הוא תכונה בודדת. אחרי העלאה למשתנה avi, המשכורת של ראש המחלקה היא 13000.</aside>
+</section><section id="oa4-summary">
+<p class="eyebrow">⁧שיעור 4 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧מחלקה עם מערך של עצמים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧1. תכונות⁩</h3><p>⁧מערך ומונה.⁩</p></div>
+<div class="card"><h3>⁧2. הוספה⁩</h3><p>⁧בודקים מקום, שמים במקום של המונה, ומגדילים אותו.⁩</p></div>
+<div class="card warn"><h3>⁧3. מעבר⁩</h3><p>⁧לולאה עד המונה, וקריאה לפעולות של העצם.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public int CountAbove(int x)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;int c = 0;</p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;for (int i = 0; i &lt; count; i++)</span></p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (staff[i].GetSalary() &gt; x)</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;c++;</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;return c;</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<aside>זה הפתרון של תרגיל 3. האתגר, מחיקה עם הזזה, דומה להזזה במערכים מהיסודות.</aside>
+</section><section id="oa4-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 4⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Department d = new Department("E", 2);</p>
+<p><span class="ln">2 </span> Employee x = new Employee("X", 5000);</p>
+<p><span class="ln">3 </span> Employee y = new Employee("Y", 6000);</p>
+<p><span class="ln">4 </span> d.Add(x);</p>
+<p><span class="ln">5 </span> d.Add(y);</p>
+<p><span class="ln">6 </span> x.Raise(200);</p>
+<p><span class="ln">7 </span> Console.WriteLine(d.TotalSalary());</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. למה המחלקה לא יורשת את העובד?⁩</p>
+<p class="answer fragment">⁧מחלקה היא לא עובד. יש לה עובדים.⁩</p>
+<p class="lead">⁧2. מה יודפס?⁩</p>
+<p class="answer out fragment">11200</p>
+</div>
+</div>
+<aside>מי שענה 11000 חושב שהמחלקה שמרה עותק של העובד.</aside>
+</section><section id="oa5-open" class="dark">
+<p class="eyebrow">⁧OOP א' · שיעור 5⁩</p>
+<h1>⁧שלוש רמות⁩</h1>
+<p class="lead">⁧אדם, עובד שהוא אדם, ומנהל שהוא עובד. כל רמה מקבלת את כל מה שמעליה.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים מחלקה ברמה השלישית, ועוקבים אחרי בנאים ותכונות דרך שלוש רמות.⁩</p>
+<aside>בבגרות ההיררכייה כמעט תמיד בשלוש רמות. השיעור הזה הוא החזרה הכללית על ירושה, בנאים והרשאות.</aside>
+</section><section id="oa5-problem">
+<p class="eyebrow">⁧שיעור 5 · חימום⁩</p>
+<h2>⁧מה יש למנהל?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> class Person</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;name, age, IsAdult, Birthday, Info</p>
+<p><span class="ln">3 </span> class Employee : Person</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;salary, Raise, YearlyPay, EmpInfo</p>
+<p><span class="ln">5 </span> class Manager : Employee</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;bonus, TotalPay, YearlyTotal</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧אילו פעולות אפשר להפעיל על עצם מטיפוס Manager?⁩</p>
+<p class="answer fragment">⁧את כולן, משלוש הרמות.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: מנהל הוא עובד, ועובד הוא אדם. לכן מנהל הוא גם אדם.</aside>
+</section><section id="oa5-chain">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 2⁩</p>
+<h2>⁧בנאים בשלוש רמות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧כל רמה מעבירה⁩</h3><p>⁧המנהל מעביר לעובד שלושה ערכים, והעובד מעביר לאדם שניים.⁩</p></div>
+<div class="card warn"><h3>⁧הסדר⁩</h3><p>⁧הבנאים רצים מהרמה העליונה למטה: אדם, עובד, מנהל.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public Employee(string name, int age,</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;int salary)</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;: base(name, age)</span></p>
+<p><span class="ln">4 </span> { this.salary = salary; }</p>
+<p><span class="ln">5 </span> </p>
+<p><span class="ln">6 </span> public Manager(string name, int age,</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;int salary, int bonus)</p>
+<p><span class="ln">8 </span> <span class="cm">&#160;&#160;&#160;&#160;: base(name, age, salary)</span></p>
+<p><span class="ln">9 </span> { this.bonus = bonus; }</p>
+</div>
+</div>
+</div>
+<aside>הדגמה 2 מדפיסה L1 L2 L3.</aside>
+</section><section id="oa5-access">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 4⁩</p>
+<h2>⁧גישה דרך כמה רמות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מוגנת⁩</h3><p>⁧הגיל מוגן ברמה 1, ונגיש גם ברמה 3.⁩</p></div>
+<div class="card warn"><h3>⁧פרטית⁩</h3><p>⁧השם פרטי ברמה 1, וסגור גם בעובד וגם במנהל.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public int TotalPay()</p>
+<p><span class="ln">2 </span> <span class="cm">{ return salary + bonus; }</span></p>
+<p><span class="ln">3 </span> </p>
+<p><span class="ln">4 </span> public int YearlyTotal()</p>
+<p><span class="ln">5 </span> <span class="cm">{ return YearlyPay() + bonus; }</span></p>
+<p><span class="ln">6 </span> </p>
+<p><span class="ln">7 </span> public bool CanRetire()</p>
+<p><span class="ln">8 </span> <span class="cm">{ return age &gt;= 67; }</span></p>
+</div>
+</div>
+</div>
+<aside>הסכום הכולל 15000, השנתי 147000, ומנהל בן 40 עוד לא יכול לפרוש.</aside>
+</section><section id="oa5-top">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 5⁩</p>
+<h2>⁧פעולה של הרמה העליונה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧לכל הרמות⁩</h3><p>⁧הפעולה IsAdult כתובה באדם, ועובדת על אדם, על עובד ועל מנהל.⁩</p></div>
+<div class="card warn"><h3>⁧לא בכיוון ההפוך⁩</h3><p>⁧לאדם אין משכורת, ולכן אין לו את הפעולה Raise.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // Ido 17, Dana 52, Avi 40</p>
+<p><span class="ln">2 </span> Ido adult: False</p>
+<p><span class="ln">3 </span> Dana adult: True</p>
+<p><span class="ln">4 </span> Avi adult: True</p>
+<p><span class="ln">5 </span> // after Ido.Birthday():</p>
+<p><span class="ln">6 </span> Ido adult: True</p>
+</div>
+</div>
+</div>
+<aside>הפלט של הדגמה 5.</aside>
+</section><section id="oa5-summary">
+<p class="eyebrow">⁧שיעור 5 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧טבלת התכונות של המנהל⁩</h2>
+<div class="sgrid" style="grid-template-columns:1.4fr 1fr 1fr 1fr;">
+<div class="sg head"><p>⁧נגישה במנהל?⁩</p></div><div class="sg head"><p>⁧הרשאה⁩</p></div><div class="sg head"><p>⁧מוגדרת ב⁩</p></div><div class="sg head"><p>⁧תכונה⁩</p></div>
+<div class="sg"><p>⁧לא⁩</p></div><div class="sg"><p>private</p></div><div class="sg"><p>Person</p></div><div class="sg"><p>name</p></div>
+<div class="sg"><p>⁧כן⁩</p></div><div class="sg"><p>protected</p></div><div class="sg"><p>Person</p></div><div class="sg"><p>age</p></div>
+<div class="sg"><p>⁧כן⁩</p></div><div class="sg"><p>protected</p></div><div class="sg"><p>Employee</p></div><div class="sg"><p>salary</p></div>
+<div class="sg"><p>⁧כן⁩</p></div><div class="sg"><p>private</p></div><div class="sg"><p>Manager</p></div><div class="sg"><p>bonus</p></div>
+</div>
+<aside>זה הפתרון של תרגיל 5. אפשר להסתיר את העמודה הימנית ולמלא אותה עם הכיתה.</aside>
+</section><section id="oa5-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 5⁩</p>
+<h2>⁧גיל הפרישה⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Manager a = new Manager("Avi", 66,</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;12000, 3000);</p>
+<p><span class="ln">3 </span> Console.WriteLine(a.CanRetire());</p>
+<p><span class="ln">4 </span> a.Birthday();</p>
+<p><span class="ln">5 </span> Console.WriteLine(a.CanRetire());</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. באילו מחלקות אפשר לכתוב age ישירות?⁩</p>
+<p class="answer fragment">⁧בכל שלוש המחלקות, כי התכונה מוגנת.⁩</p>
+<p class="lead">⁧2. מה יודפס?⁩</p>
+<p class="answer out fragment">False<br>True</p>
+</div>
+</div>
+<aside>מי שענה רק באדם ובעובד חושב שהרשאה מוגנת עוברת רק לרמה אחת.</aside>
+</section><section id="oa6-open" class="dark">
+<p class="eyebrow">⁧OOP א' · שיעור 6⁩</p>
+<h1>⁧שאלת בגרות בסעיפים⁩</h1>
+<p class="lead">⁧תלמיד עם מערך ציונים, בוגר שיורש ממנו, וקורס שמחזיק תלמידים.⁩</p>
+<p class="goal">⁧בסוף השיעור: פותרים שאלת מחלקות בסעיפים, כשכל סעיף משתמש בסעיף שלפניו.⁩</p>
+<aside>השאלה בנויה כמו שאלה 2 או 3 בבגרות: מחלקה, מחלקה יורשת, ומחלקה שמחזיקה מערך עצמים.</aside>
+</section><section id="oa6-problem">
+<p class="eyebrow">⁧שיעור 6 · חימום⁩</p>
+<h2>⁧מה כבר נתון?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> class Student</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;name (private)</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;grades[], count (protected)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;AddGrade, Average, Info</p>
+<p><span class="ln">5 </span> class Graduate : Student</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;project, Honors</p>
+<p><span class="ln">7 </span> class Course</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;Student[] students, count</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;Add, BestName</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧לפני שכותבים: אילו פעולות כבר קיימות, ואילו תכונות מותר לבוגר לגעת בהן?⁩</p>
+<p class="answer fragment">⁧המערך והמונה מוגנים, ולכן הבוגר משתמש בהם ישירות. את השם הוא מקבל רק דרך פעולת גישה.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: בבגרות קוראים את כל השאלה לפני שכותבים שורה.</aside>
+</section><section id="oa6-full">
+<p class="eyebrow">⁧שיעור 6 · אחרי הדגמה 2⁩</p>
+<h2>⁧מערך בתוך מחלקה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מונה ומערך⁩</h3><p>⁧המונה אומר כמה תאים מלאים. הוא גם המקום של הציון הבא.⁩</p></div>
+<div class="card warn"><h3>⁧מערך מלא⁩</h3><p>⁧כשהמונה שווה לאורך המערך, הפעולה מחזירה false ולא מוסיפה.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public bool AddGrade(int g)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;if (count == grades.Length)</span></p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return false;</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;grades[count] = g;</span></p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;count++;</span></p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;return true;</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<aside>הדגמה 2: הציון הרביעי לא נכנס, והמידע נשאר Dan 3.</aside>
+</section><section id="oa6-use">
+<p class="eyebrow">⁧שיעור 6 · אחרי הדגמה 4⁩</p>
+<h2>⁧סעיף שמשתמש בסעיף קודם⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧בבוגר⁩</h3><p>⁧הפעולה Honors משתמשת במונה ובפעולת הממוצע של התלמיד.⁩</p></div>
+<div class="card"><h3>⁧בקורס⁩</h3><p>⁧מקסימום על מערך עצמים: משווים את הממוצעים, ושומרים את התלמיד.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public bool Honors()</p>
+<p><span class="ln">2 </span> <span class="cm">{ return count &gt;= 3 &amp;&amp; Average() &gt;= 90; }</span></p>
+<p><span class="ln">3 </span> </p>
+<p><span class="ln">4 </span> public string BestName()</p>
+<p><span class="ln">5 </span> {</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;Student best = students[0];</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;for (int i = 1; i &lt; count; i++)</p>
+<p><span class="ln">8 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (students[i].Average() &gt; best.Average())</span></p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;best = students[i];</p>
+<p><span class="ln">10 </span> &#160;&#160;&#160;&#160;return best.GetName();</p>
+<p><span class="ln">11 </span> }</p>
+</div>
+</div>
+</div>
+<aside>נועה מקבלת הצטיינות, עידו לא, כי יש לו רק שני ציונים. הטובה ביותר בקורס היא נועה.</aside>
+</section><section id="oa6-trace">
+<p class="eyebrow">⁧שיעור 6 · אחרי הדגמה 5⁩</p>
+<h2>⁧מעקב כמו בשאלה הראשונה⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Graduate g = new Graduate("Lia", 2, "Music");</p>
+<p><span class="ln">2 </span> Console.WriteLine(g.AddGrade(100));</p>
+<p><span class="ln">3 </span> Console.WriteLine(g.AddGrade(85));</p>
+<p><span class="ln">4 </span> Console.WriteLine(g.AddGrade(90));</p>
+<p><span class="ln">5 </span> Console.WriteLine(g.Info() + " " +</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;g.Average() + " " + g.Honors());</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧המערך בגודל 2. מה יודפס?⁩</p>
+<p class="answer out fragment">True<br>True<br>False<br>Lia 2 92 False</p>
+<p class="answer fragment">⁧הממוצע הוא 92 ולא 92.5, כי זו חלוקת שלמים.⁩</p>
+</div>
+</div>
+<aside>הציון השלישי לא נכנס. אין הצטיינות כי יש רק שני ציונים.</aside>
+</section><section id="oa6-summary">
+<p class="eyebrow">⁧שיעור 6 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧ארבעה צעדים לשאלת מחלקות⁩</h2>
+<div class="card"><h3>⁧1. קוראים את כל השאלה⁩</h3><p>⁧ומסמנים אילו פעולות כבר נתונות.⁩</p></div>
+<div class="card"><h3>⁧2. מציירים את ההיררכייה⁩</h3><p>⁧וכותבים ליד כל תכונה את ההרשאה שלה.⁩</p></div>
+<div class="card"><h3>⁧3. כותבים כל סעיף בנפרד⁩</h3><p>⁧ומשתמשים בפעולות שכבר קיימות, גם אם לא פתרתם אותן.⁩</p></div>
+<div class="card warn"><h3>⁧4. בודקים על הדוגמה⁩</h3><p>⁧במעקב קצר, לפני שעוברים לסעיף הבא.⁩</p></div>
+<aside>הצעדים האלה מופיעים גם בדף ההסבר.</aside>
+</section><section id="oa6-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 6⁩</p>
+<h2>⁧ממוצע של שני ציונים⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Student c = new Student("C", 5);</p>
+<p><span class="ln">2 </span> c.AddGrade(90);</p>
+<p><span class="ln">3 </span> c.AddGrade(85);</p>
+<p><span class="ln">4 </span> Console.WriteLine(c.Average());</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה יודפס?⁩</p>
+<p class="answer out fragment">87</p>
+<p class="lead">⁧2. למה לא 87.5?⁩</p>
+<p class="answer fragment">⁧הסכום והמונה הם מספרים שלמים, ולכן החלוקה היא חלוקת שלמים.⁩</p>
+</div>
+</div>
+<aside>מי שכתב 87.5 חוזר לחלוקת שלמים מהיסודות.</aside>
+</section><section id="oa7-open" class="dark">
+<p class="eyebrow">⁧OOP א' · שיעור 7⁩</p>
+<h1>⁧בנאים ובנאי מעתיק⁩</h1>
+<p class="lead">⁧עצם חדש עם אותם ערכים, או עוד שם לאותו עצם? בבגרות זה ההבדל בין תשובה נכונה לשגויה.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים בנאי מעתיק, גם במחלקה יורשת, ועוקבים אחרי קוד שמערבב העתקה והפניה.⁩</p>
+<aside>שאלות מעקב על בנאי מעתיק חוזרות בבגרות כמעט כל שנה.</aside>
+</section><section id="oa7-problem">
+<p class="eyebrow">⁧שיעור 7 · חימום⁩</p>
+<h2>⁧כמה ספרים יש כאן?⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Book a = new Book("Dune", 400);</p>
+<p><span class="ln">2 </span> Book b = new Book(a);</p>
+<p><span class="ln">3 </span> Book c = a;</p>
+<p><span class="ln">4 </span> b.SetPages(500);</p>
+<p><span class="ln">5 </span> c.SetPages(300);</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧כמה עצמים נוצרו, ומה מספר העמודים של כל אחד בסוף?⁩</p>
+<p class="answer fragment">⁧שני עצמים. בעצם של a ושל c יש 300 עמודים, ובעצם של b יש 500.⁩</p>
+</div>
+</div>
+<aside>משפט המעבר: סופרים new, לא סופרים משתנים.</aside>
+</section><section id="oa7-copy">
+<p class="eyebrow">⁧שיעור 7 · אחרי הדגמה 2⁩</p>
+<h2>⁧שלושה בנאים במחלקה אחת⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧בנאי ברירת מחדל⁩</h3><p>⁧לא מקבל פרמטרים, וקורא לבנאי הרגיל בעזרת this.⁩</p></div>
+<div class="card"><h3>⁧בנאי מעתיק⁩</h3><p>⁧מקבל עצם מאותה מחלקה, ובונה עצם חדש עם אותם ערכים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> <span class="cm">public Book() : this("None", 0)</span></p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> }</p>
+<p><span class="ln">4 </span> </p>
+<p><span class="ln">5 </span> public Book(Book other)</p>
+<p><span class="ln">6 </span> {</p>
+<p><span class="ln">7 </span> <span class="cm">&#160;&#160;&#160;&#160;this.title = other.title;</span></p>
+<p><span class="ln">8 </span> <span class="cm">&#160;&#160;&#160;&#160;this.pages = other.pages;</span></p>
+<p><span class="ln">9 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בתוך המחלקה מותר לגשת לתכונה הפרטית של העצם השני.</aside>
+</section><section id="oa7-child">
+<p class="eyebrow">⁧שיעור 7 · אחרי הדגמה 3⁩</p>
+<h2>⁧בנאי מעתיק במחלקה יורשת⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧האב מעתיק את שלו⁩</h3><p>⁧הבן מעביר את העצם כולו לבנאי המעתיק של האב.⁩</p></div>
+<div class="card warn"><h3>⁧בלי base⁩</h3><p>⁧נקרא בנאי ברירת המחדל של האב, והעותק מקבל את השם None ואפס עמודים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> <span class="cm">public Ebook(Ebook other) : base(other)</span></p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;this.size = other.size;</p>
+<p><span class="ln">4 </span> }</p>
+</div>
+</div>
+</div>
+<aside>הדגמה 3: העותק משתנה ל־320 עמודים, והמקורי נשאר עם 300.</aside>
+</section><section id="oa7-deep">
+<p class="eyebrow">⁧שיעור 7 · אחרי הדגמה 4⁩</p>
+<h2>⁧העתקה רדודה והעתקה עמוקה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧רדודה⁩</h3><p>⁧מערך חדש, אבל באותם תאים אותם ספרים. שינוי בספר נראה בשני המדפים.⁩</p></div>
+<div class="card"><h3>⁧עמוקה⁩</h3><p>⁧מערך חדש, ובכל תא ספר חדש מבנאי המעתיק.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> for (int i = 0; i &lt; count; i++)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (deep)</p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;books[i] = new Book(other.books[i]);</span></p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;else</p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;books[i] = other.books[i];</span></p>
+<p><span class="ln">7 </span> }</p>
+</div>
+</div>
+</div>
+<aside>אחרי השינוי בספר המקורי, ברדודה מודפס 999 ובעמוקה 400.</aside>
+</section><section id="oa7-summary">
+<p class="eyebrow">⁧שיעור 7 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧העתק או הפניה?⁩</h2>
+<div class="sgrid" style="grid-template-columns:1.6fr 1fr 1.2fr;">
+<div class="sg head"><p>⁧שינוי באחד משפיע על השני?⁩</p></div><div class="sg head"><p>⁧עצם חדש?⁩</p></div><div class="sg head"><p>⁧הפקודה⁩</p></div>
+<div class="sg"><p>⁧לא⁩</p></div><div class="sg"><p>⁧כן⁩</p></div><div class="sg"><p>new Book(a)</p></div>
+<div class="sg"><p>⁧כן⁩</p></div><div class="sg"><p>⁧לא⁩</p></div><div class="sg"><p>Book c = a</p></div>
+<div class="sg"><p>⁧כן, על הספרים⁩</p></div><div class="sg"><p>⁧רק המערך⁩</p></div><div class="sg"><p>⁧העתקה רדודה⁩</p></div>
+<div class="sg"><p>⁧לא⁩</p></div><div class="sg"><p>⁧המערך וכל ספר⁩</p></div><div class="sg"><p>⁧העתקה עמוקה⁩</p></div>
+</div>
+<aside>בשאלת מעקב סופרים כמה פעמים כתוב new.</aside>
+</section><section id="oa7-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 7⁩</p>
+<h2>⁧שני שמות, עצם אחד⁩</h2>
+<div class="row">
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Book m = new Book("M", 50);</p>
+<p><span class="ln">2 </span> Book n = m;</p>
+<p><span class="ln">3 </span> n.SetPages(60);</p>
+<p><span class="ln">4 </span> Console.WriteLine(m.GetPages());</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה יודפס?⁩</p>
+<p class="answer out fragment">60</p>
+<p class="lead">⁧2. למה?⁩</p>
+<p class="answer fragment">⁧שני המשתנים מפנים לאותו עצם, כי לא נכתב new בשורה 2.⁩</p>
+</div>
+</div>
+<aside>מי שענה 50 חושב שהשמה מעתיקה את העצם.</aside>
+</section></div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

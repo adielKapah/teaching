@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שיעור 10 – &quot;מכל חוליה&quot; ותתי-רצפים</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>
+:root{--dark:#14213D;--light:#F7F5EF;--ink:#1C2430;--soft:#4A5568;--acc:#B4521A;--acc2:#1F6F7F;--ans:#E9F2F1;--code:#1E2433;--codeink:#E8EDF5;--exit:#F2C14E;}
+body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;background:var(--light);direction:rtl;text-align:right;display:flex;flex-direction:column;gap:28px;font-family:'Rubik',Arial,sans-serif;}
+section.dark{background:var(--dark);color:#F2F4F8;}
+section.ans{background:var(--ans);}
+section.exit{background:var(--exit);}
+section.cover{background:var(--dark);color:#F2F4F8;justify-content:center;}
+h1{font-size:96px;font-weight:700;line-height:1.1;}
+h2{font-size:56px;font-weight:700;line-height:1.15;color:var(--dark);}
+section.dark h2,section.cover h2{color:#F2F4F8;}
+h3{font-size:36px;font-weight:600;line-height:1.2;color:var(--dark);}
+p{font-size:36px;line-height:1.45;}
+.eyebrow{font-size:26px;font-weight:600;color:var(--acc);letter-spacing:1px;}
+section.ans .eyebrow{color:var(--acc2);}
+section.dark .eyebrow,section.cover .eyebrow{color:#F2C14E;}
+section.exit .eyebrow{color:#5A3A00;}
+.sub{font-size:36px;color:#BFD8D5;}
+.big{font-size:46px;font-weight:600;line-height:1.3;}
+.muted{color:var(--soft);font-size:30px;}
+.ic{color:#1F5F99;}
+section.dark .ic,section.cover .ic{color:#9CC9FF;}
+ul.bl{font-size:36px;line-height:1.5;padding-right:44px;}
+ul.bl li{margin-bottom:12px;}
+.code{direction:ltr;text-align:left;background:var(--code);border-radius:14px;padding:24px 32px;align-self:flex-start;}
+.code p{white-space:nowrap;font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.5;color:var(--codeink);direction:ltr;text-align:left;}
+.code.sm p{font-size:24px;line-height:1.4;}
+.code.xs p{line-height:1.3;}
+.code .cm{color:#8FA3BF;}
+.codelbl{font-size:26px;font-weight:600;color:var(--soft);}
+.out{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:6px 18px;color:var(--ink);}
+.rowline{display:flex;flex-direction:row;align-items:center;gap:20px;}
+.cols{display:flex;flex-direction:row;gap:56px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.colnar{display:flex;flex-direction:column;gap:20px;}
+.card{background:#FFFFFF;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc2);}
+section.ans .card{background:#FBFDFD;}
+.chain{direction:ltr;display:flex;flex-direction:row;align-items:flex-start;gap:14px;align-self:flex-start;}
+.ncol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.hv{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;font-weight:700;color:var(--acc2);padding:14px 4px;}
+.node{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;font-weight:700;background:#FFFFFF;border:3px solid var(--dark);border-radius:12px;padding:10px 26px;color:var(--ink);text-align:center;}
+.node.lost{border:3px dashed #A0AEC0;color:#8A94A6;background:#EEF0F3;}
+.node.hl{background:#FDE7C8;}
+.arr{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;color:var(--dark);padding:12px 0;}
+.nul{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;color:var(--soft);padding:14px 0;}
+.plab{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;font-weight:700;color:var(--acc);text-align:center;}
+.trow{display:flex;flex-direction:row;gap:0;border-bottom:2px solid #D5DCE3;align-items:stretch;}
+.trow.th{border-bottom:3px solid var(--dark);}
+.tc{padding:10px 16px;font-size:30px;line-height:1.35;}
+.trow.th .tc{font-weight:700;color:var(--dark);}
+.tc.l{direction:ltr;text-align:left;font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tbl{display:flex;flex-direction:column;align-self:stretch;}
+.pill{font-size:28px;font-weight:600;background:var(--dark);color:#F2F4F8;border-radius:40px;padding:6px 22px;align-self:flex-start;}
+.rule{font-size:44px;font-weight:700;color:var(--dark);background:#FFFFFF;border-right:12px solid var(--acc);padding:24px 32px;border-radius:8px;}
+.code.tiny p{font-size:20px;line-height:1.28;}
+.tc.c{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/linked-list/index.html">שרשרת חוליות</a></nav>
+<h1>שיעור 10 – &quot;מכל חוליה&quot; ותתי-רצפים</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s001" class="cover">
+<p class="eyebrow">שרשרת חוליות · י"ב</p>
+<h1>שיעור 10 – "מכל חוליה" ותתי-רצפים</h1>
+<p class="sub">פעולה שמתחילה באמצע, לולאה חיצונית על נקודת ההתחלה, ו-O(n²)</p>
+</section>
+<section id="s002" class="dark">
+<p class="eyebrow">שיעור 10</p>
+<h2>מה נלמד היום</h2>
+<ul class="bl"><li>כל חוליה היא ראש של שרשרת: פעולה שמקבלת <span class="ic">⁦p⁩</span> באמצע</li><li>לולאה חיצונית שקוראת לפעולה מכל חוליה</li><li>למה זה O(n²), ומתי זה פחות</li><li>תת-רצף בין x לנגדי שלו, במעבר אחד</li></ul>
+</section>
+<section id="s003">
+<p class="eyebrow">חזרה · כרטיס היציאה משיעור 9</p>
+<h2>מה יחזיר Calc?</h2>
+<div class="chain"><p class="hv">nums</p><p class="arr">→</p><div class="ncol"><p class="node">⁦5⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦3⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦2⁩</p></div><p class="arr">→</p><p class="nul">null</p></div><p>א. הפעולות <span class="ic">⁦'-'⁩</span>, <span class="ic">⁦'*'⁩</span></p><p>ב. הפעולות <span class="ic">⁦'*'⁩</span>, <span class="ic">⁦'-'⁩</span></p>
+</section>
+<section id="s004" class="ans">
+<p class="eyebrow">תשובה · חזרה</p>
+<h2>משמאל לימין, בלי קדימות</h2>
+<p>א. ⁦(5−3)·2 = 4⁩</p><p>ב. ⁦5·3−2 = 13⁩</p><p class="muted">כל פעולה פועלת על התוצאה עד עכשיו. מי שכתב −1 חישב עם קדימות לכפל.</p>
+</section>
+<section id="s005">
+<p class="eyebrow">פעולה שמתחילה באמצע</p>
+<h2>כל חוליה היא ראש של שרשרת</h2>
+<div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">⁦2⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦-1⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node hl">⁦4⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦3⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦-6⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦5⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦1⁩</p></div><p class="arr">→</p><p class="nul">null</p></div><p>מעבירים לפעולה רק את החוליה המסומנת.</p><p><b>מה הפעולה רואה?</b></p>
+</section>
+<section id="s006" class="ans">
+<p class="eyebrow">תשובה</p>
+<h2>היא רואה שרשרת קצרה יותר</h2>
+<div class="chain"><p class="hv">p</p><p class="arr">→</p><div class="ncol"><p class="node">⁦4⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦3⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦-6⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦5⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦1⁩</p></div><p class="arr">→</p><p class="nul">null</p></div><p>הפעולה לא יודעת שיש לפני <span class="ic">⁦p⁩</span> חוליות. מבחינתה <span class="ic">⁦p⁩</span> הוא הראש.</p><p class="rule">אפשר להפעיל כל פעולה על שרשרת מכל חוליה שבה.</p>
+</section>
+<section id="s007">
+<p class="eyebrow">פעולה שמתחילה באמצע</p>
+<h2>SumFrom – סכום k חוליות מ-p</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>public static int SumFrom(Node&lt;int&gt; p, int k)<br>{<br>&#160;&#160;&#160;&#160;int sum = 0;<br>&#160;&#160;&#160;&#160;int count = 0;<br>&#160;&#160;&#160;&#160;while (p != null &amp;&amp; count &lt; k)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;sum = sum + p.GetValue();<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count++;<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return sum;<br>}</p></div></div><div class="col"><p>למה התנאי בודק גם <span class="ic">⁦p&#160;!=&#160;null⁩</span>?</p><p>אחרי הקריאה – איפה <span class="ic">⁦first⁩</span>?</p></div></div>
+</section>
+<section id="s008" class="ans">
+<p class="eyebrow">תשובה</p>
+<h2>שתי השאלות</h2>
+<p><span class="ic">⁦p&#160;!=&#160;null⁩</span>: כשנשארו פחות מ-k חוליות, הלולאה עוצרת בסוף השרשרת.</p><p><span class="ic">⁦first⁩</span> לא זז. <span class="ic">⁦p⁩</span> הוא עותק מקומי של ההפניה, והפעולה לא קוראת ל-<span class="ic">⁦SetNext⁩</span>.</p>
+</section>
+<section id="s009">
+<p class="eyebrow">פעולה שמתחילה באמצע</p>
+<h2>שלוש קריאות</h2>
+<div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">⁦2⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦-1⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦4⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦3⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦-6⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦5⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦1⁩</p></div><p class="arr">→</p><p class="nul">null</p></div><p>א. <span class="ic">⁦SumFrom(first,&#160;3)⁩</span></p><p>ב. <span class="ic">⁦SumFrom(first.GetNext(),&#160;3)⁩</span></p><p>ג. <span class="ic">⁦SumFrom(p,&#160;3)⁩</span> כש-<span class="ic">⁦p⁩</span> על החוליה עם 5</p>
+</section>
+<section id="s010" class="ans">
+<p class="eyebrow">תשובה</p>
+<h2>שלוש קריאות</h2>
+<p>א. ⁦2 + (-1) + 4 = 5⁩</p><p>ב. ⁦(-1) + 4 + 3 = 6⁩</p><p>ג. ⁦5 + 1 = 6⁩. נשארו רק שתי חוליות, והלולאה עצרה ב-<span class="ic">⁦null⁩</span>.</p>
+</section>
+<section id="s011">
+<p class="eyebrow">מכל חוליה</p>
+<h2>הסכום הגדול ביותר של k חוליות רצופות</h2>
+<div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">⁦2⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦-1⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦4⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦3⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦-6⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦5⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦1⁩</p></div><p class="arr">→</p><p class="nul">null</p></div><p>k = 3. מניחים ⁦1 ≤ k ≤ n⁩.</p><p><b>מאילו חוליות יכול להתחיל חלון של 3?</b></p>
+</section>
+<section id="s012" class="ans">
+<p class="eyebrow">תשובה</p>
+<h2>n−k+1 נקודות התחלה</h2>
+<p>מכל חוליה שיש אחריה לפחות 2 חוליות: 5 נקודות התחלה מתוך 7.</p><p>מכל נקודת התחלה קוראים ל-<span class="ic">⁦SumFrom⁩</span>. זו הלולאה החיצונית.</p>
+</section>
+<section id="s013">
+<p class="eyebrow">מכל חוליה</p>
+<h2>BestWindow</h2>
+<div class="cols"><div class="colnar"><div class="code sm tiny"><p>public static int BestWindow(Node&lt;int&gt; first, int k)<br>{<br>&#160;&#160;&#160;&#160;int n = Size(first);<br>&#160;&#160;&#160;&#160;int best = SumFrom(first, k);<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; p = first.GetNext();<br>&#160;&#160;&#160;&#160;for (int i = 1; i &lt;= n - k; i++)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;int s = SumFrom(p, k);<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (s &gt; best)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;best = s;<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return best;<br>}</p></div></div><div class="col"><p><span class="ic">⁦Size⁩</span> – פעולת עזר שסופרת חוליות (מממשים בתשובה).</p><p>הלולאה מתחילה ב-<span class="ic">⁦i&#160;=&#160;1⁩</span>, כי החלון הראשון כבר חושב.</p><p><b>עקבו עם k = 3. מה מוחזר?</b></p></div></div>
+</section>
+<section id="s014" class="ans">
+<p class="eyebrow">תשובה</p>
+<h2>מעקב על BestWindow</h2>
+<div class="tbl"><div class="trow th"><p class="tc" style="width:260px">נקודת התחלה</p><p class="tc" style="width:360px">החלון</p><p class="tc" style="width:200px">סכום</p><p class="tc" style="width:200px"><span class="ic">⁦best⁩</span></p></div><div class="trow"><p class="tc" style="width:260px">1</p><p class="tc l" style="width:360px">⁦2, -1, 4⁩</p><p class="tc" style="width:200px">5</p><p class="tc" style="width:200px">5</p></div><div class="trow"><p class="tc" style="width:260px">2</p><p class="tc l" style="width:360px">⁦-1, 4, 3⁩</p><p class="tc" style="width:200px">6</p><p class="tc" style="width:200px">6</p></div><div class="trow"><p class="tc" style="width:260px">3</p><p class="tc l" style="width:360px">⁦4, 3, -6⁩</p><p class="tc" style="width:200px">1</p><p class="tc" style="width:200px">6</p></div><div class="trow"><p class="tc" style="width:260px">4</p><p class="tc l" style="width:360px">⁦3, -6, 5⁩</p><p class="tc" style="width:200px">2</p><p class="tc" style="width:200px">6</p></div><div class="trow"><p class="tc" style="width:260px">5</p><p class="tc l" style="width:360px">⁦-6, 5, 1⁩</p><p class="tc" style="width:200px">0</p><p class="tc" style="width:200px">6</p></div></div><p>מוחזר <b>6</b>, מהחוליה השנייה.</p>
+</section>
+<section id="s015">
+<p class="eyebrow">סיבוכיות</p>
+<h2>כמה עבודה?</h2>
+<p>שרשרת של n חוליות, חלון של k.</p><p>כמה פעמים נקראת <span class="ic">⁦SumFrom⁩</span>? על כמה חוליות היא עוברת בכל קריאה?</p><p><b>מתי זה הכי איטי?</b></p>
+</section>
+<section id="s016" class="ans">
+<p class="eyebrow">תשובה</p>
+<h2>O(n·k), ובמקרה הגרוע O(n²)</h2>
+<p>n−k+1 קריאות, כל אחת O(k). נבדק בהרצה על n = 8:</p><div class="tbl"><div class="trow th"><p class="tc" style="width:200px">k</p><p class="tc" style="width:260px">קריאות</p><p class="tc" style="width:360px">חוליות בסך הכול</p></div><div class="trow"><p class="tc" style="width:200px">1</p><p class="tc" style="width:260px">8</p><p class="tc" style="width:360px">8</p></div><div class="trow"><p class="tc" style="width:200px">3</p><p class="tc" style="width:260px">6</p><p class="tc" style="width:360px">18</p></div><div class="trow"><p class="tc" style="width:200px">8</p><p class="tc" style="width:260px">1</p><p class="tc" style="width:360px">8</p></div></div><p class="rule">לכל חוליה קוראים לפעולה שעוברת על עד n חוליות, ולכן O(n²).</p>
+<aside>כש-k קרוב ל-n/2 יש בערך n/2 קריאות של n/2 חוליות, כלומר n²/4.</aside>
+</section>
+<section id="s017">
+<p class="eyebrow">תת-רצף</p>
+<h2>כמה חוליות בין 3 ל-⁦-3⁩?</h2>
+<div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">⁦4⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦-3⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦8⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦1⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦3⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦6⁩</p></div><p class="arr">→</p><p class="nul">null</p></div><p>x מופיע פעם אחת, וגם ⁦-x⁩ פעם אחת. לא ידוע מי קודם.</p><p><b>איך יודעים מה מחפשים אחרי שמצאנו את הראשון?</b></p>
+</section>
+<section id="s018" class="ans">
+<p class="eyebrow">תשובה</p>
+<h2>תכנון במילים, מעבר אחד</h2>
+<p>1. מתקדמים עד החוליה הראשונה שיש בה x או ⁦-x⁩.</p><p>2. מה שמחפשים עכשיו הוא הנגדי: <span class="ic">⁦target&#160;=&#160;-p.GetValue()⁩</span>.</p><p>3. ממשיכים מהחוליה הבאה וסופרים עד <span class="ic">⁦target⁩</span>. בדוגמה: 8 ו-1, כלומר <b>2</b>.</p><p class="rule">O(n): השלב השני ממשיך מאיפה שהראשון עצר. לא מתחילים מחדש מכל חוליה.</p>
+</section>
+<section id="s019" class="exit">
+<p class="eyebrow">כרטיס יציאה</p>
+<h2>BestWindow על 8 חוליות</h2>
+<p>כמה פעמים נקראת <span class="ic">⁦SumFrom⁩</span>, וכמה חוליות היא עוברת בסך הכול?</p><p>א. k = 3</p><p>ב. k = 8</p>
+</section>
+<section id="s020" class="ans">
+<p class="eyebrow">תשובה · כרטיס היציאה</p>
+<h2>n−k+1 קריאות</h2>
+<p>א. 6 קריאות, 18 חוליות.</p><p>ב. קריאה אחת, 8 חוליות.</p><p class="muted">מי שכתב 8 קריאות בסעיף א' שכח שחלון לא יכול להתחיל בשתי החוליות האחרונות.</p>
+</section>
+<section id="s021" class="dark">
+<p class="eyebrow">שיעורי בית</p>
+<h2>לבית</h2>
+<ul class="bl"><li>שאלות 4–6 מדף העבודה</li></ul>
+</section>
+<section id="s022" class="cover">
+<p class="eyebrow">דף העבודה</p>
+<h1>תרגול</h1>
+<p class="sub">רמה א' · רמה ב' · רמה ג' בנוסח בגרות</p>
+</section>
+<section id="s023">
+<p class="eyebrow">דף העבודה · שאלה 1 · רמה א'</p>
+<h2>שאלה 1 – SumFrom</h2>
+<div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">⁦4⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦-2⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦7⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦1⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦5⁩</p></div><p class="arr">→</p><p class="nul">null</p></div><p>א. <span class="ic">⁦SumFrom(first,&#160;3)⁩</span></p><p>ב. <span class="ic">⁦SumFrom(first.GetNext().GetNext(),&#160;2)⁩</span></p><p>ג. <span class="ic">⁦SumFrom(first.GetNext().GetNext().GetNext(),&#160;4)⁩</span></p><p>ד. <span class="ic">⁦SumFrom(first,&#160;0)⁩</span></p><p>ה. מה ידפיס <span class="ic">⁦Console.WriteLine(first)⁩</span> אחרי כל הקריאות?</p>
+</section>
+<section id="s024" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 1</p>
+<h2>p זז, first לא</h2>
+<p>א. ⁦4 + (-2) + 7 = 9⁩</p><p>ב. ⁦7 + 1 = 8⁩</p><p>ג. <b>6</b>: נשארו רק 1 ו-5.</p><p>ד. <b>0</b>: הלולאה לא רצה.</p><p>ה. <span class="ic">⁦4,-2,7,1,5,⁩</span> – הפעולה מקדמת עותק מקומי.</p>
+</section>
+<section id="s025">
+<p class="eyebrow">דף העבודה · שאלה 2 · רמה א'</p>
+<h2>שאלה 2 – CountSmallerAfter</h2>
+<p><span class="ic">⁦int&#160;CountSmallerAfter(Node&lt;int&gt;&#160;p)⁩</span>: כמה חוליות אחרי <span class="ic">⁦p⁩</span> מכילות ערך קטן מהערך ב-<span class="ic">⁦p⁩</span>.</p><div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">⁦5⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦8⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦2⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦6⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦1⁩</p></div><p class="arr">→</p><p class="nul">null</p></div><div class="tbl"><div class="trow th"><p class="tc" style="width:760px">קריאה</p><p class="tc" style="width:200px">מוחזר</p></div><div class="trow"><p class="tc" style="width:760px"><span class="ic">⁦CountSmallerAfter(first)⁩</span></p><p class="tc" style="width:200px">2</p></div><div class="trow"><p class="tc" style="width:760px"><span class="ic">⁦CountSmallerAfter(first.GetNext())⁩</span></p><p class="tc" style="width:200px">3</p></div><div class="trow"><p class="tc" style="width:760px">קריאה עם החוליה האחרונה</p><p class="tc" style="width:200px">0</p></div></div><p>ב. סיבוכיות?</p>
+</section>
+<section id="s026" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 2</p>
+<h2>סורקים מהחוליה שאחרי p</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>public static int CountSmallerAfter(Node&lt;int&gt; p)<br>{<br>&#160;&#160;&#160;&#160;int count = 0;<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; q = p.GetNext();<br>&#160;&#160;&#160;&#160;while (q != null)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (q.GetValue() &lt; p.GetValue())<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count++;<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;q = q.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return count;<br>}</p></div></div><div class="col"><p>הסריקה מתחילה ב-<span class="ic">⁦p.GetNext()⁩</span>: משווים רק לחוליות שאחרי <span class="ic">⁦p⁩</span>.</p><p>ב. O(n): לכל היותר n−1 חוליות אחרי <span class="ic">⁦p⁩</span>.</p></div></div>
+</section>
+<section id="s027">
+<p class="eyebrow">דף העבודה · שאלה 3 · רמה א'</p>
+<h2>שאלה 3 – Pairs</h2>
+<p><span class="ic">⁦int&#160;Pairs(Node&lt;int&gt;&#160;first)⁩</span>: מספר הזוגות שבהם הערך המוקדם גדול מהמאוחר. חובה להשתמש בשאלה 2.</p><p>עבור השרשרת משאלה 2 מוחזר 7.</p><p>ב. סיבוכיות?</p><p>ג. שרשרת של 5 חוליות עם הערך הגבוה ביותר. מהו? ומתי מוחזר 0?</p>
+</section>
+<section id="s028" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 3</p>
+<h2>מכל חוליה: O(n²)</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>public static int Pairs(Node&lt;int&gt; first)<br>{<br>&#160;&#160;&#160;&#160;int count = 0;<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; p = first;<br>&#160;&#160;&#160;&#160;while (p != null)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count = count + CountSmallerAfter(p);<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return count;<br>}</p></div></div><div class="col"><p>⁦2 + 3 + 1 + 1 + 0 = 7⁩</p><p>ב. ⁦(n−1) + (n−2) + … + 0 = n(n−1)/2⁩, כלומר O(n²).</p><p>ג. יורדת ממש, למשל 5, 4, 3, 2, 1: <b>10</b>. מוחזר 0 כשהשרשרת ממוינת בסדר עולה.</p></div></div>
+</section>
+<section id="s029">
+<p class="eyebrow">דף העבודה · שאלה 4 · רמה ב'</p>
+<h2>שאלה 4 – HasRepeat</h2>
+<p><span class="ic">⁦bool&#160;HasRepeat(Node&lt;int&gt;&#160;first)⁩</span>: האם יש ערך שמופיע לפחות פעמיים. לכל חוליה: <span class="ic">⁦Contains⁩</span> על ההמשך שאחריה.</p><p>ב. סיבוכיות?</p><p>ג. שרשרת של 5 חוליות שמחזירה <span class="ic">⁦true⁩</span> אחרי השוואה אחת, ושרשרת שמחזירה <span class="ic">⁦true⁩</span> אחרי הכי הרבה השוואות. כמה?</p>
+</section>
+<section id="s030" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 4</p>
+<h2>מחפשים רק בהמשך</h2>
+<div class="cols"><div class="colnar"><div class="code sm tiny"><p>public static bool Contains(Node&lt;int&gt; p, int x)<br>{<br>&#160;&#160;&#160;&#160;while (p != null)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (p.GetValue() == x)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return true;<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return false;<br>}<br><br>public static bool HasRepeat(Node&lt;int&gt; first)<br>{<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; p = first;<br>&#160;&#160;&#160;&#160;while (p != null)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (Contains(p.GetNext(), p.GetValue()))<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return true;<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return false;<br>}</p></div></div><div class="col"><p>עם <span class="ic">⁦p⁩</span> במקום <span class="ic">⁦p.GetNext()⁩</span> – תמיד <span class="ic">⁦true⁩</span>.</p><p>ב. O(n²): ⁦(n−1) + … + 1⁩ במקרה הגרוע.</p><p>ג. השוואה אחת:</p><div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">⁦7⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦7⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦1⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦2⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦3⁩</p></div><p class="arr">→</p><p class="nul">null</p></div><p>הכי הרבה – 10 השוואות:</p><div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">⁦1⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦2⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦3⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦4⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦4⁩</p></div><p class="arr">→</p><p class="nul">null</p></div></div></div>
+</section>
+<section id="s031">
+<p class="eyebrow">דף העבודה · שאלה 5 · רמה ב'</p>
+<h2>שאלה 5 – Between</h2>
+<p><span class="ic">⁦int&#160;Between(Node&lt;int&gt;&#160;first,&#160;int&#160;x)⁩</span>: כמה חוליות בין x לבין ⁦-x⁩. לא ידוע מי קודם. במעבר אחד.</p><div class="tbl"><div class="trow th"><p class="tc" style="width:820px">השרשרת</p><p class="tc" style="width:120px">x</p><p class="tc" style="width:160px">מוחזר</p></div><div class="trow"><p class="tc l" style="width:820px">⁦first → 4 → -3 → 8 → 1 → 3 → 6 → null⁩</p><p class="tc" style="width:120px">3</p><p class="tc" style="width:160px">2</p></div><div class="trow"><p class="tc l" style="width:820px">⁦first → 7 → 2 → 5 → -7 → null⁩</p><p class="tc" style="width:120px">7</p><p class="tc" style="width:160px">2</p></div><div class="trow"><p class="tc l" style="width:820px">⁦first → 1 → -1 → null⁩</p><p class="tc" style="width:120px">1</p><p class="tc" style="width:160px">0</p></div></div><p>ב. סיבוכיות?</p>
+</section>
+<section id="s032" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 5</p>
+<h2>מחפשים את הנגדי</h2>
+<div class="cols"><div class="colnar"><div class="code sm tiny"><p>public static int Between(Node&lt;int&gt; first, int x)<br>{<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; p = first;<br>&#160;&#160;&#160;&#160;while (p.GetValue() != x &amp;&amp; p.GetValue() != -x)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;int target = -p.GetValue();<br>&#160;&#160;&#160;&#160;int count = 0;<br>&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;while (p.GetValue() != target)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count++;<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return count;<br>}</p></div></div><div class="col"><p>הלולאה הראשונה עוצרת ב-x או ב-⁦-x⁩.</p><p><span class="ic">⁦target&#160;=&#160;-p.GetValue()⁩</span>: הנגדי של מה שנמצא.</p><p>ב. O(n): הלולאה השנייה ממשיכה מאיפה שהראשונה עצרה.</p></div></div>
+</section>
+<section id="s033">
+<p class="eyebrow">דף העבודה · שאלה 6 · רמה ב'</p>
+<h2>שאלה 6 – מצאו את הבאג</h2>
+<div class="cols"><div class="colnar"><div class="code sm tiny"><p>public static int CountEqualPairs(Node&lt;int&gt; first)<br>{<br>&#160;&#160;&#160;&#160;int count = 0;<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; p = first;<br>&#160;&#160;&#160;&#160;while (p != null)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Node&lt;int&gt; q = p;<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;while (q != null)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (p.GetValue() == q.GetValue())<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count++;<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;q = q.GetNext();<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return count;<br>}</p></div></div><div class="col"><p>אמורה להחזיר את מספר הזוגות עם אותו ערך.</p><div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">⁦3⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦5⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦3⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦3⁩</p></div><p class="arr">→</p><p class="nul">null</p></div><p>א. מה מוחזר, ומה צריך?</p><p>ב. יש שרשרת לא ריקה שעבורה זה נכון?</p><p>ג. תקנו. ד. סיבוכיות?</p></div></div>
+</section>
+<section id="s034" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 6</p>
+<h2>כל חוליה נספרה עם עצמה</h2>
+<p>א. מוחזר <b>7</b>, צריך <b>3</b> (ראשונה עם שלישית, ראשונה עם רביעית, שלישית עם רביעית). ⁦3 + 4 = 7⁩.</p><p>ב. לא: התוצאה תמיד גדולה ב-n מהנכונה.</p><p>ג. הלולאה הפנימית מתחילה אחרי <span class="ic">⁦p⁩</span>:</p><div class="code sm"><p>Node&lt;int&gt; q = p.GetNext();</p></div><p>ד. O(n²): ⁦n(n−1)/2⁩ השוואות.</p>
+</section>
+<section id="s035">
+<p class="eyebrow">דף העבודה · שאלה 7 · רמה ג'</p>
+<h2>שאלה 7 – א, ב</h2>
+<p><span class="ic">⁦pat⁩</span> אינה ריקה. אין מערך, ואין לשנות את השרשראות.</p><p><b>א.</b> <span class="ic">⁦bool&#160;StartsWith(Node&lt;int&gt;&#160;p,&#160;Node&lt;int&gt;&#160;pat)⁩</span>: האם השרשרת מ-<span class="ic">⁦p⁩</span> מתחילה בכל הערכים של <span class="ic">⁦pat⁩</span>.</p><p><b>ב.</b> <span class="ic">⁦int&#160;CountMatches(Node&lt;int&gt;&#160;first,&#160;Node&lt;int&gt;&#160;pat)⁩</span>: מכמה חוליות מתחילה הופעה של <span class="ic">⁦pat⁩</span> (חופפות מותר). חובה להשתמש בא'.</p><div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">⁦1⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦2⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦1⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦2⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦1⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦3⁩</p></div><p class="arr">→</p><p class="nul">null</p></div><div class="chain"><p class="hv">pat</p><p class="arr">→</p><div class="ncol"><p class="node">⁦1⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦2⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦1⁩</p></div><p class="arr">→</p><p class="nul">null</p></div><p>מוחזר 2.</p>
+</section>
+<section id="s036" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 7</p>
+<h2>א. StartsWith</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>public static bool StartsWith(Node&lt;int&gt; p, Node&lt;int&gt; pat)<br>{<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; q = pat;<br>&#160;&#160;&#160;&#160;while (p != null &amp;&amp; q != null)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (p.GetValue() != q.GetValue())<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return false;<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;q = q.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return q == null;<br>}</p></div></div><div class="col"><p>כמו <span class="ic">⁦Equal⁩</span> משיעור 9, אבל אחרי הלולאה מספיק ש-<span class="ic">⁦pat⁩</span> נגמרה: <span class="ic">⁦q&#160;==&#160;null⁩</span>.</p><p>אם <span class="ic">⁦p⁩</span> נגמר קודם – השרשרת קצרה מדי, <span class="ic">⁦false⁩</span>.</p></div></div>
+<aside>מחוון 7 נק': שני מצביעים ותנאי עצירה 2, false בערך שונה 2, בדיקת q == null כולל שרשרת קצרה 3.</aside>
+</section>
+<section id="s037" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 7</p>
+<h2>ב. CountMatches</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>public static int CountMatches(Node&lt;int&gt; first, Node&lt;int&gt; pat)<br>{<br>&#160;&#160;&#160;&#160;int count = 0;<br>&#160;&#160;&#160;&#160;Node&lt;int&gt; p = first;<br>&#160;&#160;&#160;&#160;while (p != null)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (StartsWith(p, pat))<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count++;<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;p = p.GetNext();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return count;<br>}</p></div></div><div class="col"><p>הלולאה החיצונית עוברת על כל נקודת התחלה.</p><p>לסעיף א' מעבירים את <span class="ic">⁦p⁩</span>, לא את <span class="ic">⁦first⁩</span>.</p></div></div>
+<aside>מחוון 8 נק': מעבר על כל החוליות 3, קריאה ל-StartsWith עם p 3, מונה והחזרה 2. בלי סעיף א' – עד 4.</aside>
+</section>
+<section id="s038">
+<p class="eyebrow">דף העבודה · שאלה 7 · רמה ג'</p>
+<h2>שאלה 7 – ג, ד, ה</h2>
+<p><b>ג.</b> סיבוכיות של כל פעולה, עם n (אורך <span class="ic">⁦first⁩</span>) ו-m (אורך <span class="ic">⁦pat⁩</span>).</p><p><b>ד.</b> <span class="ic">⁦first⁩</span> עם 6 חוליות ו-<span class="ic">⁦pat⁩</span> עם 3: מה הערך הגבוה ביותר ש-<span class="ic">⁦CountMatches⁩</span> מחזירה? הציגו.</p><p><b>ה.</b> <span class="ic">⁦first⁩</span> עם 6 ו-<span class="ic">⁦pat⁩</span> עם 3: כל ערך של <span class="ic">⁦pat⁩</span> מופיע ב-<span class="ic">⁦first⁩</span>, אבל מוחזר 0.</p>
+</section>
+<section id="s039" class="ans">
+<p class="eyebrow">תשובה · דף העבודה · שאלה 7</p>
+<h2>ג, ד, ה</h2>
+<p>ג. <span class="ic">⁦StartsWith⁩</span>: O(m). <span class="ic">⁦CountMatches⁩</span>: n קריאות, כל אחת O(m), כלומר O(n·m).</p><p>ד. <b>4</b> – הופעה יכולה להתחיל רק בחוליות 1 עד 4:</p><div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">⁦7⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦7⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦7⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦7⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦7⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦7⁩</p></div><p class="arr">→</p><p class="nul">null</p></div><div class="chain"><p class="hv">pat</p><p class="arr">→</p><div class="ncol"><p class="node">⁦7⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦7⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦7⁩</p></div><p class="arr">→</p><p class="nul">null</p></div><p>ה. למשל:</p><div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">⁦1⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦2⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦3⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦1⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦2⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦3⁩</p></div><p class="arr">→</p><p class="nul">null</p></div><div class="chain"><p class="hv">pat</p><p class="arr">→</p><div class="ncol"><p class="node">⁦3⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦2⁩</p></div><p class="arr">→</p><div class="ncol"><p class="node">⁦1⁩</p></div><p class="arr">→</p><p class="nul">null</p></div>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

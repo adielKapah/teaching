@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שרשרת מקוצרת, שיעור 4 – מצגת</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #14213D; }
+section { padding: 128px 128px 160px; direction: rtl; text-align: right; background: #FBFBF8; color: #14213D; counter-increment: page; display: flex; flex-direction: column; gap: 36px; }
+section::after { content: counter(page); position: absolute; bottom: 64px; left: 128px; width: 120px; font-size: 24px; color: #6B7488; direction: ltr; text-align: left; }
+h1 { font-family: 'Rubik', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.1; }
+h2 { font-family: 'Rubik', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.15; color: #14213D; }
+h3 { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.45; color: #3D4760; }
+li { font-size: 32px; line-height: 1.45; color: #3D4760; }
+.eyebrow { font-size: 28px; font-weight: 700; color: #B86E0B; letter-spacing: 1px; }
+.lead { font-size: 44px; line-height: 1.35; color: #14213D; }
+
+/* dark opener */
+.dark { background: #14213D; color: #FBFBF8; justify-content: center; }
+.dark h1, .dark h2 { color: #FBFBF8; }
+.dark p { color: #C9D3E6; }
+.dark .eyebrow { color: #F2A541; }
+.dark .lead { color: #FBFBF8; }
+.dark::after { color: #8D9AB5; }
+.goal { font-size: 28px; color: #C9D3E6; border-top: 2px solid #3A4A6B; padding-top: 24px; }
+
+/* accent exit ticket */
+.accent { background: #F2A541; color: #14213D; }
+.accent h2 { color: #14213D; }
+.accent p { color: #14213D; }
+.accent .eyebrow { color: #14213D; }
+.accent::after { color: #14213D; }
+
+/* code */
+.code { direction: ltr; text-align: left; background: #1E2A44; border-radius: 16px; padding: 28px 40px; display: flex; flex-direction: column; }
+.code p { font-family: 'Roboto Mono', 'Courier New', monospace; font-size: 26px; line-height: 1.5; color: #E8EDF5; direction: ltr; text-align: left; white-space: nowrap; }
+.code .ln { color: #7C8BA6; }
+.code .cm { color: #F2A541; }
+.code-sm p { font-size: 24px; }
+
+/* layout */
+.row { display: flex; flex-direction: row; gap: 56px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.col-code { flex: 1.6; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.card { background: #EEF1F6; border-radius: 16px; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+.card h3 { color: #14213D; }
+.card p { font-size: 30px; }
+.warn { background: #FCEBD3; }
+.ok { background: #DDEFE9; }
+
+/* cells diagram */
+.cells { direction: ltr; display: flex; flex-direction: row; gap: 12px; }
+.cell { width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cell .box { width: 150px; height: 110px; border: 4px solid #14213D; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; box-sizing: border-box; }
+.cell .box p { font-family: 'Roboto Mono', 'Courier New', monospace; font-size: 40px; color: #14213D; font-weight: 700; }
+.cell .idx { font-family: 'Roboto Mono', 'Courier New', monospace; font-size: 28px; color: #B86E0B; }
+.cell.hl .box { background: #F2A541; }
+
+/* answer reveal */
+.answer { background: #14213D; color: #FBFBF8; border-radius: 16px; padding: 24px 36px; font-size: 36px; font-weight: 700; }
+.accent .answer { background: #14213D; color: #FBFBF8; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.35s ease; }
+
+/* table */
+.tbl { font-size: 30px; color: #14213D; width: 100%; }
+.tbl-ltr { direction: ltr; }
+
+/* map */
+.lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+.lesson { display: flex; flex-direction: row; gap: 24px; align-items: center; border-bottom: 2px solid #D9DEE8; padding-bottom: 14px; }
+.lesson .num { font-family: 'Rubik', Arial, sans-serif; font-size: 44px; font-weight: 800; color: #B86E0B; width: 56px; }
+.lesson p { font-size: 30px; color: #14213D; }
+.out { direction: ltr; text-align: left; font-family: 'Roboto Mono', 'Courier New', monospace; }
+
+/* lesson 2 deck: layout that does not depend on direction */
+section { direction: ltr; }
+.row { flex-direction: row-reverse; }
+.trio { display: flex; flex-direction: row-reverse; gap: 32px; }
+.trio .card { flex: 1; }
+.cell { width: 200px; }
+.cell .box { width: 200px; }
+.cell .name { font-family: 'Roboto Mono', 'Courier New', monospace; font-size: 30px; color: #14213D; }
+.cells { justify-content: center; }
+.answer { text-align: right; }
+.answer.out { text-align: left; }
+.tbl th, .tbl td { text-align: left; vertical-align: middle; }
+.tbl td { font-family: 'Roboto Mono', 'Courier New', monospace; font-size: 32px; background: #FFFFFF; }
+.tbl th { background: #14213D; color: #FBFBF8; font-size: 32px; }
+.tbl .he { font-family: 'Heebo', Arial, sans-serif; text-align: right; font-size: 36px; }
+
+/* lesson 3 deck */
+.side { text-align: right; color: #14213D; }
+.cap { text-align: right; font-size: 32px; color: #14213D; }
+.tbl b { color: #B86E0B; }
+
+/* linked list decks */
+.ic { font-family: 'Roboto Mono', 'Courier New', monospace; font-size: 0.88em; }
+.chain { direction: ltr; display: flex; flex-direction: row; gap: 14px; align-items: flex-start; justify-content: center; }
+.ncol { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.node { font-family: 'Roboto Mono', 'Courier New', monospace; font-size: 36px; font-weight: 700; line-height: 1.3; color: #14213D; background: #FFFFFF; border: 4px solid #14213D; border-radius: 10px; padding: 10px 24px; white-space: nowrap; }
+.node.hl { background: #F2A541; }
+.accent .node { background: #FBFBF8; }
+.arr, .hv, .nul { font-family: 'Roboto Mono', 'Courier New', monospace; font-size: 36px; line-height: 1.3; padding: 14px 0; color: #14213D; }
+.hv { font-weight: 700; }
+.nul { color: #6B7488; }
+.lab { font-family: 'Roboto Mono', 'Courier New', monospace; font-size: 26px; font-weight: 700; color: #B86E0B; }
+.accent .nul { color: #14213D; }
+p, h1, h2, h3 { text-align: right; }
+.chain p { text-align: center; }
+.code p, .tbl td p { text-align: left; }
+.tbl th.he, .tbl td.he { text-align: right; font-family: 'Heebo', Arial, sans-serif; font-size: 32px; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/short-chain/index.html">שרשרת מקוצרת</a></nav>
+<h1>שרשרת מקוצרת, שיעור 4 – מצגת</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="open" class="dark">
+<p class="eyebrow">⁧שרשרת חוליות · שיעור 4 מתוך 4⁩</p>
+<h1>⁧שאלת בגרות מלאה⁩</h1>
+<p class="lead">⁧"מכל חוליה", מעקב רקורסיה, ונימוק סיבוכיות.⁩</p>
+<p class="goal">⁧בסוף השיעור: פותרים שאלה של 25 נקודות, סעיף אחרי סעיף.⁩</p>
+<aside>המצגת קצרה בכוונה. רוב השיעור הוא קוד חי ב-Visual Studio.</aside>
+</section>
+<section id="problem">
+<p class="eyebrow">⁧שיעור 4 · חימום⁩</p>
+<h2>⁧מה הרצף הארוך ביותר?⁩</h2>
+<div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">2</p></div><p class="arr">→</p><div class="ncol"><p class="node">2</p></div><p class="arr">→</p><div class="ncol"><p class="node hl">4</p></div><p class="arr">→</p><div class="ncol"><p class="node hl">4</p></div><p class="arr">→</p><div class="ncol"><p class="node hl">4</p></div><p class="arr">→</p><div class="ncol"><p class="node">7</p></div><p class="arr">→</p><p class="nul">null</p></div><div class="trio"><div class="card "><h3>⁧ביד⁩</h3><p>⁧רואים מיד: שלוש חוליות עם 4.⁩</p></div><div class="card "><h3>⁧בקוד⁩</h3><p>⁧צריך לבדוק מכל חוליה כמה זהות מתחילות בה.⁩</p></div><div class="card "><h3>⁧בבגרות⁩</h3><p>⁧סעיף א' בודק מחוליה אחת. סעיף ב' עובר על כולן.⁩</p></div></div>
+<aside>לשאול: אם אני עומד על ה-4 השנייה, כמה זהות מתחילות ממנה? התשובה 2, ולא 3. הפעולה רואה רק את מה שמהחוליה והלאה.</aside>
+</section>
+<section id="every">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 2⁩</p>
+<h2>⁧כל חוליה היא התחלה של שרשרת⁩</h2>
+<div class="row"><div class="col "><div class="code code-sm">
+<p><span class="ln">1&#160;</span> int max = 0;</p>
+<p><span class="ln">2&#160;</span> Node&lt;int&gt; p = first;</p>
+<p><span class="ln">3&#160;</span> while (p != null)</p>
+<p><span class="ln">4&#160;</span> {</p>
+<p><span class="ln">5&#160;</span> &#160;&#160;&#160;&#160;int r = <span class="cm">Run(p)</span>;</p>
+<p><span class="ln">6&#160;</span> &#160;&#160;&#160;&#160;if (r &gt; max)</p>
+<p><span class="ln">7&#160;</span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;max = r;</p>
+<p><span class="ln">8&#160;</span> &#160;&#160;&#160;&#160;p = p.GetNext();</p>
+<p><span class="ln">9&#160;</span> }</p>
+<p><span class="ln">10</span> return max;</p>
+</div></div><div class="col "><div class="chain"><p class="hv">first</p><p class="arr">→</p><div class="ncol"><p class="node">2</p></div><p class="arr">→</p><div class="ncol"><p class="node">2</p></div><p class="arr">→</p><div class="ncol"><p class="node">4</p></div><p class="arr">→</p><div class="ncol"><p class="node">4</p></div><p class="arr">→</p><div class="ncol"><p class="node">4</p></div><p class="arr">→</p><div class="ncol"><p class="node">7</p></div><p class="arr">→</p><p class="nul">null</p></div><table class="tbl">
+<tr><th style="width:28%">node</th><th style="width:12%">1</th><th style="width:12%">2</th><th style="width:12%">3</th><th style="width:12%">4</th><th style="width:12%">5</th><th>6</th></tr>
+<tr><td>Run(p)</td><td>2</td><td>1</td><td><b>3</b></td><td>2</td><td>1</td><td>1</td></tr>
+<tr><td>max</td><td>2</td><td>2</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+</table></div></div><p class="cap">⁧n קריאות, ובכל אחת עד n סיבובים: O(n²).⁩</p>
+<aside>המקרה הגרוע הוא כשכל הערכים שווים. אז הקריאה הראשונה עוברת על n חוליות, השנייה על n-1, וכן הלאה.</aside>
+</section>
+<section id="trap">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 3⁩</p>
+<h2>⁧סדר הבדיקות בתנאי⁩</h2>
+<div class="row"><div class="col "><h3 class="side">⁧נכון⁩</h3><div class="code">
+<p><span class="ln">1&#160;</span> while (<span class="cm">p != null</span> &amp;&amp;</p>
+<p><span class="ln">2&#160;</span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;p.GetValue() == x)</p>
+</div></div><div class="col "><h3 class="side">⁧הבאג⁩</h3><div class="code">
+<p><span class="ln">1&#160;</span> while (p.GetValue() == x &amp;&amp;</p>
+<p><span class="ln">2&#160;</span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="cm">p != null</span>)</p>
+</div></div></div><p class="cap">⁧מה קורה בכל שרשרת?⁩</p><div class="fragment"><table class="tbl">
+<tr><th style="width:26%">chain</th><th style="width:26%">null first</th><th>null last</th></tr>
+<tr><td>4,4,2</td><td>2</td><td>2</td></tr>
+<tr><td>4,4</td><td>2</td><td><b>NullReferenceException</b></td></tr>
+</table></div>
+<aside>הבדיקה הולכת משמאל לימין. אם התנאי הראשון שקרי, השני לא נבדק. כשהרצף נגמר לפני סוף השרשרת, הבאג לא מתגלה.</aside>
+</section>
+<section id="rec">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 5⁩</p>
+<h2>⁧מעקב: <span class="ic">⁦Secret⁩</span> שקוראת ל-<span class="ic">⁦Run⁩</span>⁩</h2>
+<div class="row"><div class="col "><div class="code code-sm">
+<p><span class="ln">1&#160;</span> if (p == null)</p>
+<p><span class="ln">2&#160;</span> &#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">3&#160;</span> if (p.GetValue() == <span class="cm">Run(p)</span>)</p>
+<p><span class="ln">4&#160;</span> &#160;&#160;&#160;&#160;return <span class="cm">1 +</span> Secret(p.GetNext());</p>
+<p><span class="ln">5&#160;</span> return Secret(p.GetNext());</p>
+</div></div><div class="col "><table class="tbl">
+<tr><th style="width:20%">p</th><th style="width:26%">Run(p)</th><th style="width:26%">equal?</th><th>returns</th></tr>
+<tr><td>3</td><td>3</td><td>yes</td><td><b>2</b></td></tr>
+<tr><td>3</td><td>2</td><td>no</td><td>1</td></tr>
+<tr><td>3</td><td>1</td><td>no</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>yes</td><td>1</td></tr>
+<tr><td>2</td><td>1</td><td>no</td><td>0</td></tr>
+<tr><td>null</td><td></td><td></td><td>0</td></tr>
+</table></div></div><p class="cap">⁧ממלאים את העמודות הראשונות כלפי מטה, ואת הערך המוחזר מלמטה למעלה.⁩</p>
+<aside>השרשרת היא 3,3,3,1,2. הסיבוכיות היא O(n²): יש n קריאות ל-Secret, ובכל אחת קריאה ל-Run שסיבוכיותה O(n).</aside>
+</section>
+<section id="summary">
+<p class="eyebrow">⁧שיעור 4 · נשאר על הלוח בזמן התרגול⁩</p>
+<h2>⁧נימוק סיבוכיות בארבעה חלקים⁩</h2>
+<table class="tbl">
+<tr><th class="he" style="width:74%">⁧דוגמה: <span class="ic">⁦LongestRun⁩</span>⁩</th><th class="he">⁧החלק⁩</th></tr>
+<tr><td class="he">⁧O(n²)⁩</td><td class="he">⁧1. התשובה⁩</td></tr>
+<tr><td class="he">⁧n הוא מספר החוליות בשרשרת⁩</td><td class="he">⁧2. מהו n⁩</td></tr>
+<tr><td class="he">⁧לכל אחת מ-n החוליות נקראת <span class="ic">⁦Run⁩</span>, שסיבוכיותה O(n)⁩</td><td class="he">⁧3. הנימוק⁩</td></tr>
+<tr><td class="he">⁧n כפול O(n) הם O(n²)⁩</td><td class="he">⁧4. הסיכום⁩</td></tr>
+</table><div class="trio"><div class="card "><h3>⁧לפני שכותבים⁩</h3><p>⁧מסמנים בשאלה כל "חובה" וכל "אין".⁩</p></div><div class="card "><h3>⁧לפני שמגישים⁩</h3><p>⁧בודקים שרשרת ריקה וחוליה אחת.⁩</p></div><div class="card ok"><h3>⁧נתקעתם בסעיף א'?⁩</h3><p>⁧ממשיכים לסעיף ב' וקוראים לפעולה בכל זאת.⁩</p></div></div>
+<aside>בתדריך לבודקים הנימוק קיבל משקל גדול יותר מהתשובה. O(n) בלי נימוק היא תשובה חלקית.</aside>
+</section>
+<section id="exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 4⁩</p>
+<h2>⁧שתי שאלות, כל אחד לבד⁩</h2>
+<div class="row"><div class="col "><p class="lead">⁧1. לולאה עוברת על n חוליות, ובכל סיבוב קוראת לפעולה שסיבוכיותה O(n). מהי הסיבוכיות?⁩</p><p class="answer fragment">⁧O(n²), כי כופלים⁩</p></div><div class="col "><p class="lead">⁧2. מה לא בסדר בתנאי הזה?⁩</p><div class="code">
+<p><span class="ln">1&#160;</span> while (p.GetValue() &gt; 5 &amp;&amp;</p>
+<p><span class="ln">2&#160;</span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;p != null)</p>
+</div><p class="answer fragment">⁧קודם בודקים <span class="ic">⁦p&#160;!=&#160;null⁩</span>, אחר כך את הערך⁩</p></div></div>
+<aside>מי שטעה בשאלה 1 חוזר לשקף 6. מי שטעה בשאלה 2 חוזר לשקף 4.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

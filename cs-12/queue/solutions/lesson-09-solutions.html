@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרונות – שיעור 9: סריקה לפי רמות עם תור</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/queue/index.html">תור</a></nav>
+<p class="dl">⬇ <a href="lesson-09-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="פתרונות-שיעור-9-סריקה-לפי-רמות-עם-תור">פתרונות – שיעור 9: סריקה
+לפי רמות עם תור</h1>
+<h2 id="רמה-א-הסריקה-ותבנית-מונה-הרמה">רמה א' – הסריקה ותבנית מונה
+הרמה</h2>
+<h3 id="שאלה-1-מעקב-על-levelorder">שאלה 1 – מעקב על LevelOrder</h3>
+<p>נתונה סריקה לפי רמות עם תור. מה היא מדפיסה, איך נראה התור בכל שלב, מה
+הסיבוכיות, ומה קורה על עץ ריק.</p>
+<p><strong>א.</strong> הפלט:</p>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 71%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עץ</th>
+<th>מודפס</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>t1</td>
+<td>5 9 2 4 7 6 1</td>
+</tr>
+<tr class="even">
+<td>t2</td>
+<td>3 8 5 2 1 4</td>
+</tr>
+<tr class="odd">
+<td>t3</td>
+<td>1 2 3 4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב.</strong> המעקב על t2 (ראש התור משמאל):</p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 22%" />
+<col style="width: 44%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>הצומת שהוצא</th>
+<th>מה הודפס</th>
+<th>התור אחרי ההכנסות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(לפני הלולאה)</td>
+<td>–</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>3</td>
+<td>8, 5</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>8</td>
+<td>5, 2, 1</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>5</td>
+<td>2, 1, 4</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>2</td>
+<td>1, 4</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>4</td>
+<td>ריק – הלולאה נגמרת</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ג.</strong> כל צומת נכנס לתור פעם אחת בדיוק (כשמטפלים בהורה
+שלו, או בהתחלה עבור השורש) ויוצא ממנו פעם אחת. בכל איטרציה יש עבודה של
+O(1): הוצאה, הדפסה ועד שתי הכנסות. הלולאה רצה n פעמים, ולכן הסיבוכיות
+היא O(n).</p>
+<p><strong>ד.</strong> q.Insert(null) מכניס null לתור. התור לא ריק, ולכן
+p = q.Remove() מחזירה null, ו-p.GetValue() זורקת NullReferenceException.
+התיקון: בשורה הראשונה של הפעולה מוסיפים if (t == null) return;.</p>
+<h3 id="שאלה-2-סכום-בכל-רמה">שאלה 2 – סכום בכל רמה</h3>
+<p><strong>א.</strong> הפעולה המלאה:</p>
+<pre class="csharp"><code>public static void PrintLevelSums(BinNode&lt;int&gt; t)
+{
+Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+q.Insert(t);
+int count = 1;
+while (!q.IsEmpty())
+{
+int sum = 0;
+int next = 0;
+for (int i = 0; i &lt; count; i++)
+{
+BinNode&lt;int&gt; p = q.Remove();
+sum += p.GetValue();
+if (p.HasLeft())
+{
+q.Insert(p.GetLeft());
+next++;
+}
+if (p.HasRight())
+{
+q.Insert(p.GetRight());
+next++;
+}
+}
+Console.WriteLine(sum);
+count = next;
+}
+}</code></pre>
+<p>נבדק בהרצה: t1 מדפיס 5, 11, 17, 1; t2 מדפיס 3, 13, 7; t3 מדפיס 1, 2,
+3, 4.</p>
+<p><strong>ב.</strong> ברמה 0 יש צומת אחד, השורש, וזה מה שבתור לפני
+הלולאה. אם count מתחיל ב-0, הלולאה הפנימית לא רצה, next נשאר 0, ו-0
+מודפס בלי סוף: התור לא מתרוקן, כי אף צומת לא מוצא ממנו.</p>
+<p><strong>ג.</strong> הלולאה החיצונית רצה פעם לכל רמה, אבל סך כל
+האיטרציות של הלולאה הפנימית הוא n: כל צומת מוצא פעם אחת. העבודה בכל
+איטרציה היא O(1), ולכן הסיבוכיות O(n). טעות נפוצה: "שתי לולאות מקוננות,
+לכן O(n²)". כאן לא כופלים, כי הלולאה הפנימית לא רצה n פעמים בכל
+סיבוב.</p>
+<h3 id="שאלה-3-הרמה-הרחבה-ביותר">שאלה 3 – הרמה הרחבה ביותר</h3>
+<p><strong>א.</strong></p>
+<pre class="csharp"><code>public static int WidestLevel(BinNode&lt;int&gt; t)
+{
+Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+q.Insert(t);
+int count = 1;
+int level = 0;
+int maxCount = 0;
+int maxLevel = 0;
+while (!q.IsEmpty())
+{
+if (count &gt; maxCount)
+{
+maxCount = count;
+maxLevel = level;
+}
+int next = 0;
+for (int i = 0; i &lt; count; i++)
+{
+BinNode&lt;int&gt; p = q.Remove();
+if (p.HasLeft())
+{
+q.Insert(p.GetLeft());
+next++;
+}
+if (p.HasRight())
+{
+q.Insert(p.GetRight());
+next++;
+}
+}
+count = next;
+level++;
+}
+return maxLevel;
+}</code></pre>
+<p>ההשוואה היא &gt; ולא &gt;=, ולכן בשוויון נשארת הרמה הקטנה. נבדק
+בהרצה: t1 מחזיר 2 (בה 3 צמתים), t2 מחזיר 2, t3 מחזיר 0, ועץ עם צומת אחד
+מחזיר 0.</p>
+<p><strong>ב.</strong> O(n), מאותה סיבה כמו בשאלה 2: כל צומת נכנס ויוצא
+פעם אחת, והעבודה על כל צומת היא O(1).</p>
+<h2 id="רמה-ב-באג-ערך-אחרון-בכל-רמה-ושאלות-הפוכות">רמה ב' – באג, ערך
+אחרון בכל רמה ושאלות הפוכות</h2>
+<h3 id="שאלה-4-מצאו-את-הבאג">שאלה 4 – מצאו את הבאג</h3>
+<p>הסריקה מכניסה לתור את שני הבנים בלי לבדוק שהם קיימים.</p>
+<p><strong>א.</strong> מודפס 5 9 2 4 7, ואז התוכנית קורסת בשורה
+Console.Write(p.GetValue() + " "). כש-2 יצא מהתור הוכנס null במקום הבן
+השמאלי שלו, שלא קיים. אחרי ש-7 מודפס, ה-null הזה מגיע לראש התור, p מקבל
+null, והקריאה p.GetValue() זורקת NullReferenceException.</p>
+<p><strong>ב.</strong> תיקון (1): בודקים לפני ההכנסה.</p>
+<pre class="csharp"><code>if (p.HasLeft())
+q.Insert(p.GetLeft());
+if (p.HasRight())
+q.Insert(p.GetRight());</code></pre>
+<p>תיקון (2): מכניסים גם null, ומדלגים עליו כשהוא יוצא.</p>
+<pre class="csharp"><code>BinNode&lt;int&gt; p = q.Remove();
+if (p != null)
+{
+Console.Write(p.GetValue() + &quot; &quot;);
+q.Insert(p.GetLeft());
+q.Insert(p.GetRight());
+}</code></pre>
+<p><strong>ג.</strong> על t1 הלולאה רצה 15 פעמים (נבדק בהרצה): 7 פעמים
+על צמתים ו-8 פעמים על null. בעץ עם n צמתים יש n+1 הפניות null, ולכן
+הלולאה רצה 2n+1 פעמים. זה בדיוק מספר הקריאות בסריקה התחילית (שיעור 3):
+גם שם יש קריאה לכל צומת וקריאה לכל null. הסיבוכיות עדיין O(n).</p>
+<h3 id="שאלה-5-הערך-האחרון-בכל-רמה">שאלה 5 – הערך האחרון בכל רמה</h3>
+<p><strong>א.</strong> מדפיסים רק את הצומת שמוצא בסיבוב האחרון של הלולאה
+הפנימית, כלומר כש-i == count - 1.</p>
+<pre class="csharp"><code>public static void LastInLevel(BinNode&lt;int&gt; t)
+{
+Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+q.Insert(t);
+int count = 1;
+while (!q.IsEmpty())
+{
+int next = 0;
+for (int i = 0; i &lt; count; i++)
+{
+BinNode&lt;int&gt; p = q.Remove();
+if (i == count - 1)
+Console.Write(p.GetValue() + &quot; &quot;);
+if (p.HasLeft())
+{
+q.Insert(p.GetLeft());
+next++;
+}
+if (p.HasRight())
+{
+q.Insert(p.GetRight());
+next++;
+}
+}
+count = next;
+}
+Console.WriteLine();
+}</code></pre>
+<p>נבדק בהרצה: t1 מדפיס 5 2 6 1, t2 מדפיס 3 5 4, t3 מדפיס 1 2 3 4. שימו
+לב ל-1 ב-t1: הוא הצומת היחיד ברמה 3, ולכן הוא גם האחרון בה, אף שהוא
+בתת-העץ השמאלי.</p>
+<p><strong>ב.</strong> O(n): כל צומת נכנס ויוצא מהתור פעם אחת, והעבודה
+על כל צומת היא O(1).</p>
+<h3 id="שאלה-6-שאלות-הפוכות">שאלה 6 – שאלות הפוכות</h3>
+<p>שלושת העצים מצוירים למטה, מימין לשמאל: א, ב, ג.</p>
+<p><img src="media/image1.png" style="width:6in;height:1.51196in"
+alt="עצים לשאלה 6" /></p>
+<p><strong>א.</strong> השורש 1, בניו 2 (שמאל) ו-3 (ימין), ול-2 שני בנים:
+4 משמאל ו-5 מימין. לפי רמות: 1 2 3 4 5. תחילית: 1 2 4 5 3.</p>
+<p><strong>ב.</strong> השורש 1 עם בן שמאלי 2 ובן ימני 3, ול-3 בן אחד: 4.
+לפי רמות: 1 2 3 4. תחילית: 1 2 3 4. הסיבה: 2 הוא עלה, ולכן התחילית
+ממשיכה מ-2 ישר ל-3, בדיוק כמו בסריקה לפי רמות.</p>
+<p><strong>ג.</strong> הסריקה לפי רמות מתחילה בשורש, ולכן השורש 6.
+בתוכית, מה שמשמאל ל-6 הוא תת-העץ השמאלי (1, 2), ומה שמימינו הוא תת-העץ
+הימני (9, 5). ברמה 1 מופיעים 2 ו-9, ולכן 2 הוא שורש תת-העץ השמאלי ו-9
+שורש תת-העץ הימני. בתוכית של תת-העץ השמאלי 1 בא לפני 2, ולכן 1 הוא בן
+שמאלי של 2. בתוכית של תת-העץ הימני 5 בא אחרי 9, ולכן 5 הוא בן ימני של 9.
+בכל שלב הייתה רק אפשרות אחת, ולכן העץ יחיד (בהנחה שהערכים שונים זה
+מזה).</p>
+<p>נבדק בהרצה: כל עץ שנבנה מדפיס את שתי הסריקות שנדרשו.</p>
+<h2 id="רמה-ג-בנוסח-בגרות">רמה ג' – בנוסח בגרות</h2>
+<h3 id="שאלה-7-עץ-עולה">שאלה 7 – עץ עולה</h3>
+<p>עץ עולה: סכום כל רמה גדול מסכום הרמה שמעליה. העצים מצוירים למטה,
+מימין לשמאל: סעיף א, סעיף ד.1 (שורש 6), סעיף ד.2 (סכום 9 ברמה 1).</p>
+<p><img src="media/image2.png" style="width:6in;height:1.21073in"
+alt="עצים לשאלה 7" /></p>
+<p><strong>א.</strong> (4 נק') סכומי הרמות של t2 הם 3, 13, 7. הסכום ברמה
+2 (7) קטן מהסכום ברמה 1 (13), ולכן t2 אינו עץ עולה. עץ עולה בגובה 2:
+השורש 1, ברמה 1 הערכים 2 ו-3, ברמה 2 הערכים 4, 5 (בנים של 2) ו-6 (בן
+שמאלי של 3). הסכומים: 1, 5, 15. יש עצים נוספים שמתאימים.</p>
+<p><strong>ב.</strong> (10 נק') סריקה לפי רמות עם מונה רמה (שאלה 2),
+ובסוף כל רמה משווים לסכום הקודם. השורש נספר קודם לפני הלולאה, וכך כל
+סיבוב בלולאה משווה רמה לרמה שמעליה.</p>
+<pre class="csharp"><code>public static bool IsIncreasing(BinNode&lt;int&gt; t)
+{
+Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+q.Insert(t);
+int count = 1;
+int prevSum = 0;
+bool first = true;
+while (!q.IsEmpty())
+{
+int sum = 0;
+int next = 0;
+for (int i = 0; i &lt; count; i++)
+{
+BinNode&lt;int&gt; p = q.Remove();
+sum += p.GetValue();
+if (p.HasLeft())
+{
+q.Insert(p.GetLeft());
+next++;
+}
+if (p.HasRight())
+{
+q.Insert(p.GetRight());
+next++;
+}
+}
+if (!first &amp;&amp; sum &lt;= prevSum)
+return false;
+first = false;
+prevSum = sum;
+count = next;
+}
+return true;
+}</code></pre>
+<p>כל הערכים חיוביים, ולכן אפשר גם בלי הדגל first: מאתחלים prevSum = 0,
+וסכום השורש תמיד גדול מ-0. נבדק בהרצה: t1 ו-t2 מחזירים false, t3, העץ
+מסעיף א ועץ עם צומת אחד מחזירים true.</p>
+<p>מחוון לסעיף ב:</p>
+<table>
+<colgroup>
+<col style="width: 86%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>נק'</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>חתימה, יצירת תור של BinNode&lt;int&gt; והכנסת השורש</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>הפרדה בין רמות (מונה רמה או שיטה נכונה אחרת)</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>הכנסת בנים שקיימים בלבד, וסכום הרמה</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>השוואה לרמה הקודמת (גם בשוויון מחזירים false)</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>החזרת true רק בסוף, ועץ עם צומת אחד</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>פתרון רקורסיבי נכון (סכום ברמה k משיעור 7, והשוואה לכל k) מקבל עד 6
+נק', כי השאלה דרשה תור.</p>
+<p><strong>ג.</strong> (4 נק') O(n). כל צומת נכנס לתור ויוצא ממנו פעם
+אחת, והעבודה עליו (חיבור, שתי בדיקות ועד שתי הכנסות) היא O(1). ההשוואה
+בסוף כל רמה היא O(1), ויש לכל היותר n רמות. הסך הכולל הוא O(n). מי שכתב
+פעולת עזר שסופרת את התור בכל רמה מקבל O(n²) במקרה הגרוע, וזה נכון לקוד
+שלו אם הנימוק מתאים.</p>
+<p><strong>ד.</strong> (7 נק')</p>
+<ol type="1">
+<li><p>(3 נק') הערך הגדול ביותר בשורש הוא 6. עץ מתאים: השורש 6, ברמה 1
+הערכים 2 ו-5, ברמה 2 הערכים 3 (בן ימני של 2), 4 ו-1 (בנים של 5).
+הסכומים: 6, 7, 8.</p></li>
+<li><p>(4 נק') הסכום הגדול ביותר ברמה 1 הוא 9. עץ מתאים: השורש 1, ברמה 1
+הערכים 3 ו-6, ברמה 2 הערכים 2 (בן ימני של 3), 5 ו-4 (בנים של 6).
+הסכומים: 1, 9, 11. למה אי אפשר יותר: עץ עם 6 צמתים צריך לפחות 3 רמות, כי
+ברמות 0 ו-1 יש לכל היותר 3 צמתים. סכום כל הערכים הוא 21. אם השורש r
+וסכום רמה 1 הוא s, אז סכום שאר העץ הוא 21 − r − s, והוא לפחות סכום רמה
+2, שגדול מ-s. מכאן 21 − r − s &gt; s, כלומר 2s &lt; 21 − r ≤ 20, ולכן s
+≤ 9.</p></li>
+</ol>
+<p>נבדק בהרצה על כל 132 צורות העצים עם 6 צמתים וכל סידורי הערכים: השורש
+הגדול ביותר הוא 6, והסכום הגדול ביותר ברמה 1 הוא 9.</p>
+
+</main></body></html>

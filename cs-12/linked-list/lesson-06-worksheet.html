@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – שיעור 6: מחיקת חוליה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/linked-list/index.html">שרשרת חוליות</a></nav>
+<p class="dl">⬇ <a href="lesson-06-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-שיעור-6-מחיקת-חוליה">דף עבודה – שיעור 6: מחיקת
+חוליה</h1>
+<h2 id="רמה-א-מחיקה-בסיסית">רמה א' – מחיקה בסיסית</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>בשאלה זו נתונה השרשרת first → 6 → 2 → 8 → 2 → 5 → null, ו-p =
+first.GetNext(), כלומר p מצביע על ה-2 הראשונה. כל סעיף מתחיל מהמצב
+הזה.</p>
+<p>לכל קטע: ציירו את המצב אחרי הקוד, כתבו מה ידפיס
+Console.WriteLine(first), וכתבו איזו חוליה יצאה מהשרשרת.</p>
+<p>א. p.SetNext(p.GetNext().GetNext());</p>
+<p>ב. first.SetNext(p.GetNext());</p>
+<p>ג. first = first.GetNext();</p>
+<p>ד. p.GetNext().SetNext(null);</p>
+<p>ה.</p>
+<pre class="csharp"><code>Node&lt;int&gt; q = p.GetNext();
+p.SetNext(q.GetNext());
+q.SetNext(null);</code></pre>
+<p>בסעיף ה, מה ידפיס גם Console.WriteLine(q)?</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>כתבו פעולה Node&lt;int&gt; RemoveLast(Node&lt;int&gt; first) שמוחקת
+את החוליה האחרונה בשרשרת ומחזירה את ראש השרשרת. אם השרשרת ריקה או שיש בה
+חוליה אחת, הפעולה מחזירה null.</p>
+<table>
+<colgroup>
+<col style="width: 57%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>first → 4 → 7 → 2 → null</td>
+<td>4,7,</td>
+</tr>
+<tr class="even">
+<td>first → 4 → null</td>
+<td>שרשרת ריקה</td>
+</tr>
+</tbody>
+</table>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. על איזו חוליה צריכה הלולאה לעצור? איזה תנאי עוצר עליה?</p>
+<p>ג. מהי סיבוכיות זמן הריצה של הפעולה? נמקו.</p>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>כתבו פעולה void RemoveAfter(Node&lt;int&gt; first, int v) שמוחקת את
+החוליה שנמצאת מיד אחרי המופע <strong>הראשון</strong> של v. אם v לא
+מופיע, או שהוא בחוליה האחרונה, השרשרת לא משתנה.</p>
+<table>
+<colgroup>
+<col style="width: 43%" />
+<col style="width: 8%" />
+<col style="width: 47%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>השרשרת</th>
+<th>v</th>
+<th>השרשרת אחרי הזימון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>first → 4 → 7 → 2 → 9 → null</td>
+<td>7</td>
+<td>4,7,9,</td>
+</tr>
+<tr class="even">
+<td>first → 4 → 7 → 2 → 9 → null</td>
+<td>4</td>
+<td>4,2,9,</td>
+</tr>
+<tr class="odd">
+<td>first → 4 → 7 → 2 → 9 → null</td>
+<td>9</td>
+<td>4,7,2,9, (9 היא האחרונה)</td>
+</tr>
+<tr class="even">
+<td>first → 4 → 7 → 2 → 9 → null</td>
+<td>5</td>
+<td>4,7,2,9, (5 לא מופיע)</td>
+</tr>
+</tbody>
+</table>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. למה הפעולה יכולה להיות void, אף שהיא מוחקת חוליה?</p>
+<p>ג. מהי סיבוכיות זמן הריצה של הפעולה? נמקו.</p>
+<h2 id="רמה-ב-מחיקה-בתנאים">רמה ב' – מחיקה בתנאים</h2>
+<h3 id="שאלה-4">שאלה 4</h3>
+<p>כתבו פעולה Node&lt;int&gt; RemoveAt(Node&lt;int&gt; first, int k)
+שמוחקת את החוליה שבמקום ה-k בשרשרת (החוליה הראשונה במקום 1) ומחזירה את
+ראש השרשרת. אם יש בשרשרת פחות מ-k חוליות, השרשרת לא משתנה. הניחו ש-k
+גדול מ-0.</p>
+<p>עבור first → 4 → 7 → 2 → 9 → null:</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 86%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>k</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>7,2,9,</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>4,7,9,</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>4,7,2,</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>4,7,2,9, (אין חוליה חמישית)</td>
+</tr>
+</tbody>
+</table>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. מהי סיבוכיות זמן הריצה של הפעולה, כתלות ב-n (אורך השרשרת) וב-k?
+נמקו.</p>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p>נתונה המחלקה Student עם הפעולות GetName() ו-GetGrade(), ו-ToString()
+שמחזירה שם(ציון).</p>
+<p>א. כתבו פעולה Node&lt;Student&gt; RemoveFailing(Node&lt;Student&gt;
+first) שמוחקת מהשרשרת את כל התלמידים שהציון שלהם קטן מ-55, ומחזירה את
+ראש השרשרת.</p>
+<p>לדוגמה, עבור first → Dana(40) → Avi(90) → Ron(50) → Maya(70) → null
+יודפס Avi(90),Maya(70),.</p>
+<p>ב. תלמיד כתב את אותה פעולה, אבל כ-void (בלי return), וזימן אותה
+כך:</p>
+<pre class="csharp"><code>RemoveFailing(chain);
+Console.WriteLine(chain);</code></pre>
+<p>מה יודפס עבור השרשרת מהדוגמה? הסבירו.</p>
+<p>ג. מהי סיבוכיות זמן הריצה של הפעולה? נמקו.</p>
+<h3 id="שאלה-6-מצאו-את-הבאג">שאלה 6 – מצאו את הבאג</h3>
+<p>תלמיד כתב פעולה שאמורה למחוק את כל המופעים של x:</p>
+<pre class="csharp"><code>public static Node&lt;int&gt; RemoveAllBug(Node&lt;int&gt; first, int x)
+{
+while (first != null &amp;&amp; first.GetValue() == x)
+first = first.GetNext();
+if (first == null)
+return null;
+Node&lt;int&gt; prev = first;
+while (prev.GetNext() != null)
+{
+if (prev.GetNext().GetValue() == x)
+prev.SetNext(prev.GetNext().GetNext());
+prev = prev.GetNext();
+}
+return first;
+}</code></pre>
+<p>א. עקבו אחרי RemoveAllBug(first, 3) עבור first → 5 → 3 → 3 → 1 →
+null. מה מוחזר? מה היה צריך להיות מוחזר?</p>
+<p>ב. תנו שרשרת שעליה הפעולה <strong>קורסת</strong>, והסבירו למה.</p>
+<p>ג. תקנו את הפעולה בשינוי קטן ככל האפשר.</p>
+<h2 id="רמה-ג-בנוסח-בגרות">רמה ג' – בנוסח בגרות</h2>
+<h3 id="שאלה-7">שאלה 7</h3>
+<p>בשאלה זו אין להשתמש במערך.</p>
+<p><strong>א.</strong> כתבו פעולה Node&lt;int&gt;
+RemoveN(Node&lt;int&gt; first, int x, int n) שמוחקת מהשרשרת את n המופעים
+<strong>הראשונים</strong> של x, ומחזירה את ראש השרשרת. אם יש פחות מ-n
+מופעים, הפעולה מוחקת את כולם. הניחו ש-n אינו שלילי.</p>
+<p>עבור first → 5 → 3 → 5 → 5 → 2 → 5 → null ו-x = 5:</p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 17%" />
+<col style="width: 71%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>n</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td>3,5,2,5,</td>
+<td>נמחקו ה-5 שבראש וה-5 שאחרי 3</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>3,2,5,</td>
+<td>ה-5 האחרונה נשארה</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>3,2,</td>
+<td>יש רק 4 מופעים, וכולם נמחקו</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב.</strong> כתבו פעולה Node&lt;int&gt;
+RemoveMin(Node&lt;int&gt; first, int n) שמוחקת את n המופעים הראשונים של
+הערך <strong>הקטן ביותר</strong> בשרשרת, ומחזירה את ראש השרשרת. חובה
+להשתמש בפעולה מסעיף א'. אם תשתמשו בפעולת עזר נוספת, כתבו אותה.</p>
+<p>לדוגמה, עבור first → 4 → 1 → 7 → 1 → 1 → null ו-n = 2 יודפס
+4,7,1,.</p>
+<p><strong>ג.</strong> מהי סיבוכיות זמן הריצה של כל אחת מהפעולות בסעיפים
+א' ו-ב'? נמקו.</p>
+<p><strong>ד.</strong> הציגו שרשרת עם 6 חוליות, שעבורה RemoveMin(first,
+2) תחזיר שרשרת עם 5 חוליות. אחר כך הציגו שרשרת עם 6 חוליות, שעבורה
+RemoveMin(first, 6) תחזיר שרשרת ריקה.</p>
+
+</main></body></html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עצים בינאריים, שיעור 9 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/binary-trees/index.html">עצים בינאריים</a></nav>
+<p class="dl">⬇ <a href="lesson-09-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="עצים-בינאריים-שיעור-9-הסבר">עצים בינאריים, שיעור 9 – הסבר</h1>
+<p>שם: ______________ כיתה: ________</p>
+<p>בשאלות בגרות רבות התנאי בכל צומת תלוי בתת־העץ כולו, למשל בגובה או
+בסכום של הבנים. אז פעולה רקורסיבית אחת קוראת, בכל צומת, לפעולה רקורסיבית
+אחרת.</p>
+<h2 id="עץ-מאוזן">עץ מאוזן</h2>
+<p>עץ מאוזן אם בכל צומת הגובה של שני תתי העצים שונה לכל היותר ב־1.</p>
+<pre class="csharp"><code>1 static bool IsBalanced(BinNode&lt;int&gt; t)
+2 {
+3 if (t == null)
+4 return true;
+5 int diff = Math.Abs(Height(t.GetLeft()) - Height(t.GetRight()));
+6 return diff &lt;= 1 &amp;&amp; IsBalanced(t.GetLeft()) &amp;&amp; IsBalanced(t.GetRight());
+7 }</code></pre>
+<p>שורה 5 בודקת את הצומת הנוכחי, ושורה 6 בודקת את כל השאר. t1 ו־t2
+מאוזנים, והעץ השרוך לא.</p>
+<h2 id="תנאי-על-סכומים">תנאי על סכומים</h2>
+<p>אותה תבנית, עם Sum במקום Height. כאן סופרים צמתים שסכום תת־העץ השמאלי
+שלהם גדול מסכום הימני.</p>
+<pre class="csharp"><code>1 int me = 0;
+2 if (Sum(t.GetLeft()) &gt; Sum(t.GetRight()))
+3 me = 1;
+4 return me + LeftHeavy(t.GetLeft()) + LeftHeavy(t.GetRight());</code></pre>
+<h2 id="כמה-זה-עולה">כמה זה עולה</h2>
+<p>כל צומת קורא ל־Sum על כל תת־העץ שלו, ולכן כל צומת נספר שוב בכל אחד
+מהאבות שלו. בעץ שרוך עם n צמתים יש לצומת העמוק ביותר בערך n אבות,
+והעבודה מגיעה לבערך n² חלקי 2.</p>
+<table>
+<colgroup>
+<col style="width: 49%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>צמתים בשרוך</th>
+<th>קריאות ל־Sum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10</td>
+<td>110</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>420</td>
+</tr>
+<tr class="odd">
+<td>40</td>
+<td>1640</td>
+</tr>
+</tbody>
+</table>
+<p>כשמכפילים את n, מספר הקריאות גדל בערך פי 4. זו סיבוכיות O(n²) במקרה
+הגרוע.</p>
+<h2 id="שימו-לב">שימו לב</h2>
+<ul>
+<li><p><strong>שתי רקורסיות:</strong> אחת עוברת על כל הצמתים, והשנייה
+מחשבת משהו על תת־העץ של כל אחד מהם.</p></li>
+<li><p><strong>טעות נפוצה:</strong> לבדוק רק את השורש ולשכוח לקרוא
+לפעולה על הבנים.</p></li>
+<li><p><strong>סיבוכיות:</strong> בעץ שרוך O(n²). בעץ מלא העבודה קטנה
+יותר, כי לכל צומת יש מעט אבות.</p></li>
+</ul>
+
+</main></body></html>

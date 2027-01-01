@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שיעור 11 – פתרונות: בדיקה עצמית ותרגול המשך, פרק ראשון</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/bagrut/index.html">בגרות, סימולציות ומבחנים</a></nav>
+<p class="dl">⬇ <a href="lesson-11-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="שיעור-11-פתרונות-בדיקה-עצמית-ותרגול-המשך-פרק-ראשון">שיעור 11 –
+פתרונות: בדיקה עצמית ותרגול המשך, פרק ראשון</h1>
+<p>כל הקוד נבדק בהרצה ב-C# מול מחלקות הפיקוח.</p>
+<h2 id="רמה-א-מצאו-את-הבאג">רמה א' – מצאו את הבאג</h2>
+<h3 id="שאלה-1-trim-שגויה">שאלה 1 – Trim שגויה</h3>
+<p><strong>א. מעקב.</strong> בראש הרשימה Gal (420): נמחק, total = 420,
+ועכשיו songs מצביע על Yam. Yam (300) גם ארוך מ-250, אבל שורה 4 היא if
+ולכן הוא לא נבדק שוב. הלולאה מתחילה עם p = Yam. הבא אחריו Or (180) תקין,
+p עובר ל-Or. הבא אחריו Ruach (260) נמחק, total = 680. עכשיו שורה 17
+מקדמת את p ל-null, ובבדיקת הלולאה p.GetNext() על null מפיל את התוכנית
+ב-NullReferenceException. הפעולה לא מסתיימת.</p>
+<p><strong>ב. שלושת הבאגים.</strong></p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 35%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>הבאג</th>
+<th>רשימה שמגלה אותו</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4</td>
+<td>if במקום while: רק שיר אחד נמחק מהראש</td>
+<td>שני שירים ארוכים בראש</td>
+</tr>
+<tr class="even">
+<td>4, 10</td>
+<td>אין בדיקת null – קריסה</td>
+<td>רשימה ריקה, או שיר ארוך יחיד</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>מתקדמים גם אחרי מחיקה</td>
+<td>שני שירים ארוכים ברצף באמצע (השני נשאר), או שיר ארוך בסוף
+(קריסה)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ג. התיקון.</strong> שלושה שינויים: שורה 4 הופכת ל-while עם
+בדיקת songs != null, מוסיפים יציאה אם הרשימה התרוקנה, ומכניסים את שורה
+17 ל-else.</p>
+<pre class="csharp"><code>1 public int Trim(int maxSec)
+2 {
+3 int total = 0;
+4 while (songs != null &amp;&amp; songs.GetValue().GetSec() &gt; maxSec)
+5 {
+6 total += songs.GetValue().GetSec();
+7 songs = songs.GetNext();
+8 }
+9 if (songs == null)
+10 return total;
+11 Node&lt;Song&gt; p = songs;
+12 while (p.GetNext() != null)
+13 {
+14 if (p.GetNext().GetValue().GetSec() &gt; maxSec)
+15 {
+16 total += p.GetNext().GetValue().GetSec();
+17 p.SetNext(p.GetNext().GetNext());
+18 }
+19 else
+20 p = p.GetNext();
+21 }
+22 return total;
+23 }</code></pre>
+<p>על הרשימה מסעיף א הפעולה המתוקנת מחזירה 980 (420 + 300 + 260),
+והרשימה היא songs → (Or,180) → null.</p>
+<h3 id="שאלה-2-removeevery-שגויה">שאלה 2 – RemoveEvery שגויה</h3>
+<p><strong>א. מעקב</strong> (ראש התור משמאל):</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 20%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סיבוב</th>
+<th>i</th>
+<th>יצא</th>
+<th>פעולה</th>
+<th>התור אחרי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>A</td>
+<td>חוזר</td>
+<td>[B, C, D, A]</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>2</td>
+<td>B</td>
+<td>נמחק</td>
+<td>[C, D, A]</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>3</td>
+<td>C</td>
+<td>חוזר</td>
+<td>[D, A, C]</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>4</td>
+<td>D</td>
+<td>נמחק</td>
+<td>[A, C]</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>5</td>
+<td>A</td>
+<td>חוזר</td>
+<td>[C, A]</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>6</td>
+<td>C</td>
+<td>נמחק</td>
+<td>[A]</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>7</td>
+<td>A</td>
+<td>חוזר</td>
+<td>[A]</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>8</td>
+<td>A</td>
+<td>נמחק</td>
+<td>[]</td>
+</tr>
+</tbody>
+</table>
+<p>התור מתרוקן, במקום להישאר [A, C].</p>
+<p><strong>ב. מה חסר:</strong> אין סימן של סוף סיבוב אחד, ולכן הלולאה
+ממשיכה למחוק בסיבובים נוספים עד שהתור מתרוקן. התיקון: להכניס null כזקיף
+לפני הלולאה ולעצור כשהוא יוצא (פתרון שאלה 1ג במחוון הסימולציה).</p>
+<h2 id="רמה-ב-אותו-רעיון-מבנה-אחר">רמה ב' – אותו רעיון, מבנה אחר</h2>
+<h3 id="שאלה-3-keepevery">שאלה 3 – KeepEvery</h3>
+<p>הערכים חיוביים, ולכן מספר שלילי (למשל ‎-1) לא יכול להופיע בתור ומתאים
+לזקיף. הסבר בלי הנתון "חיוביים" לא מספיק.</p>
+<pre class="csharp"><code>1 public static void KeepEvery(Queue&lt;int&gt; q, int k)
+2 {
+3 q.Insert(-1);
+4 int i = 1;
+5 int x = q.Remove();
+6 while (x != -1)
+7 {
+8 if (i % k == 0)
+9 q.Insert(x);
+10 i++;
+11 x = q.Remove();
+12 }
+13 }</code></pre>
+<p>נבדק: על הדוגמה מתקבל [2, 9]. על תור עם איבר אחד ו-k = 2 מתקבל תור
+ריק.</p>
+<p><strong>סיבוכיות: O(n).</strong> כל איבר יוצא פעם אחת ונכנס לכל היותר
+פעם אחת, וכל פעולת תור היא O(1).</p>
+<h3 id="שאלה-4-what-הפוך">שאלה 4 – What הפוך</h3>
+<p><strong>א.</strong> דוגמה אחת:</p>
+<pre class="csharp"><code> 7
+/ \
+2 4
+/
+3</code></pre>
+<p>7 ברמה 1, 2 ו-4 ברמה 2 (זוגיים), 3 ברמה 3. הערכים שונים. בודקים כל
+תשובה לפי התנאי.</p>
+<p><strong>ב. הערך הקטן ביותר הוא 4.</strong> כאן What מופעלת רק מהשורש,
+ולכן כל צומת נבדק רק מול הרמה שלו בעץ. צומת ברמה 4 חייב להתחלק ב-4,
+והמספר החיובי הקטן ביותר שמתחלק ב-4 הוא 4. השוו ל-How בסימולציה: שם אותו
+צומת נבדק גם מול כל אב קדמון, ולכן צריך ערך שמתחלק ב-2, ב-3 וב-4 (למשל
+12).</p>
+<p><strong>ג. לכל היותר n צמתים</strong> – כש-What מחזירה true היא בודקת
+את כולם, למשל בעץ שכל ערכיו 60 ויש בו עד 5 רמות. השורש תמיד עובר את
+הבדיקה (כל מספר מתחלק ב-1), ולכן צומת אחד בלבד נבדק רק בעץ של צומת אחד.
+בעץ גדול יותר, המינימום הוא 2 צמתים: אם לשורש יש ילד שמאלי אי-זוגי,
+&amp;&amp; עוצר והצד הימני לא נבדק כלל. זו הזדמנות לדבר על קיצור הדרך של
+&amp;&amp;.</p>
+<h2 id="רמה-ג-רמת-בגרות">רמה ג' – רמת בגרות</h2>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p><strong>סעיף א – LongestRun.</strong> מעבר אחד עם שני צוברים: הרצף
+הנוכחי והרצף הטוב ביותר עד עכשיו.</p>
+<pre class="csharp"><code>1 public string LongestRun()
+2 {
+3 if (songs == null)
+4 return null;
+5 string best = songs.GetValue().GetSinger();
+6 int bestLen = 1;
+7 string cur = best;
+8 int len = 1;
+9 Node&lt;Song&gt; p = songs.GetNext();
+10 while (p != null)
+11 {
+12 if (p.GetValue().GetSinger() == cur)
+13 len++;
+14 else
+15 {
+16 cur = p.GetValue().GetSinger();
+17 len = 1;
+18 }
+19 if (len &gt; bestLen) // &gt; ולא &gt;=: בתיקו נשאר הרצף הראשון
+20 {
+21 bestLen = len;
+22 best = cur;
+23 }
+24 p = p.GetNext();
+25 }
+26 return best;
+27 }</code></pre>
+<p>נבדק: על שתי הדוגמאות (Noa, Eden) ועל רשימה עם שיר אחד. סיבוכיות
+O(n), מעבר אחד. טעות נפוצה: בדיקת המקסימום רק כשהרצף נשבר. אז רצף
+שמסתיים בסוף הרשימה לא נבדק.</p>
+<p><strong>סעיף ב – CountLevel.</strong> פרמטר שיורד: בכל צעד למטה הרמה
+המבוקשת קרובה ב-1.</p>
+<pre class="csharp"><code>1 public static int CountLevel(BinNode&lt;int&gt; t, int k)
+2 {
+3 if (t == null)
+4 return 0;
+5 if (k == 1)
+6 return 1;
+7 return CountLevel(t.GetLeft(), k - 1) + CountLevel(t.GetRight(), k - 1);
+8 }</code></pre>
+<p>נבדק: על העץ t מהסימולציה CountLevel(t, 3) מחזירה 3.</p>
+<p><strong>סעיף ג – סיבוכיות.</strong></p>
+<ol type="1">
+<li><p><strong>O(n²) במקרה הגרוע.</strong> הלולאה רצה h פעמים. הקריאה
+CountLevel(t, k) עוברת על כל הצמתים ברמות 1 עד k, כלומר עד O(n). המקרה
+הגרוע הוא עץ שהוא שרשרת (h = n): ברמה k עוברים על k צמתים, וסך הכול 1 +
+2 + ... + n. בעץ מאוזן h הוא בערך log n, וזמן הריצה קטן בהרבה.</p></li>
+<li><p><strong>עדיפה הגרסה עם התור, O(n).</strong> היא מבקרת בכל צומת
+פעם אחת, וסופרת את כל הרמות במעבר אחד. הגרסה עם CountLevel עוברת שוב
+ושוב על הרמות העליונות.</p></li>
+</ol>
+
+</main></body></html>

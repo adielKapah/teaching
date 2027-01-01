@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי ל־OOP א&#x27;, לפי שיעורים</title>
+<meta name="claude:search" content="Runnable C# live-coding projects for the 12th-grade OOP part 1 unit: inheritance, private and protected, constructor chaining with base and this, designing a hierarchy, composition, three-level hierarchies and bagrut questions. Each lesson has five demos, a project download with the lesson&#x27;s class files and a copy button. קוד חי, ירושה, OOP, י&quot;ב.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#5b2a91,#3a1c60);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי ל־OOP א&#x27;, לפי שיעורים</h1><p>שבעה שיעורים, חמש הדגמות בכל שיעור. זה הקוד שמקלידים מול התלמיד, מוכן להרצה.</p><nav><a href="#run">איך מריצים</a><a href="#i1">שיעור 1</a><a href="#i2">שיעור 2</a><a href="#i3">שיעור 3</a><a href="#i4">שיעור 4</a><a href="#i5">שיעור 5</a><a href="#i6">שיעור 6</a><a href="#i7">שיעור 7</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר הדגמה ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">בפרויקט שמורידים מכאן יש גם את קובצי המחלקות של השיעור. בוחרים מספר הדגמה בתפריט, ו־0 יוצא.</p></section>
+<section id="i1"><h2>OOP א&#x27;, שיעור 1: ירושה, private ו־protected</h2><p>עובד ומנהל: מה עובר בירושה, מה מוסיפים, מי רשאי לגשת לתכונה, ופעולה שעוברת בירושה. אין קלט.</p>
+<div class="row"><button class="dl" id="d0" data-n="OopA1" data-z="UEsDBBQAAAAIAFMLn10kv0FwSwMAAGgLAAAQAAAAT29wQTEvUHJvZ3JhbS5jc81WyW7bMBC9+yumOsmoq3g9VEEOSRMUAdLESAL0zEhji61EGiTt1Cjy7x1K1JZIdi4tqoskzuOb5ZFDbjUXa3jYa4PZ6WBwcgI3fIcQyRhDuLtbwoYpA5MRpKi1FPaLiwQVN0xEOIKN4jtmEJiI6VsajAzGATzuNzQGMWYSxDZ7QgX+5NNiOAKpYAxGAv7iJrD+HhO0M3/QTGCplpAwDVfZJpV7xCDSOfU3JtgaFf0GgyhlWsNSybVi2eD3AOghnkvraxKS16wAwxqNBtyh2pvEZskEoOO1TvKJ2jDDI9hJHucME3+Yjxe09ilDAYQzEPhcDfjD0wqEwQOaW5ah712Sd++16YGlTO39z+PxuGH6IoWWKQbfqZx4wwX6GFyLlfSHBKpQLnfInH/333Sf1e7Pd9x7bXHeJ9Nj7rPavQW8DFrFnTaLW0mlZYZFfeUKOFVcPovO0k7flPavZZbbLqTYan92LGfvURqW0jrfh+DBR5qbDyzZvqpDX7FcvIdqNgurLcI1CGlAIYsS9pQirJTMypxH9e4hYFByXIsa4Ck0WyVAUDUoziAIPIglFqyRzDacwqtQOq8M4Z5sGQpkm5aLERlNQhnnlHafZYGbF8sWbaegs38naIdslgNMouR2ncDXgrNU0P0eEdArnDVJipEGjYunR915aJuKa4iknN0JMgbSV6xRt20rjmncWcf5f7oxLnAlFR7cFVlwz7hGf3GM63xlKJ8a3Mv6qsKLsOrZxUng+o+mM4T6OxW3s6SL/jYeE8GBTm7N/c28tHb381I2tuP9wpGxVzpn6xHPWTvlK10Lyfpdk7F2fStbmTlb6XrSpnfWwvWrsLgwJIbtoWdFfRrbhjS2Udcq04Dlqgfe15qVTNNiyeSe2mulKb5ta2+072CeUA/MdyaZp3Aex/Se0aWi4zZDlnmxculrAcsiGvoewxVdYry+FGj10EqkqBsAbZQ9KaNE8sjeJ8oJ98jiPLAG9jmhzgu+w344A2/sDStrnV3O+8xNlJTgYcvWRtonYpSLN/HC8spzCk90LP087UFOHXJ6FDlzyNlR5Nwh50eRC4dcHEDGuGLb1ISdB4UEvaXi2Muo103x0vo7qmIe23skfHHL9GXwB1BLAwQUAAAACABTC59dQNM8+ZQAAADpAAAAEgAAAE9vcEExL09vcEExLmNzcHJval3PwQ6CMAyA4fuegvgAzKOH2Rt4Ao3yAhOqAaZdShfk7R2SGMKp6Zf/0JoLU4e1JLemP+6KtmYa6CFpmVVppB0olSQmRh5ZphNT8BAl2jmID1JNHiH7oNGrfQkqy0+UnO0LR+Ie3iiHdG/01pf6Ss7lxKPlBgrbERu9piUqg3P27hCadpin0X+Zz9SbO9VP5vdAfQFQSwMEFAAAAAgAUwufXW4AKUfoAAAADgIAABEAAABPb3BBMS9FbXBsb3llZS5jc21QPW/CMBDd/SueOiWigr2IoUOFWDqUX3CNr62lxEb2BQkh/nud+AiB9rz53te91QqvHtwd2nBifoGnjlEdojuScA3yFolaiqfhMwg3wvYZKYBgOaPYomkpJTTk0SeGk3ppytebqpqzQR4VRZLo/PfotNaFCsN5Ubu1Kav+s3UNjsFZ7FneM6ea8WucIT8uLcfYm6KJy5yq6K2SB0Zk6aP/D3z12Y8ZqlucyUjL2Fxj3vMHwnaiz7xu6D92H+QSj1bUhd5LPSJKZcM8OGKhuNLdvaAeu/NfoXrUmV2dNZ7yW0xdF6WL+QVQSwMEFAAAAAgAUwufXcYxDMvcAAAAtgEAABAAAABPb3BBMS9NYW5hZ2VyLmNzdZDBasMwDIbvfoqfnVoCzX2lhw7K6GFjsL2AmmqtwbGDrXSE0nefHcdrV6guxtL3S79U11ijJUsH9tABZMFtZ9zAjB8tRxB2zvZhoRpDIeBtQp+xmTB1VojReX0iYWgrWbFUOd/vjG5wcnqPT5aXVJr9QXOcIUcdFuMPq0mKy6020a9FmhSepff2yt7DX07IfNAwm4+VbDDFJAxkyA+oSocx6rrk4xk674Qb4X3sd900Yf+nBfHaHspVtvbbPZoZF3inlqP/Ck+Q5DC+1Y3XZTZhI5UtlIPeG7ioX1BLAQIUAxQAAAAIAFMLn10kv0FwSwMAAGgLAAAQAAAAAAAAAAAAAACAAQAAAABPb3BBMS9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAUwufXUDTPPmUAAAA6QAAABIAAAAAAAAAAAAAAIABeQMAAE9vcEExL09vcEExLmNzcHJvalBLAQIUAxQAAAAIAFMLn11uAClH6AAAAA4CAAARAAAAAAAAAAAAAACAAT0EAABPb3BBMS9FbXBsb3llZS5jc1BLAQIUAxQAAAAIAFMLn13GMQzL3AAAALYBAAAQAAAAAAAAAAAAAACAAVQFAABPb3BBMS9NYW5hZ2VyLmNzUEsFBgAAAAAEAAQA+wAAAF4GAAAAAA==" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Live code: OOP part 1, lesson 1, inheritance, private and protected. Type a demo number (1-5), or 0 to exit.
+// The project also has Employee.cs and Manager.cs.
+class Program
+{
+    // Demo 1: a manager gets everything an employee has
+    static void Demo1()
+    {
+        Employee e = new Employee();
+        e.SetName(&quot;Dana&quot;);
+        e.SetSalary(9000);
+        Console.WriteLine(e.Info());
+
+        Manager m = new Manager();
+        m.SetName(&quot;Avi&quot;);
+        m.SetSalary(12000);
+        Console.WriteLine(m.Info());
+    }
+
+    // Demo 2: a manager also has something of its own
+    static void Demo2()
+    {
+        Manager m = new Manager();
+        m.SetName(&quot;Avi&quot;);
+        m.SetSalary(12000);
+        m.SetBonus(3000);
+        Console.WriteLine(&quot;Total pay: &quot; + m.TotalPay());
+        Console.WriteLine(m.ManagerInfo());
+    }
+
+    // Demo 3: private is not reachable from Manager, protected is.
+    // In Manager, &quot;return name + ...&quot; does not compile. &quot;return salary + bonus&quot; does.
+    // In Main, both m.name and m.salary do not compile.
+    static void Demo3()
+    {
+        Manager m = new Manager();
+        m.SetName(&quot;Avi&quot;);
+        m.SetSalary(12000);
+        Console.WriteLine(&quot;Name through GetName: &quot; + m.GetName());
+        Console.WriteLine(&quot;Salary through GetSalary: &quot; + m.GetSalary());
+    }
+
+    // Demo 4: an inherited method changes an inherited field
+    static void Demo4()
+    {
+        Manager m = new Manager();
+        m.SetName(&quot;Avi&quot;);
+        m.SetSalary(12000);
+        m.SetBonus(3000);
+        Console.WriteLine(&quot;Before: &quot; + m.TotalPay());
+        m.Raise(500);
+        Console.WriteLine(&quot;After Raise(500): &quot; + m.TotalPay());
+    }
+
+    // Demo 5: employees and managers together
+    static void Demo5()
+    {
+        Employee dana = new Employee();
+        dana.SetName(&quot;Dana&quot;);
+        dana.SetSalary(9000);
+        Manager avi = new Manager();
+        avi.SetName(&quot;Avi&quot;);
+        avi.SetSalary(12000);
+        avi.SetBonus(3000);
+        Manager noa = new Manager();
+        noa.SetName(&quot;Noa&quot;);
+        noa.SetSalary(11000);
+        noa.SetBonus(2000);
+        int total = dana.GetSalary() + avi.TotalPay() + noa.TotalPay();
+        Console.WriteLine(&quot;Total payroll: &quot; + total);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Inherit   2 Add   3 Private and protected   4 Raise   5 Payroll   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i2"><h2>OOP א&#x27;, שיעור 2: שרשור בנאים, base ו־this</h2><p>בנאי עם base, סדר הבנאים, בנאי עם this, בנאי בלי פרמטרים, ובן שקובע ערך לאב. אין קלט.</p>
+<div class="row"><button class="dl" id="d1" data-n="OopA2" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b1" data-for="c1">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c1">using System;
+
+// Live code: OOP part 1, lesson 2, constructor chaining with base and this. Type a demo number (1-5), or 0 to exit.
+// The project also has Employee.cs, Manager.cs and Intern.cs.
+class A
+{
+    public A() { Console.WriteLine(&quot;A()&quot;); }
+    public A(int x) { Console.WriteLine(&quot;A(&quot; + x + &quot;)&quot;); }
+}
+
+class B : A
+{
+    public B() { Console.WriteLine(&quot;B()&quot;); }
+    public B(int x) : base(x * 2) { Console.WriteLine(&quot;B(&quot; + x + &quot;)&quot;); }
+}
+
+class Program
+{
+    // Demo 1: base(...) passes values up to the parent&#x27;s constructor.
+    // Without &quot;: base(name, salary)&quot; the Manager constructor calls Employee() instead.
+    static void Demo1()
+    {
+        Employee e = new Employee(&quot;Dana&quot;, 9000);
+        Console.WriteLine(e.Info());
+        Manager m = new Manager(&quot;Avi&quot;, 12000, 3000);
+        Console.WriteLine(m.ManagerInfo());
+    }
+
+    // Demo 2: the parent&#x27;s constructor runs first
+    static void Demo2()
+    {
+        Console.WriteLine(&quot;new B():&quot;);
+        new B();
+        Console.WriteLine(&quot;new B(5):&quot;);
+        new B(5);
+    }
+
+    // Demo 3: this(...) calls another constructor of the same class
+    static void Demo3()
+    {
+        Manager m = new Manager(&quot;Noa&quot;, 11000);
+        Console.WriteLine(&quot;Bonus: &quot; + m.GetBonus());
+        Console.WriteLine(m.ManagerInfo());
+    }
+
+    // Demo 4: a constructor with no parameters that fills default values
+    static void Demo4()
+    {
+        Employee e = new Employee();
+        Console.WriteLine(e.Info());
+    }
+
+    // Demo 5: a child that fixes one of the parent&#x27;s values
+    static void Demo5()
+    {
+        Intern i = new Intern(&quot;Gal&quot;);
+        Console.WriteLine(i.Info());
+        i.Raise(500);
+        Console.WriteLine(i.Info());
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 base   2 Order   3 this   4 Default   5 Fixed value   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i3"><h2>OOP א&#x27;, שיעור 3: תכנון היררכייה</h2><p>שתי מחלקות עם קוד כפול, מחלקת אב משותפת, פעולה שיש רק לבן, תכונה מוגנת, והיררכייה שגויה. אין קלט.</p>
+<div class="row"><button class="dl" id="d2" data-n="OopA3" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b2" data-for="c2">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c2">using System;
+
+// Live code: OOP part 1, lesson 3, designing a hierarchy. Type a demo number (1-5), or 0 to exit.
+// The project also has Vehicle.cs, Car.cs and Truck.cs.
+
+// Before: two classes with the same code
+class CarOld
+{
+    private string plate;
+    private int km;
+    private int seats;
+    public CarOld(string plate, int seats) { this.plate = plate; this.seats = seats; }
+    public void Drive(int distance) { km = km + distance; }
+    public string Info() { return plate + &quot; &quot; + km + &quot;km&quot;; }
+    public int GetSeats() { return seats; }
+}
+
+class TruckOld
+{
+    private string plate;
+    private int km;
+    private int maxLoad;
+    public TruckOld(string plate, int maxLoad) { this.plate = plate; this.maxLoad = maxLoad; }
+    public void Drive(int distance) { km = km + distance; }
+    public string Info() { return plate + &quot; &quot; + km + &quot;km&quot;; }
+    public int GetMaxLoad() { return maxLoad; }
+}
+
+// A wrong hierarchy: a truck is not a car, but now it has seats
+class BadTruck : Car
+{
+    public BadTruck(string plate) : base(plate, 2) { }
+}
+
+class Program
+{
+    // Demo 1: two classes, the same fields and methods written twice
+    static void Demo1()
+    {
+        CarOld c = new CarOld(&quot;12-345-67&quot;, 5);
+        TruckOld t = new TruckOld(&quot;98-765-43&quot;, 6000);
+        c.Drive(120);
+        t.Drive(300);
+        Console.WriteLine(c.Info());
+        Console.WriteLine(t.Info());
+    }
+
+    // Demo 2: what is common moves up to Vehicle
+    static void Demo2()
+    {
+        Car c = new Car(&quot;12-345-67&quot;, 5);
+        Truck t = new Truck(&quot;98-765-43&quot;, 6000);
+        c.Drive(120);
+        t.Drive(300);
+        Console.WriteLine(c.Info() + &quot;, seats &quot; + c.GetSeats());
+        Console.WriteLine(t.Info() + &quot;, load &quot; + t.GetLoad());
+    }
+
+    // Demo 3: what only a truck does stays in Truck
+    static void Demo3()
+    {
+        Truck t = new Truck(&quot;98-765-43&quot;, 6000);
+        Console.WriteLine(&quot;Load 3000: &quot; + t.Load(3000));
+        Console.WriteLine(&quot;Load 4000: &quot; + t.Load(4000));
+        Console.WriteLine(&quot;Load now: &quot; + t.GetLoad());
+    }
+
+    // Demo 4: a child method that uses a protected field of the parent
+    static void Demo4()
+    {
+        Truck t = new Truck(&quot;98-765-43&quot;, 6000);
+        t.Drive(15000);
+        Console.WriteLine(t.Info() + &quot;, service due: &quot; + t.ServiceDue());
+        t.Drive(6000);
+        Console.WriteLine(t.Info() + &quot;, service due: &quot; + t.ServiceDue());
+    }
+
+    // Demo 5: the is-a test. &quot;Every truck is a car&quot; is false, and it shows
+    static void Demo5()
+    {
+        BadTruck b = new BadTruck(&quot;55-555-55&quot;);
+        Console.WriteLine(b.Info() + &quot;, seats &quot; + b.GetSeats());
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Before   2 After   3 Only a truck   4 Protected   5 Wrong hierarchy   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i4"><h2>OOP א&#x27;, שיעור 4: הכלה</h2><p>מחלקה עם מערך של עובדים: הוספה עד שהמערך מלא, סכום, העובד עם המשכורת הגבוהה, הפניות משותפות, ותכונה מטיפוס עובד. אין קלט.</p>
+<div class="row"><button class="dl" id="d3" data-n="OopA4" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b3" data-for="c3">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c3">using System;
+
+// Live code: OOP part 1, lesson 4, composition: a class that holds objects of another class. Type a demo number (1-5), or 0 to exit.
+// The project also has Employee.cs and Department.cs.
+class Program
+{
+    static Department Sales()
+    {
+        Department d = new Department(&quot;Sales&quot;, 3);
+        d.Add(new Employee(&quot;Dana&quot;, 9000));
+        d.Add(new Employee(&quot;Avi&quot;, 12000));
+        d.Add(new Employee(&quot;Noa&quot;, 11000));
+        return d;
+    }
+
+    // Demo 1: adding to an array inside an object, until it is full
+    static void Demo1()
+    {
+        Department d = new Department(&quot;Sales&quot;, 3);
+        Console.WriteLine(&quot;Add Dana: &quot; + d.Add(new Employee(&quot;Dana&quot;, 9000)));
+        Console.WriteLine(&quot;Add Avi: &quot; + d.Add(new Employee(&quot;Avi&quot;, 12000)));
+        Console.WriteLine(&quot;Add Noa: &quot; + d.Add(new Employee(&quot;Noa&quot;, 11000)));
+        Console.WriteLine(&quot;Add Ron: &quot; + d.Add(new Employee(&quot;Ron&quot;, 8000)));
+        Console.WriteLine(&quot;Count: &quot; + d.GetCount());
+    }
+
+    // Demo 2: a sum over the objects inside
+    static void Demo2()
+    {
+        Department d = Sales();
+        Console.WriteLine(&quot;Total salary: &quot; + d.TotalSalary());
+    }
+
+    // Demo 3: returning one of the objects inside
+    static void Demo3()
+    {
+        Department d = Sales();
+        Console.WriteLine(&quot;Highest: &quot; + d.Highest().Info());
+    }
+
+    // Demo 4: the department holds references, not copies
+    static void Demo4()
+    {
+        Department d = new Department(&quot;Sales&quot;, 3);
+        Employee dana = new Employee(&quot;Dana&quot;, 9000);
+        d.Add(dana);
+        d.RaiseAll(500);
+        Console.WriteLine(&quot;dana outside: &quot; + dana.Info());
+        dana.Raise(100);
+        Console.WriteLine(&quot;Total inside: &quot; + d.TotalSalary());
+    }
+
+    // Demo 5: a single object as a field
+    static void Demo5()
+    {
+        Department d = Sales();
+        Employee avi = new Employee(&quot;Avi&quot;, 12000);
+        d.SetHead(avi);
+        Console.WriteLine(&quot;Head: &quot; + d.GetHead().GetName());
+        avi.Raise(1000);
+        Console.WriteLine(&quot;Head salary: &quot; + d.GetHead().GetSalary());
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Add   2 Total   3 Highest   4 References   5 Head   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i5"><h2>OOP א&#x27;, שיעור 5: היררכייה בשלוש רמות</h2><p>אדם, עובד ומנהל: מידע משלוש רמות, סדר הבנאים, תכונות מוגנות מרמה אחת ומשתיים, ופעולה של הרמה העליונה. אין קלט.</p>
+<div class="row"><button class="dl" id="d4" data-n="OopA5" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b4" data-for="c4">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c4">using System;
+
+// Live code: OOP part 1, lesson 5, a hierarchy with three levels. Type a demo number (1-5), or 0 to exit.
+// The project also has Person.cs, Employee.cs and Manager.cs.
+class L1 { public L1() { Console.Write(&quot;L1 &quot;); } }
+class L2 : L1 { public L2() { Console.Write(&quot;L2 &quot;); } }
+class L3 : L2 { public L3() { Console.Write(&quot;L3 &quot;); } }
+
+class Program
+{
+    // Demo 1: one object, information from three levels
+    static void Demo1()
+    {
+        Manager m = new Manager(&quot;Avi&quot;, 40, 12000, 3000);
+        Console.WriteLine(m.Info());
+        Console.WriteLine(m.EmpInfo());
+        Console.WriteLine(m.ManagerInfo());
+    }
+
+    // Demo 2: constructors run from the top level down
+    static void Demo2()
+    {
+        new L3();
+        Console.WriteLine();
+    }
+
+    // Demo 3: protected fields from one and two levels up
+    static void Demo3()
+    {
+        Manager m = new Manager(&quot;Avi&quot;, 40, 12000, 3000);
+        Console.WriteLine(&quot;Total pay: &quot; + m.TotalPay());
+        Console.WriteLine(&quot;Can retire: &quot; + m.CanRetire());
+    }
+
+    // Demo 4: a method that calls a method from the level above
+    static void Demo4()
+    {
+        Manager m = new Manager(&quot;Avi&quot;, 40, 12000, 3000);
+        Console.WriteLine(&quot;Yearly pay: &quot; + m.YearlyPay());
+        Console.WriteLine(&quot;Yearly total: &quot; + m.YearlyTotal());
+    }
+
+    // Demo 5: a method of the top level works on every level
+    static void Demo5()
+    {
+        Person p = new Person(&quot;Ido&quot;, 17);
+        Employee e = new Employee(&quot;Dana&quot;, 52, 9000);
+        Manager m = new Manager(&quot;Avi&quot;, 40, 12000, 3000);
+        Console.WriteLine(p.GetName() + &quot; adult: &quot; + p.IsAdult());
+        Console.WriteLine(e.GetName() + &quot; adult: &quot; + e.IsAdult());
+        Console.WriteLine(m.GetName() + &quot; adult: &quot; + m.IsAdult());
+        p.Birthday();
+        Console.WriteLine(p.GetName() + &quot; adult: &quot; + p.IsAdult());
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Three levels   2 Order   3 Protected   4 Method above   5 Top method   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i6"><h2>OOP א&#x27;, שיעור 6: שאלת בגרות בסעיפים</h2><p>תלמיד עם מערך ציונים, בוגר שיורש ממנו וקורס שמחזיק תלמידים: מערך מלא, פעולה שמשתמשת בסעיף קודם, מקסימום על עצמים ומעקב. אין קלט.</p>
+<div class="row"><button class="dl" id="d5" data-n="OopA6" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b5" data-for="c5">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c5">using System;
+
+// Live code: OOP part 1, lesson 6, a bagrut question in parts. Type a demo number (1-5), or 0 to exit.
+// The project also has Student.cs, Graduate.cs and Course.cs.
+class Program
+{
+    // Part 1: a class with an array of grades
+    static void Demo1()
+    {
+        Student s = new Student(&quot;Dan&quot;, 3);
+        s.AddGrade(80);
+        s.AddGrade(90);
+        s.AddGrade(85);
+        Console.WriteLine(s.Info() + &quot;, average &quot; + s.Average());
+    }
+
+    // Part 2: what happens when the array is full
+    static void Demo2()
+    {
+        Student s = new Student(&quot;Dan&quot;, 3);
+        s.AddGrade(80);
+        s.AddGrade(90);
+        s.AddGrade(85);
+        Console.WriteLine(&quot;Fourth grade added: &quot; + s.AddGrade(70));
+        Console.WriteLine(s.Info());
+    }
+
+    // Part 3: the child uses protected fields and a method of the parent
+    static void Demo3()
+    {
+        Graduate a = new Graduate(&quot;Noa&quot;, 5, &quot;Robots&quot;);
+        a.AddGrade(95);
+        a.AddGrade(92);
+        a.AddGrade(90);
+        Graduate b = new Graduate(&quot;Ido&quot;, 5, &quot;Games&quot;);
+        b.AddGrade(95);
+        b.AddGrade(80);
+        Console.WriteLine(a.GetName() + &quot; honors: &quot; + a.Honors());
+        Console.WriteLine(b.GetName() + &quot; honors: &quot; + b.Honors());
+    }
+
+    // Part 4: a class that holds students, and a maximum over them
+    static void Demo4()
+    {
+        Course c = new Course(5);
+        Student dan = new Student(&quot;Dan&quot;, 3);
+        dan.AddGrade(80); dan.AddGrade(90); dan.AddGrade(85);
+        Graduate noa = new Graduate(&quot;Noa&quot;, 5, &quot;Robots&quot;);
+        noa.AddGrade(95); noa.AddGrade(92); noa.AddGrade(90);
+        Student ido = new Student(&quot;Ido&quot;, 3);
+        ido.AddGrade(70);
+        c.Add(dan);
+        c.Add(noa);
+        c.Add(ido);
+        Console.WriteLine(&quot;Best: &quot; + c.BestName());
+    }
+
+    // Part 5: tracing, as in the first question of the exam
+    static void Demo5()
+    {
+        Graduate g = new Graduate(&quot;Lia&quot;, 2, &quot;Music&quot;);
+        Console.WriteLine(g.AddGrade(100));
+        Console.WriteLine(g.AddGrade(85));
+        Console.WriteLine(g.AddGrade(90));
+        Console.WriteLine(g.Info() + &quot; &quot; + g.Average() + &quot; &quot; + g.Honors());
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Grades   2 Full   3 Honors   4 Course   5 Trace   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i7"><h2>OOP א&#x27;, שיעור 7: בנאים ובנאי מעתיק</h2><p>ספר, ספר אלקטרוני ומדף: העתק מול הפניה, בנאי ברירת מחדל עם this, בנאי מעתיק במחלקה יורשת, העתקה רדודה ועמוקה ומעקב. אין קלט.</p>
+<div class="row"><button class="dl" id="d6" data-n="OopA7" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b6" data-for="c6">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c6">using System;
+
+// Live code: OOP part 1, lesson 7, bagrut questions on constructors and the copy constructor.
+// Type a demo number (1-5), or 0 to exit. The project also has Book.cs, Ebook.cs and Shelf.cs.
+class Program
+{
+    // A copy versus a second reference to the same object
+    static void Demo1()
+    {
+        Book a = new Book(&quot;Dune&quot;, 400);
+        Book b = new Book(a);
+        Book c = a;
+        b.SetPages(500);
+        c.SetPages(300);
+        Console.WriteLine(a.Info() + &quot; | &quot; + b.Info() + &quot; | &quot; + c.Info());
+    }
+
+    // The default constructor uses this(...)
+    static void Demo2()
+    {
+        Book d = new Book();
+        Console.WriteLine(d.Info());
+    }
+
+    // A copy constructor in the child calls base(other)
+    static void Demo3()
+    {
+        Ebook e1 = new Ebook(&quot;Emma&quot;, 300, 2);
+        Ebook e2 = new Ebook(e1);
+        e2.SetPages(320);
+        Console.WriteLine(e1.EInfo());
+        Console.WriteLine(e2.EInfo());
+    }
+
+    // Copying a class that holds an array of objects
+    static void Demo4()
+    {
+        Shelf s = new Shelf(3);
+        s.Add(new Book(&quot;Dune&quot;, 400));
+        Shelf shallow = new Shelf(s, false);
+        Shelf deep = new Shelf(s, true);
+        s.Get(0).SetPages(999);
+        Console.WriteLine(&quot;Shallow: &quot; + shallow.Get(0).Info());
+        Console.WriteLine(&quot;Deep: &quot; + deep.Get(0).Info());
+    }
+
+    // Tracing: how many objects were made?
+    static void Demo5()
+    {
+        Book x = new Book(&quot;A&quot;, 10);
+        Book y = x;
+        Book z = new Book(y);
+        y.SetPages(20);
+        z.SetPages(z.GetPages() + x.GetPages());
+        Console.WriteLine(x.Info() + &quot; &quot; + z.Info());
+        Console.WriteLine(&quot;Same object: &quot; + (x == y) + &quot; &quot; + (x == z));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Copy   2 Default   3 Child   4 Shelf   5 Trace   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

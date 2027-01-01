@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי לעצים בינאריים, שיעורים 1–10</title>
+<meta name="claude:search" content="Runnable C# live-coding projects for the 12th-grade binary trees unit, lessons 1 to 10: building trees, traversals, recursion patterns, level order with a queue and two-method tracing. Each lesson has five demos, a project download with BinNode and the fixed trees, and a copy button. קוד חי, עצים בינאריים, BinNode, רקורסיה, י&quot;ב.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#5b2a91,#3a1c60);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי לעצים בינאריים, שיעורים 1–10</h1><p>עשרה שיעורים, חמש הדגמות בכל שיעור. זה הקוד שמקלידים מול התלמיד, מוכן להרצה.</p><nav><a href="#run">איך מריצים</a><a href="#i1">שיעור 1</a><a href="#i2">שיעור 2</a><a href="#i3">שיעור 3</a><a href="#i4">שיעור 4</a><a href="#i5">שיעור 5</a><a href="#i6">שיעור 6</a><a href="#i7">שיעור 7</a><a href="#i8">שיעור 8</a><a href="#i9">שיעור 9</a><a href="#i10">שיעור 10</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר הדגמה ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">בוחרים מספר הדגמה בתפריט, ו־0 יוצא. בכל פרויקט יש BinNode.cs ואת Trees.cs, שבו הפעולות T1 ו־T2 שמחזירות את העצים הקבועים, הפעולה Chain שמחזירה עץ שרוך, והפעולה PrintTree שמדפיסה עץ על הצד.</p></section>
+<section id="i1"><h2>עצים בינאריים, שיעור 1: בניית עץ וגישה לצמתים</h2><p>בנייה מלמטה למעלה ומלמעלה למטה, מסלול, בדיקה לפני גישה ושינוי עץ. אין קלט.</p>
+<div class="row"><button class="dl" id="d0" data-n="Trees1" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Live code: binary trees, lesson 1, building a tree and reaching its nodes. Type a demo number (1-5), or 0 to exit.
+// The project also has BinNode.cs and Trees.cs (T1, T2, Chain, PrintTree).
+class Program
+{
+    // Demo 1: building t1 from the leaves up to the root
+    static void Demo1()
+    {
+        BinNode&lt;int&gt; a = new BinNode&lt;int&gt;(4);
+        BinNode&lt;int&gt; b = new BinNode&lt;int&gt;(new BinNode&lt;int&gt;(1), 7, null);
+        BinNode&lt;int&gt; c = new BinNode&lt;int&gt;(a, 9, b);
+        BinNode&lt;int&gt; t1 = new BinNode&lt;int&gt;(c, 5, new BinNode&lt;int&gt;(null, 2, new BinNode&lt;int&gt;(6)));
+        Trees.PrintTree(t1, 0);
+    }
+
+    // Demo 2: building t2 from the root down
+    static void Demo2()
+    {
+        BinNode&lt;int&gt; r = new BinNode&lt;int&gt;(3);
+        r.SetLeft(new BinNode&lt;int&gt;(8));
+        r.SetRight(new BinNode&lt;int&gt;(5));
+        r.GetLeft().SetLeft(new BinNode&lt;int&gt;(2));
+        r.GetLeft().SetRight(new BinNode&lt;int&gt;(1));
+        r.GetRight().SetLeft(new BinNode&lt;int&gt;(4));
+        Trees.PrintTree(r, 0);
+    }
+
+    // Demo 3: reaching a node by a path
+    static void Demo3()
+    {
+        BinNode&lt;int&gt; t1 = Trees.T1();
+        Console.WriteLine(t1.GetLeft().GetRight().GetLeft().GetValue());
+        Console.WriteLine(t1.GetRight().HasLeft());
+        Console.WriteLine(t1.GetRight().GetRight().GetValue());
+    }
+
+    // Demo 4: check that a child exists before you use it
+    static int LeftValue(BinNode&lt;int&gt; t)
+    {
+        if (t.HasLeft())
+            return t.GetLeft().GetValue();
+        return -1;
+    }
+
+    static void Demo4()
+    {
+        BinNode&lt;int&gt; t1 = Trees.T1();
+        Console.WriteLine(LeftValue(t1) + &quot; &quot; + LeftValue(t1.GetRight()));
+    }
+
+    // Demo 5: changing a tree that already exists
+    static void Demo5()
+    {
+        BinNode&lt;int&gt; t2 = Trees.T2();
+        BinNode&lt;int&gt; p = t2.GetLeft();
+        p.SetValue(0);
+        t2.GetRight().SetRight(new BinNode&lt;int&gt;(9));
+        p.SetRight(null);
+        Trees.PrintTree(t2, 0);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Build t1   2 Build t2   3 Path   4 Check first   5 Change a tree   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i2"><h2>עצים בינאריים, שיעור 2: שלוש הסריקות</h2><p>תחילית, תוכית וסופית על t2 ועל t1, ספירת קריאות, וסריקה מימין לשמאל. אין קלט.</p>
+<div class="row"><button class="dl" id="d1" data-n="Trees2" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b1" data-for="c1">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c1">using System;
+
+// Live code: binary trees, lesson 2, the three traversals. Type a demo number (1-5), or 0 to exit.
+// The project also has BinNode.cs and Trees.cs (T1, T2, Chain, PrintTree).
+class Program
+{
+    // Demo 1: preorder: the node, then the left subtree, then the right subtree
+    static void PreOrder(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return;
+        Console.Write(t.GetValue() + &quot; &quot;);
+        PreOrder(t.GetLeft());
+        PreOrder(t.GetRight());
+    }
+
+    static void Demo1()
+    {
+        PreOrder(Trees.T2());
+        Console.WriteLine();
+    }
+
+    // Demo 2: move the print line and get the other two traversals
+    static void InOrder(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return;
+        InOrder(t.GetLeft());
+        Console.Write(t.GetValue() + &quot; &quot;);
+        InOrder(t.GetRight());
+    }
+
+    static void PostOrder(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return;
+        PostOrder(t.GetLeft());
+        PostOrder(t.GetRight());
+        Console.Write(t.GetValue() + &quot; &quot;);
+    }
+
+    static void Demo2()
+    {
+        BinNode&lt;int&gt; t2 = Trees.T2();
+        InOrder(t2);
+        Console.WriteLine();
+        PostOrder(t2);
+        Console.WriteLine();
+    }
+
+    // Demo 3: all three on t1
+    static void Demo3()
+    {
+        BinNode&lt;int&gt; t1 = Trees.T1();
+        PreOrder(t1);
+        Console.WriteLine();
+        InOrder(t1);
+        Console.WriteLine();
+        PostOrder(t1);
+        Console.WriteLine();
+    }
+
+    // Demo 4: how many calls? One for every node, and one for every null
+    static int calls = 0;
+
+    static void CountCalls(BinNode&lt;int&gt; t)
+    {
+        calls++;
+        if (t == null)
+            return;
+        CountCalls(t.GetLeft());
+        CountCalls(t.GetRight());
+    }
+
+    static void Demo4()
+    {
+        calls = 0;
+        CountCalls(Trees.T1());
+        Console.WriteLine(&quot;calls: &quot; + calls);
+    }
+
+    // Demo 5: PrintTree is an inorder traversal from right to left
+    static void RightToLeft(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return;
+        RightToLeft(t.GetRight());
+        Console.Write(t.GetValue() + &quot; &quot;);
+        RightToLeft(t.GetLeft());
+    }
+
+    static void Demo5()
+    {
+        BinNode&lt;int&gt; t1 = Trees.T1();
+        RightToLeft(t1);
+        Console.WriteLine();
+        Trees.PrintTree(t1, 0);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Preorder   2 Inorder and postorder   3 All three on t1   4 Count calls   5 Right to left   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i3"><h2>עצים בינאריים, שיעור 3: ספירה וסכום</h2><p>ספירת צמתים, סכום, עלים, ספירה לפי תנאי וצמתים עם בן אחד. אין קלט.</p>
+<div class="row"><button class="dl" id="d2" data-n="Trees3" data-z="UEsDBBQAAAAIAEkHn11EKit3MQMAAFwLAAARAAAAVHJlZXMzL1Byb2dyYW0uY3O9Vk1z2jAQvftXbD3TjJlQgg1cTOmhNNMeaNJJmPYs7CVWa0sZSyZlMvz3rvxBbDDFh7RmBpD2aXf13q7kTHHxAPdbpTGZWtbVFSz4BiGQIfqw4oKlW9ApoupDjEpJAaM+sCDIkixmmtb6hM2EBiZCUFkygOX2EYFBiIkEkSUrTMFx3016fZApDEFLwN9cD0yoZYTwmMqfGND6WEmImIKPXNxQ9EGgcp9LE9wMnKXbh6XXh3nEuOjDt5QLbay9gRXETCmakQ8pS6xnC+gh/59MDm6VoaZogjwrn9JYUzJMACaPuthgHzBWCC5c0kbXmn5S/hDp3JXStNUAKB7MjSunzPE9zXwA3ctBRVTz8DU4GmYz2n4c9/bT5klRZ6mA4dQ6mDFxC9968Bn1glJwer3m5J1JiGaLxTurnttG8jDfr+scpjOXQskYBz9SrnHBBTqFz4LZpVvEselTRSst3rEl31EzgYpnz88ZViwhUZnWmJJILAxNfRnDhsUZEodUaSwEuQb3kNv7LPkHzObUfTfBHbMbE+SA4v1UJ4K9DgQbj2301uYNue1EjnxqnxjZGji1ACgMJPXBilF1BvTVWpELZBtUr8meAb/Rgy9MFUTBxQUU44qlNgfuEf319NpKu27qxP+oa4GXnk+WedN+XOwNe37onJRsXJ0xqy0pZvTimkvh788c0wiKmlyKeAtPEQrgGtZcq1Y1rzcoXlVLckxdOTvUt9Eab8Ez/oZNZ/myY1Vp+rKWa5uwL4ZOso67ypr7PSlq3Xq6xSZ+cRPAE9cR3Ucs0KSLFNRhEY/DVlFuBc6N8f8I89J3b2Zwuu3OyrPPuk2iprGTTJOuMu19n5TqEHHcgQeI9h6sZ/g1B5xN0HYL/2T0zJlMvyMo2p3+jksjUinRcAK3VV3QaAjX9PZi96bt7h3bkORDHaB0au7AIJI8MHJVC+7oHszTqWGfKAyCU2JJentovyj+3NBeUfEGUQVu1kUTaR5zdYDt2n71ljCFVYrs1/QE0iuR3lnkqESOziLHJXJ8FjkpkZO/IENcsyzWfpvAN5JeRokc8xZqt7vYNUZnVcxz6yLhrizOnfUHUEsDBBQAAAAIAEkHn11A0zz5lAAAAOkAAAAUAAAAVHJlZXMzL1RyZWVzMy5jc3Byb2pdz8EOgjAMgOH7noL4AMyjh9kbeAKN8gITqgGmXUoX5O0dkhjCqemX/9CaC1OHtSS3pj/uirZmGughaZlVaaQdKJUkJkYeWaYTU/AQJdo5iA9STR4h+6DRq30JKstPlJztC0fiHt4oh3Rv9NaX+krO5cSj5QYK2xEbvaYlKoNz9u4QmnaYp9F/mc/UmzvVT+b3QH0BUEsDBBQAAAAIAEkHn13nfqSDFAEAAHIDAAARAAAAVHJlZXMzL0Jpbk5vZGUuY3OFU8lqwzAQvfsrprcUQvIBbnsolPbQ9pCY3hV7Eg8IKWgxhJB/rxa7sRU51UnMzNtGaL2GVxLfssGn6gWYBhJgWoQvEqSNOoHcw1tja2ZICqg50xp0i2iKo91xqvvSlaM4F+DOUVHHDI7JOe5NOWlW0DFusZxDKDq0DhLbUa7vLnroI5ydXdIrTw7PICznZayEvitFiVgLhH9jlxxxYng5mFzeGEu1Q77/tWOoqXgF72h+/PDCsyo0VokBPZnsJDWwHYbTLSS6uYDevhP7dGbHWtH8HcDG2x4jcjkGd4E92WR+XVl41Jrd971N7qTk8MF0Lh88ZF9+gOQTzoBkh0pRg+A+CYkDVHIbLjfvt7p2PMWl+AVQSwMEFAAAAAgASQefXS/ElG3QAQAAwQUAAA8AAABUcmVlczMvVHJlZXMuY3OVVNFumzAUfecrzluxZqWCkLVNlz60D3uppmmNtmcHbhJLzETYrJ2m/PtsDAkEkq1IyHB97rnX5x6otFQbvPzWhn7eB8H1NZZbwlq+UQZTEmkUaxgbqpQ0HEJlENhSvqPShoXBrpTKaBt0aBQK0r5pmdHEkZlojhnCnNYGd82acJRyszW4aQIRY20oRugfPjJW58dzTBvYbbPGLTg6pLUlEp+VYm4bSrdCKtd+AlVkpOeIDmU4avy0DSTBrlrlMoU2wtglzYXWWDoBgj8B7NXff5Tqi+X8ZM/+gGUUshrjke7q7QssoOi1FwwTdj+OXo2hBwF39hsOVeX5OaJ0jEhw3HGsOjklmapUQ2TKMeMjndiK3Ak42LEja2j3wT8liy9LVo71Pu12PXkh82xnOJTmlp3ivrkZD4GzPvBzQ8jOU8cXMs4UiQYpHnihSsKG4yn/V9kn5/rL4mbv8uOojbwL7OeTvcvGqXdO37TnDOhrREe3jh7+VyEzfHU/Ife1hr0e7A/LrvbOSJlTSeQaocFi4ds5hI8dHTs80pvOAHlDjA/oivdUKF3kNPlRSkPPUlE9YG0sxya8wlWbxmxeTfdd5BWF3Zmf1PMeGym3D/bBX1BLAQIUAxQAAAAIAEkHn11EKit3MQMAAFwLAAARAAAAAAAAAAAAAACAAQAAAABUcmVlczMvUHJvZ3JhbS5jc1BLAQIUAxQAAAAIAEkHn11A0zz5lAAAAOkAAAAUAAAAAAAAAAAAAACAAWADAABUcmVlczMvVHJlZXMzLmNzcHJvalBLAQIUAxQAAAAIAEkHn13nfqSDFAEAAHIDAAARAAAAAAAAAAAAAACAASYEAABUcmVlczMvQmluTm9kZS5jc1BLAQIUAxQAAAAIAEkHn10vxJRt0AEAAMEFAAAPAAAAAAAAAAAAAACAAWkFAABUcmVlczMvVHJlZXMuY3NQSwUGAAAAAAQABAD9AAAAZgcAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b2" data-for="c2">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c2">using System;
+
+// Live code: binary trees, lesson 3, accumulating: count and sum. Type a demo number (1-5), or 0 to exit.
+// The project also has BinNode.cs and Trees.cs (T1, T2, Chain, PrintTree).
+class Program
+{
+    // Demo 1: count the nodes: 0 for an empty tree, else 1 + left + right
+    static int Count(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return 0;
+        return 1 + Count(t.GetLeft()) + Count(t.GetRight());
+    }
+
+    static void Demo1()
+    {
+        Console.WriteLine(Count(Trees.T1()) + &quot; &quot; + Count(Trees.T2()) + &quot; &quot; + Count(null));
+    }
+
+    // Demo 2: the same pattern, adding the value instead of 1
+    static int Sum(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return 0;
+        return t.GetValue() + Sum(t.GetLeft()) + Sum(t.GetRight());
+    }
+
+    static void Demo2()
+    {
+        Console.WriteLine(Sum(Trees.T1()) + &quot; &quot; + Sum(Trees.T2()));
+    }
+
+    // Demo 3: a leaf is a second base case
+    static int CountLeaves(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return 0;
+        if (!t.HasLeft() &amp;&amp; !t.HasRight())
+            return 1;
+        return CountLeaves(t.GetLeft()) + CountLeaves(t.GetRight());
+    }
+
+    static void Demo3()
+    {
+        Console.WriteLine(CountLeaves(Trees.T1()) + &quot; &quot; + CountLeaves(Trees.T2()) + &quot; &quot; + CountLeaves(Trees.Chain()));
+    }
+
+    // Demo 4: count by a condition: the node adds 1 only when it fits
+    static int CountEven(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return 0;
+        int me = 0;
+        if (t.GetValue() % 2 == 0)
+            me = 1;
+        return me + CountEven(t.GetLeft()) + CountEven(t.GetRight());
+    }
+
+    static void Demo4()
+    {
+        Console.WriteLine(CountEven(Trees.T1()) + &quot; &quot; + CountEven(Trees.T2()));
+    }
+
+    // Demo 5: nodes with exactly one child
+    static int CountOneChild(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return 0;
+        int me = 0;
+        if (t.HasLeft() != t.HasRight())
+            me = 1;
+        return me + CountOneChild(t.GetLeft()) + CountOneChild(t.GetRight());
+    }
+
+    static void Demo5()
+    {
+        Console.WriteLine(CountOneChild(Trees.T1()) + &quot; &quot; + CountOneChild(Trees.T2()) + &quot; &quot; + CountOneChild(Trees.Chain()));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Count   2 Sum   3 Leaves   4 Count even   5 One child   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i4"><h2>עצים בינאריים, שיעור 4: גובה, מקסימום ומינימום</h2><p>גובה, מקסימום, מינימום, הסכום הגדול ביותר במסלול, והמסלול הקצר ביותר לעלה. אין קלט.</p>
+<div class="row"><button class="dl" id="d3" data-n="Trees4" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b3" data-for="c3">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c3">using System;
+
+// Live code: binary trees, lesson 4, the largest of the two answers: height, max, min depth. Type a demo number (1-5), or 0 to exit.
+// The project also has BinNode.cs and Trees.cs (T1, T2, Chain, PrintTree).
+class Program
+{
+    // Demo 1: height counts edges: -1 for an empty tree, 0 for a leaf
+    static int Height(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return -1;
+        return 1 + Math.Max(Height(t.GetLeft()), Height(t.GetRight()));
+    }
+
+    static void Demo1()
+    {
+        Console.WriteLine(Height(Trees.T1()) + &quot; &quot; + Height(Trees.T2()) + &quot; &quot; + Height(Trees.Chain()) + &quot; &quot; + Height(new BinNode&lt;int&gt;(7)));
+    }
+
+    // Demo 2: the largest value, for a tree that is not empty
+    static int Max(BinNode&lt;int&gt; t)
+    {
+        int max = t.GetValue();
+        if (t.HasLeft())
+            max = Math.Max(max, Max(t.GetLeft()));
+        if (t.HasRight())
+            max = Math.Max(max, Max(t.GetRight()));
+        return max;
+    }
+
+    static void Demo2()
+    {
+        Console.WriteLine(Max(Trees.T1()) + &quot; &quot; + Max(Trees.T2()) + &quot; &quot; + Max(Trees.Chain()));
+    }
+
+    // Demo 3: the same pattern with Math.Min
+    static int Min(BinNode&lt;int&gt; t)
+    {
+        int min = t.GetValue();
+        if (t.HasLeft())
+            min = Math.Min(min, Min(t.GetLeft()));
+        if (t.HasRight())
+            min = Math.Min(min, Min(t.GetRight()));
+        return min;
+    }
+
+    static void Demo3()
+    {
+        Console.WriteLine(Min(Trees.T1()) + &quot; &quot; + Min(Trees.T2()) + &quot; &quot; + Min(Trees.Chain()));
+    }
+
+    // Demo 4: the largest sum on a path from the root to a leaf
+    static int MaxPathSum(BinNode&lt;int&gt; t)
+    {
+        if (!t.HasLeft() &amp;&amp; !t.HasRight())
+            return t.GetValue();
+        int best = int.MinValue;
+        if (t.HasLeft())
+            best = Math.Max(best, MaxPathSum(t.GetLeft()));
+        if (t.HasRight())
+            best = Math.Max(best, MaxPathSum(t.GetRight()));
+        return t.GetValue() + best;
+    }
+
+    static void Demo4()
+    {
+        Console.WriteLine(MaxPathSum(Trees.T1()) + &quot; &quot; + MaxPathSum(Trees.T2()) + &quot; &quot; + MaxPathSum(Trees.Chain()));
+    }
+
+    // Demo 5: the shortest path from the root to a leaf, in edges.
+    // A node with one child is not a leaf, so Math.Min on both sides is wrong there.
+    static int MinDepth(BinNode&lt;int&gt; t)
+    {
+        if (!t.HasLeft() &amp;&amp; !t.HasRight())
+            return 0;
+        if (!t.HasLeft())
+            return 1 + MinDepth(t.GetRight());
+        if (!t.HasRight())
+            return 1 + MinDepth(t.GetLeft());
+        return 1 + Math.Min(MinDepth(t.GetLeft()), MinDepth(t.GetRight()));
+    }
+
+    static int WrongMinDepth(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return -1;
+        return 1 + Math.Min(WrongMinDepth(t.GetLeft()), WrongMinDepth(t.GetRight()));
+    }
+
+    static void Demo5()
+    {
+        Console.WriteLine(MinDepth(Trees.T1()) + &quot; &quot; + MinDepth(Trees.T2()) + &quot; &quot; + MinDepth(Trees.Chain()));
+        Console.WriteLine(&quot;wrong: &quot; + WrongMinDepth(Trees.T1()) + &quot; &quot; + WrongMinDepth(Trees.T2()) + &quot; &quot; + WrongMinDepth(Trees.Chain()));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Height   2 Max   3 Min   4 Max path sum   5 Min depth   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i5"><h2>עצים בינאריים, שיעור 5: קיים ולכל</h2><p>פעולת קיים, פעולת לכל, תנאי על הבנים, ספירת קריאות, והטעות של עצירה באמצע. אין קלט.</p>
+<div class="row"><button class="dl" id="d4" data-n="Trees5" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b4" data-for="c4">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c4">using System;
+
+// Live code: binary trees, lesson 5, true or false: exists and for all. Type a demo number (1-5), or 0 to exit.
+// The project also has BinNode.cs and Trees.cs (T1, T2, Chain, PrintTree).
+class Program
+{
+    // Demo 1: exists: an empty tree has nothing, so false. Otherwise me, or the left, or the right.
+    static bool Exists(BinNode&lt;int&gt; t, int x)
+    {
+        if (t == null)
+            return false;
+        return t.GetValue() == x || Exists(t.GetLeft(), x) || Exists(t.GetRight(), x);
+    }
+
+    static void Demo1()
+    {
+        Console.WriteLine(Exists(Trees.T1(), 7) + &quot; &quot; + Exists(Trees.T1(), 3) + &quot; &quot; + Exists(Trees.T2(), 4));
+    }
+
+    // Demo 2: for all: an empty tree has no exception, so true. Otherwise me, and the left, and the right.
+    static bool AllLess(BinNode&lt;int&gt; t, int x)
+    {
+        if (t == null)
+            return true;
+        return t.GetValue() &lt; x &amp;&amp; AllLess(t.GetLeft(), x) &amp;&amp; AllLess(t.GetRight(), x);
+    }
+
+    static void Demo2()
+    {
+        Console.WriteLine(AllLess(Trees.T1(), 10) + &quot; &quot; + AllLess(Trees.T1(), 9) + &quot; &quot; + AllLess(Trees.T2(), 9));
+    }
+
+    // Demo 3: for all, with a condition on the children: every node has 0 or 2 children
+    static bool IsFull(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return true;
+        if (t.HasLeft() != t.HasRight())
+            return false;
+        return IsFull(t.GetLeft()) &amp;&amp; IsFull(t.GetRight());
+    }
+
+    static void Demo3()
+    {
+        BinNode&lt;int&gt; small = new BinNode&lt;int&gt;(new BinNode&lt;int&gt;(1), 2, new BinNode&lt;int&gt;(3));
+        Console.WriteLine(IsFull(Trees.T1()) + &quot; &quot; + IsFull(Trees.T2()) + &quot; &quot; + IsFull(small));
+    }
+
+    // Demo 4: || stops at the first true, so Exists may not visit the whole tree
+    static int calls = 0;
+
+    static bool ExistsCount(BinNode&lt;int&gt; t, int x)
+    {
+        calls++;
+        if (t == null)
+            return false;
+        return t.GetValue() == x || ExistsCount(t.GetLeft(), x) || ExistsCount(t.GetRight(), x);
+    }
+
+    static void Demo4()
+    {
+        calls = 0;
+        ExistsCount(Trees.T1(), 9);
+        Console.Write(&quot;find 9: &quot; + calls + &quot; calls   &quot;);
+        calls = 0;
+        ExistsCount(Trees.T1(), 3);
+        Console.WriteLine(&quot;find 3: &quot; + calls + &quot; calls&quot;);
+    }
+
+    // Demo 5: a common bug: returning true as soon as one node fits
+    static bool BadAllOdd(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return true;
+        if (t.GetValue() % 2 != 0)
+            return true;
+        return false;
+    }
+
+    static bool AllOdd(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return true;
+        return t.GetValue() % 2 != 0 &amp;&amp; AllOdd(t.GetLeft()) &amp;&amp; AllOdd(t.GetRight());
+    }
+
+    static void Demo5()
+    {
+        Console.WriteLine(&quot;bad: &quot; + BadAllOdd(Trees.T1()) + &quot;   right: &quot; + AllOdd(Trees.T1()));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Exists   2 All less   3 Is full   4 Calls   5 Bug   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i6"><h2>עצים בינאריים, שיעור 6: רמות ומסלולים</h2><p>הדפסת רמה, ספירה ברמה, עומק בפרמטר, הדפסת מסלולים, ורמה של ערך. אין קלט.</p>
+<div class="row"><button class="dl" id="d5" data-n="Trees6" data-z="UEsDBBQAAAAIAEkHn13qu+8M2QMAAEwNAAARAAAAVHJlZXM2L1Byb2dyYW0uY3OtV01z2jAQvfMrtj5k7MFxMR/tDJTOtEmmPaRpp2Has7AFVjEWY8n5mJT/3pVkwMIG0qa+GEtPu6t9u0+iECybw+2jkHQ5arVev4Zrdkch4jEdwpRlJH8EmVMqfEipEDyDNz4QWJGcLKmkOciESJhzKiDm99kQUXc0FUCyGEEyEQFMHlcUl8R0ySErllNc5IbnA88HnkMHJAf6wGSgfE8SCquc/6KRBJIKDgkR8JFlNxhOEBmrExWN+nAnoQ+Trg8XCWGZD99ylkk16wWtKCVC4AifY5ytpxbgg/YvVQzhEH0gFEOnkKFlAXxm4oZFAFckSgDTsdIb8mEBcyoFiCVJUwx9+ghhoO0JSSSL4I6z2Pi+VibcMtx3OPAepA/K08LTK0wc6mEzcCWMx5iQNPW2w+rJqSzybGRBFwra2eGerBUXPBM8pcHPnEnqyuATlT9IWlDXgzY44Hijow7W21+VXWgr13QmXU+l4BzCipV93Hc2T2rAdauWJZX+0N3PRcWa4XYSKlvdikN7hw7Ab7C2VTfRPWrimmWYHSvOTXV0h1j8xYHqqO5I8XqhkB/+K/HQOU59BRnukOWIFU8DhVgPdcjfsNetsWfvOoQx7EjcxTfDVnd1QhDQGeHr3Rj6+G63vSO17Ji8Oxj3QtXyUP+0t4AisDCFbtfEcwnvDTXVMV3JZCdkgMJTkTlfS4/CkUzcowxEfInIKYkWUKz2y+K2WF4qc6KxJrSnF9VFOWJCblfcWZRvpjXte5gt5zvQUd57Nd7r6d25qLZxpxQhK4Zqk3a8Zl76hhd1iACeBDOS77MjJLb93FDDhBF1GgOeR1RpeErJrFmov5Embow57fAFcq3jHZtXG+pibHf3Kxl8JsIwBmdnYL5Ldo50hk64jnRPBM3WrDo4AduWQgV3oAr6zdptjFVJd5xmTgeGU9PVKKsE7lRu9E3gPFQZYVJRmXF8ZRqrLh/7/aU7/+ussbseXtRk56HNj8UfLnxoXKWdVRai/xSTj2WwidQi5KHedht/etmrMcbR6EhN12TA8rFls8HJAVYH/6jp9YLcRoKa/NZq/epMeHCmV1eDarBf8Jr3DB1yQlOWZZkBdM2JoYRhM9RTYqQqUOdI4EgfdBnjr4GJSc0C3k+v8HJ68FxxHZXBoXXwlDoSJZxFFHO3WfCdkrh6DqnnPmEpBbfEIvFOxzl0zRP3TKKslWC7PmykeiIiKDghHpnlrWsE05ySxegAslsiuyeRvRLZO4nsl8j+SeSgRA6OIGM6I0Uqh02U33AQBSZH/clwmk2sra+TLOrYnkPhuizXdesPUEsDBBQAAAAIAEkHn11A0zz5lAAAAOkAAAAUAAAAVHJlZXM2L1RyZWVzNi5jc3Byb2pdz8EOgjAMgOH7noL4AMyjh9kbeAKN8gITqgGmXUoX5O0dkhjCqemX/9CaC1OHtSS3pj/uirZmGughaZlVaaQdKJUkJkYeWaYTU/AQJdo5iA9STR4h+6DRq30JKstPlJztC0fiHt4oh3Rv9NaX+krO5cSj5QYK2xEbvaYlKoNz9u4QmnaYp9F/mc/UmzvVT+b3QH0BUEsDBBQAAAAIAEkHn13nfqSDFAEAAHIDAAARAAAAVHJlZXM2L0Jpbk5vZGUuY3OFU8lqwzAQvfsrprcUQvIBbnsolPbQ9pCY3hV7Eg8IKWgxhJB/rxa7sRU51UnMzNtGaL2GVxLfssGn6gWYBhJgWoQvEqSNOoHcw1tja2ZICqg50xp0i2iKo91xqvvSlaM4F+DOUVHHDI7JOe5NOWlW0DFusZxDKDq0DhLbUa7vLnroI5ydXdIrTw7PICznZayEvitFiVgLhH9jlxxxYng5mFzeGEu1Q77/tWOoqXgF72h+/PDCsyo0VokBPZnsJDWwHYbTLSS6uYDevhP7dGbHWtH8HcDG2x4jcjkGd4E92WR+XVl41Jrd971N7qTk8MF0Lh88ZF9+gOQTzoBkh0pRg+A+CYkDVHIbLjfvt7p2PMWl+AVQSwMEFAAAAAgASQefXS/ElG3QAQAAwQUAAA8AAABUcmVlczYvVHJlZXMuY3OVVNFumzAUfecrzluxZqWCkLVNlz60D3uppmmNtmcHbhJLzETYrJ2m/PtsDAkEkq1IyHB97rnX5x6otFQbvPzWhn7eB8H1NZZbwlq+UQZTEmkUaxgbqpQ0HEJlENhSvqPShoXBrpTKaBt0aBQK0r5pmdHEkZlojhnCnNYGd82acJRyszW4aQIRY20oRugfPjJW58dzTBvYbbPGLTg6pLUlEp+VYm4bSrdCKtd+AlVkpOeIDmU4avy0DSTBrlrlMoU2wtglzYXWWDoBgj8B7NXff5Tqi+X8ZM/+gGUUshrjke7q7QssoOi1FwwTdj+OXo2hBwF39hsOVeX5OaJ0jEhw3HGsOjklmapUQ2TKMeMjndiK3Ak42LEja2j3wT8liy9LVo71Pu12PXkh82xnOJTmlp3ivrkZD4GzPvBzQ8jOU8cXMs4UiQYpHnihSsKG4yn/V9kn5/rL4mbv8uOojbwL7OeTvcvGqXdO37TnDOhrREe3jh7+VyEzfHU/Ife1hr0e7A/LrvbOSJlTSeQaocFi4ds5hI8dHTs80pvOAHlDjA/oivdUKF3kNPlRSkPPUlE9YG0sxya8wlWbxmxeTfdd5BWF3Zmf1PMeGym3D/bBX1BLAQIUAxQAAAAIAEkHn13qu+8M2QMAAEwNAAARAAAAAAAAAAAAAACAAQAAAABUcmVlczYvUHJvZ3JhbS5jc1BLAQIUAxQAAAAIAEkHn11A0zz5lAAAAOkAAAAUAAAAAAAAAAAAAACAAQgEAABUcmVlczYvVHJlZXM2LmNzcHJvalBLAQIUAxQAAAAIAEkHn13nfqSDFAEAAHIDAAARAAAAAAAAAAAAAACAAc4EAABUcmVlczYvQmluTm9kZS5jc1BLAQIUAxQAAAAIAEkHn10vxJRt0AEAAMEFAAAPAAAAAAAAAAAAAACAAREGAABUcmVlczYvVHJlZXMuY3NQSwUGAAAAAAQABAD9AAAADggAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b5" data-for="c5">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c5">using System;
+
+// Live code: binary trees, lesson 6, a parameter that goes down: levels and paths. Type a demo number (1-5), or 0 to exit.
+// The project also has BinNode.cs and Trees.cs (T1, T2, Chain, PrintTree).
+class Program
+{
+    // Demo 1: print the nodes of level k. Each step down, k gets smaller by 1.
+    static void PrintLevel(BinNode&lt;int&gt; t, int k)
+    {
+        if (t == null)
+            return;
+        if (k == 0)
+        {
+            Console.Write(t.GetValue() + &quot; &quot;);
+            return;
+        }
+        PrintLevel(t.GetLeft(), k - 1);
+        PrintLevel(t.GetRight(), k - 1);
+    }
+
+    static void Demo1()
+    {
+        PrintLevel(Trees.T1(), 2);
+        Console.Write(&quot;  |  &quot;);
+        PrintLevel(Trees.T2(), 2);
+        Console.WriteLine();
+    }
+
+    // Demo 2: count the nodes of level k
+    static int CountAtLevel(BinNode&lt;int&gt; t, int k)
+    {
+        if (t == null)
+            return 0;
+        if (k == 0)
+            return 1;
+        return CountAtLevel(t.GetLeft(), k - 1) + CountAtLevel(t.GetRight(), k - 1);
+    }
+
+    static void Demo2()
+    {
+        BinNode&lt;int&gt; t1 = Trees.T1();
+        for (int k = 0; k &lt;= 4; k++)
+            Console.Write(&quot;level &quot; + k + &quot;: &quot; + CountAtLevel(t1, k) + &quot;   &quot;);
+        Console.WriteLine();
+    }
+
+    // Demo 3: the depth goes down as a parameter, and the answer comes back up
+    static int SumDepths(BinNode&lt;int&gt; t, int depth)
+    {
+        if (t == null)
+            return 0;
+        return depth + SumDepths(t.GetLeft(), depth + 1) + SumDepths(t.GetRight(), depth + 1);
+    }
+
+    static void Demo3()
+    {
+        Console.WriteLine(SumDepths(Trees.T1(), 0) + &quot; &quot; + SumDepths(Trees.T2(), 0));
+    }
+
+    // Demo 4: the path so far goes down as a string, and is printed at each leaf
+    static void PrintPaths(BinNode&lt;int&gt; t, string path)
+    {
+        if (t == null)
+            return;
+        path = path + t.GetValue() + &quot; &quot;;
+        if (!t.HasLeft() &amp;&amp; !t.HasRight())
+            Console.WriteLine(path);
+        PrintPaths(t.GetLeft(), path);
+        PrintPaths(t.GetRight(), path);
+    }
+
+    static void Demo4()
+    {
+        PrintPaths(Trees.T1(), &quot;&quot;);
+    }
+
+    // Demo 5: the level of a value, or -1 if it is not in the tree
+    static int LevelOf(BinNode&lt;int&gt; t, int x, int depth)
+    {
+        if (t == null)
+            return -1;
+        if (t.GetValue() == x)
+            return depth;
+        int left = LevelOf(t.GetLeft(), x, depth + 1);
+        if (left != -1)
+            return left;
+        return LevelOf(t.GetRight(), x, depth + 1);
+    }
+
+    static void Demo5()
+    {
+        BinNode&lt;int&gt; t1 = Trees.T1();
+        Console.WriteLine(LevelOf(t1, 7, 0) + &quot; &quot; + LevelOf(t1, 1, 0) + &quot; &quot; + LevelOf(t1, 3, 0));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Print level   2 Count at level   3 Sum of depths   4 Paths   5 Level of   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i7"><h2>עצים בינאריים, שיעור 7: מציאת צומת והורה</h2><p>מציאת צומת, מציאת הורה, צאצא, אחים ומחיקת עלה. אין קלט.</p>
+<div class="row"><button class="dl" id="d6" data-n="Trees7" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b6" data-for="c6">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c6">using System;
+
+// Live code: binary trees, lesson 7, finding a node and its parent. Type a demo number (1-5), or 0 to exit.
+// The project also has BinNode.cs and Trees.cs (T1, T2, Chain, PrintTree).
+class Program
+{
+    // Demo 1: return the node itself, or null if the value is not in the tree
+    static BinNode&lt;int&gt; Find(BinNode&lt;int&gt; t, int x)
+    {
+        if (t == null)
+            return null;
+        if (t.GetValue() == x)
+            return t;
+        BinNode&lt;int&gt; left = Find(t.GetLeft(), x);
+        if (left != null)
+            return left;
+        return Find(t.GetRight(), x);
+    }
+
+    static void Demo1()
+    {
+        BinNode&lt;int&gt; t1 = Trees.T1();
+        BinNode&lt;int&gt; p = Find(t1, 7);
+        Console.WriteLine(p.GetValue() + &quot; &quot; + p.GetLeft().GetValue() + &quot; &quot; + (Find(t1, 3) == null));
+    }
+
+    // Demo 2: the parent looks down at its children
+    static BinNode&lt;int&gt; FindParent(BinNode&lt;int&gt; t, int x)
+    {
+        if (t == null)
+            return null;
+        if (t.HasLeft() &amp;&amp; t.GetLeft().GetValue() == x)
+            return t;
+        if (t.HasRight() &amp;&amp; t.GetRight().GetValue() == x)
+            return t;
+        BinNode&lt;int&gt; left = FindParent(t.GetLeft(), x);
+        if (left != null)
+            return left;
+        return FindParent(t.GetRight(), x);
+    }
+
+    static void Demo2()
+    {
+        BinNode&lt;int&gt; t1 = Trees.T1();
+        Console.WriteLine(FindParent(t1, 1).GetValue() + &quot; &quot; + FindParent(t1, 6).GetValue() + &quot; &quot; + (FindParent(t1, 5) == null));
+    }
+
+    // Demo 3: is b inside the subtree of a? Find a, then search below it.
+    static bool Exists(BinNode&lt;int&gt; t, int x)
+    {
+        if (t == null)
+            return false;
+        return t.GetValue() == x || Exists(t.GetLeft(), x) || Exists(t.GetRight(), x);
+    }
+
+    static bool IsAncestor(BinNode&lt;int&gt; t, int a, int b)
+    {
+        BinNode&lt;int&gt; p = Find(t, a);
+        return p != null &amp;&amp; Exists(p, b);
+    }
+
+    static void Demo3()
+    {
+        BinNode&lt;int&gt; t1 = Trees.T1();
+        Console.WriteLine(IsAncestor(t1, 9, 1) + &quot; &quot; + IsAncestor(t1, 2, 1) + &quot; &quot; + IsAncestor(t1, 5, 6));
+    }
+
+    // Demo 4: siblings have the same parent
+    static bool Siblings(BinNode&lt;int&gt; t, int a, int b)
+    {
+        BinNode&lt;int&gt; p = FindParent(t, a);
+        return p != null &amp;&amp; p.HasLeft() &amp;&amp; p.HasRight()
+            &amp;&amp; (p.GetLeft().GetValue() == b || p.GetRight().GetValue() == b);
+    }
+
+    static void Demo4()
+    {
+        BinNode&lt;int&gt; t1 = Trees.T1();
+        Console.WriteLine(Siblings(t1, 4, 7) + &quot; &quot; + Siblings(t1, 7, 2) + &quot; &quot; + Siblings(t1, 9, 2));
+    }
+
+    // Demo 5: remove a leaf: the parent sets that child to null
+    static void RemoveLeaf(BinNode&lt;int&gt; t, int x)
+    {
+        BinNode&lt;int&gt; p = FindParent(t, x);
+        if (p.HasLeft() &amp;&amp; p.GetLeft().GetValue() == x)
+            p.SetLeft(null);
+        else
+            p.SetRight(null);
+    }
+
+    static void Demo5()
+    {
+        BinNode&lt;int&gt; t1 = Trees.T1();
+        RemoveLeaf(t1, 1);
+        RemoveLeaf(t1, 6);
+        Trees.PrintTree(t1, 0);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Find   2 Parent   3 Ancestor   4 Siblings   5 Remove leaf   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i8"><h2>עצים בינאריים, שיעור 8: סריקה לפי רמות עם תור</h2><p>סריקה לפי רמות, מה מחכה בתור, ספירה עם תור, שורה לכל רמה, והצומת הראשון בכל רמה. אין קלט.</p>
+<div class="row"><button class="dl" id="d7" data-n="Trees8" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b7" data-for="c7">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c7">using System;
+
+// Live code: binary trees, lesson 8, level order with a queue. Type a demo number (1-5), or 0 to exit.
+// The project also has BinNode.cs, Queue.cs and Trees.cs (T1, T2, Chain, PrintTree).
+class Program
+{
+    // Demo 1: level order: take a node out of the queue, print it, put its children in
+    static void LevelOrder(BinNode&lt;int&gt; t)
+    {
+        Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+        q.Insert(t);
+        while (!q.IsEmpty())
+        {
+            BinNode&lt;int&gt; p = q.Remove();
+            Console.Write(p.GetValue() + &quot; &quot;);
+            if (p.HasLeft())
+                q.Insert(p.GetLeft());
+            if (p.HasRight())
+                q.Insert(p.GetRight());
+        }
+        Console.WriteLine();
+    }
+
+    static void Demo1()
+    {
+        LevelOrder(Trees.T1());
+        LevelOrder(Trees.T2());
+    }
+
+    // Demo 2: the same loop, printing what waits in the queue after each step
+    static string Waiting(Queue&lt;BinNode&lt;int&gt;&gt; q)
+    {
+        Queue&lt;BinNode&lt;int&gt;&gt; temp = new Queue&lt;BinNode&lt;int&gt;&gt;();
+        string s = &quot;&quot;;
+        while (!q.IsEmpty())
+        {
+            BinNode&lt;int&gt; p = q.Remove();
+            s = s + p.GetValue() + &quot; &quot;;
+            temp.Insert(p);
+        }
+        while (!temp.IsEmpty())
+            q.Insert(temp.Remove());
+        return s;
+    }
+
+    static void Demo2()
+    {
+        Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+        q.Insert(Trees.T2());
+        while (!q.IsEmpty())
+        {
+            BinNode&lt;int&gt; p = q.Remove();
+            if (p.HasLeft())
+                q.Insert(p.GetLeft());
+            if (p.HasRight())
+                q.Insert(p.GetRight());
+            Console.WriteLine(&quot;out: &quot; + p.GetValue() + &quot;   waiting: &quot; + Waiting(q));
+        }
+    }
+
+    // Demo 3: any accumulate can run on the queue loop instead of recursion
+    static int CountWithQueue(BinNode&lt;int&gt; t)
+    {
+        int count = 0;
+        Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+        q.Insert(t);
+        while (!q.IsEmpty())
+        {
+            BinNode&lt;int&gt; p = q.Remove();
+            count++;
+            if (p.HasLeft())
+                q.Insert(p.GetLeft());
+            if (p.HasRight())
+                q.Insert(p.GetRight());
+        }
+        return count;
+    }
+
+    static void Demo3()
+    {
+        Console.WriteLine(CountWithQueue(Trees.T1()) + &quot; &quot; + CountWithQueue(Trees.T2()) + &quot; &quot; + CountWithQueue(Trees.Chain()));
+    }
+
+    // Demo 4: a null in the queue marks the end of a level
+    static void ByLevels(BinNode&lt;int&gt; t)
+    {
+        Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+        q.Insert(t);
+        q.Insert(null);
+        while (!q.IsEmpty())
+        {
+            BinNode&lt;int&gt; p = q.Remove();
+            if (p == null)
+            {
+                Console.WriteLine();
+                if (!q.IsEmpty())
+                    q.Insert(null);
+            }
+            else
+            {
+                Console.Write(p.GetValue() + &quot; &quot;);
+                if (p.HasLeft())
+                    q.Insert(p.GetLeft());
+                if (p.HasRight())
+                    q.Insert(p.GetRight());
+            }
+        }
+    }
+
+    static void Demo4()
+    {
+        ByLevels(Trees.T1());
+    }
+
+    // Demo 5: the first node of each level is the one right after a marker
+    static void LeftView(BinNode&lt;int&gt; t)
+    {
+        Queue&lt;BinNode&lt;int&gt;&gt; q = new Queue&lt;BinNode&lt;int&gt;&gt;();
+        q.Insert(t);
+        q.Insert(null);
+        bool first = true;
+        while (!q.IsEmpty())
+        {
+            BinNode&lt;int&gt; p = q.Remove();
+            if (p == null)
+            {
+                first = true;
+                if (!q.IsEmpty())
+                    q.Insert(null);
+            }
+            else
+            {
+                if (first)
+                    Console.Write(p.GetValue() + &quot; &quot;);
+                first = false;
+                if (p.HasLeft())
+                    q.Insert(p.GetLeft());
+                if (p.HasRight())
+                    q.Insert(p.GetRight());
+            }
+        }
+        Console.WriteLine();
+    }
+
+    static void Demo5()
+    {
+        LeftView(Trees.T1());
+        LeftView(Trees.T2());
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Level order   2 Queue steps   3 Count   4 By levels   5 Left view   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i9"><h2>עצים בינאריים, שיעור 9: רקורסיה בתוך רקורסיה</h2><p>עץ מאוזן, תנאי על סכומים, עבודה שחוזרת, וספירת קריאות בשרוך ובעץ מלא. אין קלט.</p>
+<div class="row"><button class="dl" id="d8" data-n="Trees9" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b8" data-for="c8">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c8">using System;
+
+// Live code: binary trees, lesson 9, a recursive method that calls another recursive method. Type a demo number (1-5), or 0 to exit.
+// The project also has BinNode.cs and Trees.cs (T1, T2, Chain, PrintTree).
+class Program
+{
+    static int Height(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return -1;
+        return 1 + Math.Max(Height(t.GetLeft()), Height(t.GetRight()));
+    }
+
+    static int Count(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return 0;
+        return 1 + Count(t.GetLeft()) + Count(t.GetRight());
+    }
+
+    static int sumCalls = 0;
+
+    static int Sum(BinNode&lt;int&gt; t)
+    {
+        sumCalls++;
+        if (t == null)
+            return 0;
+        return t.GetValue() + Sum(t.GetLeft()) + Sum(t.GetRight());
+    }
+
+    // Demo 1: balanced: at every node, the heights of the two subtrees differ by at most 1
+    static bool IsBalanced(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return true;
+        int diff = Math.Abs(Height(t.GetLeft()) - Height(t.GetRight()));
+        return diff &lt;= 1 &amp;&amp; IsBalanced(t.GetLeft()) &amp;&amp; IsBalanced(t.GetRight());
+    }
+
+    static void Demo1()
+    {
+        Console.WriteLine(IsBalanced(Trees.T1()) + &quot; &quot; + IsBalanced(Trees.T2()) + &quot; &quot; + IsBalanced(Trees.Chain()));
+    }
+
+    // Demo 2: count the nodes whose left subtree has a bigger sum than the right one
+    static int LeftHeavy(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return 0;
+        int me = 0;
+        if (Sum(t.GetLeft()) &gt; Sum(t.GetRight()))
+            me = 1;
+        return me + LeftHeavy(t.GetLeft()) + LeftHeavy(t.GetRight());
+    }
+
+    static void Demo2()
+    {
+        Console.WriteLine(LeftHeavy(Trees.T1()) + &quot; &quot; + LeftHeavy(Trees.T2()));
+    }
+
+    // Demo 3: see the repeated work: each node counts its whole subtree again
+    static void Sizes(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return;
+        Console.WriteLine(t.GetValue() + &quot;: left &quot; + Count(t.GetLeft()) + &quot;, right &quot; + Count(t.GetRight()));
+        Sizes(t.GetLeft());
+        Sizes(t.GetRight());
+    }
+
+    static void Demo3()
+    {
+        Sizes(Trees.T2());
+    }
+
+    // A chain of n nodes, each one the right child of the one before
+    static BinNode&lt;int&gt; RightChain(int n)
+    {
+        BinNode&lt;int&gt; t = null;
+        for (int i = n; i &gt;= 1; i--)
+            t = new BinNode&lt;int&gt;(null, i, t);
+        return t;
+    }
+
+    // A full tree with the given number of levels
+    static BinNode&lt;int&gt; Full(int levels)
+    {
+        if (levels == 0)
+            return null;
+        return new BinNode&lt;int&gt;(Full(levels - 1), levels, Full(levels - 1));
+    }
+
+    // Demo 4: LeftHeavy on a chain: doubling n multiplies the Sum calls by about 4
+    static void Demo4()
+    {
+        for (int n = 10; n &lt;= 40; n = n * 2)
+        {
+            sumCalls = 0;
+            LeftHeavy(RightChain(n));
+            Console.WriteLine(&quot;chain of &quot; + n + &quot;: &quot; + sumCalls + &quot; Sum calls&quot;);
+        }
+    }
+
+    // Demo 5: the same 15 nodes, as a full tree and as a chain
+    static void Demo5()
+    {
+        sumCalls = 0;
+        LeftHeavy(Full(4));
+        Console.Write(&quot;full tree of 15: &quot; + sumCalls + &quot; Sum calls   &quot;);
+        sumCalls = 0;
+        LeftHeavy(RightChain(15));
+        Console.WriteLine(&quot;chain of 15: &quot; + sumCalls + &quot; Sum calls&quot;);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Balanced   2 Left heavy   3 Sizes   4 Sum calls on chains   5 Full vs chain   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i10"><h2>עצים בינאריים, שיעור 10: שאלה הפוכה ושאלת בגרות</h2><p>שחזור עץ מתחילית ותוכית, עץ מדורג בשתי דרכים, ומראה שבונה עץ חדש. אין קלט.</p>
+<div class="row"><button class="dl" id="d9" data-n="Trees10" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b9" data-for="c9">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c9">using System;
+
+// Live code: binary trees, lesson 10, inverse questions and a bagrut question. Type a demo number (1-5), or 0 to exit.
+// The project also has BinNode.cs and Trees.cs (T1, T2, Chain, PrintTree).
+class Program
+{
+    static void Pre(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return;
+        Console.Write(t.GetValue() + &quot; &quot;);
+        Pre(t.GetLeft());
+        Pre(t.GetRight());
+    }
+
+    static void In(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return;
+        In(t.GetLeft());
+        Console.Write(t.GetValue() + &quot; &quot;);
+        In(t.GetRight());
+    }
+
+    static void Post(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return;
+        Post(t.GetLeft());
+        Post(t.GetRight());
+        Console.Write(t.GetValue() + &quot; &quot;);
+    }
+
+    // Demo 1: one traversal is not enough: two different trees, the same pre order
+    static void Demo1()
+    {
+        BinNode&lt;int&gt; a = new BinNode&lt;int&gt;(new BinNode&lt;int&gt;(2), 1, new BinNode&lt;int&gt;(3));
+        BinNode&lt;int&gt; b = new BinNode&lt;int&gt;(new BinNode&lt;int&gt;(null, 2, new BinNode&lt;int&gt;(3)), 1, null);
+        Console.Write(&quot;a pre: &quot;); Pre(a); Console.Write(&quot;  in: &quot;); In(a); Console.WriteLine();
+        Console.Write(&quot;b pre: &quot;); Pre(b); Console.Write(&quot;  in: &quot;); In(b); Console.WriteLine();
+    }
+
+    // Demo 2: pre order gives the root, in order splits the rest into left and right
+    static BinNode&lt;int&gt; Build(int[] pre, int preStart, int[] inOrder, int inStart, int size)
+    {
+        if (size == 0)
+            return null;
+        int root = pre[preStart];
+        int k = inStart;
+        while (inOrder[k] != root)
+            k++;
+        int leftSize = k - inStart;
+        BinNode&lt;int&gt; left = Build(pre, preStart + 1, inOrder, inStart, leftSize);
+        BinNode&lt;int&gt; right = Build(pre, preStart + 1 + leftSize, inOrder, k + 1, size - 1 - leftSize);
+        return new BinNode&lt;int&gt;(left, root, right);
+    }
+
+    static void Demo2()
+    {
+        int[] pre = { 3, 8, 2, 1, 5, 4 };
+        int[] inOrder = { 2, 8, 1, 3, 4, 5 };
+        BinNode&lt;int&gt; t = Build(pre, 0, inOrder, 0, pre.Length);
+        Trees.PrintTree(t, 0);
+        Console.Write(&quot;post: &quot;); Post(t); Console.WriteLine();
+    }
+
+    // Demo 3: a bagrut style question. A tree is graded if every node holds the size of its subtree.
+    static int Count(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return 0;
+        return 1 + Count(t.GetLeft()) + Count(t.GetRight());
+    }
+
+    static bool IsGraded(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return true;
+        return t.GetValue() == Count(t) &amp;&amp; IsGraded(t.GetLeft()) &amp;&amp; IsGraded(t.GetRight());
+    }
+
+    static BinNode&lt;int&gt; GradedExample()
+    {
+        return new BinNode&lt;int&gt;(new BinNode&lt;int&gt;(1), 4, new BinNode&lt;int&gt;(null, 2, new BinNode&lt;int&gt;(1)));
+    }
+
+    static void Demo3()
+    {
+        Console.WriteLine(IsGraded(Trees.T1()) + &quot; &quot; + IsGraded(GradedExample()));
+    }
+
+    // Demo 4: the same check in O(n): return the size, or -1 if a node does not fit
+    static int GradedSize(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return 0;
+        int left = GradedSize(t.GetLeft());
+        int right = GradedSize(t.GetRight());
+        if (left == -1 || right == -1 || t.GetValue() != 1 + left + right)
+            return -1;
+        return 1 + left + right;
+    }
+
+    static void Demo4()
+    {
+        Console.WriteLine(GradedSize(Trees.T1()) + &quot; &quot; + GradedSize(GradedExample()));
+    }
+
+    // Demo 5: build a new tree: the mirror image
+    static BinNode&lt;int&gt; Mirror(BinNode&lt;int&gt; t)
+    {
+        if (t == null)
+            return null;
+        return new BinNode&lt;int&gt;(Mirror(t.GetRight()), t.GetValue(), Mirror(t.GetLeft()));
+    }
+
+    static void Demo5()
+    {
+        BinNode&lt;int&gt; t2 = Trees.T2();
+        BinNode&lt;int&gt; m = Mirror(t2);
+        Trees.PrintTree(m, 0);
+        Console.Write(&quot;mirror pre: &quot;); Pre(m); Console.Write(&quot;  original pre: &quot;); Pre(t2); Console.WriteLine();
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Same pre order   2 Rebuild   3 Graded   4 Graded O(n)   5 Mirror   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

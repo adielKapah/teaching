@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>שיעור 15 – בדיקה עצמית ותרגול המשך, פרק ראשון (סימולציה 2)</title><link href="../../assets/style.css" rel="stylesheet"/><link href="../../manifest.webmanifest" rel="manifest"/><meta content="#2f5bd3" name="theme-color"/><link href="../../assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/><meta content="yes" name="apple-mobile-web-app-capable"/><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ"ח י"ב</a> › <a href="../../cs-12/11-bagrut-period/index.html">תקופת בגרויות (חזרה וסימולציות)</a></nav>
+<p class="dl">⬇ <a download="" href="lesson-15-worksheet.docx">הורדה כקובץ Word</a></p><h1 id="שיעור-15-בדיקה-עצמית-ותרגול-המשך-פרק-ראשון">שיעור 15 – בדיקה
+עצמית ותרגול המשך, פרק ראשון</h1>
+<h2 id="חלק-1-ניקוד-קודי-טעות-ובחירת-שאלות">חלק 1 – ניקוד, קודי טעות
+ובחירת שאלות</h2><p class="lock"><img src="https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_32dp.png" alt="Google Drive" style="height:1em;width:auto;vertical-align:-0.15em"> המבחן והפתרון ב-Drive (למורה בלבד): <a href="https://drive.google.com/drive/folders/1a5yCge6aD5m80d6c70pfrJwPgdO8Z-lY" rel="noopener" target="_blank">פתיחת התיקייה</a></p><h2 id="רמה-א-מצאו-את-הטעות">רמה א' – מצאו את הטעות</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>תלמיד כתב את PriorityInsert מהסימולציה כך:</p>
+<pre class="csharp"><code>1   public static void PriorityInsert(Queue&lt;Patient&gt; q, Patient p)
+2   {
+3       Queue&lt;Patient&gt; tmp = new Queue&lt;Patient&gt;();
+4       while (q.Head().GetUrgency() &gt; p.GetUrgency() &amp;&amp; !q.IsEmpty())
+5           tmp.Insert(q.Remove());
+6       tmp.Insert(p);
+7       while (!q.IsEmpty())
+8           tmp.Insert(q.Remove());
+9       while (!tmp.IsEmpty())
+10          q.Insert(tmp.Remove());
+11  }</code></pre>
+<p>א. עקבו אחרי הקוד עבור התור [(11,5), (12,4), (13,4), (14,2)] והמטופל
+(20,4). מה התור בסוף? מה היה צריך להיות?</p>
+<p>ב. מה קורה עבור התור [(11,5)] והמטופל (20,3)? הסבירו לפי סדר התנאים
+בשורה 4.</p>
+<p>ג. תקנו את שתי הטעויות בשינוי של שורה אחת.</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>תלמידה כתבה את RemoveRuns כך:</p>
+<pre class="csharp"><code>1   public static Node&lt;int&gt; RemoveRuns(Node&lt;int&gt; lst, int k)
+2   {
+3       Node&lt;int&gt; dummy = new Node&lt;int&gt;(0, lst);
+4       Node&lt;int&gt; prev = dummy;
+5       Node&lt;int&gt; p = lst;
+6       while (p != null)
+7       {
+8           int v = p.GetValue();
+9           int c = 0;
+10          Node&lt;int&gt; last = null;
+11          while (p != null &amp;&amp; p.GetValue() == v)
+12          {
+13              c++;
+14              last = p;
+15              p = p.GetNext();
+16          }
+17          if (c &gt;= k)
+18              prev.SetNext(p);
+19          prev = last;
+20      }
+21      return dummy.GetNext();
+22  }</code></pre>
+<p>א. עקבו אחרי הקוד עבור lst → 5 → 5 → 1 → 1 → 2 → null ו-k = 2. ציירו
+את השרשרת אחרי כל סיבוב של הלולאה החיצונית, וסמנו על איזו חוליה מצביע
+prev. מה מוחזר?</p>
+<p>ב. עבור איזו שרשראות הקוד דווקא עובד נכון? תנו דוגמה אחת שבה נמחק
+רצף.</p>
+<p>ג. תקנו את הקוד. איזה משפט מתוך "דגשים לתלמידים" היה מונע את
+הטעות?</p>
+<h2 id="רמה-ב-אותו-רעיון-מצב-אחר">רמה ב' – אותו רעיון, מצב אחר</h2>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>נתונה המחלקה Patient מהסימולציה. כתבו פעולה:</p>
+<pre class="csharp"><code>1   public static int RemoveLevel(Queue&lt;Patient&gt; q, int u)</code></pre>
+<p>הפעולה מוציאה מהתור את כל המטופלים שהדחיפות שלהם היא u, ומחזירה כמה
+מטופלים הוצאו. שאר המטופלים נשארים בתור בסדר המקורי. התור לא בהכרח
+ממוין. <strong>אין להשתמש בשום מבנה נתונים נוסף.</strong></p>
+<p>דוגמה: עבור התור [(11,5), (12,4), (13,4), (14,2), (15,4)] ו-u = 4
+הפעולה מחזירה 3, והתור הוא [(11,5), (14,2)].</p>
+<p>בסימולציה הזקיף היה בתור שנשאר באותו גודל. כאן התור מתקצר בזמן
+הסיבוב. למה זקיף עדיין עובד, וסיבוב לפי מספר שנספר מראש דורש זהירות?</p>
+<p>מהי סיבוכיות זמן הריצה של הפעולה? נמקו.</p>
+<h3 id="שאלה-4">שאלה 4</h3>
+<p>כתבו פעולה רקורסיבית:</p>
+<pre class="csharp"><code>1   public static int PathCount(BinNode&lt;int&gt; t, int k)</code></pre>
+<p>הפעולה מחזירה את מספר המסלולים מהשורש לעלה שסכום הערכים בהם
+<strong>שווה בדיוק</strong> ל-k. עבור עץ ריק היא מחזירה 0.</p>
+<p>דוגמה: עבור העץ הבא ו-k = 8 הפעולה מחזירה 2 (המסלולים 1-3-4 ו-1-5-2
+שמאלי). שימו לב: גם עד הצומת 2 הימני הסכום הוא 8, אבל הוא לא עלה, ולכן
+זה לא מסלול.</p>
+<pre class="csharp"><code>          1
+        /   \
+       3     5
+      / \   / \
+     2   4 2   2
+                \
+                 1</code></pre>
+<p>א. כתבו את הפעולה. מה היא מחזירה עבור העץ שלמעלה ו-k = 7? ו-k =
+9?</p>
+<p>ב. הציגו עץ עם 4 צמתים בדיוק שעבורו PathCount(t, 5) מחזירה 2.</p>
+<p>ג. מה הערך הגדול ביותר ש-PathCount יכולה להחזיר עבור עץ עם 7 צמתים?
+נמקו.</p>
+<p>ד. מהי סיבוכיות זמן הריצה של הפעולה? נמקו.</p>
+<h2 id="רמה-ג-רמת-בגרות">רמה ג' – רמת בגרות</h2>
+<p>קודם פותרים בתנאי מבחן (40 דקות, עם דף התבניות) את השאלה מפרק א' שלא
+בחרתם בסימולציה, ובודקים לפי המחוון. מי שסיים עובר לשאלה 5.</p>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p>נתונה המחלקה Run מהסימולציה. אין בה פעולות Set. שרשרת של רצפים נקראת
+<strong>דחוסה</strong> אם אין בה שתי חוליות סמוכות עם אותו ערך (כמו
+שמחזירה Compress).</p>
+<p><strong>סעיף א.</strong> כתבו פעולה:</p>
+<pre class="csharp"><code>1   public static Node&lt;Run&gt; Merge(Node&lt;Run&gt; a, Node&lt;Run&gt; b)</code></pre>
+<p>הפעולה מקבלת שתי שרשראות דחוסות, ומחזירה שרשרת דחוסה
+<strong>חדשה</strong> של הרצף של a ומיד אחריו הרצף של b. a ו-b לא
+משתנות, ואין לשתף איתן חוליות.</p>
+<p>דוגמה: עבור a = (3,2) → (7,1) → null ו-b = (7,3) → (2,1) → null
+מוחזרת (3,2) → (7,4) → (2,1) → null: הרצף האחרון של a והראשון של b
+מתאחדים.</p>
+<p><strong>סעיף ב.</strong> כתבו פעולה:</p>
+<pre class="csharp"><code>1   public static Node&lt;Run&gt; AddValue(Node&lt;Run&gt; runs, int x)</code></pre>
+<p>הפעולה מעדכנת את השרשרת הדחוסה runs כאילו נוסף הערך x בסוף הרצף שהיא
+מייצגת, ומחזירה את ראש השרשרת. אין לבנות שרשרת חדשה.</p>
+<p>דוגמאות, עבור runs = (3,2) → (7,1) → null:</p>
+<ul>
+<li><p>x = 7: מוחזרת (3,2) → (7,2) → null.</p></li>
+<li><p>x = 3: מוחזרת (3,2) → (7,1) → (3,1) → null.</p></li>
+</ul>
+<p>ועבור שרשרת ריקה ו-x = 4 מוחזרת (4,1) → null.</p>
+<p><strong>סעיף ג.</strong> מהי סיבוכיות זמן הריצה של Merge שכתבתם? סמנו
+ב-n וב-m את מספר החוליות ב-a וב-b. נמקו.</p>
+<p><strong>סעיף ד.</strong> תלמיד הציע לבנות שרשרת דחוסה משרשרת מספרים
+כך: מתחילים מ-null, ולכל חוליה ב-lst מזמנים את AddValue. האם התוצאה
+נכונה? מה הסיבוכיות של השיטה, ומה הסיבוכיות של Compress מהסימולציה?
+נמקו.</p>
+</main></body></html>

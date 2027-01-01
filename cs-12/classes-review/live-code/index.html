@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי לחזרה על מחלקות, לפי שיעורים</title>
+<meta name="claude:search" content="Runnable C# live-coding projects for the 12th-grade class review: references and null, a class with an array and count, constructors and copy constructors, inner and static methods. Each lesson has five demos, a project download and a copy button. קוד חי, מחלקות, עצמים, י&quot;ב.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#5b2a91,#3a1c60);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי לחזרה על מחלקות, לפי שיעורים</h1><p>ארבעה שיעורים, חמש הדגמות בכל שיעור. זה הקוד שמקלידים מול התלמיד, מוכן להרצה.</p><nav><a href="#run">איך מריצים</a><a href="#i1">שיעור 1</a><a href="#i2">שיעור 2</a><a href="#i3">שיעור 3</a><a href="#i4">שיעור 4</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר הדגמה ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">בפרויקט שמורידים מכאן יש גם את קובצי המחלקות של השיעור. בוחרים מספר הדגמה בתפריט, ו־0 יוצא.</p></section>
+<section id="i1"><h2>חזרה על מחלקות, שיעור 1: הפניות, null ותרשים עצמים</h2><p>שתי הפניות לאותו עצם, עצם חדש עם אותם ערכים, null, מערך של עצמים, ועצם כפרמטר. אין קלט.</p>
+<div class="row"><button class="dl" id="d0" data-n="ClassesLesson1" data-z="UEsDBBQAAAAIAIoDnl0uDxqZcwIAACQIAAAZAAAAQ2xhc3Nlc0xlc3NvbjEvUHJvZ3JhbS5jc6WVy07bQBSG936Kv17ZqmviXBZNlEXVom4AIUBqEcpiMj6QaR2PNTNJQCjvzvgSYkPsoNYbW3O++efc5nilRfqA6ydtaDlxnJMTnIk1gcuYxuAJ0xqK1oI2ARLSWqaIArtyT4pSTjpAukoSsDSGnP8hbhAL9qDYUoe4ecoIDDEtpaWWc1Lwoi8jP4BU6MFI0KMwYX7mzYKQKVkIsERLLJjGpRSpCbkOndKPSyVzZefZgX20YUZwrKWIcS7X5BU4Mr+wlkz+ZOE1md9eFv7MXz4+I/InhXXrvBO6Ik2mVQlTpLQp/fJ6AXrtQj9s0JH3VqEUZg0dm85+pbNH5hZh+8V5GcPXGvddplomFP5SwtCZSMlj3VZMp5h3O9z/d4d5A2FVsgMUX7eeX9vAy2B6/xEMPx4q7w510BJqUWPb0Xt9cQ8vyxXzZf91+fDRbgahC9KtuWgb/D26a0h/UhIXdtPV7l6dPnLKjLC3jRmoVQojltTSiIMAw8587E/qysjwcEbuZmBK1Q+8G8z2p1nbXW/2tj8iv0lEOVGibw15M9x6o+6CFjuPIv3Za5k6Ix111f41jGEzrcWIybrzXLOWg+Rj/AE3z5lI33l5oN0iXLMl7UYv0LdQ9mQ/BuVcBob4phTLl0a4ZHZ8krFzGHb+ntrh67Y56Ll5psaoA9qo/F/BF1JwsrnabbgiFhfu1NjNQiQEr2I/TeH23P3leW5cI70Rhi92cPOKNcn84UwT3Mgd72bsBHNF7O+khexXZP8oOajIwVFyWJHDo+SoIkcdZEz3bJWY8aECX0jolU1O/hN1D0ts22fSoSoWvn2khNuqObfOC1BLAwQUAAAACACKA55dQNM8+ZQAAADpAAAAJAAAAENsYXNzZXNMZXNzb24xL0NsYXNzZXNMZXNzb24xLmNzcHJval3PwQ6CMAyA4fuegvgAzKOH2Rt4Ao3yAhOqAaZdShfk7R2SGMKp6Zf/0JoLU4e1JLemP+6KtmYa6CFpmVVppB0olSQmRh5ZphNT8BAl2jmID1JNHiH7oNGrfQkqy0+UnO0LR+Ie3iiHdG/01pf6Ss7lxKPlBgrbERu9piUqg3P27hCadpin0X+Zz9SbO9VP5vdAfQFQSwMEFAAAAAgAigOeXZD/OgGyAAAAjQEAABcAAABDbGFzc2VzTGVzc29uMS9Qb2ludC5jc22PwQqDMAyG732K0FNl4gvIzrsO3GEenZYtIFbaKhbx3dc2czhdIBD+fPn50w+PFmuo28oYuCrsLJsZ+Oo1jpWV4BWY8oPkckYa3cdLEdmU9klck1co+0KTTXBezb6a85ojbfnxDDYXae8igRm0tIPu/LGHjky5ZdyOGRU2UASjmC+QmzD/2VLQEytLIXcB1Si1xkaCsRq7J9xUEQex//0TjAsOJ5h88zRMLkwJX39f2BtQSwECFAMUAAAACACKA55dLg8amXMCAAAkCAAAGQAAAAAAAAAAAAAAgAEAAAAAQ2xhc3Nlc0xlc3NvbjEvUHJvZ3JhbS5jc1BLAQIUAxQAAAAIAIoDnl1A0zz5lAAAAOkAAAAkAAAAAAAAAAAAAACAAaoCAABDbGFzc2VzTGVzc29uMS9DbGFzc2VzTGVzc29uMS5jc3Byb2pQSwECFAMUAAAACACKA55dkP86AbIAAACNAQAAFwAAAAAAAAAAAAAAgAGAAwAAQ2xhc3Nlc0xlc3NvbjEvUG9pbnQuY3NQSwUGAAAAAAMAAwDeAAAAZwQAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Live code: class review, lesson 1, references, null and object diagrams. Type a demo number (1-5), or 0 to exit.
+// The project also has Point.cs.
+class Program
+{
+    static void Move(Point p)
+    {
+        p.SetX(p.GetX() + 1);
+    }
+
+    static void Reset(Point p)
+    {
+        p = new Point(0, 0);
+    }
+
+    static void Demo1()
+    {
+        Point a = new Point(1, 2);
+        Point b = a;
+        b.SetX(9);
+        Console.WriteLine(a);
+        Console.WriteLine(a == b);
+    }
+
+    static void Demo2()
+    {
+        Point a = new Point(1, 2);
+        Point c = new Point(a.GetX(), a.GetY());
+        c.SetX(0);
+        Console.WriteLine(a);
+        Console.WriteLine(c);
+        Console.WriteLine(a == c);
+    }
+
+    static void Demo3()
+    {
+        Point p = null;
+        if (p == null)
+            Console.WriteLine(&quot;p is null&quot;);
+        // Console.WriteLine(p.GetX());   // NullReferenceException at run time
+        p = new Point(3, 4);
+        Console.WriteLine(p.GetX());
+    }
+
+    static void Demo4()
+    {
+        Point[] arr = new Point[3];
+        arr[0] = new Point(1, 1);
+        arr[1] = arr[0];
+        arr[1].SetY(5);
+        Console.WriteLine(arr[0]);
+        Console.WriteLine(arr[2] == null);
+    }
+
+    static void Demo5()
+    {
+        Point p = new Point(4, 4);
+        Move(p);
+        Console.WriteLine(p);
+        Reset(p);
+        Console.WriteLine(p);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Same object   2 Copy   3 null   4 Array   5 Parameter   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i2"><h2>חזרה על מחלקות, שיעור 2: מחלקה עם מערך ומונה</h2><p>הוספה לקופסה עד שהיא מלאה, מעבר עד count, ספירה לפי צבע, הקובייה הגדולה ביותר, והוצאה עם הזזה. אין קלט.</p>
+<div class="row"><button class="dl" id="d1" data-n="ClassesLesson2" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b1" data-for="c1">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c1">using System;
+
+// Live code: class review, lesson 2, a class with an array and count. Type a demo number (1-5), or 0 to exit.
+// The project also has Cube.cs and Box.cs.
+class Program
+{
+    static Box MakeBox()   // helper for the demos only
+    {
+        Box b = new Box(5);
+        b.Add(new Cube(&quot;red&quot;, 3));
+        b.Add(new Cube(&quot;blue&quot;, 7));
+        b.Add(new Cube(&quot;red&quot;, 2));
+        return b;
+    }
+
+    static void Demo1()
+    {
+        Box b = new Box(2);
+        Console.WriteLine(b.Add(new Cube(&quot;red&quot;, 3)));
+        Console.WriteLine(b.Add(new Cube(&quot;blue&quot;, 7)));
+        Console.WriteLine(b.Add(new Cube(&quot;green&quot;, 1)));
+        Console.WriteLine(b);
+    }
+
+    static void Demo2() { Box b = MakeBox(); Console.WriteLine(b.GetCount()); Console.WriteLine(b.TotalSize()); }
+    static void Demo3() { Box b = MakeBox(); Console.WriteLine(b.CountColor(&quot;red&quot;)); Console.WriteLine(b.CountColor(&quot;pink&quot;)); }
+    static void Demo4() { Box b = MakeBox(); Console.WriteLine(b.Biggest()); Console.WriteLine(new Box(3).Biggest() == null); }
+    static void Demo5() { Box b = MakeBox(); Console.WriteLine(b.RemoveAt(0)); Console.WriteLine(b); Console.WriteLine(b.GetCount()); }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Add   2 Count and total   3 Color   4 Biggest   5 RemoveAt   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i3"><h2>חזרה על מחלקות, שיעור 3: בנאים, בנאי מעתיק ו־ToString</h2><p>שני בנאים עם העמסה, בנאי מעתיק, העתק מול הפניה נוספת במערך, ToString בשרשור, והעתק מלא של מערך עצמים. אין קלט.</p>
+<div class="row"><button class="dl" id="d2" data-n="ClassesLesson3" data-z="UEsDBBQAAAAIAIoDnl2jlU7CYAIAAHsHAAAZAAAAQ2xhc3Nlc0xlc3NvbjMvUHJvZ3JhbS5jc52VwY7aMBCG73mKaU5B0CwQUCXoHkq3N9pdFaQeEAfjzILbJEa2gaIV795xCOCIEKoNB2L788x4/vFko0W2hMleG0yHnvfwAGOxReAyxgHwhGkNCrcCdy1IUGuZQdSi1UwbteFGKm1H6707BSyLYSonRpHpEKb7NQKDGFMJ2SZdoIKg87HfaAGhbTAS8K8woXU9XSGslfyN3ABLtIQV0zAahVyH3jGWFyWXiqXemwf0aMOM4LCVIoYnst8JGvn8cdU+oxG5foQMd/Qa+E8sY34LPjWGLrFwiOcUle8sf6VzyQTDX0oYHIsMA1a7uihWD15lhN33RcgvhOueh1/ieMKlwiCqjxma4NOvCbw+vqgivtncydAsml8cLWbteX3si1nHEhZ0J7vONrvWKNu8HKtTn2zr/3Sy3NVl0J3Xn7T3DiWuI/BfEranirY+XWV0XvygyR4LT3chqDWlwzFmS7OqD7tfLZBBlpKvt+voW+XSbkGvAYdheXd+g88KW1tFLI5or3RbA5EZEES2h/T3GRySJprNxpnOq5OszoSjtMVpwi1gi5T0btfmKLfgaF7sv52y70xkVxmrkLEDz1tUiWSxJqBLiO1ptpkBRMcRvWuWIk30zt2NBn2SBdfHFAL1s2/UzG42ENKFNByAf10qfCUFR0rWacNPZHEenMPuViJBCAr2wyP4bf+S9LdS+vVOGL46wWVpymSuBNMIfscfnBrpEBYK2Z/hDbJbkN27ZFSQ0V2yV5C9u2S/IPs1ZIyvbJOYQZXcPyToDSXHfpT8ahOH0uiuinls/yPhoSjVg/cPUEsDBBQAAAAIAIoDnl1A0zz5lAAAAOkAAAAkAAAAQ2xhc3Nlc0xlc3NvbjMvQ2xhc3Nlc0xlc3NvbjMuY3Nwcm9qXc/BDoIwDIDh+56C+ADMo4fZG3gCjfICE6oBpl1KF+TtHZIYwqnpl//QmgtTh7Ukt6Y/7oq2ZhroIWmZVWmkHSiVJCZGHlmmE1PwECXaOYgPUk0eIfug0at9CSrLT5Sc7QtH4h7eKId0b/TWl/pKzuXEo+UGCtsRG72mJSqDc/buEJp2mKfRf5nP1Js71U/m90B9AVBLAwQUAAAACACKA55d4cRjmP4AAAC2AgAAFAAAAENsYXNzZXNMZXNzb24zL0JCLmNznVLNasMwDL7nKURPCR1tzy09zJfddulewLO91eDFQVZCR+m7T45K5wRaxnQIQfr+pKTr34M3YIJOCZSqzhVwdegHTQ4SoW8/odVfbjcZ+JYgmYjclr7IKFUXlKdfWMOY9Ro++hDAxJZBvaGII1csc9HRp1Vmwr7wvE1GJR5djXP/8sC+gWmxfxwchqjtVjR4P42UQBNs/hdlcyeGUhDp6HCeQWKY2H3/8QyjyupBAgHcPcn1Hi+OXlmjbuAM6KjHVrZidAHOn4uRhyxWQkV9ih2it/BsrYAz85QZEmu5h9NuliTfHr29/VRv8TC+1M1s/SIfLGGxXfBzst+l+gFQSwECFAMUAAAACACKA55do5VOwmACAAB7BwAAGQAAAAAAAAAAAAAAgAEAAAAAQ2xhc3Nlc0xlc3NvbjMvUHJvZ3JhbS5jc1BLAQIUAxQAAAAIAIoDnl1A0zz5lAAAAOkAAAAkAAAAAAAAAAAAAACAAZcCAABDbGFzc2VzTGVzc29uMy9DbGFzc2VzTGVzc29uMy5jc3Byb2pQSwECFAMUAAAACACKA55d4cRjmP4AAAC2AgAAFAAAAAAAAAAAAAAAgAFtAwAAQ2xhc3Nlc0xlc3NvbjMvQkIuY3NQSwUGAAAAAAMAAwDbAAAAnQQAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b2" data-for="c2">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c2">using System;
+
+// Live code: class review, lesson 3, constructors, copy constructor and ToString. Type a demo number (1-5), or 0 to exit.
+// The project also has BB.cs.
+class Program
+{
+    static void Demo1()
+    {
+        BB a = new BB(&quot;Dana&quot;, 7);
+        BB b = new BB(&quot;Omer&quot;);
+        Console.WriteLine(a);
+        Console.WriteLine(b);
+    }
+
+    static void Demo2()
+    {
+        BB a = new BB(&quot;Dana&quot;, 7);
+        BB c = new BB(a);
+        c.AddScore(3);
+        Console.WriteLine(a + &quot; &quot; + c);
+    }
+
+    static void Demo3()
+    {
+        BB[] b = new BB[3];
+        b[0] = new BB(&quot;Dana&quot;, 7);
+        b[1] = b[0];
+        b[2] = new BB(b[0]);
+        b[0].AddScore(1);
+        Console.WriteLine(b[0] + &quot; &quot; + b[1] + &quot; &quot; + b[2]);
+    }
+
+    static void Demo4()
+    {
+        BB a = new BB(&quot;Dana&quot;, 7);
+        Console.WriteLine(&quot;Player &quot; + a);
+        string s = a.ToString();
+        Console.WriteLine(s.Length);
+    }
+
+    static void Demo5()
+    {
+        BB[] team = { new BB(&quot;Dana&quot;, 7), new BB(&quot;Omer&quot;, 4) };
+        BB[] copy = new BB[team.Length];
+        for (int i = 0; i &lt; team.Length; i++)
+            copy[i] = new BB(team[i]);
+        copy[0].AddScore(10);
+        Console.WriteLine(team[0] + &quot; &quot; + copy[0]);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Overloads   2 Copy ctor   3 Copy or same   4 ToString   5 Deep copy   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i4"><h2>חזרה על מחלקות, שיעור 4: פעולה פנימית ופעולה חיצונית</h2><p>אותה פעולה בפנים ובחוץ, פעולה חיצונית על מערך קוביות ועל מערך קופסאות, ניסיון לגשת לתכונה פרטית, ופעולה שבונה קופסה חדשה. אין קלט.</p>
+<div class="row"><button class="dl" id="d3" data-n="ClassesLesson4" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b3" data-for="c3">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c3">using System;
+
+// Live code: class review, lesson 4, inner methods and external static methods. Type a demo number (1-5), or 0 to exit.
+// The project also has Cube.cs and Box.cs.
+class Program
+{
+    static Box MakeBox(string c1, int s1, string c2, int s2)   // helper for the demos only
+    {
+        Box b = new Box(5);
+        b.Add(new Cube(c1, s1));
+        b.Add(new Cube(c2, s2));
+        return b;
+    }
+
+    // external: works only through the public methods of Box
+    static int TotalSizeOut(Box b)
+    {
+        int sum = 0;
+        for (int i = 0; i &lt; b.GetCount(); i++)
+            sum += b.GetCube(i).GetSize();
+        return sum;
+    }
+
+    static int CountRed(Cube[] arr)
+    {
+        int c = 0;
+        for (int i = 0; i &lt; arr.Length; i++)
+            if (arr[i].GetColor() == &quot;red&quot;)
+                c++;
+        return c;
+    }
+
+    static Box Heaviest(Box[] boxes)
+    {
+        Box best = boxes[0];
+        for (int i = 1; i &lt; boxes.Length; i++)
+            if (boxes[i].TotalSize() &gt; best.TotalSize())
+                best = boxes[i];
+        return best;
+    }
+
+    static Box Join(Box a, Box b)
+    {
+        Box res = new Box(a.GetCount() + b.GetCount());
+        for (int i = 0; i &lt; a.GetCount(); i++)
+            res.Add(a.GetCube(i));
+        for (int i = 0; i &lt; b.GetCount(); i++)
+            res.Add(b.GetCube(i));
+        return res;
+    }
+
+    static void Demo1()
+    {
+        Box b = MakeBox(&quot;red&quot;, 3, &quot;blue&quot;, 9);
+        Console.WriteLine(b.TotalSize());    // inner method
+        Console.WriteLine(TotalSizeOut(b));  // external method
+    }
+
+    static void Demo2()
+    {
+        Cube[] arr = { new Cube(&quot;red&quot;, 1), new Cube(&quot;blue&quot;, 2), new Cube(&quot;red&quot;, 5) };
+        Console.WriteLine(CountRed(arr));
+    }
+
+    static void Demo3()
+    {
+        Box[] boxes = { MakeBox(&quot;red&quot;, 3, &quot;blue&quot;, 9), MakeBox(&quot;green&quot;, 8, &quot;red&quot;, 6), MakeBox(&quot;blue&quot;, 1, &quot;blue&quot;, 2) };
+        Console.WriteLine(Heaviest(boxes));
+    }
+
+    static void Demo4()
+    {
+        Box b = MakeBox(&quot;red&quot;, 3, &quot;blue&quot;, 9);
+        // Console.WriteLine(b.count);   // compile error CS0122: count is private
+        Console.WriteLine(b.GetCount());
+    }
+
+    static void Demo5()
+    {
+        Box a = MakeBox(&quot;red&quot;, 3, &quot;blue&quot;, 9);
+        Box b = MakeBox(&quot;green&quot;, 8, &quot;red&quot;, 6);
+        Box c = Join(a, b);
+        Console.WriteLine(c + &quot; &quot; + c.GetCount());
+        Console.WriteLine(a);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Inner and outer   2 Array of cubes   3 Array of boxes   4 Private   5 New box   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

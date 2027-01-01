@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי ל־OOP ב&#x27;, לפי שיעורים</title>
+<meta name="claude:search" content="Runnable C# live-coding projects for the 12th-grade OOP part 2 unit: virtual and override, ToString, arrays of the parent type, polymorphic methods, static and dynamic type, casts with is and as, hiding with new, overload versus override and bagrut tracing questions. Each lesson has five demos, a project download with the lesson&#x27;s class files and a copy button. קוד חי, פולימורפיזם, OOP, י&quot;ב.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#5b2a91,#3a1c60);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי ל־OOP ב&#x27;, לפי שיעורים</h1><p>תשעה שיעורים, חמש הדגמות בכל שיעור. זה הקוד שמקלידים מול התלמיד, מוכן להרצה.</p><nav><a href="#run">איך מריצים</a><a href="#i1">שיעור 1</a><a href="#i2">שיעור 2</a><a href="#i3">שיעור 3</a><a href="#i4">שיעור 4</a><a href="#i5">שיעור 5</a><a href="#i6">שיעור 6</a><a href="#i7">שיעור 7</a><a href="#i8">שיעור 8</a><a href="#i9">שיעור 9</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר הדגמה ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">בפרויקט שמורידים מכאן יש גם את קובצי המחלקות של השיעור. בוחרים מספר הדגמה בתפריט, ו־0 יוצא.</p></section>
+<section id="i1"><h2>OOP ב&#x27;, שיעור 1: virtual, override ו־ToString</h2><p>חיה, כלב, חתול וגור: הדפסת עצם עם ובלי ToString, פעולה וירטואלית ודריסה, קריאה ל־base, משתנה מטיפוס האב וגור שמוסיף לקול של הכלב. אין קלט.</p>
+<div class="row"><button class="dl" id="d0" data-n="OopB1" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Live code: OOP part 2, lesson 1, virtual, override and ToString.
+// Type a demo number (1-5), or 0 to exit. The project also has Animal.cs, Dog.cs, Cat.cs and Puppy.cs.
+class Plain
+{
+    private int x = 5;
+    public int GetX() { return x; }
+}
+
+class Program
+{
+    // Printing an object: without ToString and with it
+    static void Demo1()
+    {
+        Plain p = new Plain();
+        Console.WriteLine(p);
+        Animal a = new Animal(&quot;Tweety&quot;, 2);
+        Console.WriteLine(a);
+    }
+
+    // virtual in the parent, override in each child
+    static void Demo2()
+    {
+        Animal a = new Animal(&quot;Tweety&quot;, 2);
+        Dog d = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+        Cat c = new Cat(&quot;Tom&quot;);
+        Console.WriteLine(a.Speak() + &quot; &quot; + d.Speak() + &quot; &quot; + c.Speak());
+    }
+
+    // The child&#x27;s ToString uses base.ToString()
+    static void Demo3()
+    {
+        Dog d = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+        Cat c = new Cat(&quot;Tom&quot;);
+        Console.WriteLine(d);
+        Console.WriteLine(c);
+    }
+
+    // A variable of the parent&#x27;s type holds a dog
+    static void Demo4()
+    {
+        Animal a = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+        Console.WriteLine(a.Speak());
+        Console.WriteLine(a);
+    }
+
+    // Three levels: the puppy adds to the dog&#x27;s sound
+    static void Demo5()
+    {
+        Puppy p = new Puppy(&quot;Bo&quot;, &quot;Pug&quot;);
+        Console.WriteLine(p.Speak());
+        Console.WriteLine(p);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Print   2 Speak   3 base   4 Parent var   5 Puppy   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i2"><h2>OOP ב&#x27;, שיעור 2: מערך מטיפוס האב ופעולה פולימורפית</h2><p>גן חיות במערך אחד: לולאה על הקולות, הדפסה של כל תא, פעולה שמקבלת כל חיה, סכום רגליים וחיה עם הקול הארוך ביותר. אין קלט.</p>
+<div class="row"><button class="dl" id="d1" data-n="OopB2" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b1" data-for="c1">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c1">using System;
+
+// Live code: OOP part 2, lesson 2, an array of the parent type and a polymorphic method.
+// Type a demo number (1-5), or 0 to exit. The project also has Animal.cs, Dog.cs, Cat.cs, Puppy.cs and Bird.cs.
+class Program
+{
+    static Animal[] MakeZoo()
+    {
+        Animal[] zoo = new Animal[4];
+        zoo[0] = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+        zoo[1] = new Cat(&quot;Tom&quot;);
+        zoo[2] = new Puppy(&quot;Bo&quot;, &quot;Pug&quot;);
+        zoo[3] = new Bird(&quot;Polly&quot;);
+        return zoo;
+    }
+
+    // One loop, a different sound for each animal
+    static void Demo1()
+    {
+        Animal[] zoo = MakeZoo();
+        for (int i = 0; i &lt; zoo.Length; i++)
+            Console.WriteLine(zoo[i].Speak());
+    }
+
+    // Printing each cell calls the right ToString
+    static void Demo2()
+    {
+        Animal[] zoo = MakeZoo();
+        for (int i = 0; i &lt; zoo.Length; i++)
+            Console.WriteLine(i + &quot;: &quot; + zoo[i]);
+    }
+
+    // A method that takes any animal
+    static void Introduce(Animal a)
+    {
+        Console.WriteLine(a.GetName() + &quot; says &quot; + a.Speak());
+    }
+
+    static void Demo3()
+    {
+        Introduce(new Cat(&quot;Tom&quot;));
+        Introduce(new Puppy(&quot;Bo&quot;, &quot;Pug&quot;));
+        Introduce(new Animal(&quot;Ant&quot;, 6));
+    }
+
+    // Adding up over the whole array
+    static int TotalLegs(Animal[] arr)
+    {
+        int sum = 0;
+        for (int i = 0; i &lt; arr.Length; i++)
+            sum = sum + arr[i].GetLegs();
+        return sum;
+    }
+
+    static void Demo4()
+    {
+        Console.WriteLine(&quot;Total legs: &quot; + TotalLegs(MakeZoo()));
+    }
+
+    // A maximum over the array: the longest sound
+    static Animal Loudest(Animal[] arr)
+    {
+        Animal best = arr[0];
+        for (int i = 1; i &lt; arr.Length; i++)
+            if (arr[i].Speak().Length &gt; best.Speak().Length)
+                best = arr[i];
+        return best;
+    }
+
+    static void Demo5()
+    {
+        Animal a = Loudest(MakeZoo());
+        Console.WriteLine(&quot;Loudest: &quot; + a.GetName() + &quot; (&quot; + a.Speak() + &quot;)&quot;);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Speak   2 Print   3 Method   4 Legs   5 Loudest   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i3"><h2>OOP ב&#x27;, שיעור 3: הטיפוס של המשתנה והטיפוס של העצם</h2><p>משתנה מטיפוס Animal שמחזיק כלב: מה עובר קומפילציה, שני משתנים לאותו עצם, משתנה שמקבל עצם אחר, פעולה שמחזירה Animal, ואותו עצם בשני תאים. אין קלט.</p>
+<div class="row"><button class="dl" id="d2" data-n="OopB3" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b2" data-for="c2">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c2">using System;
+
+// Live code: OOP part 2, lesson 3, the type of the variable and the type of the object.
+// Type a demo number (1-5), or 0 to exit. The project also has Animal.cs, Dog.cs, Cat.cs, Puppy.cs and Bird.cs.
+class Program
+{
+    // The variable is an Animal, the object is a Dog
+    static void Demo1()
+    {
+        Animal a = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+        Console.WriteLine(a.Speak());
+        // a.Fetch();   // does not compile: Animal has no Fetch
+        Dog d = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+        Console.WriteLine(d.Fetch());
+    }
+
+    // Two variables, one object
+    static void Demo2()
+    {
+        Dog d = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+        Animal a = d;
+        d.SetBreed(&quot;Mix&quot;);
+        Console.WriteLine(a);
+        Console.WriteLine(&quot;Same object: &quot; + (a == d));
+    }
+
+    // One variable, a different object each time
+    static void Demo3()
+    {
+        Animal a = new Cat(&quot;Tom&quot;);
+        Console.WriteLine(a.Speak());
+        a = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+        Console.WriteLine(a.Speak());
+        a = new Puppy(&quot;Bo&quot;, &quot;Pug&quot;);
+        Console.WriteLine(a.Speak());
+    }
+
+    // A method that returns an Animal
+    static Animal Pick(Animal x, Animal y)
+    {
+        if (y.GetLegs() &gt; x.GetLegs())
+            return y;
+        return x;
+    }
+
+    static void Demo4()
+    {
+        Animal p = Pick(new Bird(&quot;Polly&quot;), new Dog(&quot;Rex&quot;, &quot;Lab&quot;));
+        Console.WriteLine(p + &quot; says &quot; + p.Speak());
+        // p.Fetch();   // does not compile: p is an Animal variable
+    }
+
+    // The same object in two cells of an array
+    static void Demo5()
+    {
+        Dog d = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+        Animal[] arr = { d, new Cat(&quot;Tom&quot;), d };
+        d.SetBreed(&quot;Mix&quot;);
+        Console.WriteLine(arr[0]);
+        Console.WriteLine(arr[2]);
+        Console.WriteLine(&quot;Same object: &quot; + (arr[0] == arr[2]));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Types   2 Two vars   3 Reassign   4 Pick   5 Array   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i4"><h2>OOP ב&#x27;, שיעור 4: המרה, is ו־as</h2><p>מבקשים רק מהכלבים להביא: המרה, בדיקה עם is לפני ההמרה, לולאה על מערך של חיות, as שמחזיר null, וספירה לפי סוג. אין קלט.</p>
+<div class="row"><button class="dl" id="d3" data-n="OopB4" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b3" data-for="c3">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c3">using System;
+
+// Live code: OOP part 2, lesson 4, casts, is and as.
+// Type a demo number (1-5), or 0 to exit. The project also has Animal.cs, Dog.cs, Cat.cs, Puppy.cs and Bird.cs.
+class Program
+{
+    static Animal[] MakeZoo()
+    {
+        Animal[] zoo = { new Dog(&quot;Rex&quot;, &quot;Lab&quot;), new Cat(&quot;Tom&quot;), new Puppy(&quot;Bo&quot;, &quot;Pug&quot;), new Bird(&quot;Polly&quot;) };
+        return zoo;
+    }
+
+    // A cast: telling the compiler that this Animal is a Dog
+    static void Demo1()
+    {
+        Animal a = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+        Dog d = (Dog)a;
+        Console.WriteLine(d.Fetch());
+        Console.WriteLine(((Dog)a).Fetch());
+    }
+
+    // Check with is before the cast
+    static void Demo2()
+    {
+        Animal c = new Cat(&quot;Tom&quot;);
+        // Dog bad = (Dog)c;   // compiles, but crashes at run time: InvalidCastException
+        if (c is Dog)
+            Console.WriteLine(((Dog)c).Fetch());
+        else
+            Console.WriteLine(c.GetName() + &quot; is not a dog&quot;);
+    }
+
+    // A loop that asks every animal
+    static void Demo3()
+    {
+        Animal[] zoo = MakeZoo();
+        for (int i = 0; i &lt; zoo.Length; i++)
+            if (zoo[i] is Dog)
+                Console.WriteLine(((Dog)zoo[i]).Fetch());
+    }
+
+    // as: a cast that gives null instead of crashing
+    static void Demo4()
+    {
+        Animal[] zoo = MakeZoo();
+        for (int i = 0; i &lt; 2; i++)
+        {
+            Dog d = zoo[i] as Dog;
+            if (d != null)
+                Console.WriteLine(d.Fetch());
+            else
+                Console.WriteLine(zoo[i].GetName() + &quot;: null&quot;);
+        }
+    }
+
+    // Counting by type: a puppy is also a dog
+    static void Demo5()
+    {
+        Animal[] zoo = MakeZoo();
+        int dogs = 0, puppies = 0;
+        for (int i = 0; i &lt; zoo.Length; i++)
+        {
+            if (zoo[i] is Dog)
+                dogs++;
+            if (zoo[i] is Puppy)
+                puppies++;
+        }
+        Console.WriteLine(&quot;Dogs: &quot; + dogs + &quot;, puppies: &quot; + puppies);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Cast   2 is   3 Loop   4 as   5 Count   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i5"><h2>OOP ב&#x27;, שיעור 5: הסתרה עם new</h2><p>פעולה מוסתרת מול פעולה דרוסה: אותו עצם עם שתי תשובות, אזהרה בלי new, לולאה על מערך של חיות, פעולה של האב שקוראת לשתיהן, והמרה לגור. אין קלט.</p>
+<div class="row"><button class="dl" id="d4" data-n="OopB5" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b4" data-for="c4">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c4">using System;
+
+// Live code: OOP part 2, lesson 5, hiding with new versus overriding.
+// Type a demo number (1-5), or 0 to exit. The project also has Animal.cs, Dog.cs, Cat.cs, Puppy.cs and Bird.cs.
+class Program
+{
+    // new: the variable decides. override: the object decides.
+    static void Demo1()
+    {
+        Dog d = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+        Animal a = d;
+        Console.WriteLine(d.Kind() + &quot; | &quot; + a.Kind());
+        Console.WriteLine(d.Speak() + &quot; | &quot; + a.Speak());
+    }
+
+    // Without the word new the program runs the same, with a warning
+    static void Demo2()
+    {
+        // public string Kind() { ... }   // warning CS0108: hides Animal.Kind
+        // public new string Kind() { ... }   // no warning: we meant to hide it
+        Dog d = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+        Console.WriteLine(d.Kind());
+    }
+
+    // A loop over an array of the parent type
+    static void Demo3()
+    {
+        Animal[] zoo = { new Dog(&quot;Rex&quot;, &quot;Lab&quot;), new Cat(&quot;Tom&quot;), new Puppy(&quot;Bo&quot;, &quot;Pug&quot;) };
+        for (int i = 0; i &lt; zoo.Length; i++)
+            Console.WriteLine(zoo[i].Kind() + &quot; &quot; + zoo[i].Speak());
+    }
+
+    // A method of the parent that calls both kinds of method
+    static void Demo4()
+    {
+        Dog d = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+        Console.WriteLine(d.Describe());
+    }
+
+    // Three levels and a cast
+    static void Demo5()
+    {
+        Dog dv = new Puppy(&quot;Bo&quot;, &quot;Pug&quot;);
+        Console.WriteLine(dv.Kind());
+        Console.WriteLine(((Puppy)dv).Kind());
+        Console.WriteLine(dv.Speak());
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 new vs override   2 Warning   3 Loop   4 Describe   5 Cast   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i6"><h2>OOP ב&#x27;, שיעור 6: העמסה מול דריסה</h2><p>פעולה עם אותו שם ופרמטרים שונים: Speak עם מספר, העמסה שיש רק בכלב, ברכה שנבחרת לפי סוג המשתנה, לולאה על מערך של חיות, ובנאי שקורא לבנאי אחר עם this. אין קלט.</p>
+<div class="row"><button class="dl" id="d5" data-n="OopB6" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b5" data-for="c5">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c5">using System;
+
+// Live code: OOP part 2, lesson 6, overloading versus overriding.
+// Type a demo number (1-5), or 0 to exit. The project also has Animal.cs, Dog.cs, Cat.cs, Puppy.cs and Bird.cs.
+class Program
+{
+    // Two overloads: the compiler picks by the type of the argument
+    static string Greet(Animal a) { return &quot;hello animal&quot;; }
+    static string Greet(Dog d) { return &quot;hello dog&quot;; }
+
+    // Overload in the same class: Speak() and Speak(int)
+    static void Demo1()
+    {
+        Dog d = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+        Console.WriteLine(d.Speak());
+        Console.WriteLine(d.Speak(3));
+        Puppy p = new Puppy(&quot;Bo&quot;, &quot;Pug&quot;);
+        Console.WriteLine(p.Speak(2));
+    }
+
+    // An overload that exists only in the child
+    static void Demo2()
+    {
+        Dog d = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+        Console.WriteLine(d.Speak(&quot;Grr&quot;));
+        Animal a = d;
+        // Console.WriteLine(a.Speak(&quot;Grr&quot;));   // error CS1503: Animal has no Speak(string)
+        Console.WriteLine(((Dog)a).Speak(&quot;Grr&quot;));
+    }
+
+    // Overloads are chosen by the type of the variable
+    static void Demo3()
+    {
+        Dog d = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+        Animal a = d;
+        Console.WriteLine(Greet(d));
+        Console.WriteLine(Greet(a));
+        Console.WriteLine(Greet((Dog)a));
+    }
+
+    // In a loop: the overload stays the same, the override changes
+    static void Demo4()
+    {
+        Animal[] zoo = { new Dog(&quot;Rex&quot;, &quot;Lab&quot;), new Cat(&quot;Tom&quot;), new Puppy(&quot;Bo&quot;, &quot;Pug&quot;) };
+        for (int i = 0; i &lt; zoo.Length; i++)
+            Console.WriteLine(Greet(zoo[i]) + &quot; &quot; + zoo[i].Speak());
+    }
+
+    // Constructor overloads
+    static void Demo5()
+    {
+        Dog d1 = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+        Dog d2 = new Dog(&quot;Max&quot;);
+        Console.WriteLine(d1);
+        Console.WriteLine(d2);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Speak(int)   2 Child overload   3 Greet   4 Loop   5 Constructors   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i7"><h2>OOP ב&#x27;, שיעור 7: מעקב בסגנון בגרות (קטעים 1–4)</h2><p>שיטת העבודה לשאלת מעקב: ערכי השדות אחרי הבנאי, פעולה וירטואלית ודרוסה, פעולה של Y שקוראת לפעולה וירטואלית, שגיאת הידור ושגיאת ריצה. אין קלט.</p>
+<div class="row"><button class="dl" id="d6" data-n="OopB7" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b6" data-for="c6">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c6">using System;
+
+// Live code: OOP part 2, lesson 7, bagrut-style tracing: the method (segments 1-4).
+// Type a demo number (1-5), or 0 to exit. The project also has Y.cs and Z.cs.
+class Program
+{
+    // The constructor: which values do the fields get?
+    static void Demo1()
+    {
+        Y y = new Z(2, 3);
+        Console.WriteLine(y);
+    }
+
+    // Segment 1: a virtual method that Z overrides
+    static void Demo2()
+    {
+        Y y = new Z(2, 3);
+        Console.WriteLine(y.Val());
+    }
+
+    // Segment 2: a method of Y that calls a virtual method
+    static void Demo3()
+    {
+        Y y = new Z(2, 3);
+        Console.WriteLine(y.Dbl());
+    }
+
+    // Segment 3: a method the variable does not know
+    static void Demo4()
+    {
+        Y y = new Z(2, 3);
+        // Console.WriteLine(y.GetM());   // error CS1061: Y has no GetM
+        Console.WriteLine(((Z)y).GetM());
+    }
+
+    // Segment 4: a cast that fails while the program runs
+    static void Demo5()
+    {
+        Y y2 = new Y(4);
+        try
+        {
+            Console.WriteLine(((Z)y2).GetM());
+        }
+        catch (InvalidCastException)
+        {
+            Console.WriteLine(&quot;InvalidCastException&quot;);
+        }
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Constructor   2 Segment 1   3 Segment 2   4 Segment 3   5 Segment 4   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i8"><h2>OOP ב&#x27;, שיעור 8: מעקב עם הסתרה והעמסה (קטעים 5–8)</h2><p>אותן מחלקות Y ו־Z: פעולה מוסתרת דרך שני משתנים, פעולה של Y שקוראת לפעולה מוסתרת ולפעולה דרוסה, העמסה שיש רק ב־Z, וקטע חדש לתלמידים. אין קלט.</p>
+<div class="row"><button class="dl" id="d7" data-n="OopB8" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b7" data-for="c7">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c7">using System;
+
+// Live code: OOP part 2, lesson 8, tracing with hiding and overloading (segments 5-8).
+// Type a demo number (1-5), or 0 to exit. The project also has Y.cs and Z.cs.
+class Program
+{
+    // Segment 5: a hidden method, through two variables
+    static void Demo1()
+    {
+        Y y = new Z(2, 3);
+        Console.WriteLine(y.Tag() + &quot; &quot; + ((Z)y).Tag());
+    }
+
+    // Segment 6: a method of Y that calls a hidden method and a virtual one
+    static void Demo2()
+    {
+        Y y = new Z(2, 3);
+        Console.WriteLine(y.Show());
+    }
+
+    // Segment 7: an overload that exists only in Z
+    static void Demo3()
+    {
+        Y y = new Z(2, 3);
+        Console.WriteLine(y.Add(1));
+        // Console.WriteLine(y.Add(&quot;k&quot;));   // error CS1503: Y has no Add(string)
+        Console.WriteLine(((Z)y).Add(&quot;k&quot;));
+    }
+
+    // Segment 8: through a variable of type Z, the int overload comes from Y
+    static void Demo4()
+    {
+        Z z = new Z(1, 1);
+        Console.WriteLine(z.Add(2) + &quot; &quot; + z.Add(&quot;k&quot;));
+    }
+
+    // Your turn: a new segment
+    static void Demo5()
+    {
+        Z z = new Z(1, 1);
+        Console.WriteLine(((Y)z).Show() + &quot; &quot; + z.Tag() + z.Val());
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Segment 5   2 Segment 6   3 Segment 7   4 Segment 8   5 Your turn   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i9"><h2>OOP ב&#x27;, שיעור 9: הקטעים המסכמים (קטעים 9–12)</h2><p>מערך של Y ו־Z: סכום בלולאה, Show על כל תא, העמסה עם המרה ועם as, משתנה מטיפוס object, ושלוש תשובות על אותו מערך. אין קלט.</p>
+<div class="row"><button class="dl" id="d8" data-n="OopB9" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b8" data-for="c8">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c8">using System;
+
+// Live code: OOP part 2, lesson 9, the summary segments (9-12).
+// Type a demo number (1-5), or 0 to exit. The project also has Y.cs and Z.cs.
+class Program
+{
+    static string Pick(Y y) { return &quot;py&quot;; }
+    static string Pick(Z z) { return &quot;pz&quot;; }
+
+    static Y[] Build()
+    {
+        Y[] arr = { new Y(1), new Z(1, 1), new Z(0, 2) };
+        return arr;
+    }
+
+    // Segment 9: a sum over an array of Y
+    static void Demo1()
+    {
+        Y[] arr = Build();
+        int sum = 0;
+        for (int i = 0; i &lt; arr.Length; i++)
+            sum = sum + arr[i].Val();
+        Console.WriteLine(sum);
+    }
+
+    // Segment 10: Show on every cell
+    static void Demo2()
+    {
+        Y[] arr = Build();
+        for (int i = 0; i &lt; arr.Length; i++)
+            Console.Write(arr[i].Show() + &quot; &quot;);
+        Console.WriteLine();
+    }
+
+    // Segment 11: overloads, a cast and as
+    static void Demo3()
+    {
+        Y[] arr = Build();
+        Z z = arr[0] as Z;
+        Console.WriteLine(Pick(arr[1]) + &quot; &quot; + Pick((Z)arr[1]) + &quot; &quot; + (z == null));
+    }
+
+    // Segment 12: a reference of type object
+    static void Demo4()
+    {
+        object o = new Z(3, 0);
+        Console.WriteLine(((Y)o).Dbl() + &quot; &quot; + o);
+    }
+
+    // Three kinds of answers in one array
+    static void Demo5()
+    {
+        Y[] arr = Build();
+        // Console.WriteLine(arr[2].GetM());   // compile error: Y has no GetM
+        Console.WriteLine(((Z)arr[2]).GetM());
+        try
+        {
+            Console.WriteLine(((Z)arr[0]).GetM());
+        }
+        catch (InvalidCastException)
+        {
+            Console.WriteLine(&quot;InvalidCastException&quot;);
+        }
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Segment 9   2 Segment 10   3 Segment 11   4 Segment 12   5 Three answers   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תור, שיעור 6 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/queue/index.html">תור</a></nav>
+<p class="dl">⬇ <a href="lesson-06-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="תור-שיעור-6-הסבר">תור, שיעור 6 – הסבר</h1>
+<p>שם: ______________ כיתה: ________</p>
+<p>בבגרות, השאלה הראשונה על תור היא כמעט תמיד <strong>שאלת
+מעקב</strong>: נותנים פעולה בלי שם ברור, ושואלים מה היא מחזירה, איך נראה
+התור אחריה, מה היא עושה באופן כללי ומה הסיבוכיות שלה.</p>
+<h2 id="ארבעה-צעדים-לשאלת-מעקב">ארבעה צעדים לשאלת מעקב</h2>
+<ol type="1">
+<li><p><strong>מעקב בטבלה.</strong> עמודה לכל משתנה ועמודה לתור. שורה
+אחרי כל סיבוב של הלולאה.</p></li>
+<li><p><strong>התור בסוף.</strong> האם הוא שלם, האם הסדר שלו השתנה, האם
+נוספו או ירדו איברים.</p></li>
+<li><p><strong>מה היא עושה.</strong> משפט אחד במילים, בלי לתאר את הקוד
+שורה אחרי שורה: "מחזירה את מספר האיברים הגדולים מהאיבר שבראש
+התור".</p></li>
+<li><p><strong>סיבוכיות.</strong> סופרים כמה פעמים עוברים על
+התור.</p></li>
+</ol>
+<h2 id="דוגמה">דוגמה</h2>
+<pre class="csharp"><code>1 public static int What1(Queue&lt;int&gt; q)
+2 {
+3 int x = q.Head();
+4 int c = 0;
+5 q.Insert(-1);
+6 while (q.Head() != -1)
+7 {
+8 int v = q.Remove();
+9 if (v &gt; x)
+10 c++;
+11 q.Insert(v);
+12 }
+13 q.Remove();
+14 return c;
+15 }</code></pre>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>v</th>
+<th>c</th>
+<th>התור אחרי הסיבוב</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5</td>
+<td>0</td>
+<td>‎8, 2, 9, 5, ‎-1, 5</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>1</td>
+<td>‎2, 9, 5, ‎-1, 5, 8</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>1</td>
+<td>‎9, 5, ‎-1, 5, 8, 2</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>2</td>
+<td>‎5, ‎-1, 5, 8, 2, 9</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>2</td>
+<td>‎-1, 5, 8, 2, 9, 5</td>
+</tr>
+</tbody>
+</table>
+<p>על התור ‎5, 8, 2, 9, 5 מוחזר 2, והתור נשאר כפי שהיה. הפעולה מחזירה את
+מספר האיברים הגדולים מהאיבר שבראש התור. סיבוכיות O(n).</p>
+<h2 id="איך-מזהים-סיבוכיות">איך מזהים סיבוכיות</h2>
+<table>
+<colgroup>
+<col style="width: 71%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה יש בקוד</th>
+<th>סיבוכיות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מעבר אחד על התור, או כמה מעברים זה אחרי זה</td>
+<td>O(n)</td>
+</tr>
+<tr class="even">
+<td>לולאה על התור שבתוכה קוראים לפעולה שעוברת על כל התור (IsIn, GetAt,
+Size)</td>
+<td>O(n²)</td>
+</tr>
+<tr class="odd">
+<td>לולאה עם מספר קבוע של צעדים, למשל שלושה סיבובים</td>
+<td>O(1)</td>
+</tr>
+<tr class="even">
+<td>לולאה על תור אחד, ובתוכה מעבר על תור אחר</td>
+<td>O(n·m)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שימו-לב">שימו לב</h2>
+<ul>
+<li><p><strong>זקיף עובד רק אם הערך שלו לא יכול להופיע בתור.</strong>
+הזקיף ‎-1 מתאים לתור של מספרים חיוביים. אם הזקיף מופיע בתור, הלולאה נעצרת
+מוקדם, והתור נשאר מסובב.</p></li>
+<li><p><strong>לולאה שמוסיפה איברים לאותו תור</strong> צריכה מספר צעדים
+קבוע מראש (n מחושב לפני הלולאה), אחרת היא לא נגמרת.</p></li>
+<li><p><strong>"מה היא עושה" לא מתאר את הקוד.</strong> כתבו מה יוצא
+ממנה, למשל "בודקת אם כל האיברים שונים זה מזה".</p></li>
+</ul>
+
+</main></body></html>

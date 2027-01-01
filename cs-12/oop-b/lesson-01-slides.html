@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP ב&#x27; – שיעור 1: virtual ו-override</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>
+:root{--dark:#14213D;--light:#F7F5EF;--ink:#1C2430;--soft:#4A5568;--acc:#B4521A;--acc2:#1F6F7F;--ans:#E9F2F1;--code:#1E2433;--codeink:#E8EDF5;--exit:#F2C14E;}
+body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;background:var(--light);direction:rtl;text-align:right;display:flex;flex-direction:column;gap:28px;font-family:'Rubik',Arial,sans-serif;}
+section.dark{background:var(--dark);color:#F2F4F8;}
+section.ans{background:var(--ans);}
+section.exit{background:var(--exit);}
+section.cover{background:var(--dark);color:#F2F4F8;justify-content:center;}
+h1{font-size:96px;font-weight:700;line-height:1.1;}
+h2{font-size:56px;font-weight:700;line-height:1.15;color:var(--dark);}
+section.dark h2,section.cover h2{color:#F2F4F8;}
+h3{font-size:36px;font-weight:600;line-height:1.2;color:var(--dark);}
+p{font-size:36px;line-height:1.45;}
+.eyebrow{font-size:26px;font-weight:600;color:var(--acc);letter-spacing:1px;}
+section.ans .eyebrow{color:var(--acc2);}
+section.dark .eyebrow,section.cover .eyebrow{color:#F2C14E;}
+section.exit .eyebrow{color:#5A3A00;}
+.sub{font-size:36px;color:#BFD8D5;}
+.big{font-size:46px;font-weight:600;line-height:1.3;}
+.muted{color:var(--soft);font-size:30px;}
+.ic{color:#1F5F99;}
+section.dark .ic,section.cover .ic{color:#9CC9FF;}
+ul.bl{font-size:36px;line-height:1.5;padding-right:44px;}
+ul.bl li{margin-bottom:12px;}
+.code{direction:ltr;text-align:left;background:var(--code);border-radius:14px;padding:24px 32px;align-self:flex-start;}
+.code p{white-space:nowrap;font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.5;color:var(--codeink);direction:ltr;text-align:left;}
+.code.sm p{font-size:24px;line-height:1.4;}
+.code.xs p{line-height:1.3;}
+.code .cm{color:#8FA3BF;}
+.codelbl{font-size:26px;font-weight:600;color:var(--soft);}
+.out{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:6px 18px;color:var(--ink);}
+.rowline{display:flex;flex-direction:row;align-items:center;gap:20px;}
+.cols{display:flex;flex-direction:row;gap:56px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.colnar{display:flex;flex-direction:column;gap:20px;}
+.card{background:#FFFFFF;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc2);}
+section.ans .card{background:#FBFDFD;}
+.chain{direction:ltr;display:flex;flex-direction:row;align-items:flex-start;gap:14px;align-self:flex-start;}
+.ncol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.hv{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;font-weight:700;color:var(--acc2);padding:14px 4px;}
+.node{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;font-weight:700;background:#FFFFFF;border:3px solid var(--dark);border-radius:12px;padding:10px 26px;color:var(--ink);text-align:center;}
+.node.lost{border:3px dashed #A0AEC0;color:#8A94A6;background:#EEF0F3;}
+.node.hl{background:#FDE7C8;}
+.arr{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;color:var(--dark);padding:12px 0;}
+.nul{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;color:var(--soft);padding:14px 0;}
+.plab{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;font-weight:700;color:var(--acc);text-align:center;}
+.trow{display:flex;flex-direction:row;gap:0;border-bottom:2px solid #D5DCE3;align-items:stretch;}
+.trow.th{border-bottom:3px solid var(--dark);}
+.tc{padding:10px 16px;font-size:30px;line-height:1.35;}
+.trow.th .tc{font-weight:700;color:var(--dark);}
+.tc.l{direction:ltr;text-align:left;font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tbl{display:flex;flex-direction:column;align-self:stretch;}
+.pill{font-size:28px;font-weight:600;background:var(--dark);color:#F2F4F8;border-radius:40px;padding:6px 22px;align-self:flex-start;}
+.rule{font-size:44px;font-weight:700;color:var(--dark);background:#FFFFFF;border-right:12px solid var(--acc);padding:24px 32px;border-radius:8px;}
+.code.tiny p{font-size:20px;line-height:1.28;}
+.tc.c{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tree{direction:ltr;align-self:flex-start;}
+.trees{display:flex;flex-direction:row;gap:56px;align-items:flex-end;direction:rtl;align-self:flex-start;}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.tlab{font-family:'Rubik',Arial,sans-serif;font-size:28px;font-weight:600;color:var(--acc2);text-align:center;direction:rtl;}
+
+.small{font-size:30px;line-height:1.4;}
+.tc p{font-size:inherit;line-height:inherit;}
+.steps{display:flex;flex-direction:row;gap:28px;align-self:stretch;}
+.step{flex:1;background:#FFFFFF;border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--acc);}
+.step .num{font-family:'JetBrains Mono','Courier New',monospace;font-size:56px;font-weight:700;color:var(--acc);}
+.step p{font-size:32px;line-height:1.4;}
+.verdict{font-size:40px;font-weight:700;color:var(--acc2);}
+.code .ln{color:#6B7A90;}
+.objrow{display:flex;flex-direction:row;gap:28px;align-items:stretch;align-self:flex-start;}
+.obj{background:#FFFFFF;border:3px solid var(--dark);border-radius:14px;padding:18px 28px;display:flex;flex-direction:column;gap:6px;}
+.obj.cls{background:var(--dark);border-color:var(--dark);}
+.obj .on{font-size:28px;font-weight:600;color:var(--acc2);}
+.obj.cls .on{color:#F2C14E;}
+.obj .ov{font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;font-weight:700;color:var(--ink);direction:ltr;text-align:left;}
+.obj.cls .ov{color:#F2F4F8;}
+.ok{color:#1F6F4A;font-weight:700;}
+.bad{color:#A3361A;font-weight:700;}
+section.dark .card p{color:var(--ink);}
+section.dark .card .ic{color:#1F5F99;}
+.tc.n{text-align:center;direction:ltr;font-family:'JetBrains Mono','Courier New',monospace;}
+.tc.hc{text-align:center;}
+.fragment{opacity:0;}
+.fragment.visible{opacity:1;}
+.trow.hl{background:#FDE7C8;}
+.err{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:26px;color:#A3361A;background:#FBEDE8;border-radius:10px;padding:10px 18px;}
+.qs p{font-size:32px;line-height:1.4;}
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/oop-b/index.html">OOP ב&#x27;</a></nav>
+<h1>OOP ב&#x27; – שיעור 1: virtual ו-override</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s001" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">OOP ב' · י"ב</p>
+<h1>שיעור 1 – virtual ו-override</h1>
+<p class="sub">הבן עושה את אותה פעולה, בדרך שלו</p></section>
+<section id="s002" class="" dir="rtl" lang="he">
+<p class="eyebrow">חזרה מרווחת · 10 דקות</p>
+<h2>מ-OOP א': סדר הבנאים</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;class&nbsp;Base1</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Base1()&nbsp;{&nbsp;Console.Write("B&nbsp;");&nbsp;}</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;class&nbsp;Mid1&nbsp;:&nbsp;Base1</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Mid1(int&nbsp;x)&nbsp;{&nbsp;Console.Write("M"&nbsp;+&nbsp;x&nbsp;+&nbsp;"&nbsp;");&nbsp;}</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;class&nbsp;Top1&nbsp;:&nbsp;Mid1</p><p><span class="ln">10</span>&nbsp;&nbsp;{</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Top1()&nbsp;:&nbsp;base(7)&nbsp;{&nbsp;Console.Write("T&nbsp;");&nbsp;}</p><p><span class="ln">12</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><div class="qs"><p>1. מה ידפיס <span class="ic">&lrm;new Top1()&lrm;</span>?</p><p>2. ב-Mid1 אין base. למה זה מתקמפל?</p></div></div></div><aside>1) B M7 T (הרצנו). 2) בלי base בכותרת, C# קורא לבנאי בלי פרמטרים של האב. ל-Base1 יש כזה, ולכן זה תקין.</aside></section>
+<section id="s003" class="" dir="rtl" lang="he">
+<p class="eyebrow">הבעיה</p>
+<h2>הכלב יורש קול של "חיה כללית"</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p><span class="ln">1</span>&nbsp;&nbsp;class&nbsp;Animal</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;Speak()&nbsp;{&nbsp;return&nbsp;"...";&nbsp;}</p><p><span class="ln">4</span>&nbsp;&nbsp;}</p><p><span class="ln">5</span>&nbsp;&nbsp;class&nbsp;Dog&nbsp;:&nbsp;Animal</p><p><span class="ln">6</span>&nbsp;&nbsp;{</p><p><span class="ln">7</span>&nbsp;&nbsp;}</p></div>
+<div class="code sm"><p>Dog&nbsp;d&nbsp;=&nbsp;new&nbsp;Dog();</p><p>Console.WriteLine(d.Speak());&nbsp;&nbsp;&nbsp;//&nbsp;...</p></div></div>
+<div class="col"><p>הבן יורש את הפעולה כמו שהיא.</p><p>אנחנו רוצים שכל חיה תשמיע את הקול שלה, בלי לגעת ב-Animal בכל פעם שמוסיפים חיה.</p><p class="big">כלומר: אותה פעולה, ובכל מחלקה גרסה אחרת.</p></div></div><aside>הרצנו: הפלט הוא שלוש נקודות.</aside></section>
+<section id="s004" class="" dir="rtl" lang="he">
+<p class="eyebrow">הפתרון</p>
+<h2>virtual באב, override בבן</h2>
+<div class="cols"><div class="colnar"><div class="code tiny"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;class&nbsp;Animal</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;string&nbsp;name;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Animal(string&nbsp;name)&nbsp;{&nbsp;this.name&nbsp;=&nbsp;name;&nbsp;}</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;virtual&nbsp;string&nbsp;Speak()&nbsp;{&nbsp;return&nbsp;"...";&nbsp;}</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;class&nbsp;Dog&nbsp;:&nbsp;Animal</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Dog(string&nbsp;name)&nbsp;:&nbsp;base(name)&nbsp;{&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;Speak()&nbsp;{&nbsp;return&nbsp;"Woof";&nbsp;}</p><p><span class="ln">11</span>&nbsp;&nbsp;}</p><p><span class="ln">12</span>&nbsp;&nbsp;class&nbsp;Cat&nbsp;:&nbsp;Animal</p><p><span class="ln">13</span>&nbsp;&nbsp;{</p><p><span class="ln">14</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Cat(string&nbsp;name)&nbsp;:&nbsp;base(name)&nbsp;{&nbsp;}</p><p><span class="ln">15</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;Speak()&nbsp;{&nbsp;return&nbsp;"Meow";&nbsp;}</p><p><span class="ln">16</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><div class="card"><p><b>virtual</b> באב: מותר לבן לכתוב גרסה משלו.</p></div><div class="card"><p><b>override</b> בבן: זו הגרסה שלי, במקום של האב.</p></div><p class="small">ההגדרה של Speak נשארת אותה הגדרה. רק הגוף משתנה.</p></div></div><aside>שורה 5 ושורות 10 ו-15 הן כל השינוי. בשיעור הזה מפעילים כל פעולה על משתנה מאותו סוג כמו העצם. מערך מטיפוס האב מגיע בשיעור 2.</aside></section>
+<section id="s005" class="" dir="rtl" lang="he">
+<p class="eyebrow">מי רץ?</p>
+<h2>כל עצם מפעיל את הגרסה שלו</h2>
+<div class="tbl "><div class="trow th"><div class="tc l" style="flex:0 0 900px"><p>קוד</p></div><div class="tc n" style="flex:0 0 200px"><p>פלט</p></div><div class="tc " style="flex:1"><p>איזו גרסה רצה</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 900px"><p>Animal a = new Animal("Bob"); a.Speak()</p></div><div class="tc n" style="flex:0 0 200px"><p>...</p></div><div class="tc " style="flex:1"><p>של Animal</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 900px"><p>Dog d = new Dog("Rex"); d.Speak()</p></div><div class="tc n" style="flex:0 0 200px"><p>Woof</p></div><div class="tc " style="flex:1"><p>של Dog, שדרסה</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 900px"><p>Cat c = new Cat("Tom"); c.Speak()</p></div><div class="tc n" style="flex:0 0 200px"><p>Meow</p></div><div class="tc " style="flex:1"><p>של Cat, שדרסה</p></div></div></div><p>אם בן לא דורס, הוא מקבל את הגרסה של האב, כמו בכל ירושה.</p><aside>הרצנו את שלוש השורות.</aside></section>
+<section id="s006" class="" dir="rtl" lang="he">
+<p class="eyebrow">הכללים</p>
+<h2>ארבעה תנאים לדריסה</h2>
+<div class="tbl "><div class="trow th"><div class="tc " style="flex:0 0 1150px"><p>התנאי</p></div><div class="tc n" style="flex:1"><p>אם לא מתקיים</p></div></div><div class="trow"><div class="tc " style="flex:0 0 1150px"><p>באב הפעולה מסומנת virtual</p></div><div class="tc n" style="flex:1"><p>CS0506</p></div></div><div class="trow"><div class="tc " style="flex:0 0 1150px"><p>אותו שם ואותם טיפוסי פרמטרים</p></div><div class="tc n" style="flex:1"><p>CS0115</p></div></div><div class="trow"><div class="tc " style="flex:0 0 1150px"><p>אותו טיפוס מוחזר</p></div><div class="tc n" style="flex:1"><p>CS0508</p></div></div><div class="trow"><div class="tc " style="flex:0 0 1150px"><p>אותה הרשאה, בדרך כלל public</p></div><div class="tc n" style="flex:1"><p>CS0507</p></div></div></div><p class="small">כל ארבע השגיאות הן שגיאות הידור. התוכנית לא רצה בכלל.</p><aside>בדקנו את ארבעתן במהדר. השמות של הפרמטרים יכולים להיות שונים, רק הטיפוסים צריכים להתאים. בבגרות לא צריך לזכור את המספרים, רק את הסיבה.</aside></section>
+<section id="s007" class="" dir="rtl" lang="he">
+<p class="eyebrow">base בתוך override</p>
+<h2>להשתמש בגרסה של האב</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;class&nbsp;Dog&nbsp;:&nbsp;Animal</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;breed;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Dog(string&nbsp;name,&nbsp;string&nbsp;breed)&nbsp;:&nbsp;base(name)</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.breed&nbsp;=&nbsp;breed;</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;Speak()&nbsp;{&nbsp;return&nbsp;"Woof";&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;ToString()</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;base.ToString()&nbsp;+&nbsp;",&nbsp;breed&nbsp;"&nbsp;+&nbsp;breed;</p><p><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">13</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><p><span class="ic">&lrm;base.ToString()&lrm;</span> מפעיל את הגרסה של האב, ואז מוסיפים עליה.</p><p>בלי המילה base, הפעולה קוראת לעצמה שוב ושוב, והתוכנית קורסת.</p><div class="err">StackOverflowException</div></div></div><aside>ToString של Animal מופיעה בשקף 9. הרצנו גם את הגרסה בלי base, והיא קרסה בזמן ריצה עם StackOverflowException.</aside></section>
+<section id="s008" class="" dir="rtl" lang="he">
+<p class="eyebrow">ToString</p>
+<h2>כל מחלקה יורשת מ-object</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p>class&nbsp;Book&nbsp;{&nbsp;...&nbsp;}&nbsp;&nbsp;&nbsp;//&nbsp;no&nbsp;ToString</p><p></p><p>Book&nbsp;b&nbsp;=&nbsp;new&nbsp;Book("Dune",&nbsp;412);</p><p>Console.WriteLine(b);&nbsp;&nbsp;&nbsp;//&nbsp;Book</p></div></div>
+<div class="col"><p>ל-object יש פעולה virtual בשם ToString.</p><p>הפעולה Console.WriteLine מקבלת עצם וקוראת ל-ToString שלו.</p><p>בלי דריסה מודפס שם המחלקה.</p></div></div><aside>ב-Visual Studio, כשהמחלקה בתוך namespace, מודפס גם שם ה-namespace, למשל CS12.Book. הרצנו בלי namespace.</aside></section>
+<section id="s009" class="" dir="rtl" lang="he">
+<p class="eyebrow">דורסים את ToString</p>
+<h2>העצם מתאר את עצמו</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;class&nbsp;Book</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;title;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;pages;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Book(string&nbsp;title,&nbsp;int&nbsp;pages)</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.title&nbsp;=&nbsp;title;</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.pages&nbsp;=&nbsp;pages;</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;ToString()</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;title&nbsp;+&nbsp;"&nbsp;("&nbsp;+&nbsp;pages&nbsp;+&nbsp;"&nbsp;pages)";</p><p><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">14</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><div class="code sm"><p>Console.WriteLine(b);</p><p>//&nbsp;Dune&nbsp;(412&nbsp;pages)</p><p>Console.WriteLine("My&nbsp;book:&nbsp;"&nbsp;+&nbsp;b);</p><p>//&nbsp;My&nbsp;book:&nbsp;Dune&nbsp;(412&nbsp;pages)</p></div><p class="small">גם חיבור עם מחרוזת קורא ל-ToString.</p></div></div><aside>הרצנו את שתי השורות.</aside></section>
+<section id="s010" class="" dir="rtl" lang="he">
+<p class="eyebrow">מלכודת</p>
+<h2>ToString בלי override</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p><span class="ln">1</span>&nbsp;&nbsp;class&nbsp;Book</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;title;</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Book(string&nbsp;t)&nbsp;{&nbsp;title&nbsp;=&nbsp;t;&nbsp;}</p><p><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;ToString()&nbsp;{&nbsp;return&nbsp;"Book&nbsp;"&nbsp;+&nbsp;title;&nbsp;}</p><p><span class="ln">6</span>&nbsp;&nbsp;}</p></div><div class="code sm"><p>Console.WriteLine(b);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;Book</p><p>Console.WriteLine(b.ToString());&nbsp;//&nbsp;Book&nbsp;Dune</p></div></div>
+<div class="col"><p>הקוד מתקמפל, עם אזהרה בלבד:</p><div class="err">warning CS0114</div><p>הפעולה החדשה לא דורסת את זו של object, ולכן WriteLine לא מגיעה אליה.</p><p class="big">תמיד override.</p></div></div><aside>בשיעור 5 נלמד בדיוק מה קורה כשפעולה בבן לא מסומנת override (הסתרה). כרגע מספיק לזכור: בלי override אין דריסה. הרצנו את שתי השורות.</aside></section>
+<section id="s011" class="" dir="rtl" lang="he">
+<p class="eyebrow">מה יודפס?</p>
+<h2>שלוש חיות</h2>
+<div class="cols"><div class="colnar"><div class="code tiny"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;class&nbsp;Animal</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;string&nbsp;name;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Animal(string&nbsp;name)&nbsp;{&nbsp;this.name&nbsp;=&nbsp;name;&nbsp;}</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;virtual&nbsp;string&nbsp;Speak()&nbsp;{&nbsp;return&nbsp;"...";&nbsp;}</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;ToString()&nbsp;{&nbsp;return&nbsp;"Animal&nbsp;"&nbsp;+&nbsp;name;&nbsp;}</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;class&nbsp;Cat&nbsp;:&nbsp;Animal</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;{</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Cat(string&nbsp;name)&nbsp;:&nbsp;base(name)&nbsp;{&nbsp;}</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;Speak()&nbsp;{&nbsp;return&nbsp;"Meow";&nbsp;}</p><p><span class="ln">12</span>&nbsp;&nbsp;}</p></div><div class="code tiny"><p>//&nbsp;Dog:&nbsp;Speak&nbsp;returns&nbsp;"Woof",</p><p>//&nbsp;ToString&nbsp;=&nbsp;base.ToString()&nbsp;+&nbsp;",&nbsp;breed&nbsp;"&nbsp;+&nbsp;breed</p><p>Animal&nbsp;a&nbsp;=&nbsp;new&nbsp;Animal("Bob");</p><p>Dog&nbsp;d&nbsp;=&nbsp;new&nbsp;Dog("Rex",&nbsp;"Poodle");</p><p>Cat&nbsp;c&nbsp;=&nbsp;new&nbsp;Cat("Tom");</p><p>Console.WriteLine(a.Speak()&nbsp;+&nbsp;"&nbsp;"&nbsp;+&nbsp;d.Speak()&nbsp;+&nbsp;"&nbsp;"&nbsp;+&nbsp;c.Speak());</p><p>Console.WriteLine(d);</p><p>Console.WriteLine(c);</p></div></div>
+<div class="col"><div class="fragment"><div class="out">... Woof Meow</div><div class="out">Animal Rex, breed Poodle</div><div class="out">Animal Tom</div><p class="small">ל-Cat אין ToString, ולכן היא מקבלת את זו של Animal.</p></div></div></div><aside>Dog היא המחלקה משקף 7. הרצנו.</aside></section>
+<section id="s012" class="" dir="rtl" lang="he">
+<p class="eyebrow">איפה טועים</p>
+<h2>הטעויות הנפוצות</h2>
+<div class="tbl "><div class="trow th"><div class="tc " style="flex:0 0 1000px"><p>הטעות</p></div><div class="tc " style="flex:1"><p>מה קורה</p></div></div><div class="trow"><div class="tc " style="flex:0 0 1000px"><p>override בבן, בלי virtual באב</p></div><div class="tc " style="flex:1"><p>שגיאת הידור</p></div></div><div class="trow"><div class="tc " style="flex:0 0 1000px"><p>override עם פרמטרים אחרים</p></div><div class="tc " style="flex:1"><p>שגיאת הידור</p></div></div><div class="trow"><div class="tc " style="flex:0 0 1000px"><p>ToString בלי override</p></div><div class="tc " style="flex:1"><p>מודפס שם המחלקה</p></div></div><div class="trow"><div class="tc " style="flex:0 0 1000px"><p>בגוף ה-override קוראים לאותה פעולה בלי base</p></div><div class="tc " style="flex:1"><p>קריסה בזמן ריצה</p></div></div><div class="trow"><div class="tc " style="flex:0 0 1000px"><p>כותבים override גם באב</p></div><div class="tc " style="flex:1"><p>שגיאת הידור: לאב אין מה לדרוס</p></div></div></div><aside>את השורה האחרונה בדקנו: override במחלקה שלא יורשת פעולה כזאת נותן CS0115. ToString היא חריגה, כי object מגדירה אותה.</aside></section>
+<section id="s013" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">סיכום</p>
+<h2>virtual ו-override</h2>
+<p class="big">באב: virtual. בבן: override, עם אותה הגדרה בדיוק.</p><ul class="bl"><li>בן שלא דורס מקבל את הגרסה של האב.</li><li>base בתוך override מפעיל את הגרסה של האב.</li><li>ToString דורסים תמיד עם override, ו-WriteLine משתמשת בה.</li></ul></section>
+<section id="s014" class="exit" dir="rtl" lang="he">
+<p class="eyebrow">כרטיס יציאה</p>
+<h2>כרטיס להצגה</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p><span class="ln">1</span>&nbsp;&nbsp;class&nbsp;Ticket</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;string&nbsp;show;</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Ticket(string&nbsp;show)&nbsp;{&nbsp;this.show&nbsp;=&nbsp;show;&nbsp;}</p><p><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;virtual&nbsp;double&nbsp;Price()&nbsp;{&nbsp;return&nbsp;80;&nbsp;}</p><p><span class="ln">6</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col qs"><p>1. כתבו את StudentTicket, שיורשת מ-Ticket ונותנת חצי מחיר. השתמשו ב-base.</p><p>2. למה אי אפשר לכתוב בבן <span class="ic">&lrm;public override int Price()&lrm;</span>?</p></div></div><aside>1) class StudentTicket : Ticket, בנאי StudentTicket(string show) : base(show) { }, ו-public override double Price() { return base.Price() * 0.5; }. מחזירה 40 (הרצנו). 2) בדריסה הטיפוס המוחזר חייב להיות זהה, double (שגיאה CS0508).</aside></section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>דף תבניות ונוסחאות להדפסה – י"ב</title><meta name="viewport" content="width=device-width"><meta name="claude:search" content="דף עזר מודפס למבחן במדעי המחשב לכיתה יב: פקודות ותבניות של שרשרת חוליות, רקורסיה ותור, ונוסח תשובה לסיבוכיות. 3 עמודי A4 בשחור לבן."><style>@page{size:A4;margin:0}*{box-sizing:border-box}html{direction:rtl}body{margin:0;font-family:"Open Sans","Arial",sans-serif;color:#000;font-size:11.5pt;line-height:1.3;background:#fff}
+.p{width:210mm;height:297mm;padding:8mm 15mm 0;position:relative;break-after:page;overflow:hidden;background:#fff}.p:last-child{break-after:auto}
+.f{position:absolute;bottom:6mm;left:0;right:0;text-align:center;font-size:10pt}
+h1{font-size:20pt;margin:0 0 3mm}h2{font-size:14pt;margin:2.5mm 0 1.5mm;border-bottom:1.2pt solid #000;padding-bottom:1mm}h1+h2,.b>h2:first-child{margin-top:0}p{margin:0 0 1mm}ul,ol{margin:0 0 1mm;padding-inline-start:7mm}
+pre{direction:ltr;text-align:left;border:.8pt solid #000;border-radius:2mm;padding:1mm 3mm;margin:0 0 1.6mm;font:10.5pt/1.2 "Liberation Mono","Courier New",monospace}
+bdi{font-family:"Liberation Mono","Courier New",monospace;font-size:10.5pt}
+table{border-collapse:collapse;margin:0 0 2mm;width:100%}th,td{border:.8pt solid #000;padding:.4mm 2mm;height:5.8mm;text-align:center}th{font-weight:700;font-size:11pt}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 5mm}.g>*{min-width:0}
+@media screen and (max-width:820px){body{zoom:.45}}@media screen{body{background:#ddd}.p{margin:0 auto 6mm}}</style></head><body><section class="p"><h1>דף תבניות ונוסחאות למבחן</h1><p>בוחרים את התבנית המתאימה, משנים בה את התנאי, וכותבים במחברת את כל הקוד.</p><div class="g" style="grid-template-columns:1.25fr 1fr"><div class="b"><h2>פקודות: שרשרת</h2><table><thead><tr><th>הפקודה</th><th>מה היא עושה</th></tr></thead><tbody><tr><td><bdi dir="ltr">new Node&lt;int&gt;(x)</bdi></td><td>חוליה שמצביעה ל־null</td></tr><tr><td><bdi dir="ltr">new Node&lt;int&gt;(x, q)</bdi></td><td>חוליה שמצביעה ל־q</td></tr><tr><td><bdi dir="ltr">p.GetValue()</bdi></td><td>מחזירה את הערך</td></tr><tr><td><bdi dir="ltr">p.SetValue(x)</bdi></td><td>משנה את הערך ל־x</td></tr><tr><td><bdi dir="ltr">p.GetNext()</bdi></td><td>מחזירה את החוליה הבאה</td></tr><tr><td><bdi dir="ltr">p.SetNext(q)</bdi></td><td>מחברת את p ל־q</td></tr><tr><td><bdi dir="ltr">p.HasNext()</bdi></td><td>האם יש עוד חוליה</td></tr></tbody></table></div><div class="b"><h2>פקודות: תור</h2><table><thead><tr><th>הפקודה</th><th>מה היא עושה</th></tr></thead><tbody><tr><td><bdi dir="ltr">new Queue&lt;int&gt;()</bdi></td><td>תור ריק</td></tr><tr><td><bdi dir="ltr">q.Insert(x)</bdi></td><td>מכניסה לסוף</td></tr><tr><td><bdi dir="ltr">q.Remove()</bdi></td><td>מוציאה את הראש</td></tr><tr><td><bdi dir="ltr">q.Head()</bdi></td><td>מציצה לראש</td></tr><tr><td><bdi dir="ltr">q.IsEmpty()</bdi></td><td>האם התור ריק</td></tr></tbody></table><p>את התור רושמים מהראש לסוף:</p><pre><code>QueueHead[5,8,3]</code></pre></div></div><h2>1. מעבר על כל השרשרת</h2><p>דוגמה: כמה מספרים זוגיים. לשאלה אחרת משנים את התנאי בשורה 7.</p><pre><code>1   public static int CountEven(Node&lt;int&gt; first)
+2   {
+3       int count = 0;
+4       Node&lt;int&gt; p = first;
+5       while (p != null)
+6       {
+7           if (p.GetValue() % 2 == 0)
+8               count++;
+9           p = p.GetNext();
+10      }
+11      return count;
+12  }</code></pre><h2>2. בדיקה: האם כל המספרים מתאימים</h2><p>דוגמה: האם כולם חיוביים. התשובה החיובית נכתבת אחרי הלולאה, ולא בתוכה.</p><pre><code>1   public static bool AllPositive(Node&lt;int&gt; first)
+2   {
+3       Node&lt;int&gt; p = first;
+4       while (p != null)
+5       {
+6           if (p.GetValue() &lt;= 0)
+7               return false;
+8           p = p.GetNext();
+9       }
+10      return true;
+11  }</code></pre><p><b>האם קיים:</b> להפך. מצאנו, מחזירים true. בסוף הלולאה מחזירים false.</p><p><b>החלפת ערכים בין שתי חוליות:</b></p><pre><code>int t = p.GetValue();
+p.SetValue(q.GetValue());
+q.SetValue(t);</code></pre><div class="f">עמוד 1 מתוך 3</div></section><section class="p"><h2 style="margin-top:0">3. חוליה והחוליה שאחריה</h2><p>דוגמה: כמה זוגות סמוכים שווים. עוצרים בחוליה האחרונה, כי אין אחריה חוליה.</p><pre><code>1   public static int CountEqualPairs(Node&lt;int&gt; first)
+2   {
+3       int count = 0;
+4       Node&lt;int&gt; p = first;
+5       while (p != null &amp;&amp; p.HasNext())
+6       {
+7           if (p.GetValue() == p.GetNext().GetValue())
+8               count++;
+9           p = p.GetNext();
+10      }
+11      return count;
+12  }</code></pre><h2>4. הוספה</h2><p><b>בתחילת השרשרת, ומיד אחרי חוליה נתונה:</b></p><pre><code>first = new Node&lt;int&gt;(x, first);          // at the start
+p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));  // after p</code></pre><p><b>בסוף השרשרת:</b></p><pre><code>1   public static Node&lt;int&gt; AddLast(Node&lt;int&gt; first, int x)
+2   {
+3       if (first == null)
+4           return new Node&lt;int&gt;(x);
+5       Node&lt;int&gt; p = first;
+6       while (p.HasNext())
+7           p = p.GetNext();
+8       p.SetNext(new Node&lt;int&gt;(x));
+9       return first;
+10  }</code></pre><p><b>לפני חוליה מסוימת:</b> עוצרים בחוליה שלפניה. קודם בודקים שיש חוליה הבאה, ורק אז את הערך שלה.</p><h2>5. מחיקה</h2><p>דוגמה: מחיקת המופע הראשון של מספר.</p><pre><code>1   public static Node&lt;int&gt; DeleteFirst(Node&lt;int&gt; first, int x)
+2   {
+3       if (first == null)
+4           return null;
+5       if (first.GetValue() == x)
+6           return first.GetNext();
+7       Node&lt;int&gt; prev = first;
+8       while (prev.HasNext() &amp;&amp; prev.GetNext().GetValue() != x)
+9           prev = prev.GetNext();
+10      if (prev.HasNext())
+11          prev.SetNext(prev.GetNext().GetNext());
+12      return first;
+13  }</code></pre><ul><li><b>שורות 5–6:</b> מחיקת הראש. <b>שורה 11:</b> מחיקת החוליה שאחרי הקודמת.</li><li><b>כמה מחיקות:</b> גם הראש החדש יכול להתאים למחיקה. אחרי מחיקה לא מתקדמים.</li></ul><div class="f">עמוד 2 מתוך 3</div></section><section class="p"><h2 style="margin-top:0">6. רקורסיה על ספרות</h2><table><thead><tr><th>הספרה האחרונה</th><th>בלי הספרה האחרונה</th><th>הוספת ספרה בסוף</th><th>האם זוגי</th></tr></thead><tbody><tr><td><bdi dir="ltr">n % 10</bdi></td><td><bdi dir="ltr">n / 10</bdi></td><td><bdi dir="ltr">num * 10 + digit</bdi></td><td><bdi dir="ltr">n % 2 == 0</bdi></td></tr></tbody></table><p>דוגמה: כמה פעמים מופיעה ספרה. מחזירים ערך גם כשהתנאי לא מתקיים, בשורה 7.</p><pre><code>1  public static int CountDigit(int n, int d)
+2  {
+3      if (n == 0)
+4          return 0;
+5      if (n % 10 == d)
+6          return 1 + CountDigit(n / 10, d);
+7      return CountDigit(n / 10, d);
+8  }</code></pre><p><b>מעקב:</b> קריאות מלמעלה למטה, ערכים שחוזרים מלמטה למעלה. דוגמה: המספר 525 והספרה 5.</p><table><thead><tr><th>המספר בקריאה</th><th>האם הספרה האחרונה 5?</th><th>חזר מהפנימית</th><th>מוחזר</th></tr></thead><tbody><tr><td>525</td><td>כן</td><td>1</td><td>2</td></tr><tr><td>52</td><td>לא</td><td>1</td><td>1</td></tr><tr><td>5</td><td>כן</td><td>0</td><td>1</td></tr><tr><td>0</td><td>תנאי עצירה</td><td></td><td>0</td></tr></tbody></table><h2>7. רקורסיה על מערך</h2><p>דוגמה: סכום האיברים. הזימון הראשון הוא עם המקום 0.</p><pre><code>1  public static int SumArray(int[] arr, int i)
+2  {
+3      if (i == arr.Length)
+4          return 0;
+5      return arr[i] + SumArray(arr, i + 1);
+6  }</code></pre><h2>8. מעבר על תור ושמירה עליו</h2><p>דוגמה: כמה איברים בתור. בלי שורות 10–11 התור המקורי נשאר ריק.</p><pre><code>1   public static int Size(Queue&lt;int&gt; q)
+2   {
+3       int count = 0;
+4       Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+5       while (!q.IsEmpty())
+6       {
+7           tmp.Insert(q.Remove());
+8           count++;
+9       }
+10      while (!tmp.IsEmpty())
+11          q.Insert(tmp.Remove());
+12      return count;
+13  }</code></pre><h2>9. נוסח תשובה</h2><p><b>מה הפעולה עושה:</b> משפט אחד שנכון לכל קלט: הפעולה מחזירה את ____.</p><p><b>סיבוכיות:</b> האות n מסמנת את מספר ה____. הלולאה מתבצעת ____ פעמים (או: יש ____ קריאות), ובכל פעם יש עבודה ____. לכן הסיבוכיות היא ____.</p><p>בלי לולאה: O(1). מעבר אחד, או כמה מעברים זה אחר זה: O(n). מעבר בתוך מעבר: O(n²).</p><div class="f">עמוד 3 מתוך 3</div></section></body></html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שרשרת חוליות – יסודות, שיעור 2 עם קוד חי – מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/linked-list/index.html">שרשרת חוליות</a></nav>
+<p class="dl">⬇ <a href="lesson-02-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="שרשרת-חוליות-יסודות-שיעור-2-עם-קוד-חי-מדריך-למורה">שרשרת חוליות
+– יסודות, שיעור 2 עם קוד חי – מדריך למורה</h1>
+<p>שיעור על מצביעים: מה זה משתנה מסוג Node, מה משתנה כשמשנים ערך, חיבור
+או משתנה, ואיך מסבירים מה פעולה עושה לשרשרת. זה הבסיס להוספה ומחיקה
+בשיעורים 3 ו־4.</p>
+<h2 id="עם-מה-התלמיד-יוצא-מהשיעור">עם מה התלמיד יוצא מהשיעור</h2>
+<ol type="1">
+<li><p><strong>חובה:</strong> עוקב אחרי קטע קוד בציור של קופסאות
+וחיצים.</p></li>
+<li><p><strong>חובה:</strong> מבחין בין שינוי ערך, שינוי חיבור ושינוי
+משתנה.</p></li>
+<li><p>מסביר במשפט אחד מה פעולה עושה, אחרי שהריץ אותה על כמה
+דוגמאות.</p></li>
+<li><p>יודע שפעולה שמזיזה את הפרמטר לא מזיזה את first של מי שקרא
+לה.</p></li>
+</ol>
+<p><strong>מה חוזר:</strong> תבנית המעבר משיעור 1, ותבנית prev מהיסודות
+בתרגיל 7.</p>
+<h2 id="מהלך-השיעור">מהלך השיעור</h2>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 71%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זמן</th>
+<th>מה עושים</th>
+<th>שקף</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5 דק'</td>
+<td>חימום: שני משתנים לאותה חוליה</td>
+<td>8–9</td>
+</tr>
+<tr class="even">
+<td>15 דק'</td>
+<td>קוד חי: חמש הדגמות</td>
+<td>10–12</td>
+</tr>
+<tr class="odd">
+<td>20 דק'</td>
+<td>תרגול בדף העבודה</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>5 דק'</td>
+<td>כרטיס יציאה</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="לפני-השיעור">לפני השיעור</h2>
+<ul>
+<li><p><a href="../lesson-01-04-live-code/index.html">דף
+הקוד החי</a>, שיעור 2: מורידים את הפרויקט ChainBasics2.</p></li>
+<li><p><a
+href="../lesson-01-04-slides.html">המצגת</a>,
+שקפים 8–14.</p></li>
+<li><p><a href="../lesson-02-explain.html">דף
+ההסבר</a>, <a
+href="../lesson-02-worksheet.html">דף העבודה</a>
+ו<a href="../lesson-02-homework.html">שיעורי
+הבית</a>.</p></li>
+</ul>
+<h2 id="חימום">חימום</h2>
+<p>שקף 9. מציירים את first → 3 → 8 → 1 → null, ומוסיפים חץ בשם q אל
+החוליה השנייה. אחרי SetValue מוחקים את 8 וכותבים 9. הפלט: 3 9 1.</p>
+<p><strong>משפט המעבר:</strong> "q הוא לא חוליה. הוא חץ. כשמשנים את מה
+שבקצה החץ, כל מי שמצביע לשם רואה את השינוי."</p>
+<h2 id="קוד-חי">קוד חי</h2>
+<h3 id="הדגמה-1-בניית-שרשרת-ביד">הדגמה 1: בניית שרשרת ביד</h3>
+<p>יוצרים שלוש חוליות, מחברים אותן ומדפיסים 3 8 1. אחר כך חוליה חדשה עם
+הבנאי של שני פרמטרים, והפלט 5 3 8 1.</p>
+<ul>
+<li><p><strong>שואלים:</strong> כמה חוליות יש אחרי השורה האחרונה?
+<strong>תשובה:</strong> ארבע. כל קריאה לבנאי יוצרת חוליה אחת.</p></li>
+<li><p><strong>מדגישים:</strong> הבנאי עם שני פרמטרים הוא הדרך להוסיף
+חוליה בהתחלה.</p></li>
+</ul>
+<p>אחרי ההדגמה עוברים לשקף 10.</p>
+<h3 id="הדגמה-2-שני-מצביעים">הדגמה 2: שני מצביעים</h3>
+<p>q מצביע על החוליה השנייה. SetValue משנה אותה, והפלט 3 9 1. אחר כך q
+מקבל חוליה חדשה, והשרשרת לא משתנה.</p>
+<ul>
+<li><p><strong>שואלים:</strong> למה ההדפסה השנייה זהה לראשונה?
+<strong>תשובה:</strong> השמה ל־q מזיזה רק את החץ q.</p></li>
+<li><p><strong>מדגישים:</strong> השמה מזיזה חץ, ו־SetValue משנה
+קופסה.</p></li>
+</ul>
+<h3 id="הדגמה-3-פרמטר-שזז">הדגמה 3: פרמטר שזז</h3>
+<p>הפעולה Skip מקדמת את הפרמטר ומדפיסה inside: 8. בחוץ מודפס outside:
+3.</p>
+<ul>
+<li><p><strong>שואלים:</strong> למה first בחוץ לא זז?
+<strong>תשובה:</strong> הפעולה קיבלה עותק של החץ, והזיזה את
+העותק.</p></li>
+<li><p><strong>מדגישים:</strong> זו הסיבה שבמעבר על שרשרת מותר להזיז
+פרמטר בלי לפגוע במי שקרא.</p></li>
+</ul>
+<h3 id="הדגמה-4-שינוי-ערכים">הדגמה 4: שינוי ערכים</h3>
+<p>DoubleAll מכפילה כל ערך, והפלט בחוץ 6 16 2.</p>
+<ul>
+<li><p><strong>שואלים:</strong> למה כאן השינוי כן נראה בחוץ?
+<strong>תשובה:</strong> הפעולה שינתה את הקופסאות עצמן, ולא רק
+חצים.</p></li>
+<li><p><strong>מדגישים:</strong> משווים להדגמה 3 על הלוח, אחת ליד
+השנייה.</p></li>
+</ul>
+<p>אחרי ההדגמה עוברים לשקף 11.</p>
+<h3 id="הדגמה-5-מה-הפעולה-עושה">הדגמה 5: מה הפעולה עושה</h3>
+<p>Mystery מחזירה 1 על חמש חוליות, 8 על ארבע ו־7 על חוליה אחת. לא מגלים
+את השם מראש. התלמידים מריצים בציור ומנחשים.</p>
+<ul>
+<li><p><strong>שואלים:</strong> מה היה קורה בלי הבדיקה
+fast.GetNext().HasNext()? <strong>תשובה:</strong> בשרשרת באורך זוגי
+הקריאה השנייה ל־GetNext מחזירה null, והקפיצה הבאה נופלת.</p></li>
+<li><p><strong>מדגישים:</strong> כך עונים על שאלת "מה עושה הפעולה"
+בבגרות: מריצים על שתיים או שלוש דוגמאות, ואז מנסחים במשפט.</p></li>
+</ul>
+<p>אחרי ההדגמה עוברים לשקף 12, ואז לשקף הסיכום 13.</p>
+<h2 id="תרגול">תרגול</h2>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 12%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תרגיל</th>
+<th>רמה</th>
+<th>מה מתרגלים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>▂</td>
+<td>מעקב: בנייה ביד</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>▂▄</td>
+<td>מה עושה הפעולה, עם תנאי כפול</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>▂▄</td>
+<td>כתיבה: שינוי ערכים</td>
+</tr>
+<tr class="even">
+<td>אתגר</td>
+<td>▂▄▆</td>
+<td>החלפת ערכים בזוגות</td>
+</tr>
+</tbody>
+</table>
+<h3 id="פתרונות">פתרונות</h3>
+<p><strong>תרגיל 1:</strong> אחרי שורה 5 השרשרת היא a → 2 → 4 → 6 →
+null, והפלט 2 4 6. אחרי שורה 7 נוספת חוליה בסוף, והפלט 2 4 6 9. החוליה b
+היא השלישית, ולא השנייה, כי a מחוברת ל־c.</p>
+<p><strong>תרגיל 2:</strong> 2, 0, 3. הפעולה סופרת כמה ערכים חיוביים יש
+בתחילת השרשרת, עד הערך הראשון שאינו חיובי. התנאי הראשון בשורה 4 שומר על
+סוף השרשרת.</p>
+<p><strong>תרגיל 3:</strong></p>
+<pre class="csharp"><code>1 static void AddToAll(Node&lt;int&gt; first, int x)
+2 {
+3 Node&lt;int&gt; p = first;
+4 while (p != null)
+5 {
+6 p.SetValue(p.GetValue() + x);
+7 p = p.GetNext();
+8 }
+9 }</code></pre>
+<p><strong>אתגר:</strong></p>
+<pre class="csharp"><code>1 static void SwapPairs(Node&lt;int&gt; first)
+2 {
+3 Node&lt;int&gt; p = first;
+4 while (p != null &amp;&amp; p.HasNext())
+5 {
+6 int t = p.GetValue();
+7 p.SetValue(p.GetNext().GetValue());
+8 p.GetNext().SetValue(t);
+9 p = p.GetNext().GetNext();
+10 }
+11 }</code></pre>
+<p>בשורה 9 קופצים שתי חוליות. התנאי בשורה 4 עוצר גם אחרי החוליה האחרונה
+וגם כשנשארה חוליה אחת בלי זוג.</p>
+<h3 id="טעויות-נפוצות">טעויות נפוצות</h3>
+<ul>
+<li><p>מחליפים חוליות במקום ערכים, ומאבדים את החיבורים.</p></li>
+<li><p>קופצים שתי חוליות בלי לבדוק ש־p אינו null, ונופלים בשרשרת באורך
+זוגי.</p></li>
+<li><p>בתרגיל 1 מציירים את b כחוליה השנייה רק כי היא נוצרה
+שנייה.</p></li>
+</ul>
+<h2 id="כרטיס-יציאה">כרטיס יציאה</h2>
+<p>שקף 14.</p>
+<ol type="1">
+<li><p>1 4.</p></li>
+<li><p>שתי חוליות. השורה השלישית מוסיפה חץ, לא חוליה.</p></li>
+</ol>
+<p><strong>מה עושים עם התוצאות:</strong> מי שענה 7 4 בשאלה 1, או שלוש
+חוליות בשאלה 2, עובד בתחילת השיעור הבא על תרגיל 4 עם ציור.</p>
+<h2 id="פתרון-שיעורי-הבית">פתרון שיעורי הבית</h2>
+<p><strong>שאלה 1:</strong> אחרי שורה 6 השרשרת היא h2 → 3 → 5 → 8 →
+null, והפלט 3 5 8. בשורה 6 הערך 7 מוחלף בסכום 3 ועוד 5.</p>
+<p><strong>שאלה 2:</strong></p>
+<pre class="csharp"><code>1 static int LastIndexOf(Node&lt;int&gt; first, int x)
+2 {
+3 int i = 0, r = -1;
+4 Node&lt;int&gt; p = first;
+5 while (p != null)
+6 {
+7 if (p.GetValue() == x)
+8 r = i;
+9 i++;
+10 p = p.GetNext();
+11 }
+12 return r;
+13 }</code></pre>
+<p>בניגוד ל־IndexOf משיעור 1, לא יוצאים מהלולאה כשמוצאים, אלא זוכרים את
+המקום האחרון.</p>
+<p><strong>שאלה 3:</strong></p>
+<pre class="csharp"><code>1 static int SumR(Node&lt;int&gt; first)
+2 {
+3 if (first == null)
+4 return 0;
+5 return first.GetValue() + SumR(first.GetNext());
+6 }</code></pre>
+<h2 id="פתרון-התרגול-הנוסף">פתרון התרגול הנוסף</h2>
+<p><strong>תרגיל 4:</strong> 1 2. השורה 3 חותכת את השרשרת אחרי החוליה
+השנייה. החוליה 3 עדיין קיימת, אבל אף אחד לא מצביע עליה.</p>
+<p><strong>תרגיל 5:</strong> True, False, False. הפעולה בודקת אם יש שני
+ערכים שווים סמוכים.</p>
+<p><strong>תרגיל 6:</strong></p>
+<pre class="csharp"><code>1 static int ReplaceAll(Node&lt;int&gt; first, int a, int b)
+2 {
+3 int c = 0;
+4 Node&lt;int&gt; p = first;
+5 while (p != null)
+6 {
+7 if (p.GetValue() == a)
+8 {
+9 p.SetValue(b);
+10 c++;
+11 }
+12 p = p.GetNext();
+13 }
+14 return c;
+15 }</code></pre>
+<p><strong>תרגיל 7:</strong></p>
+<pre class="csharp"><code>1 static int MaxRun(Node&lt;int&gt; first)
+2 {
+3 if (first == null)
+4 return 0;
+5 int best = 1, run = 1;
+6 Node&lt;int&gt; p = first;
+7 while (p.HasNext())
+8 {
+9 if (p.GetValue() == p.GetNext().GetValue())
+10 run++;
+11 else
+12 run = 1;
+13 if (run &gt; best)
+14 best = run;
+15 p = p.GetNext();
+16 }
+17 return best;
+18 }</code></pre>
+<p>זו תבנית הרצף הארוך ביותר מהיסודות. כאן החוליה הבאה משמשת במקום
+prev.</p>
+<h2 id="שעת-תרגול-אחרי-השיעור">שעת תרגול אחרי השיעור</h2>
+<ul>
+<li><p>מתחילים מתרגילים 4–5, ואז 6–7.</p></li>
+<li><p>תלמיד שסיים: כותב את Mystery בלי מצביע מהיר, עם ספירה ואז מעבר
+שני. משווים כמה פעמים עוברים על השרשרת.</p></li>
+<li><p>תלמיד שמתקשה: מקבל קופסאות מנייר ופתקים עם שמות המשתנים, ומזיז
+אותם לפי הקוד של תרגיל 1.</p></li>
+</ul>
+
+</main></body></html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP ג&#x27; – שיעור 2: מחלקות ופעולות מופשטות</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>
+:root{--dark:#14213D;--light:#F7F5EF;--ink:#1C2430;--soft:#4A5568;--acc:#B4521A;--acc2:#1F6F7F;--ans:#E9F2F1;--code:#1E2433;--codeink:#E8EDF5;--exit:#F2C14E;}
+body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;background:var(--light);direction:rtl;text-align:right;display:flex;flex-direction:column;gap:28px;font-family:'Rubik',Arial,sans-serif;}
+section.dark{background:var(--dark);color:#F2F4F8;}
+section.ans{background:var(--ans);}
+section.exit{background:var(--exit);}
+section.cover{background:var(--dark);color:#F2F4F8;justify-content:center;}
+h1{font-size:96px;font-weight:700;line-height:1.1;}
+h2{font-size:56px;font-weight:700;line-height:1.15;color:var(--dark);}
+section.dark h2,section.cover h2{color:#F2F4F8;}
+h3{font-size:36px;font-weight:600;line-height:1.2;color:var(--dark);}
+p{font-size:36px;line-height:1.45;}
+.eyebrow{font-size:26px;font-weight:600;color:var(--acc);letter-spacing:1px;}
+section.ans .eyebrow{color:var(--acc2);}
+section.dark .eyebrow,section.cover .eyebrow{color:#F2C14E;}
+section.exit .eyebrow{color:#5A3A00;}
+.sub{font-size:36px;color:#BFD8D5;}
+.big{font-size:46px;font-weight:600;line-height:1.3;}
+.muted{color:var(--soft);font-size:30px;}
+.ic{color:#1F5F99;}
+section.dark .ic,section.cover .ic{color:#9CC9FF;}
+ul.bl{font-size:36px;line-height:1.5;padding-right:44px;}
+ul.bl li{margin-bottom:12px;}
+.code{direction:ltr;text-align:left;background:var(--code);border-radius:14px;padding:24px 32px;align-self:flex-start;}
+.code p{white-space:nowrap;font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.5;color:var(--codeink);direction:ltr;text-align:left;}
+.code.sm p{font-size:24px;line-height:1.4;}
+.code.xs p{line-height:1.3;}
+.code .cm{color:#8FA3BF;}
+.codelbl{font-size:26px;font-weight:600;color:var(--soft);}
+.out{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:6px 18px;color:var(--ink);}
+.rowline{display:flex;flex-direction:row;align-items:center;gap:20px;}
+.cols{display:flex;flex-direction:row;gap:56px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.colnar{display:flex;flex-direction:column;gap:20px;}
+.card{background:#FFFFFF;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc2);}
+section.ans .card{background:#FBFDFD;}
+.chain{direction:ltr;display:flex;flex-direction:row;align-items:flex-start;gap:14px;align-self:flex-start;}
+.ncol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.hv{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;font-weight:700;color:var(--acc2);padding:14px 4px;}
+.node{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;font-weight:700;background:#FFFFFF;border:3px solid var(--dark);border-radius:12px;padding:10px 26px;color:var(--ink);text-align:center;}
+.node.lost{border:3px dashed #A0AEC0;color:#8A94A6;background:#EEF0F3;}
+.node.hl{background:#FDE7C8;}
+.arr{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;color:var(--dark);padding:12px 0;}
+.nul{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;color:var(--soft);padding:14px 0;}
+.plab{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;font-weight:700;color:var(--acc);text-align:center;}
+.trow{display:flex;flex-direction:row;gap:0;border-bottom:2px solid #D5DCE3;align-items:stretch;}
+.trow.th{border-bottom:3px solid var(--dark);}
+.tc{padding:10px 16px;font-size:30px;line-height:1.35;}
+.trow.th .tc{font-weight:700;color:var(--dark);}
+.tc.l{direction:ltr;text-align:left;font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tbl{display:flex;flex-direction:column;align-self:stretch;}
+.pill{font-size:28px;font-weight:600;background:var(--dark);color:#F2F4F8;border-radius:40px;padding:6px 22px;align-self:flex-start;}
+.rule{font-size:44px;font-weight:700;color:var(--dark);background:#FFFFFF;border-right:12px solid var(--acc);padding:24px 32px;border-radius:8px;}
+.code.tiny p{font-size:20px;line-height:1.28;}
+.tc.c{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tree{direction:ltr;align-self:flex-start;}
+.trees{display:flex;flex-direction:row;gap:56px;align-items:flex-end;direction:rtl;align-self:flex-start;}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.tlab{font-family:'Rubik',Arial,sans-serif;font-size:28px;font-weight:600;color:var(--acc2);text-align:center;direction:rtl;}
+
+.small{font-size:30px;line-height:1.4;}
+.tc p{font-size:inherit;line-height:inherit;}
+.steps{display:flex;flex-direction:row;gap:28px;align-self:stretch;}
+.step{flex:1;background:#FFFFFF;border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--acc);}
+.step .num{font-family:'JetBrains Mono','Courier New',monospace;font-size:56px;font-weight:700;color:var(--acc);}
+.step p{font-size:32px;line-height:1.4;}
+.verdict{font-size:40px;font-weight:700;color:var(--acc2);}
+.code .ln{color:#6B7A90;}
+.objrow{display:flex;flex-direction:row;gap:28px;align-items:stretch;align-self:flex-start;}
+.obj{background:#FFFFFF;border:3px solid var(--dark);border-radius:14px;padding:18px 28px;display:flex;flex-direction:column;gap:6px;}
+.obj.cls{background:var(--dark);border-color:var(--dark);}
+.obj .on{font-size:28px;font-weight:600;color:var(--acc2);}
+.obj.cls .on{color:#F2C14E;}
+.obj .ov{font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;font-weight:700;color:var(--ink);direction:ltr;text-align:left;}
+.obj.cls .ov{color:#F2F4F8;}
+.ok{color:#1F6F4A;font-weight:700;}
+.bad{color:#A3361A;font-weight:700;}
+section.dark .card p{color:var(--ink);}
+section.dark .card .ic{color:#1F5F99;}
+.tc.n{text-align:center;direction:ltr;font-family:'JetBrains Mono','Courier New',monospace;}
+.tc.hc{text-align:center;}
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/oop-c/index.html">OOP ג&#x27;</a></nav>
+<h1>OOP ג&#x27; – שיעור 2: מחלקות ופעולות מופשטות</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s001" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">OOP ג' · י"ב</p>
+<h1>שיעור 2 – מחלקות ופעולות מופשטות</h1>
+<p class="sub">abstract: מחלקה שאין לה עצמים משלה, ופעולה שכל בן חייב לכתוב</p>
+</section>
+<section id="s002" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">שיעור 2</p>
+<h2>מה היום</h2>
+<ul class="bl"><li>חזרה: כרטיס היציאה על static</li><li>הבעיה: פעולה שאין לה תשובה טובה באב</li><li>abstract: התחביר וארבעה כללים</li><li>היררכייה בת שלוש רמות ומחלקה מכילה</li><li>למה בלי is: השוואה בין שני פתרונות</li><li>מה מתקמפל, ומעקב</li><li>כרטיס יציאה</li></ul>
+</section>
+<section id="s003" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">חזרה · כרטיס היציאה</p>
+<h2 style="direction:ltr;text-align:right">2 6 6</h2>
+<ul class="bl"><li>n משותפת: היא עולה ב-2 בכל new, ל-2, 4 ואז 6</li><li>k נקבעת בבנייה: p1 קיבל 2, p3 קיבל 6</li><li>בלי static ב-n: שגיאת הידור בשורה 7. <span class="ic">&lrm;GetN&lrm;</span> היא static ואין לה עצם, ולכן היא לא רואה את n</li></ul>
+<p class="rule">static רואה רק static.</p>
+</section>
+<section id="s004" class="" dir="rtl" lang="he">
+<p class="eyebrow">הבעיה</p>
+<h2>מה המשכורת של "עובד" סתם?</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p><span class="ln">1</span>&nbsp;&nbsp;public class Employee</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected string name;</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public Employee(string name) { this.name = name; }</p><p><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public virtual double Salary() { return 0; }</p><p><span class="ln">6</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><div class="card"><h3>1. אפשר ליצור עצם בלי משמעות</h3><p><span class="ic">&lrm;new Employee("Rina")&lrm;</span> מתקמפל, ומשכורתו 0.</p></div>
+<div class="card"><h3>2. אפשר לשכוח לדרוס</h3><p>בן שלא כותב Salary מקבל 0 בשקט, בלי שום שגיאה.</p></div></div></div>
+<aside>לשאול: איזו משכורת הייתם כותבים כאן? אין תשובה נכונה, וזה בדיוק הסימן.</aside></section>
+<section id="s005" class="" dir="rtl" lang="he">
+<p class="eyebrow">הפתרון</p>
+<h2>abstract: חתימה בלי גוף</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public abstract class Employee</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected string name;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public Employee(string name) { this.name = name; }</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public abstract double Salary();</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public string GetName() { return name; }</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;public class Hourly : Employee</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;{</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private int hours;</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private double rate;</p><p><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public Hourly(string name, int hours, double rate) : base(name)</p><p><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">14</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.hours = hours;</p><p><span class="ln">15</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.rate = rate;</p><p><span class="ln">16</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">17</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public override double Salary() { return hours * rate; }</p><p><span class="ln">18</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><p>שורה 1: אי אפשר ליצור עצם מטיפוס Employee.</p><p>שורה 5: יש חתימה, אין גוף, ובסוף נקודה-פסיק.</p><p>שורה 17: Hourly חייבת לכתוב override, אחרת שגיאת הידור.</p><p>שורה 4: למחלקה מופשטת יש בנאי. הבנים מזמנים אותו ב-<span class="ic">&lrm;base(name)&lrm;</span>.</p></div></div>
+</section>
+<section id="s006" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">ארבעה כללים</p>
+<h2>מה abstract אומר לקומפיילר</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+<div class="card"><h3>1. אין new</h3><p><span class="ic">&lrm;new Employee(...)&lrm;</span> היא שגיאת הידור. הפניה מטיפוס Employee מותרת.</p></div>
+<div class="card"><h3>2. פעולה מופשטת היא virtual</h3><p>לא כותבים virtual. בזמן ריצה נבחרת הגרסה של העצם.</p></div>
+<div class="card"><h3>3. בן רגיל דורס את כולן</h3><p>חסר override לפעולה מופשטת אחת: שגיאת הידור. בן מופשט פטור.</p></div>
+<div class="card"><h3>4. השאר כרגיל</h3><p>תכונות, בנאי ופעולות עם גוף. פעולה מופשטת רק במחלקה מופשטת.</p></div>
+</div>
+</section>
+<section id="s007" class="" dir="rtl" lang="he">
+<p class="eyebrow">היררכייה בת שלוש רמות</p>
+<h2>מי מופשט ומי לא</h2>
+<svg aria-label="תרשים ירושה: Employee מופשטת, ממנה יורשות Hourly ו-Monthly, ו-Sales יורשת מ-Monthly" xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" style="align-self:center;width:1200px;height:520px">
+<line x1="600" y1="110" x2="330" y2="230" stroke="#14213D" stroke-width="3"/>
+<line x1="600" y1="110" x2="870" y2="230" stroke="#14213D" stroke-width="3"/>
+<line x1="870" y1="310" x2="870" y2="410" stroke="#14213D" stroke-width="3"/>
+<rect x="420" y="30" width="360" height="80" rx="14" fill="#14213D"/>
+<text x="600" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700" fill="#F2F4F8">Employee</text>
+<text x="600" y="98" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-size="24" fill="#F2C14E">abstract · Salary() בלי גוף</text>
+<rect x="170" y="230" width="320" height="80" rx="14" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/>
+<text x="330" y="268" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700" fill="#1C2430">Hourly</text>
+<text x="330" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" fill="#1F6F7F">hours * rate</text>
+<rect x="710" y="230" width="320" height="80" rx="14" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/>
+<text x="870" y="268" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700" fill="#1C2430">Monthly</text>
+<text x="870" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" fill="#1F6F7F">pay</text>
+<rect x="710" y="410" width="320" height="80" rx="14" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/>
+<text x="870" y="448" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700" fill="#1C2430">Sales</text>
+<text x="870" y="478" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" fill="#1F6F7F">base.Salary() + 5%</text>
+</svg>
+<p>Sales יורשת מ-Monthly, שכבר כתבה Salary. היא דורסת שוב ומשתמשת ב-<span class="ic">&lrm;base.Salary()&lrm;</span>.</p>
+</section>
+<section id="s008" class="" dir="rtl" lang="he">
+<p class="eyebrow">הרמה השלישית</p>
+<h2>Sales: בנאי עם base ודריסה עם base</h2>
+<div class="code sm"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public class Monthly : Employee</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private double pay;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public Monthly(string name, double pay) : base(name) { this.pay = pay; }</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public override double Salary() { return pay; }</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;public class Sales : Monthly</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private double sales;</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public Sales(string name, double pay, double sales) : base(name, pay)</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.sales = sales;</p><p><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">14</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public override double Salary() { return base.Salary() + sales * 0.05; }</p><p><span class="ln">15</span>&nbsp;&nbsp;}</p></div>
+<p class="muted">שורה 10: הבנאי של Sales מעביר שני ערכים לבנאי של Monthly, וזה מעביר את השם הלאה ל-Employee.</p>
+</section>
+<section id="s009" class="" dir="rtl" lang="he">
+<p class="eyebrow">המחלקה המכילה</p>
+<h2>פעולה פולימורפית בלולאה</h2>
+<div class="cols"><div class="colnar"><div class="code "><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public class Company</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private Employee[] emps = new Employee[100];</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private int n = 0;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public double TotalSalary()</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;double sum = 0;</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (int i = 0; i &lt; n; i++)</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum += emps[i].Salary();</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return sum;</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">12</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><div class="tbl"><div class="trow th"><div class="tc" style="flex:3"><p>עובד</p></div><div class="tc hc" style="flex:2"><p>Salary()</p></div></div><div class="trow"><div class="tc" style="flex:3"><p>Hourly: 100 שעות, 50 לשעה</p></div><div class="tc n" style="flex:2"><p>5000</p></div></div><div class="trow"><div class="tc" style="flex:3"><p>Monthly: 9000</p></div><div class="tc n" style="flex:2"><p>9000</p></div></div><div class="trow"><div class="tc" style="flex:3"><p>Sales: 7000, מכירות 40000</p></div><div class="tc n" style="flex:2"><p>7000 + 2000</p></div></div><div class="trow"><div class="tc" style="flex:3"><p>TotalSalary()</p></div><div class="tc n" style="flex:2"><p>23000</p></div></div></div>
+<p>שורה 9 לא יודעת איזה עובד יש בתא. כל עצם מחשב לפי המחלקה שלו.</p></div></div>
+</section>
+<section id="s010" class="" dir="rtl" lang="he">
+<p class="eyebrow">ולמה לא is?</p>
+<h2>אותה פעולה עם is: שתי מלכודות</h2>
+<div class="cols"><div class="colnar"><div class="code "><p><span class="ln">1</span>&nbsp;&nbsp;if (emps[i] is Sales)</p><p><span class="ln">2</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum += ...;&nbsp;  <span class="cm">// pay + 5%</span></p><p><span class="ln">3</span>&nbsp;&nbsp;else if (emps[i] is Monthly)</p><p><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum += ...;&nbsp;  <span class="cm">// pay</span></p><p><span class="ln">5</span>&nbsp;&nbsp;else if (emps[i] is Hourly)</p><p><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum += ...;&nbsp;  <span class="cm">// hours * rate</span></p></div></div>
+<div class="col"><div class="card"><h3>הסדר קובע</h3><p>מוכר הוא גם Monthly. אם בודקים Monthly קודם, המוכר מקבל משכורת בלי עמלה.</p></div>
+<div class="card"><h3>כל סוג חדש משנה את Company</h3><p>מוסיפים Intern? צריך עוד else if. עם abstract רק כותבים את Intern, ו-Company לא משתנה.</p></div></div></div>
+<p class="rule">בבגרות "אין להשתמש ב-is" אומר: פעולה מופשטת באב, override בכל בן.</p>
+</section>
+<section id="s011" class="" dir="rtl" lang="he">
+<p class="eyebrow">מה מתקמפל?</p>
+<h2>כל שורה לבד: מתקמפלת או שגיאת הידור?</h2>
+<div class="tbl"><div class="trow th"><div class="tc" style="flex:1"><p>#</p></div><div class="tc" style="flex:14"><p>השורה</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>1</p></div><div class="tc l" style="flex:14"><p>Employee e = new Employee("Rina");</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>2</p></div><div class="tc l" style="flex:14"><p>Employee e = new Hourly("Rina", 10, 50);</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>3</p></div><div class="tc l" style="flex:14"><p>Employee[] arr = new Employee[10];</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>4</p></div><div class="tc l" style="flex:14"><p>Hourly h = new Employee("Rina");</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>5</p></div><div class="tc l" style="flex:14"><p>class Intern : Employee { public Intern(string n) : base(n) { } }</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>6</p></div><div class="tc l" style="flex:14"><p>class Temp { public abstract int F(); }</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>7</p></div><div class="tc l" style="flex:14"><p>abstract class Base { public void G() { } }</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>8</p></div><div class="tc l" style="flex:14"><p>public abstract double Bonus() { return 0; }</p></div></div></div>
+<p class="muted">המחלקות מהשקפים הקודמים. שורה 8 נוספת למחלקה Employee.</p>
+</section>
+<section id="s012" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">תשובה</p>
+<h2>שלוש מתקמפלות, חמש לא</h2>
+<div class="tbl"><div class="trow th"><div class="tc" style="flex:1"><p>#</p></div><div class="tc" style="flex:3"><p>תוצאה</p></div><div class="tc" style="flex:9"><p>למה</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>1</p></div><div class="tc" style="flex:3"><p><span class="bad">שגיאת הידור</span></p></div><div class="tc" style="flex:9"><p>אי אפשר ליצור עצם ממחלקה מופשטת</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>2</p></div><div class="tc" style="flex:3"><p><span class="ok">מתקמפלת</span></p></div><div class="tc" style="flex:9"><p>הפניה מופשטת לעצם של בן רגיל</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>3</p></div><div class="tc" style="flex:3"><p><span class="ok">מתקמפלת</span></p></div><div class="tc" style="flex:9"><p>מערך של הפניות. עדיין לא נוצר אף עצם</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>4</p></div><div class="tc" style="flex:3"><p><span class="bad">שגיאת הידור</span></p></div><div class="tc" style="flex:9"><p>גם new מופשט, וגם הסבה מהאב לבן בלי (Hourly)</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>5</p></div><div class="tc" style="flex:3"><p><span class="bad">שגיאת הידור</span></p></div><div class="tc" style="flex:9"><p>Intern לא מופשטת ולא דורסת את Salary</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>6</p></div><div class="tc" style="flex:3"><p><span class="bad">שגיאת הידור</span></p></div><div class="tc" style="flex:9"><p>פעולה מופשטת במחלקה שאינה מופשטת</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>7</p></div><div class="tc" style="flex:3"><p><span class="ok">מתקמפלת</span></p></div><div class="tc" style="flex:9"><p>מחלקה מופשטת לא חייבת פעולה מופשטת</p></div></div><div class="trow"><div class="tc" style="flex:1"><p>8</p></div><div class="tc" style="flex:3"><p><span class="bad">שגיאת הידור</span></p></div><div class="tc" style="flex:9"><p>לפעולה מופשטת אסור גוף</p></div></div></div>
+</section>
+<section id="s013" class="" dir="rtl" lang="he">
+<p class="eyebrow">מעקב · 5 דקות</p>
+<h2>מה יודפס?</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public abstract class Animal</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected string name;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public Animal(string name) { this.name = name; Console.Write("A "); }</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public abstract string Sound();</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public string Speak() { return name + ":" + Sound(); }</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;public class Dog : Animal</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;{</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public Dog() : base("Rex") { Console.Write("D "); }</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public override string Sound() { return "Woof"; }</p><p><span class="ln">12</span>&nbsp;&nbsp;}</p><p><span class="ln">13</span>&nbsp;&nbsp;public class Puppy : Dog</p><p><span class="ln">14</span>&nbsp;&nbsp;{</p><p><span class="ln">15</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public Puppy() { Console.Write("P "); }</p><p><span class="ln">16</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public override string Sound() { return base.Sound() + "ie"; }</p><p><span class="ln">17</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><div class="code sm"><p><span class="ln">18</span>&nbsp;&nbsp;Animal a = new Puppy();</p><p><span class="ln">19</span>&nbsp;&nbsp;Console.WriteLine();</p><p><span class="ln">20</span>&nbsp;&nbsp;Console.WriteLine(a.Speak());</p></div><p>רמז: Speak כתובה רק ב-Animal. איזו Sound היא קוראת?</p></div></div>
+</section>
+<section id="s014" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">תשובה</p>
+<h2 style="direction:ltr;text-align:right">A D P / Rex:Woofie</h2>
+<ul class="bl"><li>בנייה מלמעלה למטה: Animal, ואז Dog, ואז Puppy. הבנאי של Puppy קורא לבנאי של Dog גם בלי לכתוב base</li><li>Speak כתובה באב, אבל Sound מופשטת ולכן virtual: נבחרת הגרסה של העצם, Puppy</li><li>הגרסה של Puppy קוראת ל-<span class="ic">&lrm;base.Sound()&lrm;</span> של Dog ומוסיפה ie</li></ul>
+<p class="rule">פעולה רגילה באב יכולה לקרוא לפעולה מופשטת. כל בן ימלא את החלק שלו.</p>
+</section>
+<section id="s015" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">לבגרות</p>
+<h2>abstract או virtual?</h2>
+<ul class="bl"><li>יש עצם "רגיל" של האב, עם תשובה הגיונית? virtual עם גוף</li><li>אין עצם כזה, ולכל בן חישוב משלו? abstract</li><li>בשאלת תכנון היררכייה: לכתוב את הכותרת של האב עם abstract, ובכל בן override</li><li>"אין להשתמש ב-is/as": הפעולה עוברת לאב, ופעולת הלולאה במחלקה המכילה קוראת לה</li></ul>
+</section>
+<section id="s016" class="exit" dir="rtl" lang="he">
+<p class="eyebrow">כרטיס יציאה</p>
+<h2>שתי שאלות, על דף</h2>
+<div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public abstract class Shape</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private string color;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public Shape(string color) { this.color = color; }</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public abstract double Area();</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;public class Rect : Shape</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected double w, h;</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public Rect(string c, double w, double h) : base(c) { this.w = w; this.h = h; }</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public override double Area() { return w * h; }</p><p><span class="ln">12</span>&nbsp;&nbsp;}</p><p><span class="ln">13</span>&nbsp;&nbsp;public class Square : Rect</p><p><span class="ln">14</span>&nbsp;&nbsp;{</p><p><span class="ln">15</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public Square(string c, double a) : base(c, a, a) { }</p><p><span class="ln">16</span>&nbsp;&nbsp;}</p></div>
+<p>1. למה <span class="ic">&lrm;new Shape("red")&lrm;</span> היא שגיאת הידור, אבל <span class="ic">&lrm;Shape[] arr = new Shape[3];&lrm;</span> מתקמפלת?</p>
+<p>2. Square לא מופשטת ולא כותבת Area. האם הקוד מתקמפל? אם כן, מה מחזירה <span class="ic">&lrm;new Square("red", 3).Area()&lrm;</span>?</p>
+<aside>תשובות: 1) המערך מכיל הפניות, ואף עצם Shape לא נוצר. 2) מתקמפל: Square יורשת את ה-override של Rect. מחזירה 9.</aside></section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרונות – OOP א&#x27; שיעור 2: שרשור בנאים, base ו-this</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/oop-a/index.html">OOP א&#x27;</a></nav>
+<p class="dl">⬇ <a href="lesson-02-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="פתרונות-oop-א-שיעור-2-שרשור-בנאים-base-ו-this">פתרונות – OOP א'
+שיעור 2: שרשור בנאים, base ו-this</h1>
+<h2 id="רמה-א">רמה א'</h2>
+<h3 id="שאלה-1-מה-יודפס">שאלה 1 – מה יודפס?</h3>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 13%" />
+<col style="width: 63%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ביטוי</th>
+<th>פלט</th>
+<th>למה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>new Child()</td>
+<td>G P C</td>
+<td>בשורה 12 אין base, ולכן נקרא Parent() בלי פרמטרים. גם ב-Parent()
+נוסף base() אל Grand</td>
+</tr>
+<tr class="even">
+<td>new Child(4)</td>
+<td>G P4 C4</td>
+<td>Child(4) שולח 4 אל Parent(4). ב-Parent(int) אין base, ולכן נקרא
+Grand()</td>
+</tr>
+<tr class="odd">
+<td>new Parent(7)</td>
+<td>G P7</td>
+<td>הבן לא משתתף כלל</td>
+</tr>
+<tr class="even">
+<td>new Grand()</td>
+<td>G</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>(הרצנו.)</p>
+<h3 id="שאלה-2-בנאי-של-בן-עם-ערך-קבוע">שאלה 2 – בנאי של בן עם ערך
+קבוע</h3>
+<p>א–ב.</p>
+<pre class="csharp"><code> 1 public class Motorcycle : Vehicle
+2 {
+3 private bool helmet;
+4 public Motorcycle(string plate, bool helmet) : base(plate, 2)
+5 {
+6 this.helmet = helmet;
+7 }
+8 public Motorcycle(Motorcycle other) : base(other.GetPlate(), other.GetWheels())
+9 {
+10 this.helmet = other.helmet;
+11 }
+12 public bool HasHelmet() { return helmet; }
+13 }</code></pre>
+<p>שורה 4: מספר הגלגלים לא מגיע כפרמטר, אלא נשלח כקבוע 2. שורה 8: plate
+ו-wheels פרטיות ב-Vehicle, ולכן לוקחים אותן דרך GetPlate ו-GetWheels.
+שורה 10: מותר לגשת ל-other.helmet, כי זו אותה מחלקה.</p>
+<p>ג. יודפס:</p>
+<pre class="csharp"><code>12-345 2 True
+False</code></pre>
+<p>m2 הוא עצם חדש עם אותם ערכים, ולכן ההשוואה בין ההפניות מחזירה False.
+(הרצנו.)</p>
+<h3 id="שאלה-3-מתקמפל-או-לא">שאלה 3 – מתקמפל או לא?</h3>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 21%" />
+<col style="width: 63%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סעיף</th>
+<th>מתקמפל?</th>
+<th>פלט או סיבה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>א</td>
+<td>כן</td>
+<td>S3</td>
+</tr>
+<tr class="even">
+<td>ב</td>
+<td>לא</td>
+<td>בלי base כתוב נוסף base(), ול-Shape אין בנאי בלי פרמטרים</td>
+</tr>
+<tr class="odd">
+<td>ג</td>
+<td>לא</td>
+<td>למחלקה בלי בנאים C# מוסיף בנאי ריק, והוא קורא ל-base(). אותה שגיאה
+כמו בסעיף ב</td>
+</tr>
+<tr class="even">
+<td>ד</td>
+<td>כן</td>
+<td>S3: הבנאי Tri() קורא ל-Tri(3) דרך this, והוא קורא ל-Shape(3)</td>
+</tr>
+<tr class="odd">
+<td>ה</td>
+<td>לא</td>
+<td>שגיאת תחביר: base אי אפשר לכתוב כפקודה בתוך הגוף</td>
+</tr>
+</tbody>
+</table>
+<p>(בדקנו כל סעיף במהדר. בסעיפים ב–ג ב-Visual Studio מופיעה השגיאה
+CS7036.)</p>
+<h2 id="רמה-ב">רמה ב'</h2>
+<h3 id="שאלה-4-מעקב">שאלה 4 – מעקב</h3>
+<p>א.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 16%" />
+<col style="width: 49%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>צעד</th>
+<th>בנאי</th>
+<th>מה קורה</th>
+<th>הדפסה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Z()</td>
+<td>קורא ל-Y() דרך base</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Y()</td>
+<td>קורא ל-Y(10) דרך this</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Y(10)</td>
+<td>קורא ל-X(11) דרך base</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>X(11)</td>
+<td>קורא ל-X() דרך this</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>X()</td>
+<td>גוף</td>
+<td>X0</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>X(11)</td>
+<td>גוף</td>
+<td>X11</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Y(10)</td>
+<td>גוף</td>
+<td>Y10</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Y()</td>
+<td>גוף</td>
+<td>Y0</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Z()</td>
+<td>גוף</td>
+<td>Z0</td>
+</tr>
+</tbody>
+</table>
+<p>הפלט: X0 X11 Y10 Y0 Z0.</p>
+<p>ב. new Z(3) מדפיס X0 X7 Y6 Z3: Z(3) שולח 6 אל Y(6), ו-Y(6) שולח 7 אל
+X(7). new Y(0) מדפיס X0 X1 Y0. (הרצנו.)</p>
+<p>ג. רק שורה 4 לא תתקמפל: this() מחפש ב-X בנאי בלי פרמטרים, ואין כזה.
+שאר הבנאים קוראים במפורש לבנאים שעדיין קיימים: Y(int) קורא ל-X(int),
+ו-Z() קורא ל-Y(). (בדקנו במהדר.)</p>
+<h3 id="שאלה-5-השלימו-את-הבנאים">שאלה 5 – השלימו את הבנאים</h3>
+<p>א.</p>
+<pre class="csharp"><code> 8 public Mid() : this(2) { Console.Write(&quot;M &quot;); }
+9 public Mid(int a) : base(a) { Console.Write(&quot;M&quot; + a + &quot; &quot;); }
+13 public Low(int a) : base(a) { Console.Write(&quot;L&quot; + a + &quot; &quot;); }</code></pre>
+<p>new Mid() חייב להדפיס M2 לפני M, ולכן הבנאי Mid() קורא ל-Mid(2) דרך
+this. כדי ש-T5 יודפס, Mid(int) שולח את a אל Top(int).</p>
+<p>ב. T1 M1 L1.</p>
+<p>ג. משנים את שורה 9: public Mid(int a) בלי base, או עם : base(). אז
+נקרא Top() ומודפס T בלי מספר. new Low(5) מדפיס T M5 L5, ו-new Mid()
+מדפיס T M2 M. (הרצנו את שתי הגרסאות.)</p>
+<h2 id="רמה-ג-שאלה-6-חשבונות-בנק">רמה ג' – שאלה 6: חשבונות בנק</h2>
+<p><strong>א.</strong> (8 נק') הפלט:</p>
+<pre class="csharp"><code>Account Dana
+Balance 100
+Savings 0.25
+Account Dana
+Copy 250
+125 250</code></pre>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה ב-Main</th>
+<th>מה קורה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>34</td>
+<td>Savings(string, double) קורא ל-Account(Dana, 100), שקורא
+ל-Account(Dana) דרך this. הגופים רצים מלמעלה: Account Dana, Balance 100,
+Savings 0.25</td>
+</tr>
+<tr class="even">
+<td>35</td>
+<td>היתרה של s1 גדלה מ-100 ל-125</td>
+</tr>
+<tr class="odd">
+<td>36</td>
+<td>הבנאי המעתיק קורא ל-Account(Dana), שמדפיס Account Dana ומאפס את
+היתרה. אחר כך הגוף מכפיל את 125 ומדפיס Copy 250</td>
+</tr>
+<tr class="even">
+<td>37</td>
+<td>היתרות: 125 ו-250</td>
+</tr>
+</tbody>
+</table>
+<p>ניקוד: 1 לכל אחת משש השורות. 2 נוספים על הסדר הנכון בשורות 1–3 (קודם
+הבנאי של Account שבשורה 5). (הרצנו.)</p>
+<p><strong>ב.</strong> (5 נק') הקוד מתקמפל. בלי this(owner), הבנאי בשורה
+11 קורא לבנאי של object, ולכן הגוף של שורות 6–10 לא רץ עבור s1.</p>
+<p>הפלט משתנה כך: השורה הראשונה, Account Dana, לא מודפסת. בבנאי המעתיק
+מודפס Account בלי שם, כי owner של s1 הוא null, וגם owner של s2 יהיה
+null. הבעיה בעצם s1: התכונה owner לא קיבלה ערך, והשם Dana אבד. (הרצנו את
+הגרסה בלי this.)</p>
+<p>ניקוד: מתקמפל – 1. השורה הראשונה חסרה – 2. owner נשאר null – 2.</p>
+<p><strong>ג.</strong> (6 נק')</p>
+<pre class="csharp"><code>1 public Savings(string owner) : this(owner, 0.25) { }</code></pre>
+<p>ניקוד: חתימה – 1. : this(owner, 0.25) – 4. גוף ריק – 1. פתרון שכותב
+שוב את גוף הבנאי של שורה 21 מקבל 2 לכל היותר.</p>
+<p>new Savings("Omer") מדפיס:</p>
+<pre class="csharp"><code>Account Omer
+Balance 100
+Savings 0.25</code></pre>
+<p><strong>ד.</strong> (6 נק')</p>
+<pre class="csharp"><code> 1 public class Checking : Account
+2 {
+3 private double limit;
+4 public Checking(string owner, double limit) : base(owner)
+5 {
+6 this.limit = limit;
+7 Console.WriteLine(&quot;Checking &quot; + limit);
+8 }
+9 public bool CanWithdraw(double sum) { return balance + limit &gt;= sum; }
+10 }</code></pre>
+<p>ניקוד: כותרת ותכונה – 1. base(owner), שנותן יתרה 0 – 2. הדפסה – 1.
+CanWithdraw – 1. סיבוכיות – 1. גם base(owner, 0) מתקבל בחישוב, אבל הוא
+מדפיס גם Balance 0.</p>
+<p>new Checking("Eli", 500) מדפיס Account Eli ואחריו Checking 500.
+CanWithdraw היא O(1): חישוב אחד, בלי לולאה. בבדיקה, CanWithdraw(500)
+מחזירה True ו-CanWithdraw(501) מחזירה False. (הרצנו.)</p>
+
+</main></body></html>

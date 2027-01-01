@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שאלות חזרה למבחן – פתרונות</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/bagrut/index.html">בגרות, סימולציות ומבחנים</a></nav>
+<p class="dl">⬇ <a href="solutions-3.docx" download>הורדה כקובץ Word</a></p><h1 id="שאלות-חזרה-למבחן-פתרונות">שאלות חזרה למבחן – פתרונות</h1>
+<h2 id="נושא-1-רקורסיה">נושא 1 – רקורסיה</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<pre class="csharp"><code>public static int Secret(int n)
+{
+if (n == 0)
+return 0;
+if (n % 10 &gt; 4)
+return n % 10 + Secret(n / 10);
+return Secret(n / 10);
+}</code></pre>
+<p>א. מעקב אחרי Secret(3852). ב. מה הפעולה עושה? ג. הערך הגדול ביותר
+עבור מספר בן 3 ספרות.</p>
+<p><strong>תשובה:</strong></p>
+<p>א. מוחזר 13.</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 41%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>n % 10</th>
+<th>מחזירה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Secret(3852)</td>
+<td>2</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>Secret(385)</td>
+<td>5</td>
+<td>5 + 8 = 13</td>
+</tr>
+<tr class="odd">
+<td>Secret(38)</td>
+<td>8</td>
+<td>8 + 0 = 8</td>
+</tr>
+<tr class="even">
+<td>Secret(3)</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Secret(0)</td>
+<td>תנאי עצירה</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>ב. הפעולה מחזירה את סכום הספרות של n שגדולות מ-4.</p>
+<p>ג. 27, עבור המספר 999.</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>מה ידפיס Show(4)?</p>
+<pre class="csharp"><code>public static void Show(int n)
+{
+if (n &gt; 0)
+{
+Console.Write(n + &quot; &quot;);
+Show(n - 1);
+if (n % 2 == 0)
+Console.Write(n + &quot; &quot;);
+}
+}</code></pre>
+<p><strong>תשובה:</strong> 4 3 2 1 2 4</p>
+<p>בדרך למטה מודפסים 4, 3, 2, 1. בדרך חזרה מודפסים רק הזוגיים, בסדר
+הפוך: 2 ואז 4.</p>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>פעולה רקורסיבית bool Exists(int[] arr, int i, int x): האם x מופיע
+במערך מהמקום i והלאה? מהי הסיבוכיות?</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public static bool Exists(int[] arr, int i, int x)
+{
+if (i == arr.Length)
+return false;
+if (arr[i] == x)
+return true;
+return Exists(arr, i + 1, x);
+}</code></pre>
+<p>תנאי העצירה הראשון חייב להיות לפני הגישה ל-arr[i], אחרת הפעולה חורגת
+מהמערך.</p>
+<p>הסיבוכיות היא O(n), כש-n הוא אורך המערך. במקרה הגרוע x לא מופיע, יש n
++ 1 קריאות, ובכל קריאה עבודה קבועה.</p>
+<h3 id="שאלה-4-מצאו-את-הבאג">שאלה 4 – מצאו את הבאג</h3>
+<p>הפעולה אמורה להחזיר את a בחזקת n:</p>
+<pre class="csharp"><code>public static int PowerBug(int a, int n)
+{
+if (n == 0)
+return 0;
+return a * PowerBug(a, n - 1);
+}</code></pre>
+<p><strong>תשובה:</strong> Power(2, 3) מחזירה 0. תנאי העצירה מחזיר 0,
+והוא מוכפל בדרך חזרה: 2 × 2 × 2 × 0. כל מספר בחזקת 0 הוא 1, ולכן תנאי
+העצירה צריך להחזיר 1:</p>
+<pre class="csharp"><code>public static int Power(int a, int n)
+{
+if (n == 0)
+return 1;
+return a * Power(a, n - 1);
+}</code></pre>
+<h2 id="נושא-2-ניתוח-זמן-ריצה">נושא 2 – ניתוח זמן ריצה</h2>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p>הסיבוכיות של ארבעה קטעים: א. לולאה בקפיצות של 2. ב. שתי לולאות זו
+אחרי זו. ג. לולאה פנימית שמתחילה מ-i. ד. חלוקה ב-10 עד 0.</p>
+<p><strong>תשובה:</strong></p>
+<ul>
+<li><p><strong>א.</strong> O(n). הלולאה רצה כ-n/2 פעמים, וקבוע שכופל את
+n לא משנה את הסיבוכיות.</p></li>
+<li><p><strong>ב.</strong> O(n). n סיבובים ועוד n סיבובים הם
+2n.</p></li>
+<li><p><strong>ג.</strong> O(n²). הלולאה הפנימית רצה n פעמים, אחר כך n -
+1, וכן הלאה עד 1. הסכום הוא n(n+1)/2.</p></li>
+<li><p><strong>ד.</strong> O(log n). בכל סיבוב n קטן פי 10, ולכן מספר
+הסיבובים הוא מספר הספרות של n.</p></li>
+</ul>
+<h3 id="שאלה-6">שאלה 6</h3>
+<p>IsIn מחפשת ערך במערך, ו-CountCommon מזמנת אותה לכל איבר של a. בכל
+מערך n איברים. א. מהן הסיבוכיויות? ב. דוגמה עם מספר ההשוואות הקטן
+ביותר.</p>
+<p><strong>תשובה:</strong></p>
+<p>א. IsIn היא O(n): במקרה הגרוע x לא נמצא, ועוברים על כל n האיברים.
+CountCommon היא O(n²): הלולאה רצה n פעמים, ובכל סיבוב IsIn היא O(n).</p>
+<p>ב. כל האיברים של a שווים לאיבר הראשון של b, למשל a = {3, 3, 3, 3} ו-b
+= {3, 1, 7, 9}. כל זימון של IsIn נגמר אחרי השוואה אחת, ובסך הכול יש 4
+השוואות.</p>
+<h3 id="שאלה-7">שאלה 7</h3>
+<p>נכון או לא נכון?</p>
+<p><strong>תשובה:</strong></p>
+<ul>
+<li><p><strong>א. לולאה שרצה תמיד 1,000,000 פעמים היא O(n) – לא
+נכון.</strong> מספר הסיבובים לא תלוי בקלט, ולכן היא O(1).</p></li>
+<li><p><strong>ב. הוספה בראש היא O(1), והוספה בסוף היא O(n) –
+נכון.</strong> בראש יוצרים חוליה אחת. כדי להגיע לסוף עוברים על כל
+השרשרת.</p></li>
+<li><p><strong>ג. שתי לולאות זו אחרי זו הן O(n²) – לא נכון.</strong>
+מחברים ולא מכפילים, ולכן O(n).</p></li>
+<li><p><strong>ד. רקורסיה עם קריאה אחת ל-</strong>n - 1 <strong>ועבודה
+קבועה היא O(n) – נכון.</strong> יש כ-n קריאות, ובכל אחת עבודה
+קבועה.</p></li>
+</ul>
+<h2 id="נושא-3-תור">נושא 3 – תור</h2>
+<h3 id="שאלה-8">שאלה 8</h3>
+<p>מצב התור אחרי כל שורה, ומה יודפס:</p>
+<pre class="csharp"><code>Queue&lt;int&gt; q = new Queue&lt;int&gt;();
+q.Insert(5);
+q.Insert(2);
+q.Insert(9);
+q.Insert(q.Remove());
+int x = q.Head();
+q.Insert(x + q.Remove());
+while (q.Head() != 5)
+q.Insert(q.Remove());
+Console.WriteLine(q);</code></pre>
+<p><strong>תשובה:</strong> מודפס QueueHead[5,4,9].</p>
+<table>
+<colgroup>
+<col style="width: 63%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שלב</th>
+<th>מצב התור</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>אחרי שלוש ההכנסות</td>
+<td>QueueHead[5,2,9]</td>
+</tr>
+<tr class="even">
+<td>q.Insert(q.Remove());</td>
+<td>QueueHead[2,9,5]</td>
+</tr>
+<tr class="odd">
+<td>int x = q.Head();</td>
+<td>לא משתנה, x = 2</td>
+</tr>
+<tr class="even">
+<td>q.Insert(x + q.Remove());</td>
+<td>QueueHead[9,5,4]</td>
+</tr>
+<tr class="odd">
+<td>אחרי הלולאה (סיבוב אחד)</td>
+<td>QueueHead[5,4,9]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-9">שאלה 9</h3>
+<p>bool IsSorted(Queue&lt;int&gt; q): האם התור מסודר מהקטן לגדול? יש
+לשמור על התור.</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public static bool IsSorted(Queue&lt;int&gt; q)
+{
+if (q.IsEmpty())
+return true;
+Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+bool sorted = true;
+int prev = q.Head();
+while (!q.IsEmpty())
+{
+int v = q.Remove();
+if (v &lt; prev)
+sorted = false;
+prev = v;
+tmp.Insert(v);
+}
+while (!tmp.IsEmpty())
+q.Insert(tmp.Remove());
+return sorted;
+}</code></pre>
+<p>לא כותבים return false באמצע הלולאה, כי אז התור לא משוחזר. שומרים את
+התשובה במשתנה ומחזירים אותה בסוף.</p>
+<p>הסיבוכיות היא O(n), כש-n הוא מספר האיברים. כל איבר עובר לתור העזר פעם
+אחת וחוזר פעם אחת.</p>
+<h3 id="שאלה-10">שאלה 10</h3>
+<p>א. int Size(Queue&lt;int&gt; q). ב. int Last(Queue&lt;int&gt; q)
+שמשתמשת ב-Size, בלי תור עזר בתוכה. ג. מה הבעיה בלולאה for (int i = 0; i
+&lt; Size(q) - 1; i++)?</p>
+<p><strong>תשובה:</strong></p>
+<p>א.</p>
+<pre class="csharp"><code>public static int Size(Queue&lt;int&gt; q)
+{
+Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+int count = 0;
+while (!q.IsEmpty())
+{
+tmp.Insert(q.Remove());
+count++;
+}
+while (!tmp.IsEmpty())
+q.Insert(tmp.Remove());
+return count;
+}</code></pre>
+<p>ב.</p>
+<pre class="csharp"><code>public static int Last(Queue&lt;int&gt; q)
+{
+int n = Size(q);
+for (int i = 0; i &lt; n - 1; i++)
+q.Insert(q.Remove());
+int last = q.Remove();
+q.Insert(last);
+return last;
+}</code></pre>
+<p>אחרי n - 1 סיבובים האיבר האחרון נמצא בראש. כשמחזירים גם אותו לסוף,
+התור חוזר לסדר המקורי.</p>
+<p>ג. Size היא O(n), והיא נקראת מחדש בכל בדיקה של תנאי הלולאה. לכן
+הפעולה היא O(n²) במקום O(n). שומרים את הגודל במשתנה לפני הלולאה.</p>
+<h3 id="שאלה-11-מצאו-את-הבאג">שאלה 11 – מצאו את הבאג</h3>
+<p>הפעולה אמורה לספור איברים שגדולים מ-x, ולשמור על התור. בודקים עבור
+QueueHead[4,9,6,2] ו-x = 5.</p>
+<pre class="csharp"><code>public static int CountBigBug(Queue&lt;int&gt; q, int x)
+{
+Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+int count = 0;
+while (!q.IsEmpty())
+{
+if (q.Remove() &gt; x)
+count++;
+tmp.Insert(q.Remove());
+}
+while (!tmp.IsEmpty())
+q.Insert(tmp.Remove());
+return count;
+}</code></pre>
+<p><strong>תשובה:</strong></p>
+<p>א. מוחזר 1, והתור בסוף הוא QueueHead[9,2]. היה צריך להיות מוחזר 2,
+והתור היה צריך להישאר QueueHead[4,9,6,2].</p>
+<p>ב. בכל סיבוב יש שתי קריאות ל-Remove, ולכן יוצאים שני איברים. הראשון
+נבדק והולך לאיבוד, והשני נשמר בלי שנבדק. מוציאים פעם אחת ושומרים
+במשתנה:</p>
+<pre class="csharp"><code>public static int CountBig(Queue&lt;int&gt; q, int x)
+{
+Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+int count = 0;
+while (!q.IsEmpty())
+{
+int v = q.Remove();
+if (v &gt; x)
+count++;
+tmp.Insert(v);
+}
+while (!tmp.IsEmpty())
+q.Insert(tmp.Remove());
+return count;
+}</code></pre>
+<h2 id="נושא-4-שרשרת-חוליות-הפניות-וסריקה">נושא 4 – שרשרת חוליות: הפניות
+וסריקה</h2>
+<h3 id="שאלה-12">שאלה 12</h3>
+<p>ציור החוליות אחרי כל שורה, ומה יודפס:</p>
+<pre class="csharp"><code>Node&lt;int&gt; first = new Node&lt;int&gt;(4, new Node&lt;int&gt;(7, new Node&lt;int&gt;(1, new Node&lt;int&gt;(9))));
+Node&lt;int&gt; p = first.GetNext();
+Node&lt;int&gt; q = p;
+p = p.GetNext();
+q.SetValue(q.GetValue() + p.GetValue());
+q.SetNext(p.GetNext());
+p.SetNext(first);
+Console.WriteLine(first);
+Console.WriteLine(p);
+Console.WriteLine(q == first.GetNext());</code></pre>
+<p><strong>תשובה:</strong> מודפס:</p>
+<pre class="csharp"><code>4,8,9,
+1,4,8,9,
+True</code></pre>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 62%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>אחרי השורה</th>
+<th>מצב</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Node&lt;int&gt; q = p;</td>
+<td>p ו-q מצביעים על אותה חוליה, 7</td>
+</tr>
+<tr class="even">
+<td>p = p.GetNext();</td>
+<td>p מצביע על 1, q נשאר על 7</td>
+</tr>
+<tr class="odd">
+<td>q.SetValue(...)</td>
+<td>first → 4 → 8 → 1 → 9 → null</td>
+</tr>
+<tr class="even">
+<td>q.SetNext(p.GetNext());</td>
+<td>first → 4 → 8 → 9 → null</td>
+</tr>
+<tr class="odd">
+<td>p.SetNext(first);</td>
+<td>p → 1 → 4 → 8 → 9 → null</td>
+</tr>
+</tbody>
+</table>
+<p>החוליה 1 יצאה מהשרשרת של first, אבל p עדיין מצביע עליה, ולכן היא לא
+הלכה לאיבוד.</p>
+<h3 id="שאלה-13">שאלה 13</h3>
+<p>int CountPairs(Node&lt;int&gt; first): כמה פעמים חוליה שווה בערכה
+לחוליה שמיד אחריה? עבור first → 3 → 3 → 5 → 3 → 3 → 3 → null מוחזר 3. מה
+תנאי הלולאה?</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public static int CountPairs(Node&lt;int&gt; first)
+{
+int count = 0;
+Node&lt;int&gt; p = first;
+while (p != null &amp;&amp; p.HasNext())
+{
+if (p.GetValue() == p.GetNext().GetValue())
+count++;
+p = p.GetNext();
+}
+return count;
+}</code></pre>
+<p>בתוך הלולאה ניגשים ל-p.GetNext().GetValue(). בחוליה האחרונה
+p.GetNext() הוא null, ולכן עם p != null לבדו התוכנית קורסת. הבדיקה p !=
+null נשארת בשביל שרשרת ריקה, והיא חייבת להיות ראשונה.</p>
+<h2 id="נושא-5-הוספה-ומחיקה">נושא 5 – הוספה ומחיקה</h2>
+<h3 id="שאלה-14">שאלה 14</h3>
+<p>א. void AddAfterEach(Node&lt;int&gt; first, int v, int x): הוספת x
+אחרי כל מופע של v. ב. למה void? ג. מה קורה כש-v שווה ל-x ומתקדמים בחוליה
+אחת בלבד?</p>
+<p><strong>תשובה:</strong></p>
+<p>א.</p>
+<pre class="csharp"><code>public static void AddAfterEach(Node&lt;int&gt; first, int v, int x)
+{
+Node&lt;int&gt; p = first;
+while (p != null)
+{
+if (p.GetValue() == v)
+{
+p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));
+p = p.GetNext();
+}
+p = p.GetNext();
+}
+}</code></pre>
+<p>עבור first → 4 → 7 → 2 → 7 → null, v = 7 ו-x = 0 מודפס
+4,7,0,2,7,0,.</p>
+<p>ב. החוליות החדשות נכנסות תמיד אחרי חוליה קיימת, ולכן הראש לא
+משתנה.</p>
+<p>ג. אם מתקדמים בחוליה אחת, מגיעים לחוליה החדשה. גם הערך שלה הוא v,
+ולכן מוסיפים אחריה עוד חוליה, וכן הלאה. הלולאה לא נעצרת. בגלל זה מדלגים
+גם על החוליה החדשה.</p>
+<h3 id="שאלה-15">שאלה 15</h3>
+<p>Node&lt;int&gt; RemoveNegatives(Node&lt;int&gt; first): מחיקת כל
+המספרים השליליים. מהי הסיבוכיות?</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public static Node&lt;int&gt; RemoveNegatives(Node&lt;int&gt; first)
+{
+while (first != null &amp;&amp; first.GetValue() &lt; 0)
+first = first.GetNext();
+if (first == null)
+return null;
+Node&lt;int&gt; prev = first;
+while (prev.HasNext())
+{
+if (prev.GetNext().GetValue() &lt; 0)
+prev.SetNext(prev.GetNext().GetNext());
+else
+prev = prev.GetNext();
+}
+return first;
+}</code></pre>
+<p>עבור first → -3 → -1 → 4 → -2 → 6 → null מודפס 4,6,. עבור first → -5
+→ -8 → null מוחזר null.</p>
+<p>הסיבוכיות היא O(n), כש-n הוא מספר החוליות. בכל סיבוב חוליה אחת נמחקת
+או ש-prev מתקדם.</p>
+<h3 id="שאלה-16">שאלה 16</h3>
+<p>void RemoveRepeats(Node&lt;int&gt; first): בשרשרת ממוינת משאירים
+חוליה אחת מכל ערך. למה לא צריך להחזיר את הראש?</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public static void RemoveRepeats(Node&lt;int&gt; first)
+{
+Node&lt;int&gt; p = first;
+while (p != null &amp;&amp; p.HasNext())
+{
+if (p.GetNext().GetValue() == p.GetValue())
+p.SetNext(p.GetNext().GetNext());
+else
+p = p.GetNext();
+}
+}</code></pre>
+<p>עבור first → 2 → 2 → 2 → 5 → 7 → 7 → null מודפס 2,5,7,.</p>
+<p>מכל רצף נשארת החוליה הראשונה ונמחקות אלה שאחריה. לכן הראש אף פעם לא
+נמחק. אחרי מחיקה לא מתקדמים, כי ייתכן שיש עוד חוליה עם אותו ערך.</p>
+<h2 id="נושא-6-בניית-שרשרת-חדשה">נושא 6 – בניית שרשרת חדשה</h2>
+<h3 id="שאלה-17">שאלה 17</h3>
+<p>Node&lt;int&gt; RunningSum(Node&lt;int&gt; first): שרשרת חדשה של
+סכומים מצטברים. עבור first → 3 → 1 → 5 → null מוחזרת 3 → 4 → 9 →
+null.</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public static Node&lt;int&gt; RunningSum(Node&lt;int&gt; first)
+{
+Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+Node&lt;int&gt; tail = dummy;
+int sum = 0;
+Node&lt;int&gt; p = first;
+while (p != null)
+{
+sum += p.GetValue();
+tail.SetNext(new Node&lt;int&gt;(sum));
+tail = tail.GetNext();
+p = p.GetNext();
+}
+return dummy.GetNext();
+}</code></pre>
+<p>המשתנה sum נשמר בין הסיבובים, ולכן הפעולה היא O(n). אם מחשבים את
+הסכום מההתחלה לכל חוליה, מקבלים O(n²).</p>
+<h3 id="שאלה-18">שאלה 18</h3>
+<p>א. Node&lt;int&gt; ReverseCopy(Node&lt;int&gt; first): שרשרת חדשה
+בסדר הפוך. ב. האם צריך דמה ו-tail?</p>
+<p><strong>תשובה:</strong></p>
+<p>א.</p>
+<pre class="csharp"><code>public static Node&lt;int&gt; ReverseCopy(Node&lt;int&gt; first)
+{
+Node&lt;int&gt; result = null;
+Node&lt;int&gt; p = first;
+while (p != null)
+{
+result = new Node&lt;int&gt;(p.GetValue(), result);
+p = p.GetNext();
+}
+return result;
+}</code></pre>
+<p>עבור first → 3 → 8 → 5 → null מודפס 5,8,3,.</p>
+<p>ב. לא. דמה ו-tail עוזרים להוסיף בסוף. כאן כל ערך נכנס בהתחלה, והסדר
+מתהפך מעצמו.</p>
+<h2 id="נושא-7-שרשרת-כתכונה-במחלקה">נושא 7 – שרשרת כתכונה במחלקה</h2>
+<h3 id="שאלה-19">שאלה 19</h3>
+<p>המחלקה Cart עם התכונה private Node&lt;Product&gt; products, והעגלה
+לדוגמה:</p>
+<pre class="csharp"><code>products → Milk(7) → Bread(12) → Cheese(30) → Bread(12) → null</code></pre>
+<p><strong>א.</strong> int Total(): סכום המחירים. בדוגמה 61.</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public int Total()
+{
+int sum = 0;
+Node&lt;Product&gt; p = products;
+while (p != null)
+{
+sum += p.GetValue().GetPrice();
+p = p.GetNext();
+}
+return sum;
+}</code></pre>
+<p><strong>ב.</strong> Product MostExpensive(): המוצר היקר ביותר (הראשון
+מבין שווים), ו-null לעגלה ריקה. בדוגמה Cheese.</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public Product MostExpensive()
+{
+if (products == null)
+return null;
+Product best = products.GetValue();
+Node&lt;Product&gt; p = products.GetNext();
+while (p != null)
+{
+if (p.GetValue().GetPrice() &gt; best.GetPrice())
+best = p.GetValue();
+p = p.GetNext();
+}
+return best;
+}</code></pre>
+<p><strong>ג.</strong> bool RemoveByName(string name): מחיקת המוצר
+הראשון ששמו name.</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public bool RemoveByName(string name)
+{
+if (products == null)
+return false;
+if (products.GetValue().GetName() == name)
+{
+products = products.GetNext();
+return true;
+}
+Node&lt;Product&gt; prev = products;
+while (prev.HasNext())
+{
+if (prev.GetNext().GetValue().GetName() == name)
+{
+prev.SetNext(prev.GetNext().GetNext());
+return true;
+}
+prev = prev.GetNext();
+}
+return false;
+}</code></pre>
+<p>בדוגמה, RemoveByName("Bread") מחזירה true ומשאירה את Milk, Cheese
+ו-Bread. כאן מותר להתקדם בכל סיבוב, כי הפעולה נגמרת אחרי המחיקה
+הראשונה.</p>
+<p><strong>ד.</strong> סריקה ב-Total עם products = products.GetNext();:
+מה יקרה בזימון השני?</p>
+<p><strong>תשובה:</strong> יוחזר 0. הזימון הראשון הזיז את התכונה עצמה עד
+null, ולכן העגלה התרוקנה. סורקים עם משתנה עזר p.</p>
+<h2 id="שאלה-מסכמת-בנוסח-בגרות">שאלה מסכמת בנוסח בגרות</h2>
+<h3 id="שאלה-20-25-נקודות">שאלה 20 (25 נקודות)</h3>
+<p>המחלקה Clinic עם התכונה private Node&lt;Patient&gt; patients, והמרפאה
+לדוגמה:</p>
+<pre class="csharp"><code>patients → Dana(2) → Avi(5) → Noa(2) → Ron(4) → Tal(5) → null</code></pre>
+<p><strong>א.</strong> (8 נק') void AddByUrgency(Queue&lt;Patient&gt; q,
+int u): הכנסת כל המטופלים עם דחיפות u לסוף q.</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public void AddByUrgency(Queue&lt;Patient&gt; q, int u)
+{
+Node&lt;Patient&gt; p = patients;
+while (p != null)
+{
+if (p.GetValue().GetUrgency() == u)
+q.Insert(p.GetValue());
+p = p.GetNext();
+}
+}</code></pre>
+<p>מחוון מוצע: סריקה נכונה עם משתנה עזר – 3. תנאי על הדחיפות – 2. הכנסת
+המטופל עצמו ולא החוליה – 2. השרשרת לא משתנה – 1.</p>
+<p><strong>ב.</strong> (8 נק') Queue&lt;Patient&gt; BuildQueue(): תור
+חדש מהדחוף ביותר לפחות דחוף, בשימוש בסעיף א'.</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public Queue&lt;Patient&gt; BuildQueue()
+{
+Queue&lt;Patient&gt; q = new Queue&lt;Patient&gt;();
+for (int u = 5; u &gt;= 1; u--)
+AddByUrgency(q, u);
+return q;
+}</code></pre>
+<p>בדוגמה מוחזר:</p>
+<pre class="csharp"><code>QueueHead[Avi(5),Tal(5),Ron(4),Dana(2),Noa(2)]</code></pre>
+<p>מחוון מוצע: יצירת תור חדש והחזרתו – 2. לולאה מ-5 עד 1 בסדר יורד – 3.
+שימוש נכון בסעיף א' – 3.</p>
+<p><strong>ג.</strong> (5 נק') מהי הסיבוכיות של BuildQueue? נמקו.</p>
+<p><strong>תשובה:</strong> O(n). AddByUrgency עוברת על כל n המטופלים,
+ולכן היא O(n). היא נקראת 5 פעמים, ו-5 הוא מספר קבוע שלא תלוי ב-n. בסך
+הכול 5n.</p>
+<p>מחוון מוצע: סיבוכיות נכונה – 2. נימוק שמסביר למה 5 הוא קבוע – 3.</p>
+<p><strong>ד.</strong> (4 נק') מה תהיה הסיבוכיות אם הדחיפות היא מ-1 עד
+n?</p>
+<p><strong>תשובה:</strong> O(n²). עכשיו הלולאה רצה n פעמים, ובכל סיבוב
+AddByUrgency היא O(n).</p>
+<p>מחוון מוצע: סיבוכיות נכונה – 2. נימוק – 2.</p>
+
+</main></body></html>

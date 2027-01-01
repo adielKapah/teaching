@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>שיעור 16 – בדיקה עצמית ותרגול המשך, פרק שני OOP (סימולציה 2)</title><link href="../../assets/style.css" rel="stylesheet"/><link href="../../manifest.webmanifest" rel="manifest"/><meta content="#2f5bd3" name="theme-color"/><link href="../../assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/><meta content="yes" name="apple-mobile-web-app-capable"/><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ"ח י"ב</a> › <a href="../../cs-12/11-bagrut-period/index.html">תקופת בגרויות (חזרה וסימולציות)</a></nav>
+<p class="dl">⬇ <a download="" href="lesson-16-worksheet.docx">הורדה כקובץ Word</a></p><h1 id="שיעור-16-בדיקה-עצמית-ותרגול-המשך-פרק-שני-oop">שיעור 16 – בדיקה
+עצמית ותרגול המשך, פרק שני (OOP)</h1>
+<h2 id="חלק-1-ניקוד-קודי-טעות-ובחירת-שאלות">חלק 1 – ניקוד, קודי טעות
+ובחירת שאלות</h2><p class="lock"><img src="https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_32dp.png" alt="Google Drive" style="height:1em;width:auto;vertical-align:-0.15em"> המבחן והפתרון ב-Drive (למורה בלבד): <a href="https://drive.google.com/drive/folders/1a5yCge6aD5m80d6c70pfrJwPgdO8Z-lY" rel="noopener" target="_blank">פתיחת התיקייה</a></p><h2 id="רמה-א-מצאו-את-הטעות-מעקב-בשלושה-שלבים">רמה א' – מצאו את הטעות,
+מעקב בשלושה שלבים</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>תלמידה כתבה את AddTicket מהסימולציה כך (עם Order(): VIP 1, ישיבה 2,
+עמידה 3, קבוצתי 4):</p>
+<pre class="csharp"><code>1   public bool AddTicket(Ticket t)
+2   {
+3       if (count == tickets.Length)
+4           return false;
+5       int i = count;
+6       while (tickets[i - 1].Order() &gt;= t.Order() &amp;&amp; i &gt; 0)
+7       {
+8           tickets[i] = tickets[i - 1];
+9           i--;
+10      }
+11      tickets[i] = t;
+12      count++;
+13      return true;
+14  }</code></pre>
+<p>א. במערך (גודל 6) נמצאים כרטיס VIP 4, כרטיס ישיבה 2 וכרטיס עמידה 1,
+ו-count = 3. מוסיפים כרטיס ישיבה 5. עקבו אחרי i וכתבו את המערך בסוף. מה
+לא תקין?</p>
+<p>ב. מה קורה כשמוסיפים כרטיס ראשון למופע (count = 0)? ומה קורה
+כשמוסיפים כרטיס VIP למערך של סעיף א?</p>
+<p>ג. תקנו את שורה 6.</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>נתונות המחלקות A, B, C, D והעצמים a1, a2, b1, c1, a3 משאלה 5
+בסימולציה (שורות 1–5). העתיקו את הטבלה ומלאו אותה לכל קריאה. אל תכתבו
+פלט לפני שמילאתם את שלושת השלבים.</p>
+<table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 32%"/>
+<col style="width: 19%"/>
+<col style="width: 18%"/>
+<col style="width: 9%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>1. איפה מחפשים (טיפוס ההפניה)</th>
+<th>2. החתימה שנבחרה</th>
+<th>3. virtual? של מי רצה</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>a2.Go(b1)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>b1.Go(a3)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>c1.Go((B)c1)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>c1.Go(new C())</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>((B)a2).Hi()</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>a3.Go(a3)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>שימו לב לשני זוגות: c1.Go((B)c1) מול c1.Go(c1), ו-((B)a2).Hi() מול
+a2.Hi(). מה ההסבה משנה, ומה היא לא משנה?</p>
+<h2 id="רמה-ב-פולימורפיזם-במערך-ו-static">רמה ב' – פולימורפיזם במערך
+ו-static</h2>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>נתונה ההיררכייה של הכרטיסים משאלה 4 בסימולציה, כולל Price() ו-Order()
+בכל מחלקה. המערך tickets ב-Show מסודר לפי סוג, כמו אחרי AddTicket. אין
+להשתמש ב-is, ב-as או ב-GetType.</p>
+<p>א. כתבו ב-Show את הפעולה public int SameType(Ticket t), שמחזירה כמה
+כרטיסים במופע הם מאותו סוג בדיוק כמו t (כרטיס VIP לא נספר ככרטיס
+ישיבה).</p>
+<p>ב. כתבו ב-Show את הפעולה public Ticket MostExpensive(int order),
+שמחזירה את הכרטיס היקר ביותר מהסוג שקודו order, או null אם אין כרטיס
+כזה. נצלו את הסדר במערך: הפעולה צריכה להפסיק לעבור על המערך כשהיא מגיעה
+לכרטיס מסוג מאוחר יותר.</p>
+<p>ג. תלמיד כתב ב-SameType את התנאי tickets[i].Price() == t.Price().
+הציגו דוגמה שבה התשובה שלו שגויה.</p>
+<h3 id="שאלה-4">שאלה 4</h3>
+<p>נתון קטע הקוד הבא ונתון הפלט שלו:</p>
+<pre class="csharp"><code>1   Lamp a = new Lamp("kitchen");
+2   Lamp b = new Lamp("hall", true);
+3   a.TurnOn();
+4   a.TurnOn();
+5   b.TurnOff();
+6   Lamp c = new Lamp("room", true);
+7   Console.WriteLine(a);
+8   Console.WriteLine(b);
+9   Console.WriteLine(Lamp.GetOnCount());</code></pre>
+<pre class="csharp"><code>kitchen: on (on now: 2)
+hall: off (on now: 2)
+2</code></pre>
+<p>א. כתבו את המחלקה Lamp: תכונות, שני בנאים, TurnOn, TurnOff,
+GetOnCount ו-ToString, כך שיתקבל בדיוק הפלט הזה. המונה סופר כמה מנורות
+דולקות עכשיו.</p>
+<p>ב. למה שורה 7 מדפיסה 2 ולא 1, אף שברגע ש-a נדלקה דלקה רק היא ו-b?</p>
+<p>ג. מה היה מודפס בשורה 9 אם TurnOn הייתה מגדילה את המונה בכל קריאה,
+בלי לבדוק את המצב?</p>
+<h2 id="רמה-ג-שאלות-הסקה">רמה ג' – שאלות הסקה</h2>
+<p>קודם פותרים בתנאי מבחן (40 דקות) את השאלה מפרק ב' שלא בחרתם
+בסימולציה, ובודקים לפי המחוון. מי שסיים עובר לשאלות 5–6.</p>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p>נתונות שלוש מחלקות K, L, M, לכל אחת מהן בנאי ריק ואין בהן פעולות. כל
+אחת יורשת ממחלקה אחרת מבין השלוש, או אף לא מאחת מהן. ידוע שהקטע הבא
+מתקמפל ורץ בלי שגיאות:</p>
+<pre class="csharp"><code>1   K a = new M();
+2   L b = new L();
+3   K c = b;
+4   M d = (M)a;</code></pre>
+<p>א. שרטטו את כל תרשימי הירושה האפשריים. לכל שורה בקטע כתבו מה היא
+מלמדת על הירושה, או שהיא לא מלמדת דבר.</p>
+<p>ב. מוסיפים לקטע את השורה L e = (L)a;, והקטע עדיין רץ בלי שגיאות. אילו
+תרשימים נשארים? נמקו.</p>
+<p>ג. במקום השורה מסעיף ב, מוסיפים לקטע המקורי את השורה M f = (M)c;. לכל
+אחד מהתרשימים מסעיף א, כתבו אם תהיה שגיאת הידור, שגיאת ריצה, או שהשורה
+תרוץ.</p>
+<h3 id="שאלה-6">שאלה 6</h3>
+<p>נתונה המחלקה Sub, שמתקמפלת:</p>
+<pre class="csharp"><code>1   public class Sub : Base
+2   {
+3       public Sub(int n) : base(n, n) { }
+4       public Sub() { total++; }
+5       public override void Show() { Console.WriteLine(Info() + " " + total); }
+6   }</code></pre>
+<p>א. כתבו את מה שחייב להיות במחלקה Base כדי ש-Sub תתקמפל: תכונות, בנאים
+וכותרות פעולות, עם הרשאות גישה. לכל רכיב ציינו איזו שורה ב-Sub דורשת
+אותו.</p>
+<p>ב. האם Base יכולה להיות מחלקה מופשטת? האם Show ב-Base יכולה להיות
+מופשטת? נמקו.</p>
+<p>ג. מוסיפים ל-Sub את השורה public void Test() { base.Show(); }. איזו
+תשובה מסעיף ב משתנה?</p>
+</main></body></html>

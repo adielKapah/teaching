@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרונות – מעבדת טעויות, פרק שני OOP (תקופת בגרויות, שיעור 6)</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/bagrut/index.html">בגרות, סימולציות ומבחנים</a></nav>
+<p class="dl">⬇ <a href="lesson-06-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="פתרונות-מעבדת-טעויות-פרק-שני-oop">פתרונות – מעבדת טעויות, פרק
+שני (OOP)</h1>
+<p>כל הקוד כאן הורץ ב-C# (.NET 8). הפלטים ושגיאות ההידור הם מה שהתקבל
+בפועל.</p>
+<h2 id="רמה-א-מצאו-את-הבאג">רמה א' – מצאו את הבאג</h2>
+<p>על טבלת הניתוח העצמי אין תשובה אחת. מי שסימן V ב-2א וקיבל פחות מ-10
+מתוך 16 משתמש כנראה בכלל של Java, ומתחיל מבאג 4.</p>
+<p><strong>באג 1 – בנאי.</strong> שתי שגיאות הידור:</p>
+<ol type="1">
+<li><p>אין : base(...), ולכן הקומפיילר מחפש ב-StudioCourse בנאי בלי
+פרמטרים. כזה אין (שגיאה CS7036).</p></li>
+<li><p>שורה 9: room היא private ב-StudioCourse, ואי אפשר לגשת אליה
+מ-ArtCourse (שגיאה CS0122).</p></li>
+</ol>
+<p>שורות 4–8 מתקמפלות, כי התכונות של Course הן protected. הן מיותרות
+אחרי התיקון:</p>
+<pre class="csharp"><code>1 public ArtCourse(int code, string title, int meetings, double pricePerMeeting,
+2 Teacher teacher, int room, double materialFee)
+3 : base(code, title, meetings, pricePerMeeting, teacher, room)
+4 {
+5 this.materialFee = materialFee;
+6 }</code></pre>
+<p>כלל: אם לאב אין בנאי בלי פרמטרים, base(...) חובה. מה שהאב יודע לאתחל,
+הוא מאתחל.</p>
+<p><strong>באג 2 – Price.</strong> מודפס 105: Python, 400, וצריך להיות
+מודפס 105: Python, 320.</p>
+<p>הסיבה: Price ב-Course אינה virtual. הפעולה ב-OnlineCourse רק מסתירה
+אותה (הקומפיילר מזהיר: CS0108). בתוך ToString של Course הקריאה
+this.Price() נקבעת בזמן הידור לפי המחלקה Course, ולכן רצה הגרסה בלי
+ההנחה. דרך הפניה מטיפוס OnlineCourse הקריאה onl.Price() כן תחזיר 320,
+ולכן הבאג קשה למציאה.</p>
+<p>תיקון: public virtual double Price() ב-Course, ו-public override
+double Price() ב-OnlineCourse.</p>
+<p><strong>באג 3 – Add.</strong> המערך יהיה 105, 106, 210, 210. החוג 301
+נמחק.</p>
+<p>הסיבה: הלולאה בשורות 8–9 מזיזה משמאל לימין. כש-j שווה 1, הערך 210
+נכתב לתא 2 על 301. כש-j שווה 2, אותו 210 נכתב שוב לתא 3.</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 32%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>j</th>
+<th>פעולה</th>
+<th>המערך אחרי הפעולה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>לפני הלולאה</td>
+<td>i = 1</td>
+<td>105, 210, 301</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>courses[2] = courses[1]</td>
+<td>105, 210, 210</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>courses[3] = courses[2]</td>
+<td>105, 210, 210, 210</td>
+</tr>
+<tr class="even">
+<td>שורה 10</td>
+<td>courses[1] = c</td>
+<td>105, 106, 210, 210</td>
+</tr>
+</tbody>
+</table>
+<p>תיקון: מזיזים מהסוף, for (int j = this.count - 1; j &gt;= i; j--).
+אפשר גם להחליף את שתי הלולאות בלולאה האחת מהפתרון של המבחן.</p>
+<p>כלל: הזזה ימינה מתחילה מהסוף. הזזה שמאלה (מחיקה) מתחילה מההתחלה.</p>
+<p><strong>באג 4 – מעקב.</strong></p>
+<ul>
+<li><p>שורה 10, a3.K();: מודפס B.K ואז A.K. מחפשים ב-A (טיפוס ההפניה)
+ונבחרת K(). היא virtual, ולכן בזמן ריצה רצה הדריסה האחרונה בשרשרת. זו של
+B, כי ה-K של C מוגדרת עם new ואינה דורסת. "העצם הוא C" נכון, אבל לא
+מספיק.</p></li>
+<li><p>שורה 12, b1.P(b1);: מודפס B.P(A). מחפשים קודם ב-B. ב-B מוגדרת
+P(A), והיא מתאימה כי B הוא A. ב-C# פעולה מתאימה שמוגדרת במחלקה עצמה
+קודמת לפעולה באב, גם אם באב יש התאמה מדויקת יותר. "התאמה מדויקת" הוא
+הכלל של Java.</p></li>
+</ul>
+<h2 id="רמה-ב-מעקב-מקביל">רמה ב' – מעקב מקביל</h2>
+<h3 id="ב1.-מעקב">ב1. מעקב</h3>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 26%" />
+<col style="width: 60%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>פלט</th>
+<th>נימוק</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1–3</td>
+<td>אין</td>
+<td>Y(): קודם X() (n = 1, v = 2) ואז v = 12. Z(): Y(1), שקורא ל-X(3),
+שלא משנה את n; אז n = 6, v = 3. Y(2): X(6), ואז n = 11, v = 6</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>11</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>X.Run &gt; Y.Say 12</td>
+<td>Run לא וירטואלית וההפניה מטיפוס X. בתוכה Say וירטואלית, והעצם הוא
+Y</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>X.Run &gt; Y.Say 3</td>
+<td>העצם הוא Z, אבל ה-Say של Z מוגדרת עם new virtual ופותחת שרשרת חדשה.
+הדריסה האחרונה של ה-Say של X היא ב-Y</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Z.Say 3</td>
+<td>הפניה מטיפוס Z: נבחרת ה-Say החדשה של Z</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Y.Run</td>
+<td>הפניה מטיפוס Y: ה-Run של Y מסתירה</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Y.Get(X)</td>
+<td>ב-Y מוגדרת Get(X) והיא מתאימה, לכן לא עולים ל-Get(Y) של X</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Y.Get(X)</td>
+<td>ב-Z רק Get(Z), שלא מתאימה לארגומנט מטיפוס Y. עולים ל-Y, ושם Get(X)
+מתאימה</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Y.Get(X)</td>
+<td>הארגומנט b מטיפוס X. כמו שורה 10</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>X.Get(Y)</td>
+<td>הפניה מטיפוס X: רק Get(Y) קיימת</td>
+</tr>
+</tbody>
+</table>
+<p>שורה 6 היא השורה הקשה: new virtual מסתיר את Say מהאב, ומתחיל שרשרת
+דריסות חדשה שרק הפניה מטיפוס Z (או מתחתיו) מגיעה אליה.</p>
+<h3 id="ב2.-תקינות">ב2. תקינות</h3>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 30%" />
+<col style="width: 59%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קטע</th>
+<th>תשובה</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>שגיאת ריצה</td>
+<td>העצם מטיפוס Y, ואינו Z</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>שגיאת הידור</td>
+<td>הצבה מהפניה מטיפוס X להפניה מטיפוס Y דורשת הסבה</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>שגיאת הידור</td>
+<td>ב-X יש רק Get(Y), והארגומנט מטיפוס X</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Z.Get(Z)</td>
+<td>הפעולה שמוגדרת ב-Z מתאימה</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Y.Say 3</td>
+<td>הפניה מטיפוס Y: ה-Say הווירטואלית של X, שהדריסה האחרונה שלה ב-Y</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ב3.-פלט-נתון">ב3. פלט נתון</h3>
+<pre class="csharp"><code>1 X[] arr = { new X(), new Y(), new Z() };</code></pre>
+<ol type="1">
+<li><p>בתא השלישי מתאימים גם new Z() וגם new Y(1). בשניהם v שווה 3, ודרך
+Run רצה ה-Say של Y (ב-Z בגלל ה-new).</p></li>
+<li><p>X.n שווה 7 בשתי האפשרויות: X() מוסיף 1, Y() קורא ל-X() ומוסיף 1,
+ו-Y(1) (גם דרך Z()) מוסיף 5 וקורא ל-X(3), שלא מוסיף.</p></li>
+</ol>
+<h2 id="רמה-ג-משלוחים">רמה ג' – משלוחים</h2>
+<h3 id="סעיף-א-7-נקודות">סעיף א (7 נקודות)</h3>
+<pre class="csharp"><code> Delivery
+/ \
+ExpressDelivery FragileDelivery
+|
+ColdDelivery</code></pre>
+<pre class="csharp"><code>1 public class Delivery
+2 {
+3 protected int id;
+4 protected double km;
+5 protected double weight;
+6 }
+7
+8 public class ExpressDelivery : Delivery
+9 {
+10 private int hours;
+11 }
+12
+13 public class FragileDelivery : Delivery
+14 {
+15 protected double insurance;
+16 }
+17
+18 public class ColdDelivery : FragileDelivery
+19 {
+20 private int temp;
+21
+22 public ColdDelivery(int id, double km, double weight, double insurance, int temp)
+23 : base(id, km, weight, insurance)
+24 {
+25 this.temp = temp;
+26 }
+27 }</code></pre>
+<p>מחוון: תרשים 2 (ColdDelivery מתחת ל-FragileDelivery), כותרות ותכונות
+בלי כפילויות 3, בנאי עם base אל FragileDelivery 2.</p>
+<h3 id="סעיף-ב-8-נקודות">סעיף ב (8 נקודות)</h3>
+<pre class="csharp"><code>1 // במחלקה Delivery
+2 public virtual double Price() { return 10 + 2 * this.km; }
+3
+4 // במחלקה ExpressDelivery
+5 public override double Price()
+6 {
+7 double p = base.Price();
+8 if (this.hours &lt;= 2)
+9 p += 30;
+10 return p;
+11 }
+12
+13 // במחלקה FragileDelivery
+14 public override double Price() { return base.Price() + this.insurance; }
+15
+16 // במחלקה ColdDelivery
+17 public override double Price() { return base.Price() + 15; }</code></pre>
+<p>בדיקה שהורצה: אקספרס של 10 ק"מ ושעתיים: 10 + 20 + 30 = 60. קרור של 10
+ק"מ עם ביטוח 40: 10 + 20 + 40 + 15 = 85.</p>
+<p>מחוון: 2 נקודות לכל מחלקה. ב-ColdDelivery, חישוב מחדש של 10 + 2 · km
++ insurance במקום base.Price() מקבל 1.</p>
+<h3 id="סעיף-ג-6-נקודות">סעיף ג (6 נקודות)</h3>
+<pre class="csharp"><code>1 // בכל מחלקה: Delivery מחזירה 1, Express 2, Fragile 3, Cold 4
+2 public virtual int Kind() { return 1; } // Delivery
+3 public override int Kind() { return 2; } // ExpressDelivery
+4 public override int Kind() { return 3; } // FragileDelivery
+5 public override int Kind() { return 4; } // ColdDelivery
+6
+7 // במחלקה Courier
+8 public double AvgPrice(int kind)
+9 {
+10 double sum = 0;
+11 int c = 0;
+12 for (int i = 0; i &lt; this.count; i++)
+13 {
+14 if (this.list[i].Kind() == kind)
+15 {
+16 sum += this.list[i].Price();
+17 c++;
+18 }
+19 }
+20 if (c == 0)
+21 return 0;
+22 return sum / c;
+23 }</code></pre>
+<p>בדיקה שהורצה על הדוגמה: עבור הקודים 1 עד 5 מוחזרים 20, 39, 66, 85, 0.
+בקוד 3 המשלוח הקרור לא נספר, כי Kind שלו מחזירה 4.</p>
+<p>מחוון: Kind פולימורפית 2, לולאה עד count עם התנאי 2, ממוצע ומקרה של
+אפס 1 + 1. חלוקה ב-0 כשאין משלוחים: מורידים 1. לולאה עד list.Length:
+מורידים 1 (קריסה על null).</p>
+<h3 id="סעיף-ד-4-נקודות">סעיף ד (4 נקודות)</h3>
+<pre class="csharp"><code>1 public FragileDelivery(FragileDelivery other)
+2 : base(other.id, other.km, other.weight)
+3 {
+4 this.insurance = other.insurance;
+5 }</code></pre>
+<p>בתוך FragileDelivery מותר לגשת לתכונות protected של עצם אחר מטיפוס
+FragileDelivery (הורץ ונבדק). העותק מחזיר את אותו מחיר כמו המקור,
+66.</p>
+<p>מחוון: חתימה 1, base עם שלושת הערכים 2, העתקת הביטוח 1. פתרון שמשתמש
+בפעולות Get שהתלמיד הוסיף ל-Delivery מקבל 2 מתוך 4, כי אסור לשנות את
+Delivery.</p>
+
+</main></body></html>

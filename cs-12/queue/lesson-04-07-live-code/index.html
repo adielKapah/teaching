@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי לתור, שיעורים 4–7</title>
+<meta name="claude:search" content="Runnable C# live-coding projects for the 12th-grade queue unit, lessons 4 to 7: position k, removing from the middle, two queues, bagrut-style tracing. Each lesson has five demos, a project download with a Queue class, and a copy button. קוד חי, תור, Queue, מבני נתונים, י&quot;ב.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#5b2a91,#3a1c60);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי לתור, שיעורים 4–7</h1><p>ארבעה שיעורים, חמש הדגמות בכל שיעור. זה הקוד שמקלידים מול התלמיד, מוכן להרצה.</p><nav><a href="#run">איך מריצים</a><a href="#i1">שיעור 4</a><a href="#i2">שיעור 5</a><a href="#i3">שיעור 6</a><a href="#i4">שיעור 7</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר הדגמה ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">בפרויקט שמורידים מכאן יש קובץ Queue.cs עם אותו ממשק כמו בכיתה: Insert, Remove, Head, IsEmpty ו־ToString. כשמדביקים את הקוד בפרויקט בתוך תיקיית CS12, לא צריך את הקובץ הזה. הפעולה Make בקוד בונה תור מכמה מספרים, רק בשביל ההדגמות.</p></section>
+<section id="i1"><h2>תור, שיעור 4: איבר במקום k והוצאה מאמצע</h2><p>גודל התור, האיבר במקום k, הוצאה ממקום k, סיבוב, והבאג של return באמצע הלולאה. אין קלט.</p>
+<div class="row"><button class="dl" id="d0" data-n="QueueLesson4" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Live code: queue, lesson 4, position k and removing from the middle. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static Queue&lt;int&gt; Make(params int[] values)   // helper for the demos only
+    {
+        Queue&lt;int&gt; q = new Queue&lt;int&gt;();
+        foreach (int v in values) q.Insert(v);
+        return q;
+    }
+
+    static int Size(Queue&lt;int&gt; q)
+    {
+        Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+        int c = 0;
+        while (!q.IsEmpty())
+        {
+            tmp.Insert(q.Remove());
+            c++;
+        }
+        while (!tmp.IsEmpty())
+            q.Insert(tmp.Remove());
+        return c;
+    }
+
+    static int GetAt(Queue&lt;int&gt; q, int k)   // k = 1 is the head
+    {
+        Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+        int c = 0, res = 0;
+        while (!q.IsEmpty())
+        {
+            int v = q.Remove();
+            c++;
+            if (c == k)
+                res = v;
+            tmp.Insert(v);
+        }
+        while (!tmp.IsEmpty())
+            q.Insert(tmp.Remove());
+        return res;
+    }
+
+    static int RemoveAt(Queue&lt;int&gt; q, int k)
+    {
+        Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+        int c = 0, res = 0;
+        while (!q.IsEmpty())
+        {
+            int v = q.Remove();
+            c++;
+            if (c == k)
+                res = v;
+            else
+                tmp.Insert(v);
+        }
+        while (!tmp.IsEmpty())
+            q.Insert(tmp.Remove());
+        return res;
+    }
+
+    static void Rotate(Queue&lt;int&gt; q, int m)
+    {
+        for (int i = 0; i &lt; m; i++)
+            q.Insert(q.Remove());
+    }
+
+    static int GetAtBug(Queue&lt;int&gt; q, int k)   // BUG on purpose: returns in the middle
+    {
+        Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+        int c = 0;
+        while (!q.IsEmpty())
+        {
+            int v = q.Remove();
+            c++;
+            if (c == k)
+                return v;
+            tmp.Insert(v);
+        }
+        while (!tmp.IsEmpty())
+            q.Insert(tmp.Remove());
+        return 0;
+    }
+
+    static void Demo1() { Queue&lt;int&gt; q = Make(4, 9, 1, 6); Console.WriteLine(Size(q)); Console.WriteLine(q); }
+    static void Demo2() { Queue&lt;int&gt; q = Make(4, 9, 1, 6); Console.WriteLine(GetAt(q, 3)); Console.WriteLine(q); }
+    static void Demo3() { Queue&lt;int&gt; q = Make(4, 9, 1, 6); Console.WriteLine(RemoveAt(q, 2)); Console.WriteLine(q); }
+    static void Demo4() { Queue&lt;int&gt; q = Make(4, 9, 1, 6); Rotate(q, 1); Console.WriteLine(q); Rotate(q, 3); Console.WriteLine(q); }
+    static void Demo5() { Queue&lt;int&gt; q = Make(4, 9, 1, 6); Console.WriteLine(GetAtBug(q, 2)); Console.WriteLine(q); }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Size   2 GetAt   3 RemoveAt   4 Rotate   5 Bug   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i2"><h2>תור, שיעור 5: שני תורים</h2><p>העתקת תור, השוואה, מיזוג של תורים ממוינים, שזירה ואיברים משותפים. אין קלט.</p>
+<div class="row"><button class="dl" id="d1" data-n="QueueLesson5" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b1" data-for="c1">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c1">using System;
+
+// Live code: queue, lesson 5, two queues. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static Queue&lt;int&gt; Make(params int[] values)   // helper for the demos only
+    {
+        Queue&lt;int&gt; q = new Queue&lt;int&gt;();
+        foreach (int v in values) q.Insert(v);
+        return q;
+    }
+
+    static Queue&lt;int&gt; Copy(Queue&lt;int&gt; q)
+    {
+        Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+        Queue&lt;int&gt; res = new Queue&lt;int&gt;();
+        while (!q.IsEmpty())
+            tmp.Insert(q.Remove());
+        while (!tmp.IsEmpty())
+        {
+            int v = tmp.Remove();
+            q.Insert(v);
+            res.Insert(v);
+        }
+        return res;
+    }
+
+    static bool Equal(Queue&lt;int&gt; q1, Queue&lt;int&gt; q2)
+    {
+        Queue&lt;int&gt; c1 = Copy(q1);
+        Queue&lt;int&gt; c2 = Copy(q2);
+        while (!c1.IsEmpty() &amp;&amp; !c2.IsEmpty())
+        {
+            if (c1.Remove() != c2.Remove())
+                return false;
+        }
+        return c1.IsEmpty() &amp;&amp; c2.IsEmpty();
+    }
+
+    static Queue&lt;int&gt; Merge(Queue&lt;int&gt; q1, Queue&lt;int&gt; q2)   // both sorted, small to big
+    {
+        Queue&lt;int&gt; c1 = Copy(q1);
+        Queue&lt;int&gt; c2 = Copy(q2);
+        Queue&lt;int&gt; res = new Queue&lt;int&gt;();
+        while (!c1.IsEmpty() &amp;&amp; !c2.IsEmpty())
+        {
+            if (c1.Head() &lt;= c2.Head())
+                res.Insert(c1.Remove());
+            else
+                res.Insert(c2.Remove());
+        }
+        while (!c1.IsEmpty())
+            res.Insert(c1.Remove());
+        while (!c2.IsEmpty())
+            res.Insert(c2.Remove());
+        return res;
+    }
+
+    static Queue&lt;int&gt; Interleave(Queue&lt;int&gt; q1, Queue&lt;int&gt; q2)
+    {
+        Queue&lt;int&gt; c1 = Copy(q1);
+        Queue&lt;int&gt; c2 = Copy(q2);
+        Queue&lt;int&gt; res = new Queue&lt;int&gt;();
+        while (!c1.IsEmpty() || !c2.IsEmpty())
+        {
+            if (!c1.IsEmpty())
+                res.Insert(c1.Remove());
+            if (!c2.IsEmpty())
+                res.Insert(c2.Remove());
+        }
+        return res;
+    }
+
+    static bool IsIn(Queue&lt;int&gt; q, int x)
+    {
+        Queue&lt;int&gt; c = Copy(q);
+        while (!c.IsEmpty())
+        {
+            if (c.Remove() == x)
+                return true;
+        }
+        return false;
+    }
+
+    static int CountCommon(Queue&lt;int&gt; q1, Queue&lt;int&gt; q2)
+    {
+        Queue&lt;int&gt; c1 = Copy(q1);
+        int count = 0;
+        while (!c1.IsEmpty())
+        {
+            if (IsIn(q2, c1.Remove()))
+                count++;
+        }
+        return count;
+    }
+
+    static void Demo1() { Queue&lt;int&gt; q = Make(4, 9, 1); Queue&lt;int&gt; c = Copy(q); c.Remove(); Console.WriteLine(q); Console.WriteLine(c); }
+    static void Demo2() { Queue&lt;int&gt; a = Make(4, 9, 1); Console.WriteLine(Equal(a, Make(4, 9, 1))); Console.WriteLine(Equal(a, Make(4, 9))); Console.WriteLine(a); }
+    static void Demo3() { Queue&lt;int&gt; a = Make(2, 5, 9), b = Make(3, 4, 10); Console.WriteLine(Merge(a, b)); Console.WriteLine(a); Console.WriteLine(b); }
+    static void Demo4() { Console.WriteLine(Interleave(Make(1, 2, 3, 4), Make(7, 8))); }
+    static void Demo5() { Queue&lt;int&gt; a = Make(3, 6, 8, 2), b = Make(8, 1, 3); Console.WriteLine(IsIn(b, 6)); Console.WriteLine(CountCommon(a, b)); Console.WriteLine(b); }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Copy   2 Equal   3 Merge   4 Interleave   5 Common   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i3"><h2>תור, שיעור 6: מעקב בסגנון בגרות וסיבוכיות</h2><p>שלוש פעולות מעקב, ספירת צעדים של הדפסה לפי מקום מול הדפסה בסיבוב, והבאג של זקיף שמופיע בתור. אין קלט.</p>
+<div class="row"><button class="dl" id="d2" data-n="QueueLesson6" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b2" data-for="c2">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c2">using System;
+
+// Live code: queue, lesson 6, bagrut-style tracing and complexity. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static int steps = 0;   // counts loop steps for demo 4
+
+    static Queue&lt;int&gt; Make(params int[] values)   // helper for the demos only
+    {
+        Queue&lt;int&gt; q = new Queue&lt;int&gt;();
+        foreach (int v in values) q.Insert(v);
+        return q;
+    }
+
+    static Queue&lt;int&gt; Copy(Queue&lt;int&gt; q)
+    {
+        Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+        Queue&lt;int&gt; res = new Queue&lt;int&gt;();
+        while (!q.IsEmpty())
+            tmp.Insert(q.Remove());
+        while (!tmp.IsEmpty())
+        {
+            int v = tmp.Remove();
+            q.Insert(v);
+            res.Insert(v);
+        }
+        return res;
+    }
+
+    static bool IsIn(Queue&lt;int&gt; q, int x)
+    {
+        Queue&lt;int&gt; c = Copy(q);
+        while (!c.IsEmpty())
+        {
+            if (c.Remove() == x)
+                return true;
+        }
+        return false;
+    }
+
+    static int Size(Queue&lt;int&gt; q)
+    {
+        Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+        int c = 0;
+        while (!q.IsEmpty())
+        {
+            tmp.Insert(q.Remove());
+            c++;
+        }
+        while (!tmp.IsEmpty())
+            q.Insert(tmp.Remove());
+        return c;
+    }
+
+    static int GetAt(Queue&lt;int&gt; q, int k)
+    {
+        Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+        int c = 0, res = 0;
+        while (!q.IsEmpty())
+        {
+            steps++;
+            int v = q.Remove();
+            c++;
+            if (c == k)
+                res = v;
+            tmp.Insert(v);
+        }
+        while (!tmp.IsEmpty())
+            q.Insert(tmp.Remove());
+        return res;
+    }
+
+    static int What1(Queue&lt;int&gt; q)
+    {
+        int x = q.Head();
+        int c = 0;
+        q.Insert(-1);
+        while (q.Head() != -1)
+        {
+            int v = q.Remove();
+            if (v &gt; x)
+                c++;
+            q.Insert(v);
+        }
+        q.Remove();
+        return c;
+    }
+
+    static bool What2(Queue&lt;int&gt; q)
+    {
+        Queue&lt;int&gt; c = Copy(q);
+        while (!c.IsEmpty())
+        {
+            int v = c.Remove();
+            if (IsIn(c, v))
+                return false;
+        }
+        return true;
+    }
+
+    static void What3(Queue&lt;int&gt; q)
+    {
+        int n = Size(q);
+        for (int i = 0; i &lt; n; i++)
+        {
+            int v = q.Remove();
+            if (v % 2 == 0)
+                q.Insert(v);
+            q.Insert(v);
+        }
+    }
+
+    static void PrintByIndex(Queue&lt;int&gt; q)   // O(n^2)
+    {
+        int n = Size(q);
+        for (int k = 1; k &lt;= n; k++)
+            Console.Write(GetAt(q, k) + &quot; &quot;);
+        Console.WriteLine();
+    }
+
+    static void PrintByRotate(Queue&lt;int&gt; q)   // O(n)
+    {
+        int n = Size(q);
+        for (int i = 0; i &lt; n; i++)
+        {
+            steps++;
+            int v = q.Remove();
+            Console.Write(v + &quot; &quot;);
+            q.Insert(v);
+        }
+        Console.WriteLine();
+    }
+
+    static int SumSentinel(Queue&lt;int&gt; q)   // correct only when every value is positive
+    {
+        q.Insert(0);
+        int s = 0;
+        while (q.Head() != 0)
+        {
+            int v = q.Remove();
+            s += v;
+            q.Insert(v);
+        }
+        q.Remove();
+        return s;
+    }
+
+    static void Demo1() { Queue&lt;int&gt; q = Make(5, 8, 2, 9, 5); Console.WriteLine(What1(q)); Console.WriteLine(q); }
+    static void Demo2() { Console.WriteLine(What2(Make(3, 7, 1))); Console.WriteLine(What2(Make(3, 7, 3))); }
+    static void Demo3() { Queue&lt;int&gt; q = Make(3, 4, 7, 8); What3(q); Console.WriteLine(q); }
+    static void Demo4()
+    {
+        Queue&lt;int&gt; a = Make(1, 2, 3, 4), b = Make(1, 2, 3, 4, 5, 6, 7, 8);
+        steps = 0; PrintByIndex(a); Console.WriteLine(&quot;steps: &quot; + steps);
+        steps = 0; PrintByIndex(b); Console.WriteLine(&quot;steps: &quot; + steps);
+        steps = 0; PrintByRotate(a); Console.WriteLine(&quot;steps: &quot; + steps);
+        steps = 0; PrintByRotate(b); Console.WriteLine(&quot;steps: &quot; + steps);
+    }
+    static void Demo5() { Queue&lt;int&gt; q = Make(4, 0, 7); Console.WriteLine(SumSentinel(q)); Console.WriteLine(q); }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 What1   2 What2   3 What3   4 Steps   5 Sentinel bug   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i4"><h2>תור, שיעור 7: תור של עצמים בתוך מחלקה</h2><p>תור של לקוחות, זקיף null, פיצול לקופה מהירה, והמחלקה Shop שמחזיקה תור. בפרויקט גם Customer.cs ו־Shop.cs. אין קלט.</p>
+<div class="row"><button class="dl" id="d3" data-n="QueueLesson7" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b3" data-for="c3">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c3">using System;
+
+// Live code: queue, lesson 7, a queue of objects inside a class. Type a demo number (1-5), or 0 to exit.
+// The project also has Customer.cs and Shop.cs.
+class Program
+{
+    static Queue&lt;Customer&gt; MakeLine()   // helper for the demos only
+    {
+        Queue&lt;Customer&gt; q = new Queue&lt;Customer&gt;();
+        q.Insert(new Customer(&quot;Dana&quot;, 3));
+        q.Insert(new Customer(&quot;Omer&quot;, 12));
+        q.Insert(new Customer(&quot;Noa&quot;, 1));
+        q.Insert(new Customer(&quot;Yoav&quot;, 7));
+        return q;
+    }
+
+    static int TotalItems(Queue&lt;Customer&gt; q)
+    {
+        int sum = 0;
+        q.Insert(null);
+        while (q.Head() != null)
+        {
+            Customer c = q.Remove();
+            sum += c.GetItems();
+            q.Insert(c);
+        }
+        q.Remove();
+        return sum;
+    }
+
+    static Queue&lt;Customer&gt; Express(Queue&lt;Customer&gt; q, int k)   // moves customers with at most k items to a new queue
+    {
+        Queue&lt;Customer&gt; res = new Queue&lt;Customer&gt;();
+        q.Insert(null);
+        while (q.Head() != null)
+        {
+            Customer c = q.Remove();
+            if (c.GetItems() &lt;= k)
+                res.Insert(c);
+            else
+                q.Insert(c);
+        }
+        q.Remove();
+        return res;
+    }
+
+    static void Demo1()
+    {
+        Queue&lt;Customer&gt; q = MakeLine();
+        Console.WriteLine(q);
+        Console.WriteLine(q.Head().GetName());
+    }
+    static void Demo2() { Queue&lt;Customer&gt; q = MakeLine(); Console.WriteLine(TotalItems(q)); Console.WriteLine(q); }
+    static void Demo3() { Queue&lt;Customer&gt; q = MakeLine(); Queue&lt;Customer&gt; fast = Express(q, 5); Console.WriteLine(fast); Console.WriteLine(q); }
+    static void Demo4()
+    {
+        Shop s = new Shop();
+        s.Arrive(new Customer(&quot;Dana&quot;, 3));
+        s.Arrive(new Customer(&quot;Omer&quot;, 12));
+        Console.WriteLine(s.Waiting());
+        Console.WriteLine(s.Serve());
+        Console.WriteLine(s.Serve());
+        Console.WriteLine(s.Serve() == null);
+        Console.WriteLine(s.Waiting());
+    }
+    static void Demo5()
+    {
+        Shop s = new Shop();
+        s.Arrive(new Customer(&quot;Dana&quot;, 3));
+        s.Arrive(new Customer(&quot;Omer&quot;, 12));
+        s.Arrive(new Customer(&quot;Yoav&quot;, 7));
+        Console.WriteLine(s.FirstWithMore(5));
+        Console.WriteLine(s.FirstWithMore(20) == null);
+        Console.WriteLine(s);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Line   2 Total   3 Express   4 Shop   5 FirstWithMore   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

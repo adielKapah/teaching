@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – שיעור 5: הוספת חוליה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/linked-list/index.html">שרשרת חוליות</a></nav>
+<p class="dl">⬇ <a href="lesson-05-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-שיעור-5-הוספת-חוליה">דף עבודה – שיעור 5: הוספת
+חוליה</h1>
+<h2 id="רמה-א-הוספה-בסיסית">רמה א' – הוספה בסיסית</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>נתונות הפעולות מהשיעור:</p>
+<pre class="csharp"><code>public static Node&lt;int&gt; AddFirst(Node&lt;int&gt; first, int x)
+{
+return new Node&lt;int&gt;(x, first);
+}
+
+public static Node&lt;int&gt; AddLast(Node&lt;int&gt; first, int x)
+{
+Node&lt;int&gt; nn = new Node&lt;int&gt;(x);
+if (first == null)
+return nn;
+Node&lt;int&gt; p = first;
+while (p.HasNext())
+p = p.GetNext();
+p.SetNext(nn);
+return first;
+}</code></pre>
+<p>וקטע הקוד ב-Main:</p>
+<pre class="csharp"><code>Node&lt;int&gt; chain = null;
+chain = AddFirst(chain, 3);
+chain = AddLast(chain, 5);
+AddFirst(chain, 1);
+chain = AddFirst(chain, 2);
+chain = AddLast(chain, 4);
+AddLast(chain, 9);
+Console.WriteLine(chain);</code></pre>
+<p>א. כתבו את מצב השרשרת אחרי כל שורה. מה יודפס?</p>
+<p>ב. השורה AddFirst(chain, 1); לא השפיעה על השרשרת, והשורה
+AddLast(chain, 9); כן השפיעה, אף ששתיהן נכתבו בלי השמה. הסבירו למה.</p>
+<p>ג. באיזה מצב של chain גם השורה AddLast(chain, 9); לא הייתה
+משפיעה?</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>כתבו פעולה Node&lt;int&gt; AddSecond(Node&lt;int&gt; first, int x)
+שמכניסה את x כחוליה השנייה בשרשרת ומחזירה את ראש השרשרת. אם השרשרת ריקה,
+x תהיה החוליה היחידה.</p>
+<p>דוגמה: עבור first → 4 → 7 → 2 → null ו-x = 0 מתקבל 4,0,7,2,.</p>
+<p>מהי סיבוכיות זמן הריצה של הפעולה? נמקו.</p>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>כתבו פעולה void InsertAfterValue(Node&lt;int&gt; first, int v, int x)
+שמכניסה את x מיד אחרי המופע <strong>הראשון</strong> של v. אם v לא מופיע,
+השרשרת לא משתנה.</p>
+<p>דוגמה: עבור first → 4 → 7 → 2 → 7 → null, v = 7 ו-x = 0 מתקבל
+4,7,0,2,7,.</p>
+<p>א. למה הפעולה יכולה להיות void?</p>
+<p>ב. מהי סיבוכיות זמן הריצה של הפעולה? נמקו.</p>
+<h2 id="רמה-ב-הוספה-בתנאים">רמה ב' – הוספה בתנאים</h2>
+<h3 id="שאלה-4">שאלה 4</h3>
+<p>כתבו פעולה Node&lt;int&gt; InsertBefore(Node&lt;int&gt; first, int v,
+int x) שמכניסה את x לפני המופע הראשון של v, ומחזירה את ראש השרשרת. אם v
+לא מופיע, הפעולה מוסיפה את x בסוף.</p>
+<table>
+<colgroup>
+<col style="width: 52%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שרשרת</th>
+<th>v</th>
+<th>x</th>
+<th>תוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>first → 4 → 7 → 2 → null</td>
+<td>7</td>
+<td>0</td>
+<td>4,0,7,2,</td>
+</tr>
+<tr class="even">
+<td>first → 4 → 7 → 2 → null</td>
+<td>4</td>
+<td>0</td>
+<td>0,4,7,2,</td>
+</tr>
+<tr class="odd">
+<td>first → 4 → 7 → 2 → null</td>
+<td>9</td>
+<td>0</td>
+<td>4,7,2,0,</td>
+</tr>
+</tbody>
+</table>
+<p>מהי סיבוכיות זמן הריצה של הפעולה? נמקו.</p>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p>כתבו פעולה void DuplicateEach(Node&lt;int&gt; first) שמכניסה אחרי כל
+חוליה חוליה חדשה עם אותו ערך.</p>
+<p>דוגמה: עבור first → 1 → 2 → 3 → null מתקבל 1,1,2,2,3,3,.</p>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. תלמיד כתב בסוף הלולאה p = p.GetNext();. מה יקרה בהרצה? הסבירו.</p>
+<p>ג. מהי סיבוכיות זמן הריצה של הפעולה? נמקו.</p>
+<h3 id="שאלה-6">שאלה 6</h3>
+<p>נתונה הפעולה InsertSorted מהשיעור:</p>
+<pre class="csharp"><code>public static Node&lt;int&gt; InsertSorted(Node&lt;int&gt; first, int x)
+{
+Node&lt;int&gt; nn = new Node&lt;int&gt;(x);
+if (first == null || x &lt;= first.GetValue())
+{
+nn.SetNext(first);
+return nn;
+}
+Node&lt;int&gt; p = first;
+while (p.HasNext() &amp;&amp; p.GetNext().GetValue() &lt; x)
+p = p.GetNext();
+nn.SetNext(p.GetNext());
+p.SetNext(nn);
+return first;
+}</code></pre>
+<p>א. מתחילים מ-chain = null, ומזמנים chain = InsertSorted(chain, x) עם
+הערכים 6, 2, 9, 6, 1 לפי הסדר. כתבו את השרשרת אחרי כל זימון. בכל זימון
+ציינו גם איזה מקרה התקיים: שרשרת ריקה, לפני הראש, באמצע או בסוף.</p>
+<p>ב. בונים שרשרת של n מספרים שונים ב-n זימונים של InsertSorted. באיזה
+סדר קלט הבנייה תיקח הכי הרבה זמן, ובאיזה הכי מעט? מהי הסיבוכיות בכל אחד
+מהמקרים? נמקו.</p>
+<h2 id="רמה-ג-בנוסח-בגרות">רמה ג' – בנוסח בגרות</h2>
+<h3 id="שאלה-7">שאלה 7</h3>
+<p>שרשרת מספרים שלמים תיקרא <strong>מסודרת</strong> אם הערכים בה ממוינים
+בסדר עולה ואין בה ערך שמופיע יותר מפעם אחת. למשל, first → 2 → 5 → 9 →
+null מסודרת, ו-first → 2 → 5 → 5 → 9 → null לא מסודרת. שרשרת ריקה נחשבת
+מסודרת.</p>
+<p>א. כתבו פעולה חיצונית:</p>
+<pre class="csharp"><code>public static Node&lt;int&gt; InsertSortedUnique(Node&lt;int&gt; first, int x)</code></pre>
+<p>הפעולה מקבלת שרשרת מסודרת first ומספר שלם x. אם x לא מופיע בשרשרת,
+הפעולה מכניסה אותו כך שהשרשרת תישאר מסודרת. אם x מופיע, השרשרת לא משתנה.
+הפעולה מחזירה את ראש השרשרת.</p>
+<p>דוגמאות עבור השרשרת first → 2 → 5 → 9 → null:</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 84%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>x</th>
+<th>השרשרת אחרי הזימון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7</td>
+<td>2,5,7,9,</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>2,5,9, (לא השתנתה)</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>1,2,5,9,</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>2,5,9,12,</td>
+</tr>
+</tbody>
+</table>
+<p>ב. כתבו פעולה חיצונית:</p>
+<pre class="csharp"><code>public static Node&lt;int&gt; BuildSorted(Node&lt;int&gt; source)</code></pre>
+<p>הפעולה מקבלת שרשרת מספרים source, ומחזירה שרשרת <strong>חדשה</strong>
+מסודרת, שמכילה פעם אחת את כל ערך שמופיע ב-source. למשל, עבור source → 7
+→ 3 → 7 → 1 → 3 → null הפעולה תחזיר את השרשרת 1 → 3 → 7 → null.</p>
+<ul>
+<li><p>יש לשמור על השרשרת source: בסוף הפעולה היא צריכה להיות זהה למצבה
+המקורי.</p></li>
+<li><p>יש להשתמש בפעולה מסעיף א'.</p></li>
+<li><p>פתרון שמשתמש במערך לא יזוכה בנקודות.</p></li>
+</ul>
+<p>ג. מהי סיבוכיות זמן הריצה של הפעולה שכתבתם בסעיף ב', כתלות במספר
+החוליות n ב-source? נמקו.</p>
+<p>ד. הציגו שרשרת source עם 5 חוליות שעבורה:</p>
+<ol type="1">
+<li><p>השרשרת שתוחזר תכיל חוליה אחת בלבד.</p></li>
+<li><p>הפעולה תרוץ במספר הצעדים הקטן ביותר, והשרשרת שתוחזר תכיל 5
+חוליות.</p></li>
+</ol>
+
+</main></body></html>

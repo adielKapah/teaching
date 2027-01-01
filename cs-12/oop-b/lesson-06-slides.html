@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP ב&#x27; – שיעור 6: העמסה מול דריסה</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>
+:root{--dark:#14213D;--light:#F7F5EF;--ink:#1C2430;--soft:#4A5568;--acc:#B4521A;--acc2:#1F6F7F;--ans:#E9F2F1;--code:#1E2433;--codeink:#E8EDF5;--exit:#F2C14E;}
+body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;background:var(--light);direction:rtl;text-align:right;display:flex;flex-direction:column;gap:28px;font-family:'Rubik',Arial,sans-serif;}
+section.dark{background:var(--dark);color:#F2F4F8;}
+section.ans{background:var(--ans);}
+section.exit{background:var(--exit);}
+section.cover{background:var(--dark);color:#F2F4F8;justify-content:center;}
+h1{font-size:96px;font-weight:700;line-height:1.1;}
+h2{font-size:56px;font-weight:700;line-height:1.15;color:var(--dark);}
+section.dark h2,section.cover h2{color:#F2F4F8;}
+h3{font-size:36px;font-weight:600;line-height:1.2;color:var(--dark);}
+p{font-size:36px;line-height:1.45;}
+.eyebrow{font-size:26px;font-weight:600;color:var(--acc);letter-spacing:1px;}
+section.ans .eyebrow{color:var(--acc2);}
+section.dark .eyebrow,section.cover .eyebrow{color:#F2C14E;}
+section.exit .eyebrow{color:#5A3A00;}
+.sub{font-size:36px;color:#BFD8D5;}
+.big{font-size:46px;font-weight:600;line-height:1.3;}
+.muted{color:var(--soft);font-size:30px;}
+.ic{color:#1F5F99;}
+section.dark .ic,section.cover .ic{color:#9CC9FF;}
+ul.bl{font-size:36px;line-height:1.5;padding-right:44px;}
+ul.bl li{margin-bottom:12px;}
+.code{direction:ltr;text-align:left;background:var(--code);border-radius:14px;padding:24px 32px;align-self:flex-start;}
+.code p{white-space:nowrap;font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.5;color:var(--codeink);direction:ltr;text-align:left;}
+.code.sm p{font-size:24px;line-height:1.4;}
+.code.xs p{line-height:1.3;}
+.code .cm{color:#8FA3BF;}
+.codelbl{font-size:26px;font-weight:600;color:var(--soft);}
+.out{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:6px 18px;color:var(--ink);}
+.rowline{display:flex;flex-direction:row;align-items:center;gap:20px;}
+.cols{display:flex;flex-direction:row;gap:56px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.colnar{display:flex;flex-direction:column;gap:20px;}
+.card{background:#FFFFFF;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc2);}
+section.ans .card{background:#FBFDFD;}
+.chain{direction:ltr;display:flex;flex-direction:row;align-items:flex-start;gap:14px;align-self:flex-start;}
+.ncol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.hv{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;font-weight:700;color:var(--acc2);padding:14px 4px;}
+.node{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;font-weight:700;background:#FFFFFF;border:3px solid var(--dark);border-radius:12px;padding:10px 26px;color:var(--ink);text-align:center;}
+.node.lost{border:3px dashed #A0AEC0;color:#8A94A6;background:#EEF0F3;}
+.node.hl{background:#FDE7C8;}
+.arr{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;color:var(--dark);padding:12px 0;}
+.nul{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;color:var(--soft);padding:14px 0;}
+.plab{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;font-weight:700;color:var(--acc);text-align:center;}
+.trow{display:flex;flex-direction:row;gap:0;border-bottom:2px solid #D5DCE3;align-items:stretch;}
+.trow.th{border-bottom:3px solid var(--dark);}
+.tc{padding:10px 16px;font-size:30px;line-height:1.35;}
+.trow.th .tc{font-weight:700;color:var(--dark);}
+.tc.l{direction:ltr;text-align:left;font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tbl{display:flex;flex-direction:column;align-self:stretch;}
+.pill{font-size:28px;font-weight:600;background:var(--dark);color:#F2F4F8;border-radius:40px;padding:6px 22px;align-self:flex-start;}
+.rule{font-size:44px;font-weight:700;color:var(--dark);background:#FFFFFF;border-right:12px solid var(--acc);padding:24px 32px;border-radius:8px;}
+.code.tiny p{font-size:20px;line-height:1.28;}
+.tc.c{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tree{direction:ltr;align-self:flex-start;}
+.trees{display:flex;flex-direction:row;gap:56px;align-items:flex-end;direction:rtl;align-self:flex-start;}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.tlab{font-family:'Rubik',Arial,sans-serif;font-size:28px;font-weight:600;color:var(--acc2);text-align:center;direction:rtl;}
+
+.small{font-size:30px;line-height:1.4;}
+.tc p{font-size:inherit;line-height:inherit;}
+.steps{display:flex;flex-direction:row;gap:28px;align-self:stretch;}
+.step{flex:1;background:#FFFFFF;border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--acc);}
+.step .num{font-family:'JetBrains Mono','Courier New',monospace;font-size:56px;font-weight:700;color:var(--acc);}
+.step p{font-size:32px;line-height:1.4;}
+.verdict{font-size:40px;font-weight:700;color:var(--acc2);}
+.code .ln{color:#6B7A90;}
+.objrow{display:flex;flex-direction:row;gap:28px;align-items:stretch;align-self:flex-start;}
+.obj{background:#FFFFFF;border:3px solid var(--dark);border-radius:14px;padding:18px 28px;display:flex;flex-direction:column;gap:6px;}
+.obj.cls{background:var(--dark);border-color:var(--dark);}
+.obj .on{font-size:28px;font-weight:600;color:var(--acc2);}
+.obj.cls .on{color:#F2C14E;}
+.obj .ov{font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;font-weight:700;color:var(--ink);direction:ltr;text-align:left;}
+.obj.cls .ov{color:#F2F4F8;}
+.ok{color:#1F6F4A;font-weight:700;}
+.bad{color:#A3361A;font-weight:700;}
+section.dark .card p{color:var(--ink);}
+section.dark .card .ic{color:#1F5F99;}
+.tc.n{text-align:center;direction:ltr;font-family:'JetBrains Mono','Courier New',monospace;}
+.tc.hc{text-align:center;}
+.fragment{opacity:0;}
+.fragment.visible{opacity:1;}
+.trow.hl{background:#FDE7C8;}
+.err{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:26px;color:#A3361A;background:#FBEDE8;border-radius:10px;padding:10px 18px;}
+.qs p{font-size:32px;line-height:1.4;}
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/oop-b/index.html">OOP ב&#x27;</a></nav>
+<h1>OOP ב&#x27; – שיעור 6: העמסה מול דריסה</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s001" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">OOP ב' · י"ב</p>
+<h1>שיעור 6 – העמסה מול דריסה</h1>
+<p class="sub">האלגוריתם בשלושה שלבים</p></section>
+<section id="s002" class="" dir="rtl" lang="he">
+<p class="eyebrow">חזרה מרווחת · 10 דקות</p>
+<h2>משיעור 5: הסתרה</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p><span class="ln">1</span>&nbsp;&nbsp;class&nbsp;M&nbsp;{&nbsp;public&nbsp;string&nbsp;A()&nbsp;{&nbsp;return&nbsp;"m";&nbsp;}&nbsp;}</p><p><span class="ln">2</span>&nbsp;&nbsp;class&nbsp;N&nbsp;:&nbsp;M&nbsp;{&nbsp;public&nbsp;new&nbsp;string&nbsp;A()&nbsp;{&nbsp;return&nbsp;"n";&nbsp;}&nbsp;}</p></div><div class="code sm"><p>M&nbsp;x&nbsp;=&nbsp;new&nbsp;N();</p><p>Console.WriteLine(x.A()&nbsp;+&nbsp;((N)x).A());</p></div></div>
+<div class="col qs"><p>1. מה יודפס?</p><p>2. מה צריך לשנות ב-M וב-N כדי שיודפס nn?</p></div></div><aside>1) mn: בלי virtual, הגרסה נבחרת לפי ההפניה. 2) virtual ב-M ו-override ב-N. הרצנו.</aside></section>
+<section id="s003" class="" dir="rtl" lang="he">
+<p class="eyebrow">שתי מילים דומות</p>
+<h2>העמסה ודריסה</h2>
+<div class="tbl "><div class="trow th"><div class="tc hc" style="flex:0 0 220px"><p></p></div><div class="tc " style="flex:1"><p>העמסה (overload)</p></div><div class="tc " style="flex:1"><p>דריסה (override)</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 220px"><p>השם</p></div><div class="tc " style="flex:1"><p>אותו שם</p></div><div class="tc " style="flex:1"><p>אותו שם</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 220px"><p>הפרמטרים</p></div><div class="tc " style="flex:1"><p>שונים</p></div><div class="tc " style="flex:1"><p>זהים בדיוק</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 220px"><p>איפה</p></div><div class="tc " style="flex:1"><p>באותה מחלקה, או בבן</p></div><div class="tc " style="flex:1"><p>רק בבן</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 220px"><p>מתי נבחרת</p></div><div class="tc " style="flex:1"><p>בזמן הידור, לפי טיפוסי ההפניה של הארגומנטים</p></div><div class="tc " style="flex:1"><p>בזמן ריצה, לפי העצם</p></div></div></div><aside>השורה האחרונה היא כל הסיפור: העמסה מוכרעת על ידי הקומפיילר, דריסה על ידי העצם. הארגומנט נבחן לפי טיפוס ההפניה שלו, לא לפי העצם שבתוכו.</aside></section>
+<section id="s004" class="" dir="rtl" lang="he">
+<p class="eyebrow">העמסה פשוטה</p>
+<h2>הקומפיילר בוחר לפי הארגומנט</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">1</span>&nbsp;&nbsp;static&nbsp;string&nbsp;F(int&nbsp;x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;return&nbsp;"F(int)";&nbsp;}</p><p><span class="ln">2</span>&nbsp;&nbsp;static&nbsp;string&nbsp;F(double&nbsp;x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;return&nbsp;"F(double)";&nbsp;}</p><p><span class="ln">3</span>&nbsp;&nbsp;static&nbsp;string&nbsp;F(object&nbsp;x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;return&nbsp;"F(object)";&nbsp;}</p><p><span class="ln">4</span>&nbsp;&nbsp;static&nbsp;string&nbsp;F(int&nbsp;x,&nbsp;int&nbsp;y)&nbsp;&nbsp;{&nbsp;return&nbsp;"F(int,int)";&nbsp;}</p></div></div>
+<div class="col"><div class="tbl "><div class="trow th"><div class="tc l" style="flex:0 0 440px"><p>הקריאה</p></div><div class="tc l" style="flex:1"><p>נבחרת</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 440px"><p>F(3)</p></div><div class="tc l" style="flex:1"><p>F(int)</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 440px"><p>F(3.5)</p></div><div class="tc l" style="flex:1"><p>F(double)</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 440px"><p>F("hi")</p></div><div class="tc l" style="flex:1"><p>F(object)</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 440px"><p>F('a')</p></div><div class="tc l" style="flex:1"><p>F(int)</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 440px"><p>object o = 3; F(o)</p></div><div class="tc l" style="flex:1"><p>F(object)</p></div></div></div><p class="small">בשורה האחרונה יש בפנים מספר, אבל ההפניה היא object.</p></div></div><aside>הרצנו. 'a' עובר ל-int, כי char הופך ל-int בלי הסבה. F(o) היא הדוגמה הכי חשובה כאן: ההעמסה לא מסתכלת לתוך העצם.</aside></section>
+<section id="s005" class="" dir="rtl" lang="he">
+<p class="eyebrow">הכלל</p>
+<h2>האלגוריתם בשלושה שלבים</h2>
+<div class="steps"><div class="step"><p class="num">א</p><p><b>הידור:</b> לפי טיפוס ההפניה של המקבל ושל כל ארגומנט, בוחרים את החתימה המתאימה ביותר.</p></div><div class="step"><p class="num">ב</p><p><b>ריצה:</b> אם החתימה שנבחרה virtual ונדרסה, רצה הדריסה הכי קרובה לעצם.</p></div><div class="step"><p class="num">ג</p><p><b>base:</b> קריאה עם base הולכת לגרסה של האב, בלי לחזור לעצם.</p></div></div><aside>שלב א הוא העמסה, שלב ב הוא דריסה. בשלב א החתימה כבר קבועה: בשלב ב לא מחליפים חתימה, רק מחפשים מי דרס אותה.</aside></section>
+<section id="s006" class="" dir="rtl" lang="he">
+<p class="eyebrow">הדוגמה של היום</p>
+<h2>A, B ו-C</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;class&nbsp;A</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;virtual&nbsp;string&nbsp;Func(A&nbsp;a)&nbsp;{&nbsp;return&nbsp;"A.Func(A)";&nbsp;}</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;class&nbsp;B&nbsp;:&nbsp;A</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;Func(A&nbsp;a)&nbsp;{&nbsp;return&nbsp;"B.Func(A)";&nbsp;}</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;virtual&nbsp;string&nbsp;Func(B&nbsp;b)&nbsp;{&nbsp;return&nbsp;"B.Func(B)";&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;class&nbsp;C&nbsp;:&nbsp;B</p><p><span class="ln">11</span>&nbsp;&nbsp;{</p><p><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;Func(B&nbsp;b)&nbsp;{&nbsp;return&nbsp;"C.Func(B)+"&nbsp;+&nbsp;base.Func(b);&nbsp;}</p><p><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;Func(C&nbsp;c)&nbsp;{&nbsp;return&nbsp;"C.Func(C)";&nbsp;}</p><p><span class="ln">14</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><div class="code sm"><p>A&nbsp;ab&nbsp;=&nbsp;new&nbsp;B();</p><p>B&nbsp;b&nbsp;&nbsp;=&nbsp;new&nbsp;B();</p><p>B&nbsp;bc&nbsp;=&nbsp;new&nbsp;C();</p><p>C&nbsp;c&nbsp;&nbsp;=&nbsp;new&nbsp;C();</p><p>A&nbsp;a&nbsp;&nbsp;=&nbsp;new&nbsp;A();</p></div><p>לכל מחלקה, מה היא מכירה:</p><div class="tbl "><div class="trow th"><div class="tc hc" style="flex:0 0 120px"><p></p></div><div class="tc l" style="flex:1"><p>החתימות</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 120px"><p>A</p></div><div class="tc l" style="flex:1"><p>Func(A)</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 120px"><p>B</p></div><div class="tc l" style="flex:1"><p>Func(A), Func(B)</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 120px"><p>C</p></div><div class="tc l" style="flex:1"><p>Func(A), Func(B), Func(C)</p></div></div></div></div></div><aside>לפני כל מעקב כדאי לכתוב טבלה כזו. בשלב א מסתכלים רק על השורה של טיפוס ההפניה.</aside></section>
+<section id="s007" class="" dir="rtl" lang="he">
+<p class="eyebrow">שלב אחר שלב</p>
+<h2>ab.Func(b) מול b.Func(b)</h2>
+<div class="tbl "><div class="trow th"><div class="tc hc" style="flex:0 0 420px"><p></p></div><div class="tc l" style="flex:1"><p>ab.Func(b)</p></div><div class="tc l" style="flex:1"><p>b.Func(b)</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 420px"><p>הפניה</p></div><div class="tc l" style="flex:1"><p>A</p></div><div class="tc l" style="flex:1"><p>B</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 420px"><p>שלב א: חתימות מוכרות</p></div><div class="tc l" style="flex:1"><p>Func(A) בלבד</p></div><div class="tc l" style="flex:1"><p>Func(A), Func(B)</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 420px"><p>שלב א: נבחרת</p></div><div class="tc l" style="flex:1"><p>Func(A)</p></div><div class="tc l" style="flex:1"><p>Func(B), מדויקת יותר</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 420px"><p>שלב ב: העצם B דורס?</p></div><div class="tc l" style="flex:1"><p>כן</p></div><div class="tc l" style="flex:1"><p>זו כבר של B</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 420px"><p>פלט</p></div><div class="tc l" style="flex:1"><p>B.Func(A)</p></div><div class="tc l" style="flex:1"><p>B.Func(B)</p></div></div></div><aside>אותו עצם ואותו ארגומנט, פלט שונה. ב-ab ההפניה A לא מכירה את Func(B), אז נבחרת Func(A) ואז הדריסה שלה ב-B. הרצנו.</aside></section>
+<section id="s008" class="" dir="rtl" lang="he">
+<p class="eyebrow">שלב ג</p>
+<h2>bc.Func(b) עם base</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;class&nbsp;A</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;virtual&nbsp;string&nbsp;Func(A&nbsp;a)&nbsp;{&nbsp;return&nbsp;"A.Func(A)";&nbsp;}</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;class&nbsp;B&nbsp;:&nbsp;A</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;Func(A&nbsp;a)&nbsp;{&nbsp;return&nbsp;"B.Func(A)";&nbsp;}</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;virtual&nbsp;string&nbsp;Func(B&nbsp;b)&nbsp;{&nbsp;return&nbsp;"B.Func(B)";&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;class&nbsp;C&nbsp;:&nbsp;B</p><p><span class="ln">11</span>&nbsp;&nbsp;{</p><p><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;Func(B&nbsp;b)&nbsp;{&nbsp;return&nbsp;"C.Func(B)+"&nbsp;+&nbsp;base.Func(b);&nbsp;}</p><p><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;Func(C&nbsp;c)&nbsp;{&nbsp;return&nbsp;"C.Func(C)";&nbsp;}</p><p><span class="ln">14</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><div class="steps"><div class="step"><p class="num">א</p><p>הפניה B, ארגומנט B: נבחרת Func(B).</p></div><div class="step"><p class="num">ב</p><p>העצם C דורס את Func(B): רצה של C.</p></div><div class="step"><p class="num">ג</p><p>בתוכה base.Func(b) הולכת ל-B.</p></div></div><div class="out">C.Func(B)+B.Func(B)</div></div></div><aside>הרצנו. base.Func(b) בוחרת שוב חתימה לפי הטיפוס של b (B), ומריצה את הגרסה של B בלי לרדת לעצם.</aside></section>
+<section id="s009" class="" dir="rtl" lang="he">
+<p class="eyebrow">כלל מיוחד ב-C#</p>
+<h2>קודם הפעולות שהוגדרו במחלקה עצמה</h2>
+<p>בשלב א, C# מחפשת קודם בפעולות שהוגדרו לראשונה בטיפוס ההפניה. override לא נחשבת הגדרה חדשה. רק אם אין שם אף אחת מתאימה, עולים לאב.</p><div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">1</span>&nbsp;&nbsp;class&nbsp;P1</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;virtual&nbsp;string&nbsp;Get(int&nbsp;x)&nbsp;{&nbsp;return&nbsp;"P1.Get(int)";&nbsp;}</p><p><span class="ln">4</span>&nbsp;&nbsp;}</p><p><span class="ln">5</span>&nbsp;&nbsp;class&nbsp;P2&nbsp;:&nbsp;P1</p><p><span class="ln">6</span>&nbsp;&nbsp;{</p><p><span class="ln">7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;Get(int&nbsp;x)&nbsp;{&nbsp;return&nbsp;"P2.Get(int)";&nbsp;}</p><p><span class="ln">8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;Get(double&nbsp;x)&nbsp;{&nbsp;return&nbsp;"P2.Get(double)";&nbsp;}</p><p><span class="ln">9</span>&nbsp;&nbsp;}</p></div><div class="code sm"><p>P2&nbsp;p&nbsp;=&nbsp;new&nbsp;P2();</p><p>P1&nbsp;q&nbsp;=&nbsp;p;</p><p>Console.WriteLine(p.Get(5));</p><p>Console.WriteLine(q.Get(5));</p></div></div>
+<div class="col"><div class="fragment"><div class="out">P2.Get(double)</div><div class="out">P2.Get(int)</div><p class="small">ב-P2 הוגדרה רק Get(double), ו-5 מתאים ל-double. לכן לא מגיעים ל-Get(int).</p></div></div></div><aside>הרצנו, וזה מפתיע גם מורים. Java הייתה בוחרת Get(int). זה מופיע בשאלות הקשות של המסלול: c.Func(a) עם a מטיפוס A נבחרת ב-B, כי Func(C) של C לא מתאימה.</aside></section>
+<section id="s010" class="" dir="rtl" lang="he">
+<p class="eyebrow">מה יודפס?</p>
+<h2>ארבע קריאות על C</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;class&nbsp;A</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;virtual&nbsp;string&nbsp;Func(A&nbsp;a)&nbsp;{&nbsp;return&nbsp;"A.Func(A)";&nbsp;}</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;class&nbsp;B&nbsp;:&nbsp;A</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;Func(A&nbsp;a)&nbsp;{&nbsp;return&nbsp;"B.Func(A)";&nbsp;}</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;virtual&nbsp;string&nbsp;Func(B&nbsp;b)&nbsp;{&nbsp;return&nbsp;"B.Func(B)";&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;class&nbsp;C&nbsp;:&nbsp;B</p><p><span class="ln">11</span>&nbsp;&nbsp;{</p><p><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;Func(B&nbsp;b)&nbsp;{&nbsp;return&nbsp;"C.Func(B)+"&nbsp;+&nbsp;base.Func(b);&nbsp;}</p><p><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;Func(C&nbsp;c)&nbsp;{&nbsp;return&nbsp;"C.Func(C)";&nbsp;}</p><p><span class="ln">14</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><div class="code sm"><p>Console.WriteLine(c.Func(c));</p><p>Console.WriteLine(c.Func(b));</p><p>Console.WriteLine(c.Func(a));</p><p>Console.WriteLine(bc.Func(c));</p></div><div class="fragment"><div class="out">C.Func(C)</div><div class="out">C.Func(B)+B.Func(B)</div><div class="out">B.Func(A)</div><div class="out">C.Func(B)+B.Func(B)</div><p class="small">בשורה האחרונה ההפניה B לא מכירה את Func(C).</p></div></div></div><aside>הרצנו. שורה 2: ב-C רק Func(C) הוגדרה לראשונה, והיא לא מתאימה ל-B. עולים ל-B ומוצאים Func(B), שהעצם C דורס. שורה 3: עולים עד Func(A), שנדרסה ב-B.</aside></section>
+<section id="s011" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">מעקב</p>
+<h2>טבלה לכל קריאה</h2>
+<div class="tbl "><div class="trow th"><div class="tc l" style="flex:0 0 330px"><p>הקריאה</p></div><div class="tc n" style="flex:0 0 160px"><p>הפניה</p></div><div class="tc n" style="flex:0 0 190px"><p>ארגומנט</p></div><div class="tc l" style="flex:0 0 230px"><p>חתימה</p></div><div class="tc l" style="flex:1"><p>פלט</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 330px"><p>ab.Func(b)</p></div><div class="tc n" style="flex:0 0 160px"><p>A</p></div><div class="tc n" style="flex:0 0 190px"><p>B</p></div><div class="tc l" style="flex:0 0 230px"><p>Func(A)</p></div><div class="tc l" style="flex:1"><p>B.Func(A)</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 330px"><p>b.Func(ab)</p></div><div class="tc n" style="flex:0 0 160px"><p>B</p></div><div class="tc n" style="flex:0 0 190px"><p>A</p></div><div class="tc l" style="flex:0 0 230px"><p>Func(A)</p></div><div class="tc l" style="flex:1"><p>B.Func(A)</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 330px"><p>bc.Func(c)</p></div><div class="tc n" style="flex:0 0 160px"><p>B</p></div><div class="tc n" style="flex:0 0 190px"><p>C</p></div><div class="tc l" style="flex:0 0 230px"><p>Func(B)</p></div><div class="tc l" style="flex:1"><p>C.Func(B)+B.Func(B)</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 330px"><p>c.Func((C)bc)</p></div><div class="tc n" style="flex:0 0 160px"><p>C</p></div><div class="tc n" style="flex:0 0 190px"><p>C</p></div><div class="tc l" style="flex:0 0 230px"><p>Func(C)</p></div><div class="tc l" style="flex:1"><p>C.Func(C)</p></div></div><div class="trow"><div class="tc l" style="flex:0 0 330px"><p>a.Func(c)</p></div><div class="tc n" style="flex:0 0 160px"><p>A</p></div><div class="tc n" style="flex:0 0 190px"><p>C</p></div><div class="tc l" style="flex:0 0 230px"><p>Func(A)</p></div><div class="tc l" style="flex:1"><p>A.Func(A)</p></div></div></div><aside>עמודת החתימה נכתבת לפני שחושבים על העצם. ככה לא מתבלבלים בין שלב א לשלב ב. הרצנו את כל השורות.</aside></section>
+<section id="s012" class="" dir="rtl" lang="he">
+<p class="eyebrow">איפה טועים</p>
+<h2>הטעויות הנפוצות</h2>
+<div class="tbl "><div class="trow th"><div class="tc " style="flex:0 0 960px"><p>הטעות</p></div><div class="tc " style="flex:1"><p>הנכון</p></div></div><div class="trow"><div class="tc " style="flex:0 0 960px"><p>בוחרים חתימה לפי העצם של הארגומנט</p></div><div class="tc " style="flex:1"><p>לפי טיפוס ההפניה שלו</p></div></div><div class="trow"><div class="tc " style="flex:0 0 960px"><p>"העצם C, אז נבחרת Func(C)"</p></div><div class="tc " style="flex:1"><p>ההפניה מחליטה מה מוכר בשלב א</p></div></div><div class="trow"><div class="tc " style="flex:0 0 960px"><p>מחליפים חתימה בשלב ב</p></div><div class="tc " style="flex:1"><p>בשלב ב רק מחפשים מי דרס</p></div></div><div class="trow"><div class="tc " style="flex:0 0 960px"><p>"5 הוא int, אז Get(int)"</p></div><div class="tc " style="flex:1"><p>ב-C# קודם הפעולות שהוגדרו בטיפוס ההפניה</p></div></div><div class="trow"><div class="tc " style="flex:0 0 960px"><p>"base חוזרת לעצם"</p></div><div class="tc " style="flex:1"><p>base מריצה את הגרסה של האב</p></div></div></div></section>
+<section id="s013" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">סיכום</p>
+<h2>העמסה מול דריסה</h2>
+<p class="big">העמסה נבחרת בהידור לפי ההפניות. דריסה נבחרת בריצה לפי העצם.</p><ul class="bl"><li>א: חתימה לפי טיפוסי ההפניה, קודם במחלקה עצמה.</li><li>ב: אם virtual ונדרסה, הדריסה הקרובה לעצם.</li><li>ג: base הולכת לאב.</li></ul></section>
+<section id="s014" class="exit" dir="rtl" lang="he">
+<p class="eyebrow">כרטיס יציאה</p>
+<h2>int או long?</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">1</span>&nbsp;&nbsp;class&nbsp;T1</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;virtual&nbsp;string&nbsp;Get(int&nbsp;x)&nbsp;{&nbsp;return&nbsp;"T1int";&nbsp;}</p><p><span class="ln">4</span>&nbsp;&nbsp;}</p><p><span class="ln">5</span>&nbsp;&nbsp;class&nbsp;T2&nbsp;:&nbsp;T1</p><p><span class="ln">6</span>&nbsp;&nbsp;{</p><p><span class="ln">7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;Get(int&nbsp;x)&nbsp;{&nbsp;return&nbsp;"T2int";&nbsp;}</p><p><span class="ln">8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;Get(long&nbsp;x)&nbsp;{&nbsp;return&nbsp;"T2long";&nbsp;}</p><p><span class="ln">9</span>&nbsp;&nbsp;}</p></div><div class="code sm"><p>T2&nbsp;t&nbsp;=&nbsp;new&nbsp;T2();</p><p>T1&nbsp;u&nbsp;=&nbsp;t;</p><p>Console.WriteLine(t.Get(5)&nbsp;+&nbsp;"&nbsp;"&nbsp;+&nbsp;u.Get(5));</p></div></div>
+<div class="col qs"><p>מה יודפס? נמקו לפי שלבי האלגוריתם.</p></div></div><aside>T2long T2int. דרך T2: הוגדרה בה לראשונה רק Get(long), ו-int עובר ל-long. דרך T1: Get(int), שהעצם T2 דורס. הרצנו.</aside></section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

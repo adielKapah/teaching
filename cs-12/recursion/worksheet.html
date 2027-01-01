@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>רקורסיה: תרגול בסיסי</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/recursion/index.html">רקורסיה</a></nav>
+<p class="dl">⬇ <a href="worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="רקורסיה-תרגול-בסיסי">רקורסיה: תרגול בסיסי</h1>
+<p>בכל פעולה רקורסיבית מחפשים קודם שני דברים: <strong>תנאי
+עצירה</strong>, ו<strong>קריאה עם ערך שמתקרב אליו</strong>.</p>
+<h2 id="חלק-א-מעקב-אחרי-פעולה-שמחזירה-ערך">חלק א: מעקב אחרי פעולה
+שמחזירה ערך</h2>
+<p>בכל תרגיל רשמו את כל הקריאות בזו אחר זו, ואז חזרו מהאחרונה
+לראשונה.</p>
+<h3 id="תרגיל-1">תרגיל 1</h3>
+<pre class="csharp"><code>public static int Mystery(int n)
+{
+if (n == 0)
+return 1;
+return 3 * Mystery(n - 1);
+}</code></pre>
+<ol type="1">
+<li><p>מה תחזיר הקריאה Mystery(3)?</p></li>
+<li><p>מה מחזירה הפעולה עבור מספר שלם n שאינו שלילי?</p></li>
+</ol>
+<h3 id="תרגיל-2">תרגיל 2</h3>
+<pre class="csharp"><code>public static int Secret(int a, int b)
+{
+if (b == 0)
+return a;
+return 1 + Secret(a, b - 1);
+}</code></pre>
+<ol type="1">
+<li><p>מה תחזיר הקריאה Secret(5, 3)?</p></li>
+<li><p>כמה פעמים בסך הכול נקראת Secret, כולל הקריאה הראשונה?</p></li>
+<li><p>מה מחזירה הפעולה עבור a ו־b שאינם שליליים?</p></li>
+</ol>
+<h3 id="תרגיל-3">תרגיל 3</h3>
+<pre class="csharp"><code>public static int Digits(int n)
+{
+if (n &lt; 10)
+return n;
+return n % 10 + Digits(n / 10);
+}</code></pre>
+<ol type="1">
+<li><p>מה תחזיר הקריאה Digits(352)?</p></li>
+<li><p>תנו מספר תלת־ספרתי שעבורו הפעולה תחזיר 2.</p></li>
+<li><p>מה מחזירה הפעולה עבור מספר שלם n שאינו שלילי?</p></li>
+</ol>
+<h3 id="תרגיל-4">תרגיל 4</h3>
+<pre class="csharp"><code>public static int Jump(int n)
+{
+if (n == 0)
+return 0;
+return 2 + Jump(n - 2);
+}</code></pre>
+<ol type="1">
+<li><p>מה תחזיר הקריאה Jump(6)?</p></li>
+<li><p>מה יקרה בקריאה Jump(5)? הסבירו.</p></li>
+<li><p>שנו רק את תנאי העצירה, כך שהפעולה תסתיים לכל n שאינו
+שלילי.</p></li>
+</ol>
+<h2 id="חלק-ב-מעקב-אחרי-הדפסות">חלק ב: מעקב אחרי הדפסות</h2>
+<p>שימו לב אם ההדפסה מופיעה לפני הקריאה הרקורסיבית או אחריה.</p>
+<h3 id="תרגיל-5">תרגיל 5</h3>
+<pre class="csharp"><code>public static void Before(int n)
+{
+if (n &gt; 0)
+{
+Console.Write(n + &quot; &quot;);
+Before(n - 1);
+}
+}
+
+public static void After(int n)
+{
+if (n &gt; 0)
+{
+After(n - 1);
+Console.Write(n + &quot; &quot;);
+}
+}</code></pre>
+<ol type="1">
+<li><p>מה תדפיס הקריאה Before(4)?</p></li>
+<li><p>מה תדפיס הקריאה After(4)?</p></li>
+<li><p>הסבירו במשפט אחד מה גורם להבדל.</p></li>
+</ol>
+<h3 id="תרגיל-6">תרגיל 6</h3>
+<pre class="csharp"><code>public static void Wrap(int n)
+{
+if (n == 0)
+Console.Write(&quot;*&quot;);
+else
+{
+Console.Write(&quot;&lt;&quot;);
+Wrap(n - 1);
+Console.Write(&quot;&gt;&quot;);
+}
+}</code></pre>
+<ol type="1">
+<li><p>מה תדפיס הקריאה Wrap(3)?</p></li>
+<li><p>כמה תווים בסך הכול תדפיס הקריאה Wrap(10)?</p></li>
+</ol>
+<h3 id="תרגיל-7-מצאו-את-השגיאה">תרגיל 7: מצאו את השגיאה</h3>
+<p>הפעולה אמורה להדפיס 3 2 1 End בקריאה Count(3).</p>
+<pre class="csharp"><code>public static void Count(int n)
+{
+if (n == 0)
+Console.Write(&quot;End&quot;);
+Console.Write(n + &quot; &quot;);
+Count(n - 1);
+}</code></pre>
+<ol type="1">
+<li><p>מה יקרה בפועל בקריאה Count(3)?</p></li>
+<li><p>תקנו את הפעולה.</p></li>
+</ol>
+<h2 id="חלק-ג-השלמת-קוד">חלק ג: השלמת קוד</h2>
+<p>השלימו את המקומות הריקים.</p>
+<h3 id="תרגיל-8">תרגיל 8</h3>
+<p>הפעולה מקבלת מספר שלם a ומספר שלם n שאינו שלילי, ומחזירה את a בחזקת
+n.</p>
+<pre class="csharp"><code>public static int Power(int a, int n)
+{
+if (n == ______)
+return ______;
+return ______ * Power(a, ______);
+}</code></pre>
+<h3 id="תרגיל-9">תרגיל 9</h3>
+<p>הפעולה מדפיסה את המספרים מ־high עד low בסדר יורד. הניחו ש־high גדול
+מ־low או שווה לו.</p>
+<p>לדוגמה, PrintDown(4, 8) תדפיס 8 7 6 5 4.</p>
+<pre class="csharp"><code>public static void PrintDown(int low, int high)
+{
+if (low == ______)
+Console.Write(low);
+else
+{
+Console.Write(______ + &quot; &quot;);
+PrintDown(______, ______);
+}
+}</code></pre>
+<h3 id="תרגיל-10">תרגיל 10</h3>
+<p>הפעולה מקבלת מספר שלם חיובי ומחזירה כמה ספרות יש בו. לדוגמה, עבור
+4071 יוחזר 4.</p>
+<pre class="csharp"><code>public static int Length(int n)
+{
+if (n &lt; ______)
+return ______;
+return ______ + Length(______);
+}</code></pre>
+<h2 id="חלק-ד-כתיבה">חלק ד: כתיבה</h2>
+<p>כתבו כל פעולה ברקורסיה, ללא לולאות. התחילו מתנאי העצירה.</p>
+<h3 id="תרגיל-11">תרגיל 11</h3>
+<p>public static int SumEven(int n)</p>
+<p>הפעולה מקבלת מספר שלם שאינו שלילי, ומחזירה את סכום המספרים הזוגיים
+מ־0 עד n, כולל. לדוגמה, עבור 7 יוחזר 12.</p>
+<h3 id="תרגיל-12">תרגיל 12</h3>
+<p>public static int Remainder(int a, int b)</p>
+<p>הפעולה מקבלת שני מספרים שלמים חיוביים, ומחזירה את שארית החלוקה של a
+ב־b. אין להשתמש בפעולות *, / ו־%. לדוגמה, עבור 17 ו־5 יוחזר 2.</p>
+<h3 id="תרגיל-13">תרגיל 13</h3>
+<p>public static int CountDigit(int n, int d)</p>
+<p>הפעולה מקבלת מספר שלם חיובי n וספרה d, ומחזירה כמה פעמים d מופיעה
+ב־n. לדוגמה, עבור 7473 והספרה 7 יוחזר 2.</p>
+<h3 id="תרגיל-14">תרגיל 14</h3>
+<p>public static bool AllEven(int n)</p>
+<p>הפעולה מקבלת מספר שלם חיובי, ומחזירה true אם כל ספרותיו זוגיות,
+ו־false אחרת. לדוגמה, עבור 2864 יוחזר true, ועבור 2834 יוחזר false.</p>
+<h3 id="תרגיל-15-רקורסיה-על-שרשרת-חוליות">תרגיל 15: רקורסיה על שרשרת
+חוליות</h3>
+<p>public static int CountBigger(Node&lt;int&gt; chain, int x)</p>
+<p>הפעולה מקבלת הפניה לשרשרת חוליות ומספר x, ומחזירה כמה חוליות מכילות
+ערך גדול מ־x. אם השרשרת ריקה, יוחזר 0.</p>
+<p>לדוגמה, עבור השרשרת 4 → 9 → 2 → 7 והמספר 3 יוחזר 3.</p>
+
+</main></body></html>

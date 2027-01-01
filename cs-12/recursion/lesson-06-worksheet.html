@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>רקורסיה, שיעור 6 – דף עבודה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/recursion/index.html">רקורסיה</a></nav>
+<p class="dl">⬇ <a href="lesson-06-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="רקורסיה-שיעור-6-דף-עבודה">רקורסיה, שיעור 6 – דף עבודה</h1>
+<p>שם: ______________ כיתה: ________</p>
+<p>אפשר להיעזר בדף ההסבר בכל התרגילים. המחלקה Queue והמחלקה Cube הן אלה
+שלמדנו.</p>
+<h2 id="תרגילים-בכיתה">תרגילים בכיתה</h2>
+<h3 id="תרגיל-1">תרגיל 1 ▂</h3>
+<p>התור q מכיל, מהראש לסוף, את 5, 2, 9, 7. מה מחזירה הקריאה CountOver(q,
+4)? מה נשאר בתור אחרי הקריאה?</p>
+<pre class="csharp"><code>1 static int CountOver(Queue&lt;int&gt; q, int k)
+2 {
+3 if (q.IsEmpty())
+4 return 0;
+5 int x = q.Remove();
+6 if (x &gt; k)
+7 return 1 + CountOver(q, k);
+8 return CountOver(q, k);
+9 }</code></pre>
+<h3 id="תרגיל-2">תרגיל 2 ▂▄</h3>
+<p>התור q מכיל, מהראש לסוף, את 1, 2, 3. מה יכיל התור אחרי הקריאה
+F(q)?</p>
+<pre class="csharp"><code>1 static void F(Queue&lt;int&gt; q)
+2 {
+3 if (!q.IsEmpty())
+4 {
+5 int x = q.Remove();
+6 F(q);
+7 q.Insert(x);
+8 q.Insert(x);
+9 }
+10 }</code></pre>
+<h3 id="תרגיל-3">תרגיל 3 ▂▄</h3>
+<p>כתבו פעולה רקורסיבית SumColor(arr, i, c) שמקבלת מערך של קוביות,
+אינדקס וצבע, ומחזירה את סכום הגדלים של הקוביות בצבע c, מהתא i ועד
+הסוף.</p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מערך</th>
+<th>צבע</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>red3, blue7, red6, green8</td>
+<td>red</td>
+<td>9</td>
+<td>שלוש ועוד שש</td>
+</tr>
+<tr class="even">
+<td>red3, blue7, red6, green8</td>
+<td>pink</td>
+<td>0</td>
+<td>אין קוביות בצבע הזה</td>
+</tr>
+</tbody>
+</table>
+<h3 id="אתגר">אתגר ▂▄▆</h3>
+<p>הפעולה MaxHalf מדף ההסבר נקראת על המערך 3, 8, 1, 6, 5 עם lo שווה 0
+ו־hi שווה 4. ציירו את עץ הקריאות. מה הערך המוחזר, וכמה קריאות יש בסך
+הכל?</p>
+<h2 id="כרטיס-יציאה">כרטיס יציאה</h2>
+<p>התור q מכיל, מהראש לסוף, את 4, 7, 9.</p>
+<ol type="1">
+<li><p>מה יכיל התור אחרי הקריאה Rev(q)? ______________________</p></li>
+<li><p>מתחילים שוב מהתור 4, 7, 9. מה מחזירה SumQ(q), ומה נשאר בתור?
+______________________</p></li>
+</ol>
+<h2 id="תרגול-נוסף">תרגול נוסף</h2>
+<h3 id="תרגיל-4">תרגיל 4 ▂</h3>
+<p>כתבו פעולה רקורסיבית CountEvenQ(q) שמחזירה כמה מספרים זוגיים יש בתור.
+מותר שהתור יתרוקן.</p>
+<table>
+<colgroup>
+<col style="width: 69%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תור מהראש</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4, 7, 2, 9, 6</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>1, 3</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-5">תרגיל 5 ▂</h3>
+<p>מה מחזירה G(a, 0, 3) עבור המערך 3, 8, 1, 6? מה הפעולה מחשבת?</p>
+<pre class="csharp"><code>1 static int G(int[] a, int lo, int hi)
+2 {
+3 if (lo == hi)
+4 return a[lo];
+5 int mid = (lo + hi) / 2;
+6 return G(a, lo, mid) + G(a, mid + 1, hi);
+7 }</code></pre>
+<h3 id="תרגיל-6">תרגיל 6 ▂▄</h3>
+<p>סעיף א': כתבו פעולה רקורסיבית SumDigits(n) שמחזירה את סכום הספרות של
+n.</p>
+<p>סעיף ב': כתבו פעולה רקורסיבית AllDiv(a, i, k) שמחזירה true אם סכום
+הספרות של כל איבר במערך מתחלק ב־k. השתמשו בפעולה מסעיף א'.</p>
+<table>
+<colgroup>
+<col style="width: 43%" />
+<col style="width: 24%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מערך</th>
+<th>k</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>12, 33, 51</td>
+<td>3</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<td>12, 34</td>
+<td>3</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-7">תרגיל 7 ▂▄▆</h3>
+<p>כתבו פעולה רקורסיבית Last(q) שמחזירה את האיבר האחרון בתור. אפשר להניח
+שהתור לא ריק. מותר שהתור יתרוקן.</p>
+<table>
+<colgroup>
+<col style="width: 69%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תור מהראש</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4, 7, 9</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+
+</main></body></html>

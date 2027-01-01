@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>רקורסיה, שיעור 4 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/recursion/index.html">רקורסיה</a></nav>
+<p class="dl">⬇ <a href="lesson-04-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="רקורסיה-שיעור-4-הסבר">רקורסיה, שיעור 4 – הסבר</h1>
+<p>שם: ______________ כיתה: ________</p>
+<p>פעולה רקורסיבית שמחזירה bool עונה כמעט תמיד על אחת משתי שאלות:
+<strong>האם קיים</strong> איבר מתאים, או <strong>האם לכל</strong>
+האיברים מתקיים תנאי. לכל אחת יש תבנית קבועה.</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 37%" />
+<col style="width: 25%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>השאלה</th>
+<th>בתנאי העצירה</th>
+<th>כשמוצאים איבר</th>
+<th>אחרת</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>קיים</td>
+<td>false, כי לא נמצא</td>
+<td>מתאים: true</td>
+<td>ממשיכים לחפש</td>
+</tr>
+<tr class="even">
+<td>לכל</td>
+<td>true, כי לא נמצאה דוגמה נגדית</td>
+<td>לא מתאים: false</td>
+<td>ממשיכים לבדוק</td>
+</tr>
+</tbody>
+</table>
+<h2 id="קיים">קיים</h2>
+<pre class="csharp"><code>1 static bool Contains(int[] a, int x, int i)
+2 {
+3 if (i == a.Length)
+4 return false;
+5 if (a[i] == x)
+6 return true;
+7 return Contains(a, x, i + 1);
+8 }</code></pre>
+<h2 id="לכל">לכל</h2>
+<pre class="csharp"><code>1 static bool IsSorted(int[] a, int i)
+2 {
+3 if (i &gt;= a.Length - 1)
+4 return true;
+5 if (a[i] &gt; a[i + 1])
+6 return false;
+7 return IsSorted(a, i + 1);
+8 }</code></pre>
+<p>המערך ממוין אם כל זוג שכנים מסודר. זוג אחד שלא מסודר מספיק כדי לענות
+false.</p>
+<h2 id="שני-אינדקסים-פלינדרום">שני אינדקסים: פלינדרום</h2>
+<pre class="csharp"><code>1 static bool IsPal(string s, int lo, int hi)
+2 {
+3 if (lo &gt;= hi)
+4 return true;
+5 if (s[lo] != s[hi])
+6 return false;
+7 return IsPal(s, lo + 1, hi - 1);
+8 }</code></pre>
+<p>הקריאה הראשונה היא IsPal(s, 0, s.Length - 1). זו שאלת "לכל": כל זוג
+של תווים מקבילים שווה.</p>
+<h2 id="שימו-לב">שימו לב</h2>
+<ul>
+<li><p><strong>לא מחזירים false במקרה של "אחרת"</strong> בשאלת קיים. אם
+האיבר הנוכחי לא מתאים, ממשיכים לחפש בשאר.</p></li>
+<li><p><strong>אפשר לכתוב בשורה אחת:</strong> בשאלת קיים return a[i] ==
+x || Contains(a, x, i + 1), ובשאלת לכל עם &amp;&amp;.</p></li>
+<li><p><strong>התבנית הזו חוזרת בעצים:</strong> האם קיים ערך בעץ, האם כל
+הצמתים חיוביים.</p></li>
+</ul>
+
+</main></body></html>

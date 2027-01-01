@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>דף עבודה – שיעור 12: סיכום ובוחן</title><link href="../../assets/style.css" rel="stylesheet"/><link href="../../manifest.webmanifest" rel="manifest"/><meta content="#2f5bd3" name="theme-color"/><link href="../../assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/><meta content="yes" name="apple-mobile-web-app-capable"/><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ"ח י"ב</a> › <a href="../../cs-12/06-linked-list/index.html">שרשרת חוליות</a></nav>
+<p class="dl">⬇ <a download="" href="lesson-12-worksheet.docx">הורדה כקובץ Word</a></p><h1 id="דף-עבודה-שיעור-12-סיכום-ובוחן">דף עבודה – שיעור 12: סיכום
+ובוחן</h1>
+<h2 id="רמה-א-חזרה-על-כלי-העבודה">רמה א' – חזרה על כלי העבודה</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>מה יודפס? ציירו את השרשרת אחרי כל שורה.</p>
+<pre class="csharp"><code>Node&lt;int&gt; first = new Node&lt;int&gt;(2, new Node&lt;int&gt;(5, new Node&lt;int&gt;(9)));
+Node&lt;int&gt; p = first.GetNext();
+p.SetNext(new Node&lt;int&gt;(7, p.GetNext()));
+first = new Node&lt;int&gt;(1, first);
+p.GetNext().SetValue(p.GetValue() + 1);
+Console.WriteLine(first);</code></pre>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>כתבו פעולה Node&lt;int&gt; RemoveAll(Node&lt;int&gt; first, int x)
+שמוחקת מהשרשרת את כל החוליות שהערך בהן x, ומחזירה את ראש השרשרת.</p>
+<table>
+<colgroup>
+<col style="width: 66%"/>
+<col style="width: 11%"/>
+<col style="width: 21%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>השרשרת</th>
+<th>x</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>first → 3 → 3 → 5 → 3 → 7 → null</td>
+<td>3</td>
+<td>5,7,</td>
+</tr>
+<tr class="even">
+<td>first → 5 → 3 → 3 → 3 → null</td>
+<td>3</td>
+<td>5,</td>
+</tr>
+<tr class="odd">
+<td>first → 3 → 3 → null</td>
+<td>3</td>
+<td>null</td>
+</tr>
+</tbody>
+</table>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. למה הפעולה מחזירה את ראש השרשרת? כתבו את שורת הזימון הנכונה.</p>
+<p>ג. מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>כתבו פעולה Node&lt;int&gt; Diffs(Node&lt;int&gt; first) שמחזירה שרשרת
+<strong>חדשה</strong> של ההפרשים בין חוליות שכנות: בכל חוליה, הערך הבא
+פחות הערך הנוכחי. השרשרת המקורית לא משתנה.</p>
+<p>עבור first → 3 → 7 → 4 → 10 → null מוחזר 4,-3,6,. עבור שרשרת עם חוליה
+אחת מוחזר null.</p>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. מה אורך השרשרת שמוחזרת, כתלות ב-n? מהי סיבוכיות זמן הריצה?</p>
+<h2 id="רמה-ב-שתי-שרשראות-רקורסיה-ובאג-במחלקה">רמה ב' – שתי שרשראות,
+רקורסיה ובאג במחלקה</h2>
+<h3 id="שאלה-4">שאלה 4</h3>
+<p>כתבו פעולה Node&lt;int&gt; Zip(Node&lt;int&gt; a, Node&lt;int&gt; b)
+שמחזירה שרשרת <strong>חדשה</strong> שבה הערכים של שתי השרשראות מסודרים
+לסירוגין: הראשון מ-a, הראשון מ-b, השני מ-a, וכן הלאה. כשאחת השרשראות
+נגמרת, ממשיכים עם מה שנשאר בשנייה.</p>
+<p>עבור a → 1 → 3 → 5 → 7 → null ו-b → 2 → 4 → null מוחזר
+1,2,3,4,5,7,.</p>
+<p>א. כתבו את הפעולה.</p>
+<p>ב. מהי סיבוכיות זמן הריצה, כתלות ב-n וב-m? נמקו.</p>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static int Mys(Node&lt;int&gt; p)
+{
+    if (p == null || !p.HasNext())
+        return 0;
+    if (p.GetValue() == p.GetNext().GetValue())
+        return 1 + Mys(p.GetNext());
+    return Mys(p.GetNext());
+}</code></pre>
+<p>א. עקבו בטבלה אחרי Mys(first) עבור first → 4 → 4 → 4 → 2 → 2 → null.
+מה מוחזר?</p>
+<p>ב. מה הפעולה עושה באופן כללי?</p>
+<p>ג. מה הערך הגבוה ביותר שהפעולה יכולה להחזיר לשרשרת של 5 חוליות? הציגו
+שרשרת כזו.</p>
+<p>ד. הציגו שרשרת של 5 חוליות שיש בה רק שני ערכים שונים, ושעבורה מוחזר
+0.</p>
+<h3 id="שאלה-6-מצאו-את-הבאג">שאלה 6 – מצאו את הבאג</h3>
+<p>במחלקה Course יש שרשרת של תלמידים. תלמיד כתב בה פעולה שסופרת כמה
+תלמידים קיבלו ציון גבוה מ-g:</p>
+<pre class="csharp"><code>public class Course
+{
+    private string title;
+    private Node&lt;Student&gt; students;
+
+    public Course(string title)
+    {
+        this.title = title;
+        this.students = null;
+    }
+
+    public void Add(Student s)
+    {
+        students = new Node&lt;Student&gt;(s, students);
+    }
+
+    public int CountAbove(int g)
+    {
+        int count = 0;
+        while (students != null)
+        {
+            if (students.GetValue().GetGrade() &gt; g)
+                count++;
+            students = students.GetNext();
+        }
+        return count;
+    }
+}</code></pre>
+<pre class="csharp"><code>Course c = new Course("CS");
+c.Add(new Student("Dana", 60));
+c.Add(new Student("Yoni", 85));
+c.Add(new Student("Noa", 70));
+Console.WriteLine(c.CountAbove(65));
+Console.WriteLine(c.CountAbove(65));</code></pre>
+<p>א. מה יודפס?</p>
+<p>ב. מה קרה לשרשרת התלמידים של c אחרי הקריאה הראשונה?</p>
+<p>ג. תקנו את הפעולה.</p>
+<h2 id="רמה-ג-בוחן-בלוק-25-נק-35-דקות">רמה ג' – בוחן בלוק (25 נק', 35
+דקות)</h2><p class="lock"><img src="https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_32dp.png" alt="Google Drive" style="height:1em;width:auto;vertical-align:-0.15em"> המבחן והפתרון ב-Drive (למורה בלבד): <a href="https://drive.google.com/drive/folders/1QMJ927AWpmEyPIgqKhJnwyPI9fXbjkLh" rel="noopener" target="_blank">פתיחת התיקייה</a></p></main></body></html>

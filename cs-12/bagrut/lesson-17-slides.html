@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תקופת בגרויות – שיעור 17: שיעור אסטרטגיה</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>
+:root{--dark:#14213D;--light:#F7F5EF;--ink:#1C2430;--soft:#4A5568;--acc:#B4521A;--acc2:#1F6F7F;--ans:#E9F2F1;--code:#1E2433;--codeink:#E8EDF5;--exit:#F2C14E;}
+body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;background:var(--light);direction:rtl;text-align:right;display:flex;flex-direction:column;gap:28px;font-family:'Rubik',Arial,sans-serif;}
+section.dark{background:var(--dark);color:#F2F4F8;}
+section.ans{background:var(--ans);}
+section.exit{background:var(--exit);}
+section.cover{background:var(--dark);color:#F2F4F8;justify-content:center;}
+h1{font-size:96px;font-weight:700;line-height:1.1;}
+h2{font-size:56px;font-weight:700;line-height:1.15;color:var(--dark);}
+section.dark h2,section.cover h2{color:#F2F4F8;}
+h3{font-size:36px;font-weight:600;line-height:1.2;color:var(--dark);}
+p{font-size:36px;line-height:1.45;}
+.eyebrow{font-size:26px;font-weight:600;color:var(--acc);letter-spacing:1px;}
+section.ans .eyebrow{color:var(--acc2);}
+section.dark .eyebrow,section.cover .eyebrow{color:#F2C14E;}
+section.exit .eyebrow{color:#5A3A00;}
+.sub{font-size:36px;color:#BFD8D5;}
+.big{font-size:46px;font-weight:600;line-height:1.3;}
+.muted{color:var(--soft);font-size:30px;}
+.ic{color:#1F5F99;}
+section.dark .ic,section.cover .ic{color:#9CC9FF;}
+ul.bl{font-size:36px;line-height:1.5;padding-right:44px;}
+ul.bl li{margin-bottom:12px;}
+.code{direction:ltr;text-align:left;background:var(--code);border-radius:14px;padding:24px 32px;align-self:flex-start;}
+.code p{white-space:nowrap;font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.5;color:var(--codeink);direction:ltr;text-align:left;}
+.code.sm p{font-size:24px;line-height:1.4;}
+.code.xs p{line-height:1.3;}
+.code .cm{color:#8FA3BF;}
+.codelbl{font-size:26px;font-weight:600;color:var(--soft);}
+.out{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:6px 18px;color:var(--ink);}
+.rowline{display:flex;flex-direction:row;align-items:center;gap:20px;}
+.cols{display:flex;flex-direction:row;gap:56px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.colnar{display:flex;flex-direction:column;gap:20px;}
+.card{background:#FFFFFF;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc2);}
+section.ans .card{background:#FBFDFD;}
+.chain{direction:ltr;display:flex;flex-direction:row;align-items:flex-start;gap:14px;align-self:flex-start;}
+.ncol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.hv{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;font-weight:700;color:var(--acc2);padding:14px 4px;}
+.node{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;font-weight:700;background:#FFFFFF;border:3px solid var(--dark);border-radius:12px;padding:10px 26px;color:var(--ink);text-align:center;}
+.node.lost{border:3px dashed #A0AEC0;color:#8A94A6;background:#EEF0F3;}
+.node.hl{background:#FDE7C8;}
+.arr{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;color:var(--dark);padding:12px 0;}
+.nul{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;color:var(--soft);padding:14px 0;}
+.plab{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;font-weight:700;color:var(--acc);text-align:center;}
+.trow{display:flex;flex-direction:row;gap:0;border-bottom:2px solid #D5DCE3;align-items:stretch;}
+.trow.th{border-bottom:3px solid var(--dark);}
+.tc{padding:10px 16px;font-size:30px;line-height:1.35;}
+.trow.th .tc{font-weight:700;color:var(--dark);}
+.tc.l{direction:ltr;text-align:left;font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tbl{display:flex;flex-direction:column;align-self:stretch;}
+.pill{font-size:28px;font-weight:600;background:var(--dark);color:#F2F4F8;border-radius:40px;padding:6px 22px;align-self:flex-start;}
+.rule{font-size:44px;font-weight:700;color:var(--dark);background:#FFFFFF;border-right:12px solid var(--acc);padding:24px 32px;border-radius:8px;}
+.code.tiny p{font-size:20px;line-height:1.28;}
+.tc.c{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tree{direction:ltr;align-self:flex-start;}
+.trees{display:flex;flex-direction:row;gap:56px;align-items:flex-end;direction:rtl;align-self:flex-start;}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.tlab{font-family:'Rubik',Arial,sans-serif;font-size:28px;font-weight:600;color:var(--acc2);text-align:center;direction:rtl;}
+
+.small{font-size:30px;line-height:1.4;}
+.tc p{font-size:inherit;line-height:inherit;}
+.steps{display:flex;flex-direction:row;gap:28px;align-self:stretch;}
+.step{flex:1;background:#FFFFFF;border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--acc);}
+.step .num{font-family:'JetBrains Mono','Courier New',monospace;font-size:56px;font-weight:700;color:var(--acc);}
+.step p{font-size:32px;line-height:1.4;}
+.verdict{font-size:40px;font-weight:700;color:var(--acc2);}
+.code .ln{color:#6B7A90;}
+.objrow{display:flex;flex-direction:row;gap:28px;align-items:stretch;align-self:flex-start;}
+.obj{background:#FFFFFF;border:3px solid var(--dark);border-radius:14px;padding:18px 28px;display:flex;flex-direction:column;gap:6px;}
+.obj.cls{background:var(--dark);border-color:var(--dark);}
+.obj .on{font-size:28px;font-weight:600;color:var(--acc2);}
+.obj.cls .on{color:#F2C14E;}
+.obj .ov{font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;font-weight:700;color:var(--ink);direction:ltr;text-align:left;}
+.obj.cls .ov{color:#F2F4F8;}
+.ok{color:#1F6F4A;font-weight:700;}
+.bad{color:#A3361A;font-weight:700;}
+section.dark .card p{color:var(--ink);}
+section.dark .card .ic{color:#1F5F99;}
+.tc.n{text-align:center;direction:ltr;font-family:'JetBrains Mono','Courier New',monospace;}
+.tc.hc{text-align:center;}
+.outbox{direction:ltr;text-align:left;align-self:flex-start;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:14px 26px;display:flex;flex-direction:column;}
+.outbox p{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.4;color:var(--ink);white-space:nowrap;direction:ltr;text-align:left;}
+.dg{display:flex;flex-direction:row;gap:64px;align-items:flex-start;align-self:flex-start;}
+.dgc{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.tc.l p{direction:ltr;text-align:left;}
+.ic{direction:ltr;unicode-bidi:isolate;}
+.ltr{direction:ltr;unicode-bidi:isolate;}
+.timebar{display:flex;flex-direction:row;align-self:stretch;gap:0;border-radius:12px;overflow:hidden;}
+.tseg{display:flex;flex-direction:column;gap:6px;padding:22px 24px;color:#F2F4F8;}
+.tseg .tm{font-family:'JetBrains Mono','Courier New',monospace;font-size:44px;font-weight:700;}
+.tseg p{font-size:28px;line-height:1.3;}
+.chk{font-size:34px;line-height:1.45;}
+.slip{display:flex;flex-direction:column;align-self:stretch;}
+.lvl{flex:1;background:#FFFFFF;border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:12px;border-top:8px solid var(--acc2);}
+.lvl .tag{font-size:28px;font-weight:700;color:var(--acc);}
+.lvl p{font-size:30px;line-height:1.4;}
+.code .hl{color:#F2C14E;}
+.code .bad{color:#FF9B85;}
+.code p{white-space:pre;}
+section.dark .step p{color:var(--ink);}
+section.dark .step h3{color:var(--dark);}
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/bagrut/index.html">בגרות, סימולציות ומבחנים</a></nav>
+<h1>תקופת בגרויות – שיעור 17: שיעור אסטרטגיה</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s001" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">תקופת בגרויות · י"ב · שיעור 17</p>
+<h1>שיעור אסטרטגיה</h1>
+<p class="sub">איך לקחת מכל שאלה את המקסימום: זמן, קריאה, תבניות, ניקוד חלקי ובדיקה</p>
+<aside>להביא את ארבע הבחינות המתוקנות של התקופה (שתי חצאי הבחינה ושתי הסימולציות) ואת דף התבניות. בסוף השיעור כל תלמיד יוצא עם כרטיס אישי של שלושה כללים.</aside>
+</section>
+<section id="s002" dir="rtl" lang="he">
+<p class="eyebrow">מבנה השיעור · 45 דקות</p>
+<h2>היום לא לומדים חומר חדש: לומדים איך לכתוב בחינה</h2>
+<div class="timebar">
+<div class="tseg" style="background:#14213D;flex:5;"><p class="tm">5</p><p>פתיחה: מה הראו ארבע הבחינות</p></div>
+<div class="tseg" style="background:#1F6F7F;flex:10;"><p class="tm">10</p><p>הפרופיל שלי: ספירת קודי טעות</p></div>
+<div class="tseg" style="background:#B4521A;flex:15;"><p class="tm">15</p><p>שבעה כלים לבחינה</p></div>
+<div class="tseg" style="background:#5A3A00;flex:15;"><p class="tm">15</p><p>תרגול לפי רמות וכרטיס אישי</p></div>
+</div>
+<p class="muted">רמה ג' בדף (שאלה מלאה ב-40 דקות) – לבית או לשיעור הבא, בתנאי מבחן.</p>
+<aside>הפרופיל נבנה מקודי הטעות שהתלמידים כבר סימנו בבדיקות העצמיות (שיעורים 3, 6, 11, 12, 15, 16). מי שלא סימן קוד – מסמן עכשיו בעט ירוק.</aside>
+</section>
+<section id="s003" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">ניהול זמן</p>
+<h2>40 דקות לשאלה, בשלושה חלקים</h2>
+<div class="timebar">
+<div class="tseg" style="background:#1F6F7F;flex:5;"><p class="tm">5</p><p>קוראים את כל הסעיפים ומסמנים הגבלות</p></div>
+<div class="tseg" style="background:#B4521A;flex:25;"><p class="tm">25</p><p>כותבים: קודם חתימות ושלד לכל סעיף, אחר כך הגוף</p></div>
+<div class="tseg" style="background:#5A3A00;flex:10;"><p class="tm">10</p><p>בודקים על מקרי קצה וכותבים סיבוכיות</p></div>
+</div>
+<div class="cols">
+<div class="col"><div class="card"><h3>כלל העצירה</h3><p class="small">עברו 40 דקות? עוברים לשאלה הבאה, גם באמצע סעיף. חוזרים בסוף אם נשאר זמן.</p></div></div>
+<div class="col"><div class="card"><h3>סדר השאלות</h3><p class="small">מתחילים בשאלה החזקה שלכם, לא בשאלה 1. מספרים את כל התשובות כמו בשאלון.</p></div></div>
+</div>
+<aside>המבנה השתנה בין מועדים (2+2 שאלות ב-25 נק', או 4 מתוך 6 ב-27 נק'). כדאי לוודא מול הפיקוח מה המבנה השנה ולעדכן את התלמידים. הכלל של 40 דקות לשאלה נכון בשני המבנים.</aside>
+</section>
+<section id="s004" dir="rtl" lang="he">
+<p class="eyebrow">כלי 1 · 5 הדקות הראשונות</p>
+<h2>קוראים את השאלה עם עט: ארבעה סימונים</h2>
+<div class="steps">
+<div class="step"><p class="num">1</p><h3>הגבלות</h3><p>"חובה לשמור על התור", "אין להשתמש במבנה עזר", "אין להשתמש ב-is"</p></div>
+<div class="step"><p class="num">2</p><h3>חתימה</h3><p>טיפוס החזרה, פרמטרים, static או פעולה במחלקה</p></div>
+<div class="step"><p class="num">3</p><h3>קשר בין סעיפים</h3><p>סעיף ב' משתמש בפעולה מסעיף א'? מסמנים חץ בשוליים</p></div>
+<div class="step"><p class="num">4</p><h3>מקרי קצה</h3><p>ריק, איבר אחד, התשובה בראש או בסוף, מופעים ברצף</p></div>
+</div>
+<aside>קוד הטעות ה ("לא קראתי את ההגבלות") מופיע בבדיקות העצמיות של שני הפרקים. ההגבלה כתובה בדרך כלל בסוף הסעיף, אחרי החתימה, ושם מפספסים אותה.</aside>
+</section>
+<section id="s005" dir="rtl" lang="he">
+<p class="eyebrow">כלי 2 · דף התבניות</p>
+<h2>הדף נותן שלד. הנקודות על ההתאמה</h2>
+<div class="cols">
+<div class="col"><div class="code sm"><p><span class="ln">1&nbsp;&nbsp;</span>Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();</p><p><span class="ln">2&nbsp;&nbsp;</span>while (!q.IsEmpty())</p><p><span class="ln">3&nbsp;&nbsp;</span>{</p><p><span class="ln">4&nbsp;&nbsp;</span>    int x = q.Remove();</p><p><span class="ln">5&nbsp;&nbsp;</span><span class="hl">    // the work of the question</span></p><p><span class="ln">6&nbsp;&nbsp;</span>    tmp.Insert(x);</p><p><span class="ln">7&nbsp;&nbsp;</span>}</p><p><span class="ln">8&nbsp;&nbsp;</span>while (!tmp.IsEmpty())</p><p><span class="ln">9&nbsp;&nbsp;</span>    q.Insert(tmp.Remove());</p></div></div>
+<div class="colnar" style="width:640px;">
+<div class="card"><h3>זיהוי</h3><p class="small">איזו תבנית? מעבר עם שמירה, prev, זקיף, מחיקה עם prev, צבירה בעץ, פרמטר שיורד.</p></div>
+<div class="card"><h3>התאמה</h3><p class="small">מה נכנס בשורה 5? צריך שכן? משנים את סדר התנאים: קודם <span class="ic">!q.IsEmpty()</span></p></div>
+<div class="card"><h3>מימוש עזר</h3><p class="small">משתמשים ב-<span class="ic">Size</span> או <span class="ic">Copy</span>? כותבים אותן בתשובה.</p></div>
+</div>
+</div>
+<aside>להזכיר: לא מעתיקים פעולה שלמה מהדף בלי לבדוק אותה. בדף של הפיקוח יש באגים ידועים (Length לא משחזר את התור, Last מחזירה תמיד -1). מי שמכניס את הדף שלנו – הוא נקי.</aside>
+</section>
+<section id="s006" dir="rtl" lang="he">
+<p class="eyebrow">כלי 3 · ניקוד חלקי</p>
+<h2>סעיף ריק שווה אפס. שלד שווה נקודות</h2>
+<div class="cols">
+<div class="col">
+<div class="card"><h3>תמיד כותבים</h3><p class="small">חתימה מלאה, אתחול, לולאה עם תנאי עצירה, ערך החזרה. כל אחד מהם הוא שורה במחוון.</p></div>
+<div class="card"><h3>סעיף ב' בלי סעיף א'</h3><p class="small">לא הצלחתם את א'? קוראים לה בב' לפי החתימה. ב' נבדק בנפרד.</p></div>
+</div>
+<div class="col">
+<div class="card"><h3>נתקעתם באמצע?</h3><p class="small">כותבים הערה במילים מה השורה הבאה צריכה לעשות, ועוברים הלאה.</p></div>
+<div class="card"><h3>סיבוכיות</h3><p class="small">גם על קוד שלא הושלם: מה הסיבוכיות של מה שכתבתם, עם נימוק.</p></div>
+</div>
+</div>
+<aside>המחוונים של הסימולציות נתנו ניקוד על חתימה, שמירה על המבנה, מקרי קצה וסיבוכיות בנפרד. כדאי להראות לכיתה סעיף אחד מהמחוון ולספור כמה נקודות אפשר לקבל בלי גוף לולאה נכון.</aside>
+</section>
+<section id="s007" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">כלי 4 · "מהי סיבוכיות זמן הריצה? נמקו"</p>
+<h2>נימוק אחד, באותה תבנית בכל פעם</h2>
+<p class="rule">כמה פעמים הלולאה רצה × כמה עולה כל איטרציה = הסיבוכיות</p>
+<div class="tbl">
+<div class="trow th"><div class="tc" style="flex:3;">הקוד</div><div class="tc" style="flex:4;">הנימוק</div><div class="tc" style="flex:1;">תשובה</div></div>
+<div class="trow"><div class="tc" style="flex:3;">לולאה על התור, בכל איטרציה Insert</div><div class="tc" style="flex:4;">n פעמים × O(1)</div><div class="tc n" style="flex:1;">O(n)</div></div>
+<div class="trow"><div class="tc" style="flex:3;">לולאה שבתוכה קריאה ל-Size</div><div class="tc" style="flex:4;">n פעמים × O(n) – פעולה בתוך לולאה כופלים</div><div class="tc n" style="flex:1;">O(n²)</div></div>
+<div class="trow"><div class="tc" style="flex:3;">רקורסיה על עץ, עבודה קבועה בכל צומת</div><div class="tc" style="flex:4;">n קריאות × O(1)</div><div class="tc n" style="flex:1;">O(n)</div></div>
+<div class="trow"><div class="tc" style="flex:3;">רקורסיה על עץ שקוראת בכל צומת לפעולה על תת-העץ</div><div class="tc" style="flex:4;">n קריאות × עד O(n) בכל קריאה</div><div class="tc n" style="flex:1;">O(n²)</div></div>
+</div>
+<aside>לכתוב מה זה n ("n – מספר האיברים בתור"). כשיש שני מבנים, שני משתנים: O(n·m). זו שורה במחוון שהרבה מאבדים.</aside>
+</section>
+<section id="s008" dir="rtl" lang="he">
+<p class="eyebrow">כלי 5 · שאלות מעקב</p>
+<h2>מעקב בטבלה, ותשובה כללית ל"מה הפעולה עושה"</h2>
+<div class="cols">
+<div class="col">
+<div class="card"><h3>מעקב על מבנה נתונים</h3><p class="small">עמודה לכל משתנה ולמצב המבנה, שורה לכל שלב. ברקורסיה: שורה לכל קריאה וערך ההחזרה שלה.</p></div>
+<div class="card"><h3>מעקב OOP: שלושה שלבים</h3><p class="small">1. איפה מחפשים (טיפוס ההפניה) · 2. איזו חתימה נבחרת · 3. virtual? של מי רצה בזמן ריצה</p></div>
+</div>
+<div class="col">
+<div class="card"><h3>"מה הפעולה עושה"</h3><p class="small"><span class="bad">לא:</span> "עבור 4,6,3 מחזירה 1" – זה תיאור הדוגמה.</p><p class="small"><span class="bad">לא:</span> "עוברת על התור ובודקת אם x זוגי..." – זה תרגום שורות.</p><p class="small"><span class="ok">כן:</span> "מחזירה את מספר הזוגות הסמוכים ששניהם זוגיים. התור נשמר."</p></div>
+</div>
+</div>
+<aside>תשובה כללית = מה מוחזר + על כל קלט + מה קורה למבנה (נשמר / משתנה). לבדוק את הניסוח על דוגמה שנייה שלא הופיעה בשאלה.</aside>
+</section>
+<section id="s009" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">כלי 6 · כשיש בחירה</p>
+<h2>בוחרים שאלה לפי הסוג שלה, לא לפי הסעיף הראשון</h2>
+<div class="steps">
+<div class="step"><p class="num">1</p><h3>סקירה</h3><p>5 דקות על כל השאלות בפרק. ליד כל אחת: הסוג (תור, שרשרת, עץ, תכנון, מעקב, הסקה)</p></div>
+<div class="step"><p class="num">2</p><h3>בחירה</h3><p>לפי הפרופיל: איפה צברתם הכי הרבה נקודות בסימולציות</p></div>
+<div class="step"><p class="num">3</p><h3>מחויבות</h3><p>אחרי 10 דקות לא מחליפים. החלפה באמצע מוחקת זמן (קוד ב)</p></div>
+</div>
+<aside>הסעיף הראשון הוא בדרך כלל הקל בשאלה. מי שבוחר לפיו מגלה בסעיף ג' שזו שאלה קשה בשבילו. לקרוא דווקא את הסעיף האחרון של כל שאלה.</aside>
+</section>
+<section id="s010" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">כלי 7 · 10 הדקות האחרונות של כל שאלה</p>
+<h2>בדיקה לפני שעוברים הלאה</h2>
+<div class="cols">
+<div class="col">
+<p class="chk">☐ הרצתי ביד על מבנה ריק ועל איבר אחד</p>
+<p class="chk">☐ התשובה בראש, בסוף, ומופעים ברצף</p>
+<p class="chk">☐ התור משוחזר אם חובה לשמור עליו</p>
+<p class="chk">☐ בדיקת <span class="ic">null</span> או <span class="ic">IsEmpty</span> לפני הערך</p>
+</div>
+<div class="col">
+<p class="chk">☐ יש <span class="ic">return</span> בכל מסלול</p>
+<p class="chk">☐ אחרי מחיקה לא התקדמתי</p>
+<p class="chk">☐ פעולות העזר ממומשות בתשובה</p>
+<p class="chk">☐ סיבוכיות עם נימוק ומה זה n</p>
+</div>
+</div>
+<aside>לא צריך לעבור על כל הרשימה בכל שאלה: בוחרים את שלוש השורות שמתאימות לסוג השאלה. הכרטיס האישי (שקף הבא) אומר על אילו מהן לא לוותר.</aside>
+</section>
+<section id="s011" dir="rtl" lang="he">
+<p class="eyebrow">הפרופיל שלי · 10 דקות</p>
+<h2>סופרים קודי טעות בארבע הבחינות</h2>
+<div class="tbl">
+<div class="trow th"><div class="tc hc" style="flex:1;">קוד</div><div class="tc" style="flex:4;">סוג הטעות</div><div class="tc" style="flex:5;">הכלל שעובר לכרטיס</div></div>
+<div class="trow"><div class="tc hc" style="flex:1;">ה</div><div class="tc" style="flex:4;">לא קראתי את ההגבלות</div><div class="tc" style="flex:5;">מקיף כל הגבלה בעיגול לפני שכותב</div></div>
+<div class="trow"><div class="tc hc" style="flex:1;">ק</div><div class="tc" style="flex:4;">מקרה קצה</div><div class="tc" style="flex:5;">מריץ ביד על ריק ועל איבר אחד</div></div>
+<div class="trow"><div class="tc hc" style="flex:1;">ת</div><div class="tc" style="flex:4;">תבנית לא מתאימה</div><div class="tc" style="flex:5;">כותב בשוליים את שם התבנית לפני הקוד</div></div>
+<div class="trow"><div class="tc hc" style="flex:1;">מ1–מ3</div><div class="tc" style="flex:4;">מעקב OOP</div><div class="tc" style="flex:5;">טבלת שלושה שלבים לכל קריאה</div></div>
+<div class="trow"><div class="tc hc" style="flex:1;">נ</div><div class="tc" style="flex:4;">נימוק חסר</div><div class="tc" style="flex:5;">"n פעמים × ..." בכל סיבוכיות</div></div>
+<div class="trow"><div class="tc hc" style="flex:1;">ב / ז</div><div class="tc" style="flex:4;">בחירת שאלה / לא הספקתי</div><div class="tc" style="flex:5;">שעון: 40 דקות לשאלה, ואז עוברים</div></div>
+</div>
+<aside>כל תלמיד ממלא את טבלת הפרופיל בדף (חלק 1), מסמן את שלושת הקודים הנפוצים אצלו, ומעתיק לכרטיס את שלושת הכללים. הכרטיס נשאר בקלמר עד הבגרות; בבחינה עצמה כותבים את שלושת הכללים בראש מחברת הטיוטה.</aside>
+</section>
+<section id="s012" class="exit" dir="rtl" lang="he">
+<p class="eyebrow">תרגול וסיכום</p>
+<h2>שלוש רמות, וכרטיס אחד ליציאה</h2>
+<div class="steps">
+<div class="lvl"><p class="tag">רמה א'</p><h3>קריאת שאלה</h3><p>חמש שאלות בלי לכתוב קוד: הגבלות, תבנית, חתימה, מקרי קצה, סיבוכיות צפויה</p></div>
+<div class="lvl"><p class="tag">רמה ב'</p><h3>ניקוד חלקי</h3><p>שלד בתוך 8 דקות, בדיקת תשובה של תלמיד לפי מחוון, ניסוח "מה הפעולה עושה"</p></div>
+<div class="lvl"><p class="tag">רמה ג'</p><h3>שאלה מלאה בזמן</h3><p>שאלת עצים ב-40 דקות, עם נקודות עצירה ב-5 וב-30</p></div>
+</div>
+<p class="big">כרטיס יציאה: שלושת הכללים שלי, ועל איזה סוג שאלה אני מתחיל בבגרות.</p>
+<aside>מי שקיבל פחות מ-60 בסימולציה 2 מתחיל ברמה א', 60–80 ברמה ב', מעל 80 ברמה ג'. רמה ג' שלא הסתיימה בכיתה – לבית, בתנאי מבחן עם שעון.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

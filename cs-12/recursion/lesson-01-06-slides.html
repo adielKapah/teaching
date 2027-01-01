@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>רקורסיה, שיעורים 1–6 – מצגת</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #14213D; }
+section { padding: 128px 128px 160px; direction: rtl; text-align: right; background: #FBFBF8; color: #14213D; counter-increment: page; display: flex; flex-direction: column; gap: 36px; }
+section::after { content: counter(page); position: absolute; bottom: 64px; left: 128px; width: 120px; font-size: 24px; color: #6B7488; direction: ltr; text-align: left; }
+h1 { font-family: 'Rubik', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.1; }
+h2 { font-family: 'Rubik', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.15; color: #14213D; }
+h3 { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.45; color: #3D4760; }
+li { font-size: 32px; line-height: 1.45; color: #3D4760; }
+.eyebrow { font-size: 28px; font-weight: 700; color: #B86E0B; letter-spacing: 1px; }
+.lead { font-size: 44px; line-height: 1.35; color: #14213D; }
+
+/* dark opener */
+.dark { background: #14213D; color: #FBFBF8; justify-content: center; }
+.dark h1, .dark h2 { color: #FBFBF8; }
+.dark p { color: #C9D3E6; }
+.dark .eyebrow { color: #F2A541; }
+.dark .lead { color: #FBFBF8; }
+.dark::after { color: #8D9AB5; }
+.goal { font-size: 28px; color: #C9D3E6; border-top: 2px solid #3A4A6B; padding-top: 24px; }
+
+/* accent exit ticket */
+.accent { background: #F2A541; color: #14213D; }
+.accent h2 { color: #14213D; }
+.accent p { color: #14213D; }
+.accent .eyebrow { color: #14213D; }
+.accent::after { color: #14213D; }
+
+/* code */
+.code { direction: ltr; text-align: left; background: #1E2A44; border-radius: 16px; padding: 28px 40px; display: flex; flex-direction: column; }
+.code p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 26px; line-height: 1.5; color: #E8EDF5; direction: ltr; text-align: left; white-space: nowrap; }
+.code .ln { color: #7C8BA6; }
+.code .cm { color: #F2A541; }
+.code-sm p { font-size: 24px; }
+
+/* layout */
+.row { display: flex; flex-direction: row; gap: 56px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.col-code { flex: 1.6; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.card { background: #EEF1F6; border-radius: 16px; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+.card h3 { color: #14213D; }
+.card p { font-size: 30px; }
+.warn { background: #FCEBD3; }
+.ok { background: #DDEFE9; }
+
+/* cells diagram */
+.cells { direction: ltr; display: flex; flex-direction: row; gap: 12px; }
+.cell { width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cell .box { width: 150px; height: 110px; border: 4px solid #14213D; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; box-sizing: border-box; }
+.cell .box p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; font-weight: 700; }
+.cell .idx { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 28px; color: #B86E0B; }
+.cell.hl .box { background: #F2A541; }
+
+/* answer reveal */
+.answer { background: #14213D; color: #FBFBF8; border-radius: 16px; padding: 24px 36px; font-size: 36px; font-weight: 700; }
+.accent .answer { background: #14213D; color: #FBFBF8; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.35s ease; }
+
+/* table */
+.tbl { font-size: 30px; color: #14213D; width: 100%; }
+.tbl-ltr { direction: ltr; }
+
+/* map */
+.lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+.lesson { display: flex; flex-direction: row; gap: 24px; align-items: center; border-bottom: 2px solid #D9DEE8; padding-bottom: 14px; }
+.lesson .num { font-family: 'Rubik', Arial, sans-serif; font-size: 44px; font-weight: 800; color: #B86E0B; width: 56px; }
+.lesson p { font-size: 30px; color: #14213D; }
+.out { direction: ltr; text-align: left; font-family: 'Source Code Pro', 'Courier New', monospace; }
+
+/* lesson 2 deck: layout that does not depend on direction */
+section { direction: ltr; }
+.row { flex-direction: row-reverse; }
+.trio { display: flex; flex-direction: row-reverse; gap: 32px; }
+.trio .card { flex: 1; }
+.cell { width: 200px; }
+.cell .box { width: 200px; }
+.cell .name { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 30px; color: #14213D; }
+.cells { justify-content: center; }
+.answer { text-align: right; }
+.answer.out { text-align: left; }
+.tbl th, .tbl td { text-align: left; vertical-align: middle; }
+.tbl td { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 32px; background: #FFFFFF; }
+.tbl th { background: #14213D; color: #FBFBF8; font-size: 32px; }
+.tbl .he { font-family: 'Heebo', Arial, sans-serif; text-align: right; font-size: 36px; }
+
+/* lesson 3 deck */
+.side { text-align: right; color: #14213D; }
+.cap { text-align: right; font-size: 32px; color: #14213D; }
+.tbl b { color: #B86E0B; }
+
+.mono { font-family: 'Source Code Pro', 'Courier New', monospace; }
+/* loops decks */
+.tbl .c { text-align: center; }
+.big { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; }
+
+.sgrid { display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; margin: 16px 0 40px; }
+.sgrid .sg { border: 2px solid #14213D; background: #FBFBF8; padding: 16px 24px; box-sizing: border-box; }
+.sgrid .sg p { font-size: 32px; color: #14213D; text-align: right; margin: 0; }
+.sgrid .sg.head { background: #14213D; }
+.sgrid .sg.head p { color: #FBFBF8; font-weight: 700; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/recursion/index.html">רקורסיה</a></nav>
+<h1>רקורסיה, שיעורים 1–6 – מצגת</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="r1-open" class="dark">
+<p class="eyebrow">⁧רקורסיה · שיעור 1⁩</p>
+<h1>⁧פעולה שקוראת לעצמה⁩</h1>
+<p class="lead">⁧איך פותרים בעיה בעזרת אותה בעיה, רק קטנה יותר?⁩</p>
+<p class="goal">⁧בסוף השיעור: מזהים תנאי עצירה וצעד, וכותבים רקורסיה על מספרים ועל הספרות שלהם.⁩</p>
+<aside>רקורסיה היא הבסיס לעצים בהמשך השנה. היום מתחילים ממספרים, כדי שהמבנה יהיה ברור.</aside>
+</section><section id="r1-problem">
+<p class="eyebrow">⁧שיעור 1 · חימום⁩</p>
+<h2>⁧מה מחזירה הקריאה?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧הפעולה מחזירה מספר, וקוראת לעצמה עם מספר קטן יותר.⁩</p>
+<p class="answer out fragment">10</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int SumTo(int n)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (n == 0)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;return n + SumTo(n - 1);</p>
+<p><span class="ln">6 </span> }</p>
+<p><span class="ln">7 </span> </p>
+<p><span class="ln">8 </span> Console.WriteLine(SumTo(4));</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧למה הפעולה הזו לא קוראת לעצמה לנצח?⁩</p></div>
+<aside>נותנים דקה לחשוב. מי שעונה 4 או 0 לא עקב אחרי החזרה מהקריאות.</aside>
+</section><section id="r1-parts">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 1⁩</p>
+<h2>⁧שני החלקים של כל רקורסיה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧תנאי עצירה⁩</h3><p>⁧הבעיה הכי קטנה, שעונים עליה בלי קריאה נוספת.⁩</p></div>
+<div class="card warn"><h3>⁧צעד⁩</h3><p>⁧קריאה עם בעיה קטנה יותר, והשלמת התשובה ממנה.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int SumTo(int n)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;if (n == 0)              // stop</span></p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;return n + SumTo(n - 1); // step</span></p>
+<p><span class="ln">6 </span> }</p>
+<p><span class="ln">7 </span> </p>
+<p><span class="ln">8 </span> // SumTo(4) = 4 + 3 + 2 + 1 + 0 = 10</p>
+</div>
+</div>
+</div>
+<aside>מראים מה קורה כשמוחקים את תנאי העצירה: StackOverflowException.</aside>
+</section><section id="r1-order">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 2⁩</p>
+<h2>⁧הדפסה לפני הקריאה או אחריה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧לפני הקריאה⁩</h3><p>⁧מודפס בדרך למטה, ולכן מהגדול לקטן.⁩</p></div>
+<div class="card warn"><h3>⁧אחרי הקריאה⁩</h3><p>⁧מחכה שכל הקריאות יסתיימו, ולכן מודפס מהקטן לגדול.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static void Up(int n)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (n == 0)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return;</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;Up(n - 1);</span></p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;Console.Write(n + " ");</span></p>
+<p><span class="ln">7 </span> }</p>
+<p><span class="ln">8 </span> </p>
+<p><span class="ln">9 </span> // Down(3): 3 2 1</p>
+<p><span class="ln">10 </span> // Up(3):   1 2 3</p>
+</div>
+</div>
+</div>
+<aside>אחרי השקף הזה ממשיכים להדגמות 3 ו־4, הספרות והחזקה.</aside>
+</section><section id="r1-digits">
+<p class="eyebrow">⁧שיעור 1 · אחרי הדגמה 4⁩</p>
+<h2>⁧רקורסיה על הספרות של מספר⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מקטינים בספרה⁩</h3><p>⁧הספרה האחרונה היא השארית בחלוקה ב־10, ושאר המספר הוא המנה.⁩</p></div>
+<div class="card warn"><h3>⁧עוצרים באפס⁩</h3><p>⁧כשלא נשארו ספרות, הסכום הוא אפס.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int SumDigits(int n)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (n == 0)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;return n % 10 + SumDigits(n / 10);</span></p>
+<p><span class="ln">6 </span> }</p>
+<p><span class="ln">7 </span> </p>
+<p><span class="ln">8 </span> // SumDigits(4071) = 12</p>
+<p><span class="ln">9 </span> // Power(2, 5) = 32</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 4 Power עוצרת כשהמעריך אפס ומחזירה 1, ולא 0. הדגמה 5, CountDigit, היא מונה ברקורסיה: מוסיפים 1 רק כשהספרה מתאימה.</aside>
+</section><section id="r1-summary">
+<p class="eyebrow">⁧שיעור 1 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧שלוש שאלות לפני שכותבים⁩</h2>
+<table class="tbl">
+<tr><th style="width:42%">code</th><th class="he" style="width:58%">⁧השאלה⁩</th></tr>
+<tr><td><span class="mono">if (n == 0) return ...;</span></td><td class="he">⁧מה הבעיה הכי קטנה, ומה התשובה שלה?⁩</td></tr>
+<tr><td><span class="mono">F(n / 10)</span></td><td class="he">⁧איך מקטינים את הבעיה?⁩</td></tr>
+<tr><td><span class="mono">n % 10 + F(n / 10)</span></td><td class="he">⁧איך משלימים את התשובה?⁩</td></tr>
+</table>
+<div class="card warn"><h3>⁧לא עוקבים בראש⁩</h3><p>⁧מניחים שהקריאה הקטנה עונה נכון, ושואלים רק מה עושים עם התשובה שלה.⁩</p></div>
+<aside>השקף נשאר מוקרן כל זמן התרגול.</aside>
+</section><section id="r1-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 1⁩</p>
+<h2>⁧מה מודפס?⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> static void P(int n)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (n &gt; 0)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;P(n - 1);</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Console.Write(n + " ");</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. הקריאה P(3)⁩</p>
+<p class="answer out fragment">1 2 3</p>
+<p class="lead">⁧2. אחרי החלפת שורות 5 ו־6⁩</p>
+<p class="answer out fragment">3 2 1</p>
+</div>
+</div>
+<aside>מי שענה 3 2 1 בשאלה הראשונה עדיין חושב שההדפסה קורית לפני הקריאה.</aside>
+</section><section id="r2-open" class="dark">
+<p class="eyebrow">⁧רקורסיה · שיעור 2⁩</p>
+<h1>⁧טבלת מעקב ועץ קריאות⁩</h1>
+<p class="lead">⁧איך עוקבים אחרי רקורסיה בלי ללכת לאיבוד?⁩</p>
+<p class="goal">⁧בסוף השיעור: ממלאים טבלת מעקב, מציירים עץ קריאות, וכותבים במשפט מה הפעולה עושה.⁩</p>
+<aside>שאלה 1 בבגרות היא לרוב מעקב, ובחלק מהשנים זו רקורסיה. היום בונים את הכלים לשאלה הזו.</aside>
+</section><section id="r2-problem">
+<p class="eyebrow">⁧שיעור 2 · חימום⁩</p>
+<h2>⁧מה מחזירה הקריאה?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧נסו לענות לפני שמריצים. רשמו בצד כל קריאה.⁩</p>
+<p class="answer out fragment">6</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int What(int a, int b)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (b == 0)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return a;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;return What(b, a % b);</p>
+<p><span class="ln">6 </span> }</p>
+<p><span class="ln">7 </span> </p>
+<p><span class="ln">8 </span> Console.WriteLine(What(48, 18));</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧איך רושמים את הקריאות כך שלא נתבלבל?⁩</p></div>
+<aside>חלק מהכיתה יתחיל לחשב בראש ויתבלבל בשארית. זו הסיבה לטבלה.</aside>
+</section><section id="r2-table">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 1⁩</p>
+<h2>⁧טבלת מעקב⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧למטה, ואז למעלה⁩</h3><p>⁧את הפרמטרים ממלאים מהקריאה הראשונה עד העצירה. את הערך המוחזר ממלאים בחזרה, מהעצירה עד הקריאה הראשונה.⁩</p></div>
+<div class="card warn"><h3>⁧שורה לכל קריאה⁩</h3><p>⁧גם הקריאה שעוצרת מקבלת שורה.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // What(48, 18)</p>
+<p><span class="ln">2 </span> // call   a    b    return</p>
+<p><span class="ln">3 </span> // 1      48   18   6</p>
+<p><span class="ln">4 </span> // 2      18   12   6</p>
+<p><span class="ln">5 </span> // 3      12   6    6</p>
+<p><span class="ln">6 </span> // 4      6    0    6</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 1 Fact מדפיסה כל כניסה ויציאה עם הזחה. זה בדיוק הסדר של הטבלה.</aside>
+</section><section id="r2-tree">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 2⁩</p>
+<h2>⁧עץ קריאות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧שתי קריאות בשורה⁩</h3><p>⁧לכל קריאה יש שני ילדים, והעלים הם תנאי העצירה.⁩</p></div>
+<div class="card warn"><h3>⁧סופרים הכל⁩</h3><p>⁧מספר הקריאות כולל את הראשונה ואת כל העלים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Fib(4) = 3</p>
+<p><span class="ln">2 </span> &#160;&#160;Fib(3) = 2</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;Fib(2) = 1</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;Fib(1) = 1</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;Fib(0) = 0</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;Fib(1) = 1</p>
+<p><span class="ln">7 </span> &#160;&#160;Fib(2) = 1</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;Fib(1) = 1</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;Fib(0) = 0</p>
+<p><span class="ln">10 </span> <span class="cm">// 9 calls</span></p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 2 Fib(5) מחזירה 5 עם 15 קריאות. שואלים כמה פעמים חושבה Fib(2).</aside>
+</section><section id="r2-between">
+<p class="eyebrow">⁧שיעור 2 · אחרי הדגמה 4⁩</p>
+<h2>⁧הדפסה בין שתי קריאות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧קוראים את העץ משמאל לימין⁩</h3><p>⁧קודם כל מה שמודפס בקריאה הראשונה, אחר כך המספר עצמו, ואז הקריאה השנייה.⁩</p></div>
+<div class="card warn"><h3>⁧מה הפעולה עושה⁩</h3><p>⁧אחרי המעקב כותבים משפט כללי על הפרמטרים, לא תיאור של הקוד.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static void T(int n)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (n == 0)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;T(n - 1);</p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;Console.Write(n + " ");</span></p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;T(n - 1);</p>
+<p><span class="ln">8 </span> }</p>
+<p><span class="ln">9 </span> </p>
+<p><span class="ln">10 </span> // T(3): 1 2 1 3 1 2 1</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 3 What מחזירה 6, המחלק המשותף הגדול. בהדגמה 5 Bin(13) מחזירה 1101.</aside>
+</section><section id="r2-summary">
+<p class="eyebrow">⁧שיעור 2 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧איזה כלי מתאים⁩</h2>
+<table class="tbl">
+<tr><th style="width:42%">code</th><th class="he" style="width:58%">⁧מה עושים⁩</th></tr>
+<tr><td><span class="mono">return F(n - 1);</span></td><td class="he">⁧קריאה אחת: טבלת מעקב⁩</td></tr>
+<tr><td><span class="mono">F(n - 1) + F(n - 2)</span></td><td class="he">⁧שתי קריאות: עץ קריאות⁩</td></tr>
+<tr><td><span class="mono">Console.Write(...)</span></td><td class="he">⁧מסמנים בעץ איפה מודפס⁩</td></tr>
+<tr><td><span class="mono">// What does it do?</span></td><td class="he">⁧שתי דוגמאות, ואז משפט כללי⁩</td></tr>
+</table>
+<div class="card warn"><h3>⁧הערך המוחזר⁩</h3><p>⁧ממלאים אותו רק אחרי שהגעתם לתנאי העצירה, מלמטה למעלה.⁩</p></div>
+<aside>השקף נשאר מוקרן כל זמן התרגול.</aside>
+</section><section id="r2-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 2⁩</p>
+<h2>⁧הפעולה What משיעור היום⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> Console.WriteLine(What(20, 8));</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה מוחזר?⁩</p>
+<p class="answer out fragment">4</p>
+<p class="lead">⁧2. כמה קריאות יש בטבלת המעקב?⁩</p>
+<p class="answer fragment">⁧שלוש קריאות, והאחרונה עוצרת⁩</p>
+</div>
+</div>
+<aside>מי שספר שתיים לא נתן שורה לקריאה שעוצרת.</aside>
+</section><section id="r3-open" class="dark">
+<p class="eyebrow">⁧רקורסיה · שיעור 3⁩</p>
+<h1>⁧רקורסיה על מחרוזות ומערכים⁩</h1>
+<p class="lead">⁧איך מקטינים בעיה כשאין מה לחלק ב־10?⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים רקורסיה עם פרמטר אינדקס, ורקורסיה על מחרוזת קצרה יותר.⁩</p>
+<aside>שתי הדרכים חוזרות בבגרות. האינדקס חשוב במיוחד, כי ככה עוברים על מערך בלי להעתיק אותו.</aside>
+</section><section id="r3-problem">
+<p class="eyebrow">⁧שיעור 3 · חימום⁩</p>
+<h2>⁧איך מקטינים את הבעיה?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧רוצים לספור כמה פעמים מופיע התו a במילה banana, ברקורסיה.⁩</p>
+<p class="answer fragment">⁧מוסיפים פרמטר שאומר מאיזה תא ממשיכים⁩</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int CountChar(string s, char c, int i)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;if (i == s.Length)</span></p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;if (s[i] == c)</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 1 + CountChar(s, c, i + 1);</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;return CountChar(s, c, i + 1);</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧מה הבעיה הקטנה יותר כשהקלט הוא מחרוזת או מערך?⁩</p></div>
+<aside>מראים קודם את הקוד בלי הפרמטר השלישי, ונותנים לכיתה להציע איך הקריאה תדע מאיפה להמשיך.</aside>
+</section><section id="r3-string">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 2⁩</p>
+<h2>⁧מחרוזת קצרה יותר⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧בלי אינדקס⁩</h3><p>⁧שולחים את המחרוזת בלי התו הראשון, עד שהיא ריקה.⁩</p></div>
+<div class="card warn"><h3>⁧מה בא קודם⁩</h3><p>⁧התו הראשון מצורף אחרי התשובה של הקריאה, ולכן המחרוזת מתהפכת.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static string Reverse(string s)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (s.Length &lt;= 1)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return s;</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;return Reverse(s.Substring(1)) + s[0];</span></p>
+<p><span class="ln">6 </span> }</p>
+<p><span class="ln">7 </span> </p>
+<p><span class="ln">8 </span> // Reverse("abcd") = "dcba"</p>
+</div>
+</div>
+</div>
+<aside>שואלים מה יוחזר אם מחליפים את הסדר בשורה 5. התשובה: המחרוזת המקורית.</aside>
+</section><section id="r3-index">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 3⁩</p>
+<h2>⁧אינדקס כפרמטר⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧אותו מערך, תא אחר⁩</h3><p>⁧כל קריאה מטפלת בתא אחד, ומעבירה את שאר המערך לקריאה הבאה.⁩</p></div>
+<div class="card warn"><h3>⁧עוצרים בשוויון לאורך⁩</h3><p>⁧בודקים את תנאי העצירה לפני שניגשים לתא.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int SumArr(int[] a, int i)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;if (i == a.Length)</span></p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;return a[i] + SumArr(a, i + 1);</p>
+<p><span class="ln">6 </span> }</p>
+<p><span class="ln">7 </span> </p>
+<p><span class="ln">8 </span> // a: 3, 8, 1, 6</p>
+<p><span class="ln">9 </span> // SumArr(a, 0) = 18</p>
+<p><span class="ln">10 </span> // SumArr(a, 2) = 7</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 1 CountChar מחזירה 3. בהדגמה 3 שואלים מה מחזירה הקריאה מתא 2.</aside>
+</section><section id="r3-max">
+<p class="eyebrow">⁧שיעור 3 · אחרי הדגמה 4⁩</p>
+<h2>⁧מקסימום במערך⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧הבעיה הכי קטנה⁩</h3><p>⁧תא אחד, שהוא עצמו המקסימום.⁩</p></div>
+<div class="card warn"><h3>⁧שומרים במשתנה⁩</h3><p>⁧קוראים פעם אחת ושומרים את התשובה, ולא קוראים שוב בתוך התנאי.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int MaxArr(int[] a, int i)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (i == a.Length - 1)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return a[i];</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;int m = MaxArr(a, i + 1);</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;if (a[i] &gt; m)</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return a[i];</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;return m;</p>
+<p><span class="ln">9 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 4 מוחזר 8. בהדגמה 5 Find מחזירה 2 עבור 1, ו־1- עבור 9.</aside>
+</section><section id="r3-summary">
+<p class="eyebrow">⁧שיעור 3 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧שתי דרכים להקטין⁩</h2>
+<table class="tbl">
+<tr><th style="width:42%">code</th><th class="he" style="width:58%">⁧מתי⁩</th></tr>
+<tr><td><span class="mono">F(a, i + 1)</span></td><td class="he">⁧מערך, או מחרוזת שלא רוצים להעתיק⁩</td></tr>
+<tr><td><span class="mono">if (i == a.Length)</span></td><td class="he">⁧עצירה כשעברנו את כל התאים⁩</td></tr>
+<tr><td><span class="mono">F(s.Substring(1))</span></td><td class="he">⁧מחרוזת, בלי פרמטר נוסף⁩</td></tr>
+<tr><td><span class="mono">if (s.Length == 0)</span></td><td class="he">⁧עצירה במחרוזת ריקה⁩</td></tr>
+</table>
+<div class="card warn"><h3>⁧כותרת נתונה בבגרות⁩</h3><p>⁧אם הפעולה מקבלת רק מערך, כותבים פעולת עזר עם אינדקס וקוראים לה מתא 0.⁩</p></div>
+<aside>השקף נשאר מוקרן כל זמן התרגול.</aside>
+</section><section id="r3-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 3⁩</p>
+<h2>⁧מה מחזירה הפעולה?⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> static int M(int[] a, int i)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (i == a.Length)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;return M(a, i + 1) * 10 + a[i];</p>
+<p><span class="ln">6 </span> }</p>
+<p><span class="ln">7 </span> <span class="cm">// a: 1, 2, 3</span></p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. הקריאה M(a, 0)⁩</p>
+<p class="answer out fragment">321</p>
+<p class="lead">⁧2. מה היא עושה במערך של ספרות?⁩</p>
+<p class="answer fragment">⁧בונה מספר מהספרות בסדר הפוך⁩</p>
+</div>
+</div>
+<aside>מי שענה 123 לא שם לב שהתא הנוכחי נכנס בסוף, כספרת האחדות.</aside>
+</section><section id="r4-open" class="dark">
+<p class="eyebrow">⁧רקורסיה · שיעור 4⁩</p>
+<h1>⁧רקורסיה בוליאנית⁩</h1>
+<p class="lead">⁧האם קיים איבר מתאים, או שכל האיברים מתאימים?⁩</p>
+<p class="goal">⁧בסוף השיעור: מזהים שאלת קיים ושאלת לכל, וכותבים לכל אחת את התבנית שלה.⁩</p>
+<aside>שתי התבניות האלה חוזרות בעצים בינאריים כמעט בכל בגרות.</aside>
+</section><section id="r4-problem">
+<p class="eyebrow">⁧שיעור 4 · חימום⁩</p>
+<h2>⁧מה מחזירה הקריאה?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧הפעולה עוברת על הספרות של המספר.⁩</p>
+<p class="answer out fragment">True</p>
+<p class="answer out fragment">False</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static bool AllEven(int n)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (n &lt; 10)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return n % 2 == 0;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;if (n % 10 % 2 != 0)</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return false;</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;return AllEven(n / 10);</p>
+<p><span class="ln">8 </span> }</p>
+<p><span class="ln">9 </span> </p>
+<p><span class="ln">10 </span> // AllEven(2486)</p>
+<p><span class="ln">11 </span> // AllEven(2476)</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧מתי אפשר לעצור ולענות לא, ומתי צריך לבדוק עד הסוף?⁩</p></div>
+<aside>מראים שבקריאה על 2476 הפעולה עוצרת כבר בספרה 7, בלי לבדוק את השאר.</aside>
+</section><section id="r4-exists">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 2⁩</p>
+<h2>⁧שאלת קיים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מצאנו, עוצרים⁩</h3><p>⁧ברגע שנמצא איבר מתאים מחזירים אמת.⁩</p></div>
+<div class="card warn"><h3>⁧הגענו לסוף⁩</h3><p>⁧רק אם עברנו על הכל ולא מצאנו מחזירים שקר.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static bool Contains(int[] a, int x, int i)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (i == a.Length)</p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return false;</span></p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;if (a[i] == x)</p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return true;</span></p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;return Contains(a, x, i + 1);</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<aside>שואלים מה יקרה אם בשורה 7 נכתוב החזרה של שקר. התשובה: רק התא הראשון נבדק.</aside>
+</section><section id="r4-forall">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 3⁩</p>
+<h2>⁧שאלת לכל⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧דוגמה נגדית, עוצרים⁩</h3><p>⁧זוג אחד שלא מסודר מספיק כדי להחזיר שקר.⁩</p></div>
+<div class="card warn"><h3>⁧הגענו לסוף⁩</h3><p>⁧לא נמצאה דוגמה נגדית, ולכן מחזירים אמת.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static bool IsSorted(int[] a, int i)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (i &gt;= a.Length - 1)</p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return true;</span></p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;if (a[i] &gt; a[i + 1])</p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return false;</span></p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;return IsSorted(a, i + 1);</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 3 המערך 1, 3, 3, 7 ממוין, והמערך 1, 5, 2 לא ממוין.</aside>
+</section><section id="r4-pal">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 4⁩</p>
+<h2>⁧שני אינדקסים שמתקרבים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧פלינדרום⁩</h3><p>⁧משווים תו מההתחלה לתו מהסוף, ומתקדמים פנימה משני הצדדים.⁩</p></div>
+<div class="card warn"><h3>⁧הקריאה הראשונה⁩</h3><p>⁧שולחים את אפס ואת האורך פחות אחת.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static bool IsPal(string s, int lo, int hi)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (lo &gt;= hi)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return true;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;if (s[lo] != s[hi])</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return false;</p>
+<p><span class="ln">7 </span> <span class="cm">&#160;&#160;&#160;&#160;return IsPal(s, lo + 1, hi - 1);</span></p>
+<p><span class="ln">8 </span> }</p>
+<p><span class="ln">9 </span> </p>
+<p><span class="ln">10 </span> // IsPal("level", 0, 4)</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 5 HasDouble היא שאלת קיים על ספרות: 12334 מחזיר אמת, 1234 מחזיר שקר.</aside>
+</section><section id="r4-summary">
+<p class="eyebrow">⁧שיעור 4 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧שתי התבניות⁩</h2>
+<table class="tbl">
+<tr><th style="width:42%">code</th><th class="he" style="width:58%">⁧מה זה אומר⁩</th></tr>
+<tr><td><span class="mono">if (end) return false;</span></td><td class="he">⁧בקיים: הגענו לסוף ולא מצאנו⁩</td></tr>
+<tr><td><span class="mono">if (match) return true;</span></td><td class="he">⁧בקיים: מצאנו, עוצרים מיד⁩</td></tr>
+<tr><td><span class="mono">if (end) return true;</span></td><td class="he">⁧בלכל: אין דוגמה נגדית⁩</td></tr>
+<tr><td><span class="mono">if (!match) return false;</span></td><td class="he">⁧בלכל: דוגמה נגדית אחת מספיקה⁩</td></tr>
+</table>
+<div class="card warn"><h3>⁧לפני שכותבים⁩</h3><p>⁧שואלים: האם תשובה אחת מספיקה כדי לעצור? כן, זו שאלת קיים.⁩</p></div>
+<aside>השקף נשאר מוקרן כל זמן התרגול.</aside>
+</section><section id="r4-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 4⁩</p>
+<h2>⁧מה בודקת הפעולה?⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> static bool G(int n)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (n == 0)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return false;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;if (n % 10 == 7)</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return true;</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;return G(n / 10);</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. הקריאות G(1737) ו־G(123)⁩</p>
+<p class="answer out fragment">True False</p>
+<p class="lead">⁧2. קיים או לכל?⁩</p>
+<p class="answer fragment">⁧קיים: האם יש במספר את הספרה 7⁩</p>
+</div>
+</div>
+<aside>מי שענה לכל התבלבל בגלל שהבדיקה רצה על כל הספרות. השאלה היא מה מחזירים בעצירה.</aside>
+</section><section id="r5-open" class="dark">
+<p class="eyebrow">⁧רקורסיה · שיעור 5⁩</p>
+<h1>⁧מה הפעולה עושה?⁩</h1>
+<p class="lead">⁧פעולה בלי שם ברור: מריצים, משערים, מנסחים ובודקים.⁩</p>
+<p class="goal">⁧בסוף השיעור: כותבים משפט כללי על פעולה רקורסיבית, ומוצאים קלט שנותן תשובה מבוקשת.⁩</p>
+<aside>זו השאלה הראשונה כמעט בכל בגרות של י"ב: מעקב, ואחריו מה הפעולה עושה.</aside>
+</section><section id="r5-problem">
+<p class="eyebrow">⁧שיעור 5 · חימום⁩</p>
+<h2>⁧מה מחזירות הקריאות?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧מריצים בטבלת מעקב קצרה.⁩</p>
+<p class="answer out fragment">2 0 3</p>
+<p class="answer fragment">⁧השארית של החלוקה של a ב־b⁩</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int What1(int a, int b)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (a &lt; b)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return a;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;return What1(a - b, b);</p>
+<p><span class="ln">6 </span> }</p>
+<p><span class="ln">7 </span> </p>
+<p><span class="ln">8 </span> // What1(17, 5)</p>
+<p><span class="ln">9 </span> // What1(20, 4)</p>
+<p><span class="ln">10 </span> // What1(3, 7)</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧איך עוברים מכמה תשובות למשפט אחד על הפעולה?⁩</p></div>
+<aside>מבקשים קודם את שלוש התשובות, ורק אחר כך את המשפט.</aside>
+</section><section id="r5-steps">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 2⁩</p>
+<h2>⁧ארבעה צעדים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧1. מריצים⁩</h3><p>⁧טבלת מעקב על הקלט שבשאלה.⁩</p></div>
+<div class="card"><h3>⁧2. עוד שני קלטים⁩</h3><p>⁧קלטים קטנים שבוחרים בעצמכם.⁩</p></div>
+<div class="card"><h3>⁧3. משפט על הפרמטרים⁩</h3><p>⁧מה משותף לכל התשובות.⁩</p></div>
+<div class="card warn"><h3>⁧4. מקרה קצה⁩</h3><p>⁧בודקים את המשפט על אפס או על ספרה אחת.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int What2(int n)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (n &lt; 10)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return n;</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;return n % 10 + 10 * What2(n / 100);</span></p>
+<p><span class="ln">6 </span> }</p>
+<p><span class="ln">7 </span> </p>
+<p><span class="ln">8 </span> // What2(123456) = 246</p>
+<p><span class="ln">9 </span> // What2(9876)   = 86</p>
+<p><span class="ln">10 </span> // What2(5)      = 5</p>
+</div>
+</div>
+</div>
+<aside>המשפט: נשארות רק הספרות במקומות האי זוגיים, כשסופרים מימין.</aside>
+</section><section id="r5-reverse">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 3⁩</p>
+<h2>⁧הנדסה הפוכה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧משתמשים במשפט⁩</h3><p>⁧אם הפעולה מחזירה שארית, כל מספר שמתחלק ב־b נותן אפס.⁩</p></div>
+<div class="card warn"><h3>⁧לא מנחשים⁩</h3><p>⁧קלט שנמצא בניסוי וטעייה בודקים בהרצה לפני שכותבים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // What1 returns a % b</p>
+<p><span class="ln">2 </span> </p>
+<p><span class="ln">3 </span> What1(12, 3)   // 0</p>
+<p><span class="ln">4 </span> What1(21, 7)   // 0</p>
+<p><span class="ln">5 </span> What1(0, 5)    // 0</p>
+</div>
+</div>
+</div>
+<aside>שואלים: איזה קלט של What2 מחזיר 99? כל מספר בן ארבע ספרות שהספרות שלו במקום השני והרביעי משמאל הן 9, כמו 1919.</aside>
+</section><section id="r5-calls">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 5⁩</p>
+<h2>⁧שתי מלכודות⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧שתי קריאות זהות⁩</h3><p>⁧הערך הוא 16, אבל יש 31 קריאות. מספר הקריאות מוכפל בכל רמה.⁩</p></div>
+<div class="card warn"><h3>⁧הדפסה אחרי הקריאה⁩</h3><p>⁧הספרות מודפסות משמאל לימין, כי ההדפסה מחכה לחזרה.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int P(int n)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (n == 0)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 1;</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;return P(n - 1) + P(n - 1);</span></p>
+<p><span class="ln">6 </span> }</p>
+<p><span class="ln">7 </span> </p>
+<p><span class="ln">8 </span> static void Pr(int n)</p>
+<p><span class="ln">9 </span> {</p>
+<p><span class="ln">10 </span> &#160;&#160;&#160;&#160;if (n &gt; 0)</p>
+<p><span class="ln">11 </span> &#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">12 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Pr(n / 10);</span></p>
+<p><span class="ln">13 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (n % 10 % 2 == 0)</p>
+<p><span class="ln">14 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Console.Write(n % 10);</p>
+<p><span class="ln">15 </span> &#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">16 </span> }</p>
+<p><span class="ln">17 </span> // Pr(41728) prints 428</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 4 P(4) מחזירה 16 עם 31 קריאות. בהדגמה 5 Pr מדפיסה את הספרות הזוגיות לפי הסדר.</aside>
+</section><section id="r5-summary">
+<p class="eyebrow">⁧שיעור 5 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧איך כותבים משפט טוב⁩</h2>
+<table class="tbl">
+<tr><th class="he" style="width:50%">⁧משפט חלש⁩</th><th class="he" style="width:50%">⁧משפט טוב⁩</th></tr>
+<tr><td class="he">⁧בודקת כל ספרה ומוסיפה אחד⁩</td><td class="he">⁧סופרת כמה ספרות של המספר גדולות מהספרה שקיבלה⁩</td></tr>
+<tr><td class="he">⁧עוברת על המספר ומחלקת בעשר⁩</td><td class="he">⁧מחזירה אמת אם כל הספרות של n אי זוגיות⁩</td></tr>
+<tr><td class="he">⁧מחליפה תווים⁩</td><td class="he">⁧מחזירה את המחרוזת בסדר הפוך⁩</td></tr>
+</table>
+<div class="card warn"><h3>⁧הבדיקה⁩</h3><p>⁧המשפט מדבר על הפרמטרים ועל הערך המוחזר, ולא על השורות בקוד.⁩</p></div>
+<aside>השקף נשאר מוקרן כל זמן התרגול.</aside>
+</section><section id="r5-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 5⁩</p>
+<h2>⁧הפעולה מהדגמה 2⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> static int What2(int n)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (n &lt; 10)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return n;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;return n % 10 + 10 * What2(n / 100);</p>
+<p><span class="ln">6 </span> }</p>
+<p><span class="ln">7 </span> </p>
+<p><span class="ln">8 </span> // What2(7531)</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה מוחזר בקריאה שמתחת לקוד?⁩</p>
+<p class="answer out fragment">51</p>
+<p class="lead">⁧2. מספר בן ארבע ספרות שעבורו מוחזר 99⁩</p>
+<p class="answer out fragment">1919</p>
+</div>
+</div>
+<aside>כל מספר מהצורה x9x9 מתאים. מי שענה 9999 צדק גם הוא.</aside>
+</section><section id="r6-open" class="dark">
+<p class="eyebrow">⁧רקורסיה · שיעור 6⁩</p>
+<h1>⁧רקורסיה בשאלות בגרות⁩</h1>
+<p class="lead">⁧רקורסיה על תור, על מערך של עצמים ועל חצאי מערך.⁩</p>
+<p class="goal">⁧בסוף השיעור: מזהים מה קטן בכל קריאה, ויודעים לומר מה נשאר בתור אחרי הפעולה.⁩</p>
+<aside>שיעור סיכום של היחידה. כל הדגמה היא חלק משאלת בגרות.</aside>
+</section><section id="r6-problem">
+<p class="eyebrow">⁧שיעור 6 · חימום⁩</p>
+<h2>⁧מה מוחזר, ומה נשאר בתור?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧התור מכיל מהראש את 1, 2, 3.⁩</p>
+<p class="answer out fragment">6</p>
+<p class="answer out fragment">QueueHead[]</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int SumQ(Queue&lt;int&gt; q)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (q.IsEmpty())</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;int x = q.Remove();</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;return x + SumQ(q);</p>
+<p><span class="ln">7 </span> }</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧מה קטן בכל קריאה, כשאין אינדקס?⁩</p></div>
+<aside>התשובה: התור עצמו קטן, כי מוציאים ממנו איבר לפני הקריאה.</aside>
+</section><section id="r6-queue">
+<p class="eyebrow">⁧שיעור 6 · אחרי הדגמה 2⁩</p>
+<h2>⁧הכנסה אחרי הקריאה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧הראשון שהוצא⁩</h3><p>⁧מוכנס אחרון, כי ההכנסה מחכה עד שכל הקריאות חוזרות.⁩</p></div>
+<div class="card warn"><h3>⁧התוצאה⁩</h3><p>⁧התור מתהפך. כך מחזירים איברים לתור בסדר הפוך.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static void Rev(Queue&lt;int&gt; q)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (!q.IsEmpty())</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;int x = q.Remove();</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Rev(q);</p>
+<p><span class="ln">7 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;q.Insert(x);</span></p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">9 </span> }</p>
+<p><span class="ln">10 </span> </p>
+<p><span class="ln">11 </span> // before: QueueHead[1,2,3]</p>
+<p><span class="ln">12 </span> // after:  QueueHead[3,2,1]</p>
+</div>
+</div>
+</div>
+<aside>שואלים מה יקרה אם נחליף את שורות 6 ו־7. התשובה: הקריאות לא ייגמרו, כי התור לא קטן.</aside>
+</section><section id="r6-objects">
+<p class="eyebrow">⁧שיעור 6 · אחרי הדגמה 3⁩</p>
+<h2>⁧מערך של עצמים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧אותה תבנית⁩</h3><p>⁧אינדקס שגדל באחד, ועצירה בסוף המערך.⁩</p></div>
+<div class="card warn"><h3>⁧גישה לתכונה⁩</h3><p>⁧על התא קוראים פעולה של המחלקה, כמו GetSize שמחזירה את הגודל.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int CountBig(Cube[] arr, int i, int k)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (i == arr.Length)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 0;</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;if (arr[i].GetSize() &gt; k)</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return 1 + CountBig(arr, i + 1, k);</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;return CountBig(arr, i + 1, k);</p>
+<p><span class="ln">8 </span> }</p>
+<p><span class="ln">9 </span> </p>
+<p><span class="ln">10 </span> // red3 blue7 green8 red6, k = 5: 3</p>
+</div>
+</div>
+</div>
+<aside>המחלקה Cube היא זו מהחזרה על מחלקות. היא נמצאת בפרויקט.</aside>
+</section><section id="r6-half">
+<p class="eyebrow">⁧שיעור 6 · אחרי הדגמה 5⁩</p>
+<h2>⁧חצי מערך ופעולת עזר⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧שתי קריאות על חצאים⁩</h3><p>⁧עוצרים כשנשאר תא אחד, ומשלבים את שתי התשובות.⁩</p></div>
+<div class="card warn"><h3>⁧פעולת עזר⁩</h3><p>⁧בהדגמה 5 שאלת לכל משתמשת בסכום הספרות מסעיף א.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> static int MaxHalf(int[] a, int lo, int hi)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;if (lo == hi)</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return a[lo];</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;int mid = (lo + hi) / 2;</p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;int left = MaxHalf(a, lo, mid);</span></p>
+<p><span class="ln">7 </span> <span class="cm">&#160;&#160;&#160;&#160;int right = MaxHalf(a, mid + 1, hi);</span></p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;if (left &gt; right)</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return left;</p>
+<p><span class="ln">10 </span> &#160;&#160;&#160;&#160;return right;</p>
+<p><span class="ln">11 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 4 המערך 3, 8, 1, 6 מחזיר 8. בהדגמה 5 המערך 12, 30, 111 מחזיר אמת, כי לכל האיברים סכום ספרות 3.</aside>
+</section><section id="r6-summary">
+<p class="eyebrow">⁧שיעור 6 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧מה קטן בכל קריאה⁩</h2>
+<table class="tbl">
+<tr><th class="he" style="width:34%">⁧מה קטן⁩</th><th class="he" style="width:33%">⁧עצירה⁩</th><th class="he" style="width:33%">⁧על מה⁩</th></tr>
+<tr><td class="he">⁧מוציאים איבר אחד⁩</td><td class="he">⁧התור ריק⁩</td><td class="he">⁧תור⁩</td></tr>
+<tr><td class="he">⁧האינדקס גדל באחד⁩</td><td class="he">⁧הגענו לאורך⁩</td><td class="he">⁧מערך של עצמים⁩</td></tr>
+<tr><td class="he">⁧הטווח מתחלק לשניים⁩</td><td class="he">⁧נשאר תא אחד⁩</td><td class="he">⁧חצי מערך⁩</td></tr>
+</table>
+<div class="card warn"><h3>⁧בתשובה בבגרות⁩</h3><p>⁧כותבים אם התור נשמר, ומה הוא מכיל בסוף.⁩</p></div>
+<aside>השקף נשאר מוקרן כל זמן התרגול.</aside>
+</section><section id="r6-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 6⁩</p>
+<h2>⁧התור מכיל מהראש את 4, 7, 9⁩</h2>
+<div class="row">
+<div class="col">
+<div class="code">
+<p><span class="ln">1 </span> Rev(q);</p>
+<p><span class="ln">2 </span> Console.WriteLine(q);</p>
+<p><span class="ln">3 </span> </p>
+<p><span class="ln">4 </span> // new queue: 4, 7, 9</p>
+<p><span class="ln">5 </span> Console.WriteLine(SumQ(q));</p>
+<p><span class="ln">6 </span> Console.WriteLine(q);</p>
+</div>
+</div>
+<div class="col">
+<p class="lead">⁧1. מה מודפס אחרי ההיפוך?⁩</p>
+<p class="answer out fragment">QueueHead[9,7,4]</p>
+<p class="lead">⁧2. מה מוחזר, ומה נשאר בתור?⁩</p>
+<p class="answer out fragment">20 QueueHead[]</p>
+</div>
+</div>
+<aside>מי שכתב שהתור נשמר אחרי הסכום חוזר לשקף החימום.</aside>
+</section></div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

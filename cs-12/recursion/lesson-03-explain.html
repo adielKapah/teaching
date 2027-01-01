@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>רקורסיה, שיעור 3 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/recursion/index.html">רקורסיה</a></nav>
+<p class="dl">⬇ <a href="lesson-03-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="רקורסיה-שיעור-3-הסבר">רקורסיה, שיעור 3 – הסבר</h1>
+<p>שם: ______________ כיתה: ________</p>
+<p>במספר הקטנו את הבעיה עם n / 10. במחרוזת ובמערך יש שתי דרכים להקטין את
+הבעיה:</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 51%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>דרך</th>
+<th>מה עושים</th>
+<th>תנאי עצירה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>פרמטר אינדקס i</td>
+<td>מעבירים את אותו מערך או מחרוזת, ומגדילים את i</td>
+<td>i שווה לאורך</td>
+</tr>
+<tr class="even">
+<td>מחרוזת קצרה יותר</td>
+<td>שולחים את s.Substring(1), בלי התו הראשון</td>
+<td>מחרוזת ריקה</td>
+</tr>
+</tbody>
+</table>
+<h2 id="אינדקס-כפרמטר">אינדקס כפרמטר</h2>
+<pre class="csharp"><code>1 static int SumArr(int[] a, int i)
+2 {
+3 if (i == a.Length)
+4 return 0;
+5 return a[i] + SumArr(a, i + 1);
+6 }</code></pre>
+<p>הקריאה הראשונה היא SumArr(a, 0). כל קריאה מטפלת בתא i, ומשאירה את שאר
+המערך לקריאה הבאה. עבור המערך 3, 8, 1, 6 מוחזר 18.</p>
+<h2 id="מקסימום-במערך">מקסימום במערך</h2>
+<pre class="csharp"><code>1 static int MaxArr(int[] a, int i)
+2 {
+3 if (i == a.Length - 1)
+4 return a[i];
+5 int m = MaxArr(a, i + 1);
+6 if (a[i] &gt; m)
+7 return a[i];
+8 return m;
+9 }</code></pre>
+<p>כאן הבעיה הכי קטנה היא תא אחד, כי למערך ריק אין מקסימום. בשורה 5
+שומרים את התשובה במשתנה, כדי לא לקרוא לפעולה פעמיים.</p>
+<h2 id="מחרוזת-קצרה-יותר">מחרוזת קצרה יותר</h2>
+<pre class="csharp"><code>1 static string Reverse(string s)
+2 {
+3 if (s.Length &lt;= 1)
+4 return s;
+5 return Reverse(s.Substring(1)) + s[0];
+6 }</code></pre>
+<p>Reverse(“abcd”) מחזירה dcba: ההיפוך של bcd, ואחריו התו a.</p>
+<h2 id="שימו-לב">שימו לב</h2>
+<ul>
+<li><p><strong>תנאי העצירה בא לפני הגישה לתא.</strong> אם בודקים i גדול
+מהאורך במקום שווה לו, מגיעים לתא שלא קיים ומקבלים שגיאה
+IndexOutOfRangeException.</p></li>
+<li><p><strong>פעולה שמחפשת</strong> מחזירה תשובה מיד כשמצאה, ומחזירה 1-
+רק בתנאי העצירה.</p></li>
+<li><p><strong>בבגרות הכותרת נתונה.</strong> אם כתוב שהפעולה מקבלת רק
+מערך, כותבים פעולת עזר עם אינדקס, והפעולה המקורית קוראת לה עם
+0.</p></li>
+</ul>
+
+</main></body></html>

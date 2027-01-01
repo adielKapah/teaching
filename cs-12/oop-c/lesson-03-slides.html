@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP ג&#x27; – שיעור 3: ממשקים</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>
+:root{--dark:#14213D;--light:#F7F5EF;--ink:#1C2430;--soft:#4A5568;--acc:#B4521A;--acc2:#1F6F7F;--ans:#E9F2F1;--code:#1E2433;--codeink:#E8EDF5;--exit:#F2C14E;}
+body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;background:var(--light);direction:rtl;text-align:right;display:flex;flex-direction:column;gap:28px;font-family:'Rubik',Arial,sans-serif;}
+section.dark{background:var(--dark);color:#F2F4F8;}
+section.ans{background:var(--ans);}
+section.exit{background:var(--exit);}
+section.cover{background:var(--dark);color:#F2F4F8;justify-content:center;}
+h1{font-size:96px;font-weight:700;line-height:1.1;}
+h2{font-size:56px;font-weight:700;line-height:1.15;color:var(--dark);}
+section.dark h2,section.cover h2{color:#F2F4F8;}
+h3{font-size:36px;font-weight:600;line-height:1.2;color:var(--dark);}
+p{font-size:36px;line-height:1.45;}
+.eyebrow{font-size:26px;font-weight:600;color:var(--acc);letter-spacing:1px;}
+section.ans .eyebrow{color:var(--acc2);}
+section.dark .eyebrow,section.cover .eyebrow{color:#F2C14E;}
+section.exit .eyebrow{color:#5A3A00;}
+.sub{font-size:36px;color:#BFD8D5;}
+.big{font-size:46px;font-weight:600;line-height:1.3;}
+.muted{color:var(--soft);font-size:30px;}
+.ic{color:#1F5F99;}
+section.dark .ic,section.cover .ic{color:#9CC9FF;}
+ul.bl{font-size:36px;line-height:1.5;padding-right:44px;}
+ul.bl li{margin-bottom:12px;}
+.code{direction:ltr;text-align:left;background:var(--code);border-radius:14px;padding:24px 32px;align-self:flex-start;}
+.code p{white-space:nowrap;font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.5;color:var(--codeink);direction:ltr;text-align:left;}
+.code.sm p{font-size:24px;line-height:1.4;}
+.code.xs p{line-height:1.3;}
+.code .cm{color:#8FA3BF;}
+.codelbl{font-size:26px;font-weight:600;color:var(--soft);}
+.out{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:6px 18px;color:var(--ink);}
+.rowline{display:flex;flex-direction:row;align-items:center;gap:20px;}
+.cols{display:flex;flex-direction:row;gap:56px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.colnar{display:flex;flex-direction:column;gap:20px;}
+.card{background:#FFFFFF;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc2);}
+section.ans .card{background:#FBFDFD;}
+.chain{direction:ltr;display:flex;flex-direction:row;align-items:flex-start;gap:14px;align-self:flex-start;}
+.ncol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.hv{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;font-weight:700;color:var(--acc2);padding:14px 4px;}
+.node{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;font-weight:700;background:#FFFFFF;border:3px solid var(--dark);border-radius:12px;padding:10px 26px;color:var(--ink);text-align:center;}
+.node.lost{border:3px dashed #A0AEC0;color:#8A94A6;background:#EEF0F3;}
+.node.hl{background:#FDE7C8;}
+.arr{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;color:var(--dark);padding:12px 0;}
+.nul{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;color:var(--soft);padding:14px 0;}
+.plab{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;font-weight:700;color:var(--acc);text-align:center;}
+.trow{display:flex;flex-direction:row;gap:0;border-bottom:2px solid #D5DCE3;align-items:stretch;}
+.trow.th{border-bottom:3px solid var(--dark);}
+.tc{padding:10px 16px;font-size:30px;line-height:1.35;}
+.trow.th .tc{font-weight:700;color:var(--dark);}
+.tc.l{direction:ltr;text-align:left;font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tbl{display:flex;flex-direction:column;align-self:stretch;}
+.pill{font-size:28px;font-weight:600;background:var(--dark);color:#F2F4F8;border-radius:40px;padding:6px 22px;align-self:flex-start;}
+.rule{font-size:44px;font-weight:700;color:var(--dark);background:#FFFFFF;border-right:12px solid var(--acc);padding:24px 32px;border-radius:8px;}
+.code.tiny p{font-size:20px;line-height:1.28;}
+.tc.c{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tree{direction:ltr;align-self:flex-start;}
+.trees{display:flex;flex-direction:row;gap:56px;align-items:flex-end;direction:rtl;align-self:flex-start;}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.tlab{font-family:'Rubik',Arial,sans-serif;font-size:28px;font-weight:600;color:var(--acc2);text-align:center;direction:rtl;}
+
+.small{font-size:30px;line-height:1.4;}
+.tc p{font-size:inherit;line-height:inherit;}
+.steps{display:flex;flex-direction:row;gap:28px;align-self:stretch;}
+.step{flex:1;background:#FFFFFF;border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--acc);}
+.step .num{font-family:'JetBrains Mono','Courier New',monospace;font-size:56px;font-weight:700;color:var(--acc);}
+.step p{font-size:32px;line-height:1.4;}
+.verdict{font-size:40px;font-weight:700;color:var(--acc2);}
+.code .ln{color:#6B7A90;}
+.objrow{display:flex;flex-direction:row;gap:28px;align-items:stretch;align-self:flex-start;}
+.obj{background:#FFFFFF;border:3px solid var(--dark);border-radius:14px;padding:18px 28px;display:flex;flex-direction:column;gap:6px;}
+.obj.cls{background:var(--dark);border-color:var(--dark);}
+.obj .on{font-size:28px;font-weight:600;color:var(--acc2);}
+.obj.cls .on{color:#F2C14E;}
+.obj .ov{font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;font-weight:700;color:var(--ink);direction:ltr;text-align:left;}
+.obj.cls .ov{color:#F2F4F8;}
+.ok{color:#1F6F4A;font-weight:700;}
+.bad{color:#A3361A;font-weight:700;}
+section.dark .card p{color:var(--ink);}
+section.dark .card .ic{color:#1F5F99;}
+.tc.n{text-align:center;direction:ltr;font-family:'JetBrains Mono','Courier New',monospace;}
+.tc.hc{text-align:center;}
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/oop-c/index.html">OOP ג&#x27;</a></nav>
+<h1>OOP ג&#x27; – שיעור 3: ממשקים</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s001" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">OOP ג' · י"ב</p>
+<h1>שיעור 3 – ממשקים</h1>
+<p class="sub">interface: יכולת משותפת לעצמים ממשפחות שונות</p></section>
+<section id="s002" class="" dir="rtl" lang="he">
+<p class="eyebrow">חזרה מרווחת · 10 דקות</p>
+<h2>מהשיעור הקודם: abstract</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;abstract&nbsp;class&nbsp;Pet</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;abstract&nbsp;string&nbsp;Sound();</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;Hello()&nbsp;{&nbsp;return&nbsp;"I&nbsp;say&nbsp;"&nbsp;+&nbsp;Sound();&nbsp;}</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Cat&nbsp;:&nbsp;Pet</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;Sound()&nbsp;{&nbsp;return&nbsp;"Meow";&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><p>1. האם <span class="ic">&lrm;Pet p = new Pet();&lrm;</span> מתקמפלת?</p><p>2. מה מחזירה <span class="ic">&lrm;new Cat().Hello()&lrm;</span>?</p><p>3. מה יקרה אם נמחק את שורה 8?</p></div></div>
+<aside>1) לא: אי אפשר ליצור עצם ממחלקה מופשטת. 2) I say Meow: Hello באב קוראת ל-Sound, ורצה הגרסה של העצם. 3) שגיאת הידור: Cat לא מופשטת ולא מימשה את Sound.</aside></section>
+<section id="s003" class="" dir="rtl" lang="he">
+<p class="eyebrow">הבעיה</p>
+<h2>יכולת שחוצה את עץ הירושה</h2>
+<div class="cols"><div class="col">
+<div class="card"><h3>מוצרים בחנות (יורשים מ-Item)</h3><p>Book, Laptop – נשלחים בדואר, יש להם משקל.</p><p>GiftCard – קוד דיגיטלי, אין מה לשלוח.</p></div>
+<div class="card"><h3>לא מוצר בכלל</h3><p>Letter – מכתב. גם הוא נשלח ויש לו משקל.</p></div></div>
+<div class="col"><p class="big">רוצים להעמיס על משאית "כל מה שאפשר לשלוח".</p>
+<p>אב משותף לא מתאים: Item כולל גם GiftCard, ו-Letter בכלל לא Item.</p>
+<p>ב-C# מחלקה יורשת ממחלקה אחת בלבד. מה עושים?</p></div></div>
+<aside>לתת לתלמידים לנסות להציע פתרון לפני שמראים interface. רוב ההצעות יהיו להוסיף Weight ל-Item – להראות שאז GiftCard מקבלת משקל שאין לה, ו-Letter עדיין בחוץ.</aside></section>
+<section id="s004" class="" dir="rtl" lang="he">
+<p class="eyebrow">הפתרון</p>
+<h2>interface: רשימת פעולות שמחלקה מתחייבת לממש</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;interface&nbsp;IShippable</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;Weight();</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Book&nbsp;:&nbsp;Item,&nbsp;IShippable</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;pages;</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Book(string&nbsp;name,&nbsp;int&nbsp;price,&nbsp;int&nbsp;pages)&nbsp;:&nbsp;base(name,&nbsp;price)</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;this.pages&nbsp;=&nbsp;pages;&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;int&nbsp;Weight()&nbsp;{&nbsp;return&nbsp;pages&nbsp;*&nbsp;2;&nbsp;}</p><p><span class="ln">11</span>&nbsp;&nbsp;}</p><p><span class="ln">12</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Letter&nbsp;:&nbsp;IShippable</p><p><span class="ln">13</span>&nbsp;&nbsp;{</p><p><span class="ln">14</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;int&nbsp;Weight()&nbsp;{&nbsp;return&nbsp;20;&nbsp;}</p><p><span class="ln">15</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><p>שורה 3: חתימה בלבד, בלי public ובלי גוף.</p><p>שורה 5: קודם מחלקת האב, אחר כך הממשקים.</p><p>שורה 10: המימוש public, ו<b>בלי override</b>.</p><p>שורה 12: Letter לא יורשת מאף מחלקה, ובכל זאת IShippable.</p></div></div>
+<aside>השם מתחיל ב-I לפי המוסכמה. אם Book לא מממשת את Weight – שגיאת הידור, בדיוק כמו פעולה abstract.</aside></section>
+<section id="s005" class="" dir="rtl" lang="he">
+<p class="eyebrow">ארבעה כללים</p>
+<h2>מה מותר בממשק ומה לא</h2>
+<div class="steps">
+<div class="step"><p class="num">1</p><h3>אין עצמים</h3><p><span class="ic">&lrm;new IShippable()&lrm;</span> – שגיאת הידור. כמו מחלקה מופשטת.</p></div>
+<div class="step"><p class="num">2</p><h3>אין תכונות ואין בנאי</h3><p>רק חתימות של פעולות. המצב נשמר במחלקות שמממשות.</p></div>
+<div class="step"><p class="num">3</p><h3>הרבה ממשקים</h3><p>אב אחד בלבד, אבל ממשקים כמה שרוצים: <span class="ic">&lrm;class A : B, I1, I2&lrm;</span></p></div>
+<div class="step"><p class="num">4</p><h3>ממשק הוא טיפוס</h3><p>אפשר הפניה ומערך מטיפוס ממשק: <span class="ic">&lrm;IShippable[] box&lrm;</span></p></div>
+</div>
+<aside>בגרסאות חדשות של C# יש גם פעולות עם גוף בממשק (default). לא לומדים את זה ולא נשאל עליו.</aside></section>
+<section id="s006" class="" dir="rtl" lang="he">
+<p class="eyebrow">ממשק כטיפוס</p>
+<h2>מערך של "כל מה שאפשר לשלוח"</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;IShippable[]&nbsp;box&nbsp;=&nbsp;{&nbsp;new&nbsp;Book("C#",&nbsp;90,&nbsp;300),</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new&nbsp;Letter(),</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new&nbsp;Laptop("Dell",&nbsp;3000,&nbsp;1800)&nbsp;};</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;int&nbsp;sum&nbsp;=&nbsp;0;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;for&nbsp;(int&nbsp;i&nbsp;=&nbsp;0;&nbsp;i&nbsp;&lt;&nbsp;box.Length;&nbsp;i++)</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum&nbsp;+=&nbsp;box[i].Weight();</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine(sum);</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><p>מה יודפס?</p><p class="muted">ספר: 2 גרם לעמוד. מחשב: המשקל בגרמים.</p>
+<div class="out">600</div><div class="out">620</div><div class="out">2420</div>
+<p>בכל איבר רצה ה-Weight של העצם עצמו.</p></div></div>
+<aside>לחשוף את הפלט שורה אחרי שורה. המערך מחזיק עצמים משלוש מחלקות, ששתיים מהן Item ואחת לא.</aside></section>
+<section id="s007" class="" dir="rtl" lang="he">
+<p class="eyebrow">תרגול · מה מתקמפל?</p>
+<h2>לכל שורה: תקין, שגיאת הידור או שגיאת ריצה</h2>
+<div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;IShippable&nbsp;s1&nbsp;=&nbsp;new&nbsp;Book("C#",&nbsp;90,&nbsp;300);</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;Item&nbsp;it&nbsp;=&nbsp;new&nbsp;Letter();</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;string&nbsp;n&nbsp;=&nbsp;s1.GetName();</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;string&nbsp;n2&nbsp;=&nbsp;((Book)s1).GetName();</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;IShippable&nbsp;s2&nbsp;=&nbsp;new&nbsp;GiftCard(50);</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;Item&nbsp;it2&nbsp;=&nbsp;new&nbsp;Laptop("Dell",&nbsp;3000,&nbsp;1800);</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;int&nbsp;w&nbsp;=&nbsp;it2.Weight();</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;IShippable&nbsp;s3&nbsp;=&nbsp;(IShippable)it2;</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;Item&nbsp;it3&nbsp;=&nbsp;new&nbsp;GiftCard(50);</p><p><span class="ln">10</span>&nbsp;&nbsp;IShippable&nbsp;s4&nbsp;=&nbsp;(IShippable)it3;</p><p><span class="ln">11</span>&nbsp;&nbsp;Book&nbsp;b&nbsp;=&nbsp;s1;</p></div>
+<p class="muted">GetName מוגדרת ב-Item. כל שורה נבדקת לבד.</p>
+<aside>לעבוד בזוגות 4 דקות. להזכיר: הקומפיילר מסתכל רק על טיפוס ההפניה.</aside></section>
+<section id="s008" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">תשובות</p>
+<h2>הקומפיילר רואה את ההפניה, הריצה רואה את העצם</h2>
+<div class="tbl"><div class="trow th"><div class="tc" style="width:160px"><p>שורה</p></div><div class="tc" style="width:260px"><p>תשובה</p></div><div class="tc" style="width:900px"><p>למה</p></div></div><div class="trow"><div class="tc" style="width:160px"><p>1</p></div><div class="tc" style="width:260px"><p>תקין</p></div><div class="tc" style="width:900px"><p>Book מממשת IShippable</p></div></div><div class="trow"><div class="tc" style="width:160px"><p>2</p></div><div class="tc" style="width:260px"><p><span class="bad">הידור</span></p></div><div class="tc" style="width:900px"><p>Letter לא יורשת מ-Item</p></div></div><div class="trow"><div class="tc" style="width:160px"><p>3</p></div><div class="tc" style="width:260px"><p><span class="bad">הידור</span></p></div><div class="tc" style="width:900px"><p>בממשק אין GetName</p></div></div><div class="trow"><div class="tc" style="width:160px"><p>4</p></div><div class="tc" style="width:260px"><p>תקין</p></div><div class="tc" style="width:900px"><p>הסבה ל-Book, ושם יש GetName</p></div></div><div class="trow"><div class="tc" style="width:160px"><p>5</p></div><div class="tc" style="width:260px"><p><span class="bad">הידור</span></p></div><div class="tc" style="width:900px"><p>GiftCard לא מממשת IShippable</p></div></div><div class="trow"><div class="tc" style="width:160px"><p>7</p></div><div class="tc" style="width:260px"><p><span class="bad">הידור</span></p></div><div class="tc" style="width:900px"><p>ב-Item אין Weight</p></div></div><div class="trow"><div class="tc" style="width:160px"><p>8</p></div><div class="tc" style="width:260px"><p>תקין</p></div><div class="tc" style="width:900px"><p>הסבה מפורשת, והעצם הוא Laptop</p></div></div><div class="trow"><div class="tc" style="width:160px"><p>10</p></div><div class="tc" style="width:260px"><p><span class="bad">ריצה</span></p></div><div class="tc" style="width:900px"><p>מתקמפל, אבל העצם GiftCard</p></div></div><div class="trow"><div class="tc" style="width:160px"><p>11</p></div><div class="tc" style="width:260px"><p><span class="bad">הידור</span></p></div><div class="tc" style="width:900px"><p>חסרה הסבה: <span class="ic">&lrm;(Book)s1&lrm;</span></p></div></div></div>
+<p class="small">שורות 6 ו-9 תקינות. שורה 10: הסבה ממחלקה לממשק תמיד עוברת הידור, כי אולי בן של Item מממש את הממשק.</p>
+<aside>שורה 10 היא המפתיעה: InvalidCastException בזמן ריצה. להשוות לשורה 5, שבה אין הסבה ולכן שגיאת הידור.</aside></section>
+<section id="s009" class="" dir="rtl" lang="he">
+<p class="eyebrow">ממשק בתוך מחלקה מכילה</p>
+<h2>עגלת קניות: משקל רק למה שנשלח</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Cart</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;Item[]&nbsp;items;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;count;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;int&nbsp;TotalWeight()</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;grams&nbsp;=&nbsp;0;</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(int&nbsp;i&nbsp;=&nbsp;0;&nbsp;i&nbsp;&lt;&nbsp;count;&nbsp;i++)</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(items[i]&nbsp;is&nbsp;IShippable)</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;grams&nbsp;+=&nbsp;((IShippable)items[i]).Weight();</p><p><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;grams;</p><p><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">13</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><p>שורה 9: <span class="ic">&lrm;is&lrm;</span> עובד גם עם ממשק: "העצם מממש את IShippable?"</p><p>שורה 10: הסבה לממשק, ואז אפשר לקרוא ל-Weight.</p><p>GiftCard פשוט מדולגת.</p><p class="muted">סיבוכיות: O(n), כאשר n = count.</p></div></div>
+<aside>בבגרות לפעמים אסור is. אז הפתרון: Weight וירטואלית ב-Item שמחזירה 0, כמו בשיעור הקודם. נשווה בשקף הבא.</aside></section>
+<section id="s010" class="" dir="rtl" lang="he">
+<p class="eyebrow">השוואה</p>
+<h2>ממשק או מחלקה מופשטת?</h2>
+<div class="tbl"><div class="trow th"><div class="tc" style="width:380px"><p></p></div><div class="tc" style="width:560px"><p>מחלקה מופשטת</p></div><div class="tc" style="width:560px"><p>ממשק</p></div></div><div class="trow"><div class="tc" style="width:380px"><p>תכונות ובנאי</p></div><div class="tc" style="width:560px"><p>יש</p></div><div class="tc" style="width:560px"><p>אין</p></div></div><div class="trow"><div class="tc" style="width:380px"><p>פעולות עם גוף</p></div><div class="tc" style="width:560px"><p>יש, לצד פעולות abstract</p></div><div class="tc" style="width:560px"><p>אין (רק חתימות)</p></div></div><div class="trow"><div class="tc" style="width:380px"><p>כמה אפשר לרשת</p></div><div class="tc" style="width:560px"><p>אחת</p></div><div class="tc" style="width:560px"><p>כמה שרוצים</p></div></div><div class="trow"><div class="tc" style="width:380px"><p>מילה במימוש</p></div><div class="tc" style="width:560px"><p>override</p></div><div class="tc" style="width:560px"><p>בלי מילה, רק public</p></div></div><div class="trow"><div class="tc" style="width:380px"><p>מתי</p></div><div class="tc" style="width:560px"><p>משפחה עם קוד משותף</p></div><div class="tc" style="width:560px"><p>יכולת לעצמים ממשפחות שונות</p></div></div></div>
+<p class="small">ב-Item יש name ו-price משותפים, לכן מחלקה מופשטת. "אפשר לשלוח" עובר בין משפחות, לכן ממשק.</p></section>
+<section id="s011" class="" dir="rtl" lang="he">
+<p class="eyebrow">אתגר · דגש C#</p>
+<h2>ממשק, virtual והסתרה ביחד</h2>
+<div class="cols"><div class="colnar"><div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;interface&nbsp;ISound&nbsp;{&nbsp;string&nbsp;Sound();&nbsp;}</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Animal&nbsp;:&nbsp;ISound</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;virtual&nbsp;string&nbsp;Sound()&nbsp;{&nbsp;return&nbsp;"...";&nbsp;}</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Dog&nbsp;:&nbsp;Animal</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;override&nbsp;string&nbsp;Sound()&nbsp;{&nbsp;return&nbsp;"Woof";&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Puppy&nbsp;:&nbsp;Dog</p><p><span class="ln">11</span>&nbsp;&nbsp;{</p><p><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;new&nbsp;string&nbsp;Sound()&nbsp;{&nbsp;return&nbsp;"Yip";&nbsp;}</p><p><span class="ln">13</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><p>מה יודפס?</p><div class="code"><p>ISound s = new Puppy();</p><p>Console.WriteLine(s.Sound());</p><p>Dog d = new Puppy();</p><p>Console.WriteLine(d.Sound());</p><p>Puppy p = new Puppy();</p><p>Console.WriteLine(p.Sound());</p></div></div></div></section>
+<section id="s012" class="ans" dir="rtl" lang="he">
+<p class="eyebrow">פתרון</p>
+<h2>אותם שלושה שלבים, גם דרך ממשק</h2>
+<div class="tbl">
+<div class="trow th"><div class="tc" style="width:420px"><p>קריאה</p></div><div class="tc" style="width:240px"><p>פלט</p></div><div class="tc" style="width:860px"><p>הסבר</p></div></div>
+<div class="trow"><div class="tc l" style="width:420px"><p>s.Sound()</p></div><div class="tc l" style="width:240px"><p>Woof</p></div><div class="tc" style="width:860px"><p>הממשק מחובר ל-Sound של Animal, שהיא virtual. בזמן ריצה רצה הדריסה האחרונה: של Dog. ה-new של Puppy לא דורס.</p></div></div>
+<div class="trow"><div class="tc l" style="width:420px"><p>d.Sound()</p></div><div class="tc l" style="width:240px"><p>Woof</p></div><div class="tc" style="width:860px"><p>אותו היגיון: הפניה מטיפוס Dog, ו-Puppy רק מסתירה.</p></div></div>
+<div class="trow"><div class="tc l" style="width:420px"><p>p.Sound()</p></div><div class="tc l" style="width:240px"><p>Yip</p></div><div class="tc" style="width:860px"><p>הפניה מטיפוס Puppy, והקומפיילר בוחר את ה-Sound שהוגדרה בה.</p></div></div>
+</div>
+<p class="rule">דרך ממשק: רצה הפעולה שמימשה אותו, ואם היא virtual – הדריסה האחרונה.</p>
+<aside>השקף לחזקים. החשוב: new לא משתתף בדריסה, גם כשקוראים דרך ממשק.</aside></section>
+<section id="s013" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">סיכום</p>
+<h2>ממשק במשפט אחד</h2>
+<p class="big">ממשק אומר מה העצם יודע לעשות, לא מי הוא.</p>
+<ul class="bl"><li>חתימות בלבד, בלי תכונות ובלי בנאי.</li><li>מחלקה יורשת מאב אחד ומממשת כמה ממשקים.</li><li>מממשים עם public, בלי override.</li><li>הפניה מטיפוס ממשק רואה רק את פעולות הממשק.</li></ul></section>
+<section id="s014" class="exit" dir="rtl" lang="he">
+<p class="eyebrow">כרטיס יציאה</p>
+<h2>שתי שאלות, על דף</h2>
+<div class="code sm xs"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;interface&nbsp;IPrintable&nbsp;{&nbsp;string&nbsp;Print();&nbsp;}</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Ticket&nbsp;:&nbsp;IPrintable</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;seat;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Ticket(int&nbsp;seat)&nbsp;{&nbsp;this.seat&nbsp;=&nbsp;seat;&nbsp;}</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;string&nbsp;Print()&nbsp;{&nbsp;return&nbsp;"Seat&nbsp;"&nbsp;+&nbsp;seat;&nbsp;}</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;int&nbsp;GetSeat()&nbsp;{&nbsp;return&nbsp;seat;&nbsp;}</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;}</p></div>
+<p>1. האם <span class="ic">&lrm;IPrintable x = new Ticket(7); int k = x.GetSeat();&lrm;</span> מתקמפל? אם לא, תקנו.</p>
+<p>2. למה אי אפשר להעביר את seat לתוך IPrintable?</p>
+<aside>תשובות: 1) לא: בממשק אין GetSeat. תיקון: ((Ticket)x).GetSeat(). 2) בממשק אין תכונות, רק חתימות של פעולות.</aside></section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

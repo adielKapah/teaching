@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי לרקורסיה, לפי שיעורים</title>
+<meta name="claude:search" content="Runnable C# live-coding projects for the 12th-grade recursion unit: stop condition and step, call trees and trace tables, recursion on strings and arrays, boolean recursion, what does it do, bagrut practice. Each lesson has five demos, a project download and a copy button. קוד חי, רקורסיה, י&quot;ב.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#5b2a91,#3a1c60);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי לרקורסיה, לפי שיעורים</h1><p>שישה שיעורים, חמש הדגמות בכל שיעור. זה הקוד שמקלידים מול התלמיד, מוכן להרצה.</p><nav><a href="#run">איך מריצים</a><a href="#i1">שיעור 1</a><a href="#i2">שיעור 2</a><a href="#i3">שיעור 3</a><a href="#i4">שיעור 4</a><a href="#i5">שיעור 5</a><a href="#i6">שיעור 6</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר הדגמה ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">בוחרים מספר הדגמה בתפריט, ו־0 יוצא.</p></section>
+<section id="i1"><h2>רקורסיה, שיעור 1: תנאי עצירה וצעד</h2><p>סכום עד n, הדפסה לפני הקריאה ואחריה, סכום ספרות, חזקה, וספירת ספרה. אין קלט.</p>
+<div class="row"><button class="dl" id="d0" data-n="RecursionLesson1" data-z="UEsDBBQAAAAIAMsGnl0v2JqifAIAAJQIAAAbAAAAUmVjdXJzaW9uTGVzc29uMS9Qcm9ncmFtLmNzpZVRb5swEMff+RQ3pElkoymEoGqJ8tTurZuqtdWeCVwaa2Aj2zSrqnz3HdhtoTFN1fkJ+/6++/nubBrF+B1cPyiN1dLzTk/hkt0j5KLABUjMG6mY4CGUqJTgEIegtKjJzgumyQIZL2gJ6yncPNQIGRRYCeBNtUYJQXySTkIQEiLQAvAv01MvLzOl4EqKO5lV3qMHNJTONMuBcQ3XTXUjgvaLTzqbUbSDbSDgsFpBNIHBIOwhlte3StSN5BAtvVcrHL7acBxOIJ4sjSOsF3QOVWVlSWeopViXWHV7916f9l6wAi7Ejh+ldeC8wJwLrkSJ09+SaQxaJh98Ymlhatm6XuNGSAS9pcIQ1PPOLrZFH+O7rf+Pjvb3I7wPONtoytyAd4hmC33B7phWHwF0VvMzxJEpqXXM4ZSWnMlpY16JHcou+jrsFtAFgeMQ8QHEGr5Yt+QSR0vTBjsXDdcdqEmAQSg+ngej7JJA8sJNTPnpBTYJCkl8cJI3VK5rQLc+DibwOOyOS8YxMFdsPqEWGTNGrXHv9DrrvHatnjg90CI16ajN7TUZZ7W9M4/O4nGq+ch+U/tZCKn7uMZ+FsIbJ05HfPcqksySNAkhcQc5FH4z0Q7C/cgYD1533KFDPzbvJBlnXSm6Z/+2pnnyct1oNjfNT19pr4FoGsF3evz90VfEbw++gL5Aadn+m/KtYDndwecNvzArbHGftbstKxECq/20Aj/yX/r/cXAT1I7pfPskHt6SobIdeaYQ/NhfPLX4EtYSsz/LEeXMKmdHlYlVJkeVc6ucH1WmVpm+oSxwkzWlXrjq/FOAaig57U/cd7vYD2ZHq9ixvaeEe/u07L1/UEsDBBQAAAAIAMsGnl1A0zz5lAAAAOkAAAAoAAAAUmVjdXJzaW9uTGVzc29uMS9SZWN1cnNpb25MZXNzb24xLmNzcHJval3PwQ6CMAyA4fuegvgAzKOH2Rt4Ao3yAhOqAaZdShfk7R2SGMKp6Zf/0JoLU4e1JLemP+6KtmYa6CFpmVVppB0olSQmRh5ZphNT8BAl2jmID1JNHiH7oNGrfQkqy0+UnO0LR+Ie3iiHdG/01pf6Ss7lxKPlBgrbERu9piUqg3P27hCadpin0X+Zz9SbO9VP5vdAfQFQSwECFAMUAAAACADLBp5dL9iaonwCAACUCAAAGwAAAAAAAAAAAAAAgAEAAAAAUmVjdXJzaW9uTGVzc29uMS9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAywaeXUDTPPmUAAAA6QAAACgAAAAAAAAAAAAAAIABtQIAAFJlY3Vyc2lvbkxlc3NvbjEvUmVjdXJzaW9uTGVzc29uMS5jc3Byb2pQSwUGAAAAAAIAAgCfAAAAjwMAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Live code: recursion, lesson 1, stop condition and step. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static int SumTo(int n)
+    {
+        if (n == 0)              // stop condition
+            return 0;
+        return n + SumTo(n - 1); // step: a smaller problem
+    }
+
+    static void Down(int n)
+    {
+        if (n == 0)
+            return;
+        Console.Write(n + &quot; &quot;);  // print before the call
+        Down(n - 1);
+    }
+
+    static void Up(int n)
+    {
+        if (n == 0)
+            return;
+        Up(n - 1);
+        Console.Write(n + &quot; &quot;);  // print after the call
+    }
+
+    static int SumDigits(int n)
+    {
+        if (n == 0)
+            return 0;
+        return n % 10 + SumDigits(n / 10);
+    }
+
+    static int Power(int b, int e)
+    {
+        if (e == 0)
+            return 1;
+        return b * Power(b, e - 1);
+    }
+
+    static int CountDigit(int n, int d)
+    {
+        if (n == 0)
+            return 0;
+        if (n % 10 == d)
+            return 1 + CountDigit(n / 10, d);
+        return CountDigit(n / 10, d);
+    }
+
+    static void Demo1() { Console.WriteLine(SumTo(4)); Console.WriteLine(SumTo(0)); }
+    static void Demo2() { Down(3); Console.WriteLine(); Up(3); Console.WriteLine(); }
+    static void Demo3() { Console.WriteLine(SumDigits(4071)); }
+    static void Demo4() { Console.WriteLine(Power(2, 5)); Console.WriteLine(Power(7, 0)); }
+    static void Demo5() { Console.WriteLine(CountDigit(32353, 3)); Console.WriteLine(CountDigit(32353, 9)); }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 SumTo   2 Down and Up   3 SumDigits   4 Power   5 CountDigit   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i2"><h2>רקורסיה, שיעור 2: טבלת מעקב ועץ קריאות</h2><p>עצרת עם הדפסת כניסה ויציאה, פיבונאצ&#x27;י עם ספירת קריאות, המחלק המשותף הגדול, הדפסה בין שתי קריאות, והמרה לבסיס 2. אין קלט.</p>
+<div class="row"><button class="dl" id="d1" data-n="RecursionLesson2" data-z="UEsDBBQAAAAIAMsGnl1/tQSAhQIAAPwHAAAbAAAAUmVjdXJzaW9uTGVzc29uMi9Qcm9ncmFtLmNzjVXLbtswELzrK6YCAkiNkliyXQR2fOnrlBZFayBnWmJiojIZiFTSIPC/Z0kzjmVTcXkRH7O7s7tDqtVC3uHPkzZ8NY2iiwtciweOUlV8goaXbaOFkhlqrrWSKDKUrK5hGs41mKxoxkoOwxaEOMf86Z6DoeIrBdmuFrxBkp+N0wyqwQBGgf8T5jwqa6Y1fjXqrmGr6DkCDW2YESWENC6GxgyDKe0Tp1K10mi/LeTGfxHtm31npUnshAhr09jM7lmVOtgmhh1flNSq5uc3jTD8WkieEAiniF1mzkdMS2m30jidbg2t54brnY1bJBKzGfJ0u2cHgYh8/gbkteYBhMTHTTyJM+QZPA9gN2ov3YabtpGwXMndjoU/2FJdHxZKLDZ12q+Nq/Dp6X6KV4EUXQx5ENW6dumkxOt1UaR9TG6WbNMylrn1Yp+RJbCwNR4ECbADAs7jIiMVnpC3UNwHJSrMwwXYtjQY7i3Y3CfZ06fEqafTx65Fl5EX62ch32N1RXUM1SB2cj0ohPUmcUFGTs0nKHqL8ZXuU56keA6ozQl0lFGUNJ2Scci2cLY7tzbghqQwth4Oj9zF0xOnZDftjTPs4eh6PrrMkF/2kxw543kyDJLoNRv3xLTlzYfhjOzZpw2TA58/GB0ef5Pi3D0N/n0FCnuZ6Dt0AqfJCPNH5WsOjG276TvAN3pge9+PJLYpTTrC9OIrl0pQpNnW4DdnlS/NFvu4FDVH4rEfZogH8Zsmnzvq1I/ClMtXcFe5XaQdJdMccR5PXsU4xaLh7O+0B1l4ZHEUOfTI4VHkyCNHR5Fjjxy/g6z4LWtrMwk196eCbqk49kcWh12sO6ujXXTc/qeFa/8IrKMXUEsDBBQAAAAIAMsGnl1A0zz5lAAAAOkAAAAoAAAAUmVjdXJzaW9uTGVzc29uMi9SZWN1cnNpb25MZXNzb24yLmNzcHJval3PwQ6CMAyA4fuegvgAzKOH2Rt4Ao3yAhOqAaZdShfk7R2SGMKp6Zf/0JoLU4e1JLemP+6KtmYa6CFpmVVppB0olSQmRh5ZphNT8BAl2jmID1JNHiH7oNGrfQkqy0+UnO0LR+Ie3iiHdG/01pf6Ss7lxKPlBgrbERu9piUqg3P27hCadpin0X+Zz9SbO9VP5vdAfQFQSwECFAMUAAAACADLBp5df7UEgIUCAAD8BwAAGwAAAAAAAAAAAAAAgAEAAAAAUmVjdXJzaW9uTGVzc29uMi9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAywaeXUDTPPmUAAAA6QAAACgAAAAAAAAAAAAAAIABvgIAAFJlY3Vyc2lvbkxlc3NvbjIvUmVjdXJzaW9uTGVzc29uMi5jc3Byb2pQSwUGAAAAAAIAAgCfAAAAmAMAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b1" data-for="c1">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c1">using System;
+
+// Live code: recursion, lesson 2, call trees and trace tables. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static int calls = 0;   // counts calls in demo 2
+
+    static int Fact(int n, string pad)
+    {
+        Console.WriteLine(pad + &quot;call Fact(&quot; + n + &quot;)&quot;);
+        int res;
+        if (n == 1)
+            res = 1;
+        else
+            res = n * Fact(n - 1, pad + &quot;  &quot;);
+        Console.WriteLine(pad + &quot;return &quot; + res);
+        return res;
+    }
+
+    static int Fib(int n)
+    {
+        calls++;
+        if (n &lt;= 1)
+            return n;
+        return Fib(n - 1) + Fib(n - 2);
+    }
+
+    static int What(int a, int b)
+    {
+        if (b == 0)
+            return a;
+        return What(b, a % b);
+    }
+
+    static void T(int n)
+    {
+        if (n == 0)
+            return;
+        T(n - 1);
+        Console.Write(n + &quot; &quot;);
+        T(n - 1);
+    }
+
+    static string Bin(int n)
+    {
+        if (n &lt; 2)
+            return &quot;&quot; + n;
+        return Bin(n / 2) + n % 2;
+    }
+
+    static void Demo1() { Console.WriteLine(Fact(4, &quot;&quot;)); }
+    static void Demo2() { calls = 0; Console.WriteLine(Fib(5)); Console.WriteLine(&quot;calls: &quot; + calls); }
+    static void Demo3() { Console.WriteLine(What(48, 18)); }
+    static void Demo4() { T(3); Console.WriteLine(); }
+    static void Demo5() { Console.WriteLine(Bin(13)); Console.WriteLine(Bin(6)); }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Fact trace   2 Fib   3 What   4 Two calls   5 Bin   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i3"><h2>רקורסיה, שיעור 3: מחרוזות ומערכים עם אינדקס</h2><p>ספירת תו במחרוזת עם אינדקס, היפוך מחרוזת עם Substring, סכום מערך, מקסימום במערך, וחיפוש מקום של ערך. אין קלט.</p>
+<div class="row"><button class="dl" id="d2" data-n="RecursionLesson3" data-z="UEsDBBQAAAAIAMsGnl3oBz5HgQIAAIAIAAAbAAAAUmVjdXJzaW9uTGVzc29uMy9Qcm9ncmFtLmNzpVVdb9owFH3PrzjLSxM1pYSPaYMxaeq2JzpN7aQ9VH0wiQvWiDPZTgtC/PfdBAfISIBuzoudnHvuuV9OpoWc4n6pDU+GjnN9jbF45ojSmA+geJQpLVIZYM61TiW6AbRRZKLBZAymFFtqvAgzozOEjPmihR/L3xwMMU9SyCyZcAUvvOr7AVKFNkwKvhCm5URzpjW+q3SqWOKsHNDShhkREZPBTZpJczNjytu4hA4Q0RFRUHwXfmGxscuXeIInMBpBt8ZcTs3M337Kl+ImUxLtYcVAP4jH3CaqBYe43NcRFL7pXejvWCz0GGzt7Adnw7njz1xpvo2uLpwyEnwYEVmdQn0gZMvbus8mG3Iv9H2Sox/aj3WC8mzeZ8knpTzaPjyCncowOzPD9g3Lk3xZ+mDHkpP7vWWLf9CCq4YU5d73ik5kCUalE3ZY0Jy5UPwRyRmE9mXSFM1XGotqLIv/Su9VWCOVjBa1aHEgtNBDShbHyvCcihifaYJDz8eKmlvqdM5bP5UwfCwk93bt7k6YpMcNcMEuArR9f0hkdVydBq6yY102iWK32b5b2NtUUglX+X30LkAY4C3WwxrmXccVso4BOs1+e6/2u2uuI+nov5q2LF3YGE+JeL/1fOD6lgnp/d16h0xuuLvSCNAp7xXad+0k07Zn54i2/aKzaNPGF7rf3b2JqrB7bh78APsAewdGs1REnFJRGtxxFhdq9rAvMzHn8Cz2zQhu2921/qoyBJp+TdGsBFcHpIrMV8QoPDd0B2XnDzFRnP0aNiA7Ftk5iexaZPcksmeRvZPIvkX2jyBj/sSyuRnU1fdbCp1RcvL/tFtPsa6cTlax0HZOCdf2xlk7fwBQSwMEFAAAAAgAywaeXUDTPPmUAAAA6QAAACgAAABSZWN1cnNpb25MZXNzb24zL1JlY3Vyc2lvbkxlc3NvbjMuY3Nwcm9qXc/BDoIwDIDh+56C+ADMo4fZG3gCjfICE6oBpl1KF+TtHZIYwqnpl//QmgtTh7Ukt6Y/7oq2ZhroIWmZVWmkHSiVJCZGHlmmE1PwECXaOYgPUk0eIfug0at9CSrLT5Sc7QtH4h7eKId0b/TWl/pKzuXEo+UGCtsRG72mJSqDc/buEJp2mKfRf5nP1Js71U/m90B9AVBLAQIUAxQAAAAIAMsGnl3oBz5HgQIAAIAIAAAbAAAAAAAAAAAAAACAAQAAAABSZWN1cnNpb25MZXNzb24zL1Byb2dyYW0uY3NQSwECFAMUAAAACADLBp5dQNM8+ZQAAADpAAAAKAAAAAAAAAAAAAAAgAG6AgAAUmVjdXJzaW9uTGVzc29uMy9SZWN1cnNpb25MZXNzb24zLmNzcHJvalBLBQYAAAAAAgACAJ8AAACUAwAAAAA=" hidden>הורדת הפרויקט</button><button class="cp alt" id="b2" data-for="c2">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c2">using System;
+
+// Live code: recursion, lesson 3, strings and arrays with an index. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static int CountChar(string s, char c, int i)
+    {
+        if (i == s.Length)
+            return 0;
+        if (s[i] == c)
+            return 1 + CountChar(s, c, i + 1);
+        return CountChar(s, c, i + 1);
+    }
+
+    static string Reverse(string s)
+    {
+        if (s.Length &lt;= 1)
+            return s;
+        return Reverse(s.Substring(1)) + s[0];
+    }
+
+    static int SumArr(int[] a, int i)
+    {
+        if (i == a.Length)
+            return 0;
+        return a[i] + SumArr(a, i + 1);
+    }
+
+    static int MaxArr(int[] a, int i)
+    {
+        if (i == a.Length - 1)
+            return a[i];
+        int m = MaxArr(a, i + 1);
+        if (a[i] &gt; m)
+            return a[i];
+        return m;
+    }
+
+    static int Find(int[] a, int x, int i)
+    {
+        if (i == a.Length)
+            return -1;
+        if (a[i] == x)
+            return i;
+        return Find(a, x, i + 1);
+    }
+
+    static void Demo1() { Console.WriteLine(CountChar(&quot;banana&quot;, &#x27;a&#x27;, 0)); }
+    static void Demo2() { Console.WriteLine(Reverse(&quot;abcd&quot;)); }
+    static void Demo3() { int[] a = { 3, 8, 1, 6 }; Console.WriteLine(SumArr(a, 0)); Console.WriteLine(SumArr(a, 2)); }
+    static void Demo4() { int[] a = { 3, 8, 1, 6 }; Console.WriteLine(MaxArr(a, 0)); }
+    static void Demo5() { int[] a = { 3, 8, 1, 6 }; Console.WriteLine(Find(a, 1, 0)); Console.WriteLine(Find(a, 9, 0)); }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 CountChar   2 Reverse   3 SumArr   4 MaxArr   5 Find   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i4"><h2>רקורסיה, שיעור 4: רקורסיה בוליאנית</h2><p>כל הספרות זוגיות, האם ערך נמצא במערך, האם מערך ממוין, פלינדרום עם שני אינדקסים, ושתי ספרות שוות סמוכות. אין קלט.</p>
+<div class="row"><button class="dl" id="d3" data-n="RecursionLesson4" data-z="UEsDBBQAAAAIAMsGnl07Pgq88QIAANMJAAAbAAAAUmVjdXJzaW9uTGVzc29uNC9Qcm9ncmFtLmNzlVZhb9owEP3Or7hFqhS0lAKBtoNRaVonbVI3VeukfUB8MIkBa8beYgdaofz3nRMnQHGAWpWC63d+93L3DlLFxByeXpSmy2GjcXUFD2xFIZIxHUBCozRRTIoAOFVKCugFMJWSUyK2hwOgz0xpBUTEMJMJEM5b8OvlLwUCMV1KEOlyShPwO5f9ZgCIaIOWJkq3GhEnSsFjIucJWTY2DcClNNEsypngE+dfVlT4TGgQTagWZmq5kH9FkxeI2ZxpYMpsBfgC7qDdzO8rbjWLzczBR+jYk3IlVKeJAAEX0IXRCNrDVyEXGJIfvhuBO3ZGuKLbMPvfMn0BV4a0OM8aBzI/S6EJE8roHE+ABGAEPxcP1iwEF+/ZIYmZnEnrgYq5XpyTnQkiYzYxcc/OAJ2kh2qqLDE/kxu8h069pm/qSSaaxvuamLOIICibL6YSW8qp726rDy6R9HTKlcQ7wIfJdPKGulW5kzNkPhLuK50YJ6lCJJfFc8FcHcil0VOenVShxlxOTOOp8YK9TUSeGbpXGgkBUuYvr1bKV6LuZTrl9MBuOxWzbtdrtPC/lOyUrrCgq4BHPOfoTGs37M3CNvn2/C7dqjjiupVkMdzjdOr4TdiYzlY411q/E6bpAxPUL53b7d1eN5vDo4ibHJE57+/m91sLwAg/hwHcBqYc15C57t11GaLabvZd1AeLcmcQ1iiselzQtU1wYwjD/O8Gslruush+gBMyO5pMrzYZ06sex+HNPbwhgF4ddwVMdoButn4N27ZFOt0wrGHaA1mSA5bvWAP/tckP7/I65VcBHnerQYqbsJo1uOkVnsVP/W0b464NX/Db0msO3RS+Z8QOYBdgB1K0kCyi2HdlwE9K4jylHex6wZDGt1icNF7b2/pts+c8tWY6WpTgfVfuI82KiKLgdbxB6bUhTBNK/gxrkF2L7J5EhhYZnkT2LLJ3Etm3yP4RZExnJOV64CryDwkqxZdjfvV47iuyvd3JKua5nVPCzM64rPEfUEsDBBQAAAAIAMsGnl1A0zz5lAAAAOkAAAAoAAAAUmVjdXJzaW9uTGVzc29uNC9SZWN1cnNpb25MZXNzb240LmNzcHJval3PwQ6CMAyA4fuegvgAzKOH2Rt4Ao3yAhOqAaZdShfk7R2SGMKp6Zf/0JoLU4e1JLemP+6KtmYa6CFpmVVppB0olSQmRh5ZphNT8BAl2jmID1JNHiH7oNGrfQkqy0+UnO0LR+Ie3iiHdG/01pf6Ss7lxKPlBgrbERu9piUqg3P27hCadpin0X+Zz9SbO9VP5vdAfQFQSwECFAMUAAAACADLBp5dOz4KvPECAADTCQAAGwAAAAAAAAAAAAAAgAEAAAAAUmVjdXJzaW9uTGVzc29uNC9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAywaeXUDTPPmUAAAA6QAAACgAAAAAAAAAAAAAAIABKgMAAFJlY3Vyc2lvbkxlc3NvbjQvUmVjdXJzaW9uTGVzc29uNC5jc3Byb2pQSwUGAAAAAAIAAgCfAAAABAQAAAAA" hidden>הורדת הפרויקט</button><button class="cp alt" id="b3" data-for="c3">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c3">using System;
+
+// Live code: recursion, lesson 4, boolean recursion: exists and for all. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static bool AllEven(int n)          // for all: every digit is even (n &gt; 0)
+    {
+        if (n &lt; 10)
+            return n % 2 == 0;
+        if (n % 10 % 2 != 0)
+            return false;
+        return AllEven(n / 10);
+    }
+
+    static bool Contains(int[] a, int x, int i)   // exists
+    {
+        if (i == a.Length)
+            return false;
+        if (a[i] == x)
+            return true;
+        return Contains(a, x, i + 1);
+    }
+
+    static bool IsSorted(int[] a, int i)          // for all neighbours
+    {
+        if (i &gt;= a.Length - 1)
+            return true;
+        if (a[i] &gt; a[i + 1])
+            return false;
+        return IsSorted(a, i + 1);
+    }
+
+    static bool IsPal(string s, int lo, int hi)
+    {
+        if (lo &gt;= hi)
+            return true;
+        if (s[lo] != s[hi])
+            return false;
+        return IsPal(s, lo + 1, hi - 1);
+    }
+
+    static bool HasDouble(int n)                  // exists two equal neighbour digits
+    {
+        if (n &lt; 10)
+            return false;
+        if (n % 10 == n / 10 % 10)
+            return true;
+        return HasDouble(n / 10);
+    }
+
+    static void Demo1() { Console.WriteLine(AllEven(2486)); Console.WriteLine(AllEven(2476)); }
+    static void Demo2() { int[] a = { 3, 8, 1, 6 }; Console.WriteLine(Contains(a, 1, 0)); Console.WriteLine(Contains(a, 9, 0)); }
+    static void Demo3() { Console.WriteLine(IsSorted(new int[] { 1, 3, 3, 7 }, 0)); Console.WriteLine(IsSorted(new int[] { 1, 5, 2 }, 0)); }
+    static void Demo4() { Console.WriteLine(IsPal(&quot;level&quot;, 0, 4)); Console.WriteLine(IsPal(&quot;lever&quot;, 0, 4)); }
+    static void Demo5() { Console.WriteLine(HasDouble(12334)); Console.WriteLine(HasDouble(1234)); }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 AllEven   2 Contains   3 IsSorted   4 IsPal   5 HasDouble   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i5"><h2>רקורסיה, שיעור 5: מה הפעולה עושה</h2><p>שארית בחלוקה, ספרות במקומות האי זוגיים, מציאת קלט לתשובה, פעולה עם שתי קריאות זהות, והדפסה אחרי הקריאה. אין קלט.</p>
+<div class="row"><button class="dl" id="d4" data-n="RecursionLesson5" data-z="UEsDBBQAAAAIAMsGnl131vTAXwIAAFwHAAAbAAAAUmVjdXJzaW9uTGVzc29uNS9Qcm9ncmFtLmNzjVXbbtswDH33V3AGCtiLk1i+LF287GWXp24ItgJ9Vmy1EeZIhSU3K4L8++jbFsdyMhUoZPKQ55CilFJx8QQ/X5Vmu8Sy5nO44y8MUpmxJRQsLQvFpfAgZ0pJAbEH+y3VkEmmQG8Z7Jjeygy/Z3D/+syAQsZ2EkS527ACHDKNXQ9kAT5oCew31zMrzalSsC7kU0F31sECXEpTzVPgQsMD5idOtaNebdi4NaQBVos/gkPhQ+foVsF0WQigiXVmaTJSmMLGw6DGf7RMxEFNLEyMAhmJb6QUA0oBNwiGSfXvbZtZwBw//VH+lOa5ghX4ycC1NsuqIyaT5EznCnMYdZKBzjXCp0BcVNptTfJeJM/wxC415+Mp56HHjoFN7W7SszeBdaNuIDDIrtYnKZTM2eyh4Jq18JM8xzG1n3EMiePCoZ/hjgvmNANBFh7EVeU2/k3aKQl8D6JzY+jBwnWTluycJbjAEjgkCKP4XT9j4Ly/XQxs8ThFeLmQwINwUAipRJ8Z/ariUZaoZvk3hgbCtRNV8UOHXYcta656O8oS1yw4ExFZBLfGZGhEPwnjxZjbcODfKBfO+WwahJKmF+gMmsbjLoSvXGRABd6251KjJYL7vWx7ARCjnmr2Ad+xL/iI2ScT2B9QuyoR23ACULqo3th0K3nKsLFdwA9Gs7aev9j9lucMnBb7ZgW2b49dK7XnOt124P7NOQzuUUoVA5vYy+5mJLApGP2VjCCDFhlcRYYtMryKjFpkdBUZt8j4AjJjj7TM9dJ0yN8lqBKbU/0Y2eYUx97X1VOstf3PEXYv0tH6A1BLAwQUAAAACADLBp5dQNM8+ZQAAADpAAAAKAAAAFJlY3Vyc2lvbkxlc3NvbjUvUmVjdXJzaW9uTGVzc29uNS5jc3Byb2pdz8EOgjAMgOH7noL4AMyjh9kbeAKN8gITqgGmXUoX5O0dkhjCqemX/9CaC1OHtSS3pj/uirZmGughaZlVaaQdKJUkJkYeWaYTU/AQJdo5iA9STR4h+6DRq30JKstPlJztC0fiHt4oh3Rv9NaX+krO5cSj5QYK2xEbvaYlKoNz9u4QmnaYp9F/mc/UmzvVT+b3QH0BUEsBAhQDFAAAAAgAywaeXXfW9MBfAgAAXAcAABsAAAAAAAAAAAAAAIABAAAAAFJlY3Vyc2lvbkxlc3NvbjUvUHJvZ3JhbS5jc1BLAQIUAxQAAAAIAMsGnl1A0zz5lAAAAOkAAAAoAAAAAAAAAAAAAACAAZgCAABSZWN1cnNpb25MZXNzb241L1JlY3Vyc2lvbkxlc3NvbjUuY3Nwcm9qUEsFBgAAAAACAAIAnwAAAHIDAAAAAA==" hidden>הורדת הפרויקט</button><button class="cp alt" id="b4" data-for="c4">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c4">using System;
+
+// Live code: recursion, lesson 5, what does the method do. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static int What1(int a, int b)
+    {
+        if (a &lt; b)
+            return a;
+        return What1(a - b, b);
+    }
+
+    static int What2(int n)
+    {
+        if (n &lt; 10)
+            return n;
+        return n % 10 + 10 * What2(n / 100);
+    }
+
+    static int calls = 0;
+
+    static int P(int n)
+    {
+        calls++;
+        if (n == 0)
+            return 1;
+        return P(n - 1) + P(n - 1);
+    }
+
+    static void Pr(int n)
+    {
+        if (n &gt; 0)
+        {
+            Pr(n / 10);
+            if (n % 10 % 2 == 0)
+                Console.Write(n % 10);
+        }
+    }
+
+    static void Demo1() { Console.WriteLine(What1(17, 5) + &quot; &quot; + What1(20, 4) + &quot; &quot; + What1(3, 7)); }
+    static void Demo2() { Console.WriteLine(What2(123456) + &quot; &quot; + What2(9876) + &quot; &quot; + What2(5)); }
+    static void Demo3() { Console.WriteLine(What1(12, 3) + &quot; &quot; + What1(21, 7) + &quot; &quot; + What1(0, 5)); }
+    static void Demo4() { calls = 0; Console.WriteLine(P(4)); Console.WriteLine(&quot;calls: &quot; + calls); }
+    static void Demo5() { Pr(41728); Console.WriteLine(); Pr(1357); Console.WriteLine(); }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 What1   2 What2   3 Find an input   4 Two calls   5 Print   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i6"><h2>רקורסיה, שיעור 6: רקורסיה בשאלות בגרות</h2><p>סכום של תור, היפוך תור, ספירה במערך של קוביות, מקסימום בחצאי מערך, ושאלת לכל עם פעולת עזר. בפרויקט גם Queue.cs ו־Cube.cs. אין קלט.</p>
+<div class="row"><button class="dl" id="d5" data-n="RecursionLesson6" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b5" data-for="c5">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c5">using System;
+
+// Live code: recursion, lesson 6, bagrut practice. Type a demo number (1-5), or 0 to exit.
+// The project also has Queue.cs and Cube.cs.
+class Program
+{
+    static Queue&lt;int&gt; MakeQueue()   // helper for the demos only
+    {
+        Queue&lt;int&gt; q = new Queue&lt;int&gt;();
+        q.Insert(1);
+        q.Insert(2);
+        q.Insert(3);
+        return q;
+    }
+
+    static int SumQ(Queue&lt;int&gt; q)
+    {
+        if (q.IsEmpty())
+            return 0;
+        int x = q.Remove();
+        return x + SumQ(q);
+    }
+
+    static void Rev(Queue&lt;int&gt; q)
+    {
+        if (!q.IsEmpty())
+        {
+            int x = q.Remove();
+            Rev(q);
+            q.Insert(x);
+        }
+    }
+
+    static int CountBig(Cube[] arr, int i, int k)
+    {
+        if (i == arr.Length)
+            return 0;
+        if (arr[i].GetSize() &gt; k)
+            return 1 + CountBig(arr, i + 1, k);
+        return CountBig(arr, i + 1, k);
+    }
+
+    static int MaxHalf(int[] a, int lo, int hi)
+    {
+        if (lo == hi)
+            return a[lo];
+        int mid = (lo + hi) / 2;
+        int left = MaxHalf(a, lo, mid);
+        int right = MaxHalf(a, mid + 1, hi);
+        if (left &gt; right)
+            return left;
+        return right;
+    }
+
+    static int SumDigits(int n)
+    {
+        if (n == 0)
+            return 0;
+        return n % 10 + SumDigits(n / 10);
+    }
+
+    static bool SameSum(int[] a, int i)
+    {
+        if (i == a.Length)
+            return true;
+        if (SumDigits(a[i]) != SumDigits(a[0]))
+            return false;
+        return SameSum(a, i + 1);
+    }
+
+    static void Demo1()
+    {
+        Queue&lt;int&gt; q = MakeQueue();
+        Console.WriteLine(SumQ(q));
+        Console.WriteLine(q);
+    }
+
+    static void Demo2()
+    {
+        Queue&lt;int&gt; q = MakeQueue();
+        Rev(q);
+        Console.WriteLine(q);
+    }
+
+    static void Demo3()
+    {
+        Cube[] arr = { new Cube(&quot;red&quot;, 3), new Cube(&quot;blue&quot;, 7), new Cube(&quot;green&quot;, 8), new Cube(&quot;red&quot;, 6) };
+        Console.WriteLine(CountBig(arr, 0, 5));
+        Console.WriteLine(CountBig(arr, 0, 8));
+    }
+
+    static void Demo4()
+    {
+        int[] a = { 3, 8, 1, 6 };
+        Console.WriteLine(MaxHalf(a, 0, a.Length - 1));
+    }
+
+    static void Demo5()
+    {
+        Console.WriteLine(SameSum(new int[] { 12, 30, 111 }, 0));
+        Console.WriteLine(SameSum(new int[] { 12, 30, 40 }, 0));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 SumQ   2 Rev   3 CountBig   4 MaxHalf   5 SameSum   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

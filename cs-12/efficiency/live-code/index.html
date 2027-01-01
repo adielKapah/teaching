@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי ליעילות, לפי שיעורים</title>
+<meta name="claude:search" content="Runnable C# live-coding projects for the 12th-grade efficiency unit: counting steps in loops, loops that call methods, efficiency of recursion and of queue methods. Each lesson has five demos, a project download and a copy button. קוד חי, יעילות, סיבוכיות, י&quot;ב.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#5b2a91,#3a1c60);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי ליעילות, לפי שיעורים</h1><p>שלושה שיעורים, חמש הדגמות בכל שיעור. זה הקוד שמקלידים מול התלמיד, מוכן להרצה.</p><nav><a href="#run">איך מריצים</a><a href="#i1">שיעור 1</a><a href="#i2">שיעור 2</a><a href="#i3">שיעור 3</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר הדגמה ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">בוחרים מספר הדגמה בתפריט, ו־0 יוצא.</p></section>
+<section id="i1"><h2>יעילות, שיעור 1: ספירת צעדים בלולאות</h2><p>לולאה אחת, לולאה בתוך לולאה, לולאה משולשת, הכפלה בשתיים, ולולאה פנימית עם גבול קבוע. המונה steps מראה כמה צעדים היו. אין קלט.</p>
+<div class="row"><button class="dl" id="d0" data-n="EfficiencyLesson1" data-z="UEsDBBQAAAAIANgInl0+CtLWUwIAAK8JAAAcAAAARWZmaWNpZW5jeUxlc3NvbjEvUHJvZ3JhbS5jc62Wy5KaQBSG9zzFCSsIxgGVWUhcpHJZmclUZqqysFy0cNQ20G1xGcea8t1zuIjiIFjR3kB3/+fvry+HJom4WMDTNooxcBTl7g7G/AXBlR4OAedz7nIU7rYDPkaRFGB1qC8RcRpFMeuoC8/bNQIDDwMJIglmGIJmfbL1DsgQTIgl4CuPu4rrsyiCx1AuQhYobwpQiWIWcxe4iHM3GIFJGCddT0mg0XMyBaZnfXlwWrLIJMjj9o1zGjgNAJ610+MzsO4YxSJeUs0w9FJ6cMrHJAbDcKqNZG+MgE349NCxK99CjJNQpKq8d1fBf5Hcgy++/8h4GGVM4nQKdbTiBLOiW+W6Va5bnereTaSG6DnkTCx8vCERv47om0xmPp2qC4isjGiUIcHHEfT085tYM9IP/ore7bfC/t+JU95Y2inJIRuy0y9wkx71iWVOdQe+ShFJH7t/Qh7jmAvUVJGuizkEFYw8VnfavZrNatzO4Pea8MvDb5lXoR/5NBpdjt1vwi4z5ErsI58bYQ+asMs0su4bRrtvxT74mC3cl4PbTeB5Vl652HuTG6z0T8bFO94aTwt+CQRfyjX19+ABydej136581QZlOtJFTvHpBwUdFUCXZHf6X5Uj2ZUGUZT07Uj5sqUw9TLXUruIk1qH/AbmZdhHWk3S04MWqH9MALVVM/efxseu8u9uPotqyrT4rIIQbXU4f4b5sAsRPbXOaPsFcpeq7JfKPutykGhHLQq7UJpNyg9nLPEj4d1G/0g6Y6nxUn/c9R6i12l1rqLGdslW7grDulO+QdQSwMEFAAAAAgA2AieXUDTPPmUAAAA6QAAACoAAABFZmZpY2llbmN5TGVzc29uMS9FZmZpY2llbmN5TGVzc29uMS5jc3Byb2pdz8EOgjAMgOH7noL4AMyjh9kbeAKN8gITqgGmXUoX5O0dkhjCqemX/9CaC1OHtSS3pj/uirZmGughaZlVaaQdKJUkJkYeWaYTU/AQJdo5iA9STR4h+6DRq30JKstPlJztC0fiHt4oh3Rv9NaX+krO5cSj5QYK2xEbvaYlKoNz9u4QmnaYp9F/mc/UmzvVT+b3QH0BUEsBAhQDFAAAAAgA2AieXT4K0tZTAgAArwkAABwAAAAAAAAAAAAAAIABAAAAAEVmZmljaWVuY3lMZXNzb24xL1Byb2dyYW0uY3NQSwECFAMUAAAACADYCJ5dQNM8+ZQAAADpAAAAKgAAAAAAAAAAAAAAgAGNAgAARWZmaWNpZW5jeUxlc3NvbjEvRWZmaWNpZW5jeUxlc3NvbjEuY3Nwcm9qUEsFBgAAAAACAAIAogAAAGkDAAAAAA==" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Live code: efficiency, lesson 1, counting steps. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static int steps = 0;
+
+    static int Sum(int[] a)
+    {
+        int sum = 0;
+        for (int i = 0; i &lt; a.Length; i++)
+        {
+            steps++;
+            sum += a[i];
+        }
+        return sum;
+    }
+
+    static void AllPairs(int n)
+    {
+        for (int i = 0; i &lt; n; i++)
+            for (int j = 0; j &lt; n; j++)
+                steps++;
+    }
+
+    static void Triangle(int n)
+    {
+        for (int i = 0; i &lt; n; i++)
+            for (int j = i; j &lt; n; j++)
+                steps++;
+    }
+
+    static void Doubling(int n)
+    {
+        for (int i = 1; i &lt;= n; i *= 2)
+            steps++;
+    }
+
+    static void Fixed(int n)
+    {
+        for (int i = 0; i &lt; n; i++)
+            for (int j = 0; j &lt; 5; j++)
+                steps++;
+    }
+
+    static void Demo1()
+    {
+        steps = 0; Sum(new int[10]); Console.WriteLine(&quot;n = 10: &quot; + steps);
+        steps = 0; Sum(new int[100]); Console.WriteLine(&quot;n = 100: &quot; + steps);
+    }
+
+    static void Demo2()
+    {
+        steps = 0; AllPairs(10); Console.WriteLine(&quot;n = 10: &quot; + steps);
+        steps = 0; AllPairs(100); Console.WriteLine(&quot;n = 100: &quot; + steps);
+    }
+
+    static void Demo3()
+    {
+        steps = 0; Triangle(10); Console.WriteLine(&quot;n = 10: &quot; + steps);
+        steps = 0; Triangle(100); Console.WriteLine(&quot;n = 100: &quot; + steps);
+    }
+
+    static void Demo4()
+    {
+        steps = 0; Doubling(16); Console.WriteLine(&quot;n = 16: &quot; + steps);
+        steps = 0; Doubling(1000); Console.WriteLine(&quot;n = 1000: &quot; + steps);
+    }
+
+    static void Demo5()
+    {
+        steps = 0; Fixed(10); Console.WriteLine(&quot;n = 10: &quot; + steps);
+        steps = 0; Fixed(100); Console.WriteLine(&quot;n = 100: &quot; + steps);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 One loop   2 Nested   3 Triangle   4 Doubling   5 Fixed inner   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i2"><h2>יעילות, שיעור 2: לולאה שקוראת לפעולה</h2><p>ספירה בתוך לולאה, מקסימום בכל סיבוב מול מקסימום פעם אחת, מערך מונים, ושני מעברים על המערך. המונה steps מראה כמה צעדים היו. אין קלט.</p>
+<div class="row"><button class="dl" id="d1" data-n="EfficiencyLesson2" data-z="UEsDBBQAAAAIANgInl3YOjVsKQMAAOINAAAcAAAARWZmaWNpZW5jeUxlc3NvbjIvUHJvZ3JhbS5jc81WS2/aQBC+8yumlipBSQjPQyH00jSnpKqaSD0gDht7wKvYu6l3HYIq/ntnvTbYYEMgqVRLiPV4dub75rUbKy7mcLdUGsNRrXZxATf8GcGVHg4BZzPuchTu8gwCVEoK6NJKyicF2mcaXBYEEKL2padacL98QmDgYShBxOEDRlDvnA8aZyAjaIOWgC9ct2puwJSCH5GcRyys/akBPUozzV3gQtMSyf4Y2oRn69NXGQtdp9VkCuwsEb00EiVrxTxG6NrtmWhG/s0u4Imc/i6BtW5QzLVPb81mY626sWNdE5Rmc1QQ8hnU2YRPYTzOvOcfN6+/Wq8i1HEkwLXfVjvUbtlLRqyMUUjI2aQ9rSDVeTdSXyDc5WS98+keYmElMS7+C2KX705MKn0d4e8YNzVZxvABld5Pcn9JZixs8VPZG8ANStRaYDw0dsmtHef5pazMtypiiV2qx7tALvYRO73LComhNjLFz0oYFHrpUAdlsK+Z2psPk3PrcPROdI4cGiV1eOrQyJXgFZ/zDW/So1n+zIIYFbTPP4MUwXI3GKTrmrCZeStwkYg6J9bpK6JgfU1MIKbljHMNU5YLz44Ej1B0CI1XVlSpE8/MsnRtLE4rG8Q7pjsoYrfsERM0Ig2zj8ETHXYGpfYxOQBVdcBZLtbiQKhFSePYMqLPn+j30cRhGz4rw/4suQdXBK1T3+6KzYlLTSSUDLD1K+Iab7jAemHMJdQ77UYDmuCkG4e0atplrqOOtnnIaAWb7nFsCrPtbZ57p3lOxtPbPPdPz6CdEv8gjQXDJ/Ia7PDadMzachm2wviImJjjesbDeXIDyQ/7XSJ2y5GIbxnZ3Qa8a9vp2JOJsBERc3kmta5BV5D0EokULtJL325RwKKILUkwgPuFhCe6N9M4B7pMf6ObtFPFqe6YaBKJQrAic9N3fcldE51sw09kXoIzp7vweYA0SK3uhzE4badyzi+4dv1MuTipiprmcZlCcDrOMJtEI3iIkD2OKjS7qWb3oGYv1ewd1Oynmv2DmoNUc7BH08MZiwM9LMv8dwkqpuCYA8EpN7EqvB3MYoLtNSlcpVW7qv0FUEsDBBQAAAAIANgInl1A0zz5lAAAAOkAAAAqAAAARWZmaWNpZW5jeUxlc3NvbjIvRWZmaWNpZW5jeUxlc3NvbjIuY3Nwcm9qXc/BDoIwDIDh+56C+ADMo4fZG3gCjfICE6oBpl1KF+TtHZIYwqnpl//QmgtTh7Ukt6Y/7oq2ZhroIWmZVWmkHSiVJCZGHlmmE1PwECXaOYgPUk0eIfug0at9CSrLT5Sc7QtH4h7eKId0b/TWl/pKzuXEo+UGCtsRG72mJSqDc/buEJp2mKfRf5nP1Js71U/m90B9AVBLAQIUAxQAAAAIANgInl3YOjVsKQMAAOINAAAcAAAAAAAAAAAAAACAAQAAAABFZmZpY2llbmN5TGVzc29uMi9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgA2AieXUDTPPmUAAAA6QAAACoAAAAAAAAAAAAAAIABYwMAAEVmZmljaWVuY3lMZXNzb24yL0VmZmljaWVuY3lMZXNzb24yLmNzcHJvalBLBQYAAAAAAgACAKIAAAA/BAAAAAA=" hidden>הורדת הפרויקט</button><button class="cp alt" id="b1" data-for="c1">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c1">using System;
+
+// Live code: efficiency, lesson 2, loops that call methods. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static int steps = 0;
+
+    static int Count(int[] a, int x)
+    {
+        int c = 0;
+        for (int i = 0; i &lt; a.Length; i++)
+        {
+            steps++;
+            if (a[i] == x)
+                c++;
+        }
+        return c;
+    }
+
+    static int Max(int[] a)
+    {
+        int m = a[0];
+        for (int i = 1; i &lt; a.Length; i++)
+        {
+            steps++;
+            if (a[i] &gt; m)
+                m = a[i];
+        }
+        return m;
+    }
+
+    static int Min(int[] a)
+    {
+        int m = a[0];
+        for (int i = 1; i &lt; a.Length; i++)
+        {
+            steps++;
+            if (a[i] &lt; m)
+                m = a[i];
+        }
+        return m;
+    }
+
+    static int MostFrequent(int[] a)
+    {
+        int best = a[0];
+        for (int i = 0; i &lt; a.Length; i++)
+            if (Count(a, a[i]) &gt; Count(a, best))
+                best = a[i];
+        return best;
+    }
+
+    static int CountMaxSlow(int[] a)
+    {
+        int c = 0;
+        for (int i = 0; i &lt; a.Length; i++)
+            if (a[i] == Max(a))
+                c++;
+        return c;
+    }
+
+    static int CountMaxFast(int[] a)
+    {
+        int m = Max(a);
+        int c = 0;
+        for (int i = 0; i &lt; a.Length; i++)
+        {
+            steps++;
+            if (a[i] == m)
+                c++;
+        }
+        return c;
+    }
+
+    static int MostFrequentDigit(int[] a)   // values 0-9 only
+    {
+        int[] counts = new int[10];
+        for (int i = 0; i &lt; a.Length; i++)
+        {
+            steps++;
+            counts[a[i]]++;
+        }
+        int best = 0;
+        for (int d = 1; d &lt; 10; d++)
+            if (counts[d] &gt; counts[best])
+                best = d;
+        return best;
+    }
+
+    static int[] Make(int n)   // helper for the demos only
+    {
+        int[] a = new int[n];
+        for (int i = 0; i &lt; n; i++)
+            a[i] = i * i % 10;
+        return a;
+    }
+
+    static void Demo1()
+    {
+        steps = 0; Console.WriteLine(MostFrequent(Make(10)) + &quot;  steps: &quot; + steps);
+        steps = 0; Console.WriteLine(MostFrequent(Make(100)) + &quot;  steps: &quot; + steps);
+    }
+
+    static void Demo2()
+    {
+        steps = 0; Console.WriteLine(CountMaxSlow(Make(100)) + &quot;  steps: &quot; + steps);
+    }
+
+    static void Demo3()
+    {
+        steps = 0; Console.WriteLine(CountMaxFast(Make(100)) + &quot;  steps: &quot; + steps);
+    }
+
+    static void Demo4()
+    {
+        steps = 0; Console.WriteLine(MostFrequentDigit(Make(10)) + &quot;  steps: &quot; + steps);
+        steps = 0; Console.WriteLine(MostFrequentDigit(Make(100)) + &quot;  steps: &quot; + steps);
+    }
+
+    static void Demo5()
+    {
+        int[] a = Make(100);
+        steps = 0;
+        int range = Max(a) - Min(a);
+        Console.WriteLine(range + &quot;  steps: &quot; + steps);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Count in a loop   2 Max in a loop   3 Max once   4 Counts array   5 Two passes   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i3"><h2>יעילות, שיעור 3: יעילות של רקורסיה ושל תור</h2><p>רקורסיה לינארית, סכום ספרות, פיבונאצ&#x27;י עם שתי קריאות, ספירת תור עם תור עזר, וספירה בתנאי של לולאה. בפרויקט גם Queue.cs. אין קלט.</p>
+<div class="row"><button class="dl" id="d2" data-n="EfficiencyLesson3" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b2" data-for="c2">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c2">using System;
+
+// Live code: efficiency, lesson 3, recursion and queues. Type a demo number (1-5), or 0 to exit.
+// The project also has Queue.cs.
+class Program
+{
+    static int calls = 0;
+
+    static int SumTo(int n)
+    {
+        calls++;
+        if (n == 0)
+            return 0;
+        return n + SumTo(n - 1);
+    }
+
+    static int SumDigits(int n)
+    {
+        calls++;
+        if (n == 0)
+            return 0;
+        return n % 10 + SumDigits(n / 10);
+    }
+
+    static int Fib(int n)
+    {
+        calls++;
+        if (n &lt;= 1)
+            return n;
+        return Fib(n - 1) + Fib(n - 2);
+    }
+
+    static int Size(Queue&lt;int&gt; q)
+    {
+        Queue&lt;int&gt; temp = new Queue&lt;int&gt;();
+        int count = 0;
+        while (!q.IsEmpty())
+        {
+            calls++;
+            temp.Insert(q.Remove());
+            count++;
+        }
+        while (!temp.IsEmpty())
+        {
+            calls++;
+            q.Insert(temp.Remove());
+        }
+        return count;
+    }
+
+    static Queue&lt;int&gt; MakeQueue(int n)   // helper for the demos only
+    {
+        Queue&lt;int&gt; q = new Queue&lt;int&gt;();
+        for (int i = 1; i &lt;= n; i++)
+            q.Insert(i);
+        return q;
+    }
+
+    static void Demo1()
+    {
+        calls = 0; Console.WriteLine(SumTo(10) + &quot;  calls: &quot; + calls);
+        calls = 0; Console.WriteLine(SumTo(100) + &quot;  calls: &quot; + calls);
+    }
+
+    static void Demo2()
+    {
+        calls = 0; Console.WriteLine(SumDigits(4071) + &quot;  calls: &quot; + calls);
+        calls = 0; Console.WriteLine(SumDigits(40710000) + &quot;  calls: &quot; + calls);
+    }
+
+    static void Demo3()
+    {
+        calls = 0; Console.WriteLine(Fib(10) + &quot;  calls: &quot; + calls);
+        calls = 0; Console.WriteLine(Fib(20) + &quot;  calls: &quot; + calls);
+    }
+
+    static void Demo4()
+    {
+        Queue&lt;int&gt; q = MakeQueue(10);
+        calls = 0; Console.WriteLine(Size(q) + &quot;  steps: &quot; + calls);
+        Console.WriteLine(q);
+    }
+
+    static void Demo5()
+    {
+        Queue&lt;int&gt; q = MakeQueue(10);
+        calls = 0;
+        while (Size(q) &gt; 0)
+            q.Remove();
+        Console.WriteLine(&quot;steps: &quot; + calls);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 SumTo   2 SumDigits   3 Fib   4 Size   5 Size in a loop   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

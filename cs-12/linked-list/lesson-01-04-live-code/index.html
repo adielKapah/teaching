@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי לשרשרת חוליות – יסודות, שיעורים 1–4</title>
+<meta name="claude:search" content="Runnable C# live-coding projects for the 12th-grade linked list unit, basics track, lessons 1 to 4: walking a list, tracing pointers, inserting a node and deleting a node. Each lesson has five demos, a project download with a Node class, and a copy button. קוד חי, שרשרת חוליות, Node, מבני נתונים, י&quot;ב.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#5b2a91,#3a1c60);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי לשרשרת חוליות – יסודות, שיעורים 1–4</h1><p>ארבעה שיעורים, חמש הדגמות בכל שיעור. הם באים לפני השרשרת המקוצרת. זה הקוד שמקלידים מול התלמיד, מוכן להרצה.</p><nav><a href="#run">איך מריצים</a><a href="#i1">שיעור 1</a><a href="#i2">שיעור 2</a><a href="#i3">שיעור 3</a><a href="#i4">שיעור 4</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר הדגמה ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">בוחרים מספר הדגמה בתפריט, ו־0 יוצא. בפרויקט יש קובץ Node.cs עם הפעולות GetValue, SetValue, GetNext, SetNext, HasNext ו־ToString. הפעולה Make בונה שרשרת מכמה מספרים, רק בשביל ההדגמות.</p></section>
+<section id="i1"><h2>שרשרת חוליות – יסודות, שיעור 1: מעבר על שרשרת</h2><p>הדפסה, ספירה וסכום, מקסימום, חיפוש, והחוליה האחרונה. אין קלט.</p>
+<div class="row"><button class="dl" id="d0" data-n="ChainBasics1" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Live code: linked list basics, lesson 1, walking a list. Type a demo number (1-5), or 0 to exit.
+// The project also has Node.cs.
+class Program
+{
+    static Node&lt;int&gt; Make(params int[] values)   // helper for the demos only
+    {
+        Node&lt;int&gt; first = null;
+        for (int i = values.Length - 1; i &gt;= 0; i--)
+            first = new Node&lt;int&gt;(values[i], first);
+        return first;
+    }
+
+    static void Print(Node&lt;int&gt; first)
+    {
+        Node&lt;int&gt; p = first;
+        while (p != null)
+        {
+            Console.Write(p.GetValue() + &quot; &quot;);
+            p = p.GetNext();
+        }
+        Console.WriteLine();
+    }
+
+    static int Count(Node&lt;int&gt; first)
+    {
+        int c = 0;
+        Node&lt;int&gt; p = first;
+        while (p != null)
+        {
+            c++;
+            p = p.GetNext();
+        }
+        return c;
+    }
+
+    static int Sum(Node&lt;int&gt; first)
+    {
+        int s = 0;
+        Node&lt;int&gt; p = first;
+        while (p != null)
+        {
+            s += p.GetValue();
+            p = p.GetNext();
+        }
+        return s;
+    }
+
+    static int Max(Node&lt;int&gt; first)   // the list is not empty
+    {
+        int m = first.GetValue();
+        Node&lt;int&gt; p = first.GetNext();
+        while (p != null)
+        {
+            if (p.GetValue() &gt; m)
+                m = p.GetValue();
+            p = p.GetNext();
+        }
+        return m;
+    }
+
+    static bool Contains(Node&lt;int&gt; first, int x)
+    {
+        Node&lt;int&gt; p = first;
+        while (p != null)
+        {
+            if (p.GetValue() == x)
+                return true;
+            p = p.GetNext();
+        }
+        return false;
+    }
+
+    static int Last(Node&lt;int&gt; first)   // the list is not empty
+    {
+        Node&lt;int&gt; p = first;
+        while (p.HasNext())
+            p = p.GetNext();
+        return p.GetValue();
+    }
+
+    static void Demo1() { Print(Make(3, 8, 1, 6)); }
+    static void Demo2() { Node&lt;int&gt; f = Make(3, 8, 1, 6); Console.WriteLine(Count(f) + &quot; &quot; + Sum(f)); Console.WriteLine(Count(null) + &quot; &quot; + Sum(null)); }
+    static void Demo3() { Console.WriteLine(Max(Make(3, 8, 1, 6)) + &quot; &quot; + Max(Make(-4, -2, -9))); }
+    static void Demo4() { Node&lt;int&gt; f = Make(3, 8, 1, 6); Console.WriteLine(Contains(f, 1) + &quot; &quot; + Contains(f, 9)); }
+    static void Demo5() { Console.WriteLine(Last(Make(3, 8, 1, 6)) + &quot; &quot; + Last(Make(7))); }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Print   2 Count and sum   3 Max   4 Contains   5 Last   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i2"><h2>שרשרת חוליות – יסודות, שיעור 2: מצביעים</h2><p>בניית שרשרת ביד, שני מצביעים לאותה חוליה, פרמטר שזז, שינוי ערכים, ופעולת המצביע המהיר. אין קלט.</p>
+<div class="row"><button class="dl" id="d1" data-n="ChainBasics2" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b1" data-for="c1">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c1">using System;
+
+// Live code: linked list basics, lesson 2, pointers. Type a demo number (1-5), or 0 to exit.
+// The project also has Node.cs.
+class Program
+{
+    static Node&lt;int&gt; Make(params int[] values)   // helper for the demos only
+    {
+        Node&lt;int&gt; first = null;
+        for (int i = values.Length - 1; i &gt;= 0; i--)
+            first = new Node&lt;int&gt;(values[i], first);
+        return first;
+    }
+
+    static void Print(Node&lt;int&gt; first)
+    {
+        Node&lt;int&gt; p = first;
+        while (p != null)
+        {
+            Console.Write(p.GetValue() + &quot; &quot;);
+            p = p.GetNext();
+        }
+        Console.WriteLine();
+    }
+
+    // Demo 1: building a list by hand, node by node
+    static void Demo1()
+    {
+        Node&lt;int&gt; n1 = new Node&lt;int&gt;(3);
+        Node&lt;int&gt; n2 = new Node&lt;int&gt;(8);
+        Node&lt;int&gt; n3 = new Node&lt;int&gt;(1);
+        n1.SetNext(n2);
+        n2.SetNext(n3);
+        Print(n1);
+        Node&lt;int&gt; n0 = new Node&lt;int&gt;(5, n1);   // a new first node
+        Print(n0);
+    }
+
+    // Demo 2: two pointers to the same node
+    static void Demo2()
+    {
+        Node&lt;int&gt; first = Make(3, 8, 1);
+        Node&lt;int&gt; q = first.GetNext();
+        q.SetValue(9);
+        Print(first);
+        q = new Node&lt;int&gt;(4);     // q moves, the list does not change
+        Print(first);
+    }
+
+    // Demo 3: a method that moves its parameter
+    static void Skip(Node&lt;int&gt; p)
+    {
+        p = p.GetNext();
+        Console.WriteLine(&quot;inside: &quot; + p.GetValue());
+    }
+
+    static void Demo3()
+    {
+        Node&lt;int&gt; first = Make(3, 8, 1);
+        Skip(first);
+        Console.WriteLine(&quot;outside: &quot; + first.GetValue());
+    }
+
+    // Demo 4: a method that changes values changes the list of the caller
+    static void DoubleAll(Node&lt;int&gt; first)
+    {
+        Node&lt;int&gt; p = first;
+        while (p != null)
+        {
+            p.SetValue(p.GetValue() * 2);
+            p = p.GetNext();
+        }
+    }
+
+    static void Demo4()
+    {
+        Node&lt;int&gt; first = Make(3, 8, 1);
+        DoubleAll(first);
+        Print(first);
+    }
+
+    // Demo 5: what does this method do? Two pointers, one moves twice as fast
+    static int Mystery(Node&lt;int&gt; first)   // the list is not empty
+    {
+        Node&lt;int&gt; slow = first;
+        Node&lt;int&gt; fast = first;
+        while (fast.HasNext() &amp;&amp; fast.GetNext().HasNext())
+        {
+            slow = slow.GetNext();
+            fast = fast.GetNext().GetNext();
+        }
+        return slow.GetValue();
+    }
+
+    static void Demo5()
+    {
+        Console.WriteLine(Mystery(Make(3, 8, 1, 6, 5)) + &quot; &quot; + Mystery(Make(3, 8, 1, 6)) + &quot; &quot; + Mystery(Make(7)));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Build by hand   2 Two pointers   3 Moving a parameter   4 Changing values   5 Mystery   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i3"><h2>שרשרת חוליות – יסודות, שיעור 3: הוספת חוליה</h2><p>הוספה בהתחלה, אחרי חוליה, בסוף, בשרשרת ממוינת, ובנייה ממערך עם מצביע לאחרונה. אין קלט.</p>
+<div class="row"><button class="dl" id="d2" data-n="ChainBasics3" data-z="UEsDBBQAAAAIABYLnl2GVL5RHAQAAHsPAAAXAAAAQ2hhaW5CYXNpY3MzL1Byb2dyYW0uY3OtV01v4zYQvftXvPVhISOKHX91u3a8QNB22wLZYNEs2kOQAyPRFhuZFEg6sZH1fy9IUZZkybKTrk8R+TicmfdmOFkpxhe43ShNl9NWq9fDNXuiCERIJ4gZf6QhYqY0HohigfIRU6UEx9AH44pKbY4TcBHSLr5tEgqCkC4F+Gr5QCW8/vm440NIXEAL0DXTXXPLt4gikeJfGmiQWAlEROHGWAlUtxXERCl8lWIhybL10gIApYlmgcVcMq4/4Qt5pF5CJFkqMK7v7vFE4hVVHQC9HiIaJ1RiLiR0RK1TCoLHG2sttWl+ucE5k0pjBr6K4+lu3xjwGNdgmLkbuteUL3SEc/SnYPg0w8UU7Py8sztkD2bm6HN+iZdauGP3fgro5DdJqleSp8vp6rZVDP1JsBBfJePa23O6czCmBLOiQfN7jlhM4SV4l4aae/1S8v8XwZWIafcfyTT1ku7vVP9tnPc6OEMb7YLn5mdusqAbutZeYXPbqrV4zTjNYC7OXg+/Gu30J05cINqSpzSReuoyGkSEL6jyoYTdXFIdidBlT4HperlcheFnc34/d0bIGuv9FDoyyuSty6TV0GP873uH+chEYcU79PGzj34hV9n2zlnn4riASRWwL578CrpM9KYi42x1Z9ku+PhQsWw36okZ5MTMNZUgWLAnym35TzJ6BOemqg01JntmzzdfHEklXVdheGUsFUhJDhCSI3ilqNZ+UXqFiJLurVvlzZwN3s7ZLgaLy904hbVDZ+v+8vGxM03JSLNvMhwTpW2KGy7aI3G4X12UhwdL5pqcXDGNBBViZnN4LqX7DahYeHXSbuhm3T+IcvSf1paq0sCpPdikcfhDitym1yX1px9Z49awK/HRa0p8tFMH41qAQAmp3RDg45HSxLz4TLv1euH8aS3cWsSJ6qmoAt+/Y41L7CrDPT71amlq02/QEN6/L6qm+PZdZr6/RmFN3eot6hudqr6Bj7FtHBX1lThyzFQfg/08Np3u/7/TF43H92Q6nuBhxeIwHT/thMo4hAypxDPTEQgSwbhtk6KmU1Yk+1mK5ZWUZOOlsySR8niKy+WX79u7GgdJMzDi0tzihskp2NnZoVGsqbUSKe/Y/d4wdqTHFrng5ZM0VrSCNfHUtstss2xn+3pBjyuCTiWQ02KiTql5wcjHBx8DHx+x7Rx+2L8Qxit2q0Nou286pksIMLBf6RMLDO2XjREYOeVmTREYW+EYHskGwAV+WzNdHI3LU3TbxDopzc5KSyPiIBIsoJjtDvxFSVickZE3Kod9N0P7on1IM+qZ6SDKwGX+XyoMB0RRtPvtSTbBTvEgKXmcHkAOHHJwFDl0yOFR5MghR0eRY4ccNyBDOierWE/qCL8RUKsgsv8UtutNbEtfR1m0vp1C4daJddv6D1BLAwQUAAAACAAWC55dQNM8+ZYAAADpAAAAIAAAAENoYWluQmFzaWNzMy9DaGFpbkJhc2ljczMuY3Nwcm9qXY9BDoIwEEX3PUXDAahLF3V24AokwgUqHQ1QnGZog9zeIIkhrH7+y1v8ryumHtsgaztckqJrmSZ6hrTMmrS2QwJCSKkrJo8clitT9CCklFLfYvAxNItHyD6o1a5vQmP4hSFnM+JMPMAbwzk9aXXkm30n53Li2bCFwvTEWu3RJpXROfNwCLab1tTqT9aZ6rBT/Mh6D8QXUEsDBBQAAAAIABYLnl2Jk3JdzQAAAFMCAAAUAAAAQ2hhaW5CYXNpY3MzL05vZGUuY3OdULsOgjAU3fmKIxNG4g+grjqxQNyr3GiThpo+iAnx301bIDTgYqem592XvQl+x10wrVHKhg71KekTAHgp3jFDqNExYamIHgcqWnqbIglQsHJINmi2Hgh27pgn13uP4Dh3nTBnhyNaK0RAPr+s86jC30G+/iKoxpnM1cmyLXooMla1g0/M7CRvUI3kcTb6tQbLMa7+mUxJbzMP8q3Wczw1Wj5mzRfF2puUAhem12KwGX47lsiOlOINQRvF2wdqWfnL4juwQ5qn2E25n+QLUEsBAhQDFAAAAAgAFgueXYZUvlEcBAAAew8AABcAAAAAAAAAAAAAAIABAAAAAENoYWluQmFzaWNzMy9Qcm9ncmFtLmNzUEsBAhQDFAAAAAgAFgueXUDTPPmWAAAA6QAAACAAAAAAAAAAAAAAAIABUQQAAENoYWluQmFzaWNzMy9DaGFpbkJhc2ljczMuY3Nwcm9qUEsBAhQDFAAAAAgAFgueXYmTcl3NAAAAUwIAABQAAAAAAAAAAAAAAIABJQUAAENoYWluQmFzaWNzMy9Ob2RlLmNzUEsFBgAAAAADAAMA1QAAACQGAAAAAA==" hidden>הורדת הפרויקט</button><button class="cp alt" id="b2" data-for="c2">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c2">using System;
+
+// Live code: linked list basics, lesson 3, inserting a node. Type a demo number (1-5), or 0 to exit.
+// The project also has Node.cs.
+class Program
+{
+    static Node&lt;int&gt; Make(params int[] values)   // helper for the demos only
+    {
+        Node&lt;int&gt; first = null;
+        for (int i = values.Length - 1; i &gt;= 0; i--)
+            first = new Node&lt;int&gt;(values[i], first);
+        return first;
+    }
+
+    static void Print(Node&lt;int&gt; first)
+    {
+        Node&lt;int&gt; p = first;
+        while (p != null)
+        {
+            Console.Write(p.GetValue() + &quot; &quot;);
+            p = p.GetNext();
+        }
+        Console.WriteLine();
+    }
+
+    // Demo 1: insert at the start; first changes, so the method returns it
+    static Node&lt;int&gt; AddFirst(Node&lt;int&gt; first, int x)
+    {
+        return new Node&lt;int&gt;(x, first);
+    }
+
+    static void Demo1()
+    {
+        Node&lt;int&gt; first = Make(3, 8, 1);
+        first = AddFirst(first, 5);
+        Print(first);
+        Node&lt;int&gt; empty = null;
+        empty = AddFirst(empty, 7);
+        Print(empty);
+    }
+
+    // Demo 2: insert after a given node: first connect the new node, then p
+    static void AddAfter(Node&lt;int&gt; p, int x)
+    {
+        Node&lt;int&gt; n = new Node&lt;int&gt;(x, p.GetNext());
+        p.SetNext(n);
+    }
+
+    static void Demo2()
+    {
+        Node&lt;int&gt; first = Make(3, 8, 1);
+        AddAfter(first.GetNext(), 5);
+        Print(first);
+        AddAfter(first.GetNext().GetNext().GetNext(), 9);   // after the last node
+        Print(first);
+    }
+
+    // Demo 3: insert at the end
+    static Node&lt;int&gt; AddLast(Node&lt;int&gt; first, int x)
+    {
+        Node&lt;int&gt; n = new Node&lt;int&gt;(x);
+        if (first == null)
+            return n;
+        Node&lt;int&gt; p = first;
+        while (p.HasNext())
+            p = p.GetNext();
+        p.SetNext(n);
+        return first;
+    }
+
+    static void Demo3()
+    {
+        Node&lt;int&gt; first = Make(3, 8, 1);
+        first = AddLast(first, 6);
+        Print(first);
+        Node&lt;int&gt; empty = null;
+        empty = AddLast(empty, 4);
+        Print(empty);
+    }
+
+    // Demo 4: insert into a sorted list, keeping it sorted
+    static Node&lt;int&gt; InsertSorted(Node&lt;int&gt; first, int x)
+    {
+        if (first == null || x &lt; first.GetValue())
+            return new Node&lt;int&gt;(x, first);
+        Node&lt;int&gt; p = first;
+        while (p.HasNext() &amp;&amp; p.GetNext().GetValue() &lt; x)
+            p = p.GetNext();
+        p.SetNext(new Node&lt;int&gt;(x, p.GetNext()));
+        return first;
+    }
+
+    static void Demo4()
+    {
+        Node&lt;int&gt; first = Make(2, 5, 9);
+        first = InsertSorted(first, 7);
+        Print(first);
+        first = InsertSorted(first, 1);
+        Print(first);
+        first = InsertSorted(first, 10);
+        Print(first);
+    }
+
+    // Demo 5: building a list in order with a pointer to the last node
+    static Node&lt;int&gt; FromArray(int[] arr)
+    {
+        Node&lt;int&gt; first = null;
+        Node&lt;int&gt; last = null;
+        for (int i = 0; i &lt; arr.Length; i++)
+        {
+            Node&lt;int&gt; n = new Node&lt;int&gt;(arr[i]);
+            if (first == null)
+                first = n;
+            else
+                last.SetNext(n);
+            last = n;
+        }
+        return first;
+    }
+
+    static void Demo5()
+    {
+        Print(FromArray(new int[] { 4, 7, 2, 9 }));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Add first   2 Add after   3 Add last   4 Insert sorted   5 From array   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i4"><h2>שרשרת חוליות – יסודות, שיעור 4: מחיקת חוליה</h2><p>מחיקת הראשונה, מחיקה אחרי חוליה, מחיקת ערך, מחיקת כל ההופעות ומחיקת האחרונה. אין קלט.</p>
+<div class="row"><button class="dl" id="d3" data-n="ChainBasics4" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b3" data-for="c3">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c3">using System;
+
+// Live code: linked list basics, lesson 4, deleting a node. Type a demo number (1-5), or 0 to exit.
+// The project also has Node.cs.
+class Program
+{
+    static Node&lt;int&gt; Make(params int[] values)   // helper for the demos only
+    {
+        Node&lt;int&gt; first = null;
+        for (int i = values.Length - 1; i &gt;= 0; i--)
+            first = new Node&lt;int&gt;(values[i], first);
+        return first;
+    }
+
+    static void Print(Node&lt;int&gt; first)
+    {
+        Node&lt;int&gt; p = first;
+        while (p != null)
+        {
+            Console.Write(p.GetValue() + &quot; &quot;);
+            p = p.GetNext();
+        }
+        Console.WriteLine();
+    }
+
+    // Demo 1: delete the first node
+    static void Demo1()
+    {
+        Node&lt;int&gt; first = Make(3, 8, 1);
+        first = first.GetNext();
+        Print(first);
+    }
+
+    // Demo 2: delete the node after p: connect p to the node after it
+    static void RemoveAfter(Node&lt;int&gt; p)
+    {
+        p.SetNext(p.GetNext().GetNext());
+    }
+
+    static void Demo2()
+    {
+        Node&lt;int&gt; first = Make(3, 8, 1, 6);
+        RemoveAfter(first);
+        Print(first);
+        RemoveAfter(first.GetNext());   // removes the last node
+        Print(first);
+    }
+
+    // Demo 3: delete the first node with the value x
+    static Node&lt;int&gt; Remove(Node&lt;int&gt; first, int x)
+    {
+        if (first == null)
+            return null;
+        if (first.GetValue() == x)
+            return first.GetNext();
+        Node&lt;int&gt; p = first;
+        while (p.HasNext() &amp;&amp; p.GetNext().GetValue() != x)
+            p = p.GetNext();
+        if (p.HasNext())
+            p.SetNext(p.GetNext().GetNext());
+        return first;
+    }
+
+    static void Demo3()
+    {
+        Node&lt;int&gt; first = Make(3, 8, 1, 8);
+        first = Remove(first, 8);
+        Print(first);
+        first = Remove(first, 3);
+        Print(first);
+        first = Remove(first, 9);
+        Print(first);
+    }
+
+    // Demo 4: delete every node with the value x
+    static Node&lt;int&gt; RemoveAll(Node&lt;int&gt; first, int x)
+    {
+        while (first != null &amp;&amp; first.GetValue() == x)
+            first = first.GetNext();
+        if (first == null)
+            return null;
+        Node&lt;int&gt; p = first;
+        while (p.HasNext())
+        {
+            if (p.GetNext().GetValue() == x)
+                p.SetNext(p.GetNext().GetNext());   // p stays
+            else
+                p = p.GetNext();
+        }
+        return first;
+    }
+
+    static void Demo4()
+    {
+        Print(RemoveAll(Make(2, 2, 5, 2, 7, 2), 2));
+        Print(RemoveAll(Make(4, 4), 4));
+    }
+
+    // Demo 5: delete the last node: stop on the node before it
+    static Node&lt;int&gt; RemoveLast(Node&lt;int&gt; first)
+    {
+        if (first == null || !first.HasNext())
+            return null;
+        Node&lt;int&gt; p = first;
+        while (p.GetNext().HasNext())
+            p = p.GetNext();
+        p.SetNext(null);
+        return first;
+    }
+
+    static void Demo5()
+    {
+        Print(RemoveLast(Make(3, 8, 1)));
+        Print(RemoveLast(Make(7)));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Remove first   2 Remove after   3 Remove x   4 Remove all x   5 Remove last   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

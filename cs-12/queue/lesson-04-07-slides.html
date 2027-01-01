@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תור, שיעורים 4–7 – מצגת</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #14213D; }
+section { padding: 128px 128px 160px; direction: rtl; text-align: right; background: #FBFBF8; color: #14213D; counter-increment: page; display: flex; flex-direction: column; gap: 36px; }
+section::after { content: counter(page); position: absolute; bottom: 64px; left: 128px; width: 120px; font-size: 24px; color: #6B7488; direction: ltr; text-align: left; }
+h1 { font-family: 'Rubik', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.1; }
+h2 { font-family: 'Rubik', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.15; color: #14213D; }
+h3 { font-family: 'Rubik', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.45; color: #3D4760; }
+li { font-size: 32px; line-height: 1.45; color: #3D4760; }
+.eyebrow { font-size: 28px; font-weight: 700; color: #B86E0B; letter-spacing: 1px; }
+.lead { font-size: 44px; line-height: 1.35; color: #14213D; }
+
+/* dark opener */
+.dark { background: #14213D; color: #FBFBF8; justify-content: center; }
+.dark h1, .dark h2 { color: #FBFBF8; }
+.dark p { color: #C9D3E6; }
+.dark .eyebrow { color: #F2A541; }
+.dark .lead { color: #FBFBF8; }
+.dark::after { color: #8D9AB5; }
+.goal { font-size: 28px; color: #C9D3E6; border-top: 2px solid #3A4A6B; padding-top: 24px; }
+
+/* accent exit ticket */
+.accent { background: #F2A541; color: #14213D; }
+.accent h2 { color: #14213D; }
+.accent p { color: #14213D; }
+.accent .eyebrow { color: #14213D; }
+.accent::after { color: #14213D; }
+
+/* code */
+.code { direction: ltr; text-align: left; background: #1E2A44; border-radius: 16px; padding: 28px 40px; display: flex; flex-direction: column; }
+.code p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 26px; line-height: 1.5; color: #E8EDF5; direction: ltr; text-align: left; white-space: nowrap; }
+.code .ln { color: #7C8BA6; }
+.code .cm { color: #F2A541; }
+.code-sm p { font-size: 24px; }
+
+/* layout */
+.row { display: flex; flex-direction: row; gap: 56px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.col-code { flex: 1.6; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.card { background: #EEF1F6; border-radius: 16px; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+.card h3 { color: #14213D; }
+.card p { font-size: 30px; }
+.warn { background: #FCEBD3; }
+.ok { background: #DDEFE9; }
+
+/* cells diagram */
+.cells { direction: ltr; display: flex; flex-direction: row; gap: 12px; }
+.cell { width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cell .box { width: 150px; height: 110px; border: 4px solid #14213D; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; box-sizing: border-box; }
+.cell .box p { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; font-weight: 700; }
+.cell .idx { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 28px; color: #B86E0B; }
+.cell.hl .box { background: #F2A541; }
+
+/* answer reveal */
+.answer { background: #14213D; color: #FBFBF8; border-radius: 16px; padding: 24px 36px; font-size: 36px; font-weight: 700; }
+.accent .answer { background: #14213D; color: #FBFBF8; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 0.35s ease; }
+
+/* table */
+.tbl { font-size: 30px; color: #14213D; width: 100%; }
+.tbl-ltr { direction: ltr; }
+
+/* map */
+.lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+.lesson { display: flex; flex-direction: row; gap: 24px; align-items: center; border-bottom: 2px solid #D9DEE8; padding-bottom: 14px; }
+.lesson .num { font-family: 'Rubik', Arial, sans-serif; font-size: 44px; font-weight: 800; color: #B86E0B; width: 56px; }
+.lesson p { font-size: 30px; color: #14213D; }
+.out { direction: ltr; text-align: left; font-family: 'Source Code Pro', 'Courier New', monospace; }
+
+/* lesson 2 deck: layout that does not depend on direction */
+section { direction: ltr; }
+.row { flex-direction: row-reverse; }
+.trio { display: flex; flex-direction: row-reverse; gap: 32px; }
+.trio .card { flex: 1; }
+.cell { width: 200px; }
+.cell .box { width: 200px; }
+.cell .name { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 30px; color: #14213D; }
+.cells { justify-content: center; }
+.answer { text-align: right; }
+.answer.out { text-align: left; }
+.tbl th, .tbl td { text-align: left; vertical-align: middle; }
+.tbl td { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 32px; background: #FFFFFF; }
+.tbl th { background: #14213D; color: #FBFBF8; font-size: 32px; }
+.tbl .he { font-family: 'Heebo', Arial, sans-serif; text-align: right; font-size: 36px; }
+
+/* lesson 3 deck */
+.side { text-align: right; color: #14213D; }
+.cap { text-align: right; font-size: 32px; color: #14213D; }
+.tbl b { color: #B86E0B; }
+
+.mono { font-family: 'Source Code Pro', 'Courier New', monospace; }
+/* loops decks */
+.tbl .c { text-align: center; }
+.big { font-family: 'Source Code Pro', 'Courier New', monospace; font-size: 40px; color: #14213D; }
+
+.sgrid { display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; margin: 16px 0 40px; }
+.sgrid .sg { border: 2px solid #14213D; background: #FBFBF8; padding: 16px 24px; box-sizing: border-box; }
+.sgrid .sg p { font-size: 32px; color: #14213D; text-align: right; margin: 0; }
+.sgrid .sg.head { background: #14213D; }
+.sgrid .sg.head p { color: #FBFBF8; font-weight: 700; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/queue/index.html">תור</a></nav>
+<h1>תור, שיעורים 4–7 – מצגת</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="q4-open" class="dark">
+<p class="eyebrow">⁧תור · שיעור 4⁩</p>
+<h1>⁧איבר במקום k⁩</h1>
+<p class="lead">⁧איך מגיעים לאמצע של תור, כשאפשר לגעת רק בראש?⁩</p>
+<p class="goal">⁧בסוף השיעור: מחזירים, מוציאים ומסובבים איבר לפי מקומו, והתור נשאר שלם.⁩</p>
+<aside>המצגת קצרה בכוונה. רוב השיעור הוא קוד חי ב-Visual Studio.</aside>
+</section>
+<section id="q4-problem">
+<p class="eyebrow">⁧שיעור 4 · חימום⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧התור q הוא 4, 9, 1, 6, והראש משמאל.⁩</p>
+<p class="answer out fragment">QueueHead[9,1,6,4]</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> q.Insert(q.Remove());</p>
+<p><span class="ln">2 </span> Console.WriteLine(q);</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧ואיך מגיעים לאיבר השלישי, בלי לאבד את האחרים?⁩</p></div>
+<aside>חזרה על שורת הסיבוב משיעור הזקיף. האיבר שבראש עבר לסוף.</aside>
+</section>
+<section id="q4-getat">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 2⁩</p>
+<h2>⁧סופרים, ושומרים כשמגיעים ל־k⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מונה⁩</h3><p>⁧המשתנה c גדל באחד בכל איבר שיוצא מהתור.⁩</p></div>
+<div class="card warn"><h3>⁧הכול עובר ל־tmp⁩</h3><p>⁧גם האיבר שמצאנו. בסוף מחזירים הכול, והתור שלם.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> while (!q.IsEmpty())</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;int v = q.Remove();</p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;c++;</span></p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;if (c == k)</span></p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;res = v;</span></p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;tmp.Insert(v);</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<aside>על התור 4, 9, 1, 6 עם k שווה 3 מוחזר 1. המקום הראשון הוא הראש.</aside>
+</section>
+<section id="q4-removeat">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 3⁩</p>
+<h2>⁧ההבדל הוא מילה אחת⁩</h2>
+<div class="row">
+<div class="col">
+<h3 class="side">⁧מחזירים, והאיבר נשאר⁩</h3>
+<div class="code">
+<p><span class="ln">1 </span> if (c == k)</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;res = v;</p>
+<p><span class="ln">3 </span> <span class="cm">tmp.Insert(v);</span></p>
+</div>
+</div>
+<div class="col">
+<h3 class="side">⁧מוציאים מהתור⁩</h3>
+<div class="code">
+<p><span class="ln">1 </span> if (c == k)</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;res = v;</p>
+<p><span class="ln">3 </span> <span class="cm">else</span></p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;tmp.Insert(v);</span></p>
+</div>
+</div>
+</div>
+<p class="lead">⁧מה יהיה התור אחרי הוצאה מהמקום השני, מתוך 4, 9, 1, 6?⁩</p>
+<p class="answer out fragment">QueueHead[4,1,6]</p>
+<aside>הבאג הנפוץ: else חסר, והאיבר נשאר בתור.</aside>
+</section>
+<section id="q4-bug">
+<p class="eyebrow">⁧שיעור 4 · אחרי הדגמה 5⁩</p>
+<h2>⁧איפה נעלמו האיברים?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧קוראים לפעולה עם k שווה 2, על התור 4, 9, 1, 6.⁩</p>
+<p class="answer fragment">⁧מוחזר 9, ובתור נשארים רק 1 ו־6. הלולאה השנייה לא רצה.⁩</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> while (!q.IsEmpty())</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;int v = q.Remove();</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;c++;</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;if (c == k)</p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return v;</span></p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;tmp.Insert(v);</p>
+<p><span class="ln">8 </span> }</p>
+<p><span class="ln">9 </span> while (!tmp.IsEmpty())</p>
+<p><span class="ln">10 </span> &#160;&#160;&#160;&#160;q.Insert(tmp.Remove());</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧הכלל⁩</h3><p>⁧שומרים את התשובה במשתנה, ומחזירים רק אחרי שהתור חזר למקומו.⁩</p></div>
+<aside>זו טעות שמורידה נקודות בבגרות: "התור חייב להישאר כפי שהיה".</aside>
+</section>
+<section id="q4-summary">
+<p class="eyebrow">⁧שיעור 4 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧שלוש תבניות במבט אחד⁩</h2>
+<table class="tbl">
+<tr><th style="width:42%">code</th><th class="he" style="width:58%">⁧מה עושה⁩</th></tr>
+<tr><td><span class="mono">if (c == k) res = v;</span></td><td class="he">⁧מחזירה את האיבר במקום k, והתור שלם⁩</td></tr>
+<tr><td><span class="mono">else tmp.Insert(v);</span></td><td class="he">⁧מוציאה את האיבר במקום k⁩</td></tr>
+<tr><td><span class="mono">q.Insert(q.Remove());</span></td><td class="he">⁧מסובבת צעד אחד, בלי תור עזר⁩</td></tr>
+</table>
+<div class="card warn"><h3>⁧לפני שמגישים, בודקים⁩</h3><p>⁧שאין return בתוך הלולאה, ושכל האיברים חוזרים מ־tmp.⁩</p></div>
+<aside>השקף נשאר מוקרן כל 20 דקות התרגול.</aside>
+</section>
+<section id="q4-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 4⁩</p>
+<h2>⁧שתי שאלות על התור 7, 2, 9, 4⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧1. מה מחזירה הקריאה, ואיך נראה התור אחריה?⁩</p>
+<div class="code">
+<p><span class="ln">1 </span> GetAt(q, 3)</p>
+</div>
+<p class="answer out fragment">9 , QueueHead[7,2,9,4]</p>
+</div>
+<div class="col">
+<p class="lead">⁧2. איך נראה התור אחרי הסיבוב?⁩</p>
+<div class="code">
+<p><span class="ln">1 </span> Rotate(q, 1)</p>
+</div>
+<p class="answer out fragment">QueueHead[2,9,4,7]</p>
+</div>
+</div>
+<aside>מי שטעה בשאלה 1 חוזר לשקף 3, ומי שטעה בשאלה 2 חוזר לשקף 2.</aside>
+</section>
+<section id="q5-open" class="dark">
+<p class="eyebrow">⁧תור · שיעור 5⁩</p>
+<h1>⁧שני תורים⁩</h1>
+<p class="lead">⁧איך עוברים על שני תורים בבת אחת, בלי להרוס אף אחד מהם?⁩</p>
+<p class="goal">⁧בסוף השיעור: מעתיקים תור, משווים, ממזגים ומחפשים איברים משותפים.⁩</p>
+<aside>המצגת קצרה בכוונה. רוב השיעור הוא קוד חי ב-Visual Studio.</aside>
+</section>
+<section id="q5-problem">
+<p class="eyebrow">⁧שיעור 5 · חימום⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧בתור q יש את 4, 9, 1, והראש משמאל.⁩</p>
+<p class="answer out fragment">QueueHead[4,9,1]</p>
+<p class="answer out fragment">QueueHead[]</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Queue&lt;int&gt; c = new Queue&lt;int&gt;();</p>
+<p><span class="ln">2 </span> while (!q.IsEmpty())</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;c.Insert(q.Remove());</p>
+<p><span class="ln">4 </span> Console.WriteLine(c);</p>
+<p><span class="ln">5 </span> Console.WriteLine(q);</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧קיבלנו העתק, אבל המקור התרוקן. איך מעתיקים בלי לאבד אותו?⁩</p></div>
+<aside>הלולאה מעבירה את האיברים ולא מעתיקה אותם. זה מה שקורה כשעוברים על תור של מישהו אחר בלי לשמור עליו.</aside>
+</section>
+<section id="q5-copy">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 1⁩</p>
+<h2>⁧מעתיקים, ועובדים על ההעתק⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧שני יעדים בכל צעד⁩</h3><p>⁧כל איבר שחוזר מתור העזר נכנס גם ל־q וגם להעתק.⁩</p></div>
+<div class="card warn"><h3>⁧מעכשיו⁩</h3><p>⁧כל פעולה על שני תורים מתחילה בשתי קריאות ל־Copy.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> while (!q.IsEmpty())</p>
+<p><span class="ln">2 </span> &#160;&#160;&#160;&#160;tmp.Insert(q.Remove());</p>
+<p><span class="ln">3 </span> while (!tmp.IsEmpty())</p>
+<p><span class="ln">4 </span> {</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;int v = tmp.Remove();</p>
+<p><span class="ln">6 </span> <span class="cm">&#160;&#160;&#160;&#160;q.Insert(v);</span></p>
+<p><span class="ln">7 </span> <span class="cm">&#160;&#160;&#160;&#160;res.Insert(v);</span></p>
+<p><span class="ln">8 </span> }</p>
+<p><span class="ln">9 </span> return res;</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה מוציאים איבר מההעתק ומדפיסים את שניהם: המקור נשאר 4, 9, 1.</aside>
+</section>
+<section id="q5-merge">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 3⁩</p>
+<h2>⁧מיזוג: הקטן מבין שני הראשים⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧לולאה ראשית⁩</h3><p>⁧רצה כל עוד בשני ההעתקים יש איברים, ומעבירה את הראש הקטן.⁩</p></div>
+<div class="card warn"><h3>⁧שתי לולאות בסוף⁩</h3><p>⁧מעבירות את מה שנשאר. רק אחת מהן תעבוד בפועל.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> while (!c1.IsEmpty() &amp;&amp; !c2.IsEmpty())</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> <span class="cm">&#160;&#160;&#160;&#160;if (c1.Head() &lt;= c2.Head())</span></p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;res.Insert(c1.Remove());</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;else</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;res.Insert(c2.Remove());</p>
+<p><span class="ln">7 </span> }</p>
+<p><span class="ln">8 </span> while (!c1.IsEmpty())</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;res.Insert(c1.Remove());</p>
+<p><span class="ln">10 </span> while (!c2.IsEmpty())</p>
+<p><span class="ln">11 </span> &#160;&#160;&#160;&#160;res.Insert(c2.Remove());</p>
+</div>
+</div>
+</div>
+<aside>הדגמה 3 ממזגת את 2, 5, 9 עם 3, 4, 10 ומקבלת 2, 3, 4, 5, 9, 10. שני התורים המקוריים לא השתנו.</aside>
+</section>
+<section id="q5-common">
+<p class="eyebrow">⁧שיעור 5 · אחרי הדגמה 5⁩</p>
+<h2>⁧פעולה שמשתמשת בפעולה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧IsIn⁩</h3><p>⁧מחפשת איבר אחד בתור, על העתק, ומחזירה true או false.⁩</p></div>
+<div class="card warn"><h3>⁧סיבוכיות⁩</h3><p>⁧לכל איבר של התור הראשון עוברים על כל התור השני. זה n כפול m.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> Queue&lt;int&gt; c1 = Copy(q1);</p>
+<p><span class="ln">2 </span> int count = 0;</p>
+<p><span class="ln">3 </span> while (!c1.IsEmpty())</p>
+<p><span class="ln">4 </span> {</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;if (IsIn(q2, c1.Remove()))</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count++;</p>
+<p><span class="ln">7 </span> }</p>
+<p><span class="ln">8 </span> return count;</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 5 התורים הם 3, 6, 8, 2 ו־8, 1, 3. יש שני איברים משותפים, והתור השני נשאר שלם.</aside>
+</section>
+<section id="q5-summary">
+<p class="eyebrow">⁧שיעור 5 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧ארבע תבניות של שני תורים⁩</h2>
+<table class="tbl">
+<tr><th style="width:46%">code</th><th class="he" style="width:54%">⁧מה עושה⁩</th></tr>
+<tr><td><span class="mono">Queue&lt;int&gt; c1 = Copy(q1);</span></td><td class="he">⁧שומרת על התור המקורי⁩</td></tr>
+<tr><td><span class="mono">c1.Remove() != c2.Remove()</span></td><td class="he">⁧משווה זוג איברים, ובסוף בודקים ששני ההעתקים ריקים⁩</td></tr>
+<tr><td><span class="mono">c1.Head() &lt;= c2.Head()</span></td><td class="he">⁧בוחרת את הקטן במיזוג⁩</td></tr>
+<tr><td><span class="mono">IsIn(q2, v)</span></td><td class="he">⁧בודקת אם איבר נמצא בתור השני⁩</td></tr>
+</table>
+<div class="card warn"><h3>⁧לפני שמגישים, בודקים⁩</h3><p>⁧שאף תור מקורי לא התרוקן, ושהפעולה מחזירה תור חדש כשזה מה שביקשו.⁩</p></div>
+<aside>השקף נשאר מוקרן כל 20 דקות התרגול.</aside>
+</section>
+<section id="q5-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 5⁩</p>
+<h2>⁧מה מחזירה כל קריאה?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧1. מיזוג של שני תורים ממוינים⁩</p>
+<div class="code">
+<p><span class="ln">1 </span> q1: 2, 5, 9</p>
+<p><span class="ln">2 </span> q2: 3, 5</p>
+<p><span class="ln">3 </span> Merge(q1, q2)</p>
+</div>
+<p class="answer out fragment">QueueHead[2,3,5,5,9]</p>
+</div>
+<div class="col">
+<p class="lead">⁧2. השוואה של תורים באורך שונה⁩</p>
+<div class="code">
+<p><span class="ln">1 </span> q1: 1, 2</p>
+<p><span class="ln">2 </span> q2: 1, 2, 3</p>
+<p><span class="ln">3 </span> Equal(q1, q2)</p>
+</div>
+<p class="answer out fragment">False</p>
+</div>
+</div>
+<aside>מי שענה True בשאלה 2 שכח את הבדיקה שבסוף Equal. חוזרים לשורה האחרונה של הפעולה.</aside>
+</section>
+<section id="q6-open" class="dark">
+<p class="eyebrow">⁧תור · שיעור 6⁩</p>
+<h1>⁧מעקב בסגנון בגרות⁩</h1>
+<p class="lead">⁧פעולה בלי שם ברור: מה היא מחזירה, מה היא עושה, וכמה היא עולה?⁩</p>
+<p class="goal">⁧בסוף השיעור: עוקבים בטבלה, מתארים במשפט אחד, וקובעים סיבוכיות.⁩</p>
+<aside>המצגת קצרה בכוונה. רוב השיעור הוא קוד חי ב-Visual Studio.</aside>
+</section>
+<section id="q6-problem">
+<p class="eyebrow">⁧שיעור 6 · חימום⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧בתור q יש את 6, 3, 8, והראש משמאל.⁩</p>
+<p class="answer out fragment">6</p>
+<p class="answer out fragment">QueueHead[8,6,3]</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int x = q.Remove();</p>
+<p><span class="ln">2 </span> q.Insert(x);</p>
+<p><span class="ln">3 </span> q.Insert(q.Remove());</p>
+<p><span class="ln">4 </span> Console.WriteLine(x);</p>
+<p><span class="ln">5 </span> Console.WriteLine(q);</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧בבגרות הפעולה ארוכה יותר. איך עוקבים בלי ללכת לאיבוד?⁩</p></div>
+<aside>שני סיבובים: התור זז בשני מקומות. מי שכתב 3, 8, 6 עשה רק סיבוב אחד.</aside>
+</section>
+<section id="q6-trace">
+<p class="eyebrow">⁧שיעור 6 · אחרי הדגמה 1⁩</p>
+<h2>⁧טבלת מעקב: שורה לכל סיבוב⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧עמודות⁩</h3><p>⁧משתנה הלולאה, המונה, והתור כולו אחרי הסיבוב.⁩</p></div>
+<div class="card warn"><h3>⁧הזקיף מסמן את הסוף⁩</h3><p>⁧הלולאה נעצרת כשהזקיף מגיע לראש, ואז מוציאים אותו.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int x = q.Head();</p>
+<p><span class="ln">2 </span> int c = 0;</p>
+<p><span class="ln">3 </span> <span class="cm">q.Insert(-1);</span></p>
+<p><span class="ln">4 </span> <span class="cm">while (q.Head() != -1)</span></p>
+<p><span class="ln">5 </span> {</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;int v = q.Remove();</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;if (v &gt; x)</p>
+<p><span class="ln">8 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;c++;</p>
+<p><span class="ln">9 </span> &#160;&#160;&#160;&#160;q.Insert(v);</p>
+<p><span class="ln">10 </span> }</p>
+<p><span class="ln">11 </span> <span class="cm">q.Remove();</span></p>
+<p><span class="ln">12 </span> return c;</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה, על 5, 8, 2, 9, 5 מוחזר 2. במשפט אחד: מספר האיברים הגדולים מהאיבר שבראש.</aside>
+</section>
+<section id="q6-fixed">
+<p class="eyebrow">⁧שיעור 6 · אחרי הדגמה 3⁩</p>
+<h2>⁧מוסיפים לאותו תור? סופרים קודם⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧מספר הצעדים קבוע⁩</h3><p>⁧המשתנה n מחושב פעם אחת לפני הלולאה, ולא משתנה בתוכה.⁩</p></div>
+<div class="card warn"><h3>⁧בלי n⁩</h3><p>⁧כל איבר זוגי שנכנס פעמיים מאריך את התור, והלולאה לא נגמרת.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> <span class="cm">int n = Size(q);</span></p>
+<p><span class="ln">2 </span> <span class="cm">for (int i = 0; i &lt; n; i++)</span></p>
+<p><span class="ln">3 </span> {</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;int v = q.Remove();</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;if (v % 2 == 0)</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;q.Insert(v);</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;q.Insert(v);</p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<aside>הדגמה 3: מ־3, 4, 7, 8 מתקבל 3, 4, 4, 7, 8, 8. כל איבר זוגי הוכפל.</aside>
+</section>
+<section id="q6-steps">
+<p class="eyebrow">⁧שיעור 6 · אחרי הדגמות 4 ו־5⁩</p>
+<h2>⁧סופרים צעדים, לא שורות⁩</h2>
+<div class="sgrid">
+<div class="sg head"><p>⁧סיבוכיות⁩</p></div><div class="sg head"><p>⁧n שווה 8⁩</p></div><div class="sg head"><p>⁧n שווה 4⁩</p></div><div class="sg head"><p>⁧הדפסה⁩</p></div>
+<div class="sg"><p>⁧ריבועית⁩</p></div><div class="sg"><p>64</p></div><div class="sg"><p>16</p></div><div class="sg"><p>⁧לפי מקום, עם GetAt⁩</p></div>
+<div class="sg"><p>⁧ליניארית⁩</p></div><div class="sg"><p>8</p></div><div class="sg"><p>4</p></div><div class="sg"><p>⁧בסיבוב⁩</p></div>
+</div>
+<div class="card warn"><h3>⁧והזקיף?⁩</h3><p>⁧בהדגמה 5 הזקיף 0 הופיע בתור, והפעולה החזירה סכום שגוי ותור מסובב.⁩</p></div>
+<aside>כשהתור גדל פי 2, ההדפסה עם GetAt עולה פי 4. זה הסימן של O(n²). בהדגמה 5, על 4, 0, 7 מוחזר 4 והתור הוא 7, 0, 4.</aside>
+</section>
+<section id="q6-summary">
+<p class="eyebrow">⁧שיעור 6 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧ארבעה צעדים לשאלת מעקב⁩</h2>
+<table class="tbl">
+<tr><th class="he" style="width:30%">⁧צעד⁩</th><th class="he" style="width:70%">⁧מה כותבים⁩</th></tr>
+<tr><td class="he">⁧1. טבלה⁩</td><td class="he">⁧שורה לכל סיבוב: המשתנים והתור כולו⁩</td></tr>
+<tr><td class="he">⁧2. התור בסוף⁩</td><td class="he">⁧שלם, מסובב, או עם איברים שנוספו או ירדו⁩</td></tr>
+<tr><td class="he">⁧3. מה עושה⁩</td><td class="he">⁧משפט אחד על התוצאה, לא על הקוד⁩</td></tr>
+<tr><td class="he">⁧4. סיבוכיות⁩</td><td class="he">⁧מעבר אחד ליניארי, פעולה שעוברת על התור בתוך לולאה ריבועית⁩</td></tr>
+</table>
+<aside>השקף נשאר מוקרן כל 20 דקות התרגול.</aside>
+</section>
+<section id="q6-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 6⁩</p>
+<h2>⁧שתי שאלות קצרות⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧1. איך ייראה התור אחרי הקריאה?⁩</p>
+<div class="code">
+<p><span class="ln">1 </span> q: 2, 5, 6</p>
+<p><span class="ln">2 </span> What3(q);</p>
+</div>
+<p class="answer out fragment">QueueHead[2,2,5,6,6]</p>
+</div>
+<div class="col">
+<p class="lead">⁧2. מה הסיבוכיות של What2?⁩</p>
+<div class="code">
+<p><span class="ln">1 </span> while (!c.IsEmpty())</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;int v = c.Remove();</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;if (IsIn(c, v))</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return false;</p>
+<p><span class="ln">6 </span> }</p>
+</div>
+<p class="answer fragment">⁧ריבועית: IsIn עוברת על התור בכל סיבוב⁩</p>
+</div>
+</div>
+<aside>מי שטעה בשאלה 1 חוזר לשקף של n הקבוע. מי שטעה בשאלה 2 חוזר לשקף של ספירת הצעדים.</aside>
+</section>
+<section id="q7-open" class="dark">
+<p class="eyebrow">⁧תור · שיעור 7⁩</p>
+<h1>⁧תור של עצמים⁩</h1>
+<p class="lead">⁧בבגרות התור מחזיק לקוחות ומטופלים, ולרוב הוא תכונה של מחלקה.⁩</p>
+<p class="goal">⁧בסוף השיעור: עוברים על תור של עצמים עם זקיף null, וכותבים פעולה בתוך מחלקה שמחזיקה תור.⁩</p>
+<aside>המצגת קצרה בכוונה. רוב השיעור הוא קוד חי ב-Visual Studio.</aside>
+</section>
+<section id="q7-problem">
+<p class="eyebrow">⁧שיעור 7 · חימום⁩</p>
+<h2>⁧מה יודפס?⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧התור q מופיע בשורה הראשונה, והראש משמאל.⁩</p>
+<p class="answer out fragment">Dana</p>
+<p class="answer out fragment">12</p>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> // q: Dana(3), Omer(12), Noa(1)</p>
+<p><span class="ln">2 </span> Customer c = q.Remove();</p>
+<p><span class="ln">3 </span> Console.WriteLine(c.GetName());</p>
+<p><span class="ln">4 </span> Console.WriteLine(q.Head().GetItems());</p>
+</div>
+</div>
+</div>
+<div class="card warn"><h3>⁧השאלה של היום⁩</h3><p>⁧איזה זקיף שמים בתור של לקוחות, כשאין מספר שאי אפשר לקבל?⁩</p></div>
+<aside>הראש אחרי ההוצאה הוא Omer, ולכן השורה השלישית מדפיסה 12.</aside>
+</section>
+<section id="q7-null">
+<p class="eyebrow">⁧שיעור 7 · אחרי הדגמה 2⁩</p>
+<h2>⁧זקיף null⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧למה null⁩</h3><p>⁧אף לקוח אמיתי בתור אינו null, ולכן הוא מסמן בבטחה את הסוף.⁩</p></div>
+<div class="card warn"><h3>⁧משתנה מטיפוס העצם⁩</h3><p>⁧שומרים את הלקוח שיצא, ומשתמשים בו כמה פעמים שצריך.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> int sum = 0;</p>
+<p><span class="ln">2 </span> <span class="cm">q.Insert(null);</span></p>
+<p><span class="ln">3 </span> <span class="cm">while (q.Head() != null)</span></p>
+<p><span class="ln">4 </span> {</p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;Customer c = q.Remove();</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;sum += c.GetItems();</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;q.Insert(c);</p>
+<p><span class="ln">8 </span> }</p>
+<p><span class="ln">9 </span> q.Remove();</p>
+<p><span class="ln">10 </span> return sum;</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 2 סכום המוצרים הוא 23, והתור נשאר כפי שהיה.</aside>
+</section>
+<section id="q7-filter">
+<p class="eyebrow">⁧שיעור 7 · אחרי הדגמה 3⁩</p>
+<h2>⁧מפצלים תור לפי תכונה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧קופה מהירה⁩</h3><p>⁧לקוח עם מעט מוצרים עובר לתור החדש, והשאר חוזרים לסוף התור.⁩</p></div>
+<div class="card warn"><h3>⁧הסדר נשמר⁩</h3><p>⁧בשני התורים הלקוחות נשארים באותו סדר שבו עמדו.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> while (q.Head() != null)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;Customer c = q.Remove();</p>
+<p><span class="ln">4 </span> <span class="cm">&#160;&#160;&#160;&#160;if (c.GetItems() &lt;= k)</span></p>
+<p><span class="ln">5 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;res.Insert(c);</span></p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;else</p>
+<p><span class="ln">7 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;q.Insert(c);</span></p>
+<p><span class="ln">8 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 3, עם k שווה 5, לקופה המהירה עוברים Dana ו־Noa, ובתור נשארים Omer ו־Yoav.</aside>
+</section>
+<section id="q7-class">
+<p class="eyebrow">⁧שיעור 7 · אחרי הדגמה 5⁩</p>
+<h2>⁧התור הוא תכונה של המחלקה⁩</h2>
+<div class="row">
+<div class="col">
+<div class="card"><h3>⁧בתוך Shop⁩</h3><p>⁧כותבים line במקום q. הפעולה לא מקבלת את התור כפרמטר.⁩</p></div>
+<div class="card warn"><h3>⁧ערך כשאין תשובה⁩</h3><p>⁧פעולה שמחזירה שם או עצם מחזירה null כשלא נמצא לקוח מתאים.⁩</p></div>
+</div>
+<div class="col col-code">
+<div class="code">
+<p><span class="ln">1 </span> public string FirstWithMore(int k)</p>
+<p><span class="ln">2 </span> {</p>
+<p><span class="ln">3 </span> &#160;&#160;&#160;&#160;string res = null;</p>
+<p><span class="ln">4 </span> &#160;&#160;&#160;&#160;line.Insert(null);</p>
+<p><span class="ln">5 </span> &#160;&#160;&#160;&#160;while (line.Head() != null)</p>
+<p><span class="ln">6 </span> &#160;&#160;&#160;&#160;{</p>
+<p><span class="ln">7 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Customer c = line.Remove();</p>
+<p><span class="ln">8 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if (res == null &amp;&amp; c.GetItems() &gt; k)</span></p>
+<p><span class="ln">9 </span> <span class="cm">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;res = c.GetName();</span></p>
+<p><span class="ln">10 </span> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;line.Insert(c);</p>
+<p><span class="ln">11 </span> &#160;&#160;&#160;&#160;}</p>
+<p><span class="ln">12 </span> &#160;&#160;&#160;&#160;line.Remove();</p>
+<p><span class="ln">13 </span> &#160;&#160;&#160;&#160;return res;</p>
+<p><span class="ln">14 </span> }</p>
+</div>
+</div>
+</div>
+<aside>בהדגמה 5 התשובה היא Omer, ועם k שווה 20 מוחזר null. התור של החנות לא משתנה.</aside>
+</section>
+<section id="q7-summary">
+<p class="eyebrow">⁧שיעור 7 · נשאר על המסך בזמן התרגול⁩</p>
+<h2>⁧תור של עצמים במבט אחד⁩</h2>
+<table class="tbl">
+<tr><th style="width:46%">code</th><th class="he" style="width:54%">⁧מה עושה⁩</th></tr>
+<tr><td><span class="mono">q.Insert(null);</span></td><td class="he">⁧זקיף בתור של עצמים⁩</td></tr>
+<tr><td><span class="mono">Customer c = q.Remove();</span></td><td class="he">⁧שומרת את העצם שיצא⁩</td></tr>
+<tr><td><span class="mono">c.GetItems() &gt; k</span></td><td class="he">⁧תנאי על תכונה של העצם⁩</td></tr>
+<tr><td><span class="mono">line = new Queue&lt;Customer&gt;();</span></td><td class="he">⁧הבנאי יוצר את התור של המחלקה⁩</td></tr>
+</table>
+<div class="card warn"><h3>⁧לפני שמגישים, בודקים⁩</h3><p>⁧שאין שתי קריאות ל־Remove באותו סיבוב, ושהזקיף יצא בסוף.⁩</p></div>
+<aside>השקף נשאר מוקרן כל 20 דקות התרגול.</aside>
+</section>
+<section id="q7-exit" class="accent">
+<p class="eyebrow">⁧כרטיס יציאה · שיעור 7⁩</p>
+<h2>⁧שתי שאלות על התור q⁩</h2>
+<div class="row">
+<div class="col">
+<p class="lead">⁧1. מה מחזירה הקריאה?⁩</p>
+<div class="code">
+<p><span class="ln">1 </span> // q: Avi(6), Bat(2), Gal(5)</p>
+<p><span class="ln">2 </span> q.Head().GetItems()</p>
+</div>
+<p class="answer out fragment">6</p>
+</div>
+<div class="col">
+<p class="lead">⁧2. איך מתחילה ונגמרת לולאה עם זקיף?⁩</p>
+<div class="fragment"><div class="code">
+<p><span class="ln">1 </span> q.Insert(null);</p>
+<p><span class="ln">2 </span> while (q.Head() != null)</p>
+<p><span class="ln">3 </span> ...</p>
+<p><span class="ln">4 </span> q.Remove();</p>
+</div></div>
+</div>
+</div>
+<aside>מי שטעה בשאלה 2 חוזר לשקף של זקיף null.</aside>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

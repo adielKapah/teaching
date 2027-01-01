@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – OOP א&#x27; שיעור 5: היררכייה בשלוש רמות</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/oop-a/index.html">OOP א&#x27;</a></nav>
+<p class="dl">⬇ <a href="lesson-05-worksheet-2.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-oop-א-שיעור-5-היררכייה-בשלוש-רמות">דף עבודה – OOP א'
+שיעור 5: היררכייה בשלוש רמות</h1>
+<h2 id="רמה-א-סדר-הבנאים-ומה-יש-בכל-עצם">רמה א' – סדר הבנאים ומה יש בכל
+עצם</h2>
+<h3 id="שאלה-1-מה-יודפס">שאלה 1 – מה יודפס?</h3>
+<pre class="csharp"><code> 1 class X
+2 {
+3 public X(int a) { Console.Write(&quot;X&quot; + a + &quot; &quot;); }
+4 }
+5 class Y : X
+6 {
+7 public Y() : this(4) { Console.Write(&quot;Y &quot;); }
+8 public Y(int a) : base(a + 1) { Console.Write(&quot;Y&quot; + a + &quot; &quot;); }
+9 }
+10 class Z : Y
+11 {
+12 public Z() { Console.Write(&quot;Z &quot;); }
+13 public Z(int a) : base(a) { Console.Write(&quot;Z&quot; + a + &quot; &quot;); }
+14 }</code></pre>
+<table>
+<colgroup>
+<col style="width: 59%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ביטוי</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>new Z()</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>new Z(2)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>new Y(0)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-2-מה-יש-בכל-עצם">שאלה 2 – מה יש בכל עצם?</h3>
+<p>אלה המחלקות מהשיעור:</p>
+<pre class="csharp"><code> 1 public class Person
+2 {
+3 protected string name;
+4 protected int id;
+5 public Person(string name, int id) { this.name = name; this.id = id; }
+6 }
+7 public class Employee : Person
+8 {
+9 protected double salary;
+10 public Employee(string name, int id, double salary) : base(name, id)
+11 { this.salary = salary; }
+12 }
+13 public class Manager : Employee
+14 {
+15 private int team;
+16 public Manager(string name, int id, double salary, int team)
+17 : base(name, id, salary)
+18 { this.team = team; }
+19 public string Info() { return name + &quot; &quot; + id + &quot; &quot; + salary + &quot; &quot; + team; }
+20 }</code></pre>
+<p>א. סמנו "כן" אם לעצם יש את התכונה.</p>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 11%" />
+<col style="width: 10%" />
+<col style="width: 12%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עצם</th>
+<th>name</th>
+<th>id</th>
+<th>salary</th>
+<th>team</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>new Person("Gal", 1)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>new Employee("Ron", 2, 8000)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>new Manager("Dana", 7, 9000, 4)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>ב. על איזה מהעצמים אפשר לקרוא ל-Info?</p>
+<p>ג. salary היא protected ב-Employee. מה יקרה אם נשנה אותה
+ל-private?</p>
+<h2 id="רמה-ב-מתכננים-וכותבים">רמה ב' – מתכננים וכותבים</h2>
+<h3 id="שאלה-3-צי-רכב">שאלה 3 – צי רכב</h3>
+<p>חברה שומרת מידע על כלי הרכב שלה:</p>
+<ul>
+<li><p><strong>מכונית (Car):</strong> מספר רישוי (string), שנת ייצור
+(int), מספר מושבים (int).</p></li>
+<li><p><strong>מכונית חשמלית (ElectricCar):</strong> מספר רישוי, שנת
+ייצור, מספר מושבים, קיבולת סוללה בקוט"ש (int).</p></li>
+<li><p><strong>משאית (Truck):</strong> מספר רישוי, שנת ייצור, משקל מטען
+מרבי (double).</p></li>
+</ul>
+<p>א. מכונית חשמלית היא מכונית. ציירו תרשים ירושה של ארבע מחלקות: שלוש
+המחלקות האלה ומחלקת אב בשם Vehicle. כתבו בכל מחלקה רק את התכונות שהיא
+מוסיפה.</p>
+<p>ב. כתבו את ארבע המחלקות: תכונות ובנאים. ב-Vehicle הוסיפו את הפעולה
+GetYear.</p>
+<p>ג. כתבו ב-ElectricCar את הפעולה Range, שמחזירה את הטווח בקילומטרים:
+הקיבולת כפול 6.</p>
+<p>ד. מה ידפיס הקוד הבא?</p>
+<pre class="csharp"><code>1 ElectricCar ec = new ElectricCar(&quot;12-345-67&quot;, 2022, 5, 60);
+2 Console.WriteLine(ec.Range() + &quot; &quot; + ec.GetYear());</code></pre>
+<h3 id="שאלה-4-מצאו-את-השגיאות">שאלה 4 – מצאו את השגיאות</h3>
+<pre class="csharp"><code> 1 public class Person
+2 {
+3 private string name;
+4 protected int id;
+5 public Person(string name, int id) { this.name = name; this.id = id; }
+6 }
+7 public class Employee : Person
+8 {
+9 private double salary;
+10 public Employee(string name, int id, double salary) : base(name, id) { this.salary = salary; }
+11 }
+12 public class Manager : Employee
+13 {
+14 private int team;
+15 public Manager(string name, int id, int team) : base(name, id)
+16 {
+17 this.team = team;
+18 }
+19 public string Info() { return name + &quot; &quot; + id + &quot; &quot; + salary + &quot; &quot; + team; }
+20 }</code></pre>
+<p>א. בקוד יש שלוש שגיאות הידור. באילו שורות, ולמה?</p>
+<p>ב. תקנו את הקוד בשינויים קטנים ככל האפשר. למנהל יש גם משכורת.</p>
+<p>ג. אחרי התיקון, מה ידפיס הקוד הבא?</p>
+<pre class="csharp"><code>1 Console.WriteLine(new Manager(&quot;Rina&quot;, 3, 7500, 6).Info());</code></pre>
+<h2 id="רמה-ג-שאלה-בסגנון-בגרות">רמה ג' – שאלה בסגנון בגרות</h2>
+<h3 id="שאלה-5-אוטובוס-25-נק">שאלה 5 – אוטובוס (25 נק')</h3>
+<p>חברת אוטובוסים שומרת מידע על אנשים.</p>
+<ul>
+<li><p><strong>אדם (Person):</strong> תעודת זהות (int) ושם
+(string).</p></li>
+<li><p><strong>עובד (Worker)</strong> הוא אדם, ויש לו גם תעריף לשעה
+(double).</p></li>
+<li><p><strong>נהג (Driver)</strong> הוא עובד, ויש לו גם סוג רישיון
+(string, למשל "D").</p></li>
+<li><p><strong>אוטובוס (Bus):</strong> נהג אחד, ועד seats נוסעים, שכל
+אחד מהם הוא אדם.</p></li>
+</ul>
+<p>א. (4 נק') ציירו תרשים של המחלקות Person, Worker, Driver ו-Bus, עם
+יחסי ירושה והכלה.</p>
+<p>ב. (9 נק') כתבו את המחלקות Person, Worker ו-Driver: תכונות ובנאים.
+הוסיפו את GetId ב-Person ואת GetRate ב-Worker. ב-Driver כתבו גם את
+הפעולה CanDrive, שמקבלת סוג רישיון ומחזירה true אם זה הרישיון של
+הנהג.</p>
+<p>ג. (4 נק') כתבו את התכונות ואת הבנאי של Bus. הבנאי מקבל נהג ומספר
+מקומות. בהתחלה אין נוסעים.</p>
+<p>ד. (8 נק') כתבו ב-Bus את הפעולות:</p>
+<ul>
+<li><p><strong>Board:</strong> מקבלת אדם ומעלה אותו לאוטובוס אם יש מקום.
+מחזירה true אם הוא עלה, ו-false אחרת.</p></li>
+<li><p><strong>DriverPay:</strong> מקבלת מספר שעות ומחזירה את התשלום
+לנהג: התעריף שלו כפול השעות.</p></li>
+<li><p><strong>IsOnBus:</strong> מקבלת תעודת זהות ומחזירה true אם יש
+באוטובוס נוסע עם תעודת הזהות הזאת.</p></li>
+</ul>
+<p>מהי סיבוכיות זמן הריצה של כל אחת מהפעולות? נמקו.</p>
+<p>דוגמה: נהג עם תעריף 60 ורישיון D, ואוטובוס עם 2 מקומות. הנוסעים 11
+ו-12 עולים, והנוסע 13 לא עולה כי אין מקום. DriverPay של 8 שעות מחזירה
+480. IsOnBus של 12 מחזירה true, ושל 13 מחזירה false.</p>
+
+</main></body></html>

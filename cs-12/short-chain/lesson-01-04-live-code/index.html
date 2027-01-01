@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי לשרשרת המקוצרת, שיעורים 1–4</title>
+<meta name="claude:search" content="Runnable C# live-coding projects for the 12th-grade linked list unit, short track, lessons 1 to 4: building a new list, a list of objects inside a class, two lists, and a full bagrut-style question. Each lesson has five demos, a project download with a Node class, and a copy button. קוד חי, שרשרת חוליות, Node, מבני נתונים, י&quot;ב.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#5b2a91,#3a1c60);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי לשרשרת המקוצרת, שיעורים 1–4</h1><p>ארבעה שיעורים, חמש הדגמות בכל שיעור. זה הקוד שמקלידים מול הכיתה, מוכן להרצה.</p><nav><a href="#run">איך מריצים</a><a href="#i1">שיעור 1</a><a href="#i2">שיעור 2</a><a href="#i3">שיעור 3</a><a href="#i4">שיעור 4</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר הדגמה ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">בפרויקט שמורידים מכאן יש קובץ Node.cs עם אותו ממשק כמו בכיתה: GetValue, SetValue, GetNext, SetNext, HasNext ו־ToString. כשמדביקים את הקוד בפרויקט בתוך תיקיית CS12, לא צריך את הקובץ הזה. את הפרויקט שהורדתם פותחים מחוץ ל־CS12, אחרת יהיו בו שני קבצי Node.cs. הפעולה Make בונה שרשרת מכמה מספרים, רק בשביל ההדגמות.</p></section>
+<section id="i1"><h2>שיעור 1: בניית שרשרת חדשה</h2><p>הוספה בראש, דמה ו־tail, הבאג של החוליות המקוריות, מה הדמה עושה, ושרשרת בלי כפילויות. אין קלט חוץ ממספר ההדגמה.</p>
+<div class="row"><button class="dl" id="d1" data-n="ListLesson1" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b1" data-for="c1">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c1">using System;
+
+// Live code: linked list (short track), lesson 1, building a new list. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static Node&lt;int&gt; Make(params int[] values)   // helper for the demos only
+    {
+        Node&lt;int&gt; first = null;
+        for (int i = values.Length - 1; i &gt;= 0; i--)
+            first = new Node&lt;int&gt;(values[i], first);
+        return first;
+    }
+
+    static Node&lt;int&gt; EvensReversed(Node&lt;int&gt; first)   // adds at the head, so the order is reversed
+    {
+        Node&lt;int&gt; res = null;
+        Node&lt;int&gt; p = first;
+        while (p != null)
+        {
+            if (p.GetValue() % 2 == 0)
+                res = new Node&lt;int&gt;(p.GetValue(), res);
+            p = p.GetNext();
+        }
+        return res;
+    }
+
+    static Node&lt;int&gt; Evens(Node&lt;int&gt; first)
+    {
+        Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+        Node&lt;int&gt; tail = dummy;
+        Node&lt;int&gt; p = first;
+        while (p != null)
+        {
+            if (p.GetValue() % 2 == 0)
+            {
+                tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+                tail = tail.GetNext();
+            }
+            p = p.GetNext();
+        }
+        return dummy.GetNext();
+    }
+
+    static Node&lt;int&gt; EvensBug(Node&lt;int&gt; first)   // BUG on purpose: links the original nodes
+    {
+        Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+        Node&lt;int&gt; tail = dummy;
+        Node&lt;int&gt; p = first;
+        while (p != null)
+        {
+            if (p.GetValue() % 2 == 0)
+            {
+                tail.SetNext(p);
+                tail = p;
+            }
+            p = p.GetNext();
+        }
+        return dummy.GetNext();
+    }
+
+    static Node&lt;int&gt; EvensWithDummy(Node&lt;int&gt; first)   // BUG on purpose: returns the dummy itself
+    {
+        return new Node&lt;int&gt;(0, Evens(first));
+    }
+
+    static bool Contains(Node&lt;int&gt; first, int x)
+    {
+        Node&lt;int&gt; p = first;
+        while (p != null)
+        {
+            if (p.GetValue() == x)
+                return true;
+            p = p.GetNext();
+        }
+        return false;
+    }
+
+    static Node&lt;int&gt; Unique(Node&lt;int&gt; first)
+    {
+        Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+        Node&lt;int&gt; tail = dummy;
+        Node&lt;int&gt; p = first;
+        while (p != null)
+        {
+            if (!Contains(dummy.GetNext(), p.GetValue()))
+            {
+                tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+                tail = tail.GetNext();
+            }
+            p = p.GetNext();
+        }
+        return dummy.GetNext();
+    }
+
+    static void Demo1() { Node&lt;int&gt; first = Make(4, 7, 2, 6); Console.WriteLine(EvensReversed(first)); }
+    static void Demo2() { Node&lt;int&gt; first = Make(4, 7, 2, 6); Console.WriteLine(Evens(first)); Console.WriteLine(first); }
+    static void Demo3()
+    {
+        Node&lt;int&gt; first = Make(4, 7, 2, 6);
+        Console.WriteLine(EvensBug(first));
+        Console.WriteLine(first);
+        Console.WriteLine(EvensBug(Make(4, 7, 2, 5)));
+    }
+    static void Demo4()
+    {
+        Console.WriteLine(EvensWithDummy(Make(4, 7, 2, 6)));
+        Console.WriteLine(Evens(Make(7, 5)) == null);
+    }
+    static void Demo5() { Node&lt;int&gt; first = Make(5, 3, 5, 8, 3); Console.WriteLine(Unique(first)); }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Reversed   2 Evens   3 Bug   4 Dummy   5 Unique   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+<section id="i2"><h2>שיעור 2: שרשרת של עצמים בתוך מחלקה</h2><p>קבוצה של שחקנים: הוספה, ספירה, הבאג שמוחק את כל הקבוצה, מחיקה לפי שם, והוצאת הטוב ביותר. אין קלט חוץ ממספר ההדגמה.</p>
+<div class="row"><button class="dl" id="d2" data-n="ListLesson2" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b2" data-for="c2">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c2">using System;
+
+// Live code: linked list (short track), lesson 2, a list of objects inside a class. Type a demo number (1-5), or 0 to exit.
+public class Player
+{
+    private string name;
+    private int goals;
+
+    public Player(string name, int goals)
+    {
+        this.name = name;
+        this.goals = goals;
+    }
+    public string GetName() { return name; }
+    public int GetGoals() { return goals; }
+    public override string ToString() { return name + &quot;(&quot; + goals + &quot;)&quot;; }
+}
+
+public class Team
+{
+    private Node&lt;Player&gt; players;
+
+    public Team()
+    {
+        players = null;
+    }
+
+    public void Add(Player x)
+    {
+        players = new Node&lt;Player&gt;(x, players);
+    }
+
+    public override string ToString()
+    {
+        if (players == null)
+            return &quot;empty&quot;;
+        return players.ToString();
+    }
+
+    public int CountAbove(int g)
+    {
+        int count = 0;
+        Node&lt;Player&gt; p = players;
+        while (p != null)
+        {
+            if (p.GetValue().GetGoals() &gt; g)
+                count++;
+            p = p.GetNext();
+        }
+        return count;
+    }
+
+    public int CountAboveBug(int g)   // BUG on purpose: moves the field itself
+    {
+        int count = 0;
+        while (players != null)
+        {
+            if (players.GetValue().GetGoals() &gt; g)
+                count++;
+            players = players.GetNext();
+        }
+        return count;
+    }
+
+    public bool Remove(string name)
+    {
+        if (players == null)
+            return false;
+        if (players.GetValue().GetName() == name)
+        {
+            players = players.GetNext();
+            return true;
+        }
+        Node&lt;Player&gt; prev = players;
+        while (prev.HasNext())
+        {
+            if (prev.GetNext().GetValue().GetName() == name)
+            {
+                prev.SetNext(prev.GetNext().GetNext());
+                return true;
+            }
+            prev = prev.GetNext();
+        }
+        return false;
+    }
+
+    public Player Best()
+    {
+        if (players == null)
+            return null;
+        Player best = players.GetValue();
+        Node&lt;Player&gt; p = players.GetNext();
+        while (p != null)
+        {
+            if (p.GetValue().GetGoals() &gt; best.GetGoals())
+                best = p.GetValue();
+            p = p.GetNext();
+        }
+        return best;
+    }
+
+    public Player RemoveBest()
+    {
+        Player best = Best();
+        if (best != null)
+            Remove(best.GetName());
+        return best;
+    }
+}
+
+class Program
+{
+    static Team MakeTeam()   // helper for the demos only
+    {
+        Team t = new Team();
+        t.Add(new Player(&quot;Omer&quot;, 5));
+        t.Add(new Player(&quot;Gal&quot;, 3));
+        t.Add(new Player(&quot;Noa&quot;, 9));
+        t.Add(new Player(&quot;Dan&quot;, 7));
+        return t;
+    }
+
+    static void Demo1() { Team t = MakeTeam(); Console.WriteLine(t); }
+    static void Demo2() { Team t = MakeTeam(); Console.WriteLine(t.CountAbove(4)); Console.WriteLine(t.CountAbove(4)); }
+    static void Demo3() { Team t = MakeTeam(); Console.WriteLine(t.CountAboveBug(4)); Console.WriteLine(t.CountAboveBug(4)); Console.WriteLine(t); }
+    static void Demo4()
+    {
+        Team t = MakeTeam();
+        Console.WriteLine(t.Remove(&quot;Gal&quot;));
+        Console.WriteLine(t.Remove(&quot;Dan&quot;));
+        Console.WriteLine(t.Remove(&quot;Yael&quot;));
+        Console.WriteLine(t);
+    }
+    static void Demo5()
+    {
+        Team t = MakeTeam();
+        Console.WriteLine(t.RemoveBest());
+        Console.WriteLine(t.RemoveBest());
+        Console.WriteLine(t);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Add   2 CountAbove   3 Bug   4 Remove   5 RemoveBest   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+<section id="i3"><h2>שיעור 3: שתי שרשראות</h2><p>השוואה, ערכים משותפים בשתי דרכים, מיזוג עם באג ומיזוג מתוקן. אין קלט חוץ ממספר ההדגמה.</p>
+<div class="row"><button class="dl" id="d3" data-n="ListLesson3" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b3" data-for="c3">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c3">using System;
+
+// Live code: linked list (short track), lesson 3, two lists. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static Node&lt;int&gt; Make(params int[] values)   // helper for the demos only
+    {
+        Node&lt;int&gt; first = null;
+        for (int i = values.Length - 1; i &gt;= 0; i--)
+            first = new Node&lt;int&gt;(values[i], first);
+        return first;
+    }
+
+    static bool Equal(Node&lt;int&gt; a, Node&lt;int&gt; b)
+    {
+        Node&lt;int&gt; p = a;
+        Node&lt;int&gt; q = b;
+        while (p != null &amp;&amp; q != null)
+        {
+            if (p.GetValue() != q.GetValue())
+                return false;
+            p = p.GetNext();
+            q = q.GetNext();
+        }
+        return p == null &amp;&amp; q == null;
+    }
+
+    static bool Contains(Node&lt;int&gt; first, int x)
+    {
+        Node&lt;int&gt; p = first;
+        while (p != null)
+        {
+            if (p.GetValue() == x)
+                return true;
+            p = p.GetNext();
+        }
+        return false;
+    }
+
+    static Node&lt;int&gt; Common(Node&lt;int&gt; a, Node&lt;int&gt; b)   // any order
+    {
+        Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+        Node&lt;int&gt; tail = dummy;
+        Node&lt;int&gt; p = a;
+        while (p != null)
+        {
+            if (Contains(b, p.GetValue()))
+            {
+                tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+                tail = tail.GetNext();
+            }
+            p = p.GetNext();
+        }
+        return dummy.GetNext();
+    }
+
+    static Node&lt;int&gt; CommonSorted(Node&lt;int&gt; a, Node&lt;int&gt; b)   // both lists are sorted
+    {
+        Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+        Node&lt;int&gt; tail = dummy;
+        Node&lt;int&gt; p = a;
+        Node&lt;int&gt; q = b;
+        while (p != null &amp;&amp; q != null)
+        {
+            if (p.GetValue() &lt; q.GetValue())
+                p = p.GetNext();
+            else if (p.GetValue() &gt; q.GetValue())
+                q = q.GetNext();
+            else
+            {
+                tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+                tail = tail.GetNext();
+                p = p.GetNext();
+                q = q.GetNext();
+            }
+        }
+        return dummy.GetNext();
+    }
+
+    static Node&lt;int&gt; MergeBug(Node&lt;int&gt; a, Node&lt;int&gt; b)   // BUG on purpose: forgets what is left
+    {
+        Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+        Node&lt;int&gt; tail = dummy;
+        Node&lt;int&gt; p = a;
+        Node&lt;int&gt; q = b;
+        while (p != null &amp;&amp; q != null)
+        {
+            if (p.GetValue() &lt;= q.GetValue())
+            {
+                tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+                p = p.GetNext();
+            }
+            else
+            {
+                tail.SetNext(new Node&lt;int&gt;(q.GetValue()));
+                q = q.GetNext();
+            }
+            tail = tail.GetNext();
+        }
+        return dummy.GetNext();
+    }
+
+    static Node&lt;int&gt; Merge(Node&lt;int&gt; a, Node&lt;int&gt; b)
+    {
+        Node&lt;int&gt; dummy = new Node&lt;int&gt;(0);
+        Node&lt;int&gt; tail = dummy;
+        Node&lt;int&gt; p = a;
+        Node&lt;int&gt; q = b;
+        while (p != null &amp;&amp; q != null)
+        {
+            if (p.GetValue() &lt;= q.GetValue())
+            {
+                tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+                p = p.GetNext();
+            }
+            else
+            {
+                tail.SetNext(new Node&lt;int&gt;(q.GetValue()));
+                q = q.GetNext();
+            }
+            tail = tail.GetNext();
+        }
+        while (p != null)
+        {
+            tail.SetNext(new Node&lt;int&gt;(p.GetValue()));
+            tail = tail.GetNext();
+            p = p.GetNext();
+        }
+        while (q != null)
+        {
+            tail.SetNext(new Node&lt;int&gt;(q.GetValue()));
+            tail = tail.GetNext();
+            q = q.GetNext();
+        }
+        return dummy.GetNext();
+    }
+
+    static void Demo1()
+    {
+        Console.WriteLine(Equal(Make(1, 4, 7), Make(1, 4, 7)));
+        Console.WriteLine(Equal(Make(1, 4, 7), Make(1, 4)));
+    }
+    static void Demo2() { Console.WriteLine(Common(Make(8, 1, 5, 3), Make(3, 2, 8))); }
+    static void Demo3() { Console.WriteLine(CommonSorted(Make(1, 3, 5, 8), Make(2, 3, 8, 9))); }
+    static void Demo4() { Console.WriteLine(MergeBug(Make(1, 4, 7), Make(2, 4, 9))); }
+    static void Demo5() { Console.WriteLine(Merge(Make(1, 4, 7), Make(2, 4, 9))); }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Equal   2 Common   3 CommonSorted   4 Bug   5 Merge   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+<section id="i4"><h2>שיעור 4: שאלת בגרות מלאה</h2><p>רצף מחוליה אחת, הרצף הארוך ביותר, הבאג של בדיקת null, ושתי הדגמות מעקב ברקורסיה. בקוד הזה הקריסה של הדגמה 3 נתפסת ומודפסת הודעה, כדי שהתוכנית תמשיך. אין קלט חוץ ממספר ההדגמה.</p>
+<div class="row"><button class="dl" id="d4" data-n="ListLesson4" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b4" data-for="c4">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c4">using System;
+
+// Live code: linked list (short track), lesson 4, bagrut style. Type a demo number (1-5), or 0 to exit.
+class Program
+{
+    static Node&lt;int&gt; Make(params int[] values)   // helper for the demos only
+    {
+        Node&lt;int&gt; first = null;
+        for (int i = values.Length - 1; i &gt;= 0; i--)
+            first = new Node&lt;int&gt;(values[i], first);
+        return first;
+    }
+
+    static int Run(Node&lt;int&gt; p)   // p is not null
+    {
+        int x = p.GetValue();
+        int count = 0;
+        while (p != null &amp;&amp; p.GetValue() == x)
+        {
+            count++;
+            p = p.GetNext();
+        }
+        return count;
+    }
+
+    static int LongestRun(Node&lt;int&gt; first)
+    {
+        int max = 0;
+        Node&lt;int&gt; p = first;
+        while (p != null)
+        {
+            int r = Run(p);
+            if (r &gt; max)
+                max = r;
+            p = p.GetNext();
+        }
+        return max;
+    }
+
+    static int RunBug(Node&lt;int&gt; p)   // BUG on purpose: checks null too late
+    {
+        int x = p.GetValue();
+        int count = 0;
+        while (p.GetValue() == x &amp;&amp; p != null)
+        {
+            count++;
+            p = p.GetNext();
+        }
+        return count;
+    }
+
+    static int What(Node&lt;int&gt; p)
+    {
+        if (p == null)
+            return 0;
+        if (p.GetValue() % 2 == 0)
+            return 1 + What(p.GetNext());
+        return What(p.GetNext());
+    }
+
+    static int Secret(Node&lt;int&gt; p)
+    {
+        if (p == null)
+            return 0;
+        if (p.GetValue() == Run(p))
+            return 1 + Secret(p.GetNext());
+        return Secret(p.GetNext());
+    }
+
+    static void Demo1()
+    {
+        Node&lt;int&gt; first = Make(4, 4, 4, 2, 2);
+        Console.WriteLine(Run(first));
+        Console.WriteLine(Run(first.GetNext()));
+    }
+    static void Demo2() { Console.WriteLine(LongestRun(Make(2, 2, 4, 4, 4, 7))); }
+    static void Demo3()
+    {
+        Console.WriteLine(RunBug(Make(4, 4, 2)));
+        try { Console.WriteLine(RunBug(Make(4, 4))); }
+        catch (NullReferenceException) { Console.WriteLine(&quot;CRASH: NullReferenceException&quot;); }
+    }
+    static void Demo4() { Console.WriteLine(What(Make(4, 7, 2))); }
+    static void Demo5() { Console.WriteLine(Secret(Make(3, 3, 3, 1, 2))); }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Run   2 LongestRun   3 Bug   4 What   5 Secret   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

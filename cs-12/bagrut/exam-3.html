@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שאלות חזרה למבחן – לפי נושאים</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/bagrut/index.html">בגרות, סימולציות ומבחנים</a></nav>
+<p class="dl">⬇ <a href="exam-3.docx" download>הורדה כקובץ Word</a></p><h1 id="שאלות-חזרה-למבחן-לפי-נושאים">שאלות חזרה למבחן – לפי נושאים</h1>
+<h2 id="נושא-1-רקורסיה">נושא 1 – רקורסיה</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>נתונה הפעולה:</p>
+<pre class="csharp"><code>public static int Secret(int n)
+{
+if (n == 0)
+return 0;
+if (n % 10 &gt; 4)
+return n % 10 + Secret(n / 10);
+return Secret(n / 10);
+}</code></pre>
+<p>א. עקבו בטבלה אחרי Secret(3852). מה מוחזר?</p>
+<p>ב. מה הפעולה עושה? תארו באופן כללי.</p>
+<p>ג. מהו הערך הגדול ביותר שהפעולה יכולה להחזיר עבור מספר בן 3 ספרות?
+עבור איזה מספר?</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>מה ידפיס הזימון Show(4)?</p>
+<pre class="csharp"><code>public static void Show(int n)
+{
+if (n &gt; 0)
+{
+Console.Write(n + &quot; &quot;);
+Show(n - 1);
+if (n % 2 == 0)
+Console.Write(n + &quot; &quot;);
+}
+}</code></pre>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>כתבו פעולה רקורסיבית bool Exists(int[] arr, int i, int x) שמחזירה
+true אם x מופיע במערך מהמקום i והלאה, ו-false אחרת. הזימון הראשון הוא
+Exists(arr, 0, x).</p>
+<p>מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h3 id="שאלה-4-מצאו-את-הבאג">שאלה 4 – מצאו את הבאג</h3>
+<p>הפעולה אמורה להחזיר את a בחזקת n. למשל, Power(2, 3) אמורה להחזיר
+8.</p>
+<pre class="csharp"><code>public static int Power(int a, int n)
+{
+if (n == 0)
+return 0;
+return a * Power(a, n - 1);
+}</code></pre>
+<p>מה מחזירה Power(2, 3) בפועל? הסבירו, ותקנו את הפעולה.</p>
+<h2 id="נושא-2-ניתוח-זמן-ריצה">נושא 2 – ניתוח זמן ריצה</h2>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p>מהי הסיבוכיות של כל קטע, כתלות ב-n? נמקו.</p>
+<p>א.</p>
+<pre class="csharp"><code>for (int i = 0; i &lt; n; i += 2)
+count++;</code></pre>
+<p>ב.</p>
+<pre class="csharp"><code>for (int i = 0; i &lt; n; i++)
+count++;
+for (int j = 0; j &lt; n; j++)
+count++;</code></pre>
+<p>ג.</p>
+<pre class="csharp"><code>for (int i = 0; i &lt; n; i++)
+for (int j = i; j &lt; n; j++)
+count++;</code></pre>
+<p>ד.</p>
+<pre class="csharp"><code>while (n &gt; 0)
+{
+count++;
+n = n / 10;
+}</code></pre>
+<h3 id="שאלה-6">שאלה 6</h3>
+<p>בשני המערכים a ו-b יש n איברים.</p>
+<pre class="csharp"><code>public static bool IsIn(int[] arr, int x)
+{
+for (int i = 0; i &lt; arr.Length; i++)
+if (arr[i] == x)
+return true;
+return false;
+}
+
+public static int CountCommon(int[] a, int[] b)
+{
+int count = 0;
+for (int i = 0; i &lt; a.Length; i++)
+if (IsIn(b, a[i]))
+count++;
+return count;
+}</code></pre>
+<p>א. מהי הסיבוכיות של IsIn? ושל CountCommon? נמקו.</p>
+<p>ב. תנו דוגמה לשני מערכים בגודל 4 שעבורם CountCommon מבצעת את המספר
+הקטן ביותר של השוואות.</p>
+<h3 id="שאלה-7">שאלה 7</h3>
+<p>נכון או לא נכון? נמקו.</p>
+<p>א. לולאה שרצה תמיד 1,000,000 פעמים היא O(n).</p>
+<p>ב. הוספת חוליה בראש שרשרת היא O(1), והוספה בסוף, כשיש רק הפניה לראש,
+היא O(n).</p>
+<p>ג. שתי לולאות של n סיבובים, זו אחרי זו, הן O(n²).</p>
+<p>ד. פעולה רקורסיבית שקוראת לעצמה פעם אחת עם n - 1, ועושה עבודה קבועה
+בכל קריאה, היא O(n).</p>
+<h2 id="נושא-3-תור">נושא 3 – תור</h2>
+<h3 id="שאלה-8">שאלה 8</h3>
+<p>כתבו את מצב התור אחרי כל שורה שמשנה אותו. מה יודפס?</p>
+<pre class="csharp"><code>Queue&lt;int&gt; q = new Queue&lt;int&gt;();
+q.Insert(5);
+q.Insert(2);
+q.Insert(9);
+q.Insert(q.Remove());
+int x = q.Head();
+q.Insert(x + q.Remove());
+while (q.Head() != 5)
+q.Insert(q.Remove());
+Console.WriteLine(q);</code></pre>
+<h3 id="שאלה-9">שאלה 9</h3>
+<p>כתבו פעולה bool IsSorted(Queue&lt;int&gt; q) שמחזירה true אם הערכים
+בתור מסודרים מהקטן לגדול, מהראש לסוף. ערכים שווים זה ליד זה מותרים. תור
+ריק נחשב ממוין. יש לשמור על התור.</p>
+<table>
+<colgroup>
+<col style="width: 64%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תור</th>
+<th>מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>QueueHead[2,5,5,9]</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<td>QueueHead[2,7,5,9]</td>
+<td>false</td>
+</tr>
+</tbody>
+</table>
+<p>מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h3 id="שאלה-10">שאלה 10</h3>
+<p>א. כתבו פעולה int Size(Queue&lt;int&gt; q) שמחזירה את מספר האיברים
+בתור. יש לשמור על התור.</p>
+<p>ב. כתבו פעולה int Last(Queue&lt;int&gt; q) שמחזירה את האיבר האחרון
+בתור. התור לא ריק, ויש לשמור עליו. חובה להשתמש ב-Size, ואין ליצור תור
+עזר בתוך Last.</p>
+<p>ג. תלמיד כתב ב-Last את הלולאה for (int i = 0; i &lt; Size(q) - 1;
+i++). התוצאה נכונה. מה הבעיה?</p>
+<h3 id="שאלה-11-מצאו-את-הבאג">שאלה 11 – מצאו את הבאג</h3>
+<p>הפעולה אמורה להחזיר כמה איברים גדולים מ-x, ולשמור על התור.</p>
+<pre class="csharp"><code>public static int CountBig(Queue&lt;int&gt; q, int x)
+{
+Queue&lt;int&gt; tmp = new Queue&lt;int&gt;();
+int count = 0;
+while (!q.IsEmpty())
+{
+if (q.Remove() &gt; x)
+count++;
+tmp.Insert(q.Remove());
+}
+while (!tmp.IsEmpty())
+q.Insert(tmp.Remove());
+return count;
+}</code></pre>
+<p>א. מה מחזירה הפעולה עבור QueueHead[4,9,6,2] ו-x = 5? מה מצב התור
+בסוף? מה היה צריך להיות?</p>
+<p>ב. הסבירו את הטעות ותקנו אותה.</p>
+<h2 id="נושא-4-שרשרת-חוליות-הפניות-וסריקה">נושא 4 – שרשרת חוליות: הפניות
+וסריקה</h2>
+<h3 id="שאלה-12">שאלה 12</h3>
+<p>נתון הקטע:</p>
+<pre class="csharp"><code>Node&lt;int&gt; first = new Node&lt;int&gt;(4, new Node&lt;int&gt;(7, new Node&lt;int&gt;(1, new Node&lt;int&gt;(9))));
+Node&lt;int&gt; p = first.GetNext();
+Node&lt;int&gt; q = p;
+p = p.GetNext();
+q.SetValue(q.GetValue() + p.GetValue());
+q.SetNext(p.GetNext());
+p.SetNext(first);
+Console.WriteLine(first);
+Console.WriteLine(p);
+Console.WriteLine(q == first.GetNext());</code></pre>
+<p>א. ציירו את החוליות אחרי כל שורה.</p>
+<p>ב. מה יודפס?</p>
+<h3 id="שאלה-13">שאלה 13</h3>
+<p>כתבו פעולה int CountPairs(Node&lt;int&gt; first) שמחזירה כמה פעמים
+חוליה שווה בערכה לחוליה שמיד אחריה.</p>
+<p>לדוגמה, עבור first → 3 → 3 → 5 → 3 → 3 → 3 → null מוחזר 3.</p>
+<p>מה צריך להיות תנאי הלולאה, ולמה p != null לבדו לא מספיק?</p>
+<h2 id="נושא-5-הוספה-ומחיקה">נושא 5 – הוספה ומחיקה</h2>
+<h3 id="שאלה-14">שאלה 14</h3>
+<p>א. כתבו פעולה void AddAfterEach(Node&lt;int&gt; first, int v, int x)
+שמוסיפה חוליה עם הערך x אחרי <strong>כל</strong> מופע של v בשרשרת
+המקורית.</p>
+<p>לדוגמה, עבור first → 4 → 7 → 2 → 7 → null, v = 7 ו-x = 0 מתקבלת
+השרשרת first → 4 → 7 → 0 → 2 → 7 → 0 → null.</p>
+<p>ב. למה הפעולה יכולה להיות void?</p>
+<p>ג. תלמיד מתקדם אחרי כל הוספה בחוליה אחת בלבד. מה יקרה כש-v שווה
+ל-x?</p>
+<h3 id="שאלה-15">שאלה 15</h3>
+<p>כתבו פעולה Node&lt;int&gt; RemoveNegatives(Node&lt;int&gt; first)
+שמוחקת את כל המספרים השליליים ומחזירה את ראש השרשרת.</p>
+<table>
+<colgroup>
+<col style="width: 62%" />
+<col style="width: 37%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>לפני</th>
+<th>אחרי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>first → -3 → -1 → 4 → -2 → 6 → null</td>
+<td>first → 4 → 6 → null</td>
+</tr>
+<tr class="even">
+<td>first → -5 → -8 → null</td>
+<td>first → null</td>
+</tr>
+</tbody>
+</table>
+<p>מהי סיבוכיות זמן הריצה? נמקו.</p>
+<h3 id="שאלה-16">שאלה 16</h3>
+<p>השרשרת ממוינת מהקטן לגדול. כתבו פעולה void
+RemoveRepeats(Node&lt;int&gt; first) שמשאירה חוליה אחת מכל ערך.</p>
+<p>לדוגמה, first → 2 → 2 → 2 → 5 → 7 → 7 → null הופכת ל-first → 2 → 5 →
+7 → null.</p>
+<p>למה כאן אין צורך להחזיר את הראש?</p>
+<h2 id="נושא-6-בניית-שרשרת-חדשה">נושא 6 – בניית שרשרת חדשה</h2>
+<h3 id="שאלה-17">שאלה 17</h3>
+<p>כתבו פעולה Node&lt;int&gt; RunningSum(Node&lt;int&gt; first) שמחזירה
+שרשרת <strong>חדשה</strong>. כל חוליה בה מכילה את סכום כל הערכים עד אותו
+מקום. השרשרת המקורית לא משתנה.</p>
+<p>לדוגמה, עבור first → 3 → 1 → 5 → null מוחזרת השרשרת 3 → 4 → 9 →
+null.</p>
+<h3 id="שאלה-18">שאלה 18</h3>
+<p>א. כתבו פעולה Node&lt;int&gt; ReverseCopy(Node&lt;int&gt; first)
+שמחזירה שרשרת <strong>חדשה</strong> עם אותם ערכים בסדר הפוך. השרשרת
+המקורית לא משתנה.</p>
+<p>לדוגמה, עבור first → 3 → 8 → 5 → null מוחזרת השרשרת 5 → 8 → 3 →
+null.</p>
+<p>ב. האם צריך כאן חוליית דמה ו-tail? הסבירו.</p>
+<h2 id="נושא-7-שרשרת-כתכונה-במחלקה">נושא 7 – שרשרת כתכונה במחלקה</h2>
+<h3 id="שאלה-19">שאלה 19</h3>
+<p>נתונה המחלקה Product עם הפעולות GetName() ו-GetPrice(), ונתונה המחלקה
+Cart (עגלת קניות):</p>
+<pre class="csharp"><code>public class Cart
+{
+private Node&lt;Product&gt; products;
+
+public Cart()
+{
+products = null;
+}
+public void Add(Product p)
+{
+products = new Node&lt;Product&gt;(p, products);
+}
+}</code></pre>
+<p>עגלה לדוגמה:</p>
+<pre class="csharp"><code>products → Milk(7) → Bread(12) → Cheese(30) → Bread(12) → null</code></pre>
+<p>כתבו במחלקה Cart את הפעולות הבאות:</p>
+<p>א. int Total() – מחזירה את סכום המחירים. בדוגמה: 61.</p>
+<p>ב. Product MostExpensive() – מחזירה את המוצר היקר ביותר, ו-null אם
+העגלה ריקה. אם יש כמה כאלה, מוחזר הראשון. בדוגמה: Cheese.</p>
+<p>ג. bool RemoveByName(string name) – מוחקת את המוצר הראשון ששמו name.
+מחזירה true אם נמחק מוצר, ו-false אם אין מוצר כזה.</p>
+<p>ד. תלמיד סרק ב-Total עם products = products.GetNext();. הסכום יצא
+נכון. מה יקרה אם יזמנו את Total פעם שנייה?</p>
+<h2 id="שאלה-מסכמת-בנוסח-בגרות">שאלה מסכמת בנוסח בגרות</h2>
+<h3 id="שאלה-20-25-נקודות">שאלה 20 (25 נקודות)</h3>
+<p>נתונה המחלקה Patient (מטופל) עם הפעולות GetName() ו-GetUrgency().
+הדחיפות היא מספר שלם בין 1 ל-5, ו-5 היא הדחופה ביותר.</p>
+<p>נתונה המחלקה Clinic (מרפאה), שהתכונה שלה היא שרשרת המטופלים לפי סדר
+ההגעה:</p>
+<pre class="csharp"><code>private Node&lt;Patient&gt; patients;</code></pre>
+<p>מרפאה לדוגמה, עם הדחיפות של כל מטופל:</p>
+<pre class="csharp"><code>patients → Dana(2) → Avi(5) → Noa(2) → Ron(4) → Tal(5) → null</code></pre>
+<p>אין לשנות את השרשרת patients. אין להשתמש במערך.</p>
+<p><strong>א.</strong> (8 נק') כתבו במחלקה Clinic פעולה void
+AddByUrgency(Queue&lt;Patient&gt; q, int u) שמכניסה לסוף התור q את כל
+המטופלים שהדחיפות שלהם היא u, לפי סדר ההגעה.</p>
+<p><strong>ב.</strong> (8 נק') כתבו במחלקה Clinic פעולה
+Queue&lt;Patient&gt; BuildQueue() שמחזירה תור חדש של כל המטופלים, מהדחוף
+ביותר לפחות דחוף. מטופלים עם אותה דחיפות יופיעו לפי סדר ההגעה. חובה
+להשתמש בפעולה מסעיף א'.</p>
+<p>בדוגמה מוחזר תור בסדר הזה:</p>
+<pre class="csharp"><code>QueueHead[Avi(5),Tal(5),Ron(4),Dana(2),Noa(2)]</code></pre>
+<p><strong>ג.</strong> (5 נק') מהי סיבוכיות זמן הריצה של BuildQueue,
+כתלות במספר המטופלים n? נמקו.</p>
+<p><strong>ד.</strong> (4 נק') המרפאה עברה לדירוג דחיפות מ-1 עד n. מה
+תהיה הסיבוכיות של BuildQueue אם היא תעבור על כל הדחיפויות? נמקו.</p>
+
+</main></body></html>

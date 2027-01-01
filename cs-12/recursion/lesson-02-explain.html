@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>רקורסיה, שיעור 2 – הסבר</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/recursion/index.html">רקורסיה</a></nav>
+<p class="dl">⬇ <a href="lesson-02-explain.docx" download>הורדה כקובץ Word</a></p><h1 id="רקורסיה-שיעור-2-הסבר">רקורסיה, שיעור 2 – הסבר</h1>
+<p>שם: ______________ כיתה: ________</p>
+<p>בשאלת מעקב על רקורסיה עובדים עם שני כלים: <strong>טבלת מעקב</strong>
+לרקורסיה עם קריאה אחת, ו<strong>עץ קריאות</strong> לרקורסיה עם כמה
+קריאות.</p>
+<h2 id="טבלת-מעקב">טבלת מעקב</h2>
+<pre class="csharp"><code>1 static int What(int a, int b)
+2 {
+3 if (b == 0)
+4 return a;
+5 return What(b, a % b);
+6 }</code></pre>
+<p>שורה אחת לכל קריאה. עמודת הפרמטרים נמלאת מלמעלה למטה, ועמודת הערך
+המוחזר מלמטה למעלה.</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריאה</th>
+<th>a</th>
+<th>b</th>
+<th>ערך מוחזר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>48</td>
+<td>18</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>18</td>
+<td>12</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>12</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>6</td>
+<td>0</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p>הפעולה מחזירה את המחלק המשותף הגדול ביותר. כך עונים על שאלה "מה
+הפעולה עושה": מעקב על כמה דוגמאות, ואז משפט כללי.</p>
+<h2 id="עץ-קריאות">עץ קריאות</h2>
+<pre class="csharp"><code>1 static int Fib(int n)
+2 {
+3 if (n &lt;= 1)
+4 return n;
+5 return Fib(n - 1) + Fib(n - 2);
+6 }</code></pre>
+<p>כשיש שתי קריאות בשורה אחת, מציירים עץ: לכל קריאה שני ילדים, והעלים הם
+תנאי העצירה. כותבים ליד כל קריאה את הערך שהיא מחזירה, ומחשבים מהעלים
+למעלה.</p>
+<pre class="csharp"><code>Fib(4) = 3
+├── Fib(3) = 2
+│ ├── Fib(2) = 1
+│ │ ├── Fib(1) = 1
+│ │ └── Fib(0) = 0
+│ └── Fib(1) = 1
+└── Fib(2) = 1
+├── Fib(1) = 1
+└── Fib(0) = 0</code></pre>
+<p>בעץ הזה יש 9 קריאות. שימו לב ש־Fib(2) מחושבת פעמיים.</p>
+<h2 id="הדפסה-בין-שתי-קריאות">הדפסה בין שתי קריאות</h2>
+<pre class="csharp"><code>1 static void T(int n)
+2 {
+3 if (n == 0)
+4 return;
+5 T(n - 1);
+6 Console.Write(n + &quot; &quot;);
+7 T(n - 1);
+8 }</code></pre>
+<p>T(3) מדפיסה 1 2 1 3 1 2 1. בעץ הקריאות קוראים משמאל לימין: כל ההדפסות
+של הקריאה הראשונה, המספר עצמו, ואז כל ההדפסות של הקריאה השנייה.</p>
+<h2 id="שימו-לב">שימו לב</h2>
+<ul>
+<li><p><strong>ממלאים את עמודת הערך המוחזר מלמטה,</strong> אחרי שמגיעים
+לתנאי העצירה.</p></li>
+<li><p><strong>סופרים קריאות לפי העץ,</strong> כולל הקריאה הראשונה וכולל
+העלים.</p></li>
+<li><p><strong>בשאלה "מה הפעולה עושה"</strong> כותבים משפט על הפרמטרים,
+כמו "מחזירה את המחלק המשותף הגדול של a ו־b", ולא תיאור של הקוד.</p></li>
+</ul>
+
+</main></body></html>

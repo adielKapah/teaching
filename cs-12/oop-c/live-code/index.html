@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד חי ל־OOP ג&#x27;, לפי שיעורים</title>
+<meta name="claude:search" content="Runnable C# live-coding projects for the 12th-grade OOP part 3 unit: static fields and methods, abstract classes, interfaces, constructors from an object diagram and inference questions. Each lesson has five demos, a project download with the lesson&#x27;s class files and a copy button. קוד חי, OOP, static, abstract, interface, י&quot;ב.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Source+Code+Pro&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1b1726,#efecf6);--band:light-dark(#5b2a91,#3a1c60);--soft:light-dark(#f1ebf8,#241d33);--code:#1e1a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(16px,calc(50vw - 480px))}
+header{background:var(--band);color:#fff}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:36px 0 8px}header p{margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}nav a{color:#fff;border:1px solid #fff9;border-radius:8px;padding:9px 14px;text-decoration:none}
+li{margin-block:6px}bdi,code{font-family:"Source Code Pro",Consolas,monospace;font-size:.92em}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px}
+button{font:600 16px Rubik,Arial,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--band);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c08cff;outline-offset:2px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#efecf6;padding:16px;border-radius:10px;overflow:auto;max-height:520px;font:14px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4}
+pre code{font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alt{background:var(--soft);color:var(--ink)}
+</style></head><body>
+<header><h1>קוד חי ל־OOP ג&#x27;, לפי שיעורים</h1><p>חמישה שיעורים, חמש הדגמות בכל שיעור. זה הקוד שמקלידים מול התלמיד, מוכן להרצה.</p><nav><a href="#run">איך מריצים</a><a href="#i1">שיעור 1</a><a href="#i2">שיעור 2</a><a href="#i3">שיעור 3</a><a href="#i4">שיעור 4</a><a href="#i5">שיעור 5</a></nav></header>
+<main><section id="run"><h2 style="margin-top:0">איך מריצים</h2>
+<ol><li>במחשב, לוחצים על הורדת הפרויקט ליד הקוד הרצוי.</li>
+<li>לוחצים על הקובץ לחיצה ימנית ובוחרים <bdi>Extract All</bdi>.</li>
+<li>בתיקייה שנפתחה, לוחצים פעמיים על הקובץ שמסתיים ב־<bdi>.csproj</bdi>.</li>
+<li>ב־Visual Studio לוחצים <bdi>Ctrl+F5</bdi>, מקלידים מספר הדגמה ולוחצים <bdi>Enter</bdi>. הקלדת 0 מסיימת.</li></ol>
+<p>אפשר גם בלי הורדה: פותחים פרויקט <bdi>Console App</bdi> חדש, ומדביקים את הקוד במקום כל מה שב־<bdi>Program.cs</bdi>.</p>
+<p class="note">בפרויקט שמורידים מכאן יש גם את קובצי המחלקות של השיעור. בוחרים מספר הדגמה בתפריט, ו־0 יוצא.</p></section>
+<section id="i1"><h2>OOP ג&#x27;, שיעור 1: תכונות ופעולות static</h2><p>מונה משותף ומספר סידורי אוטומטי, תכונה static שקיימת לפני כל עצם, פעולה static שלא מגיעה לתכונות של עצם, פעולה static שמקבלת מערך, וקריאה דרך המחלקה או דרך עצם. אין קלט.</p>
+<div class="row"><button class="dl" id="d0" data-n="OopC1" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b0" data-for="c0">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c0">using System;
+
+// Live code: OOP part 3, lesson 1, static fields and methods.
+// Type a demo number (1-5), or 0 to exit. The project also has Student.cs.
+class Program
+{
+    // Automatic id numbers and a shared counter
+    static void Demo1()
+    {
+        Student.Reset();
+        Student s1 = new Student(&quot;Dana&quot;, 90);
+        Student s2 = new Student(&quot;Avi&quot;, 85);
+        Student s3 = new Student(&quot;Noa&quot;, 95);
+        Console.WriteLine(s1.Info() + &quot; | &quot; + s2.Info() + &quot; | &quot; + s3.Info());
+        Console.WriteLine(Student.GetCount());
+    }
+
+    // The static field exists before any object
+    static void Demo2()
+    {
+        Student.Reset();
+        Console.Write(Student.GetCount() + &quot; &quot;);
+        new Student(&quot;Dana&quot;, 90);
+        Console.Write(Student.GetCount() + &quot; &quot;);
+        new Student(&quot;Avi&quot;, 85);
+        Console.WriteLine(Student.GetCount());
+    }
+
+    // A static method cannot use the fields of an object
+    static void Demo3()
+    {
+        // In Student.cs:
+        // public static string Who() { return name; }   // error CS0120
+        Student.Reset();
+        Student s1 = new Student(&quot;Dana&quot;, 90);
+        Console.WriteLine(s1.GetName() + &quot; &quot; + Student.GetCount());
+    }
+
+    // A static method that gets an array
+    static void Demo4()
+    {
+        Student.Reset();
+        Student[] arr = { new Student(&quot;Dana&quot;, 90), new Student(&quot;Avi&quot;, 85), new Student(&quot;Noa&quot;, 95) };
+        Console.WriteLine(Student.Best(arr).Info());
+    }
+
+    // Calling through the class or through an object
+    static void Demo5()
+    {
+        Student.Reset();
+        Student s1 = new Student(&quot;Dana&quot;, 90);
+        Console.WriteLine(Student.GetCount() + &quot; &quot; + s1.Info());
+        // Console.WriteLine(s1.GetCount());   // error CS0176: use the class name
+        // Console.WriteLine(Student.Info());  // error CS0120: Info needs an object
+        Console.WriteLine(Math.Max(3, 7));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Ids   2 Before objects   3 No fields   4 Array   5 Class or object   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i2"><h2>OOP ג&#x27;, שיעור 2: מחלקות ופעולות מופשטות</h2><p>מחלקה מופשטת Shape עם פעולה מופשטת Area: אין עצם של צורה, בן חייב לדרוס, מערך של צורות, פעולה רגילה שקוראת לפעולה המופשטת, וריבוע שיורש ממלבן. אין קלט.</p>
+<div class="row"><button class="dl" id="d1" data-n="OopC2" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b1" data-for="c1">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c1">using System;
+
+// Live code: OOP part 3, lesson 2, abstract classes and methods.
+// Type a demo number (1-5), or 0 to exit. The project also has Shape.cs, Rect.cs, Triangle.cs and Square.cs.
+class Program
+{
+    // No object of an abstract class
+    static void Demo1()
+    {
+        // Shape s = new Shape(&quot;blob&quot;);   // error CS0144
+        Shape r = new Rect(2, 5);
+        Shape t = new Triangle(4, 3);
+        Console.WriteLine(r.Describe());
+        Console.WriteLine(t.Describe());
+    }
+
+    // A child must override every abstract method
+    static void Demo2()
+    {
+        // class Circle : Shape { }   // error CS0534: Circle does not implement Area()
+        Rect r = new Rect(3, 4);
+        Console.WriteLine(r.Area());
+    }
+
+    // An array of the abstract type
+    static void Demo3()
+    {
+        Shape[] arr = { new Rect(2, 5), new Triangle(4, 3), new Square(3) };
+        double sum = 0;
+        for (int i = 0; i &lt; arr.Length; i++)
+            sum = sum + arr[i].Area();
+        Console.WriteLine(sum);
+    }
+
+    // A regular method of Shape that calls Area
+    static void Demo4()
+    {
+        Shape r = new Rect(2, 5);
+        Shape t = new Triangle(4, 3);
+        Console.WriteLine(r.Bigger(t) + &quot; &quot; + t.Bigger(r));
+    }
+
+    // Three levels: Square gets Area from Rect
+    static void Demo5()
+    {
+        Shape s = new Square(3);
+        Console.WriteLine(s.Describe() + &quot; &quot; + (s is Rect));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 No object   2 Must override   3 Array   4 Bigger   5 Three levels   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i3"><h2>OOP ג&#x27;, שיעור 3: ממשקים</h2><p>הממשקים IPayable ו־IPrintable, עובד שמממש את שניהם וחשבונית שמממשת אחד: אין עצם של ממשק, חובה לממש, מערך של ממשק, עצם אחד דרך שני ממשקים, ובדיקה עם is והמרה. אין קלט.</p>
+<div class="row"><button class="dl" id="d2" data-n="OopC3" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b2" data-for="c2">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c2">using System;
+
+// Live code: OOP part 3, lesson 3, interfaces.
+// Type a demo number (1-5), or 0 to exit. The project also has IPayable.cs, IPrintable.cs, Worker.cs and Invoice.cs.
+class Program
+{
+    // No object of an interface
+    static void Demo1()
+    {
+        // IPayable x = new IPayable();   // error CS0144
+        IPayable p = new Worker(&quot;Dana&quot;, 10, 50);
+        Console.WriteLine(p.Pay());
+    }
+
+    // A class must implement every method of the interface
+    static void Demo2()
+    {
+        // class Gift : IPayable { }   // error CS0535: Gift does not implement Pay()
+        Invoice i = new Invoice(7, 320);
+        Console.WriteLine(i.Pay());
+    }
+
+    // An array of the interface type
+    static void Demo3()
+    {
+        IPayable[] bills = { new Worker(&quot;Dana&quot;, 10, 50), new Invoice(7, 320), new Worker(&quot;Avi&quot;, 5, 60) };
+        int total = 0;
+        for (int i = 0; i &lt; bills.Length; i++)
+            total = total + bills[i].Pay();
+        Console.WriteLine(total);
+    }
+
+    // One object, two interfaces
+    static void Demo4()
+    {
+        Worker w = new Worker(&quot;Dana&quot;, 10, 50);
+        IPrintable pr = w;
+        IPayable pa = w;
+        // pr.Pay();   // error CS1061: IPrintable has no Pay
+        Console.WriteLine(pr.Label() + &quot; &quot; + pa.Pay());
+    }
+
+    // Checking with is, then casting
+    static void Demo5()
+    {
+        IPayable[] bills = { new Worker(&quot;Dana&quot;, 10, 50), new Invoice(7, 320), new Worker(&quot;Avi&quot;, 5, 60) };
+        for (int i = 0; i &lt; bills.Length; i++)
+        {
+            if (bills[i] is IPrintable)
+                Console.WriteLine(((IPrintable)bills[i]).Label());
+        }
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 No object   2 Must implement   3 Array   4 Two interfaces   5 is and cast   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i4"><h2>OOP ג&#x27;, שיעור 4: בנאים מתרשים עצמים</h2><p>קבוצה שמצביעה על מאמן ומחזיקה מערך של שחקנים: בונים מהפנים החוצה, יוצרים עצם בתוך הקריאה, שתי קבוצות עם אותו מאמן, מערך בתוך עצם, וערכים שווים מול אותו עצם. אין קלט.</p>
+<div class="row"><button class="dl" id="d3" data-n="OopC4" data-z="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" hidden>הורדת הפרויקט</button><button class="cp alt" id="b3" data-for="c3">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c3">using System;
+
+// Live code: OOP part 3, lesson 4, building objects from an object diagram.
+// Type a demo number (1-5), or 0 to exit. The project also has Coach.cs, Player.cs and Team.cs.
+class Program
+{
+    // From the diagram: build the inner object first
+    static void Demo1()
+    {
+        Coach c = new Coach(&quot;Ron&quot;, 5);
+        Team t = new Team(&quot;Lions&quot;, c, 3);
+        Console.WriteLine(t.GetName() + &quot; &quot; + t.GetCoach().GetName());
+    }
+
+    // The same diagram, with no variable for the coach
+    static void Demo2()
+    {
+        Team t = new Team(&quot;Tigers&quot;, new Coach(&quot;Gil&quot;, 2), 2);
+        Console.WriteLine(t.GetCoach().GetName() + &quot; &quot; + t.GetCoach().GetYears());
+    }
+
+    // Two arrows to the same box
+    static void Demo3()
+    {
+        Coach c = new Coach(&quot;Ron&quot;, 5);
+        Team a = new Team(&quot;Lions&quot;, c, 3);
+        Team b = new Team(&quot;Bears&quot;, c, 3);
+        c.SetYears(6);
+        Console.WriteLine(a.GetCoach().GetYears() + &quot; &quot; + b.GetCoach().GetYears());
+    }
+
+    // An array inside the object
+    static void Demo4()
+    {
+        Team t = new Team(&quot;Lions&quot;, new Coach(&quot;Ron&quot;, 5), 3);
+        t.AddPlayer(new Player(&quot;Avi&quot;, 7));
+        t.AddPlayer(new Player(&quot;Dan&quot;, 10));
+        Console.WriteLine(t.GetCount() + &quot; &quot; + (t.GetPlayer(2) == null));
+    }
+
+    // Same values are not the same object
+    static void Demo5()
+    {
+        Coach c = new Coach(&quot;Ron&quot;, 5);
+        Coach c2 = new Coach(&quot;Ron&quot;, 5);
+        Team t = new Team(&quot;Lions&quot;, c, 3);
+        Console.WriteLine((c == c2) + &quot; &quot; + (t.GetCoach() == c));
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Inner first   2 No variable   3 Shared   4 Array inside   5 Same values   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section><section id="i5"><h2>OOP ג&#x27;, שיעור 5: שאלות הסקה</h2><p>היררכיה A מופשטת, B, C, ו־D שמממשת ממשק: העצם קובע מה רץ, המשתנה קובע מה מותר, המרה שנופלת בזמן ריצה, base בשרשרת, וממשק בתוך ההיררכיה. אין קלט.</p>
+<div class="row"><button class="dl" id="d4" data-n="OopC5" data-z="UEsDBBQAAAAIALcGIV5Jfe1TyAIAAIEHAAAQAAAAT29wQzUvUHJvZ3JhbS5jc41VXW/aMBR951ec5SkRlPK5B1gfCu0+1G6t1mqrVPXBOKbxFmJmO7QI8d93nYRvCjUSwfbx9Tnn3lxSI5Nn3E2NFaNuqXR6ims5EeAqFB3c3NxizLRFs4JYGKMStCuQyVBokXCBf6kwVqrEVN3B++lYgCEUI4UkHQ2Ehl8/aQcVKI0arIJ4lbaK+0hgrNUfwS1YbBQiZnDe61c5xeExMwa3Wj1rNirNSqDhYtMZNciOhILLUBi8RJJHUBOhNc2h08RkaGOZlRwTJUNcEJe6H2TreSw3zonlGRLxgr4fdJfLfRKiYlH9raUV1zIRPqt+9oMjiC9LxLy0znbCtGSDWKzxZRYjNsWA7GVxLMK9dBvvpUv37ONz5fjk2+QMOd+/q9c+1jsUxvmcKFwd0OP7vYAFeZAtUefE2lhYJ4Or0VhSRWCQWgyZjA1olVIAK0dir67mPl2NQlhvWxg47fj9gDUKLRT7xMXORXXwLZmwWIZ9onT5ysXYleEhXXSVNOgHKMOjTxnFSm9X6IAZQUVOrvOIyWSvmtaOmpzyTpby5PFDNcSrX/0VL+Zmu+YnxMgKPWQ842apwiIpNNM8mu5l2N71+/EJTGuiM1uYXlkQzn9cEI/5iirdSJlO6fsMtdXykIrKd3syW6fHJxe3ei2SZxvRvFwOluAszpDc1vpRPjnHvz1s7rqR3VIuH3QpI7LMnk9hXMzGU1B92DZs3YvvlMLdZO2E9+q42ewvQAO/tl9ioIkeC/NXAWjlxQK0qSAX6QE1u0vqdN5bncP3XII6WAcYq10j5pGSFOJseeCnYGFGcA1LnY8o+QX2wxm8mrfydLbhrnmRltpkAd50frabB6fGq3udRefsYqAF+9t9A9kokI2jyGaBbB5Ftgpk6yiyXSDbB5ChGLI0tp19Kf+hYFIyx/1jeftDzDdmR7OYcXtPCudFuc5L/wFQSwMEFAAAAAgAtwYhXkDTPPmUAAAA6QAAABIAAABPb3BDNS9Pb3BDNS5jc3Byb2pdz8EOgjAMgOH7noL4AMyjh9kbeAKN8gITqgGmXUoX5O0dkhjCqemX/9CaC1OHtSS3pj/uirZmGughaZlVaaQdKJUkJkYeWaYTU/AQJdo5iA9STR4h+6DRq30JKstPlJztC0fiHt4oh3Rv9NaX+krO5cSj5QYK2xEbvaYlKoNz9u4QmnaYp9F/mc/UmzvVT+b3QH0BUEsDBBQAAAAIALcGIV68zXgi8AAAAFACAAAMAAAAT29wQzUvQUJDLmNzlZG9bsIwFIV3P8VRpkTQoK7QJQmCIl4gq2OcYsk47bWDVCHevU4xhqYsePBgnZ/v+s5mKGAPXGvslSROYv+NtiMo00qSRkh89dI61Rk799KUN9YRFy7D2wvK4aqm4GaHJeYop9jUOVPGSWq5925qdmLwx5uU+UCdZgt2ZuyaAqG5tSiC6rNvtBI4KnI911fTKs1wAknXk0FS5KtkgfO9PujWI90aCSaDeySP5Z4T74HoAlL6IUYw3VESqZ18TFP+p4mGEH9Tvz7m3o4St7+JkakaPvYZpuoZpoZbmQ8vkwterI37/Ft9W+Rd4zKvA/MPUEsBAhQDFAAAAAgAtwYhXkl97VPIAgAAgQcAABAAAAAAAAAAAAAAAIABAAAAAE9vcEM1L1Byb2dyYW0uY3NQSwECFAMUAAAACAC3BiFeQNM8+ZQAAADpAAAAEgAAAAAAAAAAAAAAgAH2AgAAT29wQzUvT29wQzUuY3Nwcm9qUEsBAhQDFAAAAAgAtwYhXrzNeCLwAAAAUAIAAAwAAAAAAAAAAAAAAIABugMAAE9vcEM1L0FCQy5jc1BLBQYAAAAAAwADALgAAADUBAAAAAA=" hidden>הורדת הפרויקט</button><button class="cp alt" id="b4" data-for="c4">העתקת הקוד</button></div><pre tabindex="0" dir="ltr"><code id="c4">using System;
+
+// Live code: OOP part 3, lesson 5, inference questions.
+// Type a demo number (1-5), or 0 to exit. The project also has ABC.cs.
+class Program
+{
+    // The object decides which override runs
+    static void Demo1()
+    {
+        A a = new C();
+        Console.WriteLine(a.F());
+        Console.WriteLine(a.G());
+    }
+
+    // The variable decides what may be called
+    static void Demo2()
+    {
+        A a = new C();
+        // Console.WriteLine(a.K());   // error CS1061: A has no K
+        Console.WriteLine(((B)a).K());
+    }
+
+    // A cast that compiles but fails at run time
+    static void Demo3()
+    {
+        A a2 = new B();
+        // C c = (C)a2;   // run-time error: InvalidCastException
+        Console.WriteLine((a2 is C) + &quot; &quot; + (a2 is B));
+    }
+
+    // base in a chain
+    static void Demo4()
+    {
+        C c = new C();
+        A a = c;
+        Console.WriteLine(c.H() + &quot; &quot; + a.H());
+    }
+
+    // An interface in the hierarchy
+    static void Demo5()
+    {
+        A[] arr = { new B(), new C(), new D() };
+        int count = 0;
+        for (int i = 0; i &lt; arr.Length; i++)
+            if (arr[i] is IX)
+                count++;
+        Console.WriteLine(count + &quot; &quot; + ((IX)arr[2]).X());
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;1 Object decides   2 Variable decides   3 Bad cast   4 base   5 Interface   0 Exit&quot;);
+        Console.Write(&quot;Demo: &quot;);
+        string choice = Console.ReadLine();
+        while (choice != &quot;0&quot;)
+        {
+            switch (choice)
+            {
+                case &quot;1&quot;: Demo1(); break;
+                case &quot;2&quot;: Demo2(); break;
+                case &quot;3&quot;: Demo3(); break;
+                case &quot;4&quot;: Demo4(); break;
+                case &quot;5&quot;: Demo5(); break;
+                default: Console.WriteLine(&quot;No such demo&quot;); break;
+            }
+            Console.Write(&quot;Demo: &quot;);
+            choice = Console.ReadLine();
+        }
+    }
+}
+</code></pre></section>
+</main>
+<script>{
+for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{const c=document.getElementById(b.dataset.for);try{await navigator.clipboard.writeText(c.textContent);b.textContent='הועתק'}catch(e){getSelection().selectAllChildren(c);b.textContent='הקוד מסומן, לחצו Ctrl+C'}setTimeout(()=>b.textContent='העתקת הקוד',2500)});
+const ds=document.querySelectorAll('.dl');
+(async()=>{const d=(await window.claude?.use?.('downloads'))||{save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};for(const b of ds){b.hidden=false;b.addEventListener('click',async()=>{try{await d.save({filename:b.dataset.n+'.zip',data:Uint8Array.from(atob(b.dataset.z),c=>c.charCodeAt(0))});b.textContent='נשמר'}catch(e){b.textContent=e.code==='declined'?'הורדת הפרויקט':'ההורדה לא זמינה כאן, אפשר להעתיק את הקוד'}setTimeout(()=>b.textContent='הורדת הפרויקט',3500)})}})().catch(()=>{});
+}</script>
+</body></html>

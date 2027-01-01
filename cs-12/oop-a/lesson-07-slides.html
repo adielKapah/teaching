@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP א&#x27; – שיעור 7: שאלות בגרות על בנאים</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>
+:root{--dark:#14213D;--light:#F7F5EF;--ink:#1C2430;--soft:#4A5568;--acc:#B4521A;--acc2:#1F6F7F;--ans:#E9F2F1;--code:#1E2433;--codeink:#E8EDF5;--exit:#F2C14E;}
+body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);}
+section{padding:128px;background:var(--light);direction:rtl;text-align:right;display:flex;flex-direction:column;gap:28px;font-family:'Rubik',Arial,sans-serif;}
+section.dark{background:var(--dark);color:#F2F4F8;}
+section.ans{background:var(--ans);}
+section.exit{background:var(--exit);}
+section.cover{background:var(--dark);color:#F2F4F8;justify-content:center;}
+h1{font-size:96px;font-weight:700;line-height:1.1;}
+h2{font-size:56px;font-weight:700;line-height:1.15;color:var(--dark);}
+section.dark h2,section.cover h2{color:#F2F4F8;}
+h3{font-size:36px;font-weight:600;line-height:1.2;color:var(--dark);}
+p{font-size:36px;line-height:1.45;}
+.eyebrow{font-size:26px;font-weight:600;color:var(--acc);letter-spacing:1px;}
+section.ans .eyebrow{color:var(--acc2);}
+section.dark .eyebrow,section.cover .eyebrow{color:#F2C14E;}
+section.exit .eyebrow{color:#5A3A00;}
+.sub{font-size:36px;color:#BFD8D5;}
+.big{font-size:46px;font-weight:600;line-height:1.3;}
+.muted{color:var(--soft);font-size:30px;}
+.ic{color:#1F5F99;}
+section.dark .ic,section.cover .ic{color:#9CC9FF;}
+ul.bl{font-size:36px;line-height:1.5;padding-right:44px;}
+ul.bl li{margin-bottom:12px;}
+.code{direction:ltr;text-align:left;background:var(--code);border-radius:14px;padding:24px 32px;align-self:flex-start;}
+.code p{white-space:nowrap;font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;line-height:1.5;color:var(--codeink);direction:ltr;text-align:left;}
+.code.sm p{font-size:24px;line-height:1.4;}
+.code.xs p{line-height:1.3;}
+.code .cm{color:#8FA3BF;}
+.codelbl{font-size:26px;font-weight:600;color:var(--soft);}
+.out{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;background:#FFFFFF;border:2px solid #C9D3DD;border-radius:10px;padding:6px 18px;color:var(--ink);}
+.rowline{display:flex;flex-direction:row;align-items:center;gap:20px;}
+.cols{display:flex;flex-direction:row;gap:56px;align-items:flex-start;}
+.col{display:flex;flex-direction:column;gap:20px;flex:1;}
+.colnar{display:flex;flex-direction:column;gap:20px;}
+.card{background:#FFFFFF;border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--acc2);}
+section.ans .card{background:#FBFDFD;}
+.chain{direction:ltr;display:flex;flex-direction:row;align-items:flex-start;gap:14px;align-self:flex-start;}
+.ncol{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.hv{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;font-weight:700;color:var(--acc2);padding:14px 4px;}
+.node{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;font-weight:700;background:#FFFFFF;border:3px solid var(--dark);border-radius:12px;padding:10px 26px;color:var(--ink);text-align:center;}
+.node.lost{border:3px dashed #A0AEC0;color:#8A94A6;background:#EEF0F3;}
+.node.hl{background:#FDE7C8;}
+.arr{font-family:'JetBrains Mono','Courier New',monospace;font-size:40px;color:var(--dark);padding:12px 0;}
+.nul{font-family:'JetBrains Mono','Courier New',monospace;font-size:34px;color:var(--soft);padding:14px 0;}
+.plab{font-family:'JetBrains Mono','Courier New',monospace;font-size:30px;font-weight:700;color:var(--acc);text-align:center;}
+.trow{display:flex;flex-direction:row;gap:0;border-bottom:2px solid #D5DCE3;align-items:stretch;}
+.trow.th{border-bottom:3px solid var(--dark);}
+.tc{padding:10px 16px;font-size:30px;line-height:1.35;}
+.trow.th .tc{font-weight:700;color:var(--dark);}
+.tc.l{direction:ltr;text-align:left;font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tbl{display:flex;flex-direction:column;align-self:stretch;}
+.pill{font-size:28px;font-weight:600;background:var(--dark);color:#F2F4F8;border-radius:40px;padding:6px 22px;align-self:flex-start;}
+.rule{font-size:44px;font-weight:700;color:var(--dark);background:#FFFFFF;border-right:12px solid var(--acc);padding:24px 32px;border-radius:8px;}
+.code.tiny p{font-size:20px;line-height:1.28;}
+.tc.c{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;}
+.tree{direction:ltr;align-self:flex-start;}
+.trees{display:flex;flex-direction:row;gap:56px;align-items:flex-end;direction:rtl;align-self:flex-start;}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.tlab{font-family:'Rubik',Arial,sans-serif;font-size:28px;font-weight:600;color:var(--acc2);text-align:center;direction:rtl;}
+
+.small{font-size:30px;line-height:1.4;}
+.tc p{font-size:inherit;line-height:inherit;}
+.steps{display:flex;flex-direction:row;gap:28px;align-self:stretch;}
+.step{flex:1;background:#FFFFFF;border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--acc);}
+.step .num{font-family:'JetBrains Mono','Courier New',monospace;font-size:56px;font-weight:700;color:var(--acc);}
+.step p{font-size:32px;line-height:1.4;}
+.verdict{font-size:40px;font-weight:700;color:var(--acc2);}
+.code .ln{color:#6B7A90;}
+.objrow{display:flex;flex-direction:row;gap:28px;align-items:stretch;align-self:flex-start;}
+.obj{background:#FFFFFF;border:3px solid var(--dark);border-radius:14px;padding:18px 28px;display:flex;flex-direction:column;gap:6px;}
+.obj.cls{background:var(--dark);border-color:var(--dark);}
+.obj .on{font-size:28px;font-weight:600;color:var(--acc2);}
+.obj.cls .on{color:#F2C14E;}
+.obj .ov{font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;font-weight:700;color:var(--ink);direction:ltr;text-align:left;}
+.obj.cls .ov{color:#F2F4F8;}
+.ok{color:#1F6F4A;font-weight:700;}
+.bad{color:#A3361A;font-weight:700;}
+section.dark .card p{color:var(--ink);}
+section.dark .card .ic{color:#1F5F99;}
+.tc.n{text-align:center;direction:ltr;font-family:'JetBrains Mono','Courier New',monospace;}
+.tc.hc{text-align:center;}
+.fragment{opacity:0;}
+.fragment.visible{opacity:1;}
+.trow.hl{background:#FDE7C8;}
+.err{direction:ltr;text-align:left;align-self:flex-start;font-family:'JetBrains Mono','Courier New',monospace;font-size:26px;color:#A3361A;background:#FBEDE8;border-radius:10px;padding:10px 18px;}
+.qs p{font-size:32px;line-height:1.4;}
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../cs-12/oop-a/index.html">OOP א&#x27;</a></nav>
+<h1>OOP א&#x27; – שיעור 7: שאלות בגרות על בנאים</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="s001" class="cover" dir="rtl" lang="he">
+<p class="eyebrow">OOP א' · י"ב</p>
+<h1>שיעור 7 – שאלות בגרות</h1>
+<p class="sub">מעקב בנאים, פלט נתון ובנאי מעתיק</p></section>
+<section id="s002" class="" dir="rtl" lang="he">
+<p class="eyebrow">חזרה מרווחת · 10 דקות</p>
+<h2>האם זה מתקמפל?</h2>
+<div class="cols"><div class="colnar"><div class="code tiny"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Animal</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;string&nbsp;name;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;protected&nbsp;int&nbsp;age;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Animal(string&nbsp;name,&nbsp;int&nbsp;age)</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.name&nbsp;=&nbsp;name;</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.age&nbsp;=&nbsp;age;</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;}</p><p><span class="ln">11</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Dog&nbsp;:&nbsp;Animal</p><p><span class="ln">12</span>&nbsp;&nbsp;{</p><p><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;string&nbsp;breed;</p><p><span class="ln">14</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Dog(string&nbsp;name,&nbsp;int&nbsp;age,&nbsp;string&nbsp;breed)</p><p><span class="ln">15</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">16</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.name&nbsp;=&nbsp;name;</p><p><span class="ln">17</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.age&nbsp;=&nbsp;age;</p><p><span class="ln">18</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.breed&nbsp;=&nbsp;breed;</p><p><span class="ln">19</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">20</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col qs"><p>1. האם הקוד מתקמפל? נמקו.</p><p class="fragment">לא. לבנאי בשורה 14 אין base, ולכן הוא קורא לבנאי של Animal בלי פרמטרים. אין בנאי כזה.</p><p class="fragment">תיקון: מוסיפים בסוף שורה 14 את <span class="ic">&lrm;: base(name, age)&lrm;</span> ומוחקים את שורות 16–17.</p></div></div><aside>ב-Visual Studio השגיאה היא CS7036. במהדר mono, שבו הרצנו, היא CS1729. הרצנו את שתי הגרסאות.</aside></section>
+<section id="s003" class="" dir="rtl" lang="he">
+<p class="eyebrow">מה שואלים על בנאים</p>
+<h2>שלושה סוגי שאלות</h2>
+<div class="tbl "><div class="trow th"><div class="tc hc" style="flex:0 0 300px"><p>סוג</p></div><div class="tc" style="flex:1"><p>מה נתון</p></div><div class="tc" style="flex:0 0 420px"><p>מה מבקשים</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 300px"><p>מעקב</p></div><div class="tc" style="flex:1"><p>מחלקות עם בנאים שמדפיסים</p></div><div class="tc" style="flex:0 0 420px"><p>מה יודפס</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 300px"><p>פלט נתון</p></div><div class="tc" style="flex:1"><p>מחלקות עם מקומות ריקים, ופלט</p></div><div class="tc" style="flex:0 0 420px"><p>להשלים את הקוד</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 300px"><p>תרשים עצמים</p></div><div class="tc" style="flex:1"><p>ציור של עצם בזיכרון</p></div><div class="tc" style="flex:0 0 420px"><p>בנאים ושורה ב-Main</p></div></div></div>
+<p>בשלושתם אותו כלל: קודם נכנסים לבנאים מלמטה למעלה, ורק אז מדפיסים מלמעלה למטה.</p><aside>לפי הניתוח של הבגרויות האחרונות, שאלת פלט נתון מופיעה כמעט בכל מבחן במסלול OOP.</aside></section>
+<section id="s004" class="" dir="rtl" lang="he">
+<p class="eyebrow">מעקב</p>
+<h2>מה ידפיס <span class="ic">&lrm;new C(2)&lrm;</span>?</h2>
+<div class="code tiny"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;class&nbsp;A</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;A()&nbsp;:&nbsp;this(1)&nbsp;{&nbsp;Console.Write("A&nbsp;");&nbsp;}</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;A(int&nbsp;n)&nbsp;{&nbsp;Console.Write("A"&nbsp;+&nbsp;n&nbsp;+&nbsp;"&nbsp;");&nbsp;}</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;class&nbsp;B&nbsp;:&nbsp;A</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;B()&nbsp;{&nbsp;Console.Write("B&nbsp;");&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;B(int&nbsp;n)&nbsp;:&nbsp;this()&nbsp;{&nbsp;Console.Write("B"&nbsp;+&nbsp;n&nbsp;+&nbsp;"&nbsp;");&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;}</p><p><span class="ln">11</span>&nbsp;&nbsp;class&nbsp;C&nbsp;:&nbsp;B</p><p><span class="ln">12</span>&nbsp;&nbsp;{</p><p><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;C(int&nbsp;n)&nbsp;:&nbsp;base(n&nbsp;*&nbsp;3)&nbsp;{&nbsp;Console.Write("C"&nbsp;+&nbsp;n&nbsp;+&nbsp;"&nbsp;");&nbsp;}</p><p><span class="ln">14</span>&nbsp;&nbsp;}</p></div><aside>לתת שתי דקות לבד. לבקש מכל תלמיד לכתוב קודם את סדר הכניסה לבנאים, ורק אחר כך את הפלט.</aside></section>
+<section id="s005" class="" dir="rtl" lang="he">
+<p class="eyebrow">הפתרון</p>
+<h2>נכנסים למטה, מדפיסים למעלה</h2>
+<div class="tbl "><div class="trow th"><div class="tc hc" style="flex:0 0 260px"><p>בנאי</p></div><div class="tc" style="flex:1"><p>קודם קורא ל...</p></div><div class="tc hc" style="flex:0 0 260px"><p>בסוף מדפיס</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 260px"><p>C(2)</p></div><div class="tc" style="flex:1"><p>base(6)</p></div><div class="tc hc" style="flex:0 0 260px"><p>C2</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 260px"><p>B(6)</p></div><div class="tc" style="flex:1"><p>this()</p></div><div class="tc hc" style="flex:0 0 260px"><p>B6</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 260px"><p>B()</p></div><div class="tc" style="flex:1"><p>base() שלא כתוב בקוד</p></div><div class="tc hc" style="flex:0 0 260px"><p>B</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 260px"><p>A()</p></div><div class="tc" style="flex:1"><p>this(1)</p></div><div class="tc hc" style="flex:0 0 260px"><p>A</p></div></div><div class="trow"><div class="tc hc" style="flex:0 0 260px"><p>A(1)</p></div><div class="tc" style="flex:1"><p>אף בנאי</p></div><div class="tc hc" style="flex:0 0 260px"><p>A1</p></div></div></div>
+<p>קוראים את הטבלה מלמעלה למטה כדי להיכנס, ואת העמודה האחרונה מלמטה למעלה כדי להדפיס.</p>
+<div class="fragment"><div class="out">A1 A B B6 C2</div></div><aside>הרצנו. בשורה 8 אין base ואין this, ולכן הבנאי B() קורא לבנאי של A בלי פרמטרים. זה A(), והוא עצמו עובר ל-A(1).</aside></section>
+<section id="s006" class="" dir="rtl" lang="he">
+<p class="eyebrow">אותן מחלקות</p>
+<h2>ועכשיו <span class="ic">&lrm;new B()&lrm;</span></h2>
+<div class="cols"><div class="col"><p>הבנאי B() קורא לבנאי של A בלי פרמטרים.</p><p>A() עובר ל-A(1) עם this.</p><p>הבנאי B(int n) לא מופעל בכלל.</p></div>
+<div class="col"><div class="fragment"><div class="out">A1 A B</div></div></div></div><aside>טעות נפוצה: לחשוב שקריאה לבנאי של הבן מפעילה את כל הבנאים של הבן. מופעל רק מה שהשרשרת מגיעה אליו. הרצנו.</aside></section>
+<section id="s007" class="" dir="rtl" lang="he">
+<p class="eyebrow">פלט נתון</p>
+<h2>השלימו את המקומות הריקים</h2>
+<div class="cols"><div class="colnar"><div class="code tiny"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;class&nbsp;P</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;P()&nbsp;{&nbsp;Console.Write("P&nbsp;");&nbsp;}</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;P(int&nbsp;x)&nbsp;{&nbsp;Console.Write("P"&nbsp;+&nbsp;x&nbsp;+&nbsp;"&nbsp;");&nbsp;}</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;class&nbsp;Q&nbsp;:&nbsp;P</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Q()&nbsp;:&nbsp;______&nbsp;{&nbsp;Console.Write("Q&nbsp;");&nbsp;}</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Q(int&nbsp;x)&nbsp;:&nbsp;______&nbsp;{&nbsp;Console.Write("Q"&nbsp;+&nbsp;x&nbsp;+&nbsp;"&nbsp;");&nbsp;}</p><p><span class="ln">10</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><p><span class="ic">&lrm;new Q()&lrm;</span> מדפיס:</p><div class="out">P7 Q</div><p><span class="ic">&lrm;new Q(4)&lrm;</span> מדפיס:</p><div class="out">P7 Q Q4</div><p class="fragment">שורה 8: <span class="ic">&lrm;base(7)&lrm;</span></p><p class="fragment">שורה 9: <span class="ic">&lrm;this()&lrm;</span></p></div></div><aside>בשורה 9 גם base(7) נראה נכון, אבל אז הפלט יהיה P7 Q4 בלי Q. המילה Q באמצע הפלט מראה שעוברים דרך Q(). הרצנו.</aside></section>
+<section id="s008" class="" dir="rtl" lang="he">
+<p class="eyebrow">תרשים עצמים</p>
+<h2>איזה קוד יצר את העצם הזה?</h2>
+<svg aria-label="תרשים עצמים: המשתנה s מצביע על עצם Student עם name Noa, id 5, grade 92. התכונה birth מצביעה על עצם Date עם day 12, month 3, year 2008" xmlns="http://www.w3.org/2000/svg" width="1300" height="300" viewBox="0 0 1300 300" style="align-self:center;width:1300px;height:300px;"><defs><marker id="ahr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#B4521A"/></marker></defs><path d="M410,264.0 C615.0,264.0 615.0,201.0 808,201.0" fill="none" stroke="#B4521A" stroke-width="3" marker-end="url(#ahr)"/><text x="285.0" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#B4521A">s</text><rect x="120" y="60" width="330" height="226" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><rect x="120" y="60" width="330" height="50" rx="12" fill="#14213D"/><rect x="120" y="96" width="330" height="14" fill="#14213D"/><text x="285.0" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#F2F4F8">Student</text><text x="136" y="140" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">name</text><text x="434" y="140" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" fill="#1C2430">"Noa"</text><line x1="120" y1="154" x2="450" y2="154" stroke="#C9D3DD" stroke-width="2"/><text x="136" y="184" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">id</text><text x="434" y="184" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" fill="#1C2430">5</text><line x1="120" y1="198" x2="450" y2="198" stroke="#C9D3DD" stroke-width="2"/><text x="136" y="228" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">grade</text><text x="434" y="228" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" fill="#1C2430">92</text><line x1="120" y1="242" x2="450" y2="242" stroke="#C9D3DD" stroke-width="2"/><text x="136" y="272" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">birth</text><circle cx="410" cy="264.0" r="8" fill="#B4521A"/><rect x="820" y="110" width="330" height="182" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><rect x="820" y="110" width="330" height="50" rx="12" fill="#14213D"/><rect x="820" y="146" width="330" height="14" fill="#14213D"/><text x="985.0" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#F2F4F8">Date</text><text x="836" y="190" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">day</text><text x="1134" y="190" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" fill="#1C2430">12</text><line x1="820" y1="204" x2="1150" y2="204" stroke="#C9D3DD" stroke-width="2"/><text x="836" y="234" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">month</text><text x="1134" y="234" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" fill="#1C2430">3</text><line x1="820" y1="248" x2="1150" y2="248" stroke="#C9D3DD" stroke-width="2"/><text x="836" y="278" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">year</text><text x="1134" y="278" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" fill="#1C2430">2008</text></svg>
+<p>נתון: Student יורשת מ-Person, שבה התכונות name ו-id. כתבו את הבנאים ואת השורה ב-Main.</p><aside>בתרשים עצמים התכונות של האב מופיעות בתוך אותו עצם. עצם שמגיעים אליו בחץ הוא הכלה.</aside></section>
+<section id="s009" class="" dir="rtl" lang="he">
+<p class="eyebrow">הפתרון</p>
+<h2>הבנאי של Student והשורה ב-Main</h2>
+<div class="cols"><div class="colnar"><div class="code tiny"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;class&nbsp;Student&nbsp;:&nbsp;Person</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;int&nbsp;grade;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;Date&nbsp;birth;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;Student(string&nbsp;name,&nbsp;int&nbsp;id,&nbsp;int&nbsp;grade,</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Date&nbsp;birth)&nbsp;:&nbsp;base(name,&nbsp;id)</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.grade&nbsp;=&nbsp;grade;</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.birth&nbsp;=&nbsp;birth;</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p><p><span class="ln">11</span>&nbsp;&nbsp;}</p></div>
+<div class="code tiny"><p><span class="ln">12</span>&nbsp;&nbsp;Student&nbsp;s&nbsp;=&nbsp;new&nbsp;Student("Noa",&nbsp;5,&nbsp;92,</p><p><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new&nbsp;Date(12,&nbsp;3,&nbsp;2008));</p></div></div>
+<div class="col"><p>הבנאי מקבל את כל הערכים, גם את אלה של האב.</p><p>את התאריך יוצרים עם new בתוך הקריאה, כי בתרשים הוא עצם נפרד.</p></div></div><aside>הבנאי של Person: Person(string name, int id), עם protected לשתי התכונות. הרצנו את כל הקוד.</aside></section>
+<section id="s010" class="" dir="rtl" lang="he">
+<p class="eyebrow">בנאי מעתיק</p>
+<h2>עצם חדש עם אותם ערכים</h2>
+<div class="cols"><div class="colnar"><div class="code sm"><p><span class="ln">&nbsp;1</span>&nbsp;&nbsp;public&nbsp;Date(Date&nbsp;other)</p><p><span class="ln">&nbsp;2</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;day&nbsp;=&nbsp;other.day;</p><p><span class="ln">&nbsp;4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;month&nbsp;=&nbsp;other.month;</p><p><span class="ln">&nbsp;5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;year&nbsp;=&nbsp;other.year;</p><p><span class="ln">&nbsp;6</span>&nbsp;&nbsp;}</p><p><span class="ln">&nbsp;7</span>&nbsp;&nbsp;public&nbsp;Chair(Chair&nbsp;other)</p><p><span class="ln">&nbsp;8</span>&nbsp;&nbsp;{</p><p><span class="ln">&nbsp;9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;=&nbsp;other.code;</p><p><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bought&nbsp;=&nbsp;new&nbsp;Date(other.bought);</p><p><span class="ln">11</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col"><p>הבנאי מקבל עצם מאותה מחלקה ומעתיק ממנו.</p><p>מותר לגשת ל-other.day גם כש-day היא private, כי אנחנו בתוך המחלקה Date.</p><p class="rule">תכונה שהיא עצם מעתיקים עם new, לא בהשמה.</p></div></div><aside>שורה 10 היא העתקה עמוקה: נוצר Date חדש. אם היינו כותבים bought = other.bought, שני הכיסאות היו מצביעים על אותו תאריך.</aside></section>
+<section id="s011" class="" dir="rtl" lang="he">
+<p class="eyebrow">מעקב</p>
+<h2>עמוקה או רדודה?</h2>
+<div class="cols"><div class="colnar"><div class="code tiny"><p><span class="ln">1</span>&nbsp;&nbsp;Chair&nbsp;a&nbsp;=&nbsp;new&nbsp;Chair(1,&nbsp;new&nbsp;Date(1,&nbsp;9,&nbsp;2020));</p><p><span class="ln">2</span>&nbsp;&nbsp;Chair&nbsp;b&nbsp;=&nbsp;new&nbsp;Chair(a);</p><p><span class="ln">3</span>&nbsp;&nbsp;b.GetBought().SetYear(2010);</p><p><span class="ln">4</span>&nbsp;&nbsp;Console.WriteLine(a.GetBought().GetYear()&nbsp;+&nbsp;"&nbsp;"</p><p><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;b.GetBought().GetYear());</p></div></div>
+<div class="col"><p>עם השורה <span class="ic">&lrm;bought = new Date(other.bought);&lrm;</span></p><div class="fragment"><div class="out">2020 2010</div></div><p>עם השורה <span class="ic">&lrm;bought = other.bought;&lrm;</span></p><div class="fragment"><div class="out">2010 2010</div></div></div></div><aside>בהעתקה רדודה שינוי דרך b משנה גם את a, כי יש תאריך אחד. הרצנו את שתי הגרסאות.</aside></section>
+<section id="s012" class="" dir="rtl" lang="he">
+<p class="eyebrow">בזיכרון</p>
+<h2>העתקה עמוקה: שני תאריכים</h2>
+<svg aria-label="תרשים עצמים: a מצביע על Chair עם code 1, והתכונה bought שלו מצביעה על Date עם year 2020. b מצביע על Chair אחר עם code 1, והתכונה bought שלו מצביעה על Date אחר עם year 2010" xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" style="align-self:center;width:1100px;height:470px;"><defs><marker id="ahr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#B4521A"/></marker></defs><path d="M370,176.0 C495.0,176.0 495.0,87.0 608,87.0" fill="none" stroke="#B4521A" stroke-width="3" marker-end="url(#ahr)"/><path d="M370,416.0 C495.0,416.0 495.0,347.0 608,347.0" fill="none" stroke="#B4521A" stroke-width="3" marker-end="url(#ahr)"/><text x="245.0" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#B4521A">a</text><rect x="80" y="60" width="330" height="138" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><rect x="80" y="60" width="330" height="50" rx="12" fill="#14213D"/><rect x="80" y="96" width="330" height="14" fill="#14213D"/><text x="245.0" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#F2F4F8">Chair</text><text x="96" y="140" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">code</text><text x="394" y="140" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" fill="#1C2430">1</text><line x1="80" y1="154" x2="410" y2="154" stroke="#C9D3DD" stroke-width="2"/><text x="96" y="184" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">bought</text><circle cx="370" cy="176.0" r="8" fill="#B4521A"/><rect x="620" y="40" width="330" height="94" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><rect x="620" y="40" width="330" height="50" rx="12" fill="#14213D"/><rect x="620" y="76" width="330" height="14" fill="#14213D"/><text x="785.0" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#F2F4F8">Date</text><text x="636" y="120" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">year</text><text x="934" y="120" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" fill="#1C2430">2020</text><text x="245.0" y="286" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#B4521A">b</text><rect x="80" y="300" width="330" height="138" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><rect x="80" y="300" width="330" height="50" rx="12" fill="#14213D"/><rect x="80" y="336" width="330" height="14" fill="#14213D"/><text x="245.0" y="334" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#F2F4F8">Chair</text><text x="96" y="380" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">code</text><text x="394" y="380" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" fill="#1C2430">1</text><line x1="80" y1="394" x2="410" y2="394" stroke="#C9D3DD" stroke-width="2"/><text x="96" y="424" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">bought</text><circle cx="370" cy="416.0" r="8" fill="#B4521A"/><rect x="620" y="300" width="330" height="94" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/><rect x="620" y="300" width="330" height="50" rx="12" fill="#14213D"/><rect x="620" y="336" width="330" height="14" fill="#14213D"/><text x="785.0" y="334" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#F2F4F8">Date</text><text x="636" y="380" font-family="JetBrains Mono, monospace" font-size="24" fill="#1F6F7F">year</text><text x="934" y="380" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" fill="#1C2430">2010</text></svg>
+<p>בהעתקה רדודה שני החצים היו מגיעים לאותו Date.</p><aside>בתרשים מופיעה רק התכונה year של Date כדי לחסוך מקום.</aside></section>
+<section id="s013" class="" dir="rtl" lang="he">
+<p class="eyebrow">איפה מאבדים נקודות</p>
+<h2>טעויות נפוצות</h2>
+<div class="tbl "><div class="trow th"><div class="tc" style="flex:0 0 700px"><p>הטעות</p></div><div class="tc" style="flex:1"><p>מה קורה</p></div></div><div class="trow"><div class="tc" style="flex:0 0 700px"><p>מדפיסים לפי סדר הכניסה לבנאים</p></div><div class="tc" style="flex:1"><p>הפלט יוצא הפוך</p></div></div><div class="trow"><div class="tc" style="flex:0 0 700px"><p>שוכחים את הקריאה הסמויה ל-base()</p></div><div class="tc" style="flex:1"><p>חסר בפלט הבנאי של האב</p></div></div><div class="trow"><div class="tc" style="flex:0 0 700px"><p>this() ו-base() באותו בנאי</p></div><div class="tc" style="flex:1"><p>שגיאת הידור: אפשר רק אחד</p></div></div><div class="trow"><div class="tc" style="flex:0 0 700px"><p>בבנאי מעתיק: השמה של עצם</p></div><div class="tc" style="flex:1"><p>העתקה רדודה, שני עצמים חולקים תכונה</p></div></div><div class="trow"><div class="tc" style="flex:0 0 700px"><p>בתרשים עצמים: new לאב ולבן בנפרד</p></div><div class="tc" style="flex:1"><p>נוצר עצם אחד בלבד, של הבן</p></div></div></div></section>
+<section id="s014" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">סיכום</p>
+<h2>שאלות בנאים בבגרות</h2>
+<p class="big">נכנסים מלמטה למעלה, מדפיסים מלמעלה למטה.</p>
+<ul class="bl"><li>בנאי בלי base ובלי this קורא לבנאי של האב בלי פרמטרים.</li><li>בשאלת פלט נתון בודקים כל השלמה מול הפלט כולו.</li><li>בנאי מעתיק: תכונה שהיא עצם מעתיקים עם new.</li></ul></section>
+<section id="s015" class="exit" dir="rtl" lang="he">
+<p class="eyebrow">כרטיס יציאה</p>
+<h2>מה יודפס?</h2>
+<div class="cols"><div class="colnar"><div class="code tiny"><p><span class="ln">1</span>&nbsp;&nbsp;class&nbsp;K</p><p><span class="ln">2</span>&nbsp;&nbsp;{</p><p><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;K(int&nbsp;a)&nbsp;{&nbsp;Console.Write("K"&nbsp;+&nbsp;a&nbsp;+&nbsp;"&nbsp;");&nbsp;}</p><p><span class="ln">4</span>&nbsp;&nbsp;}</p><p><span class="ln">5</span>&nbsp;&nbsp;class&nbsp;L&nbsp;:&nbsp;K</p><p><span class="ln">6</span>&nbsp;&nbsp;{</p><p><span class="ln">7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;L()&nbsp;:&nbsp;this(0)&nbsp;{&nbsp;Console.Write("L&nbsp;");&nbsp;}</p><p><span class="ln">8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;L(int&nbsp;a)&nbsp;:&nbsp;base(a)&nbsp;{&nbsp;Console.Write("L"&nbsp;+&nbsp;a&nbsp;+&nbsp;"&nbsp;");&nbsp;}</p><p><span class="ln">9</span>&nbsp;&nbsp;}</p></div></div>
+<div class="col qs"><p>1. <span class="ic">&lrm;new L()&lrm;</span></p><p>2. <span class="ic">&lrm;new L(3)&lrm;</span></p></div></div><aside>1) K0 L0 L. 2) K3 L3. הרצנו.</aside></section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

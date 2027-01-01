@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה – שיעור 10: &quot;מכל חוליה&quot; ותתי-רצפים (עם פתרונות)</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/linked-list/index.html">שרשרת חוליות</a></nav>
+<p class="dl">⬇ <a href="lesson-10-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עבודה-שיעור-10-מכל-חוליה-ותתי-רצפים-עם-פתרונות">דף עבודה –
+שיעור 10: "מכל חוליה" ותתי-רצפים (עם פתרונות)</h1>
+<h2 id="רמה-א-פעולה-שמתחילה-באמצע">רמה א' – פעולה שמתחילה באמצע</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>הפעולה SumFrom(p, k) מחזירה את סכום k החוליות מ-p ואילך. השרשרת:
+first → 4 → -2 → 7 → 1 → 5 → null.</p>
+<p><strong>תשובה:</strong></p>
+<p>א. 9. הסכום 4 + (‎-2) + 7.</p>
+<p>ב. 8. הקריאה מתחילה בחוליה השלישית (7), והסכום 7 + 1.</p>
+<p>ג. 6. הקריאה מתחילה בחוליה הרביעית (1). נשארו רק שתי חוליות, 1 ו-5,
+והלולאה נעצרת כש-p מגיע ל-null, לפני ש-count מגיע ל-4.</p>
+<p>ד. 0. התנאי count &lt; k לא מתקיים כבר בהתחלה, והלולאה לא רצה.</p>
+<p>ה. יודפס 4,-2,7,1,5,. השרשרת לא השתנתה: p הוא פרמטר, עותק מקומי של
+ההפניה. הפעולה מקדמת את העותק ולא קוראת ל-SetNext או ל-SetValue.</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>int CountSmallerAfter(Node&lt;int&gt; p): כמה חוליות אחרי p מכילות
+ערך קטן מהערך ב-p. עבור first → 5 → 8 → 2 → 6 → 1 → null הקריאה עם first
+מחזירה 2.</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public static int CountSmallerAfter(Node&lt;int&gt; p)
+{
+int count = 0;
+Node&lt;int&gt; q = p.GetNext();
+while (q != null)
+{
+if (q.GetValue() &lt; p.GetValue())
+count++;
+q = q.GetNext();
+}
+return count;
+}</code></pre>
+<p>הסריקה מתחילה ב-p.GetNext(), כי משווים רק לחוליות שאחרי p. הפעולה לא
+יודעת אם p הוא הראש או חוליה באמצע.</p>
+<p>ב. O(n). עוברים פעם אחת על החוליות שאחרי p, ויש לכל היותר n−1
+כאלה.</p>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>int Pairs(Node&lt;int&gt; first): מספר הזוגות שבהם הערך המוקדם גדול
+מהמאוחר. חובה להשתמש בשאלה 2.</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public static int Pairs(Node&lt;int&gt; first)
+{
+int count = 0;
+Node&lt;int&gt; p = first;
+while (p != null)
+{
+count = count + CountSmallerAfter(p);
+p = p.GetNext();
+}
+return count;
+}</code></pre>
+<p>בדוגמה: 2 (מ-5) + 3 (מ-8) + 1 (מ-2) + 1 (מ-6) + 0 (מ-1) = 7.</p>
+<p>ב. O(n²). לכל אחת מ-n החוליות קוראים ל-CountSmallerAfter, שעוברת על
+כל החוליות שאחריה: (n−1) + (n−2) + … + 1 + 0 = n(n−1)/2 השוואות.</p>
+<p>ג. הערך הגבוה ביותר הוא 10, בשרשרת יורדת ממש, למשל first → 5 → 4 → 3
+→ 2 → 1 → null. כאן כל אחד מ-10 הזוגות האפשריים (5·4/2) נספר. מוחזר 0
+כשאין אף זוג כזה, כלומר כשהשרשרת לא יורדת באף מקום: ממוינת בסדר עולה
+(מותרים ערכים שווים).</p>
+<h2 id="רמה-ב-כפילויות-תת-רצף-ובאג">רמה ב' – כפילויות, תת-רצף ובאג</h2>
+<h3 id="שאלה-4">שאלה 4</h3>
+<p>bool HasRepeat(Node&lt;int&gt; first): האם יש ערך שמופיע לפחות
+פעמיים, בעזרת Contains.</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public static bool Contains(Node&lt;int&gt; p, int x)
+{
+while (p != null)
+{
+if (p.GetValue() == x)
+return true;
+p = p.GetNext();
+}
+return false;
+}
+
+public static bool HasRepeat(Node&lt;int&gt; first)
+{
+Node&lt;int&gt; p = first;
+while (p != null)
+{
+if (Contains(p.GetNext(), p.GetValue()))
+return true;
+p = p.GetNext();
+}
+return false;
+}</code></pre>
+<p>Contains מקבלת את p.GetNext(), ולכן מחפשת רק בהמשך השרשרת. אילו הייתה
+מקבלת את p, היא הייתה מוצאת את החוליה עצמה ומחזירה true תמיד.</p>
+<p>ב. O(n²). במקרה הגרוע (אין כפילויות) קוראים ל-Contains מכל חוליה,
+והיא עוברת על כל החוליות שאחריה: (n−1) + (n−2) + … + 1.</p>
+<p>ג. השוואה אחת: שתי החוליות הראשונות שוות, למשל first → 7 → 7 → 1 → 2
+→ 3 → null. המספר הגדול ביותר: הערך החוזר נמצא רק בשתי החוליות האחרונות,
+למשל first → 1 → 2 → 3 → 4 → 4 → null. יהיו 4 + 3 + 2 + 1 = 10 השוואות,
+כמו בשרשרת בלי כפילויות בכלל. מספרי ההשוואות נבדקו בהרצה עם מונה.</p>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p>int Between(Node&lt;int&gt; first, int x): כמה חוליות יש בין x ל-‎-x,
+כשלא ידוע מי מופיע קודם.</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public static int Between(Node&lt;int&gt; first, int x)
+{
+Node&lt;int&gt; p = first;
+while (p.GetValue() != x &amp;&amp; p.GetValue() != -x)
+p = p.GetNext();
+int target = -p.GetValue();
+int count = 0;
+p = p.GetNext();
+while (p.GetValue() != target)
+{
+count++;
+p = p.GetNext();
+}
+return count;
+}</code></pre>
+<p>הלולאה הראשונה עוצרת בחוליה הראשונה שיש בה x או ‎-x. מה שמחפשים אחריה
+הוא הנגדי של מה שנמצא, ולכן target = -p.GetValue(). הלולאה השנייה ממשיכה
+מהחוליה הבאה וסופרת עד שמגיעים אליו. לפי נתוני השאלה שני הערכים מופיעים,
+ולכן p לא יגיע ל-null.</p>
+<p>ב. O(n). שתי הלולאות ממשיכות זו את זו: השנייה מתחילה איפה שהראשונה
+עצרה, וכל חוליה נבדקת לכל היותר פעם אחת.</p>
+<h3 id="שאלה-6-מצאו-את-הבאג">שאלה 6 – מצאו את הבאג</h3>
+<p>CountEqualPairs עם לולאה פנימית שמתחילה ב-q = p.</p>
+<p><strong>תשובה:</strong></p>
+<p>א. מוחזר 7, והיה צריך להיות מוחזר 3. הזוגות הנכונים: הראשונה עם
+השלישית, הראשונה עם הרביעית, השלישית עם הרביעית. הלולאה הפנימית מתחילה
+ב-p עצמה, ולכן כל חוליה נספרת גם כזוג עם עצמה: 3 + 4 = 7.</p>
+<p>ב. לא. כל חוליה שווה לעצמה, ולכן הפעולה מחזירה תמיד את התשובה הנכונה
+ועוד n. בשרשרת לא ריקה n ≥ 1, והתשובה תמיד שגויה.</p>
+<p>ג. הלולאה הפנימית מתחילה בחוליה שאחרי p:</p>
+<pre class="csharp"><code>Node&lt;int&gt; q = p.GetNext();</code></pre>
+<p>ד. O(n²). לכל חוליה עוברים על כל החוליות שאחריה: (n−1) + (n−2) + … +
+1 = n(n−1)/2.</p>
+<h2 id="רמה-ג-בנוסח-בגרות">רמה ג' – בנוסח בגרות</h2>
+<h3 id="שאלה-7">שאלה 7</h3>
+<p>pat אינה ריקה. אין להשתמש במערך ואין לשנות את השרשראות.</p>
+<p><strong>א.</strong> bool StartsWith(Node&lt;int&gt; p,
+Node&lt;int&gt; pat): האם השרשרת מ-p מתחילה בכל הערכים של pat.</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public static bool StartsWith(Node&lt;int&gt; p, Node&lt;int&gt; pat)
+{
+Node&lt;int&gt; q = pat;
+while (p != null &amp;&amp; q != null)
+{
+if (p.GetValue() != q.GetValue())
+return false;
+p = p.GetNext();
+q = q.GetNext();
+}
+return q == null;
+}</code></pre>
+<p>שני מצביעים שזזים יחד, כמו Equal בשיעור 9. ההבדל הוא בבדיקה אחרי
+הלולאה: מספיק ש-pat נגמרה (q == null). אם p נגמר קודם, השרשרת קצרה מדי
+ומוחזר false.</p>
+<p>מחוון מוצע (7 נק'): שני מצביעים ולולאה עם תנאי עצירה נכון – 2. החזרת
+false כשיש ערך שונה – 2. בדיקה אחרי הלולאה ש-pat נגמרה, כולל המקרה
+שהשרשרת קצרה מ-pat – 3.</p>
+<p><strong>ב.</strong> int CountMatches(Node&lt;int&gt; first,
+Node&lt;int&gt; pat): מכמה חוליות מתחילה הופעה של pat. חובה להשתמש בסעיף
+א'.</p>
+<p><strong>תשובה:</strong></p>
+<pre class="csharp"><code>public static int CountMatches(Node&lt;int&gt; first, Node&lt;int&gt; pat)
+{
+int count = 0;
+Node&lt;int&gt; p = first;
+while (p != null)
+{
+if (StartsWith(p, pat))
+count++;
+p = p.GetNext();
+}
+return count;
+}</code></pre>
+<p>הלולאה החיצונית עוברת על כל נקודת התחלה, ומעבירה לסעיף א' את p, לא את
+first. כך כל חוליה היא ראש של השרשרת שבודקים.</p>
+<p>מחוון מוצע (8 נק'): מעבר על כל החוליות של first – 3. קריאה
+ל-StartsWith עם החוליה הנוכחית – 3 (קריאה עם first בכל סיבוב – 0 מתוך
+3). מונה והחזרה – 2. פתרון שלא משתמש בסעיף א' – עד 4 מתוך 8.</p>
+<p><strong>ג.</strong> סיבוכיות.</p>
+<p><strong>תשובה:</strong> StartsWith היא O(m): בכל סיבוב מתקדמים שני
+המצביעים, והלולאה נעצרת לכל המאוחר כש-pat נגמרת. CountMatches היא
+O(n·m): n קריאות ל-StartsWith, וכל קריאה O(m).</p>
+<p>מחוון מוצע (4 נק'): כל פעולה עם נימוק – 2.</p>
+<p><strong>ד.</strong> הערך הגבוה ביותר עבור 6 חוליות ו-pat של 3
+חוליות.</p>
+<p><strong>תשובה:</strong> 4. הופעה יכולה להתחיל רק בחוליות 1 עד 4, כי
+מהחמישית והשישית נשארות פחות מ-3 חוליות. דוגמה: first → 7 → 7 → 7 → 7 →
+7 → 7 → null ו-pat → 7 → 7 → 7 → null. (נבדק בהרצה.)</p>
+<p>מחוון מוצע (3 נק'): דוגמה נכונה – 2, הערך 4 – 1.</p>
+<p><strong>ה.</strong> כל ערך של pat מופיע ב-first, אבל מוחזר 0.</p>
+<p><strong>תשובה:</strong> למשל first → 1 → 2 → 3 → 1 → 2 → 3 → null
+ו-pat → 3 → 2 → 1 → null. הערכים מופיעים, אבל לא בסדר הזה ולא ברצף. יש
+עוד תשובות נכונות.</p>
+<p>מחוון מוצע (3 נק').</p>
+
+</main></body></html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרונות ומחוון – OOP ב&#x27; שיעור 5: הסתרה</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/oop-b/index.html">OOP ב&#x27;</a></nav>
+<p class="dl">⬇ <a href="lesson-05-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="פתרונות-ומחוון-oop-ב-שיעור-5-הסתרה">פתרונות ומחוון – OOP ב'
+שיעור 5: הסתרה</h1>
+<p>כל הקוד והפלטים כאן הורצו במהדר C#.</p>
+<h2 id="רמה-א">רמה א'</h2>
+<h3 id="שאלה-1">שאלה 1</h3>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 87%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>מה זה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>דריסה</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>הסתרה, בלי אזהרה</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>הסתרה, אזהרה CS0108</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>הסתרה, אזהרה CS0114 (שכחו override)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>שגיאת הידור CS0506: אי אפשר לדרוס פעולה שאינה virtual</td>
+</tr>
+</tbody>
+</table>
+<p>(בדקנו את כל החמש בהידור.)</p>
+<p>ניקוד: 5 נק', אחת לכל שורה.</p>
+<h3 id="שאלה-2">שאלה 2</h3>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 13%" />
+<col style="width: 75%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>פלט</th>
+<th>למה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>9:00</td>
+<td>Open לא virtual, ההפניה Shop</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>6:00</td>
+<td>ההפניה Bakery</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>14:00</td>
+<td>Close virtual ונדרסה</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>14:00</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>9:00</td>
+<td>ההסבה משנה את ההפניה ל-Shop</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>6:00</td>
+<td>ההסבה משנה את ההפניה ל-Bakery</td>
+</tr>
+</tbody>
+</table>
+<p>(הרצנו.)</p>
+<p>ניקוד: 6 נק'.</p>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>א. (הרצנו)</p>
+<pre class="csharp"><code>Book: Dune
+Book
+Book</code></pre>
+<p>שורה 3: ההפניה Book, ונבחרת ToString של Book. שורות 4 ו-5: WriteLine
+וההפניה o רואות ToString של object. בלי override זו הסתרה, ולכן רצה
+הגרסה של object, שמדפיסה את שם המחלקה.</p>
+<p>ב. לכתוב public override string ToString(). אחרי התיקון שלוש השורות
+מדפיסות Book: Dune. (הרצנו.)</p>
+<p>ניקוד: א – 3 נק'. ב – 2 נק'.</p>
+<h2 id="רמה-ב">רמה ב'</h2>
+<h3 id="שאלה-4">שאלה 4</h3>
+<p>א. (הרצנו)</p>
+<pre class="csharp"><code>white 8W
+white 8W
+blue 8W
+white</code></pre>
+<p>בתוך Desc ההפניה היא this מטיפוס Lamp. Color לא virtual, ולכן נבחרת
+של Lamp. Power virtual, ולכן רצה של LedLamp.</p>
+<p>ב.</p>
+<pre class="csharp"><code>3 public virtual string Color() { return &quot;white&quot;; }
+9 public override string Color() { return &quot;blue&quot;; }</code></pre>
+<p>אחרי התיקון a.Desc() ו-l.Desc() מדפיסות blue 8W, וגם a.Color() מדפיסה
+blue. (הרצנו.)</p>
+<p>ניקוד: א – 4 נק'. ב – 3 נק': virtual (1), override (1), שתי השורות
+במקום הנכון (1).</p>
+<p>טעויות נפוצות: בשורה 4 כותבים blue 8W, כי "העצם הוא LedLamp". Desc
+כתובה ב-Lamp.</p>
+<h3 id="שאלה-5">שאלה 5</h3>
+<p>YYWWY (הרצנו)</p>
+<ul>
+<li><p>x1 ו-y1: השרשרת של M שמתחילה ב-X נדרסת ב-Y ונקטעת ב-Z, ולכן
+Y.</p></li>
+<li><p>z1 ו-w1: השרשרת החדשה מתחילה ב-Z ונדרסת ב-W, ולכן W.</p></li>
+<li><p>x2: העצם Z. בשרשרת של X הדריסה האחרונה היא של Y.</p></li>
+</ul>
+<p>ניקוד: 5 נק', אחת לכל אות.</p>
+<h2 id="רמה-ג">רמה ג'</h2>
+<h3 id="שאלה-6">שאלה 6</h3>
+<p>א. (הרצנו)</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 13%" />
+<col style="width: 75%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>פלט</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2 20</td>
+<td>F(1) שולחת 2 לבנאי. Val לא virtual: דרך E 2, דרך F 2·10</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>23</td>
+<td>Calc של F: בתוכה Val של F, 20, ועוד base.Calc. ב-E, Val של E, 2,
+ועוד 1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>E23</td>
+<td>Tag של E: Name לא virtual, של E. Calc virtual, של F</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>F/E45</td>
+<td>G(2) שולחת 4. Tag של G: Name של F (הקרובה ל-G), ואז base.Tag: E ועוד
+Calc של F, 40 + 5</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>F E</td>
+<td>Name לפי ההפניה</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>45 0</td>
+<td>דרך E: Calc virtual, והדריסה האחרונה היא של F (Calc של H היא new).
+דרך H: Calc של H</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>F/E45</td>
+<td>Tag של G. בתוך E, Calc נבחרת בשרשרת של E: של F</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>40</td>
+<td>ההפניה G מכירה את Val של F: 4·10</td>
+</tr>
+</tbody>
+</table>
+<p>ב. Name לא virtual, ולכן היא נבחרת לפי ההפניה: בתוך E, ההפניה היא
+this מטיפוס E. Calc היא virtual, ולכן בזמן ריצה יורדים לדריסה של העצם,
+F.</p>
+<p>ניקוד: א – 3 נק' לכל שורה (24). ב – 1 נק'.</p>
+<p>טעויות נפוצות: בשורה 4 שוכחים שהבנאי של F מכפיל, וכותבים F/E23. בשורה
+6 כותבים 0 0, כי "העצם הוא H". Calc של H היא new, ולכן דרך E לא מגיעים
+אליה.</p>
+<h3 id="שאלה-7">שאלה 7</h3>
+<p>א. Total מחזירה 18000, ו-Report של Eli מחזירה "Eli: 10000".
+(הרצנו.)</p>
+<p>ב. Salary לא virtual. במערך ההפניות הן מטיפוס Employee, ולכן נבחרת
+Salary של Employee גם כשהעצם Manager. גם בתוך Report, ההפניה היא this
+מטיפוס Employee. זו הסתרה ולא דריסה.</p>
+<p>ג.</p>
+<pre class="csharp"><code>6 public virtual double Salary() { return baseSalary; }
+13 public override double Salary() { return baseSalary + bonus; }</code></pre>
+<p>אחרי התיקון: Total מחזירה 21000, ו-Report של Eli מחזירה "Eli: 13000".
+(הרצנו.)</p>
+<p>ד.</p>
+<pre class="csharp"><code>1 public class Intern : Employee
+2 {
+3 public Intern(string name, double baseSalary) : base(name, baseSalary) { }
+4 public override double Salary() { return baseSalary / 2; }
+5 }</code></pre>
+<p>ה.</p>
+<pre class="csharp"><code>1 public int CountAbove(double x)
+2 {
+3 int c = 0;
+4 for (int i = 0; i &lt; count; i++)
+5 if (arr[i].Salary() &gt; x) c++;
+6 return c;
+7 }</code></pre>
+<p>עם Gal: Total מחזירה 24000 (8000 + 13000 + 3000), ו-CountAbove(5000)
+מחזירה 2 (Dana ו-Eli). (הרצנו.)</p>
+<p>ניקוד: א – 5 נק'. ב – 4 נק'. ג – 5 נק': virtual (2), override (2),
+בלי שינוי ב-Company (1). ד – 5 נק': ירושה ובנאי (2), override (3). ה – 6
+נק'. מי שכותב ב-ה בדיקה עם is Manager: עד 4 נק', כי אחרי התיקון אין בה
+צורך.</p>
+<p>טעויות נפוצות: בסעיף ג מוסיפים virtual רק ב-Manager. צריך virtual באב
+ו-override בבן.</p>
+
+</main></body></html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתרונות – OOP א&#x27; שיעור 5: היררכייה בשלוש רמות</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../cs-12/index.html">מדמ&quot;ח י&quot;ב</a> › <a href="../../../cs-12/oop-a/index.html">OOP א&#x27;</a></nav>
+<p class="dl">⬇ <a href="lesson-05-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="פתרונות-oop-א-שיעור-5-היררכייה-בשלוש-רמות">פתרונות – OOP א'
+שיעור 5: היררכייה בשלוש רמות</h1>
+<h2 id="רמה-א">רמה א'</h2>
+<h3 id="שאלה-1-מה-יודפס">שאלה 1 – מה יודפס?</h3>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 64%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ביטוי</th>
+<th>פלט</th>
+<th>למה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>new Z()</td>
+<td>X5 Y4 Y Z</td>
+<td>ב-Z() אין base, ולכן נקרא Y(). הוא קורא ל-Y(4) עם this, ו-Y(4) שולחת
+5 אל X. אחר כך רצים הגופים: Y4, Y ולבסוף Z</td>
+</tr>
+<tr class="even">
+<td>new Z(2)</td>
+<td>X3 Y2 Z2</td>
+<td>Z(2) שולחת 2 אל Y(2), ו-Y(2) שולחת 3 אל X</td>
+</tr>
+<tr class="odd">
+<td>new Y(0)</td>
+<td>X1 Y0</td>
+<td>Y(0) שולחת 1 אל X</td>
+</tr>
+</tbody>
+</table>
+<p>(הרצנו.)</p>
+<h3 id="שאלה-2-מה-יש-בכל-עצם">שאלה 2 – מה יש בכל עצם?</h3>
+<p>א.</p>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 18%" />
+<col style="width: 16%" />
+<col style="width: 19%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>עצם</th>
+<th>name</th>
+<th>id</th>
+<th>salary</th>
+<th>team</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Person</td>
+<td>כן</td>
+<td>כן</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Employee</td>
+<td>כן</td>
+<td>כן</td>
+<td>כן</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Manager</td>
+<td>כן</td>
+<td>כן</td>
+<td>כן</td>
+<td>כן</td>
+</tr>
+</tbody>
+</table>
+<p>ב. רק על Manager: Info מוגדרת ב-Manager, ואב לא מקבל פעולות של
+הבן.</p>
+<p>ג. שורה 19 לא תתקמפל: Manager לא יכול להשתמש בתכונה private של
+Employee (CS0122).</p>
+<h2 id="רמה-ב">רמה ב'</h2>
+<h3 id="שאלה-3-צי-רכב">שאלה 3 – צי רכב</h3>
+<p>א. Vehicle (plate, year) למעלה. Car (seats) ו-Truck (maxLoad) יורשות
+ממנה. ElectricCar (battery) יורשת מ-Car.</p>
+<p>ב–ג.</p>
+<pre class="csharp"><code> 1 public class Vehicle
+2 {
+3 protected string plate;
+4 protected int year;
+5 public Vehicle(string plate, int year)
+6 {
+7 this.plate = plate;
+8 this.year = year;
+9 }
+10 public int GetYear() { return year; }
+11 }
+12 public class Car : Vehicle
+13 {
+14 protected int seats;
+15 public Car(string plate, int year, int seats) : base(plate, year)
+16 {
+17 this.seats = seats;
+18 }
+19 }
+20 public class ElectricCar : Car
+21 {
+22 private int battery;
+23 public ElectricCar(string plate, int year, int seats, int battery) : base(plate, year, seats)
+24 {
+25 this.battery = battery;
+26 }
+27 public int Range() { return battery * 6; }
+28 }
+29 public class Truck : Vehicle
+30 {
+31 private double maxLoad;
+32 public Truck(string plate, int year, double maxLoad) : base(plate, year)
+33 {
+34 this.maxLoad = maxLoad;
+35 }
+36 }</code></pre>
+<p>ד. יודפס 360 2022. (הרצנו.)</p>
+<h3 id="שאלה-4-מצאו-את-השגיאות">שאלה 4 – מצאו את השגיאות</h3>
+<p>א.</p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 81%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>השגיאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>15</td>
+<td>base(name, id) מגיע ל-Employee, ול-Employee אין בנאי עם שני
+פרמטרים</td>
+</tr>
+<tr class="even">
+<td>19</td>
+<td>name היא private ב-Person, והנכד לא רואה אותה</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>salary היא private ב-Employee, והבן לא רואה אותה</td>
+</tr>
+</tbody>
+</table>
+<p>(הרצנו: CS1729 על שורה 15, ב-Visual Studio CS7036, ושתי שגיאות CS0122
+על שורה 19.)</p>
+<p>ב. שלושה שינויים: name ו-salary הופכות ל-protected, והבנאי של Manager
+מקבל גם salary ושולח שלושה ערכים ל-base.</p>
+<pre class="csharp"><code> 1 public class Person
+2 {
+3 protected string name;
+4 protected int id;
+5 public Person(string name, int id) { this.name = name; this.id = id; }
+6 }
+7 public class Employee : Person
+8 {
+9 protected double salary;
+10 public Employee(string name, int id, double salary) : base(name, id) { this.salary = salary; }
+11 }
+12 public class Manager : Employee
+13 {
+14 private int team;
+15 public Manager(string name, int id, double salary, int team) : base(name, id, salary)
+16 {
+17 this.team = team;
+18 }
+19 public string Info() { return name + &quot; &quot; + id + &quot; &quot; + salary + &quot; &quot; + team; }
+20 }</code></pre>
+<p>ג. יודפס Rina 3 7500 6. (הרצנו.)</p>
+<h2 id="רמה-ג">רמה ג'</h2>
+<h3 id="שאלה-5-אוטובוס-25-נק">שאלה 5 – אוטובוס (25 נק')</h3>
+<p>א. (4 נק') Worker יורשת מ-Person, ו-Driver יורשת מ-Worker. ל-Bus יש
+הכלה של Driver אחד ושל מערך של Person.</p>
+<p>ניקוד: שתי ירושות בשרשרת – 2. שתי ההכלות – 2.</p>
+<p>ב. (9 נק')</p>
+<pre class="csharp"><code> 1 public class Person
+2 {
+3 protected int id;
+4 protected string name;
+5 public Person(int id, string name)
+6 {
+7 this.id = id;
+8 this.name = name;
+9 }
+10 public int GetId() { return id; }
+11 }
+12 public class Worker : Person
+13 {
+14 protected double rate;
+15 public Worker(int id, string name, double rate) : base(id, name)
+16 {
+17 this.rate = rate;
+18 }
+19 public double GetRate() { return rate; }
+20 }
+21 public class Driver : Worker
+22 {
+23 private string license;
+24 public Driver(int id, string name, double rate, string license) : base(id, name, rate)
+25 {
+26 this.license = license;
+27 }
+28 public bool CanDrive(string type) { return license == type; }
+29 }</code></pre>
+<p>ניקוד: Person – 2. Worker עם base(id, name) – 2. Driver עם base(id,
+name, rate) – 3. GetId ו-GetRate – 1. CanDrive – 1. בנאי שמדלג על רמה
+(למשל base(id, name) ב-Driver) – מינוס 2.</p>
+<p>ג. (4 נק')</p>
+<pre class="csharp"><code> 1 public class Bus
+2 {
+3 private Driver driver;
+4 private Person[] passengers;
+5 private int count;
+6 public Bus(Driver driver, int seats)
+7 {
+8 this.driver = driver;
+9 passengers = new Person[seats];
+10 count = 0;
+11 }</code></pre>
+<p>ניקוד: התכונות – 2. יצירת המערך בגודל seats – 1. count מאותחל ל-0 –
+1.</p>
+<p>ד. (8 נק') ממשיכים את המחלקה Bus:</p>
+<pre class="csharp"><code>12 public bool Board(Person p)
+13 {
+14 if (count == passengers.Length) return false;
+15 passengers[count] = p;
+16 count++;
+17 return true;
+18 }
+19 public double DriverPay(int hours) { return driver.GetRate() * hours; }
+20 public bool IsOnBus(int id)
+21 {
+22 for (int i = 0; i &lt; count; i++)
+23 if (passengers[i].GetId() == id) return true;
+24 return false;
+25 }
+26 }</code></pre>
+<p>ניקוד: Board – 2. DriverPay – 1. IsOnBus עם לולאה עד count – 3.
+סיבוכיות ונימוק – 2.</p>
+<p>סיבוכיות: Board ו-DriverPay הן O(1), כי אין בהן לולאה. IsOnBus היא
+O(n), כאשר n הוא מספר הנוסעים: הלולאה עוברת לכל היותר פעם אחת על כל
+נוסע.</p>
+<p>בדוגמה (הרצנו): Board מחזירה True, True ו-False. DriverPay(8) מחזירה
+480, IsOnBus(12) מחזירה True ו-IsOnBus(13) מחזירה False. CanDrive של D
+מחזירה True, ושל C מחזירה False.</p>
+
+</main></body></html>
