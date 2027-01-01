@@ -19,7 +19,7 @@ MAP = [  # תחילת הנתיב של הדף, לשונית, או לשונית/ת
     ('cs-foundations/12-unit-09-arrays/live-code-2/', 'מערך'),
     ('cs-foundations/12-unit-09-arrays/lesson-04-08-live-code/', 'מערך'),
     ('cs-foundations/12-unit-09-arrays/live-code/', 'מערך/מערכים עם פעולות'),
-    ('cs-12/02-', OOP + '/חזרה על מחלקות'),
+    ('cs-12/02-', 'חזרה על מחלקות'),
     ('cs-12/08-', OOP + "/OOP א': ירושה והכלה"),
     ('cs-12/09-', OOP + "/OOP ב': פולימורפיזם"),
     ('cs-12/10-', OOP + "/OOP ג': static, מופשטות וממשקים"),
