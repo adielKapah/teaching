@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 3 – מסד נתונים: מצגת</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #14213D; }
+section { padding: 128px; background: #F7F5EF; color: #14213D; }
+h1, h2, h3 { font-family: 'Rubik', Arial, sans-serif; text-align: right; margin: 0; }
+h1 { font-size: 96px; font-weight: 700; line-height: 1.15; }
+h1.big { font-size: 120px; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.2; margin-bottom: 48px; }
+h3 { font-size: 44px; font-weight: 700; line-height: 1.3; margin-bottom: 16px; color: #14213D; }
+p { font-size: 36px; line-height: 1.5; text-align: right; margin: 0 0 20px 0; }
+.dark { background: #14213D; color: #F7F5EF; justify-content: center; display: flex; flex-direction: column; }
+.dark h1 { color: #F7F5EF; }
+.eyebrow { font-family: 'Rubik', Arial, sans-serif; font-size: 32px; font-weight: 600; color: #E07A1F; margin-bottom: 24px; }
+.eyebrow.dk { color: #14213D; }
+.lead { font-size: 44px; color: #C9D3E6; margin-top: 32px; }
+.code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; line-height: 1.5; text-align: left; background: #1E2A44; color: #EAF0F7; padding: 32px 40px; border-radius: 12px; margin: 0 0 24px 0; }
+.code.light { background: #FBFBF8; color: #14213D; }
+.cols { display: flex; gap: 56px; align-items: flex-start; }
+.txt { flex: 0 0 560px; }
+.txt.wide { flex: none; width: 1400px; }
+.codecol { flex: 1; min-width: 0; }
+.grid { display: grid; gap: 0; margin-bottom: 24px; }
+.gc { background: #FBFBF8; padding: 14px 28px; border-bottom: 2px solid #E4E0D5; }
+.gc.band { background: #EFEBE1; }
+.gh { background: #14213D; padding: 14px 28px; }
+.ghp { color: #F7F5EF; font-size: 30px; font-weight: 600; margin: 0; font-family: 'Rubik', Arial, sans-serif; }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; text-align: left; margin: 0; color: #14213D; }
+.gt { font-size: 30px; margin: 0; }
+.cards { display: flex; gap: 40px; }
+.card { flex: 1; background: #FBFBF8; border-top: 8px solid #E07A1F; padding: 40px; border-radius: 12px; }
+.card p { font-size: 32px; }
+.note { font-size: 30px; color: #6B4B1F; background: #FBE6CF; padding: 16px 28px; border-radius: 10px; margin-top: 16px; }
+.quiz { background: #EEF2F8; }
+.quiz h2 { font-size: 52px; margin-bottom: 36px; }
+.answer { font-size: 36px; font-weight: 600; background: #E07A1F; color: #14213D; padding: 20px 32px; border-radius: 12px; }
+.exit { background: #F2A65A; }
+.exit .q { font-size: 44px; font-weight: 600; color: #14213D; font-family: 'Rubik', Arial, sans-serif; }
+.answer2 { font-size: 36px; font-weight: 600; background: #14213D; color: #F7F5EF; padding: 20px 32px; border-radius: 12px; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; }
+.pair { display: flex; gap: 56px; }
+.half { flex: 1; }
+.cap { font-size: 32px; font-weight: 600; text-align: center; }
+.tight .gc { padding: 6px 28px; }
+.tight .mono, .tight .gt { font-size: 26px; }
+.steps li { font-size: 38px; line-height: 1.5; margin-bottom: 20px; }
+.code.sm { font-size: 24px; }
+.code.xs { font-size: 22px; }
+.cards.flow .card { border-top-color: #14213D; }
+.cards.flow .card h3 { font-size: 36px; }
+.steps { margin: 0; padding-right: 48px; }
+.mono.wrap { white-space: normal; }
+.big-q { font-size: 40px; font-weight: 600; }
+.sum .card p { font-size: 28px; margin-bottom: 10px; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../web/index.html">תכנות בסביבת האינטרנט</a> › <a href="../../web/unit3-database/index.html">יחידה 3: מסד נתונים</a></nav>
+<h1>יחידה 3 – מסד נתונים: מצגת</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">⁧יחידה 3⁩</p>
+<h1 class="big">⁧מסד נתונים⁩</h1>
+<p class="lead">⁧מפגשים 10–12: טבלה, SQL, הרשמה, רשימה והתחברות⁩</p>
+</section>
+<section id="m10-open" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">⁧מפגש 10⁩</p>
+<h1>⁧המידע לא נעלם⁩</h1>
+<p class="lead">⁧טבלה ראשונה וארבע פקודות SQL⁩</p>
+</section>
+<section id="m10-why" class="" dir="rtl" lang="he">
+<h2>⁧איפה שומרים את המשתמשים?⁩</h2>
+<div class="cards "><div class="card"><h3>⁧משתנה static⁩</h3><p>⁧נמחק כשהשרת נכבה או עולה מחדש.⁩</p></div><div class="card"><h3>Session</h3><p>⁧שייך לגולש אחד, ונמחק כשהדפדפן נסגר.⁩</p></div><div class="card"><h3>⁧מסד נתונים⁩</h3><p>⁧נשמר על הדיסק, ומשותף לכל הגולשים באתר.⁩</p></div></div>
+<p class="note">⁧רשימת משתמשים צריכה לשרוד גם אחרי שהשרת נכבה. לכן היא נשמרת במסד.⁩</p>
+</section>
+<section id="m10-table" class="" dir="rtl" lang="he">
+<h2>⁧טבלה: עמודות ושורות⁩</h2>
+<div class="grid" style="grid-template-columns:120px 260px 360px 300px 160px"><div class="gh"><p class="ghp">⁧Id⁩</p></div><div class="gh"><p class="ghp">⁧UserName⁩</p></div><div class="gh"><p class="ghp">⁧FullName⁩</p></div><div class="gh"><p class="ghp">⁧City⁩</p></div><div class="gh"><p class="ghp">⁧Age⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">1</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">admin</p></div><div class="gc"><p class="gt">⁧מנהל האתר⁩</p></div><div class="gc"><p class="gt">⁧ירושלים⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">40</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">2</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">dana</p></div><div class="gc band"><p class="gt">⁧דנה כהן⁩</p></div><div class="gc band"><p class="gt">⁧חיפה⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">16</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">3</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">yossi</p></div><div class="gc"><p class="gt">⁧יוסי לוי⁩</p></div><div class="gc"><p class="gt">⁧אילת⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">17</p></div></div>
+<p>⁧כל שורה היא משתמש אחד, וכל עמודה היא שדה עם טיפוס קבוע.⁩</p>
+<p>⁧העמודה Id היא המפתח הראשי. המסד ממלא אותה לבד, ואף פעם לא נותן אותו מספר פעמיים.⁩</p>
+</section>
+<section id="m10-vs" class="" dir="rtl" lang="he">
+<h2>⁧יוצרים מסד ב-Visual Studio⁩</h2>
+<ol class="steps"><li>⁧מהתפריט View פותחים את SQL Server Object Explorer, חלון המסדים.⁩</li><li>⁧פותחים את (localdb)\MSSQLLocalDB, השרת המקומי שעל המחשב.⁩</li><li>⁧לחיצה ימנית על Databases, בוחרים Add New Database ונותנים את השם SiteDb למסד.⁩</li><li>⁧לחיצה ימנית על SiteDb ובחירה ב-New Query פותחות חלון שאילתה.⁩</li><li>⁧מדביקים את CREATE TABLE ולוחצים על Execute, החץ הירוק.⁩</li><li>⁧ב-Tables לוחצים Refresh. לחיצה ימנית על הטבלה ו-View Data מציגות את השורות.⁩</li></ol>
+</section>
+<section id="m10-create" class="" dir="rtl" lang="he">
+<h2>⁧בונים את הטבלה⁩</h2>
+<div class="cols"><div class="txt" style="flex:0 0 520px"><p>⁧טקסט נשמר ב-NVARCHAR. בלי ה-N, עברית נשמרת כסימני שאלה.⁩</p><p>⁧מספר שלם נשמר ב-INT, וגם IsAdmin: אחד למנהל ואפס לכל השאר.⁩</p><p>⁧ההגדרה NOT NULL הופכת שדה לחובה, ו-UNIQUE מונעת שם משתמש כפול.⁩</p></div><div class="codecol"><p class="code sm" dir="ltr" lang="en">CREATE&#160;TABLE&#160;Users&#160;(<br>&#160;&#160;Id&#160;&#160;&#160;&#160;&#160;&#160;&#160;INT&#160;IDENTITY(1,1)&#160;PRIMARY&#160;KEY,<br>&#160;&#160;UserName&#160;NVARCHAR(50)&#160;NOT&#160;NULL&#160;UNIQUE,<br>&#160;&#160;Password&#160;NVARCHAR(50)&#160;NOT&#160;NULL,<br>&#160;&#160;FullName&#160;NVARCHAR(50)&#160;NOT&#160;NULL,<br>&#160;&#160;City&#160;&#160;&#160;&#160;&#160;NVARCHAR(50)&#160;NOT&#160;NULL,<br>&#160;&#160;Age&#160;&#160;&#160;&#160;&#160;&#160;INT&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;NOT&#160;NULL,<br>&#160;&#160;IsAdmin&#160;&#160;INT&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;NOT&#160;NULL&#160;DEFAULT&#160;0<br>);</p></div></div>
+</section>
+<section id="m10-four" class="" dir="rtl" lang="he">
+<h2>⁧ארבע פקודות⁩</h2>
+<div class="cols"><div class="txt" style="flex:0 0 480px"><p>⁧הפקודה INSERT מוסיפה שורה. את Id לא כותבים.⁩</p><p>⁧הפקודה SELECT שולפת. הכוכבית פירושה כל העמודות.⁩</p><p>⁧הפקודות UPDATE ו-DELETE משנות ומוחקות, רק בשורות שעומדות בתנאי של WHERE.⁩</p><p class="note">⁧מחרוזת בתוך גרשיים, מספר בלי.⁩</p></div><div class="codecol"><p class="code xs" dir="ltr" lang="en">INSERT&#160;INTO&#160;Users&#160;(UserName,&#160;Password,&#160;FullName,&#160;City,&#160;Age)<br>VALUES&#160;(N'dana',&#160;N'1234',&#160;N'דנה&#160;כהן',&#160;N'חיפה',&#160;16);<br><br>SELECT&#160;*&#160;FROM&#160;Users;<br><br>UPDATE&#160;Users&#160;SET&#160;City&#160;=&#160;N'עכו'<br>WHERE&#160;UserName&#160;=&#160;N'dana';<br><br>DELETE&#160;FROM&#160;Users&#160;WHERE&#160;Id&#160;=&#160;5;</p></div></div>
+</section>
+<section id="m10-where" class="" dir="rtl" lang="he">
+<h2>⁧מסננים, ממיינים ועברית⁩</h2>
+<div class="cols"><div class="txt"><p>⁧התנאי ב-WHERE בוחר שורות. אפשר לחבר תנאים עם AND ו-OR.⁩</p><p>⁧הסדר נקבע ב-ORDER BY, והמילה DESC הופכת אותו: מהגדול לקטן.⁩</p><p>⁧בשאילתה הזו יש גם תנאי של עיר שונה מחיפה. לפני מחרוזת בעברית כותבים N.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en">SELECT&#160;UserName,&#160;Age<br>FROM&#160;Users<br>WHERE&#160;Age&#160;&gt;=&#160;16&#160;AND&#160;City&#160;&lt;&gt;&#160;N'חיפה'<br>ORDER&#160;BY&#160;Age&#160;DESC;</p></div></div>
+</section>
+<section id="m10-mistakes" class="" dir="rtl" lang="he">
+<h2>⁧מה ישתבש במפגש הזה⁩</h2>
+<div class="grid" style="grid-template-columns:820px 844px"><div class="gh"><p class="ghp">⁧מה רואים⁩</p></div><div class="gh"><p class="ghp">⁧מה עושים⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">????</p></div><div class="gc"><p class="gt">⁧מוסיפים N לפני המחרוזת העברית⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">There is already an object named 'Users'</p></div><div class="gc band"><p class="gt">⁧הטבלה כבר קיימת, ולא מריצים שוב את היצירה⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">Cannot insert explicit value for identity column</p></div><div class="gc"><p class="gt">⁧מוחקים את Id מרשימת העמודות ומהערכים⁩</p></div><div class="gc band"><p class="gt">⁧כל השורות השתנו⁩</p></div><div class="gc band"><p class="gt">⁧השאילתה רצה בלי WHERE, ואין ביטול⁩</p></div></div>
+</section>
+<section id="m10-quiz" class="quiz" dir="rtl" lang="he">
+<p class="eyebrow">⁧מה יוצג?⁩</p>
+<h2>⁧מה תחזיר השאילתה, על הטבלה שבחוברת?⁩</h2>
+<p class="code" dir="ltr" lang="en">SELECT&#160;FullName&#160;FROM&#160;Users<br>WHERE&#160;City&#160;=&#160;N'חיפה'<br>ORDER&#160;BY&#160;Age;</p>
+<p class="answer fragment">⁧מאיה אזולאי, נועה פרץ, דנה כהן: שלוש תושבות חיפה, מהצעירה למבוגרת.⁩</p>
+</section>
+<section id="m10-exit" class="exit" dir="rtl" lang="he">
+<p class="eyebrow dk">⁧כרטיס יציאה⁩</p>
+<p class="q">⁧מה יקרה אחרי הפקודה הזו?⁩</p>
+<p class="code light" dir="ltr" lang="en">DELETE&#160;FROM&#160;Users;</p>
+<p class="answer2 fragment">⁧כל השורות בטבלה יימחקו. בלי WHERE הפקודה פועלת על הטבלה כולה.⁩</p>
+</section>
+<section id="m11-open" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">⁧מפגש 11⁩</p>
+<h1>⁧האתר כותב למסד⁩</h1>
+<p class="lead">⁧מחרוזת חיבור, פרמטרים וספר אורחים⁩</p>
+</section>
+<section id="m11-path" class="" dir="rtl" lang="he">
+<h2>⁧הדרך מהטופס לטבלה⁩</h2>
+<div class="cards flow"><div class="card"><h3>⁧דפדפן⁩</h3><p>⁧שולח את הטופס בבקשת POST.⁩</p></div><div class="card"><h3>OnPost</h3><p>⁧מקבל את הערכים מהשדות של הטופס.⁩</p></div><div class="card"><h3>SqlCommand</h3><p>⁧בונה פקודת INSERT עם פרמטרים.⁩</p></div><div class="card"><h3>LocalDB</h3><p>⁧מוסיף שורה חדשה לטבלה.⁩</p></div></div>
+<p class="note">⁧הקוד שכותב למסד רץ תמיד בשרת. לדפדפן אין גישה למסד.⁩</p>
+</section>
+<section id="m11-setup" class="" dir="rtl" lang="he">
+<h2>⁧הכנה חד-פעמית בפרויקט⁩</h2>
+<ol class="steps"><li>⁧לחיצה ימנית על הפרויקט ובחירה ב-Manage NuGet Packages פותחות את מנהל החבילות.⁩</li><li>⁧בלשונית Browse מתקינים את Microsoft.Data.SqlClient, ולא את החבילה הישנה עם System בשם.⁩</li><li>⁧מוסיפים את מחרוזת החיבור לקובץ appsettings.json שבפרויקט.⁩</li><li>⁧מעתיקים את Db.cs מקבצי ההתחלה, ומוסיפים שורה אחת ל-Program.cs לפני שהאפליקציה נבנית.⁩</li></ol>
+</section>
+<section id="m11-conn" class="" dir="rtl" lang="he">
+<h2>⁧מחרוזת החיבור⁩</h2>
+<p>⁧השרת נקבע ב-Server, והמסד ב-Database. בקובץ JSON כותבים שני לוכסנים הפוכים.⁩</p>
+<p class="code xs" dir="ltr" lang="en">//&#160;appsettings.json<br>"ConnectionStrings":&#160;{<br>&#160;&#160;"SiteDb":&#160;"Server=(localdb)\\MSSQLLocalDB;Database=SiteDb;Trusted_Connection=True;"<br>}<br><br>//&#160;Program.cs,&#160;before&#160;builder.Build()<br>MySite.Db.ConnectionString&#160;=&#160;builder.Configuration.GetConnectionString("SiteDb")&#160;??&#160;"";</p>
+<p class="note">⁧מעכשיו כל דף כותב Db.ConnectionString כדי להגיע למסד.⁩</p>
+</section>
+<section id="m11-insert" class="" dir="rtl" lang="he">
+<h2>⁧הוספת שורה מהטופס⁩</h2>
+<div class="cols"><div class="txt" style="flex:0 0 440px"><p>⁧קודם פותחים חיבור.⁩</p><p>⁧אחר כך בונים פקודה שיש בה מקומות שמורים לערכים.⁩</p><p>⁧כל מקום שמור מקבל ערך ב-AddWithValue.⁩</p><p>⁧ההרצה עם ExecuteNonQuery מחזירה כמה שורות נוספו.⁩</p></div><div class="codecol"><p class="code xs" dir="ltr" lang="en">using&#160;SqlConnection&#160;conn&#160;=<br>&#160;&#160;new&#160;SqlConnection(Db.ConnectionString);<br>conn.Open();<br><br>string&#160;sql&#160;=&#160;"INSERT&#160;INTO&#160;Users&#160;"&#160;+<br>&#160;&#160;"(UserName,&#160;Password,&#160;FullName,&#160;City,&#160;Age)&#160;"&#160;+<br>&#160;&#160;"VALUES&#160;(@u,&#160;@p,&#160;@f,&#160;@c,&#160;@a)";<br>using&#160;SqlCommand&#160;cmd&#160;=&#160;new&#160;SqlCommand(sql,&#160;conn);<br>cmd.Parameters.AddWithValue("@u",&#160;UserName);<br>cmd.Parameters.AddWithValue("@p",&#160;Password);<br>//&#160;...&#160;@f,&#160;@c,&#160;@a&#160;the&#160;same&#160;way<br>cmd.ExecuteNonQuery();<br>return&#160;RedirectToPage("/Login");</p></div></div>
+</section>
+<section id="m11-params" class="" dir="rtl" lang="he">
+<h2>⁧למה מקומות שמורים?⁩</h2>
+<div class="pair"><div class="half"><p class="cap">⁧הדבקת מחרוזות⁩</p><p class="code xs" dir="ltr" lang="en">string&#160;sql&#160;=<br>&#160;&#160;"INSERT&#160;INTO&#160;Messages&#160;(Name)&#160;"&#160;+<br>&#160;&#160;"VALUES&#160;(N'"&#160;+&#160;Name&#160;+&#160;"')";<br><br>//&#160;Name&#160;=&#160;O'Hara<br>//&#160;...&#160;VALUES&#160;(N'O'Hara')&#160;&#160;-&gt;&#160;error</p></div><div class="half"><p class="cap">⁧פרמטר⁩</p><p class="code xs" dir="ltr" lang="en">string&#160;sql&#160;=<br>&#160;&#160;"INSERT&#160;INTO&#160;Messages&#160;(Name)&#160;"&#160;+<br>&#160;&#160;"VALUES&#160;(@n)";<br>cmd.Parameters.AddWithValue("@n",&#160;Name);<br><br>//&#160;O'Hara&#160;is&#160;saved&#160;as&#160;is</p></div></div>
+<p class="note">⁧עם פרמטר, הערך נשלח למסד בנפרד מהפקודה. את הסיבה החשובה באמת נראה במפגש 12.⁩</p>
+</section>
+<section id="m11-guestbook" class="" dir="rtl" lang="he">
+<h2>⁧ספר אורחים⁩</h2>
+<div class="cols"><div class="txt" style="flex:0 0 440px"><p>⁧טופס עם שני שדות: שם והודעה.⁩</p><p>⁧הפעולה OnPost מוסיפה שורה לטבלה Messages.⁩</p><p>⁧בסוף מפנים לאותו דף, כדי ש-F5 לא ישלח את ההודעה פעמיים.⁩</p><p class="note">⁧בודקים ב-View Data שהשורה נוספה.⁩</p></div><div class="codecol"><p class="code xs" dir="ltr" lang="en">public&#160;IActionResult&#160;OnPost()<br>{<br>&#160;&#160;using&#160;SqlConnection&#160;conn&#160;=<br>&#160;&#160;&#160;&#160;new&#160;SqlConnection(Db.ConnectionString);<br>&#160;&#160;conn.Open();<br>&#160;&#160;string&#160;sql&#160;=&#160;"INSERT&#160;INTO&#160;Messages&#160;(Name,&#160;Body)&#160;"&#160;+<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"VALUES&#160;(@n,&#160;@b)";<br>&#160;&#160;using&#160;SqlCommand&#160;cmd&#160;=&#160;new&#160;SqlCommand(sql,&#160;conn);<br>&#160;&#160;cmd.Parameters.AddWithValue("@n",&#160;Name);<br>&#160;&#160;cmd.Parameters.AddWithValue("@b",&#160;Body);<br>&#160;&#160;cmd.ExecuteNonQuery();<br>&#160;&#160;return&#160;RedirectToPage();<br>}</p></div></div>
+</section>
+<section id="m11-mistakes" class="" dir="rtl" lang="he">
+<h2>⁧מה ישתבש במפגש הזה⁩</h2>
+<div class="grid tight" style="grid-template-columns:760px 904px"><div class="gh"><p class="ghp">⁧מה רואים⁩</p></div><div class="gh"><p class="ghp">⁧מה עושים⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">'SqlConnection' could not be found</p></div><div class="gc"><p class="gt">⁧מתקינים את החבילה ומוסיפים את שורת ה-using בראש הקובץ⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">Cannot open database "SiteDb"</p></div><div class="gc band"><p class="gt">⁧מעתיקים את שם המסד בדיוק כמו שהוא בחלון המסדים⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">requires an open and available Connection</p></div><div class="gc"><p class="gt">⁧שכחו לפתוח את החיבור לפני ההרצה⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">Must declare the scalar variable "@b"</p></div><div class="gc band"><p class="gt">⁧השם ב-AddWithValue שונה מהשם שבפקודה⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">certificate / SSL</p></div><div class="gc"><p class="gt">⁧מוסיפים TrustServerCertificate=True בסוף המחרוזת⁩</p></div></div>
+<p class="note">⁧נוספה שורה ריקה? השם בשדה של הטופס לא תואם לשם המאפיין במודל.⁩</p>
+</section>
+<section id="m11-quiz" class="quiz" dir="rtl" lang="he">
+<p class="eyebrow">⁧מה יוצג?⁩</p>
+<h2>⁧מה יוצג? הטבלה היא זו שבחוברת.⁩</h2>
+<p class="code sm" dir="ltr" lang="en">string&#160;sql&#160;=&#160;"UPDATE&#160;Users&#160;SET&#160;City&#160;=&#160;@c&#160;WHERE&#160;Age&#160;&gt;=&#160;@a";<br>using&#160;SqlCommand&#160;cmd&#160;=&#160;new&#160;SqlCommand(sql,&#160;conn);<br>cmd.Parameters.AddWithValue("@c",&#160;"חיפה");<br>cmd.Parameters.AddWithValue("@a",&#160;17);<br>int&#160;rows&#160;=&#160;cmd.ExecuteNonQuery();<br>Message&#160;=&#160;"Updated:&#160;"&#160;+&#160;rows;</p>
+<p class="answer fragment">⁧יוצג Updated: 3, כי שלושה משתמשים בני 17 ומעלה: admin, יוסי ועומר.⁩</p>
+</section>
+<section id="m11-exit" class="exit" dir="rtl" lang="he">
+<p class="eyebrow dk">⁧כרטיס יציאה⁩</p>
+<p class="q">⁧מה חסר בקוד, ומה יקרה כשלוחצים על שליחה?⁩</p>
+<p class="code light" dir="ltr" lang="en">using&#160;SqlConnection&#160;conn&#160;=&#160;new&#160;SqlConnection(Db.ConnectionString);<br>using&#160;SqlCommand&#160;cmd&#160;=&#160;new&#160;SqlCommand(sql,&#160;conn);<br>cmd.Parameters.AddWithValue("@n",&#160;Name);<br>cmd.ExecuteNonQuery();</p>
+<p class="answer2 fragment">⁧חסרה הפתיחה של החיבור. ההרצה נופלת עם שגיאה, ושום שורה לא נוספת.⁩</p>
+</section>
+<section id="m12-open" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">⁧מפגש 12⁩</p>
+<h1>⁧האתר קורא מהמסד⁩</h1>
+<p class="lead">⁧רשימה, התחברות, ופריצה אחת שלא תעבוד אצלכם⁩</p>
+</section>
+<section id="m12-reader" class="" dir="rtl" lang="he">
+<h2>⁧הקורא עובר שורה אחר שורה⁩</h2>
+<p>⁧השאילתה: שמות התושבים מחיפה, לפי גיל. כל קריאה ל-Read מתקדמת שורה אחת.⁩</p>
+<div class="grid" style="grid-template-columns:240px 700px 500px"><div class="gh"><p class="ghp">⁧קריאה⁩</p></div><div class="gh"><p class="ghp">⁧השורה הנוכחית⁩</p></div><div class="gh"><p class="ghp">⁧מה מחזירה Read⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">1</p></div><div class="gc"><p class="gt">⁧מאיה אזולאי⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">true</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">2</p></div><div class="gc band"><p class="gt">⁧נועה פרץ⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">true</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">3</p></div><div class="gc"><p class="gt">⁧דנה כהן⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">true</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">4</p></div><div class="gc band"><p class="gt">⁧אין עוד שורות⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">false</p></div></div>
+<p class="note">⁧כשמתקבל false הלולאה נגמרת. לכן כותבים while סביב Read.⁩</p>
+</section>
+<section id="m12-list" class="" dir="rtl" lang="he">
+<h2>⁧ממלאים רשימה במודל⁩</h2>
+<div class="cols"><div class="txt" style="flex:0 0 440px"><p>⁧במודל יש רשימה של User, מחלקה עם מאפיין לכל עמודה.⁩</p><p>⁧בכל סיבוב יוצרים User חדש, ממלאים אותו מהשורה ומוסיפים לרשימה.⁩</p><p>⁧הערך שחוזר מהקורא הוא object. ממירים עם ToString או עם (int).⁩</p></div><div class="codecol"><p class="code xs" dir="ltr" lang="en">public&#160;List&lt;User&gt;&#160;Users&#160;{&#160;get;&#160;set;&#160;}&#160;=&#160;new&#160;List&lt;User&gt;();<br><br>//&#160;inside&#160;OnGet<br>string&#160;sql&#160;=&#160;"SELECT&#160;Id,&#160;UserName,&#160;FullName,&#160;City,&#160;Age&#160;"&#160;+<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"FROM&#160;Users&#160;ORDER&#160;BY&#160;FullName";<br>using&#160;SqlCommand&#160;cmd&#160;=&#160;new&#160;SqlCommand(sql,&#160;conn);<br>using&#160;SqlDataReader&#160;reader&#160;=&#160;cmd.ExecuteReader();<br>while&#160;(reader.Read())<br>{<br>&#160;&#160;User&#160;u&#160;=&#160;new&#160;User();<br>&#160;&#160;u.UserName&#160;=&#160;reader["UserName"].ToString()!;<br>&#160;&#160;u.FullName&#160;=&#160;reader["FullName"].ToString()!;<br>&#160;&#160;u.Age&#160;=&#160;(int)reader["Age"];<br>&#160;&#160;Users.Add(u);<br>}</p></div></div>
+</section>
+<section id="m12-foreach" class="" dir="rtl" lang="he">
+<h2>⁧בונים טבלה בדף⁩</h2>
+<div class="cols"><div class="txt" style="flex:0 0 480px"><p>⁧זו אותה לולאת foreach מיחידה 2.⁩</p><p>⁧כל איבר ברשימה הופך לשורת tr אחת.⁩</p><p>⁧הדף לא יודע מראש כמה משתמשים יש. הלולאה מחליטה.⁩</p></div><div class="codecol"><p class="code sm" dir="ltr" lang="en">&lt;table&#160;border="1"&gt;<br>&#160;&#160;&lt;tr&gt;&lt;th&gt;שם&#160;מלא&lt;/th&gt;&lt;th&gt;עיר&lt;/th&gt;&lt;th&gt;גיל&lt;/th&gt;&lt;/tr&gt;<br>&#160;&#160;@foreach&#160;(var&#160;u&#160;in&#160;Model.Users)<br>&#160;&#160;{<br>&#160;&#160;&#160;&#160;&lt;tr&gt;<br>&#160;&#160;&#160;&#160;&#160;&#160;&lt;td&gt;@u.FullName&lt;/td&gt;<br>&#160;&#160;&#160;&#160;&#160;&#160;&lt;td&gt;@u.City&lt;/td&gt;<br>&#160;&#160;&#160;&#160;&#160;&#160;&lt;td&gt;@u.Age&lt;/td&gt;<br>&#160;&#160;&#160;&#160;&lt;/tr&gt;<br>&#160;&#160;}<br>&lt;/table&gt;<br>&lt;p&gt;סך&#160;הכול:&#160;@Model.Users.Count&lt;/p&gt;</p></div></div>
+</section>
+<section id="m12-login" class="" dir="rtl" lang="he">
+<h2>⁧התחברות מול המסד⁩</h2>
+<div class="cols"><div class="txt" style="flex:0 0 440px"><p>⁧מחפשים שורה עם השם והסיסמה שהוקלדו.⁩</p><p>⁧אם יש שורה כזו, המשתמש קיים, ושומרים אותו ב-Session כמו ביחידה 2.⁩</p><p>⁧כאן מספיקה שורה אחת, ולכן כותבים if ולא while.⁩</p></div><div class="codecol"><p class="code xs" dir="ltr" lang="en">string&#160;sql&#160;=&#160;"SELECT&#160;FullName,&#160;IsAdmin&#160;FROM&#160;Users&#160;"&#160;+<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"WHERE&#160;UserName&#160;=&#160;@u&#160;AND&#160;Password&#160;=&#160;@p";<br>using&#160;SqlCommand&#160;cmd&#160;=&#160;new&#160;SqlCommand(sql,&#160;conn);<br>cmd.Parameters.AddWithValue("@u",&#160;UserName);<br>cmd.Parameters.AddWithValue("@p",&#160;Password);<br>using&#160;SqlDataReader&#160;reader&#160;=&#160;cmd.ExecuteReader();<br>if&#160;(reader.Read())<br>{<br>&#160;&#160;HttpContext.Session.SetString("user",&#160;UserName);<br>&#160;&#160;return&#160;RedirectToPage("/List");<br>}<br>Message&#160;=&#160;"שם&#160;משתמש&#160;או&#160;סיסמה&#160;שגויים";<br>return&#160;Page();</p></div></div>
+</section>
+<section id="m12-inject1" class="" dir="rtl" lang="he">
+<h2>⁧דף התחברות לא בטוח⁩</h2>
+<p>⁧בדף הזה הפקודה נבנית מהדבקת מחרוזות, בלי מקומות שמורים.⁩</p>
+<p class="code sm" dir="ltr" lang="en">Sql&#160;=&#160;"SELECT&#160;FullName&#160;FROM&#160;Users&#160;WHERE&#160;UserName&#160;=&#160;'"&#160;+&#160;UserName&#160;+<br>&#160;&#160;&#160;&#160;&#160;&#160;"'&#160;AND&#160;Password&#160;=&#160;'"&#160;+&#160;Password&#160;+&#160;"'";</p>
+<p class="big-q">⁧מה יקרה אם בשדה של שם המשתמש מקלידים את השורה הבאה, ובסיסמה כל דבר?⁩</p>
+<p class="code light" dir="ltr" lang="en">'&#160;OR&#160;1=1&#160;--</p>
+</section>
+<section id="m12-inject2" class="" dir="rtl" lang="he">
+<h2>⁧מה המסד מקבל⁩</h2>
+<p class="code sm" dir="ltr" lang="en">SELECT&#160;FullName&#160;FROM&#160;Users<br>WHERE&#160;UserName&#160;=&#160;''&#160;OR&#160;1=1&#160;--'&#160;AND&#160;Password&#160;=&#160;'x'</p>
+<div class="grid tight" style="grid-template-columns:300px 1364px"><div class="gh"><p class="ghp">⁧החלק⁩</p></div><div class="gh"><p class="ghp">⁧מה הוא עושה⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">'</p></div><div class="gc"><p class="gt">⁧סוגר את המחרוזת של שם המשתמש⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">OR 1=1</p></div><div class="gc band"><p class="gt">⁧תנאי שנכון תמיד, ולכן כל השורות חוזרות⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">--</p></div><div class="gc"><p class="gt">⁧הופך את בדיקת הסיסמה להערה⁩</p></div></div>
+<p class="answer fragment">⁧הקוד קורא את השורה הראשונה, admin, והפורץ נכנס כמנהל. עם פרמטרים המסד מחפש משתמש ששמו הוא כל המחרוזת הזו, ולא מוצא.⁩</p>
+</section>
+<section id="m12-mistakes" class="" dir="rtl" lang="he">
+<h2>⁧מה ישתבש במפגש הזה⁩</h2>
+<div class="grid tight" style="grid-template-columns:800px 864px"><div class="gh"><p class="ghp">⁧מה רואים⁩</p></div><div class="gh"><p class="ghp">⁧מה עושים⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">Cannot implicitly convert type 'object' to 'int'</p></div><div class="gc"><p class="gt">⁧צריך המרה מפורשת לפני ההשמה⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">IndexOutOfRangeException</p></div><div class="gc band"><p class="gt">⁧העמודה לא נמצאת ברשימה של ה-SELECT⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">Invalid attempt to read when no data is present</p></div><div class="gc"><p class="gt">⁧הקריאה מהקורא קרתה מחוץ ללולאה⁩</p></div><div class="gc band"><p class="gt">⁧כל השורות עם אותו שם⁩</p></div><div class="gc band"><p class="gt">⁧האובייקט נוצר פעם אחת, מחוץ ללולאה⁩</p></div><div class="gc"><p class="gt">⁧הטבלה ריקה ואין שגיאה⁩</p></div><div class="gc"><p class="gt">⁧שכחו להוסיף את האובייקט לרשימה⁩</p></div></div>
+</section>
+<section id="m12-quiz" class="quiz" dir="rtl" lang="he">
+<p class="eyebrow">⁧מה יוצג?⁩</p>
+<h2>⁧השאילתה מחזירה שלוש תושבות חיפה, לפי גיל. מה יוצג בטבלה?⁩</h2>
+<p class="code" dir="ltr" lang="en">User&#160;u&#160;=&#160;new&#160;User();<br>while&#160;(reader.Read())<br>{<br>&#160;&#160;&#160;&#160;u.FullName&#160;=&#160;reader["FullName"].ToString()!;<br>&#160;&#160;&#160;&#160;Users.Add(u);<br>}</p>
+<p class="answer fragment">⁧שלוש שורות, ובכולן דנה כהן. יש רק אובייקט אחד, וכל סיבוב דורס את השם שלו.⁩</p>
+</section>
+<section id="m12-exit" class="exit" dir="rtl" lang="he">
+<p class="eyebrow dk">⁧כרטיס יציאה⁩</p>
+<p class="q">⁧למה הקוד הזה בטוח, גם כשמקלידים גרש בשם?⁩</p>
+<p class="code light" dir="ltr" lang="en">string&#160;sql&#160;=&#160;"SELECT&#160;FullName&#160;FROM&#160;Users&#160;WHERE&#160;UserName&#160;=&#160;@u";<br>cmd.Parameters.AddWithValue("@u",&#160;UserName);</p>
+<p class="answer2 fragment">⁧הערך נשלח בנפרד מהפקודה, ולכן הגרש הוא חלק מהשם ולא חלק מהפקודה.⁩</p>
+</section>
+<section id="summary" class="" dir="rtl" lang="he">
+<h2>⁧מה בנינו ביחידה 3⁩</h2>
+<div class="cards sum"><div class="card"><h3>⁧מפגש 10⁩</h3><p>⁧מסד SiteDb וטבלת Users.⁩</p><p>⁧ארבע הפקודות, ו-WHERE בכל עדכון ומחיקה.⁩</p></div><div class="card"><h3>⁧מפגש 11⁩</h3><p>⁧חיבור, פקודה ופרמטרים.⁩</p><p>⁧הרשמה וספר אורחים שכותבים למסד.⁩</p></div><div class="card"><h3>⁧מפגש 12⁩</h3><p>⁧קורא, רשימה במודל ולולאת foreach.⁩</p><p>⁧התחברות מול המסד, ופרמטרים נגד פריצה.⁩</p></div></div>
+<p class="note">⁧ביחידה 4: מחיקה ועדכון מדף הרשימה, ליטוש האתר והגנה בעל פה.⁩</p>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

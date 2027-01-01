@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 2 – צד שרת: מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../web/index.html">תכנות בסביבת האינטרנט</a> › <a href="../../../web/unit2-server/index.html">יחידה 2: צד שרת</a></nav>
+<p class="dl">⬇ <a href="lesson-02-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-2-צד-שרת-מדריך-למורה">יחידה 2 – צד שרת: מדריך למורה</h1>
+<p>מפגשים 7–9: מעבר מאתר HTML קבוע לאתר ASP.NET Core Razor Pages שמגיב
+לטפסים וזוכר משתמש מחובר. חוברת העבודה: Doc. המצגת: <a
+href="../lesson-02-slides.html">יחידה 2 – צד
+שרת: מצגת</a>.</p>
+<h2 id="מפת-היחידה">מפת היחידה</h2>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 19%" />
+<col style="width: 25%" />
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מפגש</th>
+<th>נושא</th>
+<th>מה חדש</th>
+<th>שקפים</th>
+<th>בחוברת</th>
+<th>דף באתר האישי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7</td>
+<td>הדף הראשון בשרת</td>
+<td>פרויקט Razor Pages, cshtml ו-PageModel, OnGet, תחביר @, View
+Source</td>
+<td>2–8</td>
+<td>תרגילים 1–8 של מפגש 7</td>
+<td>Index (דף הבית)</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>טופס שנשלח לשרת</td>
+<td>method="post", OnPost, [BindProperty], Request.Form, Message,
+RedirectToPage</td>
+<td>9–16</td>
+<td>תרגילים 1–8 של מפגש 8</td>
+<td>Register</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Session והתחברות</td>
+<td>AddSession ו-UseSession, SetString ו-GetString, חסימה ב-OnGet,
+Clear, static</td>
+<td>17–25</td>
+<td>תרגילים 1–8 של מפגש 9, שאלות מסכמות</td>
+<td>Login, Members, Logout</td>
+</tr>
+</tbody>
+</table>
+<p><strong>למה בסדר הזה.</strong> כל מפגש מוסיף כיוון אחד של זרימת מידע.
+במפגש 7 המידע זורם מהשרת לדף בלבד. במפגש 8 הוא זורם גם מהמשתמש לשרת.
+במפגש 9 השרת זוכר אותו בין בקשות. כל מפגש בונה דף אחד מארבעת דפי
+הפרויקט, כך שבסוף היחידה לכל תלמיד יש אתר עם דף בית, הרשמה והתחברות.
+ביחידה 3 המשתמש הקבוע מתחלף בטבלה במסד, וההרשמה מתחילה לשמור באמת.
+ההערות // unit 3 בקבצים מסמנות בדיוק את המקומות האלה.</p>
+<p><strong>קבצי ההתחלה.</strong> הקובץ unit2-starter.zip נשלח בשיחה. יש
+בו את כל הדפים עם TODO לפי מספר המפגש, ו-README שמסביר איך מוסיפים אותם
+לפרויקט. התלמידים יוצרים פרויקט בשם MySite מהתבנית ASP.NET Core Web App
+(Razor Pages), ‏.NET 8, ומעתיקים את הקבצים פנימה. הקבצים נבדקו: הם נבנים
+בלי שגיאות ובלי אזהרות בפרויקט חדש מהתבנית.</p>
+<p><strong>לפני מפגש 7, בבית.</strong> ב-Visual Studio Installer צריך את
+ה-workload בשם ASP.NET and web development. צרו פרויקט אחד בעצמכם,
+העתיקו את קבצי הפתרון מהמדריך הזה, והריצו כל דף. זה חצי שעה שחוסכת את
+רוב ההפתעות בכיתה.</p>
+<p><strong>מדיניות בינה מלאכותית ביחידה.</strong> רק כמורה פרטי שמסביר.
+תלמיד שמדביק שגיאה ושואל "מה זה אומר" בסדר. תלמיד שמבקש "תכתוב לי את
+OnPost" לא. במפגש 9 אפשר לבקש מכל תלמיד להסביר שורה אחת מהקוד שלו בעל
+פה, כהכנה להגנה.</p>
+<p><strong>ה-HTML מיחידה 1 עובר כך:</strong> תוכן ה-body נכנס לקובץ
+cshtml; ה-head והתגית html כבר נמצאים פעם אחת
+ב-Pages/Shared/_Layout.cshtml; קבצי CSS, JS ותמונות עוברים ל-wwwroot
+ומקושרים עם ~/. ב-_Layout משנים את &lt;html lang="en"&gt; ל-&lt;html
+lang="he" dir="rtl"&gt;.</p>
+<h2 id="מפגש-7-הדף-הראשון-בשרת">מפגש 7: הדף הראשון בשרת</h2>
+<p><strong>מטרה:</strong> התלמיד מריץ פרויקט Razor Pages, מסביר מה יש
+בכל אחד משני הקבצים של דף, ומראה ב-View Source שקוד C#‎ לא מגיע לדפדפן.
+שקפים 2–8.</p>
+<h3 id="החומר-בשבילכם">החומר, בשבילכם</h3>
+<p><strong>כתובת וקובץ.</strong> ב-Razor Pages כל קובץ בתיקייה Pages
+שמתחיל בשורה @page הוא דף, והכתובת שלו היא שם הקובץ: Pages/Hello.cshtml
+נפתח בכתובת /Hello, ו-Index.cshtml נפתח בכתובת הראשית. אין סיומת
+בכתובת.</p>
+<p><strong>שני הקבצים.</strong> Hello.cshtml הוא HTML עם מקומות שמתחילים
+ב-@. Hello.cshtml.cs הוא מחלקה ב-C#‎ בשם HelloModel שיורשת מ-PageModel.
+השורה @model HelloModel מחברת ביניהם, ובתוך התבנית העצם נקרא Model.
+מאפיין public במחלקה מופיע בתבנית כ-@Model.שם.</p>
+<p><strong>מה קורה בכל בקשה.</strong> הדפדפן שולח GET. השרת יוצר עצם חדש
+מסוג HelloModel, מריץ עליו את OnGet, ממלא את התבנית ושולח HTML. אחרי זה
+העצם נזרק. הנקודה הזו חשובה למפגש 9: שדה רגיל במודל לא שורד בין
+בקשות.</p>
+<p><strong>התחביר @.</strong> אחרי @ כותבים ביטוי C#‎, והוא נגמר ברווח או
+בתגית. לביטוי עם רווחים צריך סוגריים: @(Model.Price * 2). לפני if ו-for
+כותבים @, ותגיות HTML בתוך הסוגריים המסולסלים נשלחות רק כשהתנאי מתקיים
+(או שוב ושוב בלולאה). קטע @{ ... } הוא קוד שלא מדפיס כלום; בתבנית יש כזה
+שמגדיר את כותרת הלשונית.</p>
+<p><strong>השלד המשותף.</strong> הקובץ Pages/Shared/_Layout.cshtml עוטף
+כל דף: בו ה-head, התפריט וה-footer, והשורה @RenderBody() מסמנת איפה נכנס
+הדף. לכן בדפי התלמידים אין head ואין html. התבנית מגיעה עם Bootstrap;
+אפשר להשאיר אותו, וקובץ ה-CSS מיחידה 1 נטען אחריו.</p>
+<p><strong>שעת השרת.</strong> DateTime.Now הוא השעון של המחשב שמריץ את
+האתר. בכיתה זה מחשב התלמיד, אבל שרת בענן מחזיר בדרך כלל שעון עולמי. זו
+דוגמה טובה לשאלה "איפה הקוד רץ".</p>
+<h3 id="מהלך-המפגש">מהלך המפגש</h3>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 57%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זמן</th>
+<th>מה עושים</th>
+<th>שקפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>פתיחה, 10 דק'</td>
+<td>שאלה לכיתה: במשחק הפתקים ממפגש 1, מי כתב את ה-HTML? היום השרת יכתוב
+אותו מחדש בכל בקשה.</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>הדגמה, 20 דק'</td>
+<td>יצירת פרויקט מול הכיתה (5 דק'), סיור בקבצים, הוספת Hello מקבצי
+ההתחלה ושינוי ערכים חי. מסיימים ב-View Source.</td>
+<td>3–6</td>
+</tr>
+<tr class="odd">
+<td>עבודה, 75 דק'</td>
+<td>התקנת הפרויקט לכל תלמיד (15), חוברת תרגילים 1–7 (30), תרגיל 8: העברת
+דף הבית מיחידה 1 (30).</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>סיכום, 15 דק'</td>
+<td>"מה יופיע?" בהצבעה, וכרטיס יציאה על הפתק.</td>
+<td>7–8</td>
+</tr>
+</tbody>
+</table>
+<p>הנגשה: מי שמתקשה בהתקנה עובד בזוג על מחשב של חבר ומסדר את שלו אחר כך.
+מתקדמים: עמוד שמציג ברכה לפי יום בשבוע (DateTime.Now.DayOfWeek).</p>
+<h3 id="הקוד-המלא">הקוד המלא</h3>
+<p>Pages/Hello.cshtml.cs</p>
+<pre class="csharp"><code>using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace MySite.Pages;
+
+public class HelloModel : PageModel
+{
+public string Title { get; set; } = &quot;&quot;;
+public int Count { get; set; }
+public int Hour { get; set; }
+public int Price { get; set; }
+
+public void OnGet()
+{
+Title = &quot;Hiking in Israel&quot;;
+Count = 3;
+Hour = DateTime.Now.Hour;
+Price = 50;
+}
+}</code></pre>
+<p>Pages/Hello.cshtml</p>
+<pre class="csharp"><code>@page
+@model HelloModel
+@{
+ViewData[&quot;Title&quot;] = &quot;Hello&quot;;
+}
+
+&lt;h1&gt;@Model.Title&lt;/h1&gt;
+&lt;p&gt;We have @Model.Count trails.&lt;/p&gt;
+
+@if (Model.Hour &lt; 12)
+{
+&lt;p&gt;Good morning&lt;/p&gt;
+}
+else
+{
+&lt;p&gt;Good evening&lt;/p&gt;
+}
+
+&lt;ul&gt;
+@for (int i = 1; i &lt;= Model.Count; i++)
+{
+&lt;li&gt;Trail @i&lt;/li&gt;
+}
+&lt;/ul&gt;
+
+&lt;p&gt;Price: @Model.Price * 2&lt;/p&gt;
+&lt;p&gt;Price: @(Model.Price * 2)&lt;/p&gt;</code></pre>
+<p>Pages/Index.cshtml.cs (פתרון תרגיל 8; המונה static מתווסף במפגש
+9)</p>
+<pre class="csharp"><code>using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace MySite.Pages;
+
+public class IndexModel : PageModel
+{
+public string SiteName { get; set; } = &quot;Trails in Israel&quot;;
+public string Greeting { get; set; } = &quot;&quot;;
+public string ServerTime { get; set; } = &quot;&quot;;
+
+public void OnGet()
+{
+int hour = DateTime.Now.Hour;
+if (hour &lt; 12)
+Greeting = &quot;Good morning&quot;;
+else
+Greeting = &quot;Good evening&quot;;
+
+ServerTime = DateTime.Now.ToString(&quot;HH:mm&quot;);
+}
+}</code></pre>
+<p>Pages/Index.cshtml</p>
+<pre class="csharp"><code>@page
+@model IndexModel
+@{
+ViewData[&quot;Title&quot;] = &quot;Home&quot;;
+}
+
+&lt;h1&gt;@Model.SiteName&lt;/h1&gt;
+&lt;p&gt;@Model.Greeting&lt;/p&gt;
+&lt;p&gt;Server time: @Model.ServerTime&lt;/p&gt;</code></pre>
+<p>נבדק בהרצה: הדף Hello החזיר את הכותרת, שלושה li, ושתי שורות המחיר:
+Price: 50 * 2 ו-Price: 100.</p>
+<h3 id="מה-ישתבש">מה ישתבש</h3>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 39%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה רואים</th>
+<th>הסיבה</th>
+<th>מה עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>עמוד 404</td>
+<td>הקובץ לא בתיקייה Pages, או חסרה השורה @page</td>
+<td>מעבירים ל-Pages ומוסיפים @page כשורה ראשונה</td>
+</tr>
+<tr class="even">
+<td>CS1061: does not contain a definition</td>
+<td>אות גדולה מול קטנה, או מאפיין שלא קיים במודל</td>
+<td>מעתיקים את השם מהמודל</td>
+</tr>
+<tr class="odd">
+<td>CS0103: does not exist in the current context</td>
+<td>כתבו @Title במקום @Model.Title</td>
+<td>מוסיפים Model</td>
+</tr>
+<tr class="even">
+<td>HelloModel could not be found</td>
+<td>שם הפרויקט אינו MySite, וה-namespace לא מתאים</td>
+<td>מחליפים את MySite בשם הפרויקט בכל קובץ cs</td>
+</tr>
+<tr class="odd">
+<td>אזהרת תעודת אבטחה בהרצה ראשונה</td>
+<td>תעודת הפיתוח של HTTPS עוד לא אושרה</td>
+<td>עונים Yes פעמיים בחלונות של Visual Studio</td>
+</tr>
+<tr class="even">
+<td>השינוי לא מופיע בדפדפן</td>
+<td>Hot Reload לא תפס שינוי בקובץ cs</td>
+<td>עוצרים (Shift+F5) ומריצים שוב</td>
+</tr>
+<tr class="odd">
+<td>ה-CSS מיחידה 1 לא נטען</td>
+<td>הקובץ לא ב-wwwroot, או נתיב בלי ~/</td>
+<td>wwwroot/css/style.css וקישור ב-_Layout; Ctrl+F5 בדפדפן</td>
+</tr>
+<tr class="even">
+<td>עברית מיושרת לשמאל</td>
+<td>ב-_Layout עדיין lang="en" בלי dir</td>
+<td>&lt;html lang="he" dir="rtl"&gt;</td>
+</tr>
+<tr class="odd">
+<td>הדף מופיע פעמיים עם שתי כותרות ושני תפריטים</td>
+<td>הועתק הקובץ השלם מיחידה 1, כולל head</td>
+<td>משאירים רק את תוכן ה-body</td>
+</tr>
+<tr class="even">
+<td>Price: 50 * 2</td>
+<td>ביטוי עם רווח בלי סוגריים</td>
+<td>@( ... )</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלות-שהתלמידים-ישאלו">שאלות שהתלמידים ישאלו</h3>
+<ul>
+<li><p><strong>למה שני קבצים ולא אחד?</strong> קל יותר לקרוא: העיצוב
+בקובץ אחד, ההחלטות בשני. מותר לכתוב קוד בתוך @{ }, אבל בפרויקט הקוד נמצא
+במודל.</p></li>
+<li><p><strong>מה זה localhost והמספר אחריו?</strong> המחשב שלך משמש גם
+כשרת וגם כלקוח. המספר הוא הפורט ממפגש 1. האתר לא מפורסם
+באינטרנט.</p></li>
+<li><p><strong>מה ההבדל מ-innerHTML ב-JS?</strong> התוצאה דומה, המקום
+שונה. JS רץ אצל המשתמש והמשתמש רואה את הקוד. C#‎ רץ בשרת, ורק התוצאה
+יוצאת ממנו.</p></li>
+<li><p><strong>למה צריך = "" בסוף המאפיין?</strong> בתבנית מופעלת בדיקת
+null, ובלי ערך התחלתי המהדר מזהיר. זו אזהרה ולא שגיאה, אבל נקי יותר
+בלעדיה.</p></li>
+</ul>
+<h2 id="מפגש-8-טופס-שנשלח-לשרת">מפגש 8: טופס שנשלח לשרת</h2>
+<p><strong>מטרה:</strong> התלמיד מעביר את טופס ההרשמה מיחידה 1 לדף
+Register, מקבל את השדות בשרת, בודק אותם שוב ומפנה לדף תודה. שקפים
+9–16.</p>
+<h3 id="החומר-בשבילכם-1">החומר, בשבילכם</h3>
+<p><strong>GET ו-POST בצד השרת.</strong> כניסה לכתובת או לחיצה על קישור
+היא GET, ובשרת רצה OnGet. טופס עם method="post" שולח POST לאותה כתובת,
+ובשרת רצה OnPost של אותו דף. השם קובע: On ואחריו שם הפועל. ביחידה 1
+התלמידים ראו שבטופס GET השדות מופיעים בכתובת; ב-POST הם בגוף הבקשה,
+ואפשר לראות אותם ב-F12, בלשונית Network, תחת Payload.</p>
+<p><strong>איך שדה מגיע למאפיין.</strong> כל input שנשלח מזוהה לפי
+ה-name שלו. מאפיין שמעליו [BindProperty] מתמלא אוטומטית מהשדה באותו שם,
+לפני ש-OnPost מתחיל. ההתאמה לא רגישה לאותיות (נבדק: fullname מילא את
+FullName), וההמרה לטיפוס נעשית לבד. שני דברים שכדאי לדעת: שדה ריק מגיע
+כ-null ולא כמחרוזת ריקה (נבדק), ולכן בודקים עם string.IsNullOrEmpty;
+וטקסט שלא מתאים ל-int משאיר את המאפיין 0, בלי שגיאה (נבדק).</p>
+<p><strong>הדרך השנייה.</strong> Request.Form["City"] קורא שדה ישירות
+מהבקשה, בלי מאפיין. הוא מחזיר אוסף של ערכים, ולכן מוסיפים .ToString(),
+ושדה חסר נותן מחרוזת ריקה. כדאי שהתלמידים יכירו אותו בשביל ההגנה בעל פה,
+אבל בפרויקט משתמשים ב-BindProperty.</p>
+<p><strong>התשובה של OnPost.</strong> בשגיאה ממלאים Message ומחזירים
+Page(): אותו דף נבנה שוב עם ההודעה. בהצלחה מחזירים
+RedirectToPage("/Thanks"): השרת עונה בקוד 302, והדפדפן מבקש את Thanks
+ב-GET חדש (נבדק). בגלל שתי התשובות הטיפוס הוא IActionResult. הדפוס הזה
+נקרא Post-Redirect-Get, והוא מונע שליחה כפולה ברענון.</p>
+<p><strong>השדה הנסתר.</strong> ב-View Source של הטופס יופיע input נסתר
+בשם __RequestVerificationToken. הוא נוסף לבד לכל טופס עם method="post",
+והשרת דוחה POST בלעדיו בשגיאה 400 (נבדק). זה מגן מפני אתר זר ששולח טופס
+בשם המשתמש. התלמידים לא כותבים אותו ולא מוחקים אותו.</p>
+<p><strong>שתי בדיקות.</strong> הבדיקה ב-JS מיחידה 1 נשארת, כי היא מהירה
+ונוחה. הבדיקה בשרת היא זו שאי אפשר לעקוף, ולכן היא חובה. האתגר בשקף 14:
+מוחקים את onsubmit ושולחים טופס ריק.</p>
+<h3 id="מהלך-המפגש-1">מהלך המפגש</h3>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 57%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זמן</th>
+<th>מה עושים</th>
+<th>שקפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>פתיחה, 10 דק'</td>
+<td>ביחידה 1 הטופס נשלח, ולאן הגיעו הנתונים? לשום מקום. היום הם מגיעים
+לשרת.</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>הדגמה, 20 דק'</td>
+<td>בונים את Register לאט: טופס, מאפיינים, OnPost עם בדיקה אחת, הפניה.
+מראים ב-F12 את הבקשה ואת ה-302.</td>
+<td>10–14</td>
+</tr>
+<tr class="odd">
+<td>עבודה, 75 דק'</td>
+<td>חוברת תרגילים 1–7 (35), ותרגיל 8: טופס ההרשמה האישי עם שלוש בדיקות
+(40).</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>סיכום, 15 דק'</td>
+<td>"מה יוצג?" ו-161, וכרטיס יציאה.</td>
+<td>15–16</td>
+</tr>
+</tbody>
+</table>
+<p>הנגשה: לתלמידים חלשים, להתחיל מקובץ ההתחלה שבו FullName כבר מוכן
+ולהוסיף שדה אחד בכל פעם. מתקדמים: להחזיר את הערכים לשדות אחרי שגיאה, עם
+value="@Model.FullName", כדי שהמשתמש לא יקליד הכול מחדש.</p>
+<h3 id="הקוד-המלא-1">הקוד המלא</h3>
+<p>Pages/Register.cshtml.cs</p>
+<pre class="csharp"><code>using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace MySite.Pages;
+
+public class RegisterModel : PageModel
+{
+[BindProperty]
+public string FullName { get; set; } = &quot;&quot;;
+[BindProperty]
+public string Email { get; set; } = &quot;&quot;;
+[BindProperty]
+public int Age { get; set; }
+
+public string Message { get; set; } = &quot;&quot;;
+
+public void OnGet()
+{
+}
+
+public IActionResult OnPost()
+{
+string city = Request.Form[&quot;City&quot;].ToString(); // the second way, without BindProperty
+
+if (string.IsNullOrEmpty(FullName))
+{
+Message = &quot;Name is required&quot;;
+return Page();
+}
+if (string.IsNullOrEmpty(Email) || !Email.Contains(&quot;@&quot;))
+{
+Message = &quot;Email is not valid&quot;;
+return Page();
+}
+if (Age &lt; 12 || Age &gt; 120)
+{
+Message = &quot;Age must be between 12 and 120&quot;;
+return Page();
+}
+if (city == &quot;&quot;)
+{
+Message = &quot;City is required&quot;;
+return Page();
+}
+
+// unit 3: INSERT INTO Users ... goes here
+return RedirectToPage(&quot;/Thanks&quot;);
+}
+}</code></pre>
+<p>Pages/Register.cshtml</p>
+<pre class="csharp"><code>@page
+@model RegisterModel
+@{
+ViewData[&quot;Title&quot;] = &quot;Register&quot;;
+}
+
+&lt;h1&gt;Register&lt;/h1&gt;
+
+&lt;form method=&quot;post&quot; onsubmit=&quot;return checkForm()&quot;&gt;
+&lt;p&gt;Full name: &lt;input type=&quot;text&quot; name=&quot;FullName&quot; id=&quot;fullName&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Email: &lt;input type=&quot;text&quot; name=&quot;Email&quot; id=&quot;email&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Age: &lt;input type=&quot;text&quot; name=&quot;Age&quot; id=&quot;age&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;City: &lt;input type=&quot;text&quot; name=&quot;City&quot; id=&quot;city&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;input type=&quot;submit&quot; value=&quot;Send&quot; /&gt;&lt;/p&gt;
+&lt;/form&gt;
+
+&lt;p id=&quot;msg&quot;&gt;@Model.Message&lt;/p&gt;
+
+&lt;script src=&quot;~/js/register.js&quot;&gt;&lt;/script&gt;</code></pre>
+<p>Pages/Thanks.cshtml (דף בלי מודל)</p>
+<pre class="csharp"><code>@page
+@{
+ViewData[&quot;Title&quot;] = &quot;Thanks&quot;;
+}
+
+&lt;h1&gt;Thank you!&lt;/h1&gt;
+&lt;p&gt;You are registered. &lt;a href=&quot;/Login&quot;&gt;Log in&lt;/a&gt;&lt;/p&gt;</code></pre>
+<p>wwwroot/js/register.js</p>
+<pre class="csharp"><code>// from unit 1: client side check before the form is sent
+function checkForm() {
+let name = document.getElementById(&quot;fullName&quot;).value;
+let email = document.getElementById(&quot;email&quot;).value;
+let age = document.getElementById(&quot;age&quot;).value;
+let msg = document.getElementById(&quot;msg&quot;);
+
+if (name.length &lt; 2) {
+msg.innerHTML = &quot;Name is too short&quot;;
+return false;
+}
+if (!email.includes(&quot;@&quot;)) {
+msg.innerHTML = &quot;Email must include @&quot;;
+return false;
+}
+if (isNaN(age) || age.length == 0) {
+msg.innerHTML = &quot;Age must be a number&quot;;
+return false;
+}
+return true;
+}</code></pre>
+<p>נבדק בשליחת טפסים לשרת רץ: שם ריק, אימייל בלי @, גיל abc ועיר חסרה
+החזירו כל אחד את ההודעה שלו, וטופס תקין הפנה ל-Thanks.</p>
+<h3 id="מה-ישתבש-1">מה ישתבש</h3>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 37%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה רואים</th>
+<th>הסיבה</th>
+<th>מה עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>השדה תמיד ריק בשרת</td>
+<td>חסר [BindProperty], או ש-name שונה משם המאפיין</td>
+<td>מוסיפים, או מתקנים את name</td>
+</tr>
+<tr class="even">
+<td>NullReferenceException על FullName.Length</td>
+<td>שדה ריק מגיע כ-null</td>
+<td>string.IsNullOrEmpty(FullName) לפני Length</td>
+</tr>
+<tr class="odd">
+<td>שגיאת קומפילציה על return RedirectToPage</td>
+<td>OnPost מוגדר void</td>
+<td>משנים ל-IActionResult ומוסיפים return Page() בכל ענף</td>
+</tr>
+<tr class="even">
+<td>דף שגיאה (400, 404 או 405) בשליחה</td>
+<td>הטופס הועתק עם action שמצביע לקובץ html מיחידה 1, או שנשלח בלי השדה
+הנסתר</td>
+<td>מוחקים את action; הטופס נשלח לאותו דף</td>
+</tr>
+<tr class="odd">
+<td>הדף נטען מחדש ושום דבר לא קורה</td>
+<td>בדיקת ה-JS עצרה, וההודעה שלה לא מוצגת כי ה-id של p שונה</td>
+<td>מתאימים את ה-id בין ה-JS ל-cshtml</td>
+</tr>
+<tr class="even">
+<td>קובץ ה-JS לא נטען</td>
+<td>נתיב יחסי מיחידה 1</td>
+<td>~/js/register.js, והקובץ בתוך wwwroot/js</td>
+</tr>
+<tr class="odd">
+<td>Age הוא 0</td>
+<td>הוקלד טקסט, או ש-name של השדה שגוי</td>
+<td>זה תקין; הבדיקה בשרת תופסת את זה</td>
+</tr>
+<tr class="even">
+<td>ההודעה נעלמת אחרי מעבר לדף Thanks</td>
+<td>זו בקשה חדשה, ועצם המודל הישן כבר נזרק</td>
+<td>צפוי. במפגש 9 נשמור מידע ב-Session</td>
+</tr>
+<tr class="odd">
+<td>Next year: 161</td>
+<td>חיבור של מחרוזת ומספרים</td>
+<td>סוגריים סביב החשבון</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלות-שהתלמידים-ישאלו-1">שאלות שהתלמידים ישאלו</h3>
+<ul>
+<li><p><strong>מה זה השדה הנסתר הארוך ב-View Source?</strong> הגנה
+אוטומטית מטפסים מזויפים. לא נוגעים בו.</p></li>
+<li><p><strong>אם יש בדיקה בשרת, למה לבדוק גם ב-JS?</strong> כדי שהמשתמש
+יקבל תשובה מיד, בלי לחכות לשרת. הבדיקה בשרת היא הביטחון.</p></li>
+<li><p><strong>אפשר לראות את הנתונים שנשלחו?</strong> כן, F12, לשונית
+Network, לוחצים על הבקשה ופותחים Payload.</p></li>
+<li><p><strong>למה לא פשוט להשתמש ב-GET?</strong> השדות היו מופיעים
+בכתובת, בהיסטוריה ובקישורים ששולחים לחברים, כולל סיסמה.</p></li>
+<li><p><strong>איך מעבירים את השם לדף Thanks?</strong> עם מה שנלמד במפגש
+הבא: Session.</p></li>
+</ul>
+<h2 id="מפגש-9-session-והתחברות">מפגש 9: Session והתחברות</h2>
+<p><strong>מטרה:</strong> התלמיד מפעיל Session, בונה התחברות עם משתמש
+קבוע, חוסם דף למי שלא התחבר, ומסביר את ההבדל בין שדה רגיל, משתנה static
+ו-Session. שקפים 17–25.</p>
+<h3 id="החומר-בשבילכם-2">החומר, בשבילכם</h3>
+<p><strong>הבעיה.</strong> HTTP לא זוכר כלום בין בקשות (מפגש 1), ובמפגש
+7 ראינו שגם עצם המודל נזרק אחרי כל בקשה. אז איך האתר יודע שזה אותו
+משתמש?</p>
+<p><strong>הפתרון: ארונית.</strong> בבקשה הראשונה השרת פותח ארונית
+בזיכרון שלו, ושולח לדפדפן עוגייה (cookie) בשם .AspNetCore.Session עם
+מספר הארונית (נבדק). הדפדפן מצרף את העוגייה לכל בקשה, והשרת פותח את
+הארונית המתאימה. בתוך הארונית שומרים זוגות של מפתח וערך:
+SetString("user", "admin") ו-GetString("user"). למספרים יש SetInt32
+ו-GetInt32. מפתח שלא נשמר מחזיר null.</p>
+<p><strong>מה צריך בקוד.</strong> שתי שורות ב-Program.cs: AddSession
+לפני Build, ו-UseSession אחרי UseRouting ולפני MapRazorPages. בלי
+הראשונה האתר לא עולה בכלל (Unable to resolve service). בלי השנייה האתר
+עולה, ודף שקורא ל-Session נופל (Session has not been configured). שתי
+השגיאות נבדקו.</p>
+<p><strong>כמה זמן זה נשמר.</strong> הארונית נשמרת בזיכרון של השרת:
+הפעלה מחדש מוחקת את כל הארוניות. העוגייה נמחקת כשסוגרים את הדפדפן כולו,
+לא לשונית. חלון בסתר הוא דפדפן אחר, ולכן הוא מקבל ארונית אחרת. זו הדרך
+הכי מהירה לבדוק חסימה.</p>
+<p><strong>חסימת דף.</strong> ב-OnGet של דף מוגן קוראים את user. אם הוא
+null מחזירים RedirectToPage("/Login"), ולכן הטיפוס הוא IActionResult.
+הטעות הנפוצה: לכתוב את ההפניה בלי return בתוך void OnGet. זה מתקמפל,
+ההפניה נזרקת, והדף מוצג לכולם (נבדק).</p>
+<p><strong>התנתקות.</strong> דף Logout בלי תוכן: ב-OnGet קוראים
+ל-HttpContext.Session.Clear() ומפנים לדף הבית.</p>
+<p><strong>static, אזכור.</strong> משתנה static במחלקת המודל לא נזרק עם
+העצם. יש ממנו עותק אחד לכל השרת, משותף לכל המשתמשים, עד שהשרת נעצר.
+מתאים למונה צפיות כללי, לא למידע של משתמש. במודל מותר לכתוב שדה static,
+אבל לא משתמשים בו לשום דבר אישי.</p>
+<p><strong>השם בתפריט.</strong> ב-_Layout אפשר לכתוב
+@Context.Session.GetString("user"), וכך שם המשתמש המחובר מופיע בכל
+דף.</p>
+<h3 id="מהלך-המפגש-2">מהלך המפגש</h3>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 57%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זמן</th>
+<th>מה עושים</th>
+<th>שקפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>פתיחה, 10 דק'</td>
+<td>שאלה: שני תלמידים נכנסים לאותו אתר בנק. איך הוא יודע להראות לכל אחד
+את החשבון שלו? אנלוגיית הארונית.</td>
+<td>17–18</td>
+</tr>
+<tr class="even">
+<td>הדגמה, 20 דק'</td>
+<td>הוספת שתי השורות ל-Program.cs, Login עם admin ו-1234, Members חסום,
+בדיקה בחלון בסתר. מראים את העוגייה ב-F12, בלשונית Application. בסוף הדף
+Counter בשני דפדפנים.</td>
+<td>19–22</td>
+</tr>
+<tr class="odd">
+<td>עבודה, 75 דק'</td>
+<td>חוברת תרגילים 1–7 (35), ותרגיל 8: התחברות, דף חסום והתנתקות באתר
+האישי (40).</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>סיכום, 15 דק'</td>
+<td>"מה יוצג?" עם שני המונים, כרטיס יציאה, ושקף הסיכום של כל היחידה.
+השאלות המסכמות בחוברת: שיעורי בית או חזרה לפני יחידה 3.</td>
+<td>23–25</td>
+</tr>
+</tbody>
+</table>
+<p>הנגשה: מי שמתקשה עובד עם דף Members מקובץ ההתחלה וממלא רק את ה-TODO.
+מתקדמים: שאלה 3 מהשאלות המסכמות (תפקיד admin ודף מנהל), שתשמש אותם
+ביחידה 4.</p>
+<h3 id="הקוד-המלא-2">הקוד המלא</h3>
+<p>Program.cs</p>
+<pre class="csharp"><code>var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddRazorPages();
+builder.Services.AddSession(); // unit 2, session 9
+
+var app = builder.Build();
+
+if (!app.Environment.IsDevelopment())
+{
+app.UseExceptionHandler(&quot;/Error&quot;);
+app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+app.UseRouting();
+
+app.UseSession(); // unit 2, session 9
+
+app.UseAuthorization();
+
+app.MapRazorPages();
+
+app.Run();</code></pre>
+<p>Pages/Login.cshtml.cs</p>
+<pre class="csharp"><code>using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace MySite.Pages;
+
+public class LoginModel : PageModel
+{
+[BindProperty]
+public string UserName { get; set; } = &quot;&quot;;
+[BindProperty]
+public string Password { get; set; } = &quot;&quot;;
+
+public string Message { get; set; } = &quot;&quot;;
+
+public void OnGet()
+{
+}
+
+public IActionResult OnPost()
+{
+// unit 3: SELECT from the Users table instead of a fixed user
+if (UserName == &quot;admin&quot; &amp;&amp; Password == &quot;1234&quot;)
+{
+HttpContext.Session.SetString(&quot;user&quot;, UserName);
+return RedirectToPage(&quot;/Members&quot;);
+}
+Message = &quot;Wrong user name or password&quot;;
+return Page();
+}
+}</code></pre>
+<p>Pages/Login.cshtml</p>
+<pre class="csharp"><code>@page
+@model LoginModel
+@{
+ViewData[&quot;Title&quot;] = &quot;Login&quot;;
+}
+
+&lt;h1&gt;Login&lt;/h1&gt;
+
+&lt;form method=&quot;post&quot;&gt;
+&lt;p&gt;User name: &lt;input type=&quot;text&quot; name=&quot;UserName&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Password: &lt;input type=&quot;password&quot; name=&quot;Password&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;input type=&quot;submit&quot; value=&quot;Login&quot; /&gt;&lt;/p&gt;
+&lt;/form&gt;
+
+&lt;p&gt;@Model.Message&lt;/p&gt;</code></pre>
+<p>Pages/Members.cshtml.cs</p>
+<pre class="csharp"><code>using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace MySite.Pages;
+
+public class MembersModel : PageModel
+{
+public string UserName { get; set; } = &quot;&quot;;
+
+public IActionResult OnGet()
+{
+string? user = HttpContext.Session.GetString(&quot;user&quot;);
+if (user == null)
+{
+return RedirectToPage(&quot;/Login&quot;);
+}
+UserName = user;
+return Page();
+}
+}</code></pre>
+<p>Pages/Members.cshtml</p>
+<pre class="csharp"><code>@page
+@model MembersModel
+@{
+ViewData[&quot;Title&quot;] = &quot;Members&quot;;
+}
+
+&lt;h1&gt;Members only&lt;/h1&gt;
+&lt;p&gt;Welcome @Model.UserName&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;/Logout&quot;&gt;Logout&lt;/a&gt;&lt;/p&gt;</code></pre>
+<p>Pages/Logout.cshtml.cs (ובקובץ Logout.cshtml רק שתי השורות @page
+ו-@model LogoutModel)</p>
+<pre class="csharp"><code>using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace MySite.Pages;
+
+public class LogoutModel : PageModel
+{
+public IActionResult OnGet()
+{
+HttpContext.Session.Clear();
+return RedirectToPage(&quot;/Index&quot;);
+}
+}</code></pre>
+<p>Pages/Counter.cshtml.cs (הדגמה של שלושת המונים)</p>
+<pre class="csharp"><code>using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace MySite.Pages;
+
+public class CounterModel : PageModel
+{
+static int total = 0; // shared by everybody, lost when the server stops
+int field = 0; // a new PageModel is created for every request
+
+public int Total { get; set; }
+public int Mine { get; set; }
+public int Field { get; set; }
+
+public void OnGet()
+{
+total++;
+Total = total;
+
+int mine = HttpContext.Session.GetInt32(&quot;mine&quot;) ?? 0;
+mine++;
+HttpContext.Session.SetInt32(&quot;mine&quot;, mine);
+Mine = mine;
+
+field++;
+Field = field;
+}
+}</code></pre>
+<p>Pages/Counter.cshtml</p>
+<pre class="csharp"><code>@page
+@model CounterModel
+@{
+ViewData[&quot;Title&quot;] = &quot;Counter&quot;;
+}
+
+&lt;h1&gt;Counter&lt;/h1&gt;
+&lt;p&gt;All users together: @Model.Total&lt;/p&gt;
+&lt;p&gt;You: @Model.Mine&lt;/p&gt;
+&lt;p&gt;Instance field: @Model.Field&lt;/p&gt;</code></pre>
+<p>בתפריט שב-Pages/Shared/_Layout.cshtml, בתוך רשימת הקישורים:</p>
+<pre class="csharp"><code>&lt;li class=&quot;nav-item&quot;&gt;
+&lt;a class=&quot;nav-link text-dark&quot; asp-area=&quot;&quot; asp-page=&quot;/Login&quot;&gt;Login&lt;/a&gt;
+&lt;/li&gt;
+&lt;li class=&quot;nav-item&quot;&gt;
+&lt;span class=&quot;nav-link&quot;&gt;@Context.Session.GetString(&quot;user&quot;)&lt;/span&gt;
+&lt;/li&gt;</code></pre>
+<p>נבדק על שרת רץ: בלי התחברות Members מפנה ל-Login; סיסמה שגויה מציגה
+הודעה; admin ו-1234 מפנים ל-Members עם Welcome admin והשם בתפריט; אחרי
+Logout הדף שוב חסום. ב-Counter, דפדפן אחד נכנס 3 פעמים ודפדפן שני
+פעמיים, והשני ראה All users together: 5, You: 2, Instance field: 1.</p>
+<h3 id="מה-ישתבש-2">מה ישתבש</h3>
+<table>
+<colgroup>
+<col style="width: 36%" />
+<col style="width: 27%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה רואים</th>
+<th>הסיבה</th>
+<th>מה עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>האתר לא עולה: Unable to resolve service</td>
+<td>חסר AddSession</td>
+<td>מוסיפים לפני Build</td>
+</tr>
+<tr class="even">
+<td>Session has not been configured</td>
+<td>חסר UseSession</td>
+<td>מוסיפים אחרי UseRouting</td>
+</tr>
+<tr class="odd">
+<td>מי שלא התחבר רואה את הדף, עם שם ריק</td>
+<td>void OnGet, או הפניה בלי return</td>
+<td>IActionResult ו-return בשתי היציאות</td>
+</tr>
+<tr class="even">
+<td>החסימה לא עובדת עם תנאי של מחרוזת ריקה</td>
+<td>GetString מחזיר null</td>
+<td>בודקים null, או string.IsNullOrEmpty</td>
+</tr>
+<tr class="odd">
+<td>מתחברים, ובדף הבא לא מחוברים</td>
+<td>מפתח שונה: "user" מול "User"</td>
+<td>אותו מפתח בדיוק בכל הדפים</td>
+</tr>
+<tr class="even">
+<td>GetString לא מוכר בקובץ cshtml</td>
+<td>חסר using</td>
+<td>@using Microsoft.AspNetCore.Http בראש הדף, אם צריך</td>
+</tr>
+<tr class="odd">
+<td>אחרי שינוי קוד כולם מנותקים</td>
+<td>הפעלה מחדש מוחקת את הזיכרון</td>
+<td>צפוי. משתמשים רשומים נשמרים במסד ביחידה 3</td>
+</tr>
+<tr class="even">
+<td>"זה עובד אצלי ולא אצלו"</td>
+<td>שניהם על אותו מחשב ובאותו דפדפן, ולכן ארונית אחת</td>
+<td>בודקים בחלון בסתר</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלות-שהתלמידים-ישאלו-2">שאלות שהתלמידים ישאלו</h3>
+<ul>
+<li><p><strong>אפשר לשמור את הסיסמה ב-Session?</strong> לא צריך ולא
+כדאי. שומרים רק את שם המשתמש, ורק אחרי שהסיסמה נבדקה.</p></li>
+<li><p><strong>משתמש יכול לשנות את העוגייה ולהפוך לאדמין?</strong>
+בעוגייה יש רק מספר ארונית ארוך ומוצפן, לא השם. התוכן נמצא בשרת.</p></li>
+<li><p><strong>איפה רואים את העוגייה?</strong> F12, לשונית Application,
+Cookies.</p></li>
+<li><p><strong>למה סגירת לשונית לא מנתקת?</strong> העוגייה שייכת לדפדפן
+כולו. רק סגירת הדפדפן, Clear או הפעלה מחדש של השרת מנתקות.</p></li>
+<li><p><strong>למה לא להשתמש ב-static לשם המשתמש?</strong> יש עותק אחד
+לכל השרת: המשתמש האחרון שהתחבר ידרוס את כולם.</p></li>
+<li><p><strong>כמה זמן זה מחזיק?</strong> ברירת המחדל היא 20 דקות בלי
+פעילות.</p></li>
+</ul>
+
+</main></body></html>

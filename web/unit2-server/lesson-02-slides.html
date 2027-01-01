@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 2 – צד שרת: מצגת</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #14213D; }
+section { padding: 128px; background: #F7F5EF; color: #14213D; }
+h1, h2, h3 { font-family: 'Rubik', Arial, sans-serif; text-align: right; margin: 0; }
+h1 { font-size: 96px; font-weight: 700; line-height: 1.15; }
+h1.big { font-size: 120px; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.2; margin-bottom: 48px; }
+h3 { font-size: 44px; font-weight: 700; line-height: 1.3; margin-bottom: 16px; color: #14213D; }
+p { font-size: 36px; line-height: 1.5; text-align: right; margin: 0 0 20px 0; }
+.dark { background: #14213D; color: #F7F5EF; justify-content: center; display: flex; flex-direction: column; }
+.dark h1 { color: #F7F5EF; }
+.eyebrow { font-family: 'Rubik', Arial, sans-serif; font-size: 32px; font-weight: 600; color: #E07A1F; margin-bottom: 24px; }
+.eyebrow.dk { color: #14213D; }
+.lead { font-size: 44px; color: #C9D3E6; margin-top: 32px; }
+.code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; line-height: 1.5; text-align: left; background: #1E2A44; color: #EAF0F7; padding: 32px 40px; border-radius: 12px; margin: 0 0 24px 0; }
+.code.light { background: #FBFBF8; color: #14213D; }
+.cols { display: flex; gap: 56px; align-items: flex-start; }
+.txt { flex: 0 0 560px; }
+.txt.wide { flex: none; width: 1400px; }
+.codecol { flex: 1; min-width: 0; }
+.grid { display: grid; gap: 0; margin-bottom: 24px; }
+.gc { background: #FBFBF8; padding: 14px 28px; border-bottom: 2px solid #E4E0D5; }
+.gc.band { background: #EFEBE1; }
+.gh { background: #14213D; padding: 14px 28px; }
+.ghp { color: #F7F5EF; font-size: 30px; font-weight: 600; margin: 0; font-family: 'Rubik', Arial, sans-serif; }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; text-align: left; margin: 0; color: #14213D; }
+.gt { font-size: 30px; margin: 0; }
+.cards { display: flex; gap: 40px; }
+.card { flex: 1; background: #FBFBF8; border-top: 8px solid #E07A1F; padding: 40px; border-radius: 12px; }
+.card p { font-size: 32px; }
+.note { font-size: 30px; color: #6B4B1F; background: #FBE6CF; padding: 16px 28px; border-radius: 10px; margin-top: 16px; }
+.quiz { background: #EEF2F8; }
+.quiz h2 { font-size: 52px; margin-bottom: 36px; }
+.answer { font-size: 36px; font-weight: 600; background: #E07A1F; color: #14213D; padding: 20px 32px; border-radius: 12px; }
+.exit { background: #F2A65A; }
+.exit .q { font-size: 44px; font-weight: 600; color: #14213D; font-family: 'Rubik', Arial, sans-serif; }
+.answer2 { font-size: 36px; font-weight: 600; background: #14213D; color: #F7F5EF; padding: 20px 32px; border-radius: 12px; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; }
+.pair { display: flex; gap: 56px; }
+.half { flex: 1; }
+.cap { font-size: 32px; font-weight: 600; text-align: center; }
+.tight .gc { padding: 6px 28px; }
+.tight .mono, .tight .gt { font-size: 26px; }
+.steps li { font-size: 38px; line-height: 1.5; margin-bottom: 20px; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../web/index.html">תכנות בסביבת האינטרנט</a> › <a href="../../web/unit2-server/index.html">יחידה 2: צד שרת</a></nav>
+<h1>יחידה 2 – צד שרת: מצגת</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">⁧תכנות בסביבת האינטרנט⁩</p>
+<h1 class="big">⁧יחידה 2: צד שרת⁩</h1>
+<p class="lead">⁧Razor Pages ו-C#‎ · מפגשים 7–9⁩</p>
+</section>
+<section id="m7-open" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">⁧מפגש 7⁩</p>
+<h1>⁧הדף הראשון שנבנה בשרת⁩</h1>
+<p class="lead">⁧מ-HTML קבוע לדף שהשרת כותב מחדש בכל בקשה⁩</p>
+</section>
+<section id="m7-files" class="" dir="rtl" lang="he">
+<h2>⁧כל דף הוא זוג קבצים⁩</h2>
+<div class="grid" dir="ltr" style="grid-template-columns:1fr 1fr"><div class="gh"><p class="ghp" dir="ltr">Hello.cshtml.cs</p></div><div class="gh"><p class="ghp" dir="ltr">Hello.cshtml</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">public class HelloModel : PageModel</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">@page</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">public string Title { get; set; }</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">@model HelloModel</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">public void OnGet() { Title = &quot;...&quot;; }</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">&lt;h1&gt;@Model.Title&lt;/h1&gt;</p></div></div>
+<p class="note">⁧הקובץ מימין הוא C#‎ שרץ בשרת. הקובץ משמאל הוא תבנית HTML שמתמלאת בערכים. לדפדפן מגיע רק HTML רגיל.⁩</p>
+</section>
+<section id="m7-flow" class="" dir="rtl" lang="he">
+<h2>⁧מה קורה כשמבקשים דף מהשרת⁩</h2>
+<div class="cards"><div class="card"><h3>⁧1. בקשה⁩</h3><p>⁧הדפדפן שולח בקשת GET לכתובת של הדף.⁩</p></div><div class="card"><h3>⁧2. הקוד רץ⁩</h3><p>⁧השרת מריץ את OnGet של הדף, והיא ממלאת את המאפיינים.⁩</p></div><div class="card"><h3>⁧3. התבנית מתמלאת⁩</h3><p>⁧כל מקום עם @ מקבל ערך מהמודל.⁩</p></div><div class="card"><h3>⁧4. תשובה⁩</h3><p>⁧לדפדפן חוזר HTML רגיל בלבד.⁩</p></div></div>
+<p class="note">⁧בכל רענון זה קורה מחדש, ולכן השעה בדף מתעדכנת.⁩</p>
+</section>
+<section id="m7-at" class="" dir="rtl" lang="he">
+<h2>⁧תחביר @ בתוך HTML⁩</h2>
+<div class="cols"><div class="txt"><p>⁧ערך מהמודל: כותבים @Model ואחריו את שם המאפיין.⁩</p><p>⁧תנאי ולולאה כותבים כמו ב-C#‎, עם @ לפני המילה.⁩</p><p>⁧התגיות שבתוך התנאי נשלחות רק אם התנאי מתקיים.⁩</p><p>⁧ביטוי עם רווחים עוטפים בסוגריים עגולים אחרי ה-@.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en">&lt;h1&gt;@Model.Title&lt;/h1&gt;<br>@if (Model.Hour &lt; 12)<br>{<br>&#160;&#160;&#160;&#160;&lt;p&gt;Good morning&lt;/p&gt;<br>}<br>@for (int i = 1; i &lt;= 3; i++)<br>{<br>&#160;&#160;&#160;&#160;&lt;li&gt;Trail @i&lt;/li&gt;<br>}<br>&lt;p&gt;@(Model.Price * 2)&lt;/p&gt;</p></div></div>
+</section>
+<section id="m7-source" class="" dir="rtl" lang="he">
+<h2>⁧איפה הקוד שלי?⁩</h2>
+<div class="pair"><div class="half"><p class="cap">⁧מה כתבנו⁩</p><p class="code" dir="ltr" lang="en">@if (Model.Hour &lt; 12)<br>{<br>&#160;&#160;&#160;&#160;&lt;p&gt;Good morning&lt;/p&gt;<br>}<br>else<br>{<br>&#160;&#160;&#160;&#160;&lt;p&gt;Good evening&lt;/p&gt;<br>}</p></div><div class="half"><p class="cap">⁧מה הדפדפן קיבל⁩</p><p class="code" dir="ltr" lang="en">&lt;p&gt;Good morning&lt;/p&gt;</p></div></div>
+<p class="note">⁧הקוד ב-C#‎ לא יוצא מהשרת. לכן ב-View Source רואים רק את התוצאה, ואי אפשר לשנות את הקוד מהדפדפן.⁩</p>
+</section>
+<section id="m7-quiz" class="quiz" dir="rtl" lang="he">
+<p class="eyebrow">⁧מה יוצג?⁩</p>
+<h2>⁧מה יופיע ב-View Source?⁩</h2>
+<p class="code" dir="ltr" lang="en">// OnGet: Count = 2;<br>&lt;ul&gt;<br>@for (int i = 1; i &lt;= Model.Count; i++)<br>{<br>&#160;&#160;&#160;&#160;&lt;li&gt;Trail @i&lt;/li&gt;<br>}<br>&lt;/ul&gt;</p>
+<p class="answer fragment">⁧רשימה עם שתי שורות, Trail 1 ו-Trail 2. הלולאה עצמה לא מופיעה.⁩</p>
+</section>
+<section id="m7-exit" class="exit" dir="rtl" lang="he">
+<p class="eyebrow dk">⁧כרטיס יציאה⁩</p>
+<p class="q">⁧מה יוצג? ואיך מתקנים?⁩</p>
+<p class="code light" dir="ltr" lang="en">// OnGet: Price = 50;<br>&lt;p&gt;Total: @Model.Price * 2&lt;/p&gt;</p>
+<p class="answer2 fragment">⁧יוצג Total: 50 * 2. מתקנים עם סוגריים עגולים אחרי ה-@.⁩</p>
+</section>
+<section id="m8-open" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">⁧מפגש 8⁩</p>
+<h1>⁧הטופס מגיע לשרת⁩</h1>
+<p class="lead">⁧שולחים טופס, בודקים בשרת ועונים למשתמש⁩</p>
+</section>
+<section id="m8-form" class="" dir="rtl" lang="he">
+<h2>⁧השם בטופס הוא שם המאפיין⁩</h2>
+<div class="cols"><div class="txt"><p>⁧כל שדה שנשלח צריך name.⁩</p><p>⁧השם זהה לשם המאפיין, ומעל המאפיין כותבים BindProperty.⁩</p><p>⁧בלחיצה על שליחה רצה בשרת הפעולה OnPost, במקום OnGet של כניסה רגילה.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en">&lt;form method="post"&gt;<br>&#160;&#160;&lt;input type="text" name="FullName" /&gt;<br>&#160;&#160;&lt;input type="text" name="Age" /&gt;<br>&#160;&#160;&lt;input type="submit" value="Send" /&gt;<br>&lt;/form&gt;</p><p class="code" dir="ltr" lang="en">[BindProperty]<br>public string FullName { get; set; } = "";<br>[BindProperty]<br>public int Age { get; set; }</p></div></div>
+</section>
+<section id="m8-bind" class="" dir="rtl" lang="he">
+<h2>⁧שתי דרכים לקרוא שדה⁩</h2>
+<div class="grid" dir="ltr" style="grid-template-columns:1fr 1fr"><div class="gh"><p class="ghp" dir="ltr">[BindProperty]</p></div><div class="gh"><p class="ghp" dir="ltr">Request.Form</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">public int Age { get; set; }</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">Request.Form[&quot;City&quot;].ToString()</p></div><div class="gc band"><p class="gt" style="text-align:right">⁧ממיר לטיפוס של המאפיין⁩</p></div><div class="gc band"><p class="gt" style="text-align:right">⁧תמיד מחרוזת⁩</p></div><div class="gc"><p class="gt" style="text-align:right">⁧שדה ריק נותן null⁩</p></div><div class="gc"><p class="gt" style="text-align:right">⁧שדה ריק נותן מחרוזת ריקה⁩</p></div><div class="gc band"><p class="gt" style="text-align:right">⁧הקלדה של abc נותנת 0⁩</p></div><div class="gc band"><p class="gt" style="text-align:right">⁧צריך להמיר בעצמנו, וההמרה של abc קורסת⁩</p></div></div>
+<p class="note">⁧בפרויקט משתמשים ב-BindProperty. את הדרך השנייה צריך להכיר בשביל ההגנה בעל פה.⁩</p>
+</section>
+<section id="m8-onpost" class="" dir="rtl" lang="he">
+<h2>⁧בדיקה בשרת ותשובה⁩</h2>
+<div class="cols"><div class="txt"><p>⁧בשגיאה: הודעה במאפיין Message, וחזרה לאותו דף.⁩</p><p>⁧בהצלחה: מעבר לדף אחר.⁩</p><p>⁧הפעולה מחזירה IActionResult, כי יש לה שתי תשובות אפשריות.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en">public IActionResult OnPost()<br>{<br>&#160;&#160;&#160;&#160;if (string.IsNullOrEmpty(FullName))<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Message = "Name is required";<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;return Page();<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;return RedirectToPage("/Thanks");<br>}</p></div></div>
+</section>
+<section id="m8-prg" class="" dir="rtl" lang="he">
+<h2>⁧למה לא להישאר בדף אחרי הצלחה⁩</h2>
+<div class="cards"><div class="card"><h3>⁧בלי הפניה⁩</h3><p>⁧רענון שולח את הטופס שוב, ו-OnPost רץ פעם שנייה.⁩</p></div><div class="card"><h3>⁧עם הפניה⁩</h3><p>⁧השרת מפנה את הדפדפן לדף Thanks, והדפדפן מבקש אותו מחדש.⁩</p></div><div class="card"><h3>⁧ביחידה 3⁩</h3><p>⁧בלי הפניה, רענון אחד מוסיף שורה כפולה למסד הנתונים.⁩</p></div></div>
+<p class="code" dir="ltr" lang="en">return RedirectToPage("/Thanks");</p>
+</section>
+<section id="m8-two" class="" dir="rtl" lang="he">
+<h2>⁧בודקים פעמיים⁩</h2>
+<div class="cards"><div class="card"><h3>⁧בדפדפן⁩</h3><p>⁧ב-JavaScript, לפני השליחה. נוח ומהיר למשתמש, אבל אפשר לעקוף אותה.⁩</p></div><div class="card"><h3>⁧בשרת⁩</h3><p>⁧ב-OnPost, אחרי השליחה. אי אפשר לעקוף אותה, ולכן היא חובה.⁩</p></div></div>
+<p class="note">⁧אתגר: מחקו את onsubmit ושלחו טופס ריק. מה עוצר אותו עכשיו?⁩</p>
+</section>
+<section id="m8-quiz" class="quiz" dir="rtl" lang="he">
+<p class="eyebrow">⁧מה יוצג?⁩</p>
+<h2>⁧מה יוצג אחרי שליחה עם גיל 16?⁩</h2>
+<p class="code" dir="ltr" lang="en">[BindProperty]<br>public int Age { get; set; }<br><br>public void OnPost()<br>{<br>&#160;&#160;&#160;&#160;Message = "Next year: " + Age + 1;<br>}</p>
+<p class="answer fragment">⁧יוצג Next year: 161. כדי לקבל 17 עוטפים את Age + 1 בסוגריים.⁩</p>
+</section>
+<section id="m8-exit" class="exit" dir="rtl" lang="he">
+<p class="eyebrow dk">⁧כרטיס יציאה⁩</p>
+<p class="q">⁧הוקלד שם ונלחץ Send, ותמיד מוצג Name is required. מה חסר?⁩</p>
+<p class="code light" dir="ltr" lang="en">public string FullName { get; set; } = "";<br><br>public IActionResult OnPost()<br>{<br>&#160;&#160;&#160;&#160;if (string.IsNullOrEmpty(FullName))</p>
+<p class="answer2 fragment">⁧חסר BindProperty מעל המאפיין, ולכן הוא לא מתמלא מהטופס.⁩</p>
+</section>
+<section id="m9-open" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">⁧מפגש 9⁩</p>
+<h1>⁧השרת זוכר אותך⁩</h1>
+<p class="lead">⁧התחברות, חסימת דפים והתנתקות⁩</p>
+</section>
+<section id="m9-locker" class="" dir="rtl" lang="he">
+<h2>⁧ארונית לכל דפדפן⁩</h2>
+<div class="cards"><div class="card"><h3>⁧1. כניסה ראשונה⁩</h3><p>⁧השרת פותח ארונית ונותן לדפדפן את המספר שלה בעוגייה.⁩</p></div><div class="card"><h3>⁧2. כל בקשה⁩</h3><p>⁧הדפדפן מצרף את העוגייה, והשרת פותח את הארונית שלו.⁩</p></div><div class="card"><h3>⁧3. התנתקות⁩</h3><p>⁧הארונית מתרוקנת. דפדפן אחר תמיד מקבל ארונית אחרת.⁩</p></div></div>
+<p class="note">⁧תזכורת ממפגש 1: הפרוטוקול לא זוכר כלום בין בקשות. ה-Session הוא הזיכרון.⁩</p>
+</section>
+<section id="m9-setup" class="" dir="rtl" lang="he">
+<h2>⁧הפעלת ה-Session⁩</h2>
+<div class="cols"><div class="txt"><p>⁧השורה הראשונה רושמת את השירות, לפני שהאפליקציה נבנית.⁩</p><p>⁧השנייה מפעילה אותו בכל בקשה, ונכתבת אחרי UseRouting ולפני המיפוי של הדפים.⁩</p><p>⁧בלי השנייה, האתר עולה, אבל דף שקורא ל-Session נופל עם שגיאה.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en">builder.Services.AddSession();<br>var app = builder.Build();<br><br>app.UseStaticFiles();<br>app.UseRouting();<br>app.UseSession();<br>app.UseAuthorization();<br>app.MapRazorPages();</p></div></div>
+</section>
+<section id="m9-login" class="" dir="rtl" lang="he">
+<h2>⁧שמירה וקריאה⁩</h2>
+<div class="cols"><div class="txt" style="flex:0 0 480px"><p>⁧שומרים עם SetString: מפתח וערך, שניהם מחרוזות.⁩</p><p>⁧קוראים עם GetString. אם לא נשמר כלום מקבלים null, לא מחרוזת ריקה.⁩</p><p>⁧המפתח רגיש לאותיות: user ו-User הם שני מפתחות שונים.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en">// Login: OnPost<br>if (UserName == "admin" &amp;&amp; Password == "1234")<br>{<br>&#160;&#160;HttpContext.Session.SetString("user", UserName);<br>&#160;&#160;return RedirectToPage("/Members");<br>}<br><br>// Members: OnGet<br>string? user =<br>&#160;&#160;HttpContext.Session.GetString("user");</p></div></div>
+</section>
+<section id="m9-guard" class="" dir="rtl" lang="he">
+<h2>⁧חסימת דף והתנתקות⁩</h2>
+<div class="cols"><div class="txt" style="flex:0 0 440px"><p>⁧מי שאין לו שם בארונית מופנה להתחברות.⁩</p><p>⁧בלי return ההפניה נזרקת, והדף מוצג לכולם.⁩</p><p>⁧התנתקות: דף שמרוקן את הארונית ומפנה לדף הבית.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en" style="font-size:26px;padding:24px 32px">public IActionResult OnGet()<br>{<br>&#160;&#160;string? user = HttpContext.Session.GetString("user");<br>&#160;&#160;if (user == null)<br>&#160;&#160;{<br>&#160;&#160;&#160;&#160;return RedirectToPage("/Login");<br>&#160;&#160;}<br>&#160;&#160;UserName = user;<br>&#160;&#160;return Page();<br>}</p><p class="code" dir="ltr" lang="en" style="font-size:26px;padding:24px 32px">// Logout: OnGet<br>HttpContext.Session.Clear();<br>return RedirectToPage("/Index");</p></div></div>
+</section>
+<section id="m9-static" class="" dir="rtl" lang="he">
+<h2>⁧שלוש דרכים לזכור מספר⁩</h2>
+<div class="grid" dir="ltr" style="grid-template-columns:1fr 1fr 1fr"><div class="gh"><p class="ghp" dir="ltr">int field</p></div><div class="gh"><p class="ghp" dir="ltr">static int total</p></div><div class="gh"><p class="ghp" dir="ltr">Session</p></div><div class="gc"><p class="gt" style="text-align:right">⁧נוצר מחדש בכל בקשה⁩</p></div><div class="gc"><p class="gt" style="text-align:right">⁧משותף לכל המשתמשים⁩</p></div><div class="gc"><p class="gt" style="text-align:right">⁧נפרד לכל דפדפן⁩</p></div><div class="gc band"><p class="gt" style="text-align:right">⁧תמיד 1⁩</p></div><div class="gc band"><p class="gt" style="text-align:right">⁧כמה פעמים צפו בדף⁩</p></div><div class="gc band"><p class="gt" style="text-align:right">⁧כמה פעמים אתה ביקרת⁩</p></div><div class="gc"><p class="gt" style="text-align:right">⁧לא שורד אפילו רענון⁩</p></div><div class="gc"><p class="gt" style="text-align:right">⁧נמחק כשהשרת נעצר⁩</p></div><div class="gc"><p class="gt" style="text-align:right">⁧נמחק כשהשרת נעצר⁩</p></div></div>
+<p class="note">⁧מה שצריך להישמר לתמיד, כמו משתמשים רשומים, עובר למסד נתונים ביחידה 3.⁩</p>
+</section>
+<section id="m9-quiz" class="quiz" dir="rtl" lang="he">
+<p class="eyebrow">⁧מה יוצג?⁩</p>
+<h2>⁧דנה נכנסה 3 פעמים, ואז יוסי נכנס פעמיים. מה רואה יוסי?⁩</h2>
+<p class="code" dir="ltr" lang="en">static int total = 0;<br><br>total++;<br>int mine = HttpContext.Session.GetInt32("mine") ?? 0;<br>mine++;<br>HttpContext.Session.SetInt32("mine", mine);</p>
+<p class="answer fragment">⁧יוסי רואה 5 במונה המשותף ו-2 במונה שלו.⁩</p>
+</section>
+<section id="m9-exit" class="exit" dir="rtl" lang="he">
+<p class="eyebrow dk">⁧כרטיס יציאה⁩</p>
+<p class="q">⁧מי שלא התחבר רואה את הדף. למה?⁩</p>
+<p class="code light" dir="ltr" lang="en">public void OnGet()<br>{<br>&#160;&#160;&#160;&#160;if (HttpContext.Session.GetString("user") == null)<br>&#160;&#160;&#160;&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;RedirectToPage("/Login");<br>&#160;&#160;&#160;&#160;}<br>}</p>
+<p class="answer2 fragment">⁧ההפניה לא מוחזרת, ולכן היא נזרקת. מתקנים עם return ועם טיפוס החזרה מתאים.⁩</p>
+</section>
+<section id="summary" class="" dir="rtl" lang="he">
+<h2>⁧כל הפקודות של יחידה 2⁩</h2>
+<div class="grid tight" dir="ltr" style="grid-template-columns:1.25fr 1fr"><div class="gh"><p class="ghp" dir="ltr">קוד</p></div><div class="gh"><p class="ghp" dir="ltr">מה זה עושה</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">@page   @model HelloModel</p></div><div class="gc"><p class="gt" style="text-align:right">⁧דף Razor והמודל שלו⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">public void OnGet()</p></div><div class="gc band"><p class="gt" style="text-align:right">⁧רץ בכניסה לדף⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">@Model.Title   @(a * b)</p></div><div class="gc"><p class="gt" style="text-align:right">⁧ערך מהמודל וביטוי⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">@if   @for</p></div><div class="gc band"><p class="gt" style="text-align:right">⁧תנאי ולולאה בתבנית⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">&lt;form method=&quot;post&quot;&gt;</p></div><div class="gc"><p class="gt" style="text-align:right">⁧טופס שמפעיל את OnPost⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">[BindProperty]</p></div><div class="gc band"><p class="gt" style="text-align:right">⁧שדה מהטופס נכנס למאפיין⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">Request.Form[&quot;City&quot;]</p></div><div class="gc"><p class="gt" style="text-align:right">⁧קריאה ידנית של שדה⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">return Page();</p></div><div class="gc band"><p class="gt" style="text-align:right">⁧נשארים באותו דף⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">return RedirectToPage(&quot;/Thanks&quot;);</p></div><div class="gc"><p class="gt" style="text-align:right">⁧מעבר לדף אחר⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">AddSession();   UseSession();</p></div><div class="gc band"><p class="gt" style="text-align:right">⁧הפעלת Session⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">Session.SetString / GetString</p></div><div class="gc"><p class="gt" style="text-align:right">⁧שמירה וקריאה מהארונית⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">Session.Clear();</p></div><div class="gc band"><p class="gt" style="text-align:right">⁧התנתקות⁩</p></div></div>
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

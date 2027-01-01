@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 4 – פרויקט: מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../web/index.html">תכנות בסביבת האינטרנט</a> › <a href="../../../web/unit4-project/index.html">יחידה 4: פרויקט</a></nav>
+<p class="dl">⬇ <a href="lesson-04-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-4-פרויקט-מדריך-למורה">יחידה 4 – פרויקט: מדריך למורה</h1>
+<h2 id="מפת-היחידה">מפת היחידה</h2>
+<p>ביחידה 4 התלמידים משלימים את האתר: במפגש 13 מוסיפים מחיקה ועדכון,
+במפגש 14 מלטשים, במפגש 15 בודקים זה את האתר של זה, ובמפגש 16 מציגים
+ומתגוננים בעל פה. מפגש 13 הוא היחיד שיש בו חומר חדש של ממש. שלושת האחרים
+הם זמן עבודה מובנה.</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 25%" />
+<col style="width: 14%" />
+<col style="width: 47%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מפגש</th>
+<th>נושא</th>
+<th>שקפים</th>
+<th>מה יש בסוף המפגש</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>13</td>
+<td>DELETE ו-UPDATE מדף הרשימה</td>
+<td>2–10</td>
+<td>המנהל מוחק ועורך משתמשים מדף הרשימה</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>ליטוש, ו-XML ו-JSON בעשר דקות</td>
+<td>11–18</td>
+<td>תפריט משותף, יציאה, הודעות שגיאה, רשימת ליטוש מסומנת</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>בדיקה הדדית בזוגות</td>
+<td>19–25</td>
+<td>טופס בדיקה מלא על אתר של חבר, ובאג אחד מתוקן</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>הצגה והגנה בעל פה</td>
+<td>26–31</td>
+<td>ציון: 70 על האתר ו-30 על ההגנה</td>
+</tr>
+</tbody>
+</table>
+<p>שקף 1 הוא השער ושקף 32 הוא הסיכום.</p>
+<p><strong>קבצי התחלה.</strong> unit4-starter.zip הוא שלד עם TODO 1–12
+לדפים Delete, Edit ו-List, ועוד תפריט משותף (_Menu), דף יציאה, קובץ CSS
+וטופס הבדיקה ההדדית. unit4-solution.zip הוא הפתרון המלא. ב-README יש
+הוראות הוספה לפרויקט. הקבצים מניחים את מה שנבנה ביחידה 3: מרחב השמות
+MySite, המחלקה Db עם ConnectionString, המחלקה Models/User, והטבלה Users
+עם העמודה IsAdmin.</p>
+<p><strong>מה נבדק ומה לא.</strong> כל הקוד נבנה ב-.NET 8 עם dotnet
+build, גם השלד וגם הפתרון. האתר הורץ עם שכבת מסד מדומה, ונבדקו בו בקשות
+אמיתיות: הפניות למי שלא מחובר, מחיקה ועדכון של מנהל, ושגיאת 400 בלי
+טוקן. מול LocalDB אמיתי הקוד לא הורץ, כי LocalDB לא רץ בלינוקס. כדאי
+להריץ פעם אחת את הפתרון על המחשב בכיתה לפני מפגש 13.</p>
+<p><strong>בינה מלאכותית.</strong> במפגשים 13–16 מותר להשתמש בה ככותב
+שותף. המחיר הוא ההגנה בעל פה: התלמיד צריך להסביר כל שורה באתר שלו ולשנות
+קוד מולכם. אמרו את זה בתחילת מפגש 13, ולא בסוף. תלמיד שיודע מראש שישאלו
+אותו יקרא את מה שהבינה המלאכותית כתבה.</p>
+<p><strong>זמן ההגנות.</strong> לפי המדריך הכללי ההגנה היא כ-10 דקות
+לתלמיד. בשעתיים אפשר להספיק כ-10–12 הגנות. בכיתה גדולה יותר מתחילים
+הגנות כבר בשעה השנייה של מפגש 15, בזמן שהאחרים מתקנים באגים, או מצמצמים
+לשלוש שאלות ושבע דקות. הפרטים במפגש 16.</p>
+<h2 id="מפגש-13-delete-ו-update-מדף-הרשימה">מפגש 13: DELETE ו-UPDATE מדף
+הרשימה</h2>
+<p>בסוף המפגש המנהל רואה בדף הרשימה עמודת "ניהול", ויכול למחוק משתמש או
+לערוך אותו. משתמש רגיל לא רואה את העמודה, וגם אם ינסה לשלוח בקשה בעצמו,
+השרת יחסום אותו.</p>
+<h3 id="החומר-בשפה-פשוטה">החומר, בשפה פשוטה</h3>
+<p><strong>שתי הפקודות כבר מוכרות.</strong> את DELETE ואת UPDATE
+התלמידים הריצו בחלון שאילתה במפגש 10. מה שחדש הוא רק שהפקודה יוצאת
+מהאתר, עם פרמטר, בדיוק כמו ה-INSERT של מפגש 11. הכלל מאז מפגש 10 נשאר:
+אין DELETE ואין UPDATE בלי WHERE. בלי WHERE הפקודה חלה על כל השורות
+בטבלה.</p>
+<p><strong>איך השרת יודע איזו שורה?</strong> לפי המפתח הראשי Id. בכל
+שורה בטבלת ה-HTML יש טופס קטן עם שדה נסתר (input type="hidden") שמחזיק
+את ה-Id של השורה. כשלוחצים "מחיקה", הדפדפן שולח את ה-Id הזה,
+ו-OnPost(int id) מקבל אותו כפרמטר. ASP.NET מתאים את name="id" בטופס לשם
+הפרמטר id בפונקציה. אם השמות לא תואמים, id יהיה 0 והפקודה לא תמחק כלום,
+בלי שום שגיאה.</p>
+<p><strong>למה דף נפרד למחיקה?</strong> כדי שכל דף יעשה דבר אחד. הטופס
+בדף הרשימה שולח POST לדף אחר, ולכן כותבים בו asp-page="/Delete". זה
+המקרה היחיד ביחידה שבו טופס לא שולח לעצמו. asp-page גם מוסיף לטופס שדה
+נסתר בשם __RequestVerificationToken. ASP.NET דוחה כל POST בלי השדה הזה
+(שגיאה 400), וזו הגנה מובנית מפני אתרים זרים ששולחים טפסים לאתר שלנו.
+לתלמידים מספיק לדעת: טופס post עם asp-page או בלי action בכלל עובד; טופס
+עם action שכתבנו ביד עלול לקבל 400.</p>
+<p><strong>עריכה היא שני שלבים.</strong> הקישור "עריכה" הוא GET רגיל
+לכתובת /Edit?id=3. OnGet(int id) קורא את השורה עם SELECT ומעתיק את
+הערכים למאפיינים של המודל, והדף מציג אותם בתוך value של כל input.
+כשלוחצים "שמירה", הטופס שולח POST לאותו דף, [BindProperty] ממלא את
+המאפיינים מהטופס, ו-OnPost מריץ UPDATE. שימו לב: בשלב השני השרת כבר לא
+זוכר את ה-Id מהשלב הראשון. HTTP הוא stateless (מפגש 1), ולכן ה-Id חייב
+לחזור מהדפדפן בשדה נסתר.</p>
+<p><strong>הבדיקה בשרת היא ההגנה.</strong> הסתרת הכפתור ב-@if
+(Model.IsAdmin) היא נוחות למשתמש ולא אבטחה. כל אחד יכול לשלוח POST
+ל-/Delete בעצמו. לכן גם Delete וגם Edit בודקים בתחילת כל פונקציה
+ש-isAdmin ב-Session שווה "1". את הערך הזה שמר דף הכניסה במפגש 12.</p>
+<p><strong>אחרי POST מפנים.</strong> כמו במפגש 8: אחרי מחיקה או שמירה
+מחזירים RedirectToPage("/List"). הדפדפן מבקש את הרשימה מחדש, OnGet קורא
+מהמסד, ורואים את הנתונים המעודכנים. רענון של הדף לא ישלח את הפעולה
+שוב.</p>
+<p><strong>חלון אישור.</strong> onsubmit="return confirm('למחוק את
+המשתמש?');" משתמש במה שלמדו במפגש 6: אם הפונקציה מחזירה false, הטופס לא
+נשלח. confirm מחזירה true על "אישור" ו-false על "ביטול".</p>
+<h3 id="מהלך-המפגש">מהלך המפגש</h3>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זמן</th>
+<th>שלב</th>
+<th>שקפים</th>
+<th>מה עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10 דק'</td>
+<td>פתיחה</td>
+<td>2–3</td>
+<td>מראים את הרשימה כמנהל וכמשתמש רגיל. שואלים: מה חסר כדי שהמנהל יוכל
+לנהל? אומרים את מדיניות הבינה המלאכותית ליחידה.</td>
+</tr>
+<tr class="even">
+<td>20 דק'</td>
+<td>הדגמה</td>
+<td>4–7</td>
+<td>מוסיפים בשידור חי את עמודת הניהול, את Delete, ואת Edit בשני השלבים.
+מוחקים משתמש ובודקים ב-View Data שהשורה נעלמה.</td>
+</tr>
+<tr class="odd">
+<td>75 דק'</td>
+<td>עבודה</td>
+<td>–</td>
+<td>TODO 1–12 בקבצי ההתחלה, ואחר כך תרגילים 1–8 בחוברת. מי שמסיים: האתגר
+בתרגיל 8.</td>
+</tr>
+<tr class="even">
+<td>15 דק'</td>
+<td>סיכום</td>
+<td>8–10</td>
+<td>טבלת "מה ישתבש", "מה יוצג?" וכרטיס יציאה.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="מה-ישתבש">מה ישתבש</h3>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 30%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה רואים</th>
+<th>הסיבה</th>
+<th>מה עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>לוחצים "מחיקה", חוזרים לרשימה, והשורה עדיין שם</td>
+<td>חסר שדה נסתר, או ש-name שלו לא id</td>
+<td>בודקים ב-View Source שבתוך כל form יש input עם name="id" וערך</td>
+</tr>
+<tr class="even">
+<td>כל המשתמשים קיבלו את אותה עיר</td>
+<td>חסר WHERE ב-UPDATE</td>
+<td>מוסיפים WHERE Id = @id. משחזרים את הנתונים ידנית ב-View Data</td>
+</tr>
+<tr class="odd">
+<td>שמירה בעריכה לא משנה כלום, בלי שגיאה</td>
+<td>חסר השדה הנסתר Id בטופס העריכה, ולכן Id = 0</td>
+<td>מוסיפים input hidden עם name="Id"</td>
+</tr>
+<tr class="even">
+<td>שגיאה 400 Bad Request במחיקה</td>
+<td>הטופס נכתב עם action ביד ובלי asp-page, ולכן אין טוקן</td>
+<td>כותבים asp-page="/Delete" ומוחקים את action</td>
+</tr>
+<tr class="odd">
+<td>InvalidOperationException: No page named '/Login'</td>
+<td>שם הדף ב-RedirectToPage לא תואם לשם הקובץ</td>
+<td>בודקים שיש Pages/Login.cshtml בדיוק בשם הזה</td>
+</tr>
+<tr class="even">
+<td>NullReferenceException ב-OnPost של Edit</td>
+<td>שדה שנשלח ריק הופך ל-null, ו-Trim נקרא על null</td>
+<td>בודקים עם string.IsNullOrWhiteSpace במקום Trim</td>
+</tr>
+<tr class="odd">
+<td>עמודת הניהול לא מופיעה גם למנהל</td>
+<td>IsAdmin לא מוגדר ב-OnGet, או שב-Session נשמר "True" ולא "1"</td>
+<td>בודקים מה Login שומר, ומשווים לאותו ערך בדיוק</td>
+</tr>
+<tr class="even">
+<td>SqlException: The DELETE statement conflicted with the REFERENCE
+constraint</td>
+<td>לתלמיד יש טבלה נוספת שמפנה ל-Users</td>
+<td>מוחקים קודם את השורות התלויות, או מוותרים על המחיקה לאותו משתמש</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלות-שהתלמידים-ישאלו">שאלות שהתלמידים ישאלו</h3>
+<ul>
+<li><p><strong>למה לא פשוט קישור /Delete?id=3?</strong> כי GET צריך רק
+לקרוא. דפדפנים ומנועי חיפוש פותחים קישורים בעצמם, וקישור מחיקה ימחק בלי
+שאף אחד לחץ. פעולה שמשנה נתונים היא POST.</p></li>
+<li><p><strong>אם הכפתור מוסתר, למה לבדוק שוב בשרת?</strong> כי ה-HTML
+נמצא אצל המשתמש. הוא יכול לשמור את הדף, להוסיף כפתור ולשלוח. רק השרת
+בשליטתנו.</p></li>
+<li><p><strong>אפשר למחוק את עצמי?</strong> בקוד הבסיסי כן. זה האתגר
+בתרגיל 8 בחוברת.</p></li>
+<li><p><strong>למה Age מגיע 0 כשכותבים "abc"?</strong> כי int לא יכול
+להחזיק "abc". ASP.NET משאיר את ערך ברירת המחדל 0, והבדיקה בשרת תופסת את
+זה.</p></li>
+<li><p><strong>מה ההבדל בין Delete.cshtml ל-Delete.cshtml.cs?</strong>
+cshtml הוא התצוגה, וכאן הוא כמעט ריק כי הדף תמיד מפנה. כל העבודה
+ב-PageModel.</p></li>
+</ul>
+<p>הקוד המלא של List, Delete ו-Edit נמצא בסעיף "תבניות הקוד המלאות".</p>
+<h2 id="מפגש-14-ליטוש-ו-xml-ו-json-בעשר-דקות">מפגש 14: ליטוש, ו-XML
+ו-JSON בעשר דקות</h2>
+<p>בסוף המפגש לכל אתר יש תפריט משותף שמשתנה לפי הכניסה, קישור יציאה,
+הודעות שגיאה ברורות, ורשימת ליטוש מסומנת. XML ו-JSON מקבלים עשר דקות
+בלבד, כהיכרות: קוראים, מזהים, ומוצאים שגיאות. לא כותבים קוד שמייצר
+אותם.</p>
+<h3 id="החומר-בשפה-פשוטה-1">החומר, בשפה פשוטה</h3>
+<p><strong>תפריט משותף.</strong> כל דף ב-Razor Pages נעטף בקובץ
+Pages/Shared/_Layout.cshtml. מה שכותבים שם מופיע בכל הדפים. הקובץ
+_Menu.cshtml מקבצי ההתחלה הוא תפריט, ושורה אחת ב-_Layout מכניסה אותו:
+&lt;partial name="_Menu" /&gt;. בתוך התפריט קוראים את ה-Session דרך
+Context.Session, כי בדף משותף אין PageModel משלו. אם user ריק, מציגים
+"הרשמה" ו"כניסה"; אחרת "רשימת משתמשים" ו"יציאה".</p>
+<p><strong>יציאה.</strong> דף Logout שכל ה-OnGet שלו הוא Session.Clear()
+והפניה לדף הבית. זה החומר של מפגש 9, רק בדף משלו.</p>
+<p><strong>מה זה ליטוש.</strong> לא עיצוב חדש. רשימת בדיקה של שמונה
+סעיפים (תרגיל 8 בחוברת): תפריט, יציאה, עברית מימין לשמאל, הודעת שגיאה
+בכל טופס, הודעה כשהרשימה ריקה, אין קישורים שבורים, CSS בקובץ אחד, ומחיקת
+שאריות התבנית (Privacy). הסעיפים האלה מכסים את רכיב "מבנה ועיצוב" (10
+נקודות) במחוון.</p>
+<p><strong>XML ו-JSON.</strong> שתי דרכים לכתוב נתונים כטקסט, כך שגם אדם
+וגם תוכנה יכולים לקרוא אותם. JSON משתמש בסוגריים מסולסלים לאובייקט
+ובסוגריים מרובעים למערך, ובמירכאות כפולות לשמות ולמחרוזות. מספרים כותבים
+בלי מירכאות. XML משתמש בתגיות כמו HTML, אבל את שמות התגיות ממציאים לבד,
+כל תגית חייבת להיסגר, ויש הבדל בין אותיות גדולות לקטנות. הטריק לשיעור:
+לתלמידים כבר יש את שניהם בפרויקט. appsettings.json הוא JSON,
+ו-MySite.csproj הוא XML. פותחים את שניהם ומראים.</p>
+<p><strong>מה לא מלמדים.</strong> לא XML Schema, לא סריאליזציה ולא קריאת
+JSON מ-C#. אלה מחוץ לתוכנית.</p>
+<h3 id="מהלך-המפגש-1">מהלך המפגש</h3>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זמן</th>
+<th>שלב</th>
+<th>שקפים</th>
+<th>מה עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10 דק'</td>
+<td>פתיחה</td>
+<td>11–12</td>
+<td>רשימת הליטוש. כל תלמיד מסמן מה כבר יש לו.</td>
+</tr>
+<tr class="even">
+<td>20 דק'</td>
+<td>הדגמה</td>
+<td>13–16</td>
+<td>10 דקות: מכניסים את _Menu ו-polish.css ל-_Layout ומראים איך התפריט
+משתנה בכניסה וביציאה. 10 דקות: XML ו-JSON, עם appsettings.json
+ו-MySite.csproj פתוחים.</td>
+</tr>
+<tr class="odd">
+<td>75 דק'</td>
+<td>עבודה</td>
+<td>–</td>
+<td>תרגילים 1–7 בחוברת (כ-25 דקות), ואחר כך רשימת הליטוש על האתר.</td>
+</tr>
+<tr class="even">
+<td>15 דק'</td>
+<td>סיכום</td>
+<td>17–18</td>
+<td>"מה יוצג?" וכרטיס יציאה. מזכירים: בפעם הבאה חבר בודק לכם את
+האתר.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="מה-ישתבש-1">מה ישתבש</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 33%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה רואים</th>
+<th>הסיבה</th>
+<th>מה עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The partial view '_Menu' was not found</td>
+<td>הקובץ לא בתיקייה Pages/Shared, או שהשם שונה</td>
+<td>גוררים את הקובץ ל-Pages/Shared ובודקים את השם</td>
+</tr>
+<tr class="even">
+<td>השם Context לא מוכר בתפריט</td>
+<td>כתבו HttpContext או Session לבד</td>
+<td>בדף משותף כותבים Context.Session.GetString</td>
+</tr>
+<tr class="odd">
+<td>התפריט לא מתעדכן אחרי כניסה</td>
+<td>הכניסה לא שמרה user ב-Session, או שהשם שונה ("User")</td>
+<td>משווים את המחרוזת בדיוק למה ש-Login שומר</td>
+</tr>
+<tr class="even">
+<td>ה-CSS לא משפיע</td>
+<td>הקובץ לא ב-wwwroot/css, או שה-link נכתב בלי ~/</td>
+<td>הנתיב הוא ~/css/polish.css. רענון חזק עם Ctrl+F5</td>
+</tr>
+<tr class="odd">
+<td>העיצוב של התבנית (Bootstrap) מתנגש</td>
+<td>ה-_Layout של התבנית טוען Bootstrap</td>
+<td>אפשר להשאיר. מי שרוצה מוחק את ה-link של bootstrap.min.css</td>
+</tr>
+<tr class="even">
+<td>דף Logout מציג דף ריק</td>
+<td>ה-OnGet מחזיר void ולא מפנה</td>
+<td>OnGet מחזיר IActionResult ו-RedirectToPage("/Index")</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלות-שהתלמידים-ישאלו-1">שאלות שהתלמידים ישאלו</h3>
+<ul>
+<li><p><strong>איפה נשתמש ב-JSON באמת?</strong> כשאתר מעביר נתונים לאתר
+אחר או לאפליקציה, למשל תחזית מזג אוויר. ב-appsettings.json כבר
+השתמשתם.</p></li>
+<li><p><strong>מה עדיף, XML או JSON?</strong> היום רוב האתרים מעבירים
+JSON כי הוא קצר יותר. XML נפוץ בקבצי הגדרות ובמסמכים, כמו קובץ הפרויקט
+וקובצי Word.</p></li>
+<li><p><strong>אפשר לעצב יותר?</strong> כן, אבל רק אחרי שכל רשימת הליטוש
+מסומנת. CSS מתקדם לא מקבל נקודות במחוון.</p></li>
+<li><p><strong>למה התפריט לא ב-PageModel?</strong> כי הוא חלק מכל הדפים.
+הוא קורא את ה-Session ישירות, וזה מספיק כאן.</p></li>
+</ul>
+<h2 id="מפגש-15-בדיקה-הדדית-בזוגות">מפגש 15: בדיקה הדדית בזוגות</h2>
+<p>בסוף המפגש כל תלמיד מילא טופס בדיקה על אתר של חבר, קיבל טופס על האתר
+שלו, ותיקן באג אחד לפחות. הטופס נמצא בקבצי ההתחלה (review-form.md)
+ובחוברת.</p>
+<h3 id="החומר-בשפה-פשוטה-2">החומר, בשפה פשוטה</h3>
+<p><strong>שלושה סוגי בדיקות.</strong> בדיקה שהדבר עובד (נרשמים, נכנסים,
+עורכים). בדיקה שהאתר לא נשבר מקלט רע (שדה ריק, אותיות בגיל, גרש בשם, שם
+תפוס). ובדיקה של הרשאות (מקלידים כתובת של דף חסום, נכנסים כמשתמש רגיל
+ומנסים /Edit?id=1). רוב התלמידים בודקים רק את הסוג הראשון. 15 הבדיקות
+בטופס מכסות את שלושתם.</p>
+<p><strong>דיווח על באג.</strong> שלושה חלקים: מה עשיתי, צעד אחרי צעד;
+מה ציפיתי שיקרה; מה קרה בפועל, כולל הודעת השגיאה המדויקת. דיווח כזה
+מאפשר למי שכתב את האתר לחזור על הבאג בעצמו. "לא עובד" לא מאפשר.</p>
+<p><strong>הגרש בשם.</strong> בדיקה 6 (השם O'Neil) מוצאת כל מקום שבו
+תלמיד הדביק קלט לתוך SQL במקום להשתמש בפרמטר. אם האתר נופל, זה SQL
+Injection, וזה בדיוק מה שהודגם במפגש 12. התיקון הוא תמיד פרמטרים.</p>
+<p><strong>כתובת ישירה.</strong> בדיקות 9 ו-14 בודקות שהשרת חוסם, ולא רק
+שהכפתור מוסתר. דף שנפתח למי שלא התחבר מאבד נקודות ברכיב "התחברות
+ו-Session".</p>
+<p><strong>איפה בודקים.</strong> כל אחד בודק על המחשב של בעל האתר, כי
+המסד LocalDB נמצא שם. בעל האתר יושב ליד ושותק. מותר לו לענות רק על "מה
+הסיסמה של admin?".</p>
+<h3 id="מהלך-המפגש-2">מהלך המפגש</h3>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זמן</th>
+<th>שלב</th>
+<th>שקפים</th>
+<th>מה עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10 דק'</td>
+<td>פתיחה</td>
+<td>19–20</td>
+<td>למה בודקים אתר של מישהו אחר: מי שכתב את הקוד לא רואה את הבאגים
+שלו.</td>
+</tr>
+<tr class="even">
+<td>20 דק'</td>
+<td>הדגמה</td>
+<td>21–23</td>
+<td>המורה בודק בקול את האתר מקבצי הפתרון לפי חמש בדיקות מהטופס, ומדגים
+דיווח באג אחד בשלושה חלקים. אחר כך קובעים זוגות וכללים.</td>
+</tr>
+<tr class="odd">
+<td>75 דק'</td>
+<td>עבודה</td>
+<td>–</td>
+<td>35 דקות: כל אחד בודק את האתר של בן הזוג. 10 דקות: מחליפים טפסים
+ומסבירים. 30 דקות: כל אחד מתקן את הבאג החשוב ביותר באתר שלו, והבודק
+מאשר. מי שסיים: תרגילים 1–6 בחוברת.</td>
+</tr>
+<tr class="even">
+<td>15 דק'</td>
+<td>סיכום</td>
+<td>24–25</td>
+<td>הבאגים הנפוצים בכיתה (המורה אוסף תוך כדי סיור), "מה יוצג?" וכרטיס
+יציאה.</td>
+</tr>
+</tbody>
+</table>
+<p>בכיתה גדולה (מעל 20 תלמידים) כדאי להתחיל את ההגנות בעל פה כבר בשלב
+העבודה: מי שסיים לתקן ניגש להגנה, והאחרים ממשיכים.</p>
+<h3 id="מה-ישתבש-2">מה ישתבש</h3>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 26%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה רואים</th>
+<th>הסיבה</th>
+<th>מה עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>האתר של בן הזוג לא עולה</td>
+<td>הפרויקט לא נבנה, או LocalDB כבוי</td>
+<td>בעל האתר מתקן קודם. אם תוך 10 דקות לא עלה, הבודק בודק את הקוד ומסמן
+"לא נבדק"</td>
+</tr>
+<tr class="even">
+<td>לא יודעים את הסיסמה של admin</td>
+<td>המנהל נוצר במפגש 10 עם סיסמה שנשכחה</td>
+<td>פותחים את טבלת Users ב-View Data ומסתכלים</td>
+</tr>
+<tr class="odd">
+<td>"הכול עבר" תוך חמש דקות</td>
+<td>הבודק לא באמת ניסה לשבור</td>
+<td>המורה בוחר בדיקה אחת ומבצע אותה איתו מול הכיתה</td>
+</tr>
+<tr class="even">
+<td>ויכוח על האם זה באג</td>
+<td>הטופס לא אומר מה "נכון"</td>
+<td>ההחלטה לפי עמודת "מה צריך לקרות" בתרגיל 1 בחוברת</td>
+</tr>
+<tr class="odd">
+<td>אחרי הבדיקה הטבלה מלאה במשתמשי בדיקה</td>
+<td>זה תקין</td>
+<td>מוחקים אותם דרך עמודת הניהול, וזו עוד בדיקה של המחיקה</td>
+</tr>
+<tr class="even">
+<td>בדיקה 13 מוחקת גם כשלוחצים ביטול</td>
+<td>onsubmit בלי return, או confirm על הכפתור בלי return</td>
+<td>onsubmit="return confirm(...)" על התגית form</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלות-שהתלמידים-ישאלו-2">שאלות שהתלמידים ישאלו</h3>
+<ul>
+<li><p><strong>מורידים לי נקודות על באג שהחבר מצא?</strong> הטופס לא
+נכנס לציון. מה שנכנס הוא האתר במפגש 16, אחרי שתיקנתם.</p></li>
+<li><p><strong>הבודק מצא באג שאין לי זמן לתקן.</strong> מתקנים את החשוב
+ביותר עכשיו, וכותבים את השאר ברשימה. מותר להמשיך בבית עד ההגנה.</p></li>
+<li><p><strong>מותר לתקן בעזרת בינה מלאכותית?</strong> כן. בהגנה ישאלו
+בדיוק על השורות האלה.</p></li>
+</ul>
+<h2 id="מפגש-16-הצגה-והגנה-בעל-פה">מפגש 16: הצגה והגנה בעל פה</h2>
+<p>בסוף המפגש לכל תלמיד יש ציון: 70 נקודות על האתר לפי המחוון שבמדריך
+הכללי, ו-30 נקודות על ההגנה. ההגנה בודקת הבנה, לא זיכרון: התלמיד יושב
+מול הקוד שלו ומסביר אותו.</p>
+<h3 id="החומר-בשפה-פשוטה-3">החומר, בשפה פשוטה</h3>
+<p><strong>מבנה של הגנה (כ-8 דקות).</strong> שלוש דקות הצגה לפי התסריט
+מתרגיל 7 בחוברת. אחר כך שלוש שאלות: שאלת "מה קורה", שאלת "למה", ושאלת
+"שנה עכשיו". בזוגות: הצגה משותפת אחת, ושאלות נפרדות לכל אחד, וכל אחד
+מסביר דף שהמורה בוחר, לא דף שהוא בוחר.</p>
+<p><strong>שאלת "שנה עכשיו".</strong> השאלה החזקה ביותר. תלמיד שמבין את
+הקוד שלו מבצע שינוי קטן תוך שתיים-שלוש דקות. תלמיד שהעתיק מחפש את השורה.
+השינויים בבנק בנויים כך שיבדקו רק במקום אחד ויעבדו מיד.</p>
+<p><strong>בינה מלאכותית.</strong> אם תלמיד אומר "את זה כתב הצ'אט", זה
+לגיטימי במפגשים 13–16. השאלה שממשיכה היא "ומה השורה הזאת עושה?". הציון
+נקבע לפי ההסבר, לא לפי מי כתב.</p>
+<h3 id="מחוון-ההגנה-30-נקודות">מחוון ההגנה (30 נקודות)</h3>
+<p>שלוש שאלות, עד 10 נקודות לכל אחת.</p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 19%" />
+<col style="width: 62%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רמה</th>
+<th>נקודות</th>
+<th>מה שומעים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מלא</td>
+<td>10</td>
+<td>עונה נכון, מצביע על השורה בקוד, ומסביר למה. בשינוי: מבצע לבד והאתר
+עובד</td>
+</tr>
+<tr class="even">
+<td>חלקי</td>
+<td>7</td>
+<td>עונה נכון אבל לא מוצא את השורה, או מבצע את השינוי עם רמז אחד</td>
+</tr>
+<tr class="odd">
+<td>בסיסי</td>
+<td>4</td>
+<td>מתאר במילים כלליות ("זה שומר במסד") בלי לקשר לקוד, או צריך כמה
+רמזים</td>
+</tr>
+<tr class="even">
+<td>אין</td>
+<td>0</td>
+<td>לא יודע, או תשובה שגויה גם אחרי רמז</td>
+</tr>
+</tbody>
+</table>
+<h3 id="בנק-שאלות">בנק שאלות</h3>
+<p>שאלות מהמדריך הכללי, ועוד שאלות על מחיקה ועדכון. בוחרים אחת מכל
+סוג.</p>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 34%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סוג</th>
+<th>שאלה</th>
+<th>מה צריך לשמוע</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מה קורה</td>
+<td>מה קורה מרגע שלוחצים "מחיקה" ועד שהשורה נעלמת מהרשימה?</td>
+<td>confirm, POST עם id מהשדה הנסתר, בדיקת מנהל, DELETE עם פרמטר, הפניה,
+OnGet של List קורא מחדש</td>
+</tr>
+<tr class="even">
+<td>מה קורה</td>
+<td>איך הטופס בדף העריכה מקבל את הערכים הקיימים?</td>
+<td>OnGet קורא את השורה לפי id מהכתובת, ממלא מאפיינים,
+ו-value="@Model..." מציג אותם</td>
+</tr>
+<tr class="odd">
+<td>מה קורה</td>
+<td>איך דף הרשימה יודע שהתחברת, ומה קורה אחרי "יציאה"?</td>
+<td>GetString("user") ב-OnGet. Session.Clear מרוקן, והבקשה הבאה מופנית
+ל-Login</td>
+</tr>
+<tr class="even">
+<td>למה</td>
+<td>למה ה-Id נשלח בשדה נסתר? השרת לא זוכר אותו?</td>
+<td>HTTP לא זוכר בין בקשות. ה-POST הוא בקשה חדשה</td>
+</tr>
+<tr class="odd">
+<td>למה</td>
+<td>למה בודקים מנהל ב-OnPost של Delete, אם הכפתור מוסתר?</td>
+<td>כל אחד יכול לשלוח POST בעצמו. הסתרה היא נוחות ולא אבטחה</td>
+</tr>
+<tr class="even">
+<td>למה</td>
+<td>למה הבדיקה ב-JS לא מספיקה?</td>
+<td>אפשר לכבות JS או לשלוח בקשה בלי הדף. רווח בלבד עובר את בדיקת
+האורך</td>
+</tr>
+<tr class="odd">
+<td>למה</td>
+<td>מה היה קורה בלי WHERE ב-UPDATE?</td>
+<td>כל השורות משתנות</td>
+</tr>
+<tr class="even">
+<td>למה</td>
+<td>איפה בקוד שלך ההגנה מ-SQL Injection?</td>
+<td>מצביע על AddWithValue ומסביר שהערך נשלח בנפרד מהפקודה</td>
+</tr>
+<tr class="odd">
+<td>שנה עכשיו</td>
+<td>הוסף לטבלת הרשימה עמודה עם ה-Id</td>
+<td>th אחד ו-td אחד עם @u.Id</td>
+</tr>
+<tr class="even">
+<td>שנה עכשיו</td>
+<td>מיין את הרשימה לפי גיל, מהמבוגר לצעיר</td>
+<td>ORDER BY Age DESC ב-SQL של OnGet</td>
+</tr>
+<tr class="odd">
+<td>שנה עכשיו</td>
+<td>הצג רק משתמשים מעיר מסוימת</td>
+<td>WHERE City = @c ופרמטר, או ערך קבוע במרכאות עם N</td>
+</tr>
+<tr class="even">
+<td>שנה עכשיו</td>
+<td>שנה את טווח הגיל המותר בעריכה ל-10 עד 99</td>
+<td>שני מקומות: JS ו-OnPost. תלמיד שמשנה רק אחד מקבל חלקי</td>
+</tr>
+</tbody>
+</table>
+<h3 id="מהלך-המפגש-3">מהלך המפגש</h3>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זמן</th>
+<th>שלב</th>
+<th>שקפים</th>
+<th>מה עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10 דק'</td>
+<td>פתיחה</td>
+<td>26–28</td>
+<td>סדר היום ומבנה ההגנה. כל שלושת סוגי השאלות על הלוח. סדר מציגים מופיע
+בלוח.</td>
+</tr>
+<tr class="even">
+<td>20 דק'</td>
+<td>הדגמה</td>
+<td>29</td>
+<td>המורה מציג הגנה לדוגמה על אתר הפתרון, עם תלמיד מתנדב ששואל. אחר כך
+הצגות ראשונות.</td>
+</tr>
+<tr class="odd">
+<td>75 דק'</td>
+<td>עבודה</td>
+<td>–</td>
+<td>הגנות של 8 דקות. מי שמחכה מסיים תיקונים או עונה על שאלות מפגש 16
+בחוברת.</td>
+</tr>
+<tr class="even">
+<td>15 דק'</td>
+<td>סיכום</td>
+<td>30–32</td>
+<td>"מה יוצג?", כרטיס יציאה, ושקף הסיכום של כל היחידה. מי שלא הוגן
+עדיין: מועד נוסף בהפסקה.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="מה-ישתבש-3">מה ישתבש</h3>
+<table>
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה רואים</th>
+<th>מה עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>האתר לא עולה ברגע ההגנה</td>
+<td>בתחילת המפגש כל אחד מריץ את האתר ומשאיר פתוח. אתר שלא עולה נבדק לפי
+הקוד, וההגנה מתקיימת מול הקוד</td>
+</tr>
+<tr class="even">
+<td>תלמיד קורא מהדף ולא מסביר</td>
+<td>מבקשים להצביע על שורה בקוד ולהסביר אותה במילים שלו</td>
+</tr>
+<tr class="odd">
+<td>בן הזוג עונה במקום החבר</td>
+<td>שואלים כל אחד על דף אחר, ומבקשים מהשני לחכות</td>
+</tr>
+<tr class="even">
+<td>הזמן נגמר</td>
+<td>שלוש שאלות בלבד, בלי שאלת המשך. שעון על השולחן</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלות-שהתלמידים-ישאלו-3">שאלות שהתלמידים ישאלו</h3>
+<ul>
+<li><p><strong>מה אם משהו לא עובד בהצגה?</strong> מסבירים מה אמור לקרות
+ואיפה הבעיה ככל הנראה. הסבר טוב על באג מקבל נקודות בהגנה.</p></li>
+<li><p><strong>אפשר להסתכל במחברת בזמן השאלות?</strong> רק בקוד של
+האתר.</p></li>
+<li><p><strong>האם הציון של שנינו זהה?</strong> ה-70 על האתר משותף. ה-30
+על ההגנה אישיים.</p></li>
+</ul>
+<h2 id="תבניות-הקוד-המלאות">תבניות הקוד המלאות</h2>
+<p>אלה הקבצים של unit4-solution.zip. הם נבנו בהצלחה עם dotnet build
+והורצו מול שכבת מסד מדומה. Program.cs, Db.cs, Models/User.cs
+ו-appsettings.json לא משתנים מיחידה 3.</p>
+<p><strong>שתי שורות ב-Pages/Shared/_Layout.cshtml</strong></p>
+<pre class="csharp"><code>1 &lt;!-- before &lt;/head&gt; --&gt;
+2 &lt;link rel=&quot;stylesheet&quot; href=&quot;~/css/polish.css&quot; /&gt;
+3 &lt;!-- right after &lt;body&gt; --&gt;
+4 &lt;partial name=&quot;_Menu&quot; /&gt;</code></pre>
+<p><strong>Pages/List.cshtml.cs</strong></p>
+<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
+2 using Microsoft.AspNetCore.Mvc.RazorPages;
+3 using Microsoft.Data.SqlClient;
+4 using MySite.Models;
+5
+6 namespace MySite.Pages;
+7
+8 public class ListModel : PageModel
+9 {
+10 public List&lt;User&gt; Users { get; set; } = new List&lt;User&gt;();
+11 public string FullName { get; set; } = &quot;&quot;;
+12 public bool IsAdmin { get; set; }
+13
+14 public IActionResult OnGet()
+15 {
+16 // Only logged-in users may see the list
+17 if (HttpContext.Session.GetString(&quot;user&quot;) == null)
+18 {
+19 return RedirectToPage(&quot;/Login&quot;);
+20 }
+21 FullName = HttpContext.Session.GetString(&quot;fullName&quot;) ?? &quot;&quot;;
+22 IsAdmin = HttpContext.Session.GetString(&quot;isAdmin&quot;) == &quot;1&quot;;
+23
+24 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+25 conn.Open();
+26 string sql = &quot;SELECT Id, UserName, FullName, City, Age FROM Users ORDER BY FullName&quot;;
+27 using SqlCommand cmd = new SqlCommand(sql, conn);
+28 using SqlDataReader reader = cmd.ExecuteReader();
+29 while (reader.Read())
+30 {
+31 User u = new User();
+32 u.Id = (int)reader[&quot;Id&quot;];
+33 u.UserName = reader[&quot;UserName&quot;].ToString()!;
+34 u.FullName = reader[&quot;FullName&quot;].ToString()!;
+35 u.City = reader[&quot;City&quot;].ToString()!;
+36 u.Age = (int)reader[&quot;Age&quot;];
+37 Users.Add(u);
+38 }
+39 return Page();
+40 }
+41 }</code></pre>
+<p><strong>Pages/List.cshtml</strong></p>
+<pre class="csharp"><code>1 @page
+2 @model MySite.Pages.ListModel
+3 &lt;h1&gt;רשימת המשתמשים&lt;/h1&gt;
+4 &lt;p&gt;שלום @Model.FullName&lt;/p&gt;
+5
+6 @if (Model.Users.Count == 0)
+7 {
+8 &lt;p&gt;עדיין אין משתמשים רשומים.&lt;/p&gt;
+9 }
+10 else
+11 {
+12 &lt;table border=&quot;1&quot;&gt;
+13 &lt;tr&gt;
+14 &lt;th&gt;שם משתמש&lt;/th&gt;
+15 &lt;th&gt;שם מלא&lt;/th&gt;
+16 &lt;th&gt;עיר&lt;/th&gt;
+17 &lt;th&gt;גיל&lt;/th&gt;
+18 @if (Model.IsAdmin)
+19 {
+20 &lt;th&gt;ניהול&lt;/th&gt;
+21 }
+22 &lt;/tr&gt;
+23 @foreach (var u in Model.Users)
+24 {
+25 &lt;tr&gt;
+26 &lt;td&gt;@u.UserName&lt;/td&gt;
+27 &lt;td&gt;@u.FullName&lt;/td&gt;
+28 &lt;td&gt;@u.City&lt;/td&gt;
+29 &lt;td&gt;@u.Age&lt;/td&gt;
+30 @if (Model.IsAdmin)
+31 {
+32 &lt;td&gt;
+33 &lt;a href=&quot;/Edit?id=@u.Id&quot;&gt;עריכה&lt;/a&gt;
+34 &lt;form method=&quot;post&quot; asp-page=&quot;/Delete&quot; onsubmit=&quot;return confirm(&#39;למחוק את המשתמש?&#39;);&quot;&gt;
+35 &lt;input type=&quot;hidden&quot; name=&quot;id&quot; value=&quot;@u.Id&quot; /&gt;
+36 &lt;button type=&quot;submit&quot;&gt;מחיקה&lt;/button&gt;
+37 &lt;/form&gt;
+38 &lt;/td&gt;
+39 }
+40 &lt;/tr&gt;
+41 }
+42 &lt;/table&gt;
+43 }
+44 &lt;p&gt;סך הכול: @Model.Users.Count משתמשים&lt;/p&gt;</code></pre>
+<p><strong>Pages/Delete.cshtml.cs</strong></p>
+<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
+2 using Microsoft.AspNetCore.Mvc.RazorPages;
+3 using Microsoft.Data.SqlClient;
+4
+5 namespace MySite.Pages;
+6
+7 public class DeleteModel : PageModel
+8 {
+9 // Nobody should open this page directly
+10 public IActionResult OnGet()
+11 {
+12 return RedirectToPage(&quot;/List&quot;);
+13 }
+14
+15 public IActionResult OnPost(int id)
+16 {
+17 // Check on the server: hiding the button is not enough
+18 if (HttpContext.Session.GetString(&quot;isAdmin&quot;) != &quot;1&quot;)
+19 {
+20 return RedirectToPage(&quot;/Login&quot;);
+21 }
+22
+23 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+24 conn.Open();
+25 string sql = &quot;DELETE FROM Users WHERE Id = @id&quot;;
+26 using SqlCommand cmd = new SqlCommand(sql, conn);
+27 cmd.Parameters.AddWithValue(&quot;@id&quot;, id);
+28 cmd.ExecuteNonQuery();
+29
+30 return RedirectToPage(&quot;/List&quot;);
+31 }
+32 }</code></pre>
+<p><strong>Pages/Delete.cshtml</strong></p>
+<pre class="csharp"><code>1 @page
+2 @model MySite.Pages.DeleteModel
+3 @* This page has no view of its own: OnGet and OnPost always redirect *@</code></pre>
+<p><strong>Pages/Edit.cshtml.cs</strong></p>
+<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
+2 using Microsoft.AspNetCore.Mvc.RazorPages;
+3 using Microsoft.Data.SqlClient;
+4
+5 namespace MySite.Pages;
+6
+7 public class EditModel : PageModel
+8 {
+9 [BindProperty] public int Id { get; set; }
+10 [BindProperty] public string FullName { get; set; } = &quot;&quot;;
+11 [BindProperty] public string City { get; set; } = &quot;&quot;;
+12 [BindProperty] public int Age { get; set; }
+13
+14 public string UserName { get; set; } = &quot;&quot;;
+15 public string Message { get; set; } = &quot;&quot;;
+16
+17 // Step 1: load the row into the form
+18 public IActionResult OnGet(int id)
+19 {
+20 if (HttpContext.Session.GetString(&quot;isAdmin&quot;) != &quot;1&quot;)
+21 {
+22 return RedirectToPage(&quot;/Login&quot;);
+23 }
+24
+25 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+26 conn.Open();
+27 string sql = &quot;SELECT Id, UserName, FullName, City, Age FROM Users WHERE Id = @id&quot;;
+28 using SqlCommand cmd = new SqlCommand(sql, conn);
+29 cmd.Parameters.AddWithValue(&quot;@id&quot;, id);
+30 using SqlDataReader reader = cmd.ExecuteReader();
+31
+32 if (!reader.Read())
+33 {
+34 // No such user: back to the list
+35 return RedirectToPage(&quot;/List&quot;);
+36 }
+37 Id = (int)reader[&quot;Id&quot;];
+38 UserName = reader[&quot;UserName&quot;].ToString()!;
+39 FullName = reader[&quot;FullName&quot;].ToString()!;
+40 City = reader[&quot;City&quot;].ToString()!;
+41 Age = (int)reader[&quot;Age&quot;];
+42 return Page();
+43 }
+44
+45 // Step 2: save the changes
+46 public IActionResult OnPost()
+47 {
+48 if (HttpContext.Session.GetString(&quot;isAdmin&quot;) != &quot;1&quot;)
+49 {
+50 return RedirectToPage(&quot;/Login&quot;);
+51 }
+52 if (string.IsNullOrWhiteSpace(FullName) || string.IsNullOrWhiteSpace(City) || Age &lt; 1 || Age &gt; 120)
+53 {
+54 Message = &quot;יש למלא שם ועיר, וגיל בין 1 ל-120&quot;;
+55 return Page();
+56 }
+57
+58 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+59 conn.Open();
+60 string sql = &quot;UPDATE Users SET FullName = @f, City = @c, Age = @a WHERE Id = @id&quot;;
+61 using SqlCommand cmd = new SqlCommand(sql, conn);
+62 cmd.Parameters.AddWithValue(&quot;@f&quot;, FullName);
+63 cmd.Parameters.AddWithValue(&quot;@c&quot;, City);
+64 cmd.Parameters.AddWithValue(&quot;@a&quot;, Age);
+65 cmd.Parameters.AddWithValue(&quot;@id&quot;, Id);
+66 cmd.ExecuteNonQuery();
+67
+68 return RedirectToPage(&quot;/List&quot;);
+69 }
+70 }</code></pre>
+<p><strong>Pages/Edit.cshtml</strong></p>
+<pre class="csharp"><code>1 @page
+2 @model MySite.Pages.EditModel
+3 &lt;h1&gt;עריכת משתמש @Model.UserName&lt;/h1&gt;
+4
+5 &lt;form method=&quot;post&quot; onsubmit=&quot;return checkEdit();&quot;&gt;
+6 &lt;input type=&quot;hidden&quot; name=&quot;Id&quot; value=&quot;@Model.Id&quot; /&gt;
+7 &lt;p&gt;שם מלא: &lt;input type=&quot;text&quot; id=&quot;fullName&quot; name=&quot;FullName&quot; value=&quot;@Model.FullName&quot; /&gt;&lt;/p&gt;
+8 &lt;p&gt;עיר: &lt;input type=&quot;text&quot; id=&quot;city&quot; name=&quot;City&quot; value=&quot;@Model.City&quot; /&gt;&lt;/p&gt;
+9 &lt;p&gt;גיל: &lt;input type=&quot;number&quot; id=&quot;age&quot; name=&quot;Age&quot; value=&quot;@Model.Age&quot; /&gt;&lt;/p&gt;
+10 &lt;button type=&quot;submit&quot;&gt;שמירה&lt;/button&gt;
+11 &lt;a href=&quot;/List&quot;&gt;ביטול&lt;/a&gt;
+12 &lt;/form&gt;
+13 &lt;p id=&quot;msg&quot;&gt;@Model.Message&lt;/p&gt;
+14
+15 &lt;script&gt;
+16 function checkEdit() {
+17 let name = document.getElementById(&quot;fullName&quot;).value;
+18 let city = document.getElementById(&quot;city&quot;).value;
+19 let age = document.getElementById(&quot;age&quot;).value;
+20 if (name.length == 0 || city.length == 0) {
+21 document.getElementById(&quot;msg&quot;).innerHTML = &quot;יש למלא שם ועיר&quot;;
+22 return false;
+23 }
+24 if (isNaN(age) || age &lt; 1 || age &gt; 120) {
+25 document.getElementById(&quot;msg&quot;).innerHTML = &quot;גיל בין 1 ל-120&quot;;
+26 return false;
+27 }
+28 return true;
+29 }
+30 &lt;/script&gt;</code></pre>
+<p><strong>Pages/Logout.cshtml.cs</strong> (ו-Logout.cshtml שבו רק @page
+ו-@model)</p>
+<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
+2 using Microsoft.AspNetCore.Mvc.RazorPages;
+3
+4 namespace MySite.Pages;
+5
+6 public class LogoutModel : PageModel
+7 {
+8 public IActionResult OnGet()
+9 {
+10 HttpContext.Session.Clear();
+11 return RedirectToPage(&quot;/Index&quot;);
+12 }
+13 }</code></pre>
+<p><strong>Pages/Shared/_Menu.cshtml</strong></p>
+<pre class="csharp"><code>1 @* Shared menu: put &lt;partial name=&quot;_Menu&quot; /&gt; inside the body of _Layout.cshtml *@
+2 @{
+3 string? user = Context.Session.GetString(&quot;user&quot;);
+4 bool isAdmin = Context.Session.GetString(&quot;isAdmin&quot;) == &quot;1&quot;;
+5 }
+6 &lt;nav class=&quot;menu&quot;&gt;
+7 &lt;a href=&quot;/&quot;&gt;דף הבית&lt;/a&gt;
+8 @if (user == null)
+9 {
+10 &lt;a href=&quot;/Register&quot;&gt;הרשמה&lt;/a&gt;
+11 &lt;a href=&quot;/Login&quot;&gt;כניסה&lt;/a&gt;
+12 }
+13 else
+14 {
+15 &lt;a href=&quot;/List&quot;&gt;רשימת משתמשים&lt;/a&gt;
+16 @if (isAdmin)
+17 {
+18 &lt;span class=&quot;badge&quot;&gt;מנהל&lt;/span&gt;
+19 }
+20 &lt;span&gt;שלום @user&lt;/span&gt;
+21 &lt;a href=&quot;/Logout&quot;&gt;יציאה&lt;/a&gt;
+22 }
+23 &lt;/nav&gt;</code></pre>
+<p><strong>wwwroot/css/polish.css</strong></p>
+<pre class="csharp"><code>1 /* Session 14: small polish, add &lt;link rel=&quot;stylesheet&quot; href=&quot;~/css/polish.css&quot; /&gt; to _Layout */
+2 body { direction: rtl; font-family: Arial, sans-serif; }
+3 .menu { display: flex; gap: 16px; padding: 10px 16px; background: #14213D; }
+4 .menu a, .menu span { color: #F7F5EF; text-decoration: none; }
+5 .menu a:hover { text-decoration: underline; }
+6 .badge { background: #E07A1F; padding: 0 8px; border-radius: 6px; }
+7 table { border-collapse: collapse; }
+8 th, td { padding: 6px 12px; }
+9 th { background: #EFEBE1; }
+10 td form { display: inline; }
+11 #msg { color: #B00020; }</code></pre>
+
+</main></body></html>

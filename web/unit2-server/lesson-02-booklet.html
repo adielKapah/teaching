@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 2 – צד שרת: חוברת עבודה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../web/index.html">תכנות בסביבת האינטרנט</a> › <a href="../../web/unit2-server/index.html">יחידה 2: צד שרת</a></nav>
+<p class="dl">⬇ <a href="lesson-02-booklet.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-2-צד-שרת-חוברת-עבודה">יחידה 2 – צד שרת: חוברת עבודה</h1>
+<p>שם: ____________________ כיתה: ______</p>
+<p>החוברת מלווה את מפגשים 7–9. בכל מפגש התרגילים עולים ברמה, והאחרון הוא
+תמיד משימה לאתר האישי שלכם.</p>
+<ul>
+<li><p>עובדים בפרויקט MySite שנבנה מקבצי ההתחלה. כל תשובה עם קוד בודקים
+בהרצה (F5) ובדף View Source.</p></li>
+<li><p>בתרגילי "מה יוצג?" כותבים קודם תשובה על הנייר, ורק אחר כך
+מריצים.</p></li>
+<li><p>בינה מלאכותית ביחידה הזאת: רק כמורה פרטי שמסביר. מותר לשאול "למה
+זה לא עובד", אסור לבקש שתכתוב לכם את הקוד.</p></li>
+</ul>
+<h2 id="מפגש-7-הדף-הראשון-בשרת">מפגש 7: הדף הראשון בשרת</h2>
+<p>כל דף ב-Razor Pages בנוי משני קבצים: Hello.cshtml הוא ה-HTML,
+ו-Hello.cshtml.cs הוא הקוד ב-C#‎ שרץ בשרת לפני שהדף נשלח. הפעולה OnGet
+רצה כשהדפדפן מבקש את הדף, ו-@Model מכניס ל-HTML ערכים מהקוד.</p>
+<h3 id="תרגיל-1">תרגיל 1 ▂</h3>
+<p>לאיזה קובץ שייכת כל שורה? כתבו ליד כל שורה cshtml או cshtml.cs.</p>
+<table>
+<colgroup>
+<col style="width: 81%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>קובץ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>&lt;h1&gt;@Model.Title&lt;/h1&gt;</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>public void OnGet()</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>@page</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>public string Title { get; set; } = "";</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>namespace MySite.Pages;</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>@model HelloModel</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-2">תרגיל 2 ▂</h3>
+<p>מה יוצג בדף?</p>
+<pre class="csharp"><code>public void OnGet()
+{
+Title = &quot;Hiking in Israel&quot;;
+Count = 3;
+}</code></pre>
+<pre class="csharp"><code>&lt;h1&gt;@Model.Title&lt;/h1&gt;
+&lt;p&gt;We have @Model.Count trails.&lt;/p&gt;</code></pre>
+<p>תשובה: ____________________________________________</p>
+<h3 id="תרגיל-3">תרגיל 3 ▂▄</h3>
+<p>ב-OnGet כתוב Hour = 9;. התלמידה פותחת View Source. מה בדיוק היא רואה
+במקום הקוד הזה?</p>
+<pre class="csharp"><code>@if (Model.Hour &lt; 12)
+{
+&lt;p&gt;Good morning&lt;/p&gt;
+}
+else
+{
+&lt;p&gt;Good evening&lt;/p&gt;
+}</code></pre>
+<p>תשובה: ____________________________________________</p>
+<p>איפה נמצא ה-if? למה הדפדפן לא רואה אותו?</p>
+<h3 id="תרגיל-4">תרגיל 4 ▂▄</h3>
+<p>ב-OnGet כתוב Count = 4;. כמה תגיות li יהיו ב-View Source, ומה כתוב
+בכל אחת?</p>
+<pre class="csharp"><code>&lt;ul&gt;
+@for (int i = 1; i &lt;= Model.Count; i++)
+{
+&lt;li&gt;Trail @i&lt;/li&gt;
+}
+&lt;/ul&gt;</code></pre>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 74%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>כמה li</th>
+<th>מה כתוב באחרונה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-5-מצאו-את-השגיאה">תרגיל 5 ▂▄ מצאו את השגיאה</h3>
+<p>במודל יש מאפיין אחד: public string Title { get; set; }. הפרויקט לא
+מתקמפל. באילו שורות יש שגיאה, ואיך מתקנים?</p>
+<pre class="csharp"><code>1 @page
+2 @model HelloModel
+3 &lt;h1&gt;@Model.title&lt;/h1&gt;
+4 &lt;p&gt;@Title&lt;/p&gt;
+5 &lt;p&gt;@Model.Title&lt;/p&gt;</code></pre>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 43%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>מה הבעיה</th>
+<th>תיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-6-השלימו-את-הקוד">תרגיל 6 ▂▄ השלימו את הקוד</h3>
+<p>השלימו את OnGet כך שהמאפיין Greeting יקבל Good morning לפני 12:00,
+Good afternoon מ-12:00 עד לפני 18:00, ו-Good evening משעה 18:00. היעזרו
+ב-DateTime.Now.Hour.</p>
+<pre class="csharp"><code>public string Greeting { get; set; } = &quot;&quot;;
+
+public void OnGet()
+{
+int hour = ____________________;
+
+____________________________________
+
+____________________________________
+
+____________________________________
+}</code></pre>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>השעה בשרת</th>
+<th>מה יוצג</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>08:15</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>12:00</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>21:40</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-7-מלכודת">תרגיל 7 ▂▄▆ מלכודת</h3>
+<p>ב-OnGet כתוב Price = 50;. מה יוצג בכל שורה? הסבירו את ההבדל.</p>
+<pre class="csharp"><code>&lt;p&gt;Price: @Model.Price * 2&lt;/p&gt;
+&lt;p&gt;Price: @(Model.Price * 2)&lt;/p&gt;</code></pre>
+<table>
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 51%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>מה יוצג</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ראשונה</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>שנייה</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>ההסבר: ____________________________________________</p>
+<h3 id="תרגיל-8-לאתר-האישי">תרגיל 8 ▂▄▆ לאתר האישי</h3>
+<ol type="1">
+<li><p>העבירו את תוכן ה-body של דף הבית מיחידה 1 לקובץ Index.cshtml, ואת
+style.css לתיקייה wwwroot/css.</p></li>
+<li><p>הוסיפו למודל מאפיין Greeting (כמו בתרגיל 6) ומאפיין ServerTime עם
+השעה בשרת, והציגו את שניהם בדף.</p></li>
+<li><p>פתחו View Source ורעננו את הדף פעמיים. מה השתנה ב-View Source,
+ולמה אין שם C#‎?</p></li>
+</ol>
+<h2 id="מפגש-8-טופס-שנשלח-לשרת">מפגש 8: טופס שנשלח לשרת</h2>
+<p>טופס עם method="post" מפעיל בשרת את OnPost. כל input עם name מתחבר
+למאפיין עם [BindProperty] באותו שם. אחרי שמירה מוצלחת עוברים לדף אחר עם
+RedirectToPage, ואחרי שגיאה מחזירים את אותו דף עם Page() והודעה.</p>
+<h3 id="תרגיל-1-1">תרגיל 1 ▂</h3>
+<p>איזו פעולה תרוץ בשרת: OnGet או OnPost?</p>
+<table>
+<colgroup>
+<col style="width: 78%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה קרה</th>
+<th>פעולה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>הקלדתי בשורת הכתובת /Register ולחצתי Enter</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>מילאתי את הטופס ולחצתי Send</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>לחצתי על קישור לדף Register בתפריט</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>השרת החזיר RedirectToPage("/Thanks") והדפדפן עבר לדף Thanks</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-2-1">תרגיל 2 ▂</h3>
+<p>במודל יש:</p>
+<pre class="csharp"><code>[BindProperty]
+public string FullName { get; set; } = &quot;&quot;;
+[BindProperty]
+public int Age { get; set; }</code></pre>
+<p>מה צריך לכתוב ב-name של כל שדה בטופס?</p>
+<pre class="csharp"><code>&lt;input type=&quot;text&quot; name=&quot;__________&quot; /&gt;
+&lt;input type=&quot;text&quot; name=&quot;__________&quot; /&gt;</code></pre>
+<h3 id="תרגיל-3-מה-יוצג">תרגיל 3 ▂▄ מה יוצג?</h3>
+<p>המשתמש הקליד בשם Noa ובגיל 16, ולחץ Send.</p>
+<pre class="csharp"><code>public void OnPost()
+{
+Message = &quot;Hello &quot; + FullName + &quot;, next year you will be &quot; + Age + 1;
+}</code></pre>
+<pre class="csharp"><code>&lt;p&gt;@Model.Message&lt;/p&gt;</code></pre>
+<p>תשובה: ____________________________________________</p>
+<p>מה צריך לשנות כדי שיוצג 17?</p>
+<p>תשובה: ____________________________________________</p>
+<h3 id="תרגיל-4-מצאו-את-השגיאה">תרגיל 4 ▂▄ מצאו את השגיאה</h3>
+<p>המשתמש מקליד Noa בשם ולוחץ Send, ובכל זאת מוצגת ההודעה Name is
+required. הפרויקט מתקמפל בלי שגיאות. מה הבעיה?</p>
+<pre class="csharp"><code>1 public class RegisterModel : PageModel
+2 {
+3 public string FullName { get; set; } = &quot;&quot;;
+4 public string Message { get; set; } = &quot;&quot;;
+5
+6 public void OnPost()
+7 {
+8 if (string.IsNullOrEmpty(FullName))
+9 {
+10 Message = &quot;Name is required&quot;;
+11 }
+12 }
+13 }</code></pre>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 36%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>מה חסר</th>
+<th>תיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-5-הדרך-השנייה">תרגיל 5 ▂▄ הדרך השנייה</h3>
+<p>בלי [BindProperty] אפשר לקרוא שדה ישירות מהבקשה. השלימו כך שהמשתנה
+city יקבל את מה שהוקלד בשדה City.</p>
+<pre class="csharp"><code>string city = ______________________________;</code></pre>
+<p>באיזו דרך עדיף להשתמש לשדה Age, ולמה?</p>
+<p>תשובה: ____________________________________________</p>
+<h3 id="תרגיל-6-השלימו-את-הקוד-1">תרגיל 6 ▂▄ השלימו את הקוד</h3>
+<p>השלימו את OnPost: אם השם ריק, או שהגיל קטן מ-12, מציגים הודעה ונשארים
+בדף. אחרת עוברים לדף Thanks.</p>
+<pre class="csharp"><code>public IActionResult OnPost()
+{
+if (______________________________)
+{
+Message = &quot;Name is required&quot;;
+return ________;
+}
+if (______________________________)
+{
+Message = &quot;You must be at least 12&quot;;
+return ________;
+}
+return ______________________________;
+}</code></pre>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 35%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קלט: שם</th>
+<th>קלט: גיל</th>
+<th>מה יקרה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Noa</td>
+<td>16</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>(ריק)</td>
+<td>16</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Noa</td>
+<td>9</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-7-מלכודת-1">תרגיל 7 ▂▄▆ מלכודת</h3>
+<p>בטופס שדה הגיל הוא type="text", ובמודל public int Age. בדיקת ה-JS
+כבויה. המשתמש מקליד abc בגיל ולוחץ Send.</p>
+<p>א. איזה ערך יהיה ב-Age בתוך OnPost?</p>
+<p>תשובה: ____________________________________________</p>
+<p>ב. אם הבדיקה ב-JS עובדת, למה צריך לבדוק שוב בשרת? תנו שתי סיבות.</p>
+<p>תשובה: ____________________________________________</p>
+<p>ג. אחרי שליחה מוצלחת OnPost עושה return Page() במקום RedirectToPage.
+המשתמש לוחץ F5. מה יקרה?</p>
+<p>תשובה: ____________________________________________</p>
+<h3 id="תרגיל-8-לאתר-האישי-1">תרגיל 8 ▂▄▆ לאתר האישי</h3>
+<ol type="1">
+<li><p>העבירו את טופס ההרשמה מיחידה 1 לקובץ Register.cshtml, עם
+method="post". את קובץ ה-JS שבודק את הטופס העבירו ל-wwwroot/js.</p></li>
+<li><p>במודל: מאפיין עם [BindProperty] לכל שדה, ו-Message
+להודעות.</p></li>
+<li><p>ב-OnPost: לפחות שלוש בדיקות. בשגיאה מציגים הודעה, ובהצלחה עוברים
+לדף Thanks.</p></li>
+<li><p>בדקו את הבדיקות בשרת: כבו את ה-JS (מחקו זמנית את onsubmit) ושלחו
+טופס ריק.</p></li>
+</ol>
+<p>בדיקה שעשיתי ומה קרה:
+____________________________________________</p>
+<h2 id="מפגש-9-session-והתחברות">מפגש 9: Session והתחברות</h2>
+<p>השרת שוכח הכול בין בקשה לבקשה. Session הוא "ארונית" בשרת לכל דפדפן:
+SetString שומר בה ערך, GetString קורא אותו, ו-Clear מרוקן אותה. כדי שזה
+יעבוד צריך שתי שורות ב-Program.cs: AddSession ו-UseSession.</p>
+<h3 id="תרגיל-1-2">תרגיל 1 ▂</h3>
+<p>במודל של הדף Counter יש שדה רגיל (לא static). המשתמש נכנס לדף ומרענן
+אותו שלוש פעמים. מה יוצג אחרי הרענון השלישי? הסבירו.</p>
+<pre class="csharp"><code>int field = 0;
+public int Field { get; set; }
+
+public void OnGet()
+{
+field++;
+Field = field;
+}</code></pre>
+<pre class="csharp"><code>&lt;p&gt;Instance field: @Model.Field&lt;/p&gt;</code></pre>
+<p>תשובה: ____________________________________________</p>
+<h3 id="תרגיל-2-מה-יוצג">תרגיל 2 ▂ מה יוצג?</h3>
+<p>בדף A כתוב ב-OnGet:</p>
+<pre class="csharp"><code>HttpContext.Session.SetString(&quot;city&quot;, &quot;Eilat&quot;);</code></pre>
+<p>בדף B כתוב ב-OnGet:</p>
+<pre class="csharp"><code>City = HttpContext.Session.GetString(&quot;city&quot;) ?? &quot;unknown&quot;;</code></pre>
+<p>הסימן ?? פירושו: אם מה שמשמאל הוא null, קח את מה שמימין.</p>
+<table>
+<colgroup>
+<col style="width: 65%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה עשינו</th>
+<th>מה יוצג בדף B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>דפדפן 1 נכנס לדף B</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>דפדפן 1 נכנס לדף A ואז לדף B</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>דפדפן 2 (מחשב אחר) נכנס לדף B</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-3-מצאו-את-השגיאה">תרגיל 3 ▂▄ מצאו את השגיאה</h3>
+<p>הפרויקט מתקמפל, אבל בכניסה לדף Members מופיעה השגיאה: Session has not
+been configured for this application or request. איזו שורה חסרה, ובאיזה
+קובץ ובאיזה מקום מוסיפים אותה?</p>
+<pre class="csharp"><code>1 var builder = WebApplication.CreateBuilder(args);
+2 builder.Services.AddRazorPages();
+3 builder.Services.AddSession();
+4 var app = builder.Build();
+5 app.UseStaticFiles();
+6 app.UseRouting();
+7 app.UseAuthorization();
+8 app.MapRazorPages();
+9 app.Run();</code></pre>
+<table>
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 65%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה חסר</th>
+<th>איפה מוסיפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-4-השלימו-את-הקוד">תרגיל 4 ▂▄ השלימו את הקוד</h3>
+<p>השלימו את OnGet של הדף Members: מי שלא התחבר מועבר לדף Login. מי
+שהתחבר רואה את שמו.</p>
+<pre class="csharp"><code>public string UserName { get; set; } = &quot;&quot;;
+
+public IActionResult OnGet()
+{
+string? user = ______________________________;
+if (______________)
+{
+return ______________________________;
+}
+UserName = user;
+return ________;
+}</code></pre>
+<h3 id="תרגיל-5-מצאו-את-השגיאה-1">תרגיל 5 ▂▄ מצאו את השגיאה</h3>
+<p>אין שגיאת קומפילציה, אבל כל אחד, גם מי שלא התחבר, רואה את הדף Members
+(עם Welcome ושם ריק). למה? תקנו.</p>
+<pre class="csharp"><code>1 public void OnGet()
+2 {
+3 string? user = HttpContext.Session.GetString(&quot;user&quot;);
+4 if (user == null)
+5 {
+6 RedirectToPage(&quot;/Login&quot;);
+7 }
+8 UserName = user;
+9 }</code></pre>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 40%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורות</th>
+<th>מה הבעיה</th>
+<th>תיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-6-static-מול-session">תרגיל 6 ▂▄ static מול Session</h3>
+<p>בדף Counter יש שני מונים. total הוא משתנה static, ו-mine נשמר
+ב-Session. כל כניסה לדף מוסיפה 1 לשניהם. השרת הופעל עכשיו.</p>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 22%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה קרה</th>
+<th>Total שמוצג</th>
+<th>Mine שמוצג</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>דנה נכנסת 3 פעמים (בכניסה השלישית)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>אחר כך יוסי נכנס פעמיים (בכניסה השנייה)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>מפעילים מחדש את השרת, ודנה נכנסת שוב</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>איזה מונה מתאים ל"כמה פעמים נצפה הדף באתר", ואיזה ל"כמה פעמים אתה
+ביקרת"?</p>
+<p>תשובה: ____________________________________________</p>
+<h3 id="תרגיל-7-מלכודת-2">תרגיל 7 ▂▄▆ מלכודת</h3>
+<p>השומר הזה לא עוצר אף אחד. למה? תקנו בשתי דרכים שונות.</p>
+<pre class="csharp"><code>1 public IActionResult OnGet()
+2 {
+3 string user = HttpContext.Session.GetString(&quot;user&quot;);
+4 if (user == &quot;&quot;)
+5 {
+6 return RedirectToPage(&quot;/Login&quot;);
+7 }
+8 UserName = user;
+9 return Page();
+10 }</code></pre>
+<p>למה: ____________________________________________</p>
+<p>תיקון 1: ____________________________________________</p>
+<p>תיקון 2: ____________________________________________</p>
+<h3 id="תרגיל-8-לאתר-האישי-2">תרגיל 8 ▂▄▆ לאתר האישי</h3>
+<ol type="1">
+<li><p>הוסיפו את AddSession ו-UseSession ל-Program.cs.</p></li>
+<li><p>דף Login עם משתמש קבוע (שם וסיסמה שתבחרו). בהצלחה: SetString
+ומעבר לדף Members. בכישלון: הודעה.</p></li>
+<li><p>דף Members (או דף אחר שמתאים לנושא האתר) שחסום למי שלא
+התחבר.</p></li>
+<li><p>דף Logout שמרוקן את ה-Session וחוזר לדף הבית.</p></li>
+<li><p>בתפריט ב-_Layout.cshtml הציגו את שם המשתמש המחובר.</p></li>
+</ol>
+<p>בדקו: פתחו חלון גלישה בסתר והקלידו ישר את הכתובת של Members. מה קרה?
+____________</p>
+<h2 id="שאלות-מסכמות">שאלות מסכמות</h2>
+<p>עונים על 2 מתוך 3 השאלות. כל שאלה 50 נקודות. מותר להיעזר בחוברת
+ובקבצי הפרויקט שלכם.</p>
+<h3 id="שאלה-1-מעקב-והנדסה-הפוכה">שאלה 1: מעקב והנדסה הפוכה</h3>
+<p>באתר יש שני דפים, Reg2 ו-Welcome. בטופס של Reg2 יש שני שדות: FullName
+ו-Age.</p>
+<pre class="csharp"><code>// Reg2.cshtml.cs
+1 [BindProperty]
+2 public string FullName { get; set; } = &quot;&quot;;
+3 [BindProperty]
+4 public int Age { get; set; }
+5 public string Message { get; set; } = &quot;&quot;;
+6
+7 public IActionResult OnPost()
+8 {
+9 if (FullName == null || FullName.Length &lt; 2)
+10 {
+11 Message = &quot;Name too short&quot;;
+12 return Page();
+13 }
+14 if (Age &lt; 12)
+15 {
+16 Message = &quot;Too young: &quot; + Age;
+17 return Page();
+18 }
+19 HttpContext.Session.SetString(&quot;name&quot;, FullName);
+20 return RedirectToPage(&quot;/Welcome&quot;);
+21 }</code></pre>
+<pre class="csharp"><code>// Welcome.cshtml.cs
+1 public string Name { get; set; } = &quot;&quot;;
+2
+3 public IActionResult OnGet()
+4 {
+5 string? name = HttpContext.Session.GetString(&quot;name&quot;);
+6 if (name == null)
+7 {
+8 return RedirectToPage(&quot;/Reg2&quot;);
+9 }
+10 Name = name;
+11 return Page();
+12 }</code></pre>
+<pre class="csharp"><code>&lt;!-- Welcome.cshtml --&gt;
+&lt;p&gt;Welcome back, @Model.Name&lt;/p&gt;</code></pre>
+<p>א. (20 נק') השלימו את הטבלה. בדיקת JS אין בדף הזה.</p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 10%" />
+<col style="width: 38%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>FullName</th>
+<th>Age</th>
+<th>איזה דף יוצג</th>
+<th>מה כתוב בו</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N</td>
+<td>16</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Noa</td>
+<td>10</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Noa</td>
+<td>abc</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Noa</td>
+<td>16</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>ב. (15 נק') הנדסה הפוכה: בדף מופיעה ההודעה Too young: 11. מה הוקלד
+בכל אחד מהשדות? תנו דוגמה אחת, והסבירו מה חייב להתקיים בשדה
+FullName.</p>
+<p>תשובה: ____________________________________________</p>
+<p>ג. (15 נק') נועה נרשמה בהצלחה. מה יקרה בכל מקרה, ולמה?</p>
+<table>
+<colgroup>
+<col style="width: 65%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה קרה</th>
+<th>איזה דף יוצג</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>נועה פותחת לשונית חדשה באותו דפדפן ומקלידה /Welcome</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>יוסי פותח /Welcome במחשב אחר</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-2-חידון-עם-שלושה-ניסיונות">שאלה 2: חידון עם שלושה
+ניסיונות</h3>
+<p>בונים דף Quiz עם השאלה What is the capital of Israel? ושדה
+Answer.</p>
+<p>א. (25 נק') כתבו את המודל QuizModel. ב-OnPost: תשובה Jerusalem מציגה
+Correct!. תשובה אחרת מגדילה ב-1 מונה ניסיונות שנשמר ב-Session ומציגה Try
+again. Tries left: ואת מספר הניסיונות שנשארו. אחרי 3 טעויות מוצגת ההודעה
+No more tries, גם אחרי רענון הדף (OnGet). רמז:
+HttpContext.Session.GetInt32("tries") ?? 0.</p>
+<p>ב. (25 נק') כתבו את Quiz.cshtml. הטופס מוצג רק אם נשארו ניסיונות,
+בעזרת @if על מאפיין של המודל.</p>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 18%" />
+<col style="width: 59%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ניסיון</th>
+<th>הקלט</th>
+<th>מה יוצג</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Haifa</td>
+<td>Try again. Tries left: 2</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>jerusalem</td>
+<td>Try again. Tries left: 1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Jerusalem</td>
+<td>Correct!</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Eilat</td>
+<td>No more tries (והטופס נעלם)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-3-דף-מנהל">שאלה 3: דף מנהל</h3>
+<p>באתר יש שני סוגי משתמשים. המשתמש admin הוא מנהל, וכל משתמש אחר הוא
+חבר רגיל. הסיסמה של כולם 1234.</p>
+<p>א. (20 נק') כתבו את OnPost של דף ההתחברות. אחרי סיסמה נכונה שומרים
+ב-Session שני ערכים: user עם שם המשתמש, ו-role עם admin או member. אחר
+כך עוברים לדף Members.</p>
+<p>ב. (10 נק') בדף AdminPanel כתבו פעולת עזר bool IsAdmin() שמחזירה true
+רק אם ב-Session ה-role הוא admin.</p>
+<p>ג. (20 נק') כתבו את OnGet של AdminPanel, שחייב להשתמש ב-IsAdmin מסעיף
+ב. מי שלא התחבר עובר לדף ההתחברות. מי שהתחבר ואינו מנהל עובר לדף
+Members. מנהל רואה את הדף.</p>
+<table>
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מי נכנס ל-AdminPanel</th>
+<th>מה יקרה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>אף אחד לא התחבר</td>
+<td>מעבר לדף ההתחברות</td>
+</tr>
+<tr class="even">
+<td>dana התחברה</td>
+<td>מעבר ל-Members</td>
+</tr>
+<tr class="odd">
+<td>admin התחבר</td>
+<td>הדף מוצג</td>
+</tr>
+</tbody>
+</table>
+<h1 id="פתרונות-ומחוון">פתרונות ומחוון</h1>
+<h2 id="פתרונות-מפגש-7">פתרונות מפגש 7</h2>
+<p>כל הפלטים כאן נבדקו בהרצה של פרויקט Razor Pages ב-.NET 8 ובדיקת
+ה-HTML שהשרת החזיר.</p>
+<p><strong>תרגיל 1.</strong> בקובץ cshtml: השורה עם h1, השורה @page
+והשורה @model. בקובץ cshtml.cs: OnGet, המאפיין Title וה-namespace. כלל
+אצבע: כל מה שהוא HTML או מתחיל ב-@ נמצא ב-cshtml.</p>
+<p><strong>תרגיל 2.</strong> כותרת Hiking in Israel, ומתחתיה We have 3
+trails.</p>
+<p><strong>תרגיל 3.</strong> ב-View Source מופיעה שורה אחת בלבד:</p>
+<pre class="csharp"><code>&lt;p&gt;Good morning&lt;/p&gt;</code></pre>
+<p>ה-if רץ בשרת לפני שהדף נשלח. הדפדפן מקבל רק את התוצאה, ולכן אי אפשר
+לראות או לשנות את הקוד מהדפדפן. זה ההבדל הגדול מ-JavaScript של יחידה 1,
+שנשלח לדפדפן ורץ שם.</p>
+<p><strong>תרגיל 4.</strong> ארבע תגיות li: Trail 1, Trail 2, Trail 3,
+Trail 4. האחרונה היא Trail 4.</p>
+<p><strong>תרגיל 5.</strong></p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 63%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>מה הבעיה</th>
+<th>תיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>אין מאפיין title באות קטנה. C#‎ מבחין בין אותיות גדולות לקטנות. שגיאה
+CS1061</td>
+<td>@Model.Title</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>בלי Model אין משתנה בשם Title בדף. שגיאה CS0103</td>
+<td>@Model.Title</td>
+</tr>
+</tbody>
+</table>
+<p>שורה 5 תקינה.</p>
+<p><strong>תרגיל 6.</strong></p>
+<pre class="csharp"><code>public void OnGet()
+{
+int hour = DateTime.Now.Hour;
+if (hour &lt; 12)
+Greeting = &quot;Good morning&quot;;
+else if (hour &lt; 18)
+Greeting = &quot;Good afternoon&quot;;
+else
+Greeting = &quot;Good evening&quot;;
+}</code></pre>
+<table>
+<colgroup>
+<col style="width: 53%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>השעה בשרת</th>
+<th>מה יוצג</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>08:15</td>
+<td>Good morning</td>
+</tr>
+<tr class="even">
+<td>12:00</td>
+<td>Good afternoon</td>
+</tr>
+<tr class="odd">
+<td>21:40</td>
+<td>Good evening</td>
+</tr>
+</tbody>
+</table>
+<p>שימו לב: זו השעה של <strong>השרת</strong>, לא של המשתמש. אם השרת
+בחו"ל, הברכה תהיה לפי השעון שלו.</p>
+<p><strong>תרגיל 7.</strong></p>
+<table>
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 51%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורה</th>
+<th>מה יוצג</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ראשונה</td>
+<td>Price: 50 * 2</td>
+</tr>
+<tr class="even">
+<td>שנייה</td>
+<td>Price: 100</td>
+</tr>
+</tbody>
+</table>
+<p>אחרי @ הביטוי נגמר ברווח הראשון. בשורה הראשונה Razor מחשב רק את
+Model.Price, ואת שאר השורה מעתיק כטקסט. כדי לחשב ביטוי שלם עוטפים אותו
+בסוגריים: @( ... ).</p>
+<p><strong>תרגיל 8 (בדיקה).</strong> הדף נפתח עם העיצוב מיחידה 1. הברכה
+והשעה מופיעות. ב-View Source השעה מופיעה כמספר (למשל 10:42) ומשתנה בכל
+רענון, ואין בו C#‎. טעויות נפוצות: נתיב CSS שגוי (צריך ~/css/style.css),
+והעתקה של head ו-html לתוך Index.cshtml במקום רק את תוכן ה-body.</p>
+<h2 id="פתרונות-מפגש-8">פתרונות מפגש 8</h2>
+<p><strong>תרגיל 1.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 49%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה קרה</th>
+<th>פעולה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>הקלדתי /Register ולחצתי Enter</td>
+<td>OnGet</td>
+</tr>
+<tr class="even">
+<td>מילאתי את הטופס ולחצתי Send</td>
+<td>OnPost</td>
+</tr>
+<tr class="odd">
+<td>לחצתי על קישור בתפריט</td>
+<td>OnGet (קישור הוא תמיד GET)</td>
+</tr>
+<tr class="even">
+<td>הדפדפן עבר לדף Thanks אחרי RedirectToPage</td>
+<td>OnGet של Thanks. השרת אומר לדפדפן "לך לכתובת אחרת", והדפדפן שולח
+בקשת GET חדשה</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 2.</strong> name="FullName" ו-name="Age". ההתאמה לא
+תלויה באותיות גדולות וקטנות (גם fullname עובד, נבדק), אבל עדיף לכתוב
+בדיוק כמו המאפיין.</p>
+<p><strong>תרגיל 3.</strong> יוצג Hello Noa, next year you will be 161.
+החיבור מתבצע משמאל לימין: קודם מחרוזת ועוד 16, ואז מחרוזת ועוד 1.
+התיקון: סוגריים סביב Age + 1, ואז יוצג 17.</p>
+<p><strong>תרגיל 4.</strong> חסר [BindProperty] מעל שורה 3. בלעדיו השרת
+לא ממלא את המאפיין מהטופס, FullName נשאר מחרוזת ריקה, ולכן תמיד מוצגת
+השגיאה.</p>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>string city = Request.Form[&quot;City&quot;].ToString();</code></pre>
+<p>ל-Age עדיף [BindProperty], כי הוא ממיר את הטקסט ל-int בעצמו. עם
+Request.Form מקבלים מחרוזת, וצריך int.Parse, שקורס על קלט כמו abc.</p>
+<p><strong>תרגיל 6.</strong></p>
+<pre class="csharp"><code>public IActionResult OnPost()
+{
+if (string.IsNullOrEmpty(FullName))
+{
+Message = &quot;Name is required&quot;;
+return Page();
+}
+if (Age &lt; 12)
+{
+Message = &quot;You must be at least 12&quot;;
+return Page();
+}
+return RedirectToPage(&quot;/Thanks&quot;);
+}</code></pre>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 13%" />
+<col style="width: 71%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שם</th>
+<th>גיל</th>
+<th>מה יקרה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Noa</td>
+<td>16</td>
+<td>מעבר לדף Thanks</td>
+</tr>
+<tr class="even">
+<td>(ריק)</td>
+<td>16</td>
+<td>נשארים בדף, Name is required</td>
+</tr>
+<tr class="odd">
+<td>Noa</td>
+<td>9</td>
+<td>נשארים בדף, You must be at least 12</td>
+</tr>
+</tbody>
+</table>
+<p>למה string.IsNullOrEmpty ולא השוואה למחרוזת ריקה: כששדה נשלח ריק,
+השרת שם בו null ולא מחרוזת ריקה. הבדיקה הזו תופסת את שני המקרים.</p>
+<p><strong>תרגיל 7.</strong></p>
+<p>א. Age יהיה 0. ההמרה של abc ל-int נכשלת, והמאפיין נשאר בערך ברירת
+המחדל (נבדק: ההודעה בדף הייתה Age must be between 12 and 120).</p>
+<p>ב. שתי סיבות מתוך: המשתמש יכול לכבות JS או למחוק את onsubmit ב-F12;
+אפשר לשלוח בקשה לשרת בלי דפדפן בכלל; קוד ה-JS גלוי ומשתנה, ורק הקוד בשרת
+בשליטה שלנו. בדיקה ב-JS היא נוחות למשתמש, ובדיקה בשרת היא אבטחה.</p>
+<p>ג. הדפדפן שואל אם לשלוח את הטופס שוב. אם המשתמש מאשר, OnPost רץ פעם
+נוספת. ביחידה 3 זה אומר שתי שורות זהות במסד הנתונים. RedirectToPage פותר
+את זה, כי אחריו הדף האחרון בדפדפן הוא GET.</p>
+<p><strong>תרגיל 8 (בדיקה).</strong> הטופס נשלח, כל שגיאה מציגה הודעה
+בלי לאבד את הדף, והצלחה מעבירה ל-Thanks. בבדיקה בלי JS ההודעה מגיעה
+מהשרת. טעויות נפוצות: input בלי name, נתיב שגוי לקובץ ה-JS (צריך
+~/js/register.js), ו-void OnPost שמנסה להחזיר RedirectToPage (שגיאת
+קומפילציה, צריך IActionResult).</p>
+<h2 id="פתרונות-מפגש-9">פתרונות מפגש 9</h2>
+<p><strong>תרגיל 1.</strong> יוצג Instance field: 1, בכל רענון. לכל בקשה
+השרת יוצר עצם חדש של המודל, ולכן field מתחיל שוב מ-0. זה stateless
+בפעולה (נבדק).</p>
+<p><strong>תרגיל 2.</strong></p>
+<table>
+<colgroup>
+<col style="width: 52%" />
+<col style="width: 47%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה עשינו</th>
+<th>מה יוצג בדף B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>דפדפן 1 נכנס לדף B</td>
+<td>unknown</td>
+</tr>
+<tr class="even">
+<td>דפדפן 1 נכנס לדף A ואז לדף B</td>
+<td>Eilat</td>
+</tr>
+<tr class="odd">
+<td>דפדפן 2 נכנס לדף B</td>
+<td>unknown, כי לכל דפדפן יש Session משלו</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 3.</strong> חסרה השורה app.UseSession(); בקובץ
+Program.cs. מוסיפים אותה אחרי שורה 6 (UseRouting) ולפני MapRazorPages.
+אם חסרה דווקא AddSession, האתר לא עולה בכלל ומופיעה שגיאה Unable to
+resolve service (נבדק).</p>
+<p><strong>תרגיל 4.</strong></p>
+<pre class="csharp"><code>public IActionResult OnGet()
+{
+string? user = HttpContext.Session.GetString(&quot;user&quot;);
+if (user == null)
+{
+return RedirectToPage(&quot;/Login&quot;);
+}
+UserName = user;
+return Page();
+}</code></pre>
+<p><strong>תרגיל 5.</strong></p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 44%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שורות</th>
+<th>מה הבעיה</th>
+<th>תיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 ו-6</td>
+<td>RedirectToPage רק יוצרת תשובת הפניה. בלי return התשובה נזרקת, והקוד
+ממשיך להציג את הדף</td>
+<td>מחליפים את void ב-IActionResult, כותבים return לפני RedirectToPage,
+ובסוף מוסיפים return Page();</td>
+</tr>
+</tbody>
+</table>
+<p>נבדק: עם הקוד השגוי משתמש שלא התחבר קיבל את הדף עם Welcome ושם
+ריק.</p>
+<p><strong>תרגיל 6.</strong></p>
+<table>
+<colgroup>
+<col style="width: 76%" />
+<col style="width: 12%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה קרה</th>
+<th>Total</th>
+<th>Mine</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>דנה, כניסה שלישית</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>יוסי, כניסה שנייה</td>
+<td>5</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>אחרי הפעלה מחדש, דנה נכנסת</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>אחרי הפעלה מחדש שני המונים מתאפסים: static נמחק, וגם ה-Session נשמר
+בזיכרון השרת. מה שצריך לשרוד, כמו משתמשים רשומים, נשמר במסד נתונים
+(יחידה 3). total הוא "כמה פעמים נצפה הדף באתר", ו-mine הוא "כמה פעמים
+אתה ביקרת". נבדק: דפדפן A נכנס 3 פעמים, ודפדפן B ראה בכניסה השנייה Total
+5 ו-Mine 2.</p>
+<p><strong>תרגיל 7.</strong> כשלא נשמר דבר, GetString מחזירה null, ולא
+מחרוזת ריקה. null שונה ממחרוזת ריקה, ולכן התנאי לא מתקיים ומי שלא התחבר
+רואה את הדף. המהדר גם מזהיר על שורה 3 (CS8600), וזה רמז.</p>
+<ul>
+<li><p>תיקון 1: התנאי user == null.</p></li>
+<li><p>תיקון 2: התנאי string.IsNullOrEmpty(user), שתופס גם null וגם
+מחרוזת ריקה.</p></li>
+</ul>
+<p><strong>תרגיל 8 (בדיקה).</strong> בחלון בסתר, הכתובת /Members מעבירה
+לדף Login. אחרי התחברות השם מופיע בתפריט. אחרי Logout הכתובת /Members
+שוב מעבירה ל-Login. טעויות נפוצות: AddSession בלי UseSession, שם מפתח
+שונה בין SetString ל-GetString ("user" מול "User"; כאן יש הבחנה בין
+אותיות), ו-void OnGet כמו בתרגיל 5.</p>
+<h2 id="פתרונות-ומחוון-לשאלות-המסכמות">פתרונות ומחוון לשאלות
+המסכמות</h2>
+<p>כל הפתרונות רצו בפרויקט אמיתי, וכל שורה בטבלאות נבדקה בשליחת
+הטופס.</p>
+<h3 id="שאלה-1">שאלה 1</h3>
+<p>א.</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 13%" />
+<col style="width: 21%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>FullName</th>
+<th>Age</th>
+<th>דף</th>
+<th>מה כתוב</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N</td>
+<td>16</td>
+<td>Reg2</td>
+<td>Name too short</td>
+</tr>
+<tr class="even">
+<td>Noa</td>
+<td>10</td>
+<td>Reg2</td>
+<td>Too young: 10</td>
+</tr>
+<tr class="odd">
+<td>Noa</td>
+<td>abc</td>
+<td>Reg2</td>
+<td>Too young: 0</td>
+</tr>
+<tr class="even">
+<td>Noa</td>
+<td>16</td>
+<td>Welcome</td>
+<td>Welcome back, Noa</td>
+</tr>
+</tbody>
+</table>
+<p>ב. בגיל הוקלד 11, ובשם הוקלדו לפחות שני תווים, למשל Dan. אם השם קצר
+יותר, הקוד עוצר כבר בבדיקה הראשונה ולא מגיע לבדיקת הגיל.</p>
+<p>ג. בלשונית חדשה באותו דפדפן מוצג Welcome back, Noa, כי העוגייה שמזהה
+את ה-Session משותפת לכל הלשוניות. במחשב אחר אין את העוגייה, GetString
+מחזירה null, ויוסי מועבר ל-Reg2.</p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 16%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>נקודות</th>
+<th>הורדות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>א: ארבע שורות</td>
+<td>20</td>
+<td>5 לכל שורה. בשורת abc, על Too young בלי 0: מורידים 3</td>
+</tr>
+<tr class="even">
+<td>ב: קלט תקין</td>
+<td>10</td>
+<td>בלי הסבר על השם: מורידים 4</td>
+</tr>
+<tr class="odd">
+<td>ב: הסבר סדר הבדיקות</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>ג: שני מקרים עם נימוק</td>
+<td>15</td>
+<td>תשובה נכונה בלי נימוק: 4 מכל מקרה</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-2">שאלה 2</h3>
+<p>א.</p>
+<pre class="csharp"><code>public class QuizModel : PageModel
+{
+[BindProperty]
+public string Answer { get; set; } = &quot;&quot;;
+public string Message { get; set; } = &quot;&quot;;
+public int Tries { get; set; }
+
+public void OnGet()
+{
+Tries = HttpContext.Session.GetInt32(&quot;tries&quot;) ?? 0;
+if (Tries &gt;= 3)
+{
+Message = &quot;No more tries&quot;;
+}
+}
+
+public void OnPost()
+{
+Tries = HttpContext.Session.GetInt32(&quot;tries&quot;) ?? 0;
+if (Tries &gt;= 3)
+{
+Message = &quot;No more tries&quot;;
+return;
+}
+if (Answer == &quot;Jerusalem&quot;)
+{
+Message = &quot;Correct!&quot;;
+}
+else
+{
+Tries++;
+HttpContext.Session.SetInt32(&quot;tries&quot;, Tries);
+if (Tries &gt;= 3)
+Message = &quot;No more tries&quot;;
+else
+Message = &quot;Try again. Tries left: &quot; + (3 - Tries);
+}
+}
+}</code></pre>
+<p>ב.</p>
+<pre class="csharp"><code>@page
+@model QuizModel
+
+&lt;h1&gt;What is the capital of Israel?&lt;/h1&gt;
+
+@if (Model.Tries &lt; 3)
+{
+&lt;form method=&quot;post&quot;&gt;
+&lt;input type=&quot;text&quot; name=&quot;Answer&quot; /&gt;
+&lt;input type=&quot;submit&quot; value=&quot;Check&quot; /&gt;
+&lt;/form&gt;
+}
+
+&lt;p&gt;@Model.Message&lt;/p&gt;</code></pre>
+<p>נבדק בהרצה: הפלטים בטבלה שבשאלה התקבלו בדיוק, ואחרי שלוש טעויות הטופס
+נעלם גם ב-GET. jerusalem באות קטנה נחשבת טעות, כי ההשוואה מבחינה בין
+אותיות גדולות לקטנות.</p>
+<table>
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 16%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>נקודות</th>
+<th>הורדות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מאפיין Answer עם [BindProperty]</td>
+<td>4</td>
+<td>בלי [BindProperty]: מורידים 4</td>
+</tr>
+<tr class="even">
+<td>קריאת המונה מ-Session עם ערך ברירת מחדל</td>
+<td>5</td>
+<td>בלי ?? 0: מורידים 2</td>
+</tr>
+<tr class="odd">
+<td>הגדלה ושמירה ב-Session בכל טעות</td>
+<td>6</td>
+<td>שוכחים SetInt32: מורידים 6</td>
+</tr>
+<tr class="even">
+<td>הודעות נכונות כולל מספר הניסיונות</td>
+<td>5</td>
+<td>בלי סוגריים סביב 3 פחות Tries: מורידים 2</td>
+</tr>
+<tr class="odd">
+<td>OnGet שממלא את Tries</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>cshtml: טופס עם method="post" ו-name נכון</td>
+<td>10</td>
+<td>name שגוי: מורידים 5</td>
+</tr>
+<tr class="odd">
+<td>cshtml: @if על Model.Tries והצגת Message</td>
+<td>15</td>
+<td>Tries בלי Model: מורידים 5</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-3">שאלה 3</h3>
+<p>א.</p>
+<pre class="csharp"><code>public IActionResult OnPost()
+{
+if (Password != &quot;1234&quot;)
+{
+Message = &quot;Wrong password&quot;;
+return Page();
+}
+HttpContext.Session.SetString(&quot;user&quot;, UserName);
+if (UserName == &quot;admin&quot;)
+HttpContext.Session.SetString(&quot;role&quot;, &quot;admin&quot;);
+else
+HttpContext.Session.SetString(&quot;role&quot;, &quot;member&quot;);
+return RedirectToPage(&quot;/Members&quot;);
+}</code></pre>
+<p>ב.</p>
+<pre class="csharp"><code>bool IsAdmin()
+{
+return HttpContext.Session.GetString(&quot;role&quot;) == &quot;admin&quot;;
+}</code></pre>
+<p>ג.</p>
+<pre class="csharp"><code>public IActionResult OnGet()
+{
+if (HttpContext.Session.GetString(&quot;user&quot;) == null)
+{
+return RedirectToPage(&quot;/Login&quot;);
+}
+if (!IsAdmin())
+{
+return RedirectToPage(&quot;/Members&quot;);
+}
+return Page();
+}</code></pre>
+<p>נבדק: בלי התחברות מעבר לדף ההתחברות; dana מועברת ל-Members; admin
+רואה את הדף.</p>
+<table>
+<colgroup>
+<col style="width: 45%" />
+<col style="width: 16%" />
+<col style="width: 37%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>נקודות</th>
+<th>הורדות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>א: בדיקת סיסמה והודעה</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>א: שמירת user ו-role</td>
+<td>10</td>
+<td>רק אחד מהם: מורידים 5</td>
+</tr>
+<tr class="odd">
+<td>א: RedirectToPage עם return</td>
+<td>5</td>
+<td>בלי return: מורידים 5</td>
+</tr>
+<tr class="even">
+<td>ב: IsAdmin מחזירה bool מה-Session</td>
+<td>10</td>
+<td>מחזירה מחרוזת במקום bool: מורידים 5</td>
+</tr>
+<tr class="odd">
+<td>ג: בדיקת null ומעבר להתחברות</td>
+<td>7</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>ג: שימוש ב-IsAdmin ומעבר ל-Members</td>
+<td>8</td>
+<td>כתיבה מחדש במקום קריאה ל-IsAdmin: מורידים 5</td>
+</tr>
+<tr class="odd">
+<td>ג: טיפוס IActionResult ו-return Page()</td>
+<td>5</td>
+<td>void: מורידים 5</td>
+</tr>
+</tbody>
+</table>
+
+</main></body></html>

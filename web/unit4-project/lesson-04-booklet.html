@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 4 – פרויקט: חוברת עבודה</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../web/index.html">תכנות בסביבת האינטרנט</a> › <a href="../../web/unit4-project/index.html">יחידה 4: פרויקט</a></nav>
+<p class="dl">⬇ <a href="lesson-04-booklet.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-4-פרויקט-חוברת-עבודה">יחידה 4 – פרויקט: חוברת עבודה</h1>
+<p>שם: ____________________ כיתה: ________</p>
+<h2 id="לפני-שמתחילים">לפני שמתחילים</h2>
+<p>ביחידה הזאת משלימים את האתר האישי ומציגים אותו. בכל מפגש התרגילים
+מסודרים מהקל לקשה, והאחרון הוא תמיד משימה באתר שלכם.</p>
+<p>מותר לעבוד עם בינה מלאכותית ככותב שותף. בהגנה בעל פה תצטרכו להסביר כל
+שורה באתר, כולל שורות שהיא כתבה. אם אתם לא יכולים להסביר שורה, אל תשאירו
+אותה.</p>
+<p>הטבלה שבה משתמשים בכל החוברת:</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 16%" />
+<col style="width: 26%" />
+<col style="width: 23%" />
+<col style="width: 9%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Id</th>
+<th>UserName</th>
+<th>FullName</th>
+<th>City</th>
+<th>Age</th>
+<th>IsAdmin</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>admin</td>
+<td>מנהל האתר</td>
+<td>ירושלים</td>
+<td>40</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>dana</td>
+<td>דנה כהן</td>
+<td>חיפה</td>
+<td>17</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>yossi</td>
+<td>יוסי לוי</td>
+<td>תל אביב</td>
+<td>16</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>noa</td>
+<td>נועה פרץ</td>
+<td>חיפה</td>
+<td>18</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="מפגש-13-מחיקה-ועדכון-מדף-הרשימה">מפגש 13: מחיקה ועדכון מדף
+הרשימה</h2>
+<h3 id="תרגיל-1-מה-יוצג">תרגיל 1 ▂ מה יוצג?</h3>
+<p>מריצים את הפקודה על הטבלה שבתחילת החוברת. אילו שורות נשארות
+בטבלה?</p>
+<pre class="csharp"><code>1 DELETE FROM Users WHERE City = N&#39;חיפה&#39;;</code></pre>
+<h3 id="תרגיל-2-מה-יוצג">תרגיל 2 ▂ מה יוצג?</h3>
+<p>מריצים את שתי הפקודות זו אחר זו. מה יוצג?</p>
+<pre class="csharp"><code>1 UPDATE Users SET Age = Age + 1 WHERE Id = 3;
+2 SELECT FullName, Age FROM Users WHERE Id = 3;</code></pre>
+<h3 id="תרגיל-3-מצא-את-השגיאה">תרגיל 3 ▂▄ מצא את השגיאה</h3>
+<p>המנהל רצה לשנות את העיר של דנה בלבד. אחרי השמירה כל המשתמשים גרים
+בנתניה. מה השגיאה ואיך מתקנים?</p>
+<pre class="csharp"><code>1 string sql = &quot;UPDATE Users SET City = @c&quot;;
+2 using SqlCommand cmd = new SqlCommand(sql, conn);
+3 cmd.Parameters.AddWithValue(&quot;@c&quot;, City);
+4 cmd.Parameters.AddWithValue(&quot;@id&quot;, Id);
+5 cmd.ExecuteNonQuery();</code></pre>
+<h3 id="תרגיל-4-מצא-את-השגיאה">תרגיל 4 ▂▄ מצא את השגיאה</h3>
+<p>לוחצים "מחיקה" ליד נועה. הדף חוזר לרשימה בלי שגיאה, אבל נועה עדיין
+שם. מה חסר בטופס?</p>
+<pre class="csharp"><code>1 &lt;form method=&quot;post&quot; asp-page=&quot;/Delete&quot;&gt;
+2 &lt;button type=&quot;submit&quot;&gt;מחיקה&lt;/button&gt;
+3 &lt;/form&gt;</code></pre>
+<pre class="csharp"><code>1 public IActionResult OnPost(int id)</code></pre>
+<h3 id="תרגיל-5-השלם-את-הקוד">תרגיל 5 ▂▄ השלם את הקוד</h3>
+<p>השלימו את OnPost בדף Delete: מי שאינו מנהל חוזר לדף הכניסה, ומי שמנהל
+מוחק את השורה שה-Id שלה הגיע מהטופס.</p>
+<pre class="csharp"><code>1 public IActionResult OnPost(int id)
+2 {
+3 if (__________________________________ != &quot;1&quot;)
+4 {
+5 return RedirectToPage(&quot;/Login&quot;);
+6 }
+7 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+8 conn.Open();
+9 string sql = &quot;______________________________&quot;;
+10 using SqlCommand cmd = new SqlCommand(sql, conn);
+11 cmd.Parameters.AddWithValue(______, ______);
+12 cmd.__________________();
+13 return RedirectToPage(&quot;/List&quot;);
+14 }</code></pre>
+<h3 id="תרגיל-6-מה-יוצג">תרגיל 6 ▂▄ מה יוצג?</h3>
+<p>דנה (משתמשת רגילה) נכנסת לדף הרשימה. כמה עמודות יש בטבלה שהיא רואה,
+ומה כתוב בשורת הכותרת?</p>
+<pre class="csharp"><code>1 &lt;tr&gt;
+2 &lt;th&gt;שם משתמש&lt;/th&gt;
+3 &lt;th&gt;שם מלא&lt;/th&gt;
+4 &lt;th&gt;עיר&lt;/th&gt;
+5 &lt;th&gt;גיל&lt;/th&gt;
+6 @if (Model.IsAdmin)
+7 {
+8 &lt;th&gt;ניהול&lt;/th&gt;
+9 }
+10 &lt;/tr&gt;</code></pre>
+<h3 id="תרגיל-7-מצא-את-השגיאה">תרגיל 7 ▂▄▆ מצא את השגיאה</h3>
+<p>בדף העריכה המנהל משנה את הגיל של יוסי ל-17 ולוחץ "שמירה". הדף חוזר
+לרשימה, אין שגיאה, ויוסי עדיין בן 16. הנה הטופס. מה חסר, ולמה אין
+שגיאה?</p>
+<pre class="csharp"><code>1 &lt;form method=&quot;post&quot;&gt;
+2 &lt;p&gt;שם מלא: &lt;input type=&quot;text&quot; name=&quot;FullName&quot; value=&quot;@Model.FullName&quot; /&gt;&lt;/p&gt;
+3 &lt;p&gt;עיר: &lt;input type=&quot;text&quot; name=&quot;City&quot; value=&quot;@Model.City&quot; /&gt;&lt;/p&gt;
+4 &lt;p&gt;גיל: &lt;input type=&quot;number&quot; name=&quot;Age&quot; value=&quot;@Model.Age&quot; /&gt;&lt;/p&gt;
+5 &lt;button type=&quot;submit&quot;&gt;שמירה&lt;/button&gt;
+6 &lt;/form&gt;</code></pre>
+<h3 id="תרגיל-8-משימה-לאתר-שלכם">תרגיל 8 ▂▄▆ משימה לאתר שלכם</h3>
+<ol type="1">
+<li><p>הוסיפו לדף הרשימה עמודת "ניהול" שרק המנהל רואה, עם קישור עריכה
+וכפתור מחיקה.</p></li>
+<li><p>בנו את Delete ואת Edit לפי קבצי ההתחלה (TODO 1–12).</p></li>
+<li><p>הוסיפו לכפתור המחיקה חלון אישור עם confirm.</p></li>
+<li><p>אתגר: המנהל לא יכול למחוק את עצמו. רמז: ב-Session שמור שם המשתמש
+של מי שמחובר.</p></li>
+</ol>
+<h2 id="מפגש-14-ליטוש-xml-ו-json">מפגש 14: ליטוש, XML ו-JSON</h2>
+<h3 id="תרגיל-1-מה-יוצג-1">תרגיל 1 ▂ מה יוצג?</h3>
+<p>זה המשתמש דנה בפורמט JSON. מה הגיל שלה, ומה סוג הערך של Age: מספר או
+מחרוזת?</p>
+<pre class="csharp"><code>1 {
+2 &quot;Id&quot;: 2,
+3 &quot;UserName&quot;: &quot;dana&quot;,
+4 &quot;City&quot;: &quot;חיפה&quot;,
+5 &quot;Age&quot;: 17
+6 }</code></pre>
+<h3 id="תרגיל-2-כתבו-בשני-הפורמטים">תרגיל 2 ▂ כתבו בשני הפורמטים</h3>
+<p>כתבו את יוסי (שורה 3 בטבלה) פעם ב-JSON ופעם ב-XML, עם השדות UserName,
+City ו-Age.</p>
+<h3 id="תרגיל-3-מצא-את-השגיאה-1">תרגיל 3 ▂▄ מצא את השגיאה</h3>
+<p>כל אחת משלוש השורות היא JSON לא תקין. מצאו בכל אחת את השגיאה.</p>
+<pre class="csharp"><code>1 {&#39;UserName&#39;: &#39;noa&#39;}
+2 {UserName: &quot;noa&quot;}
+3 {&quot;UserName&quot;: &quot;noa&quot;, &quot;Age&quot;: 18,}</code></pre>
+<h3 id="תרגיל-4-מצא-את-השגיאה-1">תרגיל 4 ▂▄ מצא את השגיאה</h3>
+<p>מצאו שתי שגיאות ב-XML הזה.</p>
+<pre class="csharp"><code>1 &lt;users&gt;
+2 &lt;user&gt;
+3 &lt;UserName&gt;noa&lt;/username&gt;
+4 &lt;City&gt;חיפה&lt;/City&gt;
+5 &lt;/user&gt;
+6 &lt;/Users&gt;</code></pre>
+<h3 id="תרגיל-5-מה-יוצג">תרגיל 5 ▂▄ מה יוצג?</h3>
+<p>זה התפריט המשותף. אילו קישורים יראה כל אחד: אורח שלא נכנס, דנה
+(משתמשת רגילה), ו-admin?</p>
+<pre class="csharp"><code>1 @if (user == null)
+2 {
+3 &lt;a href=&quot;/Register&quot;&gt;הרשמה&lt;/a&gt;
+4 &lt;a href=&quot;/Login&quot;&gt;כניסה&lt;/a&gt;
+5 }
+6 else
+7 {
+8 &lt;a href=&quot;/List&quot;&gt;רשימת משתמשים&lt;/a&gt;
+9 @if (isAdmin)
+10 {
+11 &lt;span class=&quot;badge&quot;&gt;מנהל&lt;/span&gt;
+12 }
+13 &lt;a href=&quot;/Logout&quot;&gt;יציאה&lt;/a&gt;
+14 }</code></pre>
+<h3 id="תרגיל-6-מה-יקרה">תרגיל 6 ▂▄ מה יקרה?</h3>
+<p>בקובץ appsettings.json שיניתם את שם המפתח SiteDb ל-MyDb, ולא נגעתם
+בשום דבר אחר. מה יקרה כשתפתחו את דף הרשימה, ולמה?</p>
+<pre class="csharp"><code>1 {
+2 &quot;ConnectionStrings&quot;: {
+3 &quot;MyDb&quot;: &quot;Server=(localdb)\\MSSQLLocalDB;Database=SiteDb;Trusted_Connection=True;&quot;
+4 }
+5 }</code></pre>
+<pre class="csharp"><code>1 MySite.Db.ConnectionString = builder.Configuration.GetConnectionString(&quot;SiteDb&quot;) ?? &quot;&quot;;</code></pre>
+<h3 id="תרגיל-7-השלם-את-הקוד">תרגיל 7 ▂▄ השלם את הקוד</h3>
+<p>כשאין אף משתמש בטבלה, דף הרשימה מציג טבלה ריקה עם כותרות בלבד. השלימו
+כך שתוצג במקומה ההודעה "עדיין אין משתמשים רשומים."</p>
+<pre class="csharp"><code>1 @if (______________________)
+2 {
+3 &lt;p&gt;עדיין אין משתמשים רשומים.&lt;/p&gt;
+4 }
+5 else
+6 {
+7 &lt;table border=&quot;1&quot;&gt; ... &lt;/table&gt;
+8 }</code></pre>
+<h3 id="תרגיל-8-משימה-לאתר-שלכם-רשימת-ליטוש">תרגיל 8 ▂▄▆ משימה לאתר
+שלכם: רשימת ליטוש</h3>
+<p>עברו על הרשימה וסמנו כל מה שכבר עובד באתר שלכם. את מה שלא מסומן
+מתקנים היום.</p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />התפריט המשותף מופיע בכל ארבעת
+הדפים ומשתנה לפי הכניסה</label></p></li>
+<li><p><label><input type="checkbox" />יש קישור "יציאה" שמנקה את
+ה-Session</label></p></li>
+<li><p><label><input type="checkbox" />כל הדפים בעברית, מימין לשמאל, עם
+כותרת h1</label></p></li>
+<li><p><label><input type="checkbox" />לכל טופס יש הודעת שגיאה ברורה, גם
+מ-JS וגם מהשרת</label></p></li>
+<li><p><label><input type="checkbox" />דף הרשימה מציג הודעה כשאין
+נתונים</label></p></li>
+<li><p><label><input type="checkbox" />אין קישור שמוביל לדף שלא קיים
+(לחצו על כולם)</label></p></li>
+<li><p><label><input type="checkbox" />קובץ CSS אחד מחובר ל-_Layout, בלי
+style בתוך התגיות</label></p></li>
+<li><p><label><input type="checkbox" />הסרתם מהאתר קישורים ודפים שהגיעו
+עם התבנית (Privacy)</label></p></li>
+</ul>
+<h2 id="מפגש-15-בדיקה-הדדית">מפגש 15: בדיקה הדדית</h2>
+<h3 id="תרגיל-1-מה-צריך-לקרות">תרגיל 1 ▂ מה צריך לקרות?</h3>
+<p>לפני שבודקים אתר של חבר, כתבו מה אתר תקין צריך לעשות בכל מקרה.</p>
+<table>
+<colgroup>
+<col style="width: 63%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה עושים</th>
+<th>מה צריך לקרות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מתנתקים ומקלידים בכתובת /List</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>נכנסים כדנה ומקלידים /Edit?id=4</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>נרשמים עם שם משתמש שכבר קיים</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>לוחצים "מחיקה" ואז "ביטול" בחלון האישור</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-2-כתבו-דיווח-על-באג">תרגיל 2 ▂ כתבו דיווח על באג</h3>
+<p>הדיווח "ההרשמה לא עובדת" לא עוזר לחבר לתקן. כתבו אותו מחדש בשלושה
+חלקים: מה עשיתי (צעד אחרי צעד), מה ציפיתי שיקרה, ומה קרה בפועל. המקרה:
+נרשמתם עם השם O'Neil, וקיבלתם דף שגיאה צהוב.</p>
+<h3 id="תרגיל-3-מצא-את-השגיאה-2">תרגיל 3 ▂▄ מצא את השגיאה</h3>
+<p>זה הקוד שגרם לדף השגיאה בתרגיל 2. למה הגרש שובר אותו, ואיך
+מתקנים?</p>
+<pre class="csharp"><code>1 string sql = &quot;INSERT INTO Users (UserName, FullName) VALUES (&#39;&quot; +
+2 UserName + &quot;&#39;, &#39;&quot; + FullName + &quot;&#39;)&quot;;
+3 using SqlCommand cmd = new SqlCommand(sql, conn);
+4 cmd.ExecuteNonQuery();</code></pre>
+<h3 id="תרגיל-4-מצא-את-השגיאה-2">תרגיל 4 ▂▄ מצא את השגיאה</h3>
+<p>באתר הזה כפתור המחיקה מוצג רק למנהל, ולכן הכותב חשב שהדף בטוח. הסבירו
+איך משתמש רגיל עדיין יכול למחוק, ומה חסר בקוד.</p>
+<pre class="csharp"><code>1 public IActionResult OnPost(int id)
+2 {
+3 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+4 conn.Open();
+5 using SqlCommand cmd = new SqlCommand(&quot;DELETE FROM Users WHERE Id = @id&quot;, conn);
+6 cmd.Parameters.AddWithValue(&quot;@id&quot;, id);
+7 cmd.ExecuteNonQuery();
+8 return RedirectToPage(&quot;/List&quot;);
+9 }</code></pre>
+<h3 id="תרגיל-5-מה-יוצג-1">תרגיל 5 ▂▄ מה יוצג?</h3>
+<p>בטופס העריכה שם ועיר מלאים. מה יוצג בפסקה msg, והאם הטופס יישלח,
+כשבשדה הגיל כתוב: ריק, 0, 17?</p>
+<pre class="csharp"><code>1 function checkEdit() {
+2 let name = document.getElementById(&quot;fullName&quot;).value;
+3 let city = document.getElementById(&quot;city&quot;).value;
+4 let age = document.getElementById(&quot;age&quot;).value;
+5 if (name.length == 0 || city.length == 0) {
+6 document.getElementById(&quot;msg&quot;).innerHTML = &quot;יש למלא שם ועיר&quot;;
+7 return false;
+8 }
+9 if (isNaN(age) || age &lt; 1 || age &gt; 120) {
+10 document.getElementById(&quot;msg&quot;).innerHTML = &quot;גיל בין 1 ל-120&quot;;
+11 return false;
+12 }
+13 return true;
+14 }</code></pre>
+<h3 id="תרגיל-6-מה-יקרה-1">תרגיל 6 ▂▄▆ מה יקרה?</h3>
+<p>בשם המלא בטופס העריכה מקלידים רווח אחד בלבד ולוחצים "שמירה". האם
+הבדיקה ב-JS עוצרת את זה? ומה קורה בשרת?</p>
+<pre class="csharp"><code>1 if (FullName.Trim() == &quot;&quot; || City.Trim() == &quot;&quot; || Age &lt; 1 || Age &gt; 120)
+2 {
+3 Message = &quot;יש למלא שם ועיר, וגיל בין 1 ל-120&quot;;
+4 return Page();
+5 }</code></pre>
+<h3 id="תרגיל-7-משימה-לאתר-של-החבר-ושלכם">תרגיל 7 ▂▄▆ משימה לאתר של החבר
+ושלכם</h3>
+<ol type="1">
+<li><p>מריצים את 15 הבדיקות שבטופס הבדיקה ההדדית על האתר של בן הזוג,
+וממלאים "עבר" או "נכשל".</p></li>
+<li><p>על כל "נכשל" כותבים דיווח באג בשלושה חלקים, כמו בתרגיל
+2.</p></li>
+<li><p>מחליפים טפסים. בוחרים את הבאג החשוב ביותר באתר שלכם ומתקנים אותו
+עוד היום.</p></li>
+</ol>
+<h2 id="מפגש-16-הכנה-להגנה-בעל-פה">מפגש 16: הכנה להגנה בעל פה</h2>
+<p>בהגנה המורה יפתח את הקוד שלכם וישאל שאלות כמו אלה. ענו בכתב, בלשון
+שלכם, על האתר שלכם.</p>
+<h3 id="תרגיל-1-איפה-הקוד">תרגיל 1 ▂ איפה הקוד?</h3>
+<p>לכל פעולה כתבו באיזה קובץ ובאיזו פונקציה היא נמצאת באתר שלכם.</p>
+<table>
+<colgroup>
+<col style="width: 62%" />
+<col style="width: 14%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>פעולה</th>
+<th>קובץ</th>
+<th>פונקציה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>בדיקה שהגיל הוא מספר לפני השליחה</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>הכנסת משתמש חדש למסד</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>שמירת שם המשתמש אחרי כניסה</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>בניית שורות הטבלה ברשימה</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>מחיקת משתמש</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תרגיל-2-סדר-את-השלבים">תרגיל 2 ▂ סדר את השלבים</h3>
+<p>המנהל לוחץ "מחיקה" ליד נועה ומאשר. סדרו את השלבים לפי הסדר: (א) OnGet
+של List קורא את המשתמשים, (ב) הדפדפן שולח POST ל-/Delete עם id=4, (ג)
+הדפדפן מקבל הפניה ל-/List, (ד) רצה הפקודה DELETE, (ה) חלון האישור של
+confirm.</p>
+<h3 id="תרגיל-3-למה">תרגיל 3 ▂▄ למה?</h3>
+<p>למה כותבים @id בפקודת SQL ומוסיפים פרמטר, במקום לחבר את הערך למחרוזת?
+תנו דוגמה לקלט שהיה שובר את האתר.</p>
+<h3 id="תרגיל-4-למה">תרגיל 4 ▂▄ למה?</h3>
+<p>כפתור המחיקה כבר מוסתר ממשתמשים רגילים. למה בכל זאת בודקים ב-OnPost
+של Delete שהמשתמש מנהל?</p>
+<h3 id="תרגיל-5-מה-יקרה">תרגיל 5 ▂▄ מה יקרה?</h3>
+<p>המורה מוחק את המילים WHERE Id = @id מפקודת ה-UPDATE באתר שלכם ומבקש
+מכם לשמור עריכה של משתמש אחד. מה יקרה לטבלה?</p>
+<h3 id="תרגיל-6-מה-יוצג-1">תרגיל 6 ▂▄▆ מה יוצג?</h3>
+<p>משתמש לחץ "יציאה", ואחר כך לחץ "אחורה" בדפדפן והגיע שוב לדף הרשימה
+הישן. עכשיו הוא לוחץ F5. מה יוצג, ולמה? איזו שורה בקוד שלכם אחראית
+לזה?</p>
+<h3 id="תרגיל-7-משימה-תסריט-הצגה-של-שלוש-דקות">תרגיל 7 ▂▄▆ משימה: תסריט
+הצגה של שלוש דקות</h3>
+<p>כתבו תסריט קצר להצגת האתר: נושא האתר במשפט אחד, הרשמה של משתמש חדש,
+כניסה, הרשימה, ואז כניסה כמנהל עם עריכה ומחיקה. סמנו בתסריט שורת קוד אחת
+בכל דף שאתם רוצים להראות ולהסביר.</p>
+<h2 id="שאלות-מסכמות">שאלות מסכמות</h2>
+<h3 id="שאלה-1-עדכון-מסוכן">שאלה 1 ▂▄ עדכון מסוכן</h3>
+<p>באתר של רוני, דף העריכה שולח את ה-Id בשדה נסתר. רוני אומר: "השדה
+נסתר, אז אף אחד לא יכול לשנות אותו." האם הוא צודק? הסבירו מה משתמש יכול
+לעשות עם השדה הנסתר, ומה בקוד של Edit מונע ממשתמש רגיל לנצל את זה.</p>
+<h3 id="שאלה-2-מסלול-של-בקשה">שאלה 2 ▂▄ מסלול של בקשה</h3>
+<p>תארו את כל מה שקורה מהרגע שהמנהל לוחץ "שמירה" בדף העריכה ועד שהוא
+רואה את הרשימה המעודכנת. ציינו: הבדיקה בדפדפן, הבקשה שנשלחת, הפונקציה
+שרצה בשרת, הפקודה שרצה במסד, וההפניה.</p>
+<h3 id="שאלה-3-json-מהמסד">שאלה 3 ▂▄▆ JSON מהמסד</h3>
+<p>בטבלת Users יש ארבע שורות (הטבלה בתחילת החוברת). כתבו ביד מערך JSON
+שמכיל את שלושת המשתמשים שאינם מנהלים, עם השדות UserName ו-Age בלבד. אחר
+כך כתבו את שאילתת ה-SELECT שמחזירה בדיוק את הנתונים האלה.</p>
+<h1 id="פתרונות-ומחוון">פתרונות ומחוון</h1>
+<h2 id="מפגש-13">מפגש 13</h2>
+<p><strong>תרגיל 1.</strong> נשארות שתי שורות: admin (ירושלים) ו-yossi
+(תל אביב). דנה ונועה נמחקו כי שתיהן מחיפה. שימו לב ש-WHERE יכול לבחור
+יותר משורה אחת.</p>
+<p><strong>תרגיל 2.</strong> יוצג: יוסי לוי, 17. הפקודה מחשבת את הערך
+החדש מהערך הישן של אותה שורה.</p>
+<p><strong>תרגיל 3.</strong> אין WHERE, ולכן ה-UPDATE חל על כל השורות.
+הפרמטר @id נוסף אבל לא מופיע בפקודה, ולכן אין לו השפעה. התיקון:</p>
+<pre class="csharp"><code>1 string sql = &quot;UPDATE Users SET City = @c WHERE Id = @id&quot;;</code></pre>
+<p><strong>תרגיל 4.</strong> חסר שדה נסתר עם ה-Id. בלעדיו הדפדפן לא שולח
+id, והשרת מקבל את ערך ברירת המחדל 0. אין משתמש עם Id 0, ולכן DELETE לא
+מוחק כלום ואין שגיאה. התיקון:</p>
+<pre class="csharp"><code>1 &lt;input type=&quot;hidden&quot; name=&quot;id&quot; value=&quot;@u.Id&quot; /&gt;</code></pre>
+<p><strong>תרגיל 5.</strong></p>
+<pre class="csharp"><code>1 public IActionResult OnPost(int id)
+2 {
+3 if (HttpContext.Session.GetString(&quot;isAdmin&quot;) != &quot;1&quot;)
+4 {
+5 return RedirectToPage(&quot;/Login&quot;);
+6 }
+7 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+8 conn.Open();
+9 string sql = &quot;DELETE FROM Users WHERE Id = @id&quot;;
+10 using SqlCommand cmd = new SqlCommand(sql, conn);
+11 cmd.Parameters.AddWithValue(&quot;@id&quot;, id);
+12 cmd.ExecuteNonQuery();
+13 return RedirectToPage(&quot;/List&quot;);
+14 }</code></pre>
+<p><strong>תרגיל 6.</strong> ארבע עמודות: שם משתמש, שם מלא, עיר, גיל.
+דנה לא מנהלת, ולכן IsAdmin הוא false והעמודה "ניהול" לא נבנית בכלל. היא
+לא מוסתרת: היא לא קיימת ב-HTML שנשלח (אפשר לבדוק ב-View Source).</p>
+<p><strong>תרגיל 7.</strong> חסר השדה הנסתר של Id. בלעדיו Id נשאר 0,
+והפקודה מעדכנת את כל השורות שבהן Id = 0, כלומר אף שורה. ExecuteNonQuery
+מחזיר 0 ולא זורק שגיאה, ולכן נראה כאילו השמירה הצליחה. התיקון:</p>
+<pre class="csharp"><code>1 &lt;input type=&quot;hidden&quot; name=&quot;Id&quot; value=&quot;@Model.Id&quot; /&gt;</code></pre>
+<p><strong>תרגיל 8.</strong> בודקים באתר. לאתגר: בדף Delete משווים את שם
+המשתמש של השורה למה שב-Session, או פשוט לא מציגים כפתור מחיקה בשורה שבה
+u.UserName שווה לשם המשתמש המחובר, ובודקים זאת שוב בשרת לפני
+ה-DELETE.</p>
+<table>
+<colgroup>
+<col style="width: 75%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ניקוד מוצע לתרגיל 8</th>
+<th>נקודות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>העמודה מוצגת רק למנהל</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>מחיקה עובדת עם פרמטר ובדיקת מנהל בשרת</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>עריכה טוענת את הנתונים ושומרת עם UPDATE ו-WHERE</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>חלון אישור לפני מחיקה</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="מפגש-14">מפגש 14</h2>
+<p><strong>תרגיל 1.</strong> הגיל הוא 17, והוא מספר: אין סביבו מירכאות.
+"17" עם מירכאות היה מחרוזת.</p>
+<p><strong>תרגיל 2.</strong></p>
+<pre class="csharp"><code>1 { &quot;UserName&quot;: &quot;yossi&quot;, &quot;City&quot;: &quot;תל אביב&quot;, &quot;Age&quot;: 16 }</code></pre>
+<pre class="csharp"><code>1 &lt;User&gt;
+2 &lt;UserName&gt;yossi&lt;/UserName&gt;
+3 &lt;City&gt;תל אביב&lt;/City&gt;
+4 &lt;Age&gt;16&lt;/Age&gt;
+5 &lt;/User&gt;</code></pre>
+<p><strong>תרגיל 3.</strong> שורה 1: ב-JSON משתמשים רק במירכאות כפולות.
+שורה 2: גם שם השדה חייב להיות במירכאות. שורה 3: פסיק אחרי השדה האחרון
+אסור.</p>
+<p><strong>תרגיל 4.</strong> ב-XML יש הבדל בין אותיות גדולות לקטנות.
+שורה 3: התגית נפתחת כ-UserName ונסגרת כ-username. שורה 6: התגית נפתחת
+כ-users ונסגרת כ-Users.</p>
+<p><strong>תרגיל 5.</strong></p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 81%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מי</th>
+<th>מה רואים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>אורח</td>
+<td>הרשמה, כניסה</td>
+</tr>
+<tr class="even">
+<td>דנה</td>
+<td>רשימת משתמשים, יציאה</td>
+</tr>
+<tr class="odd">
+<td>admin</td>
+<td>רשימת משתמשים, התג "מנהל", יציאה</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 6.</strong> GetConnectionString מחפש את המפתח SiteDb,
+לא מוצא אותו ומחזיר null, ולכן מחרוזת החיבור ריקה. דף הרשימה ייכשל
+ב-conn.Open עם שגיאה שאומרת שמחרוזת החיבור לא אותחלה (The
+ConnectionString property has not been initialized). השם בקובץ ובקוד
+חייב להיות זהה.</p>
+<p><strong>תרגיל 7.</strong></p>
+<pre class="csharp"><code>1 @if (Model.Users.Count == 0)</code></pre>
+<p><strong>תרגיל 8.</strong> בודקים באתר לפי הרשימה. כל סעיף שווה נקודה
+אחת (8 נקודות).</p>
+<h2 id="מפגש-15">מפגש 15</h2>
+<p><strong>תרגיל 1.</strong></p>
+<table>
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה עושים</th>
+<th>מה צריך לקרות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מתנתקים ומקלידים /List</td>
+<td>הפניה לדף הכניסה, בלי לראות את הרשימה</td>
+</tr>
+<tr class="even">
+<td>נכנסים כדנה ומקלידים /Edit?id=4</td>
+<td>הפניה לדף הכניסה: דנה לא מנהלת</td>
+</tr>
+<tr class="odd">
+<td>נרשמים עם שם תפוס</td>
+<td>הודעה ברורה, בלי דף שגיאה צהוב</td>
+</tr>
+<tr class="even">
+<td>מחיקה ואז ביטול</td>
+<td>שום דבר לא נמחק והדף לא נשלח</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 2.</strong> דוגמה לדיווח טוב:</p>
+<ul>
+<li><p>מה עשיתי: נכנסתי ל-Register, מילאתי שם משתמש oneil, שם מלא
+O'Neil, עיר חיפה, גיל 17, ולחצתי "הרשמה".</p></li>
+<li><p>מה ציפיתי: הודעה שההרשמה הצליחה, ושורה חדשה ברשימה.</p></li>
+<li><p>מה קרה: דף שגיאה צהוב עם SqlException ו-Incorrect syntax near
+'Neil'.</p></li>
+</ul>
+<p><strong>תרגיל 3.</strong> הערכים מודבקים לתוך הפקודה. הגרש ב-O'Neil
+סוגר את המחרוזת של SQL מוקדם מדי, והשאר נקרא כקוד SQL שגוי. זו אותה פרצה
+של SQL Injection ממפגש 12. התיקון: פרמטרים.</p>
+<pre class="csharp"><code>1 string sql = &quot;INSERT INTO Users (UserName, FullName) VALUES (@u, @f)&quot;;
+2 using SqlCommand cmd = new SqlCommand(sql, conn);
+3 cmd.Parameters.AddWithValue(&quot;@u&quot;, UserName);
+4 cmd.Parameters.AddWithValue(&quot;@f&quot;, FullName);
+5 cmd.ExecuteNonQuery();</code></pre>
+<p><strong>תרגיל 4.</strong> הכפתור מוסתר, אבל הדף Delete עדיין מקבל כל
+POST. משתמש רגיל יכול להעתיק את הטופס מ-View Source של מנהל, או לשמור דף
+HTML משלו עם טופס שנשלח ל-/Delete עם id אחר. חסרה בדיקת מנהל
+ב-OnPost:</p>
+<pre class="csharp"><code>1 if (HttpContext.Session.GetString(&quot;isAdmin&quot;) != &quot;1&quot;)
+2 {
+3 return RedirectToPage(&quot;/Login&quot;);
+4 }</code></pre>
+<p><strong>תרגיל 5.</strong></p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 54%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>גיל</th>
+<th>מה בפסקה msg</th>
+<th>נשלח?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ריק</td>
+<td>גיל בין 1 ל-120</td>
+<td>לא</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>גיל בין 1 ל-120</td>
+<td>לא</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>כלום</td>
+<td>כן</td>
+</tr>
+</tbody>
+</table>
+<p>שדה ריק: isNaN על מחרוזת ריקה מחזיר false, אבל "" &lt; 1 הוא true,
+ולכן ההודעה מופיעה. (נבדק בהרצה.)</p>
+<p><strong>תרגיל 6.</strong> הבדיקה ב-JS לא עוצרת: האורך של רווח אחד הוא
+1. בשרת, ASP.NET הופך שדה ריק או שדה של רווחים ל-null, ולכן FullName הוא
+null ו-FullName.Trim() זורק NullReferenceException: דף שגיאה צהוב. (נבדק
+בהרצה.) התיקון:</p>
+<pre class="csharp"><code>1 if (string.IsNullOrWhiteSpace(FullName) || string.IsNullOrWhiteSpace(City) || Age &lt; 1 || Age &gt; 120)</code></pre>
+<p><strong>תרגיל 7.</strong> טופס הבדיקה הוא המחוון.</p>
+<table>
+<colgroup>
+<col style="width: 75%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ניקוד מוצע לתרגיל 7</th>
+<th>נקודות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>כל 15 הבדיקות בוצעו ומולאו</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>כל "נכשל" עם דיווח בשלושה חלקים</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>באג אחד תוקן באתר שלכם, והבודק אישר</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="מפגש-16">מפגש 16</h2>
+<p><strong>תרגיל 1.</strong> התשובות תלויות באתר. באתר לפי קבצי
+היחידה:</p>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 35%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>פעולה</th>
+<th>קובץ</th>
+<th>פונקציה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>בדיקת הגיל לפני השליחה</td>
+<td>Register.cshtml</td>
+<td>הפונקציה ב-JS שב-onsubmit</td>
+</tr>
+<tr class="even">
+<td>הכנסת משתמש חדש</td>
+<td>Register.cshtml.cs</td>
+<td>OnPost</td>
+</tr>
+<tr class="odd">
+<td>שמירת שם המשתמש</td>
+<td>Login.cshtml.cs</td>
+<td>OnPost, עם Session.SetString</td>
+</tr>
+<tr class="even">
+<td>בניית שורות הטבלה</td>
+<td>List.cshtml (הלולאה), List.cshtml.cs (OnGet ממלא את הרשימה)</td>
+<td>foreach, OnGet</td>
+</tr>
+<tr class="odd">
+<td>מחיקת משתמש</td>
+<td>Delete.cshtml.cs</td>
+<td>OnPost</td>
+</tr>
+</tbody>
+</table>
+<p><strong>תרגיל 2.</strong> ה, ב, ד, ג, א. קודם confirm בדפדפן, אחר כך
+POST, DELETE בשרת, הפניה, ורק אז בקשה חדשה ל-List שקוראת שוב מהמסד.</p>
+<p><strong>תרגיל 3.</strong> פרמטר שולח את הערך בנפרד מהפקודה, ולכן מה
+שהמשתמש מקליד לא יכול לשנות את הפקודה. דוגמה: שם עם גרש כמו O'Neil, או '
+OR '1'='1 בכניסה.</p>
+<p><strong>תרגיל 4.</strong> כל אחד יכול לשלוח POST ל-/Delete בלי
+הכפתור. הסתרה היא נוחות; בדיקה בשרת היא אבטחה.</p>
+<p><strong>תרגיל 5.</strong> כל השורות בטבלה יקבלו את אותו שם, עיר וגיל.
+אין דרך לבטל, חוץ מגיבוי.</p>
+<p><strong>תרגיל 6.</strong> הדף הישן מוצג מהזיכרון של הדפדפן. F5 שולח
+בקשה חדשה; ה-Session ריק, ולכן OnGet של List מפנה לדף הכניסה. השורה
+האחראית היא הבדיקה GetString("user") == null ב-OnGet.</p>
+<p><strong>תרגיל 7.</strong></p>
+<table>
+<colgroup>
+<col style="width: 75%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ניקוד מוצע לתרגיל 7</th>
+<th>נקודות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>כל שלבי ההצגה מופיעים לפי הסדר</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>שורת קוד אחת לכל דף, עם הסבר נכון</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>ההצגה נכנסת בשלוש דקות</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="מחוון-לשאלות-המסכמות">מחוון לשאלות המסכמות</h2>
+<h3 id="שאלה-1-10-נקודות">שאלה 1 (10 נקודות)</h3>
+<p>רוני טועה. שדה נסתר לא מוצג על המסך, אבל הוא חלק מה-HTML: אפשר לראות
+אותו ב-View Source ולשנות אותו בכלי המפתחים (F12) לפני השליחה. מה שמגן
+הוא הבדיקה בשרת ש-isAdmin ב-Session שווה "1", גם ב-OnGet וגם ב-OnPost.
+משתמש רגיל שישנה את ה-Id יחזור לדף הכניסה. מנהל יכול לשנות את ה-Id, אבל
+לו מותר לערוך כל משתמש.</p>
+<table>
+<colgroup>
+<col style="width: 75%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>נקודות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>רוני טועה: השדה גלוי ב-View Source וניתן לשינוי</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>הבדיקה ב-Session בשרת היא ההגנה</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>ציון שהבדיקה צריכה להיות גם ב-OnPost ולא רק ב-OnGet</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-2-10-נקודות">שאלה 2 (10 נקודות)</h3>
+<ol type="1">
+<li><p>הפונקציה ב-JS שב-onsubmit בודקת את השדות. אם היא מחזירה false,
+הטופס לא נשלח.</p></li>
+<li><p>הדפדפן שולח POST ל-/Edit עם Id, FullName, City ו-Age.</p></li>
+<li><p>ASP.NET ממלא את המאפיינים עם [BindProperty] ומריץ את
+OnPost.</p></li>
+<li><p>OnPost בודק שוב שהמשתמש מנהל ושהערכים תקינים.</p></li>
+<li><p>רצה הפקודה UPDATE עם WHERE Id = @id.</p></li>
+<li><p>RedirectToPage שולח לדפדפן הפניה ל-/List.</p></li>
+<li><p>הדפדפן מבקש את /List, ו-OnGet קורא מהמסד את הנתונים
+המעודכנים.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 75%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>נקודות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>בדיקה בדפדפן לפני שליחה</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>POST ו-OnPost עם הערכים מהטופס</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>בדיקה חוזרת בשרת</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>UPDATE עם WHERE ופרמטרים</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>הפניה ובקשה חדשה ל-List</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלה-3-10-נקודות">שאלה 3 (10 נקודות)</h3>
+<pre class="csharp"><code>1 [
+2 { &quot;UserName&quot;: &quot;dana&quot;, &quot;Age&quot;: 17 },
+3 { &quot;UserName&quot;: &quot;yossi&quot;, &quot;Age&quot;: 16 },
+4 { &quot;UserName&quot;: &quot;noa&quot;, &quot;Age&quot;: 18 }
+5 ]</code></pre>
+<pre class="csharp"><code>1 SELECT UserName, Age FROM Users WHERE IsAdmin = 0;</code></pre>
+<table>
+<colgroup>
+<col style="width: 75%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>נקודות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מערך בסוגריים מרובעים, אובייקט בסוגריים מסולסלים לכל משתמש</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>מירכאות כפולות לשמות השדות ולמחרוזות, גיל כמספר בלי מירכאות</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>השאילתה בוחרת רק את שתי העמודות</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>WHERE IsAdmin = 0 (או Id &gt; 1 עם הסבר)</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+
+</main></body></html>

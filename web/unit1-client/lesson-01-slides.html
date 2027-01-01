@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 1 – צד לקוח: מצגת</title><link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap"><style>
+.vwrap{position:relative;overflow:hidden;margin:8px 0} .deck{width:1920px;height:1080px;transform-origin:top right;position:absolute;top:0;right:0}
+.deck > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.deck aside{display:none} .vbar{display:flex;gap:8px;align-items:center;margin:8px 0} .vbar button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+body.grid .deck{position:static;transform:none!important;width:auto;height:auto} body.grid .vwrap{height:auto!important} body.grid .deck>section{position:relative;margin-bottom:24px;zoom:.3}
+@media print{.vbar,nav.crumbs,h1{display:none} .deck{transform:none!important;position:static} .deck>section{position:relative;display:flex!important;page-break-after:always;zoom:.5} .vwrap{height:auto!important}}
+</style><style>body { font-family: 'Heebo', Arial, sans-serif; color: #14213D; }
+section { padding: 128px; background: #F7F5EF; color: #14213D; }
+h1, h2, h3 { font-family: 'Rubik', Arial, sans-serif; text-align: right; margin: 0; }
+h1 { font-size: 96px; font-weight: 700; line-height: 1.15; }
+h1.big { font-size: 120px; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.2; margin-bottom: 48px; }
+h3 { font-size: 44px; font-weight: 700; line-height: 1.3; margin-bottom: 16px; color: #14213D; }
+p { font-size: 36px; line-height: 1.5; text-align: right; margin: 0 0 20px 0; }
+.dark { background: #14213D; color: #F7F5EF; justify-content: center; display: flex; flex-direction: column; }
+.dark h1 { color: #F7F5EF; }
+.eyebrow { font-family: 'Rubik', Arial, sans-serif; font-size: 32px; font-weight: 600; color: #E07A1F; margin-bottom: 24px; }
+.eyebrow.dk { color: #14213D; }
+.lead { font-size: 44px; color: #C9D3E6; margin-top: 32px; }
+.code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; line-height: 1.5; text-align: left; background: #1E2A44; color: #EAF0F7; padding: 32px 40px; border-radius: 12px; margin: 0 0 24px 0; }
+.code.light { background: #FBFBF8; color: #14213D; }
+.cols { display: flex; gap: 56px; align-items: flex-start; }
+.txt { flex: 0 0 560px; }
+.txt.wide { flex: none; width: 1400px; }
+.codecol { flex: 1; min-width: 0; }
+.grid { display: grid; gap: 0; margin-bottom: 24px; }
+.gc { background: #FBFBF8; padding: 14px 28px; border-bottom: 2px solid #E4E0D5; }
+.gc.band { background: #EFEBE1; }
+.gh { background: #14213D; padding: 14px 28px; }
+.ghp { color: #F7F5EF; font-size: 30px; font-weight: 600; margin: 0; font-family: 'Rubik', Arial, sans-serif; }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; text-align: left; margin: 0; color: #14213D; }
+.gt { font-size: 30px; margin: 0; }
+.cards { display: flex; gap: 40px; }
+.card { flex: 1; background: #FBFBF8; border-top: 8px solid #E07A1F; padding: 40px; border-radius: 12px; }
+.card p { font-size: 32px; }
+.note { font-size: 30px; color: #6B4B1F; background: #FBE6CF; padding: 16px 28px; border-radius: 10px; margin-top: 16px; }
+.quiz { background: #EEF2F8; }
+.quiz h2 { font-size: 52px; margin-bottom: 36px; }
+.answer { font-size: 36px; font-weight: 600; background: #E07A1F; color: #14213D; padding: 20px 32px; border-radius: 12px; }
+.exit { background: #F2A65A; }
+.exit .q { font-size: 44px; font-weight: 600; color: #14213D; font-family: 'Rubik', Arial, sans-serif; }
+.answer2 { font-size: 36px; font-weight: 600; background: #14213D; color: #F7F5EF; padding: 20px 32px; border-radius: 12px; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; }
+.pair { display: flex; gap: 56px; }
+.half { flex: 1; }
+.cap { font-size: 32px; font-weight: 600; text-align: center; }
+.tight .gc { padding: 6px 28px; }
+.tight .mono, .tight .gt { font-size: 26px; }
+.steps li { font-size: 38px; line-height: 1.5; margin-bottom: 20px; }
+</style></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../web/index.html">תכנות בסביבת האינטרנט</a> › <a href="../../web/unit1-client/index.html">יחידה 1: צד לקוח</a></nav>
+<h1>יחידה 1 – צד לקוח: מצגת</h1>
+<div class="vbar"><button id="next">▶ הבא</button><button id="prev">הקודם ◀</button><span id="ctr"></span><button id="all">כל השקפים</button></div>
+<div class="vwrap"><div class="deck"><section id="cover" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">⁧תכנות בסביבת האינטרנט⁩</p>
+<h1 class="big">⁧יחידה 1: צד לקוח⁩</h1>
+<p class="lead">⁧HTML, CSS ו-JavaScript · מפגשים 1–6⁩</p>
+</section>
+<section id="m1-open" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">⁧מפגש 1⁩</p>
+<h1>⁧מה קורה כשמקלידים כתובת?⁩</h1>
+<p class="lead">⁧מרגע שלוחצים Enter ועד שהדף מופיע⁩</p>
+</section>
+<section id="m1-url" class="" dir="rtl" lang="he">
+<h2>⁧חמשת החלקים של כתובת⁩</h2>
+<p class="code" dir="ltr" lang="en" style="font-size:34px">https://www.tiyulim.co.il:443/north/galil.html?days=3</p>
+<div class="grid" dir="ltr" style="grid-template-columns:620px 1fr"><div class="gc"><p class="mono" dir="ltr" lang="en">https</p></div><div class="gc"><p class="gt">⁧פרוטוקול: באיזו שפה מדברים⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">www.tiyulim.co.il</p></div><div class="gc band"><p class="gt">⁧דומיין: שם האתר⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">443</p></div><div class="gc"><p class="gt">⁧פורט: איזו תוכנה בשרת⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">/north/galil.html</p></div><div class="gc band"><p class="gt">⁧נתיב: איזה קובץ⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">?days=3</p></div><div class="gc"><p class="gt">⁧פרמטרים: מידע נוסף לשרת⁩</p></div></div>
+</section>
+<section id="m1-dns" class="" dir="rtl" lang="he">
+<h2>⁧DNS, IP ופורט⁩</h2>
+<div class="cards"><div class="card"><h3>⁧DNS⁩</h3><p>⁧ספר הטלפונים של הרשת. מקבל שם אתר ומחזיר מספר IP.⁩</p></div><div class="card"><h3>⁧IP⁩</h3><p>⁧המספר של מחשב ברשת, כמו כתובת של בניין.⁩</p></div><div class="card"><h3>⁧פורט⁩</h3><p>⁧מספר הדירה בבניין. 80 בשביל http, ו-443 בשביל https.⁩</p></div></div>
+</section>
+<section id="m1-req" class="" dir="rtl" lang="he">
+<h2>⁧בקשה ותשובה⁩</h2>
+<div class="cols"><div class="txt"><p>⁧הדפדפן שולח request: שיטה ונתיב.⁩</p><p>⁧השרת מחזיר response: קוד סטטוס ותוכן.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en">GET /north/galil.html<br><br>200 OK<br>&lt;html&gt; ... &lt;/html&gt;</p></div></div>
+<div class="grid" dir="ltr" style="grid-template-columns:200px 1fr"><div class="gc"><p class="mono" dir="ltr" lang="en">200</p></div><div class="gc"><p class="gt">⁧הצלחה: הדף נשלח⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">404</p></div><div class="gc band"><p class="gt">⁧לא נמצא: אין קובץ כזה⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">500</p></div><div class="gc"><p class="gt">⁧שגיאה בשרת (נראה הרבה ביחידה 2)⁩</p></div></div>
+</section>
+<section id="m1-state" class="" dir="rtl" lang="he">
+<h2>⁧השרת לא זוכר: stateless⁩</h2>
+<div class="txt wide"><p>⁧כל בקשה מגיעה לשרת כאילו היא הראשונה.⁩</p>
+<p>⁧משחק הפתקים: לקוח, DNS ושרת. מדברים רק בפתקים.⁩</p>
+<p>⁧סבב שני: השרת שוכח מי שאל קודם. איך הלקוח יגרום לשרת לזכור אותו?⁩</p></div>
+</section>
+<section id="m1-quiz" class="quiz" dir="rtl" lang="he">
+<p class="eyebrow">⁧מה יוצג?⁩</p>
+<h2>⁧הדף בשרת נקרא galil.html. מה יקבל המשתמש?⁩</h2>
+<p class="code" dir="ltr" lang="en" style="font-size:34px">https://www.tiyulim.co.il/north/galli.html</p>
+<p class="answer fragment">⁧השרת עונה 404: לא נמצא. השם שגוי באות אחת.⁩</p>
+</section>
+<section id="m1-exit" class="exit" dir="rtl" lang="he">
+<p class="eyebrow dk">⁧כרטיס יציאה⁩</p>
+<p class="q">⁧1. מה הפורט ומה הנתיב בכתובת הזו?⁩</p>
+<p class="q">⁧2. מה התפקיד של ה-DNS?⁩</p>
+<p class="code light" dir="ltr" lang="en">http://shop.co.il:8080/cart.html</p>
+<p class="answer2 fragment">⁧פורט 8080, נתיב cart.html. ה-DNS מתרגם שם אתר למספר IP.⁩</p>
+</section>
+<section id="m2-open" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">⁧מפגש 2⁩</p>
+<h1>⁧דף ראשון ב-HTML⁩</h1>
+<p class="lead">⁧תגיות, עברית, טבלה, תמונה וקישור⁩</p>
+</section>
+<section id="m2-skel" class="" dir="rtl" lang="he">
+<h2>⁧שלד של דף בעברית⁩</h2>
+<div class="cols"><div class="txt"><p>⁧שתי שורות חובה לעברית: charset בשביל האותיות, ו-dir בשביל הכיוון.⁩</p>
+<p>⁧בלי charset מופיעים סימנים משונים.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en">&lt;!DOCTYPE html&gt;<br>&lt;html lang="he" dir="rtl"&gt;<br>&lt;head&gt;<br>&#160;&#160;&lt;meta charset="utf-8"&gt;<br>&#160;&#160;&lt;title&gt;טיולים בצפון&lt;/title&gt;<br>&lt;/head&gt;<br>&lt;body&gt;<br>&#160;&#160;&lt;h1&gt;טיולים בצפון&lt;/h1&gt;<br>&lt;/body&gt;<br>&lt;/html&gt;</p></div></div>
+</section>
+<section id="m2-tags" class="" dir="rtl" lang="he">
+<h2>⁧תגיות בסיסיות⁩</h2>
+<div class="grid" dir="ltr" style="grid-template-columns:760px 1fr"><div class="gc"><p class="mono" dir="ltr" lang="en">&lt;h1&gt;...&lt;/h1&gt;</p></div><div class="gc"><p class="gt">⁧כותרת ראשית⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">&lt;p&gt;...&lt;/p&gt;</p></div><div class="gc band"><p class="gt">⁧פסקה⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">&lt;br&gt;</p></div><div class="gc"><p class="gt">⁧שורה חדשה, בלי סוגר⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">&lt;img src="a.jpg" alt="..."&gt;</p></div><div class="gc band"><p class="gt">⁧תמונה, בלי סוגר⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">&lt;a href="list.html"&gt;...&lt;/a&gt;</p></div><div class="gc"><p class="gt">⁧קישור⁩</p></div></div>
+
+</section>
+<section id="m2-table" class="" dir="rtl" lang="he">
+<h2>⁧טבלה⁩</h2>
+<div class="cols"><div class="txt"><p>⁧tr היא שורה.⁩</p>
+<p>⁧th הוא תא כותרת, מודגש.⁩</p>
+<p>⁧td הוא תא רגיל.⁩</p>
+<p>⁧בכל שורה אותו מספר תאים.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en">&lt;table border="1"&gt;<br>&#160;&#160;&lt;tr&gt;&lt;th&gt;מסלול&lt;/th&gt;&lt;th&gt;ק"מ&lt;/th&gt;&lt;/tr&gt;<br>&#160;&#160;&lt;tr&gt;&lt;td&gt;נחל עמוד&lt;/td&gt;&lt;td&gt;6&lt;/td&gt;&lt;/tr&gt;<br>&#160;&#160;&lt;tr&gt;&lt;td&gt;הר מירון&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;<br>&lt;/table&gt;</p></div></div>
+</section>
+<section id="m2-path" class="" dir="rtl" lang="he">
+<h2>⁧נתיב יחסי⁩</h2>
+<div class="cols"><div class="txt"><p>⁧הקישור הראשון מחפש את הקובץ ליד הדף, ויעבוד בכל מחשב ובשרת.⁩</p>
+<p>⁧הקישור השני עובד רק במחשב של דני.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en">&lt;a href="list.html"&gt;רשימה&lt;/a&gt;<br><br>&lt;a href="C:/Users/dani/site/list.html"&gt;<br>&#160;&#160;רשימה&lt;/a&gt;</p></div></div>
+</section>
+<section id="m2-quiz" class="quiz" dir="rtl" lang="he">
+<p class="eyebrow">⁧מה יוצג?⁩</p>
+<h2>⁧כמה שורות, כמה עמודות, ומה מודגש?⁩</h2>
+<p class="code" dir="ltr" lang="en">&lt;table border="1"&gt;<br>&#160;&#160;&lt;tr&gt;&lt;th&gt;עיר&lt;/th&gt;&lt;th&gt;תושבים&lt;/th&gt;&lt;/tr&gt;<br>&#160;&#160;&lt;tr&gt;&lt;td&gt;חיפה&lt;/td&gt;&lt;td&gt;290,000&lt;/td&gt;&lt;/tr&gt;<br>&#160;&#160;&lt;tr&gt;&lt;td&gt;אילת&lt;/td&gt;&lt;td&gt;53,000&lt;/td&gt;&lt;/tr&gt;<br>&lt;/table&gt;</p>
+<p class="answer fragment">⁧3 שורות ו-2 עמודות. המילים עיר ותושבים מודגשות, כי הן בתגית th.⁩</p>
+</section>
+<section id="m2-exit" class="exit" dir="rtl" lang="he">
+<p class="eyebrow dk">⁧כרטיס יציאה⁩</p>
+<p class="q">⁧הקישור והפסקה שאחריו לא מופיעים בדף. למה?⁩</p>
+<p class="code light" dir="ltr" lang="en">&lt;a href="galil.html&gt;לפרטים&lt;/a&gt;<br>&lt;p&gt;היציאה בשעה 8:00&lt;/p&gt;</p>
+<p class="answer2 fragment">⁧חסרה מרכאה סוגרת אחרי galil.html, והדפדפן בולע את כל מה שאחריה.⁩</p>
+</section>
+<section id="m3-open" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">⁧מפגש 3⁩</p>
+<h1>⁧טפסים ו-CSS⁩</h1>
+<p class="lead">⁧איך מידע עובר מהדף לשרת⁩</p>
+</section>
+<section id="m3-inputs" class="" dir="rtl" lang="he">
+<h2>⁧סוגי input⁩</h2>
+<div class="grid" dir="ltr" style="grid-template-columns:560px 1fr"><div class="gc"><p class="mono" dir="ltr" lang="en">type="text"</p></div><div class="gc"><p class="gt">⁧טקסט חופשי⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">type="password"</p></div><div class="gc band"><p class="gt">⁧סיסמה, מוסתרת⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">type="number"</p></div><div class="gc"><p class="gt">⁧מספר⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">type="radio"</p></div><div class="gc band"><p class="gt">⁧בחירה אחת מכמה⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">type="checkbox"</p></div><div class="gc"><p class="gt">⁧אפשר לסמן כמה⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">type="submit"</p></div><div class="gc band"><p class="gt">⁧כפתור שליחה⁩</p></div></div>
+
+</section>
+<section id="m3-name" class="" dir="rtl" lang="he">
+<h2>⁧רק מה שיש לו name נשלח⁩</h2>
+<div class="cols"><div class="txt"><p>⁧id בשביל JavaScript ו-CSS.⁩</p>
+<p>⁧name בשביל השרת.⁩</p>
+<p>⁧שדה בלי name לא נשלח בכלל.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en" style="font-size:26px">&lt;form action="index.html" method="get"&gt;<br>&#160;&#160;&lt;input id="user" name="user"&gt;<br>&#160;&#160;&lt;input type="radio" name="grade" value="11"&gt;<br>&#160;&#160;&lt;input type="radio" name="grade" value="12"&gt;<br>&#160;&#160;&lt;input type="submit" value="שלח"&gt;<br>&lt;/form&gt;</p></div></div>
+</section>
+<section id="m3-get" class="" dir="rtl" lang="he">
+<h2>⁧GET מול POST⁩</h2>
+<div class="cards"><div class="card"><h3>⁧GET⁩</h3><p>⁧הנתונים בכתובת, אחרי סימן השאלה.⁩</p><p>⁧מתאים לחיפוש ולסינון, כי אפשר לשמור את הקישור.⁩</p></div><div class="card"><h3>⁧POST⁩</h3><p>⁧הנתונים בגוף הבקשה, לא בכתובת.⁩</p><p>⁧מתאים לסיסמה ולכל מה שמשנה מידע.⁩</p></div></div>
+<p class="note">⁧POST לא מצפין. ההצפנה מגיעה מ-https.⁩</p>
+</section>
+<section id="m3-css" class="" dir="rtl" lang="he">
+<h2>⁧CSS חיצוני⁩</h2>
+<div class="cols"><div class="txt"><p>⁧קובץ אחד מעצב את כל האתר.⁩</p>
+<p>⁧משנים צבע במקום אחד, וכל הדפים משתנים.⁩</p>
+<p>⁧כל דף מתחבר בשורת link בתוך head.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en">&lt;link rel="stylesheet" href="style.css"&gt;<br><br>h1 { color: #1f4e79; }<br>th { background-color: #dde8f3; }<br>.error { color: red; }</p></div></div>
+</section>
+<section id="m3-quiz" class="quiz" dir="rtl" lang="he">
+<p class="eyebrow">⁧מה יוצג?⁩</p>
+<h2>⁧מה תהיה הכתובת אחרי לחיצה על Send?⁩</h2>
+<p class="code" dir="ltr" lang="en" style="font-size:26px">&lt;form action="search.html" method="get"&gt;<br>&#160;&#160;&lt;input name="city" value="Haifa"&gt;<br>&#160;&#160;&lt;input name="days" type="number" value="3"&gt;<br>&#160;&#160;&lt;input type="checkbox" name="pool" value="yes" checked&gt;<br>&#160;&#160;&lt;input type="checkbox" name="spa" value="yes"&gt;<br>&#160;&#160;&lt;input id="nick" value="Dani"&gt;<br>&#160;&#160;&lt;input type="submit" value="Send"&gt;<br>&lt;/form&gt;</p>
+<p class="answer fragment">⁧search.html?city=Haifa&days=3&pool=yes. אין spa כי לא סומנה, ואין nick כי אין לו name.⁩</p>
+</section>
+<section id="m3-exit" class="exit" dir="rtl" lang="he">
+<p class="eyebrow dk">⁧כרטיס יציאה⁩</p>
+<p class="q">⁧המשתמש מצליח לסמן את שתי האפשרויות. למה, ואיך מתקנים?⁩</p>
+<p class="code light" dir="ltr" lang="en">&lt;input type="radio" name="g11" value="11"&gt;<br>&lt;input type="radio" name="g12" value="12"&gt;</p>
+<p class="answer2 fragment">⁧לכל כפתור יש name אחר. נותנים לשניהם אותו name, למשל grade.⁩</p>
+</section>
+<section id="m4-open" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">⁧מפגש 4⁩</p>
+<h1>⁧JavaScript: הדף מתחיל לחשוב⁩</h1>
+<p class="lead">⁧ממשתנים ועד נחש מספר⁩</p>
+</section>
+<section id="m4-vs" class="" dir="rtl" lang="he">
+<h2>⁧C# מול JavaScript⁩</h2>
+<div class="grid" dir="ltr" style="grid-template-columns:1fr 1fr"><div class="gh"><p class="ghp" dir="ltr">C#</p></div><div class="gh"><p class="ghp">⁧JavaScript⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">int x = 5;</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">let x = 5;</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">static int Sum(int a, int b)</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">function sum(a, b)</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">Console.WriteLine(x);</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">out.innerHTML = x;</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">int.Parse(Console.ReadLine())</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">Number(n1.value)</p></div></div>
+<p class="note">⁧שגיאה ב-JavaScript לא עוצרת קומפילציה. רואים אותה רק ב-F12.⁩</p>
+</section>
+<section id="m4-io" class="" dir="rtl" lang="he">
+<h2>⁧קלט ופלט בדף⁩</h2>
+<div class="cols"><div class="txt"><p>⁧getElementById מוצא אלמנט לפי id.⁩</p>
+<p>⁧value הוא מה שכתוב בתיבה.⁩</p>
+<p>⁧innerHTML הוא התוכן של פסקה, והשמה אליו מחליפה את מה שהיה.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en" style="font-size:24px">&lt;input id="name"&gt;<br>&lt;button onclick="hello()"&gt;שלום&lt;/button&gt;<br>&lt;p id="out"&gt;&lt;/p&gt;<br>&lt;script&gt;<br>&#160;&#160;function hello() {<br>&#160;&#160;&#160;&#160;let n = document.getElementById("name").value;<br>&#160;&#160;&#160;&#160;document.getElementById("out").innerHTML = "Hello " + n;<br>&#160;&#160;}<br>&lt;/script&gt;</p></div></div>
+</section>
+<section id="m4-if" class="" dir="rtl" lang="he">
+<h2>⁧if, for ו-function⁩</h2>
+<div class="cols"><div class="txt"><p>⁧אותו תחביר כמו ב-C#, בלי טיפוסים.⁩</p>
+<p>⁧פונקציה מחזירה ערך עם return.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en">function grade(x) {<br>&#160;&#160;if (x &gt;= 90) return "Excellent";<br>&#160;&#160;else if (x &gt;= 55) return "Pass";<br>&#160;&#160;else return "Fail";<br>}<br>let t = "";<br>for (let i = 1; i &lt;= 3; i++) {<br>&#160;&#160;t = t + i + " ";<br>}</p></div></div>
+</section>
+<section id="m4-trap" class="" dir="rtl" lang="he">
+<h2>⁧המלכודת: value הוא מחרוזת⁩</h2>
+<div class="cols"><div class="txt"><p>⁧5 ועוד 3 יוצא 53, כי שתי המחרוזות מתחברות.⁩</p>
+<p>⁧הפתרון: Number לפני כל חישוב.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en" style="font-size:24px">let a = document.getElementById("n1").value;   // "5"<br>let b = document.getElementById("n2").value;   // "3"<br>a + b                  // "53"<br>Number(a) + Number(b)  // 8</p></div></div>
+</section>
+<section id="m4-quiz" class="quiz" dir="rtl" lang="he">
+<p class="eyebrow">⁧מה יוצג?⁩</p>
+<h2>⁧מה יופיע בפסקה out?⁩</h2>
+<p class="code" dir="ltr" lang="en">let s = 0;<br>for (let i = 1; i &lt;= 4; i++) {<br>&#160;&#160;s = s + i;<br>}<br>document.getElementById("out").innerHTML = "Sum: " + s;</p>
+<p class="answer fragment">⁧Sum: 10. המשתנה s עובר את 1, 3, 6, 10.⁩</p>
+</section>
+<section id="m4-exit" class="exit" dir="rtl" lang="he">
+<p class="eyebrow dk">⁧כרטיס יציאה⁩</p>
+<p class="q">⁧מה יוצג? ומה יוצג אם נכתוב Number(a) + b?⁩</p>
+<p class="code light" dir="ltr" lang="en">let a = "4";<br>let b = 2;<br>document.getElementById("out").innerHTML = a + b;</p>
+<p class="answer2 fragment">⁧יוצג 42, כי a מחרוזת. עם Number יוצג 6.⁩</p>
+</section>
+<section id="m5-open" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">⁧מפגש 5⁩</p>
+<h1>⁧אירועים⁩</h1>
+<p class="lead">⁧הדף מגיב למשתמש⁩</p>
+</section>
+<section id="m5-click" class="" dir="rtl" lang="he">
+<h2>⁧onclick⁩</h2>
+<div class="cols"><div class="txt"><p>⁧מאפיין שמתחיל ב-on מחבר אירוע לפונקציה.⁩</p>
+<p>⁧הדפדפן קורא לפונקציה בכל לחיצה.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en">&lt;button onclick="count()"&gt;+1&lt;/button&gt;<br>&lt;span id="c"&gt;0&lt;/span&gt;<br>&lt;script&gt;<br>&#160;&#160;let n = 0;<br>&#160;&#160;function count() {<br>&#160;&#160;&#160;&#160;n++;<br>&#160;&#160;&#160;&#160;document.getElementById("c").innerHTML = n;<br>&#160;&#160;}<br>&lt;/script&gt;</p></div></div>
+</section>
+<section id="m5-mouse" class="" dir="rtl" lang="he">
+<h2>⁧onmouseover ו-onmouseout⁩</h2>
+<div class="cols"><div class="txt"><p>⁧העכבר נכנס: תמונת לילה. העכבר יוצא: תמונת יום.⁩</p>
+<p>⁧בתוך מרכאות כפולות, המחרוזת במרכאות בודדות.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en">&lt;img id="pic" src="day.jpg"<br>&#160;&#160;&#160;&#160;&#160;onmouseover="swap('night.jpg')"<br>&#160;&#160;&#160;&#160;&#160;onmouseout="swap('day.jpg')"&gt;<br>&lt;script&gt;<br>&#160;&#160;function swap(f) {<br>&#160;&#160;&#160;&#160;document.getElementById("pic").src = f;<br>&#160;&#160;}<br>&lt;/script&gt;</p></div></div>
+</section>
+<section id="m5-scope" class="" dir="rtl" lang="he">
+<h2>⁧משתנה בפנים או בחוץ⁩</h2>
+<div class="pair" dir="ltr"><div class="half"><p class="code" dir="ltr" lang="en">function count() {<br>&#160;&#160;let n = 0;<br>&#160;&#160;n++;<br>&#160;&#160;c.innerHTML = n;<br>}</p><p class="cap">⁧תמיד 1: n נוצר מחדש בכל לחיצה⁩</p></div><div class="half"><p class="code" dir="ltr" lang="en">let n = 0;<br>function count() {<br>&#160;&#160;n++;<br>&#160;&#160;c.innerHTML = n;<br>}</p><p class="cap">⁧המונה עולה: n נשמר בין הלחיצות⁩</p></div></div>
+</section>
+<section id="m5-debug" class="" dir="rtl" lang="he">
+<h2>⁧דיבאג: F12 ו-Console⁩</h2>
+<ol class="steps"><li>⁧לוחצים F12 ועוברים ללשונית Console.⁩</li><li>⁧שגיאה אדומה מראה את הקובץ ואת מספר השורה.⁩</li><li>⁧בתוך פונקציה כותבים console.log ורואים כל ערך.⁩</li><li>⁧זה ה-Console.WriteLine של הדפדפן.⁩</li></ol>
+</section>
+<section id="m5-quiz" class="quiz" dir="rtl" lang="he">
+<p class="eyebrow">⁧מה יוצג?⁩</p>
+<h2>⁧מה יוצג אחרי שלוש לחיצות?⁩</h2>
+<p class="code" dir="ltr" lang="en">&lt;button onclick="count()"&gt;+1&lt;/button&gt;<br>&lt;span id="c"&gt;0&lt;/span&gt;<br>&lt;script&gt;<br>&#160;&#160;function count() {<br>&#160;&#160;&#160;&#160;let n = 0;<br>&#160;&#160;&#160;&#160;n++;<br>&#160;&#160;&#160;&#160;document.getElementById("c").innerHTML = n;<br>&#160;&#160;}<br>&lt;/script&gt;</p>
+<p class="answer fragment">⁧1. המשתנה n נוצר מחדש עם 0 בכל קריאה.⁩</p>
+</section>
+<section id="m5-exit" class="exit" dir="rtl" lang="he">
+<p class="eyebrow dk">⁧כרטיס יציאה⁩</p>
+<p class="q">⁧לוחצים על הכפתור ולא קורה כלום. מה כתוב ב-Console, ולמה?⁩</p>
+<p class="code light" dir="ltr" lang="en">&lt;button onclick="swap()"&gt;החלף&lt;/button&gt;<br>&lt;script&gt;<br>&#160;&#160;function Swap() { ... }<br>&lt;/script&gt;</p>
+<p class="answer2 fragment">⁧swap is not defined. JavaScript מבחין בין אות גדולה לקטנה.⁩</p>
+</section>
+<section id="m6-open" class="dark" dir="rtl" lang="he">
+<p class="eyebrow">⁧מפגש 6⁩</p>
+<h1>⁧בדיקת טופס⁩</h1>
+<p class="lead">⁧לא שולחים טופס שבור⁩</p>
+</section>
+<section id="m6-submit" class="" dir="rtl" lang="he">
+<h2>⁧onsubmit ו-return⁩</h2>
+<div class="cols"><div class="txt"><p>⁧הדפדפן קורא ל-check לפני השליחה.⁩</p>
+<p>⁧false מבטל את השליחה, ו-true שולח.⁩</p>
+<p>⁧בלי המילה return הטופס נשלח תמיד.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en">&lt;form action="index.html"<br>&#160;&#160;&#160;&#160;&#160;&#160;onsubmit="return check()"&gt;<br>&#160;&#160;...<br>&lt;/form&gt;<br>&lt;p id="err"&gt;&lt;/p&gt;</p></div></div>
+</section>
+<section id="m6-funcs" class="" dir="rtl" lang="he">
+<h2>⁧שלוש בדיקות על מחרוזת⁩</h2>
+<div class="grid" dir="ltr" style="grid-template-columns:640px 1fr"><div class="gc"><p class="mono" dir="ltr" lang="en">"hello".length</p></div><div class="gc"><p class="gt">⁧5. אורך, בלי סוגריים⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">"a@b".includes("@")</p></div><div class="gc band"><p class="gt">⁧true. האם מופיע⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">isNaN("12a")</p></div><div class="gc"><p class="gt">⁧true. זה לא מספר⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">isNaN("")</p></div><div class="gc band"><p class="gt">⁧false. מחרוזת ריקה נחשבת מספר!⁩</p></div></div>
+
+</section>
+<section id="m6-msg" class="" dir="rtl" lang="he">
+<h2>⁧התבנית: אוספים הודעות⁩</h2>
+<div class="cols"><div class="txt"><p>⁧מתחילים ממחרוזת ריקה.⁩</p>
+<p>⁧כל בדיקה שנכשלת מוסיפה הודעה.⁩</p>
+<p>⁧בסוף: אם יש הודעות, מציגים ומחזירים false.⁩</p></div><div class="codecol"><p class="code" dir="ltr" lang="en" style="font-size:24px">function check() {<br>&#160;&#160;let user = document.getElementById("user").value;<br>&#160;&#160;let msg = "";<br>&#160;&#160;if (user.length &lt; 3) msg += "Username too short. ";<br>&#160;&#160;if (msg != "") {<br>&#160;&#160;&#160;&#160;document.getElementById("err").innerHTML = msg;<br>&#160;&#160;&#160;&#160;return false;<br>&#160;&#160;}<br>&#160;&#160;return true;<br>}</p></div></div>
+</section>
+<section id="m6-break" class="" dir="rtl" lang="he">
+<h2>⁧תשברו לי את הטופס⁩</h2>
+<div class="txt wide"><p>⁧15 דקות על האתר של זוג אחר.⁩</p>
+<p>⁧נסו: שם של שלושה רווחים, אימייל שהוא רק @, גיל 1e3 או 5-.⁩</p>
+<p>⁧על כל פריצה רושמים קלט ולמה הוא עבר.⁩</p>
+<p>⁧ובסוף: ב-F12 מוחקים את onsubmit. הבדיקה האמיתית חייבת להיות בשרת.⁩</p></div>
+</section>
+<section id="m6-quiz" class="quiz" dir="rtl" lang="he">
+<p class="eyebrow">⁧מה יוצג?⁩</p>
+<h2>⁧הפונקציה check מהמפגש. מה יוצג, והאם הטופס יישלח?⁩</h2>
+<p class="code" dir="ltr" lang="en" style="font-size:28px">user = "ab"   email = "a@b"   pass = "123456"   age = "17"</p>
+<p class="answer fragment">⁧יוצג Username too short, והטופס לא יישלח.⁩</p>
+</section>
+<section id="m6-exit" class="exit" dir="rtl" lang="he">
+<p class="eyebrow dk">⁧כרטיס יציאה⁩</p>
+<p class="q">⁧ההודעה מופיעה לרגע, והטופס נשלח בכל זאת. מה חסר?⁩</p>
+<p class="code light" dir="ltr" lang="en">&lt;form action="index.html" onsubmit="check()"&gt;</p>
+<p class="answer2 fragment">⁧חסרה המילה return: צריך לכתוב onsubmit="return check()".⁩</p>
+</section>
+<section id="summary" class="" dir="rtl" lang="he">
+<h2>⁧סיכום יחידה 1⁩</h2>
+<div class="grid tight" dir="ltr" style="grid-template-columns:760px 1fr"><div class="gc"><p class="mono" dir="ltr" lang="en">&lt;meta charset="utf-8"&gt;</p></div><div class="gc"><p class="gt">⁧עברית בלי סימנים משונים⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">&lt;html dir="rtl"&gt;</p></div><div class="gc band"><p class="gt">⁧כיוון מימין לשמאל⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">&lt;table&gt; &lt;tr&gt; &lt;th&gt; &lt;td&gt;</p></div><div class="gc"><p class="gt">⁧טבלה⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">&lt;form method="get|post"&gt;</p></div><div class="gc band"><p class="gt">⁧טופס⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">name="..."</p></div><div class="gc"><p class="gt">⁧מה שנשלח לשרת⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">&lt;link rel="stylesheet"&gt;</p></div><div class="gc band"><p class="gt">⁧CSS חיצוני⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">getElementById(id).value</p></div><div class="gc"><p class="gt">⁧קריאה משדה⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">.innerHTML = ...</p></div><div class="gc band"><p class="gt">⁧כתיבה לדף⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">Number(s)</p></div><div class="gc"><p class="gt">⁧מחרוזת למספר⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">onclick, onmouseover</p></div><div class="gc band"><p class="gt">⁧אירועים⁩</p></div><div class="gc"><p class="mono" dir="ltr" lang="en">onsubmit="return check()"</p></div><div class="gc"><p class="gt">⁧בדיקת טופס⁩</p></div><div class="gc band"><p class="mono" dir="ltr" lang="en">length, includes, isNaN</p></div><div class="gc band"><p class="gt">⁧בדיקות על מחרוזת⁩</p></div></div>
+
+</section>
+</div></div>
+<script>
+const slides=[...document.querySelectorAll('.deck > section')];let i=0;
+const stage=document.querySelector('.deck');const ctr=document.getElementById('ctr');
+function fit(){const w=stage.parentElement.clientWidth,h=window.innerHeight-90;const s=Math.min(w/1920,h/1080);stage.style.transform=`scale(${s})`;stage.parentElement.style.height=(1080*s)+'px';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.style.display=k===i?'flex':'none');ctr.textContent=(i+1)+' / '+slides.length;location.hash=i+1;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('all').onclick=()=>{document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){slides.forEach(s=>s.style.display='flex');}else show(i);fit();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1);});
+let sx=null;stage.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX);stage.parentElement.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(dx<0?i-1:i+1);sx=null;});
+window.addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</main></body></html>

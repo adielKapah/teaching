@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 3 – מסד נתונים: מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../web/index.html">תכנות בסביבת האינטרנט</a> › <a href="../../../web/unit3-database/index.html">יחידה 3: מסד נתונים</a></nav>
+<p class="dl">⬇ <a href="lesson-03-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-3-מסד-נתונים-מדריך-למורה">יחידה 3 – מסד נתונים: מדריך
+למורה</h1>
+<p>ביחידה הזו האתר מקבל זיכרון קבוע: טבלה ב-LocalDB, הרשמה שכותבת אליה,
+ורשימה והתחברות שקוראות ממנה.</p>
+<h2 id="מפת-היחידה">מפת היחידה</h2>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 36%" />
+<col style="width: 37%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מפגש</th>
+<th>מה התלמידים בונים</th>
+<th>מה הם צריכים להבין</th>
+<th>שקפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10</td>
+<td>מסד SiteDb וטבלת Users, וארבע פקודות SQL בחלון שאילתה</td>
+<td>שורה, עמודה, מפתח ראשי, IDENTITY, NVARCHAR מול INT, ו-WHERE</td>
+<td>2–11</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>דף הרשמה שמוסיף שורה, וספר אורחים</td>
+<td>חיבור, פקודה, פרמטרים, ExecuteNonQuery</td>
+<td>12–21</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>דף רשימה, התחברות מול המסד, והדגמת פריצה</td>
+<td>SqlDataReader, List במודל, @foreach, ולמה פרמטרים מגינים</td>
+<td>22–31</td>
+</tr>
+</tbody>
+</table>
+<p>שקף 32 מסכם את היחידה. מדיניות בינה מלאכותית במפגשים האלה: רק כמורה
+פרטי שמסביר, לא כותב קוד.</p>
+<h3 id="מה-צריך-להכין-לפני-מפגש-10">מה צריך להכין לפני מפגש 10</h3>
+<ol type="1">
+<li><p><strong>LocalDB מותקן?</strong> ב-Visual Studio Installer, בעומס
+ASP.NET and web development, הרכיב SQL Server Express LocalDB מסומן
+כברירת מחדל. בודקים: View, ואז SQL Server Object Explorer. אם מופיע
+(localdb)\MSSQLLocalDB, הכול מוכן.</p></li>
+<li><p><strong>NuGet עובד ברשת של בית הספר?</strong> במפגש 11 מתקינים את
+Microsoft.Data.SqlClient. נסו להתקין אותה מראש על מחשב בכיתה. אם הרשת
+חוסמת את nuget.org, צריך לבקש פתיחה מהרכז, או להכין עותק של התיקייה
+packages מראש.</p></li>
+<li><p><strong>הפרויקט מיחידה 2 פתוח ועובד</strong> אצל כל תלמיד, כולל
+Session ודף Login עם משתמש קבוע. ביחידה הזו מחליפים את המשתמש הקבוע
+במסד.</p></li>
+<li><p><strong>קבצי ההתחלה</strong> (unit3-starter.zip) על שולחן העבודה
+או ב-Classroom. ב-README יש הוראות העתקה.</p></li>
+<li><p><strong>הריצו בעצמכם פעם אחת</strong> את CreateTables.sql ואת
+האתר המלא מקבצי ההתחלה. 30 דקות כאלה חוסכות שעה בכיתה.</p></li>
+</ol>
+<h3 id="המושגים-בשפה-פשוטה">המושגים, בשפה פשוטה</h3>
+<p><strong>מסד נתונים</strong> הוא תוכנה נפרדת מהאתר ששומרת טבלאות על
+הדיסק. ה-Session מיחידה 2 נמחק כשהשרת נכבה; המסד לא.</p>
+<p><strong>LocalDB</strong> הוא גרסה קטנה של SQL Server שרצה רק על המחשב
+שלכם. כל תלמיד מקבל מסד משלו, ולכן אין מסד משותף לכיתה.</p>
+<p><strong>SQL</strong> היא שפה שבה מבקשים מהמסד לעשות משהו. ארבע פקודות
+מספיקות לנו: INSERT, SELECT, UPDATE ו-DELETE.</p>
+<p><strong>מחרוזת חיבור</strong> היא הכתובת של המסד: איזה שרת ואיזה מסד.
+היא נשמרת ב-appsettings.json, כדי שלא תהיה מפוזרת בקוד.</p>
+<p><strong>פרמטר</strong> (@u, @p) הוא מקום שמור בתוך פקודת SQL. הערך
+נשלח למסד בנפרד, ולכן המסד אף פעם לא מתבלבל בינו לבין הפקודה. זה כל הסוד
+של ההגנה מ-SQL Injection.</p>
+<h2 id="מפגש-10-טבלה-ופקודות-sql">מפגש 10: טבלה ופקודות SQL</h2>
+<p>בסוף המפגש לכל תלמיד יש מסד SiteDb עם טבלת Users, והוא יודע להוסיף,
+לשלוף, לשנות ולמחוק שורות בחלון שאילתה. עדיין אין קשר לאתר.</p>
+<h3 id="החומר-בשבילכם">החומר, בשבילכם</h3>
+<p>טבלה דומה לגיליון אלקטרוני: כל <strong>עמודה</strong> היא שדה עם
+טיפוס קבוע, וכל <strong>שורה</strong> היא רשומה אחת, למשל משתמש אחד.
+<strong>מפתח ראשי</strong> (PRIMARY KEY) הוא עמודה שאין בה שני ערכים
+זהים, ולכן היא מזהה כל שורה. אצלנו זה Id עם
+<strong>IDENTITY(1,1)</strong>: המסד ממלא אותו לבד, מתחיל ב-1 ומוסיף 1
+בכל שורה חדשה. מספר שנמחק לא חוזר לשימוש.</p>
+<p>שני טיפוסים מספיקים לנו. <strong>INT</strong> למספרים שלמים.
+<strong>NVARCHAR(50)</strong> לטקסט של עד 50 תווים. ה-N פירושו Unicode,
+ובלעדיו עברית נשמרת כסימני שאלה. מאותה סיבה, מחרוזת עברית בפקודה נכתבת
+עם N לפניה: N'חיפה'. את IsAdmin שומרים כ-INT, 1 למנהל ו-0 לשאר, כדי לא
+להוסיף טיפוס שלישי.</p>
+<p>NOT NULL אומר שחובה למלא את העמודה. UNIQUE על UserName מונע שני
+משתמשים עם אותו שם. DEFAULT 0 נותן ערך אם לא נשלח אחד.</p>
+<p>ארבע הפקודות: INSERT INTO מוסיף שורה ומקבל רשימת עמודות ורשימת ערכים
+באותו סדר. SELECT שולף עמודות; * פירושו כל העמודות. WHERE מסנן שורות,
+ו-ORDER BY ממיין (DESC מהגדול לקטן). UPDATE ... SET משנה ערכים, ו-DELETE
+FROM מוחק. <strong>UPDATE ו-DELETE בלי WHERE פועלות על כל
+הטבלה.</strong> זה הדבר הראשון שכדאי שיזכרו מהמפגש.</p>
+<p>מחרוזות ב-SQL מוקפות במירכאה בודדת ('dana'), ומספרים כתובים בלי
+מירכאות. ההערה ב-SQL מתחילה ב---. הם יחזרו לזה במפגש 12.</p>
+<h3 id="מהלך-המפגש">מהלך המפגש</h3>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 57%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זמן</th>
+<th>מה עושים</th>
+<th>שקפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10 דק' פתיחה</td>
+<td>שאלה לכיתה: נכנסתי לאתר אתמול ונרשמתי. השרת עלה מחדש בלילה. האם אני
+עדיין רשום? ב-Session לא. מכאן הצורך במסד.</td>
+<td>2–3</td>
+</tr>
+<tr class="even">
+<td>20 דק' הדגמה</td>
+<td>בונים יחד את SiteDb ואת Users לפי שקף 5, מריצים את CREATE TABLE, ואז
+את ארבע הפקודות אחת אחרי השנייה. אחרי כל פקודה פותחים View Data ומראים
+מה השתנה.</td>
+<td>4–9</td>
+</tr>
+<tr class="odd">
+<td>75 דק' עבודה</td>
+<td>חוברת, מפגש 10, תרגילים 1–8. תרגיל 8 הוא הטבלה של האתר האישי. מי
+שמסיים: תרגיל 7 בעל פה מול המחשב, ממש מריצים ובודקים את ה-Id.</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>15 דק' סיכום</td>
+<td>שקף "מה יוצג?" וכרטיס יציאה.</td>
+<td>10–11</td>
+</tr>
+</tbody>
+</table>
+<h3 id="צעד-אחר-צעד-ב-visual-studio-שקף-5">צעד אחר צעד ב-Visual Studio
+(שקף 5)</h3>
+<ol type="1">
+<li><p>View, ואז SQL Server Object Explorer.</p></li>
+<li><p>פותחים את SQL Server ואז את (localdb)\MSSQLLocalDB.</p></li>
+<li><p>לחיצה ימנית על Databases, ואז Add New Database. שם:
+SiteDb.</p></li>
+<li><p>לחיצה ימנית על SiteDb, ואז New Query.</p></li>
+<li><p>מדביקים את CREATE TABLE ולוחצים על החץ הירוק (Execute) או
+Ctrl+Shift+E.</p></li>
+<li><p>פותחים את SiteDb, ואז Tables, ולוחצים Refresh. לחיצה ימנית על
+dbo.Users, ואז View Data, מציגה את השורות.</p></li>
+</ol>
+<p>את הקוד המלא של CREATE TABLE ושל ארבע הפקודות תמצאו בסעיף "תבניות
+הקוד המלאות" בסוף המדריך (קבצים CreateTables.sql ו-Practice.sql).</p>
+<h3 id="מה-ישתבש">מה ישתבש</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 49%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה רואים</th>
+<th>למה</th>
+<th>מה עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>עברית בטבלה מופיעה כ-????</td>
+<td>המחרוזת נכתבה בלי N, או שהעמודה VARCHAR ולא NVARCHAR</td>
+<td>מוסיפים N לפני המחרוזת. אם העמודה שגויה, מוחקים את הטבלה (DROP TABLE
+Users) ויוצרים מחדש</td>
+</tr>
+<tr class="even">
+<td>There is already an object named 'Users'</td>
+<td>הריצו את CREATE TABLE פעמיים</td>
+<td>זה בסדר, הטבלה כבר קיימת. לא צריך להריץ שוב</td>
+</tr>
+<tr class="odd">
+<td>Cannot insert explicit value for identity column</td>
+<td>ניסו לתת ערך ל-Id</td>
+<td>מוחקים את Id מרשימת העמודות ומהערכים</td>
+</tr>
+<tr class="even">
+<td>Violation of UNIQUE KEY constraint</td>
+<td>שם משתמש שכבר קיים</td>
+<td>בוחרים שם אחר. זו ההגנה שרצינו</td>
+</tr>
+<tr class="odd">
+<td>השאילתה רצה על master ולא על SiteDb</td>
+<td>פתחו New Query מהמקום הלא נכון</td>
+<td>בראש חלון השאילתה יש תיבת בחירה של מסד. בוחרים SiteDb</td>
+</tr>
+<tr class="even">
+<td>כל השורות השתנו</td>
+<td>UPDATE בלי WHERE</td>
+<td>אין ביטול. מתקנים בעוד UPDATE, וזה רגע טוב ללמידה</td>
+</tr>
+<tr class="odd">
+<td>(localdb) לא מופיע בכלל</td>
+<td>LocalDB לא הותקן</td>
+<td>Visual Studio Installer, Modify, ולסמן SQL Server Express
+LocalDB</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלות-שהתלמידים-ישאלו">שאלות שהתלמידים ישאלו</h3>
+<ul>
+<li><p><strong>למה לא פשוט לשמור בקובץ?</strong> אפשר, אבל אז צריך לכתוב
+לבד חיפוש, מיון ומניעת כפילויות. המסד עושה את כל זה, וגם מטפל בשני
+משתמשים שכותבים באותו רגע.</p></li>
+<li><p><strong>למה Id ולא UserName בתור מפתח?</strong> שם משתמש יכול
+להשתנות, ו-Id אף פעם לא. ככה גם מוחקים ומעדכנים לפי מספר, שזה פשוט
+יותר.</p></li>
+<li><p><strong>הסיסמה נשמרת גלויה, זה בסדר?</strong> באתר אמיתי לא.
+שומרים "גיבוב" של הסיסמה ולא אותה. אצלנו זה מחוץ לתוכנית, אבל טוב להגיד
+את זה בקול.</p></li>
+<li><p><strong>אפשר לראות את המסד של חבר?</strong> לא. LocalDB הוא
+מקומי, על כל מחשב יש מסד נפרד.</p></li>
+</ul>
+<h2 id="מפגש-11-האתר-כותב-למסד">מפגש 11: האתר כותב למסד</h2>
+<p>בסוף המפגש טופס ההרשמה מוסיף שורה לטבלת Users, וספר האורחים מוסיף
+שורה לטבלת Messages.</p>
+<h3 id="החומר-בשבילכם-1">החומר, בשבילכם</h3>
+<p>האתר והמסד הם שתי תוכנות נפרדות. כדי לדבר עם המסד, הקוד ב-PageModel
+עושה ארבעה דברים, תמיד באותו סדר:</p>
+<ol type="1">
+<li><p><strong>SqlConnection</strong>: יוצר חיבור לפי מחרוזת
+החיבור.</p></li>
+<li><p><strong>Open</strong>: פותח את החיבור בפועל. בלי זה הפקודה
+נופלת.</p></li>
+<li><p><strong>SqlCommand</strong>: פקודת SQL אחת שנשלחת על החיבור הזה.
+בתוך הפקודה יש פרמטרים (@u, @p), ו-Parameters.AddWithValue נותן להם
+ערכים.</p></li>
+<li><p><strong>ExecuteNonQuery</strong>: מריץ פקודה שלא מחזירה שורות
+(INSERT, UPDATE, DELETE), ומחזיר מספר: כמה שורות הושפעו.</p></li>
+</ol>
+<p>המילה using לפני ההגדרה אומרת ל-C# לסגור את החיבור לבד בסוף הפעולה.
+בלי זה חיבורים נשארים פתוחים, ואחרי כמה עשרות רענונים האתר נתקע. אין
+צורך להסביר לתלמידים יותר מזה.</p>
+<p><strong>איפה נמצאת מחרוזת החיבור?</strong> ב-appsettings.json, תחת
+ConnectionStrings. כדי שלא נצטרך להזריק הגדרות לכל דף, הוספנו מחלקה
+סטטית קטנה בשם Db עם שדה ConnectionString. שורה אחת ב-Program.cs ממלאת
+אותו כשהאתר עולה, ומכאן כל דף כותב Db.ConnectionString. זו הדרך הפשוטה
+ביותר שעדיין שומרת את המחרוזת במקום אחד.</p>
+<p><strong>למה פרמטרים ולא חיבור מחרוזות?</strong> בשיעור הזה מספיק
+לומר: כך המסד יודע מה פקודה ומה ערך, וגם שם עם גרש (O'Hara) לא שובר את
+הפקודה. ההסבר המלא, עם פריצה חיה, מגיע במפגש 12.</p>
+<p><strong>ExecuteScalar</strong> (תרגיל 7 בחוברת) מריץ SELECT ומחזיר רק
+את הערך הראשון. עם SELECT COUNT(*) מקבלים מספר שורות, וכך בודקים אם שם
+משתמש תפוס לפני INSERT.</p>
+<p>טופס ההרשמה ממשיך את מה שנבנה ביחידות 1 ו-2: הבדיקה ב-JavaScript
+נשארת בדפדפן, ו-OnPost בודק שוב בשרת לפני ה-INSERT. בסוף OnPost יש
+RedirectToPage, כדי ש-F5 לא ירשום את אותו משתמש פעמיים (אותו רעיון ממפגש
+8).</p>
+<h3 id="מהלך-המפגש-1">מהלך המפגש</h3>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 57%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זמן</th>
+<th>מה עושים</th>
+<th>שקפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10 דק' פתיחה</td>
+<td>חזרה: מה ההבדל בין מה שקורה בדפדפן למה שקורה בשרת? איפה צריך להיות
+הקוד שכותב למסד, ולמה?</td>
+<td>12–13</td>
+</tr>
+<tr class="even">
+<td>20 דק' הדגמה</td>
+<td>התקנת החבילה, appsettings.json, Db.cs ושורה ב-Program.cs (שקף 14).
+אחרי זה ספר אורחים מאפס: טופס, OnPost עם INSERT, ובדיקה ב-View Data
+שהשורה נוספה.</td>
+<td>14–18</td>
+</tr>
+<tr class="odd">
+<td>75 דק' עבודה</td>
+<td>קודם כולם מעתיקים את ההגדרות וספר האורחים ומוודאים שהם עובדים. אחר
+כך חוברת, מפגש 11, תרגילים 1–8. תרגיל 8 הוא ההרשמה באתר האישי. סבב של 10
+דקות: כל זוג כותב בספר האורחים של זוג אחר.</td>
+<td>19</td>
+</tr>
+<tr class="even">
+<td>15 דק' סיכום</td>
+<td>שקף "מה יוצג?" וכרטיס יציאה.</td>
+<td>20–21</td>
+</tr>
+</tbody>
+</table>
+<h3 id="צעד-אחר-צעד-הכנת-הפרויקט-שקף-14">צעד אחר צעד: הכנת הפרויקט (שקף
+14)</h3>
+<ol type="1">
+<li><p>לחיצה ימנית על הפרויקט ב-Solution Explorer, ואז Manage NuGet
+Packages.</p></li>
+<li><p>בלשונית Browse מחפשים Microsoft.Data.SqlClient, ולוחצים Install.
+<strong>לא</strong> System.Data.SqlClient.</p></li>
+<li><p>מוסיפים ל-appsettings.json את ConnectionStrings. שימו לב לשני
+לוכסנים הפוכים: (localdb)\\MSSQLLocalDB.</p></li>
+<li><p>מעתיקים את Db.cs לתיקייה הראשית של הפרויקט, ומחליפים את MySite
+בשם הפרויקט שלכם.</p></li>
+<li><p>מוסיפים ל-Program.cs את השורה שממלאת את Db.ConnectionString, לפני
+builder.Build().</p></li>
+<li><p>מריצים ב-SiteDb את החלק של Messages מתוך
+CreateTables.sql.</p></li>
+</ol>
+<h3 id="מה-ישתבש-1">מה ישתבש</h3>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 36%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה רואים</th>
+<th>למה</th>
+<th>מה עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The type or namespace name 'SqlConnection' could not be found</td>
+<td>החבילה לא הותקנה, או שחסר using Microsoft.Data.SqlClient;</td>
+<td>להתקין, או להוסיף את ה-using בראש הקובץ</td>
+</tr>
+<tr class="even">
+<td>האתר לא עולה, ובשגיאה כתוב appsettings.json</td>
+<td>לוכסן הפוך אחד במחרוזת. ב-JSON צריך שניים</td>
+<td>(localdb)\\MSSQLLocalDB</td>
+</tr>
+<tr class="odd">
+<td>Cannot open database "SiteDb" requested by the login</td>
+<td>שם המסד במחרוזת שונה מהשם ב-SQL Server Object Explorer</td>
+<td>להעתיק את השם בדיוק</td>
+</tr>
+<tr class="even">
+<td>ExecuteNonQuery requires an open and available Connection</td>
+<td>שכחו conn.Open();</td>
+<td>להוסיף אחרי יצירת החיבור</td>
+</tr>
+<tr class="odd">
+<td>Must declare the scalar variable "@b"</td>
+<td>השם ב-AddWithValue שונה מהשם בפקודה</td>
+<td>אותו שם בדיוק בשני המקומות</td>
+</tr>
+<tr class="even">
+<td>נוספות שורות ריקות</td>
+<td>ה-name בטופס לא תואם למאפיין, או שחסר [BindProperty]</td>
+<td>להשוות אותיות אחת-אחת</td>
+</tr>
+<tr class="odd">
+<td>שגיאה על certificate או SSL בזמן החיבור</td>
+<td>גרסאות חדשות של החבילה מצפינות את החיבור כברירת מחדל</td>
+<td>להוסיף TrustServerCertificate=True; בסוף מחרוזת החיבור</td>
+</tr>
+<tr class="even">
+<td>Visual Studio מציע using System.Data.SqlClient</td>
+<td>זו ספרייה ישנה עם אותם שמות</td>
+<td>למחוק אותה ולהשתמש רק ב-Microsoft.Data.SqlClient</td>
+</tr>
+<tr class="odd">
+<td>ההודעה נשמרת פעמיים</td>
+<td>F5 אחרי POST, כש-OnPost מחזיר Page()</td>
+<td>return RedirectToPage();</td>
+</tr>
+</tbody>
+</table>
+<h3 id="שאלות-שהתלמידים-ישאלו-1">שאלות שהתלמידים ישאלו</h3>
+<ul>
+<li><p><strong>למה לא לכתוב את מחרוזת החיבור ישר בקוד?</strong> אפשר,
+אבל אז היא כתובה בכל דף. כשמעבירים את האתר לשרת אמיתי, מחליפים שורה אחת
+ב-appsettings.json.</p></li>
+<li><p><strong>מה זה ה-@ בתוך המחרוזת?</strong> סימן לפרמטר ב-SQL. אין
+לזה קשר ל-@ של Razor.</p></li>
+<li><p><strong>מה ExecuteNonQuery מחזיר?</strong> את מספר השורות
+שהושפעו. ב-INSERT רגיל זה 1.</p></li>
+<li><p><strong>אפשר לראות את ספר האורחים של כל הכיתה?</strong> לא, כי כל
+מסד מקומי. לכן בסבב עוברים פיזית למחשב של זוג אחר.</p></li>
+</ul>
+<h2 id="מפגש-12-קריאה-מהמסד-התחברות-ו-sql-injection">מפגש 12: קריאה
+מהמסד, התחברות ו-SQL Injection</h2>
+<p>בסוף המפגש לאתר יש דף List שמציג את כל המשתמשים מהמסד, ודף Login
+שבודק שם וסיסמה מול הטבלה במקום מול משתמש קבוע. התלמידים גם ראו פריצה
+אמיתית לדף לא מוגן.</p>
+<h3 id="החומר-בשבילכם-2">החומר, בשבילכם</h3>
+<p><strong>SqlDataReader</strong> הוא סמן שעובר על תוצאת SELECT שורה
+אחרי שורה. בהתחלה הוא עומד לפני השורה הראשונה. כל קריאה ל-reader.Read()
+מזיזה אותו שורה אחת קדימה ומחזירה true, וכשאין עוד שורות היא מחזירה
+false. לכן הלולאה היא תמיד while (reader.Read()). בהתחברות מספיקה שורה
+אחת, ולכן כותבים if (reader.Read()): אם יש שורה שמתאימה לשם ולסיסמה,
+המשתמש קיים.</p>
+<p>בתוך הלולאה reader["FullName"] מחזיר את הערך בעמודה הזו בשורה
+הנוכחית. הטיפוס שלו הוא object, ולכן ממירים: .ToString()! לטקסט, ו-(int)
+למספר. הסימן ! אומר לקומפיילר שהערך לא יהיה null. זה נכון כאן, כי כל
+העמודות NOT NULL.</p>
+<p><strong>List במודל.</strong> ב-PageModel מגדירים public
+List&lt;User&gt; Users. בכל סיבוב של הלולאה יוצרים User חדש, ממלאים אותו
+ומוסיפים לרשימה. User היא מחלקה פשוטה בתיקייה Models, עם מאפיין לכל
+עמודה. בדף, @foreach (var u in Model.Users) בונה שורת tr לכל משתמש. זו
+אותה לולאה מיחידה 2, רק שהנתונים מגיעים עכשיו מהמסד.</p>
+<p><strong>SQL Injection.</strong> אם בונים את הפקודה מחיבור מחרוזות,
+הטקסט שהמשתמש מקליד הופך לחלק מהפקודה. מי שמקליד ' OR 1=1 -- בשם המשתמש
+סוגר את המירכאה, מוסיף תנאי שתמיד נכון, ומבטל עם -- את בדיקת הסיסמה.
+השאילתה מחזירה את כל השורות, והקוד קורא את הראשונה, שהיא בדרך כלל admin.
+עם פרמטרים הערך נשלח בנפרד מהפקודה, ולכן המסד מחפש משתמש ששמו הוא בדיוק
+המחרוזת המוזרה הזו. משתמש כזה לא קיים, והכניסה נכשלת.</p>
+<h3 id="מהלך-המפגש-2">מהלך המפגש</h3>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 57%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>זמן</th>
+<th>מה עושים</th>
+<th>שקפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10 דק' פתיחה</td>
+<td>שאלה: יש לנו טבלה עם משתמשים. איך הדף יודע כמה שורות יהיו בטבלת
+ה-HTML?</td>
+<td>22–23</td>
+</tr>
+<tr class="even">
+<td>20 דק' הדגמה</td>
+<td>דף List: SELECT, הלולאה וה-foreach (שקפים 24–25). אחר כך Login מול
+המסד (שקף 26). בסוף הדגמת הפריצה בדף LoginUnsafe (שקפים 27–28): שם נכון,
+שם שגוי, ואז ' OR 1=1 --. אותה הקלדה ב-Login האמיתי נכשלת.</td>
+<td>24–28</td>
+</tr>
+<tr class="odd">
+<td>75 דק' עבודה</td>
+<td>חוברת, מפגש 12, תרגילים 1–8. תרגיל 8 הוא List ו-Login באתר
+האישי.</td>
+<td>29</td>
+</tr>
+<tr class="even">
+<td>15 דק' סיכום</td>
+<td>שקף "מה יוצג?", כרטיס יציאה ושקף הסיכום של היחידה.</td>
+<td>30–32</td>
+</tr>
+</tbody>
+</table>
+<h3 id="הדגמת-הפריצה-צעד-אחר-צעד">הדגמת הפריצה, צעד אחר צעד</h3>
+<ol type="1">
+<li><p>מריצים את האתר, נכנסים ל-/LoginUnsafe ומתחברים עם admin
+ו-admin123. מופיע "נכנסת בתור מנהל האתר", ומתחת השאילתה שנשלחה.</p></li>
+<li><p>מקלידים סיסמה שגויה ומראים שהכניסה נכשלת. הכול נראה
+תקין.</p></li>
+<li><p>בשם המשתמש מקלידים ' OR 1=1 --, ובסיסמה כל דבר. נכנסים בתור
+מנהל.</p></li>
+<li><p>מבקשים מהתלמידים להסביר את השאילתה שמוצגת בדף. נותנים להם לגלות
+לבד מה עושים ה-' וה---.</p></li>
+<li><p>מקלידים אותו דבר ב-/Login, שבנוי עם פרמטרים. הכניסה
+נכשלת.</p></li>
+<li><p>אומרים במפורש: זה מוצג בכיתה כדי להגן על אתרים, ומותר לנסות את זה
+רק על אתר שלכם. אחר כך מוחקים את LoginUnsafe מהפרויקט.</p></li>
+</ol>
+<h3 id="מה-ישתבש-2">מה ישתבש</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 39%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה רואים</th>
+<th>למה</th>
+<th>מה עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cannot implicitly convert type 'object' to 'int'</td>
+<td>u.Age = reader["Age"]; בלי המרה</td>
+<td>(int)reader["Age"]</td>
+</tr>
+<tr class="even">
+<td>IndexOutOfRangeException: FullName</td>
+<td>העמודה לא נמצאת ב-SELECT, או שיש בשם שלה שגיאת כתיב</td>
+<td>להוסיף את העמודה לרשימה ב-SELECT</td>
+</tr>
+<tr class="odd">
+<td>Invalid attempt to read when no data is present</td>
+<td>קראו את reader[...] לפני Read, או אחרי שהוא החזיר false</td>
+<td>לקרוא רק בתוך while (reader.Read()) או if (reader.Read())</td>
+</tr>
+<tr class="even">
+<td>כל השורות בטבלה מציגות את אותו שם</td>
+<td>new User() נכתב לפני הלולאה (תרגיל 6)</td>
+<td>להעביר אותו לתוך הלולאה</td>
+</tr>
+<tr class="odd">
+<td>הטבלה ריקה בלי שגיאה</td>
+<td>שכחו Users.Add(u), או שהטבלה במסד באמת ריקה</td>
+<td>להוסיף. לבדוק ב-View Data</td>
+</tr>
+<tr class="even">
+<td>InvalidCastException ב-(int)</td>
+<td>העמודה במסד היא NVARCHAR ולא INT</td>
+<td>לתקן את הטבלה, או להמיר עם int.Parse</td>
+</tr>
+<tr class="odd">
+<td>ב-View Source העברית מופיעה כ-דנה</td>
+<td>Razor מקודד תווים שאינם באנגלית. בדפדפן הכול מוצג תקין</td>
+<td>לא חובה לתקן. מי שרוצה מוסיף שורה ל-Program.cs (למטה)</td>
+</tr>
+<tr class="even">
+<td>הכניסה תמיד נכשלת, גם עם שם וסיסמה נכונים</td>
+<td>רווח מיותר או אות גדולה. ב-LocalDB ההשוואה של טקסט לא רגישה לאותיות
+גדולות, אבל הסיסמה נשמרה עם רווח</td>
+<td>לבדוק ב-View Data מה נשמר בפועל</td>
+</tr>
+</tbody>
+</table>
+<p>השורה לתיקון העברית ב-View Source, אחרי AddSession:</p>
+<pre class="csharp"><code>builder.Services.AddSingleton(System.Text.Encodings.Web.HtmlEncoder.Create(System.Text.Unicode.UnicodeRanges.All));</code></pre>
+<h3 id="שאלות-שהתלמידים-ישאלו-2">שאלות שהתלמידים ישאלו</h3>
+<ul>
+<li><p><strong>למה לא SELECT * ?</strong> אפשר, אבל אז לוקחים גם את
+הסיסמה לדף שלא צריך אותה. עדיף לבקש רק את מה שמציגים.</p></li>
+<li><p><strong>מה קורה אם שני משתמשים מקלידים ' OR 1=1 -- באתר
+שלי?</strong> עם פרמטרים, כלום. הם פשוט לא נכנסים.</p></li>
+<li><p><strong>אז מספיק לבדוק ב-JavaScript שאין גרש?</strong> לא. את JS
+אפשר לעקוף, ושם עם גרש הוא שם חוקי. הפתרון הוא פרמטרים בשרת.</p></li>
+<li><p><strong>למה הסיסמה לא מוצפנת?</strong> בעולם האמיתי שומרים hash
+של הסיסמה. זה מחוץ לתוכנית, אבל אפשר להזכיר את זה בהגנה בעל פה כנקודת
+שיפור.</p></li>
+</ul>
+<h2 id="תבניות-הקוד-המלאות">תבניות הקוד המלאות</h2>
+<p>זה האתר המלא של סוף מפגש 12, בפרויקט בשם MySite. הקוד קומפל ב-.NET 8
+והורץ מול מסד מדומה. מול LocalDB אמיתי הוא לא נבדק, ולכן כדאי להריץ אותו
+פעם אחת לפני המפגש. אותם קבצים נמצאים גם ב-unit3-solution.zip, שמיועד
+למורה בלבד. ב-unit3-starter.zip של התלמידים אותם דפים מופיעים עם
+TODO.</p>
+<p>במפגש 11 ה-OnGet של ספר האורחים עדיין ריק, ומוודאים שהשורות נוספו
+ב-View Data. הקריאה מהמסד נוספת במפגש 12.</p>
+<h3 id="sqlcreatetables.sql">Sql/CreateTables.sql</h3>
+<pre class="csharp"><code>1 -- Run once in a query window on the SiteDb database
+2 CREATE TABLE Users (
+3 Id INT IDENTITY(1,1) PRIMARY KEY,
+4 UserName NVARCHAR(50) NOT NULL UNIQUE,
+5 Password NVARCHAR(50) NOT NULL,
+6 FullName NVARCHAR(50) NOT NULL,
+7 City NVARCHAR(50) NOT NULL,
+8 Age INT NOT NULL,
+9 IsAdmin INT NOT NULL DEFAULT 0
+10 );
+11
+12 CREATE TABLE Messages (
+13 Id INT IDENTITY(1,1) PRIMARY KEY,
+14 Name NVARCHAR(50) NOT NULL,
+15 Body NVARCHAR(300) NOT NULL
+16 );
+17
+18 INSERT INTO Users (UserName, Password, FullName, City, Age, IsAdmin)
+19 VALUES (N&#39;admin&#39;, N&#39;admin123&#39;, N&#39;מנהל האתר&#39;, N&#39;ירושלים&#39;, 40, 1);</code></pre>
+<h3 id="sqlpractice.sql">Sql/Practice.sql</h3>
+<pre class="csharp"><code>1 -- Session 10: the four commands
+2 INSERT INTO Users (UserName, Password, FullName, City, Age)
+3 VALUES (N&#39;dana&#39;, N&#39;1234&#39;, N&#39;דנה כהן&#39;, N&#39;חיפה&#39;, 16);
+4
+5 SELECT * FROM Users;
+6 SELECT FullName, City FROM Users WHERE Age &gt;= 16 ORDER BY FullName;
+7
+8 UPDATE Users SET City = N&#39;עכו&#39; WHERE UserName = N&#39;dana&#39;;
+9
+10 DELETE FROM Users WHERE Id = 5;</code></pre>
+<h3 id="appsettings.json">appsettings.json</h3>
+<pre class="csharp"><code>1 {
+2 &quot;ConnectionStrings&quot;: {
+3 &quot;SiteDb&quot;: &quot;Server=(localdb)\\MSSQLLocalDB;Database=SiteDb;Trusted_Connection=True;&quot;
+4 },
+5 &quot;Logging&quot;: {
+6 &quot;LogLevel&quot;: {
+7 &quot;Default&quot;: &quot;Information&quot;,
+8 &quot;Microsoft.AspNetCore&quot;: &quot;Warning&quot;
+9 }
+10 },
+11 &quot;AllowedHosts&quot;: &quot;*&quot;
+12 }</code></pre>
+<h3 id="db.cs">Db.cs</h3>
+<pre class="csharp"><code>1 namespace MySite;
+2
+3 // One place for the connection string. Program.cs fills it at startup.
+4 public static class Db
+5 {
+6 public static string ConnectionString = &quot;&quot;;
+7 }</code></pre>
+<h3 id="program.cs">Program.cs</h3>
+<pre class="csharp"><code>1 var builder = WebApplication.CreateBuilder(args);
+2
+3 builder.Services.AddRazorPages();
+4 builder.Services.AddSession();
+5
+6 // Read the connection string from appsettings.json once
+7 MySite.Db.ConnectionString = builder.Configuration.GetConnectionString(&quot;SiteDb&quot;) ?? &quot;&quot;;
+8
+9 var app = builder.Build();
+10
+11 if (!app.Environment.IsDevelopment())
+12 {
+13 app.UseExceptionHandler(&quot;/Error&quot;);
+14 app.UseHsts();
+15 }
+16
+17 app.UseHttpsRedirection();
+18 app.UseStaticFiles();
+19 app.UseRouting();
+20 app.UseSession();
+21 app.UseAuthorization();
+22 app.MapRazorPages();
+23
+24 app.Run();</code></pre>
+<h3 id="modelsuser.cs">Models/User.cs</h3>
+<pre class="csharp"><code>1 namespace MySite.Models;
+2
+3 // One row of the Users table
+4 public class User
+5 {
+6 public int Id { get; set; }
+7 public string UserName { get; set; } = &quot;&quot;;
+8 public string FullName { get; set; } = &quot;&quot;;
+9 public string City { get; set; } = &quot;&quot;;
+10 public int Age { get; set; }
+11 }</code></pre>
+<h3 id="modelsmessage.cs">Models/Message.cs</h3>
+<pre class="csharp"><code>1 namespace MySite.Models;
+2
+3 // One row of the Messages table
+4 public class Message
+5 {
+6 public string Name { get; set; } = &quot;&quot;;
+7 public string Body { get; set; } = &quot;&quot;;
+8 }</code></pre>
+<h3 id="pagesguestbook.cshtml">Pages/Guestbook.cshtml</h3>
+<pre class="csharp"><code>1 @page
+2 @model MySite.Pages.GuestbookModel
+3 &lt;h1&gt;ספר אורחים&lt;/h1&gt;
+4
+5 &lt;form method=&quot;post&quot;&gt;
+6 &lt;p&gt;שם: &lt;input type=&quot;text&quot; name=&quot;Name&quot; /&gt;&lt;/p&gt;
+7 &lt;p&gt;הודעה: &lt;input type=&quot;text&quot; name=&quot;Body&quot; /&gt;&lt;/p&gt;
+8 &lt;input type=&quot;submit&quot; value=&quot;שליחה&quot; /&gt;
+9 &lt;/form&gt;
+10
+11 &lt;h2&gt;הודעות&lt;/h2&gt;
+12 @foreach (var m in Model.Messages)
+13 {
+14 &lt;p&gt;&lt;b&gt;@m.Name:&lt;/b&gt; @m.Body&lt;/p&gt;
+15 }</code></pre>
+<h3 id="pagesguestbook.cshtml.cs">Pages/Guestbook.cshtml.cs</h3>
+<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
+2 using Microsoft.AspNetCore.Mvc.RazorPages;
+3 using Microsoft.Data.SqlClient;
+4 using MySite.Models;
+5
+6 namespace MySite.Pages;
+7
+8 public class GuestbookModel : PageModel
+9 {
+10 [BindProperty] public string Name { get; set; } = &quot;&quot;;
+11 [BindProperty] public string Body { get; set; } = &quot;&quot;;
+12
+13 public List&lt;Message&gt; Messages { get; set; } = new List&lt;Message&gt;();
+14
+15 // Session 12: read all messages
+16 public void OnGet()
+17 {
+18 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+19 conn.Open();
+20 using SqlCommand cmd = new SqlCommand(&quot;SELECT Name, Body FROM Messages ORDER BY Id DESC&quot;, conn);
+21 using SqlDataReader reader = cmd.ExecuteReader();
+22 while (reader.Read())
+23 {
+24 Message m = new Message();
+25 m.Name = reader[&quot;Name&quot;].ToString()!;
+26 m.Body = reader[&quot;Body&quot;].ToString()!;
+27 Messages.Add(m);
+28 }
+29 }
+30
+31 // Session 11: save one message
+32 public IActionResult OnPost()
+33 {
+34 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+35 conn.Open();
+36 string sql = &quot;INSERT INTO Messages (Name, Body) VALUES (@n, @b)&quot;;
+37 using SqlCommand cmd = new SqlCommand(sql, conn);
+38 cmd.Parameters.AddWithValue(&quot;@n&quot;, Name);
+39 cmd.Parameters.AddWithValue(&quot;@b&quot;, Body);
+40 cmd.ExecuteNonQuery();
+41 return RedirectToPage();
+42 }
+43 }</code></pre>
+<h3 id="pagesregister.cshtml">Pages/Register.cshtml</h3>
+<pre class="csharp"><code>1 @page
+2 @model MySite.Pages.RegisterModel
+3 &lt;h1&gt;הרשמה&lt;/h1&gt;
+4
+5 &lt;form method=&quot;post&quot; onsubmit=&quot;return checkForm()&quot;&gt;
+6 &lt;p&gt;שם משתמש: &lt;input type=&quot;text&quot; name=&quot;UserName&quot; id=&quot;userName&quot; /&gt;&lt;/p&gt;
+7 &lt;p&gt;סיסמה: &lt;input type=&quot;password&quot; name=&quot;Password&quot; id=&quot;password&quot; /&gt;&lt;/p&gt;
+8 &lt;p&gt;שם מלא: &lt;input type=&quot;text&quot; name=&quot;FullName&quot; /&gt;&lt;/p&gt;
+9 &lt;p&gt;עיר: &lt;input type=&quot;text&quot; name=&quot;City&quot; /&gt;&lt;/p&gt;
+10 &lt;p&gt;גיל: &lt;input type=&quot;text&quot; name=&quot;Age&quot; id=&quot;age&quot; /&gt;&lt;/p&gt;
+11 &lt;input type=&quot;submit&quot; value=&quot;הרשמה&quot; /&gt;
+12 &lt;/form&gt;
+13 &lt;p id=&quot;err&quot; style=&quot;color:red&quot;&gt;&lt;/p&gt;
+14 &lt;p&gt;@Model.Message&lt;/p&gt;
+15
+16 &lt;script&gt;
+17 function checkForm() {
+18 let u = document.getElementById(&quot;userName&quot;).value;
+19 let p = document.getElementById(&quot;password&quot;).value;
+20 let a = document.getElementById(&quot;age&quot;).value;
+21 if (u.length &lt; 3) { document.getElementById(&quot;err&quot;).innerHTML = &quot;שם משתמש קצר מדי&quot;; return false; }
+22 if (p.length &lt; 4) { document.getElementById(&quot;err&quot;).innerHTML = &quot;סיסמה קצרה מדי&quot;; return false; }
+23 if (isNaN(a) || a == &quot;&quot;) { document.getElementById(&quot;err&quot;).innerHTML = &quot;גיל חייב להיות מספר&quot;; return false; }
+24 return true;
+25 }
+26 &lt;/script&gt;</code></pre>
+<h3 id="pagesregister.cshtml.cs">Pages/Register.cshtml.cs</h3>
+<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
+2 using Microsoft.AspNetCore.Mvc.RazorPages;
+3 using Microsoft.Data.SqlClient;
+4
+5 namespace MySite.Pages;
+6
+7 public class RegisterModel : PageModel
+8 {
+9 [BindProperty] public string UserName { get; set; } = &quot;&quot;;
+10 [BindProperty] public string Password { get; set; } = &quot;&quot;;
+11 [BindProperty] public string FullName { get; set; } = &quot;&quot;;
+12 [BindProperty] public string City { get; set; } = &quot;&quot;;
+13 [BindProperty] public int Age { get; set; }
+14
+15 public string Message { get; set; } = &quot;&quot;;
+16
+17 public void OnGet()
+18 {
+19 }
+20
+21 public IActionResult OnPost()
+22 {
+23 // Never trust the browser: check again on the server
+24 if (string.IsNullOrEmpty(UserName) || string.IsNullOrEmpty(Password))
+25 {
+26 Message = &quot;חסרים פרטים&quot;;
+27 return Page();
+28 }
+29
+30 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+31 conn.Open();
+32
+33 // Is the user name taken?
+34 string checkSql = &quot;SELECT COUNT(*) FROM Users WHERE UserName = @u&quot;;
+35 using SqlCommand check = new SqlCommand(checkSql, conn);
+36 check.Parameters.AddWithValue(&quot;@u&quot;, UserName);
+37 int count = (int)check.ExecuteScalar()!;
+38 if (count &gt; 0)
+39 {
+40 Message = &quot;שם המשתמש תפוס&quot;;
+41 return Page();
+42 }
+43
+44 string sql = &quot;INSERT INTO Users (UserName, Password, FullName, City, Age) &quot; +
+45 &quot;VALUES (@u, @p, @f, @c, @a)&quot;;
+46 using SqlCommand cmd = new SqlCommand(sql, conn);
+47 cmd.Parameters.AddWithValue(&quot;@u&quot;, UserName);
+48 cmd.Parameters.AddWithValue(&quot;@p&quot;, Password);
+49 cmd.Parameters.AddWithValue(&quot;@f&quot;, FullName);
+50 cmd.Parameters.AddWithValue(&quot;@c&quot;, City);
+51 cmd.Parameters.AddWithValue(&quot;@a&quot;, Age);
+52 cmd.ExecuteNonQuery();
+53
+54 return RedirectToPage(&quot;/Login&quot;);
+55 }
+56 }</code></pre>
+<h3 id="pageslogin.cshtml">Pages/Login.cshtml</h3>
+<pre class="csharp"><code>1 @page
+2 @model MySite.Pages.LoginModel
+3 &lt;h1&gt;התחברות&lt;/h1&gt;
+4
+5 &lt;form method=&quot;post&quot;&gt;
+6 &lt;p&gt;שם משתמש: &lt;input type=&quot;text&quot; name=&quot;UserName&quot; /&gt;&lt;/p&gt;
+7 &lt;p&gt;סיסמה: &lt;input type=&quot;password&quot; name=&quot;Password&quot; /&gt;&lt;/p&gt;
+8 &lt;input type=&quot;submit&quot; value=&quot;כניסה&quot; /&gt;
+9 &lt;/form&gt;
+10 &lt;p&gt;@Model.Message&lt;/p&gt;</code></pre>
+<h3 id="pageslogin.cshtml.cs">Pages/Login.cshtml.cs</h3>
+<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
+2 using Microsoft.AspNetCore.Mvc.RazorPages;
+3 using Microsoft.Data.SqlClient;
+4
+5 namespace MySite.Pages;
+6
+7 public class LoginModel : PageModel
+8 {
+9 [BindProperty] public string UserName { get; set; } = &quot;&quot;;
+10 [BindProperty] public string Password { get; set; } = &quot;&quot;;
+11
+12 public string Message { get; set; } = &quot;&quot;;
+13
+14 public void OnGet()
+15 {
+16 }
+17
+18 public IActionResult OnPost()
+19 {
+20 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+21 conn.Open();
+22 string sql = &quot;SELECT FullName, IsAdmin FROM Users WHERE UserName = @u AND Password = @p&quot;;
+23 using SqlCommand cmd = new SqlCommand(sql, conn);
+24 cmd.Parameters.AddWithValue(&quot;@u&quot;, UserName);
+25 cmd.Parameters.AddWithValue(&quot;@p&quot;, Password);
+26 using SqlDataReader reader = cmd.ExecuteReader();
+27
+28 if (reader.Read())
+29 {
+30 // Found a matching row: remember the user
+31 HttpContext.Session.SetString(&quot;user&quot;, UserName);
+32 HttpContext.Session.SetString(&quot;fullName&quot;, reader[&quot;FullName&quot;].ToString()!);
+33 HttpContext.Session.SetString(&quot;isAdmin&quot;, reader[&quot;IsAdmin&quot;].ToString()!);
+34 return RedirectToPage(&quot;/List&quot;);
+35 }
+36
+37 Message = &quot;שם משתמש או סיסמה שגויים&quot;;
+38 return Page();
+39 }
+40 }</code></pre>
+<h3 id="pageslist.cshtml">Pages/List.cshtml</h3>
+<pre class="csharp"><code>1 @page
+2 @model MySite.Pages.ListModel
+3 &lt;h1&gt;רשימת המשתמשים&lt;/h1&gt;
+4 &lt;p&gt;שלום @Model.FullName&lt;/p&gt;
+5
+6 &lt;table border=&quot;1&quot;&gt;
+7 &lt;tr&gt;
+8 &lt;th&gt;שם משתמש&lt;/th&gt;
+9 &lt;th&gt;שם מלא&lt;/th&gt;
+10 &lt;th&gt;עיר&lt;/th&gt;
+11 &lt;th&gt;גיל&lt;/th&gt;
+12 &lt;/tr&gt;
+13 @foreach (var u in Model.Users)
+14 {
+15 &lt;tr&gt;
+16 &lt;td&gt;@u.UserName&lt;/td&gt;
+17 &lt;td&gt;@u.FullName&lt;/td&gt;
+18 &lt;td&gt;@u.City&lt;/td&gt;
+19 &lt;td&gt;@u.Age&lt;/td&gt;
+20 &lt;/tr&gt;
+21 }
+22 &lt;/table&gt;
+23 &lt;p&gt;סך הכול: @Model.Users.Count משתמשים&lt;/p&gt;</code></pre>
+<h3 id="pageslist.cshtml.cs">Pages/List.cshtml.cs</h3>
+<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
+2 using Microsoft.AspNetCore.Mvc.RazorPages;
+3 using Microsoft.Data.SqlClient;
+4 using MySite.Models;
+5
+6 namespace MySite.Pages;
+7
+8 public class ListModel : PageModel
+9 {
+10 public List&lt;User&gt; Users { get; set; } = new List&lt;User&gt;();
+11 public string FullName { get; set; } = &quot;&quot;;
+12
+13 public IActionResult OnGet()
+14 {
+15 // Only logged-in users may see the list
+16 if (HttpContext.Session.GetString(&quot;user&quot;) == null)
+17 {
+18 return RedirectToPage(&quot;/Login&quot;);
+19 }
+20 FullName = HttpContext.Session.GetString(&quot;fullName&quot;) ?? &quot;&quot;;
+21
+22 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+23 conn.Open();
+24 string sql = &quot;SELECT Id, UserName, FullName, City, Age FROM Users ORDER BY FullName&quot;;
+25 using SqlCommand cmd = new SqlCommand(sql, conn);
+26 using SqlDataReader reader = cmd.ExecuteReader();
+27 while (reader.Read())
+28 {
+29 User u = new User();
+30 u.Id = (int)reader[&quot;Id&quot;];
+31 u.UserName = reader[&quot;UserName&quot;].ToString()!;
+32 u.FullName = reader[&quot;FullName&quot;].ToString()!;
+33 u.City = reader[&quot;City&quot;].ToString()!;
+34 u.Age = (int)reader[&quot;Age&quot;];
+35 Users.Add(u);
+36 }
+37 return Page();
+38 }
+39 }</code></pre>
+<h3 id="pagesloginunsafe.cshtml-להדגמה-בלבד">Pages/LoginUnsafe.cshtml
+(להדגמה בלבד)</h3>
+<pre class="csharp"><code>1 @page
+2 @model MySite.Pages.LoginUnsafeModel
+3 &lt;h1&gt;התחברות לא בטוחה (להדגמה בלבד)&lt;/h1&gt;
+4
+5 &lt;form method=&quot;post&quot;&gt;
+6 &lt;p&gt;שם משתמש: &lt;input type=&quot;text&quot; name=&quot;UserName&quot; /&gt;&lt;/p&gt;
+7 &lt;p&gt;סיסמה: &lt;input type=&quot;text&quot; name=&quot;Password&quot; /&gt;&lt;/p&gt;
+8 &lt;input type=&quot;submit&quot; value=&quot;כניסה&quot; /&gt;
+9 &lt;/form&gt;
+10 &lt;p&gt;השאילתה שנשלחה: &lt;code&gt;@Model.Sql&lt;/code&gt;&lt;/p&gt;
+11 &lt;p&gt;@Model.Message&lt;/p&gt;</code></pre>
+<h3
+id="pagesloginunsafe.cshtml.cs-להדגמה-בלבד">Pages/LoginUnsafe.cshtml.cs
+(להדגמה בלבד)</h3>
+<pre class="csharp"><code>1 using Microsoft.AspNetCore.Mvc;
+2 using Microsoft.AspNetCore.Mvc.RazorPages;
+3 using Microsoft.Data.SqlClient;
+4
+5 namespace MySite.Pages;
+6
+7 // DEMO ONLY: shows why we never glue user input into SQL
+8 public class LoginUnsafeModel : PageModel
+9 {
+10 [BindProperty] public string UserName { get; set; } = &quot;&quot;;
+11 [BindProperty] public string Password { get; set; } = &quot;&quot;;
+12
+13 public string Sql { get; set; } = &quot;&quot;;
+14 public string Message { get; set; } = &quot;&quot;;
+15
+16 public void OnPost()
+17 {
+18 Sql = &quot;SELECT FullName FROM Users WHERE UserName = &#39;&quot; + UserName +
+19 &quot;&#39; AND Password = &#39;&quot; + Password + &quot;&#39;&quot;;
+20
+21 using SqlConnection conn = new SqlConnection(Db.ConnectionString);
+22 conn.Open();
+23 using SqlCommand cmd = new SqlCommand(Sql, conn);
+24 using SqlDataReader reader = cmd.ExecuteReader();
+25 if (reader.Read())
+26 {
+27 Message = &quot;נכנסת בתור &quot; + reader[&quot;FullName&quot;];
+28 }
+29 else
+30 {
+31 Message = &quot;שם משתמש או סיסמה שגויים&quot;;
+32 }
+33 }
+34 }</code></pre>
+
+</main></body></html>
