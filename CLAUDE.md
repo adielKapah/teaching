@@ -6,9 +6,15 @@
 - `index.html` דף הבית, `assets/style.css` עיצוב משותף.
 - תיקייה לכל תחום: `cs-foundations` (יסודות י–י"א), `cs-12` (י"ב), `web`, `data-science`, `math-371`, `training` (תיקייה לכל השתלמות/ערכה), `misc`.
 - בכל תחום תיקייה לכל נושא, ובה `index.html` שמרכז את החומרים לפי שיעור.
-- חומרי תלמיד בתיקיית הנושא; פתרונות ומחוונים ב־`solutions/`; מדריכים ותכנון ב־`teacher/`.
+- חומרי תלמיד בתיקיית הנושא; פתרונות ומחוונים ב־`solutions/`; מדריכים ב־`teacher/`. תוכניות לימודים לא באתר (ראו למטה).
 - שמות קבצים: `lesson-NN-<role>.html` (+ `.docx` להורדה), תפקידים: explain, worksheet, homework, slides, live-code, booklet, exam, review, solutions, guide, plan.
 - מצגות: דף HTML עצמאי עם מציג (חצים, כל השקפים, הדפסה). קוד חי: תיקייה עם `index.html`, כפתורי העתקה והורדת זיפ עובדים מחוץ ל־claude.ai.
+
+## תוכניות לימודים: במאגר הפרטי
+- תוכניות לימודים ומפות שיעורים למורה (`plan.html` לשעבר) לא עולות לאתר. הן נשמרות כקובצי Markdown במאגר הפרטי `adielKapah/teaching-kits-software-engineering`, בתיקייה `plans/<תחום>/<נושא>/`, ובמפה העמודה "נתיב במאגר הערכות". האינדקס: `plans/README.md`, לפי תחום ונושא, עם תאריך עדכון לכל תוכנית.
+- בכל דף נושא באתר, מתחת לכותרת, שורה: `<p class="plans"><img src="https://github.githubassets.com/favicons/favicon.png" alt="GitHub" style="height:1em;width:auto;vertical-align:-0.15em"> <a href="https://github.com/adielKapah/teaching-kits-software-engineering/blob/main/plans/README.md#<תחום>-<נושא>">תוכניות לימודים</a> (במאגר הפרטי, למורה בלבד)</p>`. נושא בלי תוכנית מקשר לעוגן של התחום (`#cs-12`). נושא חדש מקבל את השורה.
+- קישור לתוכנית מתוך דף אחר מוביל לקובץ שלה במאגר הפרטי, עם אותו סמל GitHub.
+- תוכנית שאושרה ויומן השיחות של כל כיתה: `plans/<תחום>/progress.md`.
 
 ## מבחנים ופתרונות שלהם: רק בדרייב
 - מבחן, בוחן, חצי בחינה, סימולציה, והפתרונות והמחוונים שלהם, לא עולים לאתר הציבורי. הם נשמרים רק בתיקייה הפרטית בדרייב "מבחנים ופתרונות", בתת־תיקייה של התחום, ושם רק לאדיאל יש גישה.
