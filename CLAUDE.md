@@ -12,7 +12,7 @@
 
 ## מבחנים ופתרונות שלהם: רק בדרייב
 - מבחן, בוחן, חצי בחינה, סימולציה, והפתרונות והמחוונים שלהם, לא עולים לאתר הציבורי. הם נשמרים רק בתיקייה הפרטית בדרייב "מבחנים ופתרונות", בתת־תיקייה של התחום, ושם רק לאדיאל יש גישה.
-- באתר, במקום המבחן, שורה אחת: "🔒 המבחן והפתרון ב-Drive (למורה בלבד)" עם קישור לתת־התיקייה.
+- באתר, במקום המבחן, שורה אחת עם סמל Google Drive (לא מנעול): `<p class="lock"><img src="https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_32dp.png" alt="Google Drive" style="height:1em;width:auto;vertical-align:-0.15em"> המבחן והפתרון ב-Drive (למורה בלבד): <a href="…">פתיחת התיקייה</a></p>`, עם קישור לתת־התיקייה. ב־Word: "Google Drive: המבחן והפתרון ב-Drive (למורה בלבד): " והקישור.
 - מבחן בתוך מסמך אחר (מצגת, מדריך, מסמך חומרים): מוציאים רק את חלק המבחן והפתרון שלו, גם מקובץ ה־Word, ושמים שם את אותה שורה.
 - דפי עבודה, שיעורי בית, דפי חזרה ודפי תבניות נשארים באתר עם הפתרונות שלהם.
 - בתוך כל תחום יש תת־תיקייה לכל נושא, באותו סדר ובאותו מספור כמו באתר. הקישור הנעול באתר מוביל לתיקיית הנושא של המבחן, לא לתיקייה הכללית.
@@ -20,7 +20,20 @@
 - יסודות (cs-foundations): 06 יחידה 3 – תנאים https://drive.google.com/drive/folders/1xAXuX5uUe9GHNq3he0RIWvo6rQvtgsW5 · 11 יחידה 8 – מחרוזות https://drive.google.com/drive/folders/1t6uHU-uG48t1wdV2Uh3n2LRySHMmbNCu · 15 חזרה לבגרות https://drive.google.com/drive/folders/1-1QrP3YtcwSRl9RbD0eWKkT3cTvD7vJT · 16 מבחנים לפי שלבים https://drive.google.com/drive/folders/1BbIzaRKFwNn8POnDtyXcfB_gTXBQn7Jq
 - בנושאים שיש בהם כמה מבחנים שלמים (תקופת בגרויות, חזרה, חזרה לבגרות, מבחנים לפי שלבים) יש בתוך תיקיית הנושא תיקייה לכל מבחן, עם הפתרון והמחוון שלו. הקישור הנעול באתר מוביל לתיקייה של אותו מבחן.
 - נושא חדש: פותחים בדרייב תת־תיקייה חדשה בתחום, עם המספור של הנושא באתר.
-- בינתיים הכלל חל על יסודות ועל י"ב בלבד. המבחנים של מדעי הנתונים ושל ההשתלמויות עדיין באתר, עד שאדיאל יחליט.
+- הכלל חל על כל התחומים: יסודות, י"ב, מדעי הנתונים וההשתלמויות (הוחל על מדעי הנתונים וההשתלמויות ב־2.1.2027).
+- מדעי הנתונים ולמידת מכונה https://drive.google.com/drive/folders/1yGYPGY5PoC-6Ik8ZeoOqFybrpderWQPr: תיקייה לכל בלוק (`בלוק NN`).
+- השתלמויות https://drive.google.com/drive/folders/14VbziqHJnxYiM-CEUBvzHAkxqiy5gFx7: תיקייה לכל השתלמות, ובתוכה תיקייה לכל חלק (בלוק, יחידה, פרק או מבחן), באותו מספור כמו במסמך החומרים. הבוחן ופתרונו באותה תיקייה.
+  - AI API ב־C# https://drive.google.com/drive/folders/1A-0iZhTpNalh4V0SMH4c2RdGF1S16V6k
+  - אפליקציות משולבות נתונים https://drive.google.com/drive/folders/1E-keY3SCjFZD7hmCb-hU9wphaM6n2BIF
+  - הגנת סייבר ומערכות הפעלה https://drive.google.com/drive/folders/1DPcPWrslBttJsQgZq1Aj44tWI00pDb2C
+  - חלופת טלפונים חכמים (MAUI) https://drive.google.com/drive/folders/1Pq43TaWDFBu9QFDgvDX97PPf55Xb-TQH
+  - למידת מכונה ולמידה עמוקה https://drive.google.com/drive/folders/10JUrmPFRuIm4nmUUsbe49E-2y3aqjkha
+  - מודלים חישוביים https://drive.google.com/drive/folders/1r29TcAMO8T1Fj2jntS441cY6rzrMewAD
+  - נושאי ליבה בבינה מלאכותית (יחידה 5) https://drive.google.com/drive/folders/1lmFEbMtYwqcRuTtWRDwmooKlJtbK0PE8
+  - פדגוגיה של מבני נתונים https://drive.google.com/drive/folders/1qCouHSeJw-CQpjAYNHu6qWNhvp4dDHwC
+  - פיתוח אנדרואיד ב־Java https://drive.google.com/drive/folders/1NhsESGPiPJ8RvW6IHvLMxRg9lKSA3ilz
+  - תכנות מונחה עצמים (יחידה 5) https://drive.google.com/drive/folders/12z-HTniN-oZVjpWvufnPD9yA9S99Xs_J
+- מבחן בתוך מסמך חומרים של השתלמות (`doc.html` ו־`doc.docx`): הלשונית של המבחן נשארת עם הכותרת שלה, ותחתיה רק השורה עם הקישור לתיקיית החלק.
 
 ## הוספת חומר חדש
 1. מכינים את החומר כקובץ Word (‎.docx, פסקאות קוד בסגנון Code) או כמצגת: תיקייה עם `slides/*.html` (כל קובץ `<section>` של 1920×1080, לפי סדר השמות) ו־`deck.css` אם יש.
