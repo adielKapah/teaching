@@ -12,7 +12,7 @@
 
 ## תוכניות לימודים: במאגר הפרטי
 - תוכניות לימודים ומפות שיעורים למורה (`plan.html` לשעבר) לא עולות לאתר. הן נשמרות כקובצי Markdown במאגר הפרטי `adielKapah/teaching-kits-software-engineering`, בתיקייה `plans/<תחום>/<נושא>/`, ובמפה העמודה "נתיב במאגר הערכות". האינדקס: `plans/README.md`, לפי תחום ונושא, עם תאריך עדכון לכל תוכנית.
-- בכל דף נושא באתר, מתחת לכותרת, שורה: `<p class="plans"><img src="https://github.githubassets.com/favicons/favicon.png" alt="GitHub" style="height:1em;width:auto;vertical-align:-0.15em"> <a href="https://github.com/adielKapah/teaching-kits-software-engineering/blob/main/plans/README.md#<תחום>-<נושא>">תוכניות לימודים</a> (במאגר הפרטי, למורה בלבד)</p>`. נושא בלי תוכנית מקשר לעוגן של התחום (`#cs-12`). נושא חדש מקבל את השורה.
+- בכל דף נושא באתר, מתחת לכותרת, שורה: `<p class="plans"><img src="https://github.githubassets.com/favicons/favicon.png" alt="GitHub" style="height:1em;width:auto;vertical-align:-0.15em"> <a href="https://github.com/adielKapah/teaching-kits-software-engineering/blob/main/plans/README.md#<תחום>-<נושא>">תוכניות לימודים</a></p>`. נושא בלי תוכנית מקשר לעוגן של התחום (`#cs-12`). נושא חדש מקבל את השורה.
 - קישור לתוכנית מתוך דף אחר מוביל לקובץ שלה במאגר הפרטי, עם אותו סמל GitHub.
 - תוכנית שאושרה ויומן השיחות של כל כיתה: `plans/<תחום>/progress.md`.
 
