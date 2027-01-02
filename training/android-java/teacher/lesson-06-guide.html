@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 6: שמירת נתונים – מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-06-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-6-שמירת-נתונים-מדריך-למורה">יחידה 6: שמירת נתונים – מדריך
+למורה</h1>
+<p>עד עכשיו כל מה שהמשתמש הקליד נעלם כשהאפליקציה נסגרה. ביחידה הזאת יומן
+הביקורים מתחיל לזכור. מתחילים בשתי דרכים פשוטות: קובץ טקסט פנימי (הערות
+חופשיות) ו-SharedPreferences (מסך כניסה עם "זכור אותי"). אחר כך עוברים
+לעיקר: מסד נתונים SQLite עם מחלקת <code>⁦HelpDB⁩</code>, שתי טבלאות עם
+מפתח זר, CRUD מלא (הוספה, קריאה, עדכון, מחיקה), JOIN ו-GROUP BY. היחידה
+נמשכת 30 שעות (15 שיעורים כפולים של 90 דקות).</p>
+<p>זו היחידה החשובה ביותר לבגרות. סעיף 7 במחוון (מסד נתונים עם קריאה
+וכתיבה) הוא חובה, ובמפגש 10 של ההשתלמות המרצה אמר שזו דרישת חובה כבר חמש
+שנים. מסד עם יחסים בין טבלאות, JOIN ו-GROUP BY הוא גם אחד הנושאים של
+סעיף 6. SharedPreferences נמצא ברשימה של סעיף 10. בבחינה בעל פה המסד
+שווה 10 נקודות בפני עצמו, ושאלות "שליטה בקוד" (25 נקודות) נוגעות בו כמעט
+תמיד.</p>
+<p>אפליקציית התרגול של התלמידים: <strong>רשימת קניות</strong> מיחידה 5,
+שעוברת עכשיו למסד.</p>
+<h2 id="מטרות">מטרות</h2>
+<ul>
+<li>התלמידים בוחרים בין קובץ ב-raw, קובץ פנימי, SharedPreferences ומסד
+נתונים, ומסבירים את הבחירה ("למה").</li>
+<li>התלמידים כותבים וקוראים קובץ פנימי (<code>⁦openFileOutput⁩</code>,
+<code>⁦openFileInput⁩</code>, <code>⁦MODE_PRIVATE⁩</code> מול
+<code>⁦MODE_APPEND⁩</code>), ושומרים הגדרות ב-SharedPreferences.</li>
+<li>התלמידים בונים מחלקת <code>⁦HelpDB⁩</code> שיורשת
+מ-<code>⁦SQLiteOpenHelper⁩</code>, עם קבועים לשמות טבלאות ועמודות,
+ומסבירים את <code>⁦onCreate⁩</code> ואת <code>⁦onUpgrade⁩</code>.</li>
+<li>התלמידים מממשים CRUD מלא: <code>⁦insert⁩</code> עם ContentValues,
+קריאה עם Cursor לתוך <code>⁦ArrayList⁩</code> של עצמים,
+<code>⁦update⁩</code> ו-<code>⁦delete⁩</code> עם תנאי <code>⁦?⁩</code>.</li>
+<li>התלמידים מחברים שתי טבלאות עם מפתח זר, ושולפים עם JOIN, WHERE
+ו-GROUP BY.</li>
+<li>התלמידים בודקים את הנתונים ב-Device Explorer וב-DB Browser for
+SQLite, ומזהים את הבאג של עמודה חדשה ב-<code>⁦onCreate⁩</code>.</li>
+</ul>
+<h2 id="חלוקה-לשיעורים">חלוקה לשיעורים</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שיעור</th>
+<th>נושא</th>
+<th>מה עושים בכיתה</th>
+<th>שקפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>איפה שומרים מה</td>
+<td>raw, קובץ פנימי, SharedPreferences ומסד. Word מול Excel. Device
+Explorer</td>
+<td>u06-s01–s02</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>קובץ פנימי</td>
+<td><code>⁦NotesActivity⁩</code>: שמירה, הוספה לסוף, קריאה ומחיקה של
+קובץ</td>
+<td>u06-s03</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>SharedPreferences</td>
+<td><code>⁦LoginActivity⁩</code> עם "זכור אותי", ברכה במסך הראשי,
+יציאה</td>
+<td>u06-s04</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>תרגול קבצים והגדרות</td>
+<td>דף עבודה, תרגילים 1–4</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>מסד נתונים ו-HelpDB</td>
+<td>מה נחשב מסד במחוון, ירושה מ-SQLiteOpenHelper, בנאי, CREATE
+TABLE</td>
+<td>u06-s05–s06</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>הוספה (Create)</td>
+<td>ContentValues, <code>⁦insertPlace⁩</code>,
+<code>⁦PlacesActivity⁩</code>, DB Browser</td>
+<td>u06-s07</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>קריאה (Read)</td>
+<td>Cursor, <code>⁦getAllPlaces⁩</code>, close</td>
+<td>u06-s08</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>טבלה שנייה ומפתח זר</td>
+<td>טבלת visits, הבאג של <code>⁦onCreate⁩</code>,
+<code>⁦insertVisit⁩</code>, בחירת מקום</td>
+<td>u06-s09, u06-s12</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>JOIN ו-WHERE</td>
+<td><code>⁦queryVisits⁩</code>, מסך ביקורים מהמסד ב-RecyclerView, סינון
+לפי מקום</td>
+<td>u06-s09</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>עדכון (Update)</td>
+<td>שליחת Visit למסך העריכה, <code>⁦updateVisit⁩</code>,
+<code>⁦onResume⁩</code></td>
+<td>u06-s10</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>מחיקה (Delete)</td>
+<td><code>⁦deleteVisit⁩</code> ו-<code>⁦notifyItemRemoved⁩</code></td>
+<td>u06-s10</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>GROUP BY</td>
+<td>LEFT JOIN, COUNT, SUM, מסך סיכום</td>
+<td>u06-s11</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>תרגול מסד</td>
+<td>דף עבודה, תרגילים 5–10</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>משימת סיכום</td>
+<td>רשימת קניות במסד: שתי טבלאות, CRUD, JOIN, GROUP BY</td>
+<td>u06-s13</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>חזרה לבחינה</td>
+<td>הרחבות חיות על המסד, שאלות בוחן, כרטיס יציאה</td>
+<td>u06-s14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="רקע-למורה-מה-צריך-לדעת">רקע למורה: מה צריך לדעת</h2>
+<h3 id="ארבע-דרכים-לשמור-נתונים">ארבע דרכים לשמור נתונים</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>דרך</th>
+<th>גישה</th>
+<th>מתאים ל</th>
+<th>נחשב מסד בסעיף 7?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>קובץ ב-<code>⁦res/raw⁩</code></td>
+<td>קריאה בלבד, חלק מה-APK</td>
+<td>נתונים קבועים: מדריך למשתמש, רשימת ערים</td>
+<td>לא</td>
+</tr>
+<tr class="even">
+<td>קובץ פנימי (Internal Storage)</td>
+<td>קריאה, כתיבה ומחיקה, רק לאפליקציה עצמה</td>
+<td>טקסט חופשי: הערות, טיוטה, יומן</td>
+<td>לא</td>
+</tr>
+<tr class="odd">
+<td>SharedPreferences</td>
+<td>קובץ XML של מפתח וערך</td>
+<td>הגדרות: שם משתמש, צבע, "זכור אותי"</td>
+<td>לא (אבל נושא בסעיף 10)</td>
+</tr>
+<tr class="even">
+<td>SQLite</td>
+<td>טבלאות, SQL</td>
+<td>נתונים שמחפשים, מעדכנים, מוחקים ומסכמים</td>
+<td>כן</td>
+</tr>
+</tbody>
+</table>
+<p>המרצה בהשתלמות נותן לתלמידים אנלוגיה: קובץ טקסט הוא דף Word (טקסט
+חופשי, קשה לחפש בו ולעדכן שורה אחת), ומסד הוא גיליון Excel (משבצות עם
+מקום קבוע). לדבריו, מסד נחוץ בעיקר לחיפוש, לעדכון לפי תנאי, למחיקה,
+לסיכומים ולשיתוף. לשמירה והצגה בלבד מספיק קובץ. ובבגרות הדגש הוא על
+"למה": אם התלמיד מסביר למה בחר קובץ ולא מסד, הבוחן מקבל את הבחירה (במפגש
+8: "הבוחן לא מתחיל משפט ב'אני במקומך הייתי'").</p>
+<h3 id="קובץ-פנימי">קובץ פנימי</h3>
+<p>כל אפליקציה מקבלת תיקייה פרטית במכשיר:
+<code>⁦data/data/&lt;package&gt;/files⁩</code>. אפליקציות אחרות לא רואות
+אותה, ואין צורך בהרשאה. כשמוחקים את האפליקציה, התיקייה נמחקת איתה.</p>
+<ul>
+<li><code>⁦openFileOutput(name, mode)⁩</code> פותחת קובץ לכתיבה ומחזירה
+<code>⁦FileOutputStream⁩</code>. אם הקובץ לא קיים, הוא נוצר.</li>
+<li><code>⁦MODE_PRIVATE⁩</code> כותב מחדש (Overwrite): התוכן הישן
+נמחק.</li>
+<li><code>⁦MODE_APPEND⁩</code> מוסיף לסוף הקובץ.</li>
+<li><code>⁦openFileInput(name)⁩</code> פותחת לקריאה. אם הקובץ לא קיים היא
+זורקת <code>⁦FileNotFoundException⁩</code>. לכן בודקים קודם:
+<code>⁦new File(getFilesDir(), name).exists()⁩</code>.</li>
+<li><code>⁦deleteFile(name)⁩</code> מוחקת ומחזירה <code>⁦true⁩</code> אם
+הצליחה.</li>
+</ul>
+<p>הקריאה בדיוק כמו ביחידה 5 (BufferedReader ו-<code>⁦readLine⁩</code>).
+הכתיבה היא תמונת מראה: <code>⁦FileOutputStream⁩</code>, אחריו
+<code>⁦OutputStreamWriter⁩</code>, ואחריו <code>⁦BufferedWriter⁩</code> עם
+<code>⁦write⁩</code> ו-<code>⁦newLine⁩</code>. חשוב: הטקסט נכתב באמת לקובץ
+רק ב-<code>⁦close()⁩</code> (או <code>⁦flush()⁩</code>). תלמיד ששוכח לסגור
+מקבל קובץ ריק.</p>
+<p>השוואה ל-C#: <code>⁦File.AppendAllText⁩</code> עושה בשורה אחת את מה
+שכאן לוקח שלוש. העיקרון זהה.</p>
+<h3 id="sharedpreferences">SharedPreferences</h3>
+<p>קובץ XML קטן של זוגות מפתח וערך, ששמור
+ב-<code>⁦data/data/&lt;package&gt;/shared_prefs⁩</code>. כל המסכים
+באפליקציה ניגשים אליו. המרצה השווה אותו ל-Cookies באתר. ובלשונו: "שלוש
+פקודות לשמור, שתיים לקרוא".</p>
+<ul>
+<li>קבלה:
+<code>⁦getSharedPreferences(AllConstants.PREFS_NAME, MODE_PRIVATE)⁩</code>.</li>
+<li>כתיבה: <code>⁦SharedPreferences.Editor editor = sp.edit();⁩</code> אחר
+כך <code>⁦putString⁩</code>, <code>⁦putBoolean⁩</code>, <code>⁦putInt⁩</code>,
+ובסוף <code>⁦apply()⁩</code>.</li>
+<li>קריאה: <code>⁦sp.getString(key, defaultValue)⁩</code>. הערך השני הוא
+מה שחוזר אם המפתח עוד לא נשמר.</li>
+<li><code>⁦apply()⁩</code> שומר ברקע ולא מחזיר תשובה.
+<code>⁦commit()⁩</code> שומר מיד ומחזיר <code>⁦true⁩</code> או
+<code>⁦false⁩</code>. מומלץ <code>⁦apply()⁩</code>.</li>
+<li>מחיקה: <code>⁦editor.remove(key)⁩</code> או
+<code>⁦editor.clear()⁩</code>, ואחריהם <code>⁦apply()⁩</code>.</li>
+</ul>
+<p>לא מתאים: טקסט ארוך, רשימה של עצמים, נתונים של משתמשים רבים. ולא
+שומרים בו סיסמה: הוא קובץ טקסט רגיל.</p>
+<h3 id="sqlite">SQLite</h3>
+<p>SQLite הוא מנוע SQL קטן שבנוי בתוך אנדרואיד. אין שרת: כל המסד הוא
+קובץ אחד, <code>⁦data/data/&lt;package&gt;/databases/allvisits.db⁩</code>.
+כל הטבלאות בקובץ אחד, כמו גיליונות בקובץ Excel. אתה מכיר SQL מ-SQL
+Server ו-LocalDB, ורוב מה שאתה יודע עובד כאן. ההבדלים העיקריים:</p>
+<ul>
+<li>טיפוסים: בעיקר <code>⁦INTEGER⁩</code>, <code>⁦TEXT⁩</code>,
+<code>⁦REAL⁩</code>. אין <code>⁦bit⁩</code>: בוליאני נשמר כ-0 ו-1. אין
+<code>⁦datetime⁩</code> אמיתי: תאריך נשמר כ-TEXT. לכן
+<code>⁦yyyy-MM-dd⁩</code>, כי כך מיון של טקסט הוא גם מיון לפי תאריך
+(<code>⁦2026-09-03⁩</code> לפני <code>⁦2026-10-01⁩</code>, אבל
+<code>⁦3/09/2026⁩</code> אחרי <code>⁦15/09/2026⁩</code>).</li>
+<li><code>⁦INTEGER PRIMARY KEY AUTOINCREMENT⁩</code> הוא ה-IDENTITY של
+SQLite.</li>
+<li>מפתח זר: ב-HelpDB לא מגדירים <code>⁦FOREIGN KEY⁩</code> ב-CREATE.
+העמודה <code>⁦visit_place⁩</code> פשוט מחזיקה את ה-id של המקום, והקשר
+מנוהל בקוד. כך עשה המרצה ("אין קשרים אוטומטיים כמו ב-Access"). אכיפה של
+מפתחות זרים ב-SQLite כבויה כברירת מחדל, ומפעילים אותה רק אם רוצים.</li>
+<li>אין <code>⁦TOP⁩</code>: יש <code>⁦LIMIT⁩</code>.</li>
+</ul>
+<p><strong>ההקבלה ל-ADO.NET</strong>, שתעזור לך:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ADO.NET (C#)</th>
+<th>Android (Java)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦SqlConnection⁩</code></td>
+<td><code>⁦SQLiteDatabase⁩</code>
+(מ-<code>⁦getWritableDatabase()⁩</code>)</td>
+</tr>
+<tr class="even">
+<td>מחלקת DAL / Repository</td>
+<td><code>⁦HelpDB extends SQLiteOpenHelper⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦SqlCommand⁩</code> עם <code>⁦INSERT⁩</code> ופרמטרים</td>
+<td><code>⁦db.insert(table, null, contentValues)⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦SqlDataReader⁩</code> ו-<code>⁦Read()⁩</code></td>
+<td><code>⁦Cursor⁩</code> ו-<code>⁦moveToNext()⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦reader["name"]⁩</code></td>
+<td><code>⁦c.getString(c.getColumnIndexOrThrow(NAME))⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦ExecuteNonQuery⁩</code> מחזיר שורות שהושפעו</td>
+<td><code>⁦update⁩</code> ו-<code>⁦delete⁩</code> מחזירות <code>⁦int⁩</code>
+של שורות</td>
+</tr>
+<tr class="odd">
+<td><code>⁦@id⁩</code> בפרמטר</td>
+<td><code>⁦?⁩</code> במחרוזת, וערך במערך <code>⁦String[]⁩</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="helpdb-השומר-בכניסה">HelpDB: השומר בכניסה</h3>
+<p><code>⁦HelpDB⁩</code> היא המחלקה היחידה שמדברת עם המסד. כל מסך שרוצה
+נתונים פונה אליה. המשל של המרצה (שלדבריו AI עזר לו למצוא): HelpDB הוא
+השומר בכניסה למשרד, ו-<code>⁦SQLiteDatabase⁩</code> הם הפקידים. אף אחד לא
+נכנס למשרד בלי לעבור דרך השומר. בלי HelpDB היה צריך לכתוב את פקודות
+הגישה בכל Activity מחדש.</p>
+<p>HelpDB יורשת מ-<code>⁦SQLiteOpenHelper⁩</code>. זו הפעם הראשונה
+שתלמידים יורשים ממחלקה אמיתית של המערכת, והמרצה מנצל את זה כדי ללמד
+ירושה. למי שלא למד את היחידה: "הכריזו עליך כיורש של המלוכה הבריטית, אז
+אתה חייב לעמוד בדרישות שלה". הדרישות כאן: בנאי שקורא
+ל-<code>⁦super⁩</code>, ושתי פעולות חובה.</p>
+<ul>
+<li><strong>הבנאי:</strong>
+<code>⁦super(context, DB_NAME, null, DB_VERSION)⁩</code>. הפרמטר השלישי,
+factory, תמיד <code>⁦null⁩</code> (המרצה: "מי שרוצה להבין, שילמד לבד").
+הגרסה 1, כי לבגרות מגיעים עם גרסה אחת.</li>
+<li><code>⁦onCreate(SQLiteDatabase db)⁩</code><strong>:</strong> רצה
+<strong>פעם אחת בלבד</strong>, כשקובץ המסד עוד לא קיים (בפעם הראשונה
+שמישהו קורא ל-<code>⁦getWritableDatabase()⁩</code> או
+<code>⁦getReadableDatabase()⁩</code>). כאן יוצרים את הטבלאות עם
+<code>⁦db.execSQL("CREATE TABLE ...")⁩</code>.</li>
+<li><code>⁦onUpgrade(...)⁩</code><strong>:</strong> רצה כשמגדילים את
+<code>⁦DB_VERSION⁩</code>. בבגרות היא נשארת ריקה. בתעשייה היא הכי חשובה:
+שומרים את הנתונים, משנים את המבנה ומחזירים אותם. המשל של המרצה: ספר
+טלפונים שמשנה מבנה.</li>
+</ul>
+<p><strong>הבאג הגדול של היחידה.</strong> תלמיד מוסיף עמודה (או טבלה)
+ב-<code>⁦onCreate⁩</code>, מריץ, והאפליקציה קורסת עם
+<code>⁦no such column⁩</code> או <code>⁦no such table⁩</code>. הסיבה: קובץ
+המסד כבר קיים במכשיר מההרצה הקודמת, ולכן <code>⁦onCreate⁩</code> לא רצה
+שוב. הפתרון בזמן פיתוח: למחוק את האפליקציה מהמכשיר (או Settings, Apps,
+Storage, Clear storage), או להעלות את <code>⁦DB_VERSION⁩</code> ולכתוב
+ב-<code>⁦onUpgrade⁩</code> מחיקה ויצירה מחדש. התלמידים ייפלו בזה בשיעור 8,
+כשנוסיף את טבלת הביקורים. תנו להם ליפול.</p>
+<h3 id="שמות-עמודות-בקבועים">שמות עמודות בקבועים</h3>
+<p>כל שם טבלה ועמודה נמצא ב-<code>⁦AllConstants⁩</code>. המרצה הסביר: אחרי
+ארבעה חודשים התלמיד שוכח איך כתב שם שדה, ואות אחת לא נכונה מפילה את
+האפליקציה בזמן ריצה. עם קבוע, טעות בשם היא שגיאת קומפילציה. ב-HelpDB יש
+<code>⁦import static com.myschool.visitdiary.AllConstants.*;⁩</code>,
+שמאפשר לכתוב <code>⁦TABLE_PLACES⁩</code> במקום
+<code>⁦AllConstants.TABLE_PLACES⁩</code>.</p>
+<h3 id="visit-משתנה">Visit משתנה</h3>
+<p>ביחידות 4–5 <code>⁦Visit⁩</code> הכיל עצם <code>⁦Place⁩</code>. עכשיו כל
+ביקור הוא שורה בטבלת visits, ולכן Visit עובר לגרסה הקנונית
+מ-<code>⁦code/_shared⁩</code>:</p>
+<ul>
+<li><code>⁦id⁩</code>: המפתח הראשי. 0 עד שהביקור נשמר, ואחר כך המספר שהמסד
+נתן.</li>
+<li><code>⁦placeId⁩</code>: המפתח הזר, ה-id של המקום.</li>
+<li><code>⁦placeName⁩</code> ו-<code>⁦address⁩</code>: עותק לתצוגה, שה-JOIN
+ממלא. הם לא נשמרים בטבלת visits.</li>
+<li>בנאי עם שמונה פרמטרים, באותו סדר של העמודות.</li>
+</ul>
+<p>שמות ה-getters (<code>⁦getPlaceName⁩</code>, <code>⁦getAddress⁩</code>,
+<code>⁦getDisplayDate⁩</code>, <code>⁦getDuration⁩</code>) לא השתנו, ולכן
+<code>⁦VisitAdapter⁩</code> מיחידה 5 עובד בלי שינוי. <code>⁦equals⁩</code>
+ו-<code>⁦hashCode⁩</code> מיחידה 4 כבר לא נחוצים: שני ביקורים הם אותו
+ביקור אם יש להם אותו <code>⁦id⁩</code>. תלמיד שרוצה להראות הכלה בפרויקט
+(סעיף 12) יכול להשאיר בתוך Visit שדה מסוג <code>⁦Place⁩</code> ולמלא אותו
+מה-JOIN. בערכה בחרנו בגרסה ה"שטוחה", כי היא מתאימה אחד לאחד לשורה בטבלה.
+גם <code>⁦VisitsFile⁩</code> וקובץ ה-raw של יחידה 5 כבר לא נחוצים: הנתונים
+באים מהמסד.</p>
+<h3 id="crud-ב-helpdb">CRUD ב-HelpDB</h3>
+<p>כל פעולה בנויה באותה תבנית: <strong>פותחים, עושים, סוגרים,
+מחזירים</strong>.</p>
+<ul>
+<li><strong>Create:</strong> <code>⁦getWritableDatabase()⁩</code>,
+<code>⁦ContentValues⁩</code> עם <code>⁦put⁩</code> לכל עמודה (הסדר לא חשוב,
+את ה-id לא שמים), <code>⁦db.insert(table, null, cv)⁩</code>. מחזירה את
+ה-id החדש, או <code>⁦-1⁩</code> בשגיאה.</li>
+<li><strong>Read:</strong> <code>⁦getReadableDatabase()⁩</code>,
+<code>⁦db.query(table, null, null, null, null, null, orderBy)⁩</code> לכל
+הטבלה, או <code>⁦db.rawQuery(sql, args)⁩</code> לשאילתה משלנו. מקבלים
+<code>⁦Cursor⁩</code>.</li>
+<li><strong>Update:</strong>
+<code>⁦db.update(table, cv, "visit_id = ?", new String[]{"7"})⁩</code>.
+מחזירה כמה שורות השתנו.</li>
+<li><strong>Delete:</strong>
+<code>⁦db.delete(table, "visit_id = ?", new String[]{"7"})⁩</code>. מחזירה
+כמה שורות נמחקו.</li>
+</ul>
+<p>ה-<code>⁦?⁩</code> הוא פרמטר, כמו <code>⁦@id⁩</code> ב-C#. לא מדביקים ערך
+של משתמש לתוך מחרוזת SQL. גם כי זו פרצת אבטחה (SQL Injection), וגם כי
+גרש בשם ("צ'רלי") שובר את השאילתה.</p>
+<h3 id="cursor">Cursor</h3>
+<p>Cursor הוא "סמן" שעובר על שורות התוצאה, כמו
+<code>⁦SqlDataReader⁩</code>. בהתחלה הוא עומד <strong>לפני</strong> השורה
+הראשונה. התבנית של המרצה:</p>
+<ol type="1">
+<li><code>⁦c.moveToFirst()⁩</code> (מחזירה <code>⁦false⁩</code> אם אין
+שורות).</li>
+<li><code>⁦while (!c.isAfterLast())⁩</code>: כל עוד לא עברנו את
+האחרונה.</li>
+<li>בתוך הלולאה: <code>⁦c.getString(index)⁩</code>,
+<code>⁦c.getInt(index)⁩</code>, <code>⁦c.getLong(index)⁩</code> לפי הטיפוס.
+את האינדקס מקבלים מ-<code>⁦c.getColumnIndexOrThrow(PLACE_NAME)⁩</code>,
+ולא כותבים מספר מהזיכרון. אם אין עמודה כזאת, <code>⁦OrThrow⁩</code> זורקת
+שגיאה ברורה (<code>⁦getColumnIndex⁩</code> הרגילה מחזירה <code>⁦-1⁩</code>,
+והשגיאה מגיעה אחר כך ומבלבלת).</li>
+<li>מכל שורה יוצרים עצם ומוסיפים לרשימה. "כל שורה בטבלה היא עצם". המרצה
+מזהיר שתלמיד שעובד בלי מחלקת עצם יישאל בבחינה "למה לא השתמשת
+בעצמים?".</li>
+<li><code>⁦c.moveToNext()⁩</code>, ובסוף <code>⁦c.close()⁩</code>
+ו-<code>⁦db.close()⁩</code>.</li>
+</ol>
+<h3 id="join-where-ו-group-by">JOIN, WHERE ו-GROUP BY</h3>
+<p>טבלת <code>⁦visits⁩</code> מחזיקה רק את ה-id של המקום. כדי להציג שם
+וכתובת, מצרפים:
+<code>⁦SELECT v.*, p.place_name, p.place_address FROM visits v JOIN places p ON v.visit_place = p.place_id⁩</code>.
+ב-SQLite שמות העמודות בתוצאה הם בלי הקידומת (<code>⁦visit_id⁩</code>,
+<code>⁦place_name⁩</code>), ולכן
+<code>⁦getColumnIndexOrThrow(VISIT_ID)⁩</code> עובד.</p>
+<p>GROUP BY מסכם: <code>⁦COUNT(v.visit_id)⁩</code> ביקורים
+ו-<code>⁦SUM(v.visit_duration)⁩</code> דקות לכל מקום. כאן משתמשים
+ב-<code>⁦LEFT JOIN⁩</code>, כדי שגם מקום בלי ביקורים יופיע עם 0.
+<code>⁦IFNULL(SUM(...), 0)⁩</code> מחליף את ה-NULL שמתקבל במקום כזה ב-0.
+בדקנו את כל השאילתות של HelpDB מול SQLite אמיתי (מודול sqlite3 של
+Python): עם <code>⁦JOIN⁩</code> רגיל מקום בלי ביקורים פשוט נעלם
+מהסיכום.</p>
+<h3 id="מה-בודקים-device-explorer-ו-db-browser">מה בודקים: Device
+Explorer ו-DB Browser</h3>
+<ul>
+<li><strong>Device Explorer</strong> (בסרגל הימני, או More tools, שורה
+שלישית מהסוף): <code>⁦data/data/com.myschool.visitdiary/⁩</code>. שם רואים
+<code>⁦files⁩</code> (הקובץ הפנימי), <code>⁦shared_prefs⁩</code> (ה-XML)
+ו-<code>⁦databases⁩</code> (המסד). הוא עובד רק כשמחובר מכשיר או אמולטור,
+ולא תמיד מתעדכן: לחצן ימני על התיקייה ו-Synchronize. לא נוגעים בתיקיות
+של המערכת.</li>
+<li><strong>DB Browser for SQLite</strong> (תוכנה חינמית למחשב): לחצן
+ימני על <code>⁦allvisits.db⁩</code> ב-Device Explorer, Save As, ופותחים
+בתוכנה. אפשר לראות טבלאות, להריץ SQL ולבדוק שהשאילתה נכונה לפני שכותבים
+אותה ב-Java. המרצה מעדיף אותה על Database Inspector של Android Studio,
+שעובד רק כשהאפליקציה רצה. שימו לב: אם יש גם קבצים
+<code>⁦allvisits.db-wal⁩</code> ו-<code>⁦allvisits.db-shm⁩</code>, שמרו את
+שלושתם לאותה תיקייה, אחרת השינויים האחרונים לא יופיעו.</li>
+</ul>
+<h3 id="תהליך-רקע-הערה-לקראת-יחידה-8">תהליך רקע: הערה לקראת יחידה 8</h3>
+<p>כל קריאה ל-HelpDB בקוד של היחידה רצה ב-UI Thread. עם 5–6 שורות בטבלה,
+כמו בפרויקטים של תלמידים, זה לא מורגש. במפגש 14 המרצה אמר שהוא
+<strong>דורש</strong> שכל שמירה במסד תרוץ בתהליך רקע, כי אחרי כ-5 שניות
+בלי תגובה מופיעה הודעת ANR ("האפליקציה לא מגיבה"). בוגר שלו מההייטק אמר
+לו: "בתעשייה כל פעולה על מסד רצה בתהליך רקע". ביחידה 8 נעביר את הקריאות
+ל-<code>⁦ExecutorService⁩</code>. בינתיים, ספרו לתלמידים שזה יגיע.</p>
+<h2 id="מהלך-השיעורים">מהלך השיעורים</h2>
+<h3 id="שיעור-1-איפה-שומרים-מה">שיעור 1: איפה שומרים מה</h3>
+<p><strong>מטרה:</strong> התלמידים מבינים שיש כמה דרכים לשמור, ושלכל אחת
+שימוש.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 15, דיון 30, הדגמה 30, סיכום
+15.</p>
+<p><strong>פתיחה (15).</strong> פתחו את אפליקציית יחידה 5, הוסיפו ביקור,
+סגרו לגמרי (החלקה מרשימת האפליקציות) ופתחו שוב. הביקור נעלם. "מה היינו
+צריכים?"</p>
+<p><strong>דיון (30).</strong> הציגו את טבלת ארבע הדרכים (שקף u06-s02).
+תנו לתלמידים מקרים והם מחליטים: גודל גופן שהמשתמש בחר; רשימת 300 שמות של
+רחובות בעיר; משוב חופשי על ביקור; כל הביקורים עם חיפוש לפי מקום; שם
+המשתמש האחרון. אחר כך דון בשאלה שהמרצה אוהב לשאול כבוחן על Firebase:
+"ומה אם אין אינטרנט?". המרצה טוען ש-9 מתוך 10 תלמידים שבוחרים Firebase
+לא יודעים להסביר למה הנתונים צריכים להיות בשרת.</p>
+<p><strong>הדגמה (30).</strong> Device Explorer: חברו מכשיר, פתחו
+<code>⁦data/data⁩</code>, הראו את תיקיית האפליקציה. עדיין אין שם
+<code>⁦files⁩</code> או <code>⁦databases⁩</code>. הן ייווצרו בשיעורים הבאים.
+הראו את ההרשאות בסגנון Unix (<code>⁦drwx⁩</code>), ולמה אפליקציה אחת לא
+רואה קבצים של אחרת.</p>
+<p><strong>סיכום (15).</strong> כל תלמיד כותב על הפרויקט שהוא מתכנן: מה
+יישמר בקובץ, מה בהגדרות ומה במסד, ולמה.</p>
+<h3 id="שיעור-2-קובץ-פנימי">שיעור 2: קובץ פנימי</h3>
+<p><strong>מטרה:</strong> כתיבה, הוספה לסוף, קריאה ומחיקה של קובץ
+פנימי.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 10, הדגמה 35, עבודה 35, סיכום
+10.</p>
+<p><strong>הדגמה (35).</strong> המסך <code>⁦NotesActivity⁩</code>:
+EditText להערה, ארבעה כפתורים (שמור, הוסף לסוף, קרא, מחק) ו-TextView
+בתוך ScrollView לתוכן. שם הקובץ בקבוע פרטי במחלקה:</p>
+<pre><code>// Internal file: free text that only this app can read. Lives in data/data/&lt;package&gt;/files
+public class NotesActivity extends AppCompatActivity {
+
+    // file name: lower case, no spaces
+    private static final String NOTES_FILE = &quot;visit_notes.txt&quot;;
+
+    Context context = NotesActivity.this;
+    EditText etNote;
+    Button bSave, bAppend, bRead, bDelete;
+    TextView tvContent;</code></pre>
+<p>שני הכפתורים של השמירה קוראים לאותה פעולה, רק עם מצב אחר. זו נקודה
+טובה לדבר על פעולה עם פרמטר במקום קוד כפול:</p>
+<pre><code>        bSave.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                writeNote(MODE_PRIVATE); // overwrite: old text is deleted
+            }
+        });
+        bAppend.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                writeNote(MODE_APPEND); // append: add to the end of the file
+            }
+        });</code></pre>
+<p>הכתיבה:</p>
+<pre><code>    private void writeNote(int mode) {
+        String text = etNote.getText().toString().trim();
+        if (text.isEmpty()) {
+            etNote.setError(getString(R.string.error_empty));
+            return;
+        }
+        BufferedWriter bw = null;
+        try {
+            FileOutputStream fos = openFileOutput(NOTES_FILE, mode);
+            bw = new BufferedWriter(new OutputStreamWriter(fos));
+            bw.write(text);
+            bw.newLine(); // each note in its own line
+            Toast.makeText(context, R.string.file_saved, Toast.LENGTH_SHORT).show();
+            etNote.setText(&quot;&quot;);
+        } catch (IOException e) {
+            Toast.makeText(context, R.string.file_error, Toast.LENGTH_LONG).show();
+        } finally {
+            try {
+                if (bw != null) {
+                    bw.close(); // close = the text is really written to the file
+                }
+            } catch (IOException e) {
+                Toast.makeText(context, R.string.file_error, Toast.LENGTH_LONG).show();
+            }
+        }
+    }</code></pre>
+<p>הריצו, כתבו הערה, ופתחו את Device Explorer. אין קובץ? Synchronize.
+לחיצה כפולה פותחת אותו. עכשיו לחצו "הוסף לסוף" עם הערה שנייה, ואחר כך
+"שמור (מחליף)" עם שלישית. בכל פעם Synchronize והסתכלו. ההבדל בין שני
+המצבים נהיה ברור בלי הסבר.</p>
+<p>הקריאה, עם בדיקה שהקובץ קיים:</p>
+<pre><code>    private void readNotes() {
+        File file = new File(getFilesDir(), NOTES_FILE);
+        if (!file.exists()) { // check before reading, instead of a crash
+            tvContent.setText(R.string.file_missing);
+            return;
+        }
+        StringBuilder sb = new StringBuilder();
+        BufferedReader br = null;
+        try {
+            FileInputStream fis = openFileInput(NOTES_FILE);
+            br = new BufferedReader(new InputStreamReader(fis));
+            String line = br.readLine();
+            while (line != null) {
+                sb.append(line).append(&quot;\n&quot;);
+                line = br.readLine();
+            }
+            tvContent.setText(sb.toString());
+        } catch (IOException e) {
+            Toast.makeText(context, R.string.file_error, Toast.LENGTH_LONG).show();
+        } finally {
+            try {
+                if (br != null) {
+                    br.close();
+                }
+            } catch (IOException e) {
+                Toast.makeText(context, R.string.file_error, Toast.LENGTH_LONG).show();
+            }
+        }
+    }</code></pre>
+<p><code>⁦StringBuilder⁩</code> הוא כמו ב-C#: חיבור מחרוזות בלולאה בלי
+ליצור מחרוזת חדשה בכל סיבוב. ומחיקה, שורה אחת:</p>
+<pre><code>        bDelete.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (deleteFile(NOTES_FILE)) {
+                    tvContent.setText(&quot;&quot;);
+                    Toast.makeText(context, R.string.file_deleted, Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(context, R.string.file_missing, Toast.LENGTH_SHORT).show();
+                }
+            }
+        });</code></pre>
+<p><strong>עבודה (35).</strong> דף עבודה, תרגילים 1–2.</p>
+<p><strong>סיכום (10).</strong> "מחקתי את האפליקציה והתקנתי מחדש. מה קרה
+לקובץ?" (נמחק איתה.) "ומה קרה לקובץ ב-raw?" (הוא חוזר, כי הוא חלק
+מה-APK.)</p>
+<h3 id="שיעור-3-sharedpreferences-וזכור-אותי">שיעור 3: SharedPreferences
+ו"זכור אותי"</h3>
+<p><strong>מטרה:</strong> שמירת הגדרות קטנות שכל המסכים משתמשים בהן.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 10, הדגמה 35, עבודה 35, סיכום
+10.</p>
+<p><strong>פתיחה (10).</strong> "בכל אתר שאתם נכנסים אליו יש 'זכור
+אותי'. איפה האתר שומר את זה?" (Cookies.) "ובטלפון?"</p>
+<p><strong>הדגמה (35).</strong> המסך <code>⁦LoginActivity⁩</code> הוא
+עכשיו מסך הפתיחה (ה-<code>⁦intent-filter⁩</code> של LAUNCHER עובר אליו
+במניפסט). שלושה רכיבים: <code>⁦etUserName⁩</code>,
+<code>⁦cbRemember⁩</code>, <code>⁦bEnter⁩</code>. המפתחות כבר נמצאים
+ב-<code>⁦AllConstants⁩</code>: <code>⁦PREFS_NAME⁩</code>,
+<code>⁦PREF_USER_NAME⁩</code>, <code>⁦PREF_REMEMBER_ME⁩</code>.</p>
+<pre><code>// SharedPreferences: &quot;remember me&quot;. Three lines to write, two to read.
+public class LoginActivity extends AppCompatActivity {
+
+    Context context = LoginActivity.this;
+    EditText etUserName;
+    CheckBox cbRemember;
+    Button bEnter;
+
+    SharedPreferences sp;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_login);
+        initComponents();
+        loadSavedUser();
+    }
+
+    private void initComponents() {
+        etUserName = findViewById(R.id.etUserName);
+        cbRemember = findViewById(R.id.cbRemember);
+        bEnter = findViewById(R.id.bEnter);
+        sp = getSharedPreferences(AllConstants.PREFS_NAME, MODE_PRIVATE);
+
+        bEnter.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                enter();
+            }
+        });
+    }</code></pre>
+<p>קריאה, עם ערך ברירת מחדל:</p>
+<pre><code>    // Read: getBoolean / getString with a default value for &quot;not saved yet&quot;
+    private void loadSavedUser() {
+        boolean remember = sp.getBoolean(AllConstants.PREF_REMEMBER_ME, false);
+        if (remember) {
+            etUserName.setText(sp.getString(AllConstants.PREF_USER_NAME, &quot;&quot;));
+            cbRemember.setChecked(true);
+        }
+    }</code></pre>
+<p>כתיבה ומעבר למסך הראשי:</p>
+<pre><code>    private void enter() {
+        String name = etUserName.getText().toString().trim();
+        if (name.isEmpty()) {
+            etUserName.setError(getString(R.string.error_empty));
+            return;
+        }
+        // Write: edit, put, apply
+        SharedPreferences.Editor editor = sp.edit();
+        editor.putString(AllConstants.PREF_USER_NAME, name); // the main screen reads it
+        editor.putBoolean(AllConstants.PREF_REMEMBER_ME, cbRemember.isChecked());
+        editor.apply(); // without apply (or commit) nothing is saved
+
+        startActivity(new Intent(context, MainActivity.class));
+        finish(); // Back from the main screen will not return here
+    }
+}</code></pre>
+<p>ההחלטה כאן: שם המשתמש נשמר <strong>תמיד</strong>, כי המסך הראשי צריך
+אותו לברכה. ה"זכור אותי" קובע רק אם הוא ימולא מראש בכניסה הבאה. זו דוגמה
+ל"נתון שמשותף לכמה Activities", אחד השימושים שהמרצה הזכיר. במסך
+הראשי:</p>
+<pre><code>        SharedPreferences sp = getSharedPreferences(AllConstants.PREFS_NAME, MODE_PRIVATE);
+        tvHello.setText(getString(R.string.hello_user, sp.getString(AllConstants.PREF_USER_NAME, &quot;&quot;)));</code></pre>
+<p>ויציאה, שמוחקת את המפתחות:</p>
+<pre><code>    // Forget the user: remove the keys, then go back to the login screen
+    private void logout() {
+        SharedPreferences.Editor editor =
+                getSharedPreferences(AllConstants.PREFS_NAME, MODE_PRIVATE).edit();
+        editor.remove(AllConstants.PREF_USER_NAME);
+        editor.putBoolean(AllConstants.PREF_REMEMBER_ME, false);
+        editor.apply();
+        startActivity(new Intent(context, LoginActivity.class));
+        finish();
+    }
+}</code></pre>
+<p>הראו את הקובץ ב-Device Explorer:
+<code>⁦shared_prefs/diary_prefs.xml⁩</code>. פתחו אותו. זה XML רגיל עם
+<code>⁦&lt;string name="userName"&gt;⁩</code>
+ו-<code>⁦&lt;boolean name="rememberMe"&gt;⁩</code>. שאלו: "האם הייתם
+שומרים כאן סיסמה?"</p>
+<p><strong>עבודה (35).</strong> דף עבודה, תרגיל 3.</p>
+<p><strong>סיכום (10).</strong> "למה צריך את הערך השני
+ב-<code>⁦getString(key, "")⁩</code>?"</p>
+<h3 id="שיעור-4-תרגול-קבצים-והגדרות">שיעור 4: תרגול קבצים והגדרות</h3>
+<p>עבודה עצמית על תרגילים 1–4. המורה בודק אצל כל תלמיד:
+<code>⁦close⁩</code> ב-finally, <code>⁦apply()⁩</code> אחרי כל עריכה, ושימוש
+בקבועים ולא במחרוזות. תלמידים מהירים: כפתור "שמור טיוטה" שכותב את מה
+שהוקלד ב-<code>⁦etNotes⁩</code> לקובץ פנימי ב-<code>⁦onPause⁩</code>, וקורא
+אותו בחזרה ב-<code>⁦onCreate⁩</code>. זה מחבר בין מחזור החיים (יחידה 3)
+לקבצים.</p>
+<h3 id="שיעור-5-מסד-נתונים-ו-helpdb">שיעור 5: מסד נתונים ו-HelpDB</h3>
+<p><strong>מטרה:</strong> התלמידים בונים את השלד של HelpDB ואת הטבלה
+הראשונה.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 15, הסבר 20, הדגמה 40, סיכום
+15.</p>
+<p><strong>פתיחה (15).</strong> סעיף 7 במחוון: מסד עם קריאה וכתיבה הוא
+חובה, ו-SharedPreferences, קובץ טקסט, JSON ו-XML לא נחשבים. ספרו
+לתלמידים שבמפגש 10 המרצה הדגיש שהדרישה היא כתיבה <strong>וקריאה, וגם
+שימוש</strong> בנתונים שנקראו. "קראתי כי דרשו" היא תשובה שבוחן לא יקבל.
+ולכן מלמדים CRUD מלא. המלצת המרצה: 2–3 טבלאות. מינימום לתלמיד חלש: טבלת
+משתמשים וטבלת שימוש באפליקציה.</p>
+<p><strong>הסבר (20).</strong> ציירו על הלוח את שתי הטבלאות של היומן,
+<code>⁦places⁩</code> ו-<code>⁦visits⁩</code>, עם חץ
+מ-<code>⁦visit_place⁩</code> ל-<code>⁦place_id⁩</code>. הסבירו מפתח ראשי
+ומפתח זר. למה שתי טבלאות ולא אחת? כי שם וכתובת של בית ספר לא צריכים
+להיכתב מחדש בכל ביקור. אם הכתובת משתנה, מתקנים במקום אחד.</p>
+<p><strong>הדגמה (40).</strong> צרו מחלקה <code>⁦HelpDB⁩</code> (לחצן ימני
+על תיקיית java, לא על app, New, Java Class). כתבו
+<code>⁦extends SQLiteOpenHelper⁩</code>. הנורה האדומה, Implement methods:
+<code>⁦onCreate⁩</code> ו-<code>⁦onUpgrade⁩</code>. הנורה שוב: Create
+constructor, ובחרו את הבנאי עם ארבעה פרמטרים. אחר כך פשטו אותו לפרמטר
+אחד, <code>⁦Context⁩</code>. בשיעור הזה בונים רק את טבלת המקומות. הגרסה של
+השלב הזה נמצאת באפליקציה נפרדת, <code>⁦code/u06-places-step⁩</code>:</p>
+<pre><code>// Lessons 5-7 version: one table (places), Create and Read only.
+// In lesson 8 we add the visits table. Uninstall the app before that run (see the guide).
+public class HelpDB extends SQLiteOpenHelper {
+
+    public HelpDB(Context context) {
+        super(context, DB_NAME, null, DB_VERSION); // factory = null
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        // Runs once, only when the database file does not exist yet
+        db.execSQL(&quot;CREATE TABLE &quot; + TABLE_PLACES + &quot; (&quot;
+                + PLACE_ID + &quot; INTEGER PRIMARY KEY AUTOINCREMENT, &quot;
+                + PLACE_NAME + &quot; TEXT NOT NULL, &quot;
+                + PLACE_ADDRESS + &quot; TEXT)&quot;);
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        // Left empty: the project ships with version 1 only.
+    }</code></pre>
+<p>עברו לאט על מחרוזת ה-CREATE. כדאי להדפיס אותה ל-Logcat
+(<code>⁦Log.d("SQL", sql)⁩</code>) כדי לראות שהרווחים והפסיקים במקום.
+התוצאה:</p>
+<pre><code>CREATE TABLE places (place_id INTEGER PRIMARY KEY AUTOINCREMENT, place_name TEXT NOT NULL, place_address TEXT)</code></pre>
+<p>הטעות הכי נפוצה: חסר רווח בין שם עמודה לטיפוס
+(<code>⁦place_nameTEXT⁩</code>), או פסיק אחרי העמודה האחרונה. העתיקו את
+המחרוזת מ-Logcat ל-DB Browser והריצו שם. אם היא עובדת שם, היא תעבוד גם
+באפליקציה.</p>
+<p><strong>סיכום (15).</strong> "מתי רצה <code>⁦onCreate⁩</code> של
+HelpDB?" שאלה עם מלכודת: לא כשיוצרים <code>⁦new HelpDB(context)⁩</code>,
+אלא בפעם הראשונה שמבקשים את המסד, ורק אם הקובץ לא קיים.</p>
+<h3 id="שיעור-6-הוספה-create">שיעור 6: הוספה (Create)</h3>
+<p><strong>מטרה:</strong> הוספת שורה עם ContentValues ובדיקה ב-DB
+Browser.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 10, הדגמה 35, עבודה 35, סיכום
+10.</p>
+<p><strong>הדגמה (35).</strong> הפעולה ב-HelpDB:</p>
+<pre><code>    public long insertPlace(Place p) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(PLACE_NAME, p.getName());
+        cv.put(PLACE_ADDRESS, p.getAddress());
+        long id = db.insert(TABLE_PLACES, null, cv); // -1 on error
+        db.close();
+        return id;
+    }</code></pre>
+<p><code>⁦ContentValues⁩</code> הוא כמו מילון של עמודה וערך. הסדר לא חשוב.
+את <code>⁦place_id⁩</code> לא שמים: המסד נותן אותו. לפי המרצה, לכתיבה
+משתמשים ב-<code>⁦getWritableDatabase⁩</code> ולקריאה
+ב-<code>⁦getReadableDatabase⁩</code>, אף ששתיהן עובדות: "אם התלמיד שכח
+משהו, עדיף שהאפליקציה תקרוס בפיתוח ולא בבגרות". והכי חשוב:
+<code>⁦db.close()⁩</code>.</p>
+<p>המסך <code>⁦PlacesActivity⁩</code>. החלק העליון:</p>
+<pre><code>// Add a place to the database and show all places (Create + Read).
+public class PlacesActivity extends AppCompatActivity {
+
+    Context context = PlacesActivity.this;
+    TextView tvPlacesCount;
+    EditText etPlaceName, etPlaceAddress;
+    Button bAddPlace;
+    ListView lvPlaces;
+
+    HelpDB helpDB;
+    ArrayList&lt;Place&gt; allPlaces;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_places);
+        initComponents();
+        showPlaces();
+    }
+
+    private void initComponents() {
+        tvPlacesCount = findViewById(R.id.tvPlacesCount);
+        etPlaceName = findViewById(R.id.etPlaceName);
+        etPlaceAddress = findViewById(R.id.etPlaceAddress);
+        bAddPlace = findViewById(R.id.bAddPlace);
+        lvPlaces = findViewById(R.id.lvPlaces);
+        helpDB = new HelpDB(context);
+
+        bAddPlace.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                addPlace();
+            }
+        });
+    }</code></pre>
+<p>ההוספה, עם בדיקת תקינות ובדיקה של התשובה מהמסד:</p>
+<pre><code>    private void addPlace() {
+        String name = etPlaceName.getText().toString().trim();
+        String address = etPlaceAddress.getText().toString().trim();
+        if (name.isEmpty()) {
+            etPlaceName.setError(getString(R.string.error_empty));
+            return;
+        }
+        long id = helpDB.insertPlace(new Place(0, name, address)); // id 0: the database gives the real id
+        if (id == -1) {
+            Toast.makeText(context, R.string.db_error, Toast.LENGTH_LONG).show();
+            return;
+        }
+        Toast.makeText(context, getString(R.string.place_added, id), Toast.LENGTH_SHORT).show();
+        etPlaceName.setText(&quot;&quot;);
+        etPlaceAddress.setText(&quot;&quot;);
+        showPlaces();
+    }</code></pre>
+<p>שימו לב ל-<code>⁦new Place(0, name, address)⁩</code>: ה-id הוא 0 כי עוד
+לא נשמר. הוסיפו שלושה מקומות, הורידו את <code>⁦allvisits.db⁩</code> ופתחו
+ב-DB Browser. ה-id הם 1, 2, 3.</p>
+<p><strong>עבודה (35).</strong> דף עבודה, תרגיל 5 (HelpDB לרשימת הקניות,
+טבלת קטגוריות ו-<code>⁦insertCategory⁩</code>).</p>
+<p><strong>סיכום (10).</strong> "מה יחזיר <code>⁦insert⁩</code> אם ננסה
+להכניס מקום בלי שם, כשהעמודה <code>⁦NOT NULL⁩</code>?" (<code>⁦-1⁩</code>.
+לכן בודקים את התשובה.)</p>
+<h3 id="שיעור-7-קריאה-read-עם-cursor">שיעור 7: קריאה (Read) עם
+Cursor</h3>
+<p><strong>מטרה:</strong> שליפת כל השורות לרשימת עצמים והצגתן.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 10, הדגמה 35, עבודה 35, סיכום
+10.</p>
+<p><strong>הדגמה (35).</strong> הפעולה:</p>
+<pre><code>    public ArrayList&lt;Place&gt; getAllPlaces() {
+        ArrayList&lt;Place&gt; list = new ArrayList&lt;&gt;();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.query(TABLE_PLACES, null, null, null, null, null, PLACE_NAME);
+        c.moveToFirst();
+        while (!c.isAfterLast()) {
+            list.add(new Place(
+                    c.getLong(c.getColumnIndexOrThrow(PLACE_ID)),
+                    c.getString(c.getColumnIndexOrThrow(PLACE_NAME)),
+                    c.getString(c.getColumnIndexOrThrow(PLACE_ADDRESS))));
+            c.moveToNext();
+        }
+        c.close();
+        db.close();
+        return list;
+    }
+}</code></pre>
+<p>עברו על הפרמטרים של <code>⁦query⁩</code>: טבלה, עמודות
+(<code>⁦null⁩</code> = כולן), WHERE, ערכי ה-<code>⁦?⁩</code>, GROUP BY,
+HAVING, ORDER BY. כאן רק הראשון והאחרון בשימוש. ציירו Cursor על הלוח: חץ
+שמתחיל מעל השורה הראשונה, ו-<code>⁦moveToNext⁩</code> שמזיז אותו שורה.
+ובמסך, הקריאה וההצגה:</p>
+<pre><code>    // Read again from the database, so the list shows what is really saved
+    private void showPlaces() {
+        allPlaces = helpDB.getAllPlaces();
+        ArrayAdapter&lt;Place&gt; adapter = new ArrayAdapter&lt;&gt;(context, R.layout.row_simple, allPlaces);
+        lvPlaces.setAdapter(adapter);
+        tvPlacesCount.setText(getString(R.string.places_count, allPlaces.size()));
+    }
+}</code></pre>
+<p>אחרי כל הוספה קוראים שוב מהמסד, ולא מוסיפים רק לרשימה בזיכרון. כך
+הרשימה מראה את מה <strong>שבאמת נשמר</strong>, כולל ה-id.
+<code>⁦ArrayAdapter&lt;Place&gt;⁩</code> מציג את ה-<code>⁦toString⁩</code>
+של Place (שם וכתובת), כמו ביחידה 5.</p>
+<p><strong>עבודה (35).</strong> דף עבודה, תרגיל 6
+(<code>⁦getAllCategories⁩</code> ומסך קטגוריות).</p>
+<p><strong>סיכום (10).</strong> "מה יקרה אם נשכח
+<code>⁦c.moveToNext()⁩</code>?" (לולאה אינסופית. האפליקציה נתקעת, ואחרי
+כמה שניות מופיע ANR.)</p>
+<h3 id="שיעור-8-טבלה-שנייה-ומפתח-זר">שיעור 8: טבלה שנייה ומפתח זר</h3>
+<p><strong>מטרה:</strong> טבלת visits, הבנת הבאג של
+<code>⁦onCreate⁩</code>, ושמירת ביקור עם מפתח זר.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 15, הדגמה 40, עבודה 25, סיכום
+10.</p>
+<p><strong>פתיחה (15).</strong> הוסיפו ל-<code>⁦onCreate⁩</code> את טבלת
+הביקורים, הריצו, ופתחו את מסך הביקור החדש. האפליקציה קורסת:
+<code>⁦no such table: visits⁩</code>. שקף u06-s12 ("מה יקרה?"). תנו
+לתלמידים לנחש לפני שאתם מסבירים. הפתרון: Settings, Apps, My Visit Diary,
+Uninstall (או Clear storage), ולהריץ שוב. הסבירו גם את הדרך "של התעשייה"
+בקצרה, בלי לכתוב אותה בקוד שלנו: מעלים את <code>⁦DB_VERSION⁩</code> ל-2,
+וב-<code>⁦onUpgrade⁩</code> כותבים
+<code>⁦db.execSQL("DROP TABLE IF EXISTS visits")⁩</code> ואחר כך
+<code>⁦onCreate(db)⁩</code>. זה מוחק את הנתונים, ולכן בתעשייה מעבירים אותם
+קודם.</p>
+<p><strong>הדגמה (40).</strong> קודם מחליפים את <code>⁦Visit.java⁩</code>
+בגרסה הקנונית (ראו "Visit משתנה" ברקע), ומוחקים את
+<code>⁦VisitsFile.java⁩</code>. Android Studio יסמן באדום כל מקום שבנה
+Visit בבנאי הישן, וזו רשימת התיקונים. אחר כך ה-HelpDB המלא
+(<code>⁦code/u06-visitdiary⁩</code>). <code>⁦onCreate⁩</code> עם שתי
+הטבלאות:</p>
+<pre><code>    @Override
+    public void onCreate(SQLiteDatabase db) {
+        // Runs once, only when the database file does not exist yet
+        db.execSQL(&quot;CREATE TABLE &quot; + TABLE_PLACES + &quot; (&quot;
+                + PLACE_ID + &quot; INTEGER PRIMARY KEY AUTOINCREMENT, &quot;
+                + PLACE_NAME + &quot; TEXT NOT NULL, &quot;
+                + PLACE_ADDRESS + &quot; TEXT)&quot;);
+        db.execSQL(&quot;CREATE TABLE &quot; + TABLE_VISITS + &quot; (&quot;
+                + VISIT_ID + &quot; INTEGER PRIMARY KEY AUTOINCREMENT, &quot;
+                + VISIT_PLACE + &quot; INTEGER NOT NULL, &quot;
+                + VISIT_DATE + &quot; TEXT NOT NULL, &quot;
+                + VISIT_TIME + &quot; TEXT, &quot;
+                + VISIT_DURATION + &quot; INTEGER, &quot;
+                + VISIT_NOTES + &quot; TEXT)&quot;);
+    }</code></pre>
+<p>הוספת ביקור. הפעם ה-ContentValues נבנה בפעולה פרטית, כי גם העדכון
+(שיעור 10) צריך אותו:</p>
+<pre><code>    // ---------- visits: Create ----------
+    public long insertVisit(Visit v) {
+        SQLiteDatabase db = getWritableDatabase();
+        long id = db.insert(TABLE_VISITS, null, visitValues(v));
+        db.close();
+        return id;
+    }</code></pre>
+<pre><code>    private ContentValues visitValues(Visit v) {
+        ContentValues cv = new ContentValues();
+        cv.put(VISIT_PLACE, v.getPlaceId());
+        cv.put(VISIT_DATE, v.getDate());
+        cv.put(VISIT_TIME, v.getTime());
+        cv.put(VISIT_DURATION, v.getDuration());
+        cv.put(VISIT_NOTES, v.getNotes());
+        return cv;
+    }
+}</code></pre>
+<p>שימו לב: ב-<code>⁦visitValues⁩</code> אין את שם המקום ואת הכתובת. הם לא
+שייכים לטבלת visits. שומרים רק <code>⁦visit_place⁩</code>, ה-id של המקום.
+המחלקה <code>⁦Visit⁩</code> מחזיקה גם את שם המקום, כי ה-JOIN (שיעור 9)
+ימלא אותו.</p>
+<p>במסך <code>⁦AddVisitActivity⁩</code> צריך לבחור מקום מהטבלה. נשתמש
+ב-AlertDialog עם רשימה (<code>⁦setItems⁩</code>), שמכירים מיחידה 4:</p>
+<pre><code>    // The places come from the places table. The user picks one in an AlertDialog.
+    private void choosePlace() {
+        allPlaces = helpDB.getAllPlaces();
+        if (allPlaces.isEmpty()) {
+            Toast.makeText(context, R.string.no_places_yet, Toast.LENGTH_LONG).show();
+            return;
+        }
+        String[] names = new String[allPlaces.size()];
+        for (int i = 0; i &lt; allPlaces.size(); i++) {
+            names[i] = allPlaces.get(i).getName();
+        }
+        AlertDialog.Builder adb = new AlertDialog.Builder(context);
+        adb.setTitle(R.string.choose_place);
+        adb.setItems(names, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                Place p = allPlaces.get(which); // which = the index of the row that was clicked
+                chosenPlaceId = p.getId();      // this id goes to the foreign key column
+                chosenPlaceName = p.getName();
+                tvPlace.setText(chosenPlaceName);
+            }
+        });
+        adb.create().show();
+    }</code></pre>
+<p>הפרמטר <code>⁦which⁩</code> הוא האינדקס של השורה שנבחרה, בדיוק כמו
+<code>⁦position⁩</code> ב-ListView. השדות של המסך:</p>
+<pre><code>public class AddVisitActivity extends AppCompatActivity {
+
+    Context context = AddVisitActivity.this;
+    TextView tvScreenTitle, tvPlace, tvDate, tvTime;
+    Button bChoosePlace, bDate, bTime, bSave;
+    EditText etDuration, etNotes;
+
+    HelpDB helpDB;
+    ArrayList&lt;Place&gt; allPlaces;
+    Visit editVisit;          // null = new visit, not null = update
+    long chosenPlaceId = 0;   // 0 = no place chosen yet
+    String chosenPlaceName = &quot;&quot;;
+    String chosenDate = &quot;&quot;;   // yyyy-MM-dd
+    String chosenTime = &quot;&quot;;   // HH:mm</code></pre>
+<p>בחירת תאריך ושעה בדיוק כמו ביחידה 4, עם הבדל אחד: התאריך נשמר
+כ-<code>⁦yyyy-MM-dd⁩</code> ומוצג כ-<code>⁦dd/MM/yyyy⁩</code>:</p>
+<pre><code>    private void chooseDate() {
+        Calendar calendar = Calendar.getInstance();
+        DatePickerDialog dpd = new DatePickerDialog(context, new DatePickerDialog.OnDateSetListener() {
+            @Override
+            public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
+                // month starts at 0, so +1. Saved as yyyy-MM-dd: text order = date order
+                chosenDate = String.format(Locale.US, &quot;%04d-%02d-%02d&quot;, year, month + 1, dayOfMonth);
+                tvDate.setText(String.format(Locale.US, &quot;%02d/%02d/%04d&quot;, dayOfMonth, month + 1, year));
+            }
+        }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH));
+        dpd.show();
+    }</code></pre>
+<p>והשמירה. בשלב הזה הראו רק את ענף
+ה-<code>⁦if (editVisit == null)⁩</code>. את ענף העדכון נוסיף בשיעור
+10:</p>
+<pre><code>    private void saveVisit() {
+        if (chosenPlaceId == 0) {
+            Toast.makeText(context, R.string.error_place, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (chosenDate.isEmpty()) {
+            Toast.makeText(context, R.string.error_date, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        int duration;
+        try {
+            duration = Integer.parseInt(etDuration.getText().toString().trim());
+        } catch (NumberFormatException e) {
+            duration = 0;
+        }
+        if (duration &lt; 1 || duration &gt; 600) {
+            etDuration.setError(getString(R.string.error_duration));
+            return;
+        }
+        String notes = etNotes.getText().toString().trim();
+
+        if (editVisit == null) {
+            // Create: id 0, the database gives the real id
+            Visit v = new Visit(0, chosenPlaceId, chosenPlaceName, &quot;&quot;, chosenDate,
+                    chosenTime, duration, notes);
+            long id = helpDB.insertVisit(v);
+            if (id == -1) {
+                Toast.makeText(context, R.string.db_error, Toast.LENGTH_LONG).show();
+                return;
+            }
+            Toast.makeText(context, getString(R.string.visit_saved, id), Toast.LENGTH_SHORT).show();</code></pre>
+<p><strong>עבודה (25).</strong> דף עבודה, תרגיל 7 (טבלת מוצרים עם מפתח
+זר לקטגוריה).</p>
+<p><strong>סיכום (10).</strong> "למה טבלת visits לא שומרת את שם
+המקום?"</p>
+<h3 id="שיעור-9-join-ו-where">שיעור 9: JOIN ו-WHERE</h3>
+<p><strong>מטרה:</strong> שליפת ביקורים עם שם המקום, והצגתם
+ב-RecyclerView מיחידה 5.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 10, הדגמה 40, עבודה 30, סיכום
+10.</p>
+<p><strong>פתיחה (10).</strong> ב-DB Browser,
+<code>⁦SELECT * FROM visits⁩</code>. "מה זה <code>⁦visit_place = 2⁩</code>?
+המשתמש לא יודע מה זה 2." כתבו את ה-JOIN ב-DB Browser והריצו. רק כשהוא
+עובד שם, עוברים ל-Java.</p>
+<p><strong>הדגמה (40).</strong> שתי פעולות ציבוריות שקוראות לאותה פעולה
+פרטית:</p>
+<pre><code>    // ---------- visits: Read (JOIN with places) ----------
+    public ArrayList&lt;Visit&gt; getAllVisits() {
+        return queryVisits(null, null);
+    }
+
+    public ArrayList&lt;Visit&gt; getVisitsOfPlace(long placeId) {
+        return queryVisits(&quot;v.&quot; + VISIT_PLACE + &quot; = ?&quot;, new String[]{String.valueOf(placeId)});
+    }</code></pre>
+<p>והפעולה הפרטית:</p>
+<pre><code>    private ArrayList&lt;Visit&gt; queryVisits(String where, String[] args) {
+        ArrayList&lt;Visit&gt; list = new ArrayList&lt;&gt;();
+        String sql = &quot;SELECT v.*, p.&quot; + PLACE_NAME + &quot;, p.&quot; + PLACE_ADDRESS
+                + &quot; FROM &quot; + TABLE_VISITS + &quot; v JOIN &quot; + TABLE_PLACES + &quot; p&quot;
+                + &quot; ON v.&quot; + VISIT_PLACE + &quot; = p.&quot; + PLACE_ID
+                + (where == null ? &quot;&quot; : &quot; WHERE &quot; + where)
+                + &quot; ORDER BY v.&quot; + VISIT_DATE + &quot; DESC, v.&quot; + VISIT_TIME + &quot; DESC&quot;;
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery(sql, args);
+        c.moveToFirst();
+        while (!c.isAfterLast()) {
+            list.add(new Visit(
+                    c.getLong(c.getColumnIndexOrThrow(VISIT_ID)),
+                    c.getLong(c.getColumnIndexOrThrow(VISIT_PLACE)),
+                    c.getString(c.getColumnIndexOrThrow(PLACE_NAME)),
+                    c.getString(c.getColumnIndexOrThrow(PLACE_ADDRESS)),
+                    c.getString(c.getColumnIndexOrThrow(VISIT_DATE)),
+                    c.getString(c.getColumnIndexOrThrow(VISIT_TIME)),
+                    c.getInt(c.getColumnIndexOrThrow(VISIT_DURATION)),
+                    c.getString(c.getColumnIndexOrThrow(VISIT_NOTES))));
+            c.moveToNext();
+        }
+        c.close();
+        db.close();
+        return list;
+    }</code></pre>
+<p>הסבירו: <code>⁦v⁩</code> ו-<code>⁦p⁩</code> הם כינויים (aliases) לטבלאות.
+<code>⁦rawQuery⁩</code> מקבלת SQL מלא ומערך ערכים ל-<code>⁦?⁩</code>.
+כש-<code>⁦where⁩</code> הוא <code>⁦null⁩</code>, מקבלים את כל הביקורים.
+כשהוא <code>⁦"v.visit_place = ?"⁩</code>, רק של מקום אחד.
+<code>⁦ORDER BY ... DESC⁩</code> מסדר מהחדש לישן, וזה עובד רק בגלל הפורמט
+<code>⁦yyyy-MM-dd⁩</code>.</p>
+<p>המסך <code>⁦VisitsActivity⁩</code> משתמש ב-<code>⁦VisitAdapter⁩</code>
+מיחידה 5 <strong>בלי שינוי אחד</strong>. רק מקור הנתונים התחלף, מקובץ
+למסד. זה רגע טוב לעצור ולשאול את הכיתה למה זה עבד (כי ה-Adapter מכיר רק
+<code>⁦ArrayList&lt;Visit&gt;⁩</code>, ולא אכפת לו מאיפה היא באה).</p>
+<pre><code>public class VisitsActivity extends AppCompatActivity {
+
+    Context context = VisitsActivity.this;
+    TextView tvCount;
+    Button bFilter;
+    RecyclerView rvVisits;
+
+    HelpDB helpDB;
+    ArrayList&lt;Visit&gt; allVisits = new ArrayList&lt;&gt;(); // the adapter keeps this same list
+    VisitAdapter adapter;
+    long filterPlaceId = 0; // 0 = all places
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_visits);
+        initComponents();
+    }
+
+    // onResume runs also when we come back from the edit screen, so the list is always fresh
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadVisits();
+    }</code></pre>
+<p>הטעינה. שימו לב ל-<code>⁦clear⁩</code> ו-<code>⁦addAll⁩</code>: ה-Adapter
+מחזיק הפניה לאותה רשימה. אם נכתוב
+<code>⁦allVisits = helpDB.getAllVisits()⁩</code>, ניצור רשימה חדשה,
+וה-Adapter ימשיך להציג את הישנה.</p>
+<pre><code>    private void loadVisits() {
+        allVisits.clear(); // keep the same list object, change only its content
+        if (filterPlaceId == 0) {
+            allVisits.addAll(helpDB.getAllVisits());
+        } else {
+            allVisits.addAll(helpDB.getVisitsOfPlace(filterPlaceId));
+        }
+        adapter.notifyDataSetChanged(); // everything may have changed
+        tvCount.setText(getString(R.string.visits_count, allVisits.size()));
+    }</code></pre>
+<p>והסינון לפי מקום. האפשרות הראשונה ברשימה היא "כל המקומות", ולכן
+<code>⁦which - 1⁩</code>:</p>
+<pre><code>    private void chooseFilter() {
+        final ArrayList&lt;Place&gt; places = helpDB.getAllPlaces();
+        String[] names = new String[places.size() + 1];
+        names[0] = getString(R.string.all_places);
+        for (int i = 0; i &lt; places.size(); i++) {
+            names[i + 1] = places.get(i).getName();
+        }
+        AlertDialog.Builder adb = new AlertDialog.Builder(context);
+        adb.setTitle(R.string.filter_place);
+        adb.setItems(names, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                if (which == 0) {
+                    filterPlaceId = 0;
+                } else {
+                    filterPlaceId = places.get(which - 1).getId();
+                }
+                loadVisits();
+            }
+        });
+        adb.create().show();
+    }</code></pre>
+<p><strong>עבודה (30).</strong> דף עבודה, תרגיל 8 (<code>⁦getItems⁩</code>
+עם JOIN).</p>
+<p><strong>סיכום (10).</strong> "למה אנחנו טוענים
+ב-<code>⁦onResume⁩</code> ולא ב-<code>⁦onCreate⁩</code>?" (חוזרים לכאן ממסך
+העריכה, ו-<code>⁦onCreate⁩</code> לא רץ שוב. מחזור החיים מיחידה 3.)</p>
+<h3 id="שיעור-10-עדכון-update">שיעור 10: עדכון (Update)</h3>
+<p><strong>מטרה:</strong> לחיצה על ביקור פותחת אותו לעריכה, והשמירה
+מעדכנת את המסד.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 10, הדגמה 35, עבודה 35, סיכום
+10.</p>
+<p><strong>הדגמה (35).</strong> ב-HelpDB:</p>
+<pre><code>    // ---------- visits: Update ----------
+    public int updateVisit(Visit v) {
+        SQLiteDatabase db = getWritableDatabase();
+        int rows = db.update(TABLE_VISITS, visitValues(v), VISIT_ID + &quot; = ?&quot;,
+                new String[]{String.valueOf(v.getId())});
+        db.close();
+        return rows; // number of rows changed
+    }</code></pre>
+<p><code>⁦update⁩</code> מקבלת את אותו ContentValues של ההוספה, ותנאי.
+התשובה היא כמה שורות השתנו: 1 זה הצלחה, 0 אומר שה-id לא נמצא.</p>
+<p>הלחיצה בשורה, ב-<code>⁦VisitsActivity⁩</code>:</p>
+<pre><code>        adapter = new VisitAdapter(allVisits, new VisitAdapter.OnVisitClickListener() {
+            @Override
+            public void onVisitClick(int position) {
+                Intent intent = new Intent(context, AddVisitActivity.class);
+                intent.putExtra(AllConstants.KEY_VISIT, allVisits.get(position)); // Visit is Serializable
+                startActivity(intent);
+            }
+
+            @Override
+            public void onVisitLongClick(int position) {
+                confirmDelete(position);
+            }
+        });</code></pre>
+<p><code>⁦Visit⁩</code> היא <code>⁦Serializable⁩</code> (יחידה 4), ולכן אפשר
+לשלוח אותה ב-<code>⁦putExtra⁩</code>. ב-<code>⁦AddVisitActivity⁩</code>
+מקבלים אותה וממלאים את השדות:</p>
+<pre><code>    // Edit mode: the list screen sent a Visit with putExtra
+    private void fillForEdit() {
+        editVisit = (Visit) getIntent().getSerializableExtra(AllConstants.KEY_VISIT);
+        if (editVisit == null) {
+            return; // new visit
+        }
+        tvScreenTitle.setText(R.string.edit_visit_title);
+        chosenPlaceId = editVisit.getPlaceId();
+        chosenPlaceName = editVisit.getPlaceName();
+        chosenDate = editVisit.getDate();
+        chosenTime = editVisit.getTime();
+        tvPlace.setText(chosenPlaceName);
+        tvDate.setText(editVisit.getDisplayDate());
+        tvTime.setText(chosenTime);
+        etDuration.setText(String.valueOf(editVisit.getDuration()));
+        etNotes.setText(editVisit.getNotes());
+    }</code></pre>
+<p>אותו מסך משמש להוספה ולעריכה: <code>⁦editVisit == null⁩</code> אומר
+"ביקור חדש". <code>⁦getSerializableExtra(String)⁩</code> מסומנת deprecated
+מ-API 33 (יש גרסה חדשה עם פרמטר של מחלקה), אבל היא עובדת בכל הגרסאות,
+וב-minSdk 28 אי אפשר להשתמש רק בחדשה. והענף השני של השמירה:</p>
+<pre><code>        } else {
+            // Update: same id, new values
+            editVisit.setPlaceId(chosenPlaceId);
+            editVisit.setDate(chosenDate);
+            editVisit.setTime(chosenTime);
+            editVisit.setDuration(duration);
+            editVisit.setNotes(notes);
+            int rows = helpDB.updateVisit(editVisit);
+            if (rows != 1) {
+                Toast.makeText(context, R.string.db_error, Toast.LENGTH_LONG).show();
+                return;
+            }
+            Toast.makeText(context, R.string.visit_updated, Toast.LENGTH_SHORT).show();
+        }
+        finish(); // back to the previous screen; the list reloads in onResume
+    }
+}</code></pre>
+<p><code>⁦finish()⁩</code> חוזר לרשימה, ו-<code>⁦onResume⁩</code> שם טוען
+מחדש. בלי <code>⁦onResume⁩</code> התלמידים יראו את הערך הישן ויחשבו
+שהעדכון לא עבד.</p>
+<p><strong>עבודה (35).</strong> דף עבודה, תרגיל 9 (סימון "נקנה" שנשמר
+במסד).</p>
+<p><strong>סיכום (10).</strong> "מה יקרה אם נשכח את ה-WHERE ב-update?"
+(כל הביקורים במסד יקבלו את אותם ערכים. הראו את זה ב-DB Browser על
+עותק.)</p>
+<h3 id="שיעור-11-מחיקה-delete">שיעור 11: מחיקה (Delete)</h3>
+<p><strong>מטרה:</strong> מחיקה מהמסד ומהמסך, בסדר הנכון.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 10, הדגמה 25, עבודה 45, סיכום
+10.</p>
+<p><strong>הדגמה (25).</strong> ב-HelpDB:</p>
+<pre><code>    // ---------- visits: Delete ----------
+    public int deleteVisit(long visitId) {
+        SQLiteDatabase db = getWritableDatabase();
+        int rows = db.delete(TABLE_VISITS, VISIT_ID + &quot; = ?&quot;, new String[]{String.valueOf(visitId)});
+        db.close();
+        return rows;
+    }</code></pre>
+<p>ובמסך, שלושה צעדים: מוחקים מהמסד, ורק אם הצליח, מהרשימה, ואז מודיעים
+ל-Adapter:</p>
+<pre><code>    private void confirmDelete(int position) {
+        Visit v = allVisits.get(position);
+        AlertDialog.Builder adb = new AlertDialog.Builder(context);
+        adb.setTitle(R.string.delete_title);
+        adb.setMessage(getString(R.string.delete_question, v.getPlaceName()));
+        adb.setCancelable(false);
+        adb.setPositiveButton(R.string.yes_delete, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                int rows = helpDB.deleteVisit(v.getId()); // 1. delete in the database
+                if (rows == 1) {
+                    allVisits.remove(position);           // 2. delete in the list
+                    adapter.notifyItemRemoved(position);  // 3. tell the adapter
+                    tvCount.setText(getString(R.string.visits_count, allVisits.size()));
+                    Toast.makeText(context, R.string.deleted, Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(context, R.string.db_error, Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+        adb.setNegativeButton(R.string.cancel, null);
+        adb.create().show();
+    }
+}</code></pre>
+<p>שאלה לכיתה: מה קורה למקום שמחקנו את כל הביקורים שלו? (כלום. הוא נשאר
+בטבלת places.) ומה אם נמחק מקום שיש לו ביקורים? (הביקורים נשארים
+"יתומים", וה-JOIN לא יחזיר אותם.) ב-HelpDB של הערכה אין מחיקת מקום
+בכוונה. זו הרחבה טובה לתלמידים חזקים: לפני מחיקת מקום, לבדוק אם יש לו
+ביקורים, ולשאול את המשתמש.</p>
+<p><strong>עבודה (45).</strong> דף עבודה, תרגיל 9 (מחיקת מוצר) ותחילת
+תרגיל 10.</p>
+<h3 id="שיעור-12-group-by">שיעור 12: GROUP BY</h3>
+<p><strong>מטרה:</strong> סיכום לפי מקום, ומסך סיכום.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 10, הדגמה 30, עבודה 40, סיכום
+10.</p>
+<p><strong>פתיחה (10).</strong> "המפקח רוצה לדעת בכמה ביקורים היה בכל
+מקום, וכמה זמן בסך הכול." כתבו ב-DB Browser, צעד אחרי צעד: קודם
+<code>⁦SELECT visit_place, COUNT(*) FROM visits GROUP BY visit_place⁩</code>,
+אחר כך עם JOIN לשם, ואחר כך עם LEFT JOIN, ושאלו מה השתנה (המקום בלי
+ביקורים הופיע).</p>
+<p><strong>הדגמה (30).</strong></p>
+<pre><code>    // ---------- summary: GROUP BY ----------
+    // One line per place: &quot;name: N visits, M minutes&quot;
+    public ArrayList&lt;String&gt; getSummaryPerPlace() {
+        ArrayList&lt;String&gt; lines = new ArrayList&lt;&gt;();
+        String sql = &quot;SELECT p.&quot; + PLACE_NAME + &quot;, COUNT(v.&quot; + VISIT_ID + &quot;) AS cnt, &quot;
+                + &quot;IFNULL(SUM(v.&quot; + VISIT_DURATION + &quot;), 0) AS total&quot;
+                + &quot; FROM &quot; + TABLE_PLACES + &quot; p LEFT JOIN &quot; + TABLE_VISITS + &quot; v&quot;
+                + &quot; ON v.&quot; + VISIT_PLACE + &quot; = p.&quot; + PLACE_ID
+                + &quot; GROUP BY p.&quot; + PLACE_ID
+                + &quot; ORDER BY cnt DESC&quot;;
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery(sql, null);
+        c.moveToFirst();
+        while (!c.isAfterLast()) {
+            lines.add(c.getString(0) + &quot;: &quot; + c.getInt(1) + &quot; visits, &quot; + c.getInt(2) + &quot; min&quot;);
+            c.moveToNext();
+        }
+        c.close();
+        db.close();
+        return lines;
+    }</code></pre>
+<p>כאן קוראים לעמודות לפי מספר (0, 1, 2) ולא לפי שם, כי אלה עמודות
+מחושבות. זה המקום היחיד שזה מקובל, כי סדר העמודות כתוב שתי שורות מעל,
+ב-SELECT. הערה: השורה שנבנית כאן כוללת מילים באנגלית
+(<code>⁦visits⁩</code>, <code>⁦min⁩</code>) בתוך Java. בגרסה של רשימת הקניות
+(פתרון תרגיל 10) זה נעשה נכון, עם <code>⁦getString⁩</code> ותבנית
+ב-<code>⁦strings.xml⁩</code>. הראו את שתי הגרסאות ושאלו מה עדיף.</p>
+<p>המסך <code>⁦SummaryActivity⁩</code> קצר מאוד:</p>
+<pre><code>// GROUP BY: one line per place with the number of visits and total minutes.
+public class SummaryActivity extends AppCompatActivity {
+
+    Context context = SummaryActivity.this;
+    ListView lvSummary;
+    HelpDB helpDB;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_summary);
+        initComponents();
+    }
+
+    private void initComponents() {
+        lvSummary = findViewById(R.id.lvSummary);
+        helpDB = new HelpDB(context);
+        ArrayList&lt;String&gt; lines = helpDB.getSummaryPerPlace();
+        lvSummary.setAdapter(new ArrayAdapter&lt;&gt;(context, R.layout.row_simple, lines));
+    }</code></pre>
+<p><strong>עבודה (40).</strong> דף עבודה, תרגיל 10.</p>
+<p><strong>סיכום (10).</strong> "למה LEFT JOIN ולא JOIN?"</p>
+<h3 id="שיעור-13-תרגול-מסד">שיעור 13: תרגול מסד</h3>
+<p>עבודה עצמית על תרגילים 5–10. המורה בודק אצל כל תלמיד: קבועים לכל שם,
+<code>⁦close⁩</code> בכל פעולה, בדיקה של <code>⁦-1⁩</code> ושל מספר השורות,
+ושהשאילתה נבדקה קודם ב-DB Browser. תלמיד שנתקע עם
+<code>⁦no such column⁩</code>: קודם Uninstall.</p>
+<h3 id="שיעור-14-משימת-סיכום">שיעור 14: משימת סיכום</h3>
+<p>התלמידים משלימים את משימת הסיכום בדף העבודה: רשימת קניות במסד, עם שתי
+טבלאות, CRUD, JOIN, GROUP BY, SharedPreferences וקובץ ייצוא. בסוף השיעור
+כל תלמיד מראה לשכן את המסד שלו ב-DB Browser ומסביר טבלה אחת.</p>
+<h3 id="שיעור-15-חזרה-לבחינה">שיעור 15: חזרה לבחינה</h3>
+<p><strong>מהלך (90 דקות):</strong> "בוחן ותלמיד" בזוגות 50, שאלות
+תיאוריה 25, כרטיס יציאה 15.</p>
+<p>בזוגות, הבוחן מבקש הרחבות חיות על המסד. דוגמאות שמתאימות לזמן של
+בחינה:</p>
+<ul>
+<li>"תוסיף לסיכום את הממוצע של משך ביקור" (<code>⁦AVG⁩</code>).</li>
+<li>"תציג רק ביקורים מהחודש האחרון" (WHERE על התאריך,
+<code>⁦&gt;= ?⁩</code>).</li>
+<li>"תמיין לפי משך ולא לפי תאריך" (ORDER BY).</li>
+<li>"תוסיף עמודת דירוג לביקור" (מלכודת: צריך גם Uninstall או
+<code>⁦onUpgrade⁩</code>. תלמיד שיודע להגיד את זה לפני שהוא מריץ, מרשים את
+הבוחן).</li>
+</ul>
+<h2 id="מה-ישתבש">מה ישתבש</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תקלה</th>
+<th>מה רואים</th>
+<th>הסיבה</th>
+<th>התיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>עמודה או טבלה חדשה לא קיימת</td>
+<td><code>⁦SQLiteException: no such column⁩</code> או
+<code>⁦no such table⁩</code></td>
+<td><code>⁦onCreate⁩</code> רצה רק כשהקובץ לא קיים, והמסד כבר נוצר בהרצה
+קודמת</td>
+<td>Uninstall או Clear storage. או להעלות <code>⁦DB_VERSION⁩</code> ולכתוב
+<code>⁦onUpgrade⁩</code></td>
+</tr>
+<tr class="even">
+<td>שגיאת תחביר ב-CREATE</td>
+<td><code>⁦near "TEXT": syntax error⁩</code> בהרצה הראשונה</td>
+<td>חסר רווח בין שם לטיפוס, או פסיק עודף בסוף</td>
+<td>להדפיס את המחרוזת ל-Logcat ולהריץ אותה ב-DB Browser</td>
+</tr>
+<tr class="odd">
+<td>המסד נעול</td>
+<td><code>⁦database is locked⁩</code> או
+<code>⁦attempt to re-open an already-closed object⁩</code></td>
+<td>שכחו <code>⁦close()⁩</code>, או סגרו את ה-db ואז השתמשו ב-Cursor</td>
+<td><code>⁦c.close()⁩</code> ואז <code>⁦db.close()⁩</code>, בסוף כל
+פעולה</td>
+</tr>
+<tr class="even">
+<td>ערך הגיע לעמודה הלא נכונה</td>
+<td>שם המקום מופיע בכתובת</td>
+<td>קראו לפי מספר עמודה מהזיכרון</td>
+<td><code>⁦getColumnIndexOrThrow(קבוע)⁩</code></td>
+</tr>
+<tr class="odd">
+<td>טיפוס לא תואם</td>
+<td>משך הביקור תמיד 0</td>
+<td>בטבלה <code>⁦TEXT⁩</code>, בקוד <code>⁦getInt⁩</code>, או טיפוס שונה
+בקבוע וב-CREATE (המרצה עצמו טעה בזה בהדגמה)</td>
+<td>להתאים את הטיפוסים</td>
+</tr>
+<tr class="even">
+<td><code>⁦insert⁩</code> החזיר <code>⁦-1⁩</code></td>
+<td>הנתון לא נשמר, אין קריסה</td>
+<td>עמודה <code>⁦NOT NULL⁩</code> בלי ערך, או <code>⁦UNIQUE⁩</code>
+שהופר</td>
+<td>לבדוק את התשובה, לבדוק את הנתונים ב-Logcat</td>
+</tr>
+<tr class="odd">
+<td>לולאה אינסופית</td>
+<td>האפליקציה נתקעת, ANR</td>
+<td>חסר <code>⁦c.moveToNext()⁩</code></td>
+<td>להוסיף בסוף הלולאה</td>
+</tr>
+<tr class="even">
+<td>רשימה ריקה אף שיש נתונים</td>
+<td>המסך ריק, ב-DB Browser יש שורות</td>
+<td>חסר <code>⁦c.moveToFirst()⁩</code>, או JOIN על עמודות לא נכונות</td>
+<td><code>⁦moveToFirst()⁩</code>, ולבדוק את השאילתה ב-DB Browser</td>
+</tr>
+<tr class="odd">
+<td>העדכון "לא עובד"</td>
+<td>אחרי שמירה הרשימה מראה את הערך הישן</td>
+<td>הרשימה נטענת ב-<code>⁦onCreate⁩</code> ולא
+ב-<code>⁦onResume⁩</code></td>
+<td>לטעון ב-<code>⁦onResume⁩</code></td>
+</tr>
+<tr class="even">
+<td>הרשימה לא מתעדכנת אחרי טעינה</td>
+<td>המסד השתנה, המסך לא</td>
+<td><code>⁦allVisits = helpDB.getAllVisits()⁩</code> יצר רשימה חדשה
+שה-Adapter לא מכיר</td>
+<td><code>⁦clear()⁩</code> ו-<code>⁦addAll()⁩</code>, ואז
+<code>⁦notifyDataSetChanged()⁩</code></td>
+</tr>
+<tr class="odd">
+<td>כל השורות התעדכנו</td>
+<td>כל הביקורים קיבלו אותו תאריך</td>
+<td><code>⁦update⁩</code> עם <code>⁦null⁩</code> בתנאי</td>
+<td><code>⁦VISIT_ID + " = ?"⁩</code> עם ה-id</td>
+</tr>
+<tr class="even">
+<td>גרש שובר את השאילתה</td>
+<td><code>⁦syntax error⁩</code> כשהשם הוא צ'רלי</td>
+<td>הדביקו ערך של משתמש לתוך מחרוזת SQL</td>
+<td><code>⁦?⁩</code> ומערך ערכים</td>
+</tr>
+<tr class="odd">
+<td>HelpDB נוצר במקום הלא נכון</td>
+<td>אין אפשרות New Java Class, או מחלקה מחוץ לחבילה</td>
+<td>לחצו על app ולא על תיקיית java</td>
+<td>לחצן ימני על החבילה בתוך java</td>
+</tr>
+<tr class="even">
+<td>הקובץ הפנימי ריק</td>
+<td>Device Explorer מראה קובץ בגודל 0</td>
+<td>לא נסגר ה-Writer, או כתבו <code>⁦close⁩</code> לפני
+<code>⁦write⁩</code></td>
+<td><code>⁦close()⁩</code> ב-finally</td>
+</tr>
+<tr class="odd">
+<td><code>⁦FileNotFoundException⁩</code></td>
+<td>קריסה בלחיצה על "קרא"</td>
+<td>הקובץ עוד לא נוצר</td>
+<td><code>⁦file.exists()⁩</code> לפני הקריאה</td>
+</tr>
+<tr class="even">
+<td>ההגדרה לא נשמרה</td>
+<td>אחרי הפעלה מחדש "זכור אותי" לא מסומן</td>
+<td>חסר <code>⁦apply()⁩</code></td>
+<td><code>⁦apply()⁩</code> אחרי כל <code>⁦edit()⁩</code></td>
+</tr>
+<tr class="odd">
+<td>"הנתונים לא נשמרו"</td>
+<td>Device Explorer לא מראה קובץ חדש</td>
+<td>לא עשו Synchronize</td>
+<td>לחצן ימני על התיקייה, Synchronize</td>
+</tr>
+<tr class="even">
+<td>Device Explorer ריק</td>
+<td>אין תיקיות בכלל</td>
+<td>אין מכשיר או אמולטור מחובר</td>
+<td>לחבר מכשיר ולבחור אותו ברשימה</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שאלות-שהתלמידים-ישאלו">שאלות שהתלמידים ישאלו</h2>
+<p><strong>"למה לא Room? ה-AI כל הזמן מציע Room."</strong> Room היא שכבה
+מעל SQLite שכותבת חלק מהקוד בשבילך. במפגש 10 המרצה אמר שה-AI "דוחף
+Room", ושצריך לכתוב בפרומפט "בלי Room, אני תלמיד". במפגש 8 הוא אמר
+שטכנולוגיה מחוץ לתוכנית מותרת, בתנאי שהתלמיד מסביר אותה לבוחן, והבוחן
+עשוי לבקש שינוי חי. מי שלא מבין מה Room עושה מתחת, ייתקע.</p>
+<p><strong>"למה לא Firebase?"</strong> אפשר, וזה נחשב מסד בסעיף 7. אבל
+צריך אינטרנט בבחינה, חשבון Google, והסבר למה הנתונים צריכים להיות בשרת.
+בגרסה הראשונה בונים מקומי.</p>
+<p><strong>"אפשר לשמור תמונה במסד?"</strong> לא כדאי. שומרים את התמונה
+כקובץ, ובמסד את הנתיב שלה כמחרוזת (המרצה, מפגש 10). זה יגיע ביחידה
+9.</p>
+<p><strong>"למה ה-id הוא</strong> <code>⁦long⁩</code> <strong>ולא</strong>
+<code>⁦int⁩</code><strong>?"</strong> כי <code>⁦insert⁩</code> מחזירה
+<code>⁦long⁩</code>, ו-<code>⁦INTEGER⁩</code> ב-SQLite יכול להיות גדול. עם
+<code>⁦int⁩</code> זה יעבוד בפרויקט קטן, אבל <code>⁦long⁩</code> נכון.</p>
+<p><strong>"מה ההבדל בין</strong> <code>⁦query⁩</code>
+<strong>לבין</strong> <code>⁦rawQuery⁩</code><strong>?"</strong>
+<code>⁦query⁩</code> בונה את ה-SQL בשבילך מפרמטרים. נוחה לטבלה אחת.
+<code>⁦rawQuery⁩</code> מקבלת SQL שכתבת בעצמך, ומתאימה ל-JOIN ול-GROUP
+BY.</p>
+<p><strong>"למה לא כתבת FOREIGN KEY ב-CREATE?"</strong> אפשר. אבל
+ב-SQLite האכיפה כבויה כברירת מחדל, אז זה לא ישנה כלום בלי הגדרה נוספת.
+אצלנו הקשר מנוהל בקוד: בוחרים מקום מרשימה שבאה מהמסד, ולכן ה-id תמיד
+קיים.</p>
+<p><strong>"צריך לסגור את המסד אחרי כל פעולה?"</strong> בקוד שלנו כן, זה
+הכי פשוט ובטוח. בתעשייה לפעמים משאירים פתוח, אבל אז צריך לנהל את זה. אל
+תסגרו את ה-db לפני שסיימתם עם ה-Cursor.</p>
+<p><strong>"איפה המסד נמצא? אני לא רואה אותו בפרויקט."</strong> הוא לא
+בפרויקט, הוא במכשיר:
+<code>⁦data/data/com.myschool.visitdiary/databases/allvisits.db⁩</code>.
+הוא נוצר בהרצה הראשונה. כל מכשיר ואמולטור מחזיקים מסד משלהם.</p>
+<p><strong>"אם אני מוחק את האפליקציה, המסד נמחק?"</strong> כן, עם כל
+התיקייה. לכן בבחינה לא מוחקים את האפליקציה לפני ההצגה, ומכינים מראש מסד
+עם נתונים.</p>
+<h2 id="ai-בשיעור">AI בשיעור</h2>
+<ul>
+<li><strong>פרומפט ל-SQL:</strong> "אני תלמיד בי"א, לא מתכנת מקצועי. יש
+לי ב-SQLite שתי טבלאות: (להדביק את מחרוזות ה-CREATE). כתוב לי שאילתה
+שמחזירה ... . בלי Room, רק SQL." ואז מריצים את התשובה ב-DB Browser
+<strong>לפני</strong> שמעבירים ל-Java.</li>
+<li><strong>בדיקת HelpDB:</strong> "האם במחלקה הזאת יש מקומות שבהם המסד
+או ה-Cursor לא נסגרים, או שאילתות שעלולות להיכשל? הסבר בעברית ובמילים
+פשוטות."</li>
+<li><strong>Fix with AI</strong> על <code>⁦no such column⁩</code>: ה-AI
+לפעמים מציע לשנות את השאילתה, ולא מבין שהבעיה היא קובץ מסד ישן במכשיר.
+זו הזדמנות ללמד שצריך להבין את התשובה ולא רק להדביק אותה. המרצה: "AI
+עוזר רק כשמבינים את התשובה".</li>
+<li><strong>נתוני בדיקה:</strong> מותר לבקש מ-AI 15 פקודות INSERT ולהריץ
+אותן ב-DB Browser על המסד, ואז להעלות אותו בחזרה (Upload ב-Device
+Explorer).</li>
+<li><strong>תיעוד:</strong> במפגש 8 המרצה הראה פרומפט שמייצר מהקוד קובץ
+תיעוד Markdown (מטרה, מסכים, מעברים). זה זמן טוב להתחיל את פרק "מסד
+הנתונים" בתיק הפרויקט: טבלאות, עמודות, טיפוסים ומפתחות. כל קוד שנוצר עם
+AI מסומן.</li>
+</ul>
+<h2 id="קשר-למחוון-ולבחינה">קשר למחוון ולבחינה</h2>
+<ul>
+<li><strong>סעיף 7 (חובה):</strong> מסד SQLite עם קריאה וכתיבה, ושימוש
+אמיתי בנתונים. SharedPreferences וקובץ טקסט לא נחשבים.</li>
+<li><strong>סעיף 6:</strong> "מסד עם יחסים מורכבים ו-DAO עם JOIN, GROUP
+BY" הוא אחד מנושאי הבחירה. HelpDB של היומן (שתי טבלאות, מפתח זר, JOIN,
+LEFT JOIN, GROUP BY) הוא דוגמה למימוש כזה. מה נחשב "יחסים מורכבים" נקבע
+בבחינה, ולכן כדאי שתלמיד שסומך על הנושא הזה יוכל להסביר כל שאילתה, ולא
+יסמוך עליו כנושא היחיד מסעיף 6.</li>
+<li><strong>סעיף 10:</strong> SharedPreferences הוא אחד הנושאים
+ברשימה.</li>
+<li><strong>סעיף 12 (OOP):</strong> ירושה
+מ-<code>⁦SQLiteOpenHelper⁩</code>, הכלה (מקום בתוך ביקור), "כל שורה היא
+עצם", הפרדת לוגיקה (HelpDB) ותצוגה (Activities).</li>
+<li><strong>תיק הפרויקט:</strong> פרק המסד שווה 10 נקודות בתוכן: תרשים
+טבלאות, עמודות, טיפוסים, מפתחות, ושאילתות מרכזיות.</li>
+<li><strong>בחינה בעל פה:</strong> "מסד" שווה 10 נקודות בפני עצמו.</li>
+</ul>
+<p>שאלות שבוחן יכול לשאול:</p>
+<ol type="1">
+<li><strong>"מתי רצה</strong> <code>⁦onCreate⁩</code> <strong>של
+HelpDB?"</strong> פעם אחת, כשמבקשים את המסד בפעם הראשונה וקובץ המסד עוד
+לא קיים במכשיר. אם הקובץ קיים, היא לא רצה, גם אם שיניתי את הקוד
+שלה.</li>
+<li><strong>"הוספת עמודה והאפליקציה קורסת. למה ומה עושים?"</strong> המסד
+במכשיר נוצר עם המבנה הישן, ו-<code>⁦onCreate⁩</code> לא רצה שוב. בפיתוח:
+מוחקים את האפליקציה ומריצים מחדש. בגרסה שמפורסמת: מעלים את הגרסה ומטפלים
+ב-<code>⁦onUpgrade⁩</code>, בלי לאבד נתונים.</li>
+<li><strong>"למה צריך JOIN בשאילתה הזאת?"</strong> בטבלת visits שמור רק
+ה-id של המקום. ה-JOIN מביא מטבלת places את השם והכתובת, כדי להציג אותם
+למשתמש.</li>
+<li><strong>"למה בחרת SharedPreferences לשם המשתמש ולא את
+המסד?"</strong> זה נתון אחד, קטן, שכל המסכים צריכים. SharedPreferences
+נועד בדיוק לזה. מסד מתאים לרשימה של נתונים שמחפשים, מעדכנים
+ומסכמים.</li>
+<li><strong>"מה זה ה-</strong><code>⁦?⁩</code> <strong>בשאילתה?"</strong>
+מקום לפרמטר. הערך נשלח בנפרד, במערך. כך ערך עם גרש לא שובר את השאילתה,
+ומשתמש לא יכול "להזריק" SQL משלו.</li>
+</ol>
+<h2 id="קבצי-הקוד">קבצי הקוד</h2>
+<p><code>⁦code/u06-places-step/⁩</code> – שלב ביניים (שיעורים 5–7): HelpDB
+עם טבלת places בלבד, ומסך <code>⁦PlacesActivity⁩</code> שמוסיף ומציג
+מקומות. <code>⁦HelpDB.java⁩</code>, <code>⁦PlacesActivity.java⁩</code>,
+<code>⁦AllConstants.java⁩</code>, <code>⁦Place.java⁩</code>,
+<code>⁦activity_places.xml⁩</code>, <code>⁦row_simple.xml⁩</code>.</p>
+<p><code>⁦code/u06-visitdiary/⁩</code> – יומן הביקורים בסוף היחידה (חבילה
+<code>⁦com.myschool.visitdiary⁩</code>):</p>
+<ul>
+<li><code>⁦HelpDB.java⁩</code>, <code>⁦AllConstants.java⁩</code>,
+<code>⁦Place.java⁩</code>, <code>⁦Visit.java⁩</code> – זהים לגרסה הקנונית
+ב-<code>⁦code/_shared⁩</code></li>
+<li><code>⁦LoginActivity.java⁩</code> – מסך פתיחה, SharedPreferences
+ו"זכור אותי"</li>
+<li><code>⁦MainActivity.java⁩</code> – תפריט ראשי, ברכה ויציאה</li>
+<li><code>⁦NotesActivity.java⁩</code> – קובץ פנימי: שמירה, הוספה לסוף,
+קריאה ומחיקה</li>
+<li><code>⁦PlacesActivity.java⁩</code> – הוספה וקריאה של מקומות</li>
+<li><code>⁦AddVisitActivity.java⁩</code> – הוספה ועדכון של ביקור, בחירת
+מקום, תאריך ושעה</li>
+<li><code>⁦VisitsActivity.java⁩</code> – רשימת ביקורים מהמסד (JOIN), סינון
+(WHERE), עריכה ומחיקה</li>
+<li><code>⁦VisitAdapter.java⁩</code> – מיחידה 5, בלי שינוי</li>
+<li><code>⁦SummaryActivity.java⁩</code> – סיכום לפי מקום (GROUP BY)</li>
+<li><code>⁦res/layout/⁩</code>: <code>⁦activity_login.xml⁩</code>,
+<code>⁦activity_main.xml⁩</code>, <code>⁦activity_places.xml⁩</code>,
+<code>⁦activity_add_visit.xml⁩</code>, <code>⁦activity_visits.xml⁩</code>,
+<code>⁦activity_summary.xml⁩</code>, <code>⁦activity_notes.xml⁩</code>,
+<code>⁦row_visit.xml⁩</code>, <code>⁦row_simple.xml⁩</code></li>
+</ul>
+<p><code>⁦code/u06-shoppinglist/⁩</code> – פתרון אפליקציית התרגול:
+<code>⁦ShopConstants.java⁩</code>, <code>⁦ShopDB.java⁩</code> (שתי טבלאות,
+CRUD, JOIN, GROUP BY, נתוני התחלה ב-<code>⁦onCreate⁩</code>),
+<code>⁦Category.java⁩</code>, <code>⁦Item.java⁩</code>,
+<code>⁦ItemAdapter.java⁩</code>, <code>⁦ShopFile.java⁩</code> (קובץ פנימי),
+<code>⁦MainActivity.java⁩</code> (רשימה, הוספה, "הסתר מוצרים שנקנו"
+ב-SharedPreferences, ייצוא לקובץ), <code>⁦CategoriesActivity.java⁩</code>,
+<code>⁦SummaryActivity.java⁩</code>.</p>
+
+</main></body></html>

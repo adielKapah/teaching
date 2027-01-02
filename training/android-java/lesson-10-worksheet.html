@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 10: התראות, שירותים וגרפיקה – דף עבודה</title><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-10-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-10-התראות-שירותים-וגרפיקה-דף-עבודה">יחידה 10: התראות,
+שירותים וגרפיקה – דף עבודה</h1>
+<p>שם: ______ כיתה: ______</p>
+<p>ממשיכים את <strong>יומן האימונים</strong> (חבילה
+<code>⁦com.myschool.workoutlog⁩</code>). בסוף הדף לאפליקציה יהיו: תזכורת
+יומית לאימון, שירות שמודד אימון גם כשהטלפון בכיס (דקות וצעדים), גרף של
+שבעת הימים האחרונים וסיכום שבועי. את הדקות שומרים ב-SharedPreferences
+לפי תאריך (<code>⁦min_2026-12-29⁩</code>), עם מחלקת עזר
+<code>⁦WorkoutStore⁩</code>.</p>
+<p>לפני שמתחילים:</p>
+<ul>
+<li>בכל תרגיל כתבו בהערה בקוד מאיזו גרסת API חל הכלל שאתם מטפלים
+בו.</li>
+<li>בודקים על טלפון אמיתי. ב-Android 13 ומעלה מוחקים את האפליקציה כדי
+"לאפס" הרשאות.</li>
+<li>הוסיפו ל-build.gradle את <code>⁦androidx.work:work-runtime⁩</code>
+לפני תרגיל 9.</li>
+</ul>
+<h2 id="תרגיל-1-מה-יקרה">תרגיל 1 ▂ מה יקרה?</h2>
+<pre><code>// in onCreate
+NotificationManager nm = getSystemService(NotificationManager.class);
+nm.createNotificationChannel(new NotificationChannel(&quot;training&quot;,
+        &quot;תזכורות אימון&quot;, NotificationManager.IMPORTANCE_DEFAULT));
+
+// later, in a click
+Notification n = new NotificationCompat.Builder(context, &quot;Training&quot;)
+        .setSmallIcon(R.drawable.ic_notify)
+        .setContentTitle(&quot;זמן להתאמן&quot;)
+        .build();
+NotificationManagerCompat.from(context).notify(1, n);</code></pre>
+<p>א. הטלפון עם Android 12 והתראות מופעלות. האם ההתראה תופיע? למה?</p>
+<p>ב. מתקנים את הבעיה. עכשיו לוחצים על הכפתור שלוש פעמים. כמה התראות
+יהיו במגירה? למה?</p>
+<h2 id="תרגיל-2-מצא-את-השגיאה">תרגיל 2 ▂ מצא את השגיאה</h2>
+<p>האפליקציה מכוונת ל-Android האחרון. היא קורסת בלחיצה. מצאו
+<strong>שתי</strong> שגיאות שכל אחת מהן לבדה מפילה את האפליקציה,
+ותקנו.</p>
+<pre><code>Intent intent = new Intent(context, MainActivity.class);
+PendingIntent onTap = PendingIntent.getActivity(context, 0, intent, 0);
+Notification n = new NotificationCompat.Builder(context, AllConstants.CHANNEL_TRAINING)
+        .setContentTitle(getString(R.string.reminder_title))
+        .setContentText(getString(R.string.reminder_text))
+        .setContentIntent(onTap)
+        .build();
+NotificationManagerCompat.from(context).notify(AllConstants.NOTIF_REMINDER, n);</code></pre>
+<h2 id="תרגיל-3-השלם-את-הקוד">תרגיל 3 ▂ השלם את הקוד</h2>
+<p>השלימו את <code>⁦Notifier.createChannels⁩</code>: ערוץ תזכורות בחשיבות
+רגילה וערוץ "אימון פעיל" שקט.</p>
+<pre><code>public static void createChannels(Context context) {
+    NotificationManager nm = context.getSystemService(__________);
+    nm.createNotificationChannel(new NotificationChannel(AllConstants.CHANNEL_TRAINING,
+            context.getString(R.string.channel_training), NotificationManager.__________));
+    nm.createNotificationChannel(new NotificationChannel(AllConstants.__________,
+            context.getString(R.string.channel_workout), NotificationManager.__________));
+}</code></pre>
+<p>שאלה: למה אין כאן בדיקת <code>⁦Build.VERSION.SDK_INT⁩</code>, למרות
+שערוצים קיימים רק מ-API 26?</p>
+<h2 id="תרגיל-4-איזה-כלי">תרגיל 4 ▂▄ איזה כלי?</h2>
+<p>לכל מצב, בחרו כלי אחד: Executor (תהליך רקע רגיל), AlarmManager +
+BroadcastReceiver, Foreground Service, WorkManager. נמקו במשפט.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מצב</th>
+<th>כלי</th>
+<th>למה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>שמירת אימון במסד אחרי לחיצה על "שמור"</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>תזכורת כל יום ב-18:00 "עוד לא התאמנת"</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>מדידת ריצה של 40 דקות כשהטלפון בכיס</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>גיבוי של כל האימונים לקובץ פעם ביום, מתי שנוח</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>הורדת מזג אוויר כשנכנסים למסך הבית</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>ספירה לאחור של 30 שניות בין תרגילים, כשהמסך פתוח</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="תרגיל-5-הרשאת-התראות">תרגיל 5 ▂▄ הרשאת התראות</h2>
+<ol type="1">
+<li>הוסיפו ל-Manifest את <code>⁦POST_NOTIFICATIONS⁩</code>.</li>
+<li>כתבו <code>⁦Notifier.canNotify(Context)⁩</code>: מחזירה false אם הגרסה
+33 ומעלה וההרשאה לא ניתנה, או אם המשתמש כיבה התראות.</li>
+<li>כתבו <code>⁦Notifier.show(...)⁩</code> שמציגה התראה רק אם
+<code>⁦canNotify⁩</code>, עם PendingIntent שפותח את MainActivity.</li>
+<li>ב-MainActivity, כפתור "תזכורת יומית לאימון" מבקש את ההרשאה עם
+<code>⁦RequestPermission⁩</code>, ורק אם היא ניתנה (או שהגרסה נמוכה מ-33)
+ממשיך לבחירת שעה.</li>
+<li>בסירוב: Toast שמסביר שבלי ההרשאה לא תופיע תזכורת.</li>
+</ol>
+<h2 id="תרגיל-6-תזכורת-יומית">תרגיל 6 ▂▄ תזכורת יומית</h2>
+<ol type="1">
+<li>כתבו
+<code>⁦TrainingReminderReceiver extends BroadcastReceiver⁩</code>, שמציג
+התראה "זמן להתאמן". הצהירו עליו ב-Manifest עם
+<code>⁦exported="false"⁩</code>.</li>
+<li>כתבו
+<code>⁦TrainingAlarm.scheduleDaily(Context, int hour, int minute)⁩</code>
+עם <code>⁦setInexactRepeating⁩</code>
+ו-<code>⁦AlarmManager.INTERVAL_DAY⁩</code>. אם השעה כבר עברה היום, ההתראה
+הראשונה מחר.</li>
+<li>כתבו <code>⁦TrainingAlarm.cancel(Context)⁩</code>.</li>
+<li>ב-MainActivity, <code>⁦TimePickerDialog⁩</code> (יחידה 4) קורא
+ל-<code>⁦scheduleDaily⁩</code>.</li>
+</ol>
+<p>שאלה: למה לא השתמשנו כאן ב-<code>⁦setExactAndAllowWhileIdle⁩</code>? מה
+היה צריך להוסיף אם כן, ומה משתנה ב-Android 14?</p>
+<h2 id="תרגיל-7-שירות-שמודד-אימון">תרגיל 7 ▂▄▆ שירות שמודד אימון</h2>
+<ol type="1">
+<li>כתבו <code>⁦WorkoutTimerService extends Service⁩</code>.
+ב-<code>⁦onStartCommand⁩</code>: אם הפעולה היא <code>⁦ACTION_STOP⁩</code>,
+מוסיפים את הדקות של האימון ליום של היום
+(<code>⁦WorkoutStore.addMinutesToday⁩</code>) ועוצרים. אחרת, שומרים זמן
+התחלה (אם אין), נכנסים ל-Foreground ומתחילים לספור צעדים עם
+<code>⁦TYPE_STEP_COUNTER⁩</code>.</li>
+<li>ההתראה הקבועה מראה "X דקות, Y צעדים" ומתעדכנת פעם בדקה (Handler,
+<code>⁦postDelayed⁩</code>).</li>
+<li>ב-Manifest: הרשאות ושירות. <strong>בחרו סוג</strong> מתוך הרשימה של
+Android 14 ונמקו בהערה. רמז: השירות סופר צעדים.</li>
+<li>ב-API 34 ומעלה קראו ל-<code>⁦startForeground⁩</code> עם הסוג. בגרסאות
+מוקדמות, בלי.</li>
+<li>ב-MainActivity: לפני ההפעלה ודאו ש-<code>⁦ACTIVITY_RECOGNITION⁩</code>
+ניתנה (מ-API 29). הפעילו עם
+<code>⁦ContextCompat.startForegroundService⁩</code>.</li>
+<li>ב-onDestroy של השירות: מבטלים את ה-Handler ואת מאזין החיישן.</li>
+</ol>
+<p>שאלה: איך הבחירה שלכם שונה מהטיימר ביומן הביקורים
+(<code>⁦specialUse⁩</code>)? למה?</p>
+<h2 id="תרגיל-8-גרף-שבועי">תרגיל 8 ▂▄▆ גרף שבועי</h2>
+<p><strong>חלק א'.</strong> צרו <code>⁦WeekChartView extends View⁩</code>
+עם בנאי <code>⁦(Context, AttributeSet)⁩</code>. ב-onDraw, בינתיים עם מערך
+קבוע <code>⁦{20, 0, 35, 10, 45, 0, 30}⁩</code>:</p>
+<ul>
+<li>קו בסיס אופקי בתחתית (השאירו מקום לשמות הימים).</li>
+<li>שבע עמודות ברוחב שווה. הגובה יחסי לערך הגדול ביותר.</li>
+<li>מעל כל עמודה המספר, ומתחתיה שם היום.</li>
+<li>כל ה-Paint נוצרים בבנאי.</li>
+</ul>
+<p><strong>חלק ב'.</strong></p>
+<ul>
+<li>הוסיפו <code>⁦setData(int[] minutes, String[] labels)⁩</code> שמעדכנת
+וקוראת ל-<code>⁦invalidate()⁩</code>.</li>
+<li>ב-MainActivity, ב-onResume, הזינו את הנתונים
+מ-<code>⁦WorkoutStore.lastSevenDays⁩</code> ואת שמות הימים
+(<code>⁦SimpleDateFormat("EEEEE")⁩</code>).</li>
+<li>ב-RTL (עברית): היום הנוכחי בקצה השמאלי, כמו שקוראים מימין
+לשמאל.</li>
+<li>זהירות: אם כל הערכים 0, אל תחלקו ב-0.</li>
+</ul>
+<h2 id="תרגיל-9-סיכום-שבועי-עם-workmanager">תרגיל 9 ▂▄ סיכום שבועי עם
+WorkManager</h2>
+<ol type="1">
+<li>כתבו <code>⁦WeeklyWorker extends Worker⁩</code> שסוכם את הדקות של 7
+הימים האחרונים ומציג התראה "השבוע התאמנת X דקות".</li>
+<li>ב-onCreate של MainActivity תזמנו אותו פעם בשבוע עם
+<code>⁦enqueueUniquePeriodicWork⁩</code> ו-<code>⁦KEEP⁩</code>.</li>
+</ol>
+<p>שאלות: א. למה <code>⁦KEEP⁩</code> ולא <code>⁦enqueue⁩</code> רגיל? ב.
+לבדיקה רציתם שזה ירוץ כל 5 דקות. מה יקרה? ג. האם מותר לגשת למסד בתוך
+<code>⁦doWork⁩</code> בלי Executor?</p>
+<h2 id="תרגיל-10-תכנן-על-דף-משבצות">תרגיל 10 ▂ תכנן על דף משבצות</h2>
+<p>View ברוחב 400 ובגובה 300 פיקסלים, בלי padding. ציירו על דף משבצות
+(משבצת = 20 פיקסלים) מה ייצא מהקוד, וסמנו את הנקודה (0,0):</p>
+<pre><code>canvas.drawLine(0, 250, 400, 250, linePaint);
+canvas.drawRect(40, 150, 120, 250, barPaint);
+canvas.drawRect(160, 50, 240, 250, barPaint);
+canvas.drawText(&quot;12&quot;, 80, 140, textPaint);</code></pre>
+<p>שאלה: העמודה השנייה מייצגת ערך כפול מהראשונה? בדקו לפי הגבהים.</p>
+<h2 id="תרגיל-11-הסבר-לבוחן">תרגיל 11 ▂▄ הסבר לבוחן</h2>
+<p>ענו בשלוש-ארבע שורות לכל שאלה:</p>
+<p>א. "למה השירות שלך מציג התראה כל הזמן? אפשר להוריד אותה?"</p>
+<p>ב. "כיבית את הטלפון. מה קרה לתזכורת היומית?" (בדקו בתיעוד של
+AlarmManager, והציעו פתרון.)</p>
+<p>ג. "מה עושה invalidate? מה יקרה אם תמחק אותה?"</p>
+<p>ד. "תראה לי איפה בקוד נקבע הגובה של עמודה בגרף."</p>
+<h2 id="משימת-סיכום-יומן-אימונים-גרסה-2">משימת סיכום: יומן אימונים, גרסה
+2</h2>
+<p>מסך ראשי אחד שמחבר את תרגילים 5–9: הגרף השבועי למעלה, מצב האימון
+("אין אימון פעיל" או "אימון פעיל"), כפתורי התחלה וסיום (רק אחד מהם פעיל
+בכל רגע), וכפתור תזכורת יומית. דרישות:</p>
+<ul>
+<li>סגירת האפליקציה באמצע אימון לא עוצרת את המדידה. פתיחה מחדש מציגה
+"אימון פעיל".</li>
+<li>אחרי סיום אימון הגרף מתעדכן בלי לצאת מהמסך.</li>
+<li>סירוב להתראות או לפעילות גופנית לא מפיל את האפליקציה, ומוסבר
+למשתמש.</li>
+<li>כל כלל שתלוי בגרסה מסומן בהערה עם מספר ה-API.</li>
+<li>כתבו פסקה לתיק: "איזה רכיב רקע בחרתי לכל משימה ולמה", עם הטבלה
+מתרגיל 4.</li>
+</ul>
+
+</main></body></html>

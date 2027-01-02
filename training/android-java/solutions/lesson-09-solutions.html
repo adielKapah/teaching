@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 9: יכולות מכשיר – פתרונות ומחוון</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-09-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-9-יכולות-מכשיר-פתרונות-ומחוון">יחידה 9: יכולות מכשיר –
+פתרונות ומחוון</h1>
+<p>הקוד המלא של הפתרונות נמצא ב-<code>⁦code/u09-workoutlog-sol/⁩</code>
+(חבילה <code>⁦com.myschool.workoutlog⁩</code>) ועובר את בדיקת ההידור.
+מספרי התרגילים מופיעים בהערות בקוד (<code>⁦Exercise 6⁩</code>,
+<code>⁦Exercise 7⁩</code>...). ניקוד כולל: 100 נקודות לתרגילים 1–12,
+ומשימת הסיכום נבדקת בנפרד לפי המחוון בסוף.</p>
+<h2 id="תרגיל-1-6-נקודות">תרגיל 1 (6 נקודות)</h2>
+<p>א. נפתח החייגן של הטלפון, והמספר כבר כתוב בו. השיחה
+<strong>לא</strong> יצאה. המשתמש לוחץ על כפתור החיוג בעצמו. (2)</p>
+<p>ב. <code>⁦ACTION_CALL⁩</code> מחייג מיד, ולכן דורש את ההרשאה המסוכנת
+<code>⁦CALL_PHONE⁩</code>: שורה ב-Manifest וגם בקשה בזמן ריצה. בלי זה:
+<code>⁦SecurityException⁩</code> וקריסה. עדיף להישאר עם DIAL. (2)</p>
+<p>ג. אין אפליקציה שיכולה לטפל ב-Intent, ו-<code>⁦startActivity⁩</code>
+זורק <code>⁦ActivityNotFoundException⁩</code>, כלומר קריסה. מתקנים עם
+try-catch והודעה למשתמש. (2)</p>
+<p><strong>טעויות צפויות:</strong> "השיחה יוצאת" בסעיף א. שכחה שצריך גם
+Manifest וגם בקשה בזמן ריצה בסעיף ב.</p>
+<h2 id="תרגיל-2-8-נקודות">תרגיל 2 (8 נקודות)</h2>
+<p>שגיאה 1 (4): <code>⁦registerForActivityResult⁩</code> נקרא בתוך
+onClick. הרישום חייב לקרות לפני שהמסך מגיע למצב STARTED, ולכן הלחיצה
+זורקת <code>⁦IllegalStateException⁩</code>. מעבירים את הרישום לשדה:</p>
+<pre><code>private ActivityResultLauncher&lt;Void&gt; cameraLauncher = registerForActivityResult(
+        new ActivityResultContracts.TakePicturePreview(),
+        new ActivityResultCallback&lt;Bitmap&gt;() {
+            @Override
+            public void onActivityResult(Bitmap bitmap) {
+                if (bitmap != null) {
+                    saveProgressPhoto(bitmap);
+                }
+            }
+        });</code></pre>
+<p>ובלחיצה: <code>⁦cameraLauncher.launch(null);⁩</code> בתוך
+try-catch.</p>
+<p>שגיאה 2 (4): ההרשאה <code>⁦CAMERA⁩</code> מוצהרת ב-Manifest, אבל לא
+נבקשה בזמן ריצה. כשמוצהרת הרשאת מצלמה שלא אושרה, פתיחת המצלמה דרך Intent
+זורקת <code>⁦SecurityException⁩</code>. <code>⁦TakePicturePreview⁩</code> לא
+צריך הרשאה בכלל, ולכן <strong>מוחקים</strong> את השורה מה-Manifest.</p>
+<p>בונוס (2): ה-Bitmap שחוזר הוא null. בלי בדיקה,
+<code>⁦setImageBitmap(null)⁩</code> מוחק את התמונה הקודמת. לכן
+<code>⁦if (bitmap != null)⁩</code>.</p>
+<p><strong>טעויות צפויות:</strong> "לבקש CAMERA בזמן ריצה" (עובד, אבל
+מיותר). לא לזהות את הבעיה הראשונה, כי בטלפון ישן היא לפעמים לא קורסת
+מיד.</p>
+<h2 id="תרגיל-3-6-נקודות">תרגיל 3 (6 נקודות)</h2>
+<pre><code>bShare.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType(&quot;text/plain&quot;);
+        intent.putExtra(Intent.EXTRA_TEXT, getString(R.string.summary, steps, jumps)
+                + &quot;\n&quot; + etWorkoutNotes.getText().toString());
+        startActivity(Intent.createChooser(intent, getString(R.string.share_with)));
+    }
+});</code></pre>
+<p>ניקוד: <code>⁦Intent.ACTION_SEND⁩</code> (1), <code>⁦"text/plain"⁩</code>
+(1), <code>⁦Intent.EXTRA_TEXT⁩</code> (1),
+<code>⁦etWorkoutNotes.getText().toString()⁩</code> (2),
+<code>⁦createChooser⁩</code> (1).</p>
+<p><strong>טעויות צפויות:</strong> <code>⁦ACTION_SENDTO⁩</code> במקום
+<code>⁦ACTION_SEND⁩</code>. שכחת <code>⁦toString()⁩</code>, ואז יוצא טקסט
+כמו <code>⁦android.text.SpannableStringBuilder@...⁩</code> או שגיאת
+הידור.</p>
+<h2 id="תרגיל-4-10-נקודות">תרגיל 4 (10 נקודות)</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה האפליקציה עושה</th>
+<th>איזו הרשאה</th>
+<th>סוג</th>
+<th>מתי מבקשים</th>
+<th>מאיזו גרסה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>הורדת מזג אוויר</td>
+<td><code>⁦INTERNET⁩</code></td>
+<td>רגילה</td>
+<td>Manifest בלבד</td>
+<td>תמיד</td>
+</tr>
+<tr class="even">
+<td>מיקום מדויק</td>
+<td><code>⁦ACCESS_FINE_LOCATION⁩</code> +
+<code>⁦ACCESS_COARSE_LOCATION⁩</code></td>
+<td>מסוכנת</td>
+<td>גם בזמן ריצה, שתיהן באותה בקשה</td>
+<td>תמיד; הבקשה המשותפת מ-API 31</td>
+</tr>
+<tr class="odd">
+<td>מונה צעדים</td>
+<td><code>⁦ACTIVITY_RECOGNITION⁩</code></td>
+<td>מסוכנת</td>
+<td>גם בזמן ריצה</td>
+<td>API 29. ב-28 אין צורך</td>
+</tr>
+<tr class="even">
+<td><code>⁦TakePicturePreview⁩</code></td>
+<td>אין</td>
+<td>לא צריך</td>
+<td>אסור להצהיר CAMERA בלי לבקש</td>
+<td>תמיד</td>
+</tr>
+<tr class="odd">
+<td><code>⁦ACTION_PICK⁩</code> + קריאת השורה</td>
+<td>אין (הרשאה זמנית לשורה)</td>
+<td>לא צריך</td>
+<td></td>
+<td>תמיד</td>
+</tr>
+<tr class="even">
+<td>הצגת התראה</td>
+<td><code>⁦POST_NOTIFICATIONS⁩</code></td>
+<td>מסוכנת</td>
+<td>גם בזמן ריצה</td>
+<td>API 33</td>
+</tr>
+</tbody>
+</table>
+<p>ניקוד: שורה נכונה 2 נקודות, בערך (6 שורות, מקסימום 10).</p>
+<h2 id="תרגיל-5-6-נקודות">תרגיל 5 (6 נקודות)</h2>
+<p>הפתרון הוא <code>⁦activity_main.xml⁩</code> בתיקיית הפתרון: ScrollView,
+בתוכו LinearLayout אנכי. שורות הכפתורים הן LinearLayout אופקי עם
+<code>⁦layout_width="0dp"⁩</code> ו-<code>⁦layout_weight="1"⁩</code>. ids:
+<code>⁦tvSteps⁩</code>, <code>⁦tvJumps⁩</code>, <code>⁦bSteps⁩</code>,
+<code>⁦bJumps⁩</code>, <code>⁦ivProgress⁩</code>, <code>⁦bPhoto⁩</code>,
+<code>⁦etWorkoutNotes⁩</code>, <code>⁦bDictate⁩</code>, <code>⁦bSpeak⁩</code>,
+<code>⁦bShare⁩</code>, <code>⁦tvStartPoint⁩</code>,
+<code>⁦bStartPoint⁩</code>, <code>⁦bMapStart⁩</code>.</p>
+<p>אחרי סירוב: שורת הצעדים מציגה "בלי הרשאת פעילות גופנית אין ספירת
+צעדים".</p>
+<p>ניקוד: כל הרכיבים (2), ids לפי קידומות (2), ScrollView ו-weight במקום
+הנכון (1), תשובה על הסירוב (1).</p>
+<h2 id="תרגיל-6-12-נקודות">תרגיל 6 (12 נקודות)</h2>
+<p>ב-Manifest:
+<code>⁦&lt;uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" /&gt;⁩</code>
+(1).</p>
+<p>ה-launcher, כשדה (3):</p>
+<pre><code>private ActivityResultLauncher&lt;String&gt; stepsPermissionLauncher = registerForActivityResult(
+        new ActivityResultContracts.RequestPermission(),
+        new ActivityResultCallback&lt;Boolean&gt;() {
+            @Override
+            public void onActivityResult(Boolean granted) {
+                if (granted) {
+                    startSteps();
+                } else {
+                    tvSteps.setText(R.string.steps_denied); // the rest of the app keeps working
+                }
+            }
+        });</code></pre>
+<p>הבקשה, עם בדיקת גרסה (3), ותחילת הספירה (2):</p>
+<pre><code>private void askStepsPermission() {
+    if (stepSensor == null) {
+        tvSteps.setText(R.string.no_step_sensor);
+        return;
+    }
+    if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.Q
+            || ContextCompat.checkSelfPermission(context, Manifest.permission.ACTIVITY_RECOGNITION)
+            == PackageManager.PERMISSION_GRANTED) {
+        startSteps();
+    } else {
+        stepsPermissionLauncher.launch(Manifest.permission.ACTIVITY_RECOGNITION);
+    }
+}</code></pre>
+<pre><code>private void startSteps() {
+    countingSteps = true;
+    stepsAtStart = -1; // the first event sets the starting point
+    sensorManager.registerListener(stepListener, stepSensor, SensorManager.SENSOR_DELAY_UI);
+    tvSteps.setText(getString(R.string.steps_line, 0));
+}</code></pre>
+<p>המאזין, עם ערך התחלה (3):</p>
+<pre><code>private SensorEventListener stepListener = new SensorEventListener() {
+    @Override
+    public void onSensorChanged(SensorEvent event) {
+        float total = event.values[0];   // steps since the phone was turned on
+        if (stepsAtStart &lt; 0) {
+            stepsAtStart = total;
+        }
+        steps = (int) (total - stepsAtStart);
+        tvSteps.setText(getString(R.string.steps_line, steps));
+    }
+
+    @Override
+    public void onAccuracyChanged(Sensor sensor, int accuracy) { }
+};</code></pre>
+<p>תשובה לשאלה: נרשמים ב-onResume (אם הספירה פעילה) ומבטלים ב-onPause,
+כדי שהחיישן לא יעבוד כשהמסך מוסתר ולא ירוקן סוללה. ראו
+<code>⁦onResume⁩</code> ו-<code>⁦onPause⁩</code> בקוד הפתרון.</p>
+<p><strong>טעויות צפויות:</strong> בקשת ההרשאה ב-API 28
+(<code>⁦launch⁩</code> עם הרשאה שלא קיימת בגרסה מחזיר false). הצגת
+<code>⁦event.values[0]⁩</code> ישירות, ואז המספר הוא עשרות אלפים. אי-בדיקת
+null לחיישן.</p>
+<h2 id="תרגיל-7-10-נקודות">תרגיל 7 (10 נקודות)</h2>
+<p>ה-launcher מופיע בפתרון תרגיל 2. השמירה וההצגה:</p>
+<pre><code>private void saveProgressPhoto(Bitmap bitmap) {
+    try {
+        FileOutputStream out = openFileOutput(AllConstants.PROGRESS_PHOTO, Context.MODE_PRIVATE);
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 90, out);
+        out.close();
+        ivProgress.setImageBitmap(bitmap);
+    } catch (IOException e) {
+        Toast.makeText(context, R.string.photo_failed, Toast.LENGTH_SHORT).show();
+    }
+}</code></pre>
+<pre><code>private void showSavedPhoto() {
+    String path = getFilesDir() + &quot;/&quot; + AllConstants.PROGRESS_PHOTO;
+    Bitmap bitmap = BitmapFactory.decodeFile(path); // null if the file does not exist yet
+    if (bitmap != null) {
+        ivProgress.setImageBitmap(bitmap);
+    }
+}</code></pre>
+<p>ניקוד: launcher ובדיקת null (3), שמירה עם <code>⁦openFileOutput⁩</code>
+ו-<code>⁦compress⁩</code> ו-<code>⁦close⁩</code> (4), הצגה בפתיחה (2), תשובה
+לשאלה (1).</p>
+<p>תשובה לשאלה: SharedPreferences מיועד לערכים קטנים, והמסד מתנפח ומאט.
+במסד שומרים את <strong>הנתיב</strong> לקובץ (מחרוזת), כמו בעמודה
+<code>⁦visit_photo⁩</code> ביומן הביקורים.</p>
+<h2 id="תרגיל-8-10-נקודות">תרגיל 8 (10 נקודות)</h2>
+<pre><code>private void toggleJumps() {
+    if (accelerometer == null) {
+        tvJumps.setText(R.string.no_accelerometer);
+        return;
+    }
+    countingJumps = !countingJumps;
+    if (countingJumps) {
+        jumps = 0;
+        tvJumps.setText(getString(R.string.jumps_line, jumps));
+        sensorManager.registerListener(jumpListener, accelerometer, SensorManager.SENSOR_DELAY_GAME);
+        bJumps.setText(R.string.stop_jumps);
+    } else {
+        sensorManager.unregisterListener(jumpListener);
+        bJumps.setText(R.string.start_jumps);
+    }
+}</code></pre>
+<pre><code>private SensorEventListener jumpListener = new SensorEventListener() {
+    @Override
+    public void onSensorChanged(SensorEvent event) {
+        float gx = event.values[0] / SensorManager.GRAVITY_EARTH;
+        float gy = event.values[1] / SensorManager.GRAVITY_EARTH;
+        float gz = event.values[2] / SensorManager.GRAVITY_EARTH;
+        double gForce = Math.sqrt(gx * gx + gy * gy + gz * gz);
+        long now = System.currentTimeMillis();
+        if (gForce &gt; AllConstants.JUMP_LIMIT &amp;&amp; now - lastJumpTime &gt; AllConstants.JUMP_GAP_MS) {
+            lastJumpTime = now;
+            jumps++;
+            tvJumps.setText(getString(R.string.jumps_line, jumps));
+        }
+    }
+
+    @Override
+    public void onAccuracyChanged(Sensor sensor, int accuracy) { }
+};</code></pre>
+<p>ב-AllConstants: <code>⁦JUMP_LIMIT = 2.0f⁩</code>
+ו-<code>⁦JUMP_GAP_MS = 400⁩</code>. ב-onPause מבטלים את שני המאזינים,
+וב-onResume מחזירים את מי שפעיל.</p>
+<p>ניקוד: חישוב g נכון (3), סף ומרווח זמן (3), החלפת טקסט הכפתור (1),
+onPause ו-onResume (2), תשובה (1).</p>
+<p>תשובה לשאלה: קפיצה אחת יוצרת כמה אירועים רצופים מעל 2 g (נחיתה,
+הקפצה). בלי המרווח, קפיצה אחת נספרת 3–5 פעמים. זה אותו רעיון של נעילת
+כפתור ב-CountDownTimer מיחידה 2.</p>
+<h2 id="תרגיל-9-8-נקודות">תרגיל 9 (8 נקודות)</h2>
+<p>א. (3) האתחול של TextToSpeech <strong>אסינכרוני</strong>.
+<code>⁦setLanguage⁩</code> ו-<code>⁦speak⁩</code> נקראים מיד אחרי היצירה,
+לפני שהמנוע מוכן, ולכן לא קורה כלום. צריך לחכות ל-<code>⁦onInit⁩</code> עם
+<code>⁦SUCCESS⁩</code>. בנוסף אין <code>⁦OnInitListener⁩</code> בכלל
+(null).</p>
+<p>ב. (5)</p>
+<pre><code>private void initTextToSpeech() {
+    tts = new TextToSpeech(context, new TextToSpeech.OnInitListener() {
+        @Override
+        public void onInit(int status) {
+            if (status == TextToSpeech.SUCCESS) {
+                int r = tts.setLanguage(Locale.forLanguageTag(AllConstants.SPEECH_LANGUAGE));
+                ttsReady = r != TextToSpeech.LANG_MISSING_DATA &amp;&amp; r != TextToSpeech.LANG_NOT_SUPPORTED;
+            }
+        }
+    });
+}</code></pre>
+<pre><code>private void speakSummary() {
+    if (!ttsReady) {
+        Toast.makeText(context, R.string.tts_not_ready, Toast.LENGTH_SHORT).show();
+        return;
+    }
+    tts.speak(getString(R.string.summary, steps, jumps), TextToSpeech.QUEUE_FLUSH, null, &quot;summary&quot;);
+}</code></pre>
+<p>וב-onDestroy: <code>⁦tts.stop(); tts.shutdown();⁩</code>.</p>
+<p><strong>טעויות צפויות:</strong> בדיקה רק של <code>⁦SUCCESS⁩</code> בלי
+לבדוק מה החזיר <code>⁦setLanguage⁩</code>. שכחת shutdown.</p>
+<h2 id="תרגיל-10-8-נקודות">תרגיל 10 (8 נקודות)</h2>
+<pre><code>private ActivityResultLauncher&lt;Intent&gt; speechLauncher = registerForActivityResult(
+        new ActivityResultContracts.StartActivityForResult(),
+        new ActivityResultCallback&lt;ActivityResult&gt;() {
+            @Override
+            public void onActivityResult(ActivityResult result) {
+                if (result.getResultCode() == Activity.RESULT_OK &amp;&amp; result.getData() != null) {
+                    ArrayList&lt;String&gt; texts = result.getData()
+                            .getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+                    if (texts != null &amp;&amp; !texts.isEmpty()) {
+                        etWorkoutNotes.append(texts.get(0) + &quot; &quot;);
+                    }
+                }
+            }
+        });</code></pre>
+<pre><code>bDictate.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, AllConstants.SPEECH_LANGUAGE);
+        try {
+            speechLauncher.launch(intent);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(context, R.string.no_app_found, Toast.LENGTH_SHORT).show();
+        }
+    }
+});</code></pre>
+<p>ב-Manifest:</p>
+<pre><code>&lt;queries&gt;
+    &lt;intent&gt;
+        &lt;action android:name=&quot;android.intent.action.TTS_SERVICE&quot; /&gt;
+    &lt;/intent&gt;
+    &lt;intent&gt;
+        &lt;action android:name=&quot;android.speech.RecognitionService&quot; /&gt;
+    &lt;/intent&gt;
+&lt;/queries&gt;</code></pre>
+<p>ניקוד: launcher עם בדיקת <code>⁦RESULT_OK⁩</code> ו-null (3),
+<code>⁦append⁩</code> (1), שפה עברית (1), try-catch (1), queries (2).</p>
+<h2 id="תרגיל-11-10-נקודות">תרגיל 11 (10 נקודות)</h2>
+<p>הבקשה. שתי ההרשאות יחד, כי מ-Android 12 (API 31) המשתמש בוחר מדויק או
+משוער, ובקשה של FINE לבד לא תמיד מוצגת:</p>
+<pre><code>private ActivityResultLauncher&lt;String[]&gt; locationLauncher = registerForActivityResult(
+        new ActivityResultContracts.RequestMultiplePermissions(),
+        new ActivityResultCallback&lt;Map&lt;String, Boolean&gt;&gt;() {
+            @Override
+            public void onActivityResult(Map&lt;String, Boolean&gt; result) {
+                if (Boolean.TRUE.equals(result.get(Manifest.permission.ACCESS_FINE_LOCATION))
+                        || Boolean.TRUE.equals(result.get(Manifest.permission.ACCESS_COARSE_LOCATION))) {
+                    findStartPoint();
+                } else {
+                    tvStartPoint.setText(R.string.location_denied);
+                }
+            }
+        });</code></pre>
+<p>קבלת מיקום לפי גרסה:</p>
+<pre><code>private void findStartPoint() {
+    if (!hasLocationPermission()) {
+        return;
+    }
+    String provider = locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)
+            ? LocationManager.GPS_PROVIDER : LocationManager.NETWORK_PROVIDER;
+    if (!locationManager.isProviderEnabled(provider)) {
+        tvStartPoint.setText(R.string.location_off);
+        return;
+    }
+    tvStartPoint.setText(R.string.searching_location);
+    if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.R) {
+        locationManager.getCurrentLocation(provider, null, getMainExecutor(),
+                new Consumer&lt;Location&gt;() {
+                    @Override
+                    public void accept(Location location) {
+                        showStartPoint(location);
+                    }
+                });
+    } else {
+        locationManager.requestLocationUpdates(provider, 0, 0, oneTimeListener, Looper.getMainLooper());
+    }
+}</code></pre>
+<pre><code>private LocationListener oneTimeListener = new LocationListener() {
+    @Override
+    public void onLocationChanged(Location location) {
+        locationManager.removeUpdates(this);
+        showStartPoint(location);
+    }
+
+    @Override
+    public void onStatusChanged(String provider, int status, Bundle extras) { }
+
+    @Override
+    public void onProviderEnabled(String provider) { }
+
+    @Override
+    public void onProviderDisabled(String provider) { }
+};</code></pre>
+<pre><code>private void showStartPoint(Location location) {
+    if (location == null) {
+        tvStartPoint.setText(R.string.location_not_found);
+        return;
+    }
+    startPoint = location;
+    tvStartPoint.setText(String.format(Locale.US, &quot;%.5f, %.5f&quot;,
+            location.getLatitude(), location.getLongitude()));
+}</code></pre>
+<p>ופתיחה במפה:</p>
+<pre><code>bMapStart.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        if (startPoint == null) {
+            Toast.makeText(context, R.string.no_start_point, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String coords = startPoint.getLatitude() + &quot;,&quot; + startPoint.getLongitude();
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(&quot;geo:&quot; + coords + &quot;?q=&quot; + coords));
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(context, R.string.no_app_found, Toast.LENGTH_SHORT).show();
+        }
+    }
+});</code></pre>
+<p>ניקוד: בקשה משותפת (2), בדיקת גרסה ושתי הדרכים (3),
+<code>⁦removeUpdates⁩</code> (1), <code>⁦Locale.US⁩</code> (1), מפה עם בדיקת
+null (2), מיקום כבוי (1).</p>
+<p><strong>טעויות צפויות:</strong> בקשת FINE לבד. שכחת
+<code>⁦removeUpdates⁩</code>, ואז ה-GPS ממשיך לעבוד.
+<code>⁦String.valueOf(lat)⁩</code> בלי עיגול. שכחת שלוש המתודות של
+LocationListener, ואז קריסה ב-Android 9.</p>
+<h2 id="תרגיל-12-6-נקודות">תרגיל 12 (6 נקודות)</h2>
+<p>א. מופיעה בשורת הצעדים הודעה שאין הרשאה. הקפיצות, הצילום, ההקראה
+והמיקום ממשיכים לעבוד. אם אסרב שוב, החלון כבר לא יופיע, ויש להפעיל את
+ההרשאה בהגדרות. (2)</p>
+<p>ב. מ-Android 12 חובה לבקש FINE ו-COARSE יחד, והמשתמש בוחר מדויק או
+משוער. בקשה של FINE לבד עלולה להתעלם. (1.5)</p>
+<p>ג. כן. הקוד בודק אם <strong>אחת</strong> מההרשאות אושרה. עם משוער
+משתמשים בספק הרשת, והנקודה פחות מדויקת אבל עדיין שימושית. (1.5)</p>
+<p>ד. בקובץ <code>⁦progress.jpg⁩</code> בתיקייה הפרטית של האפליקציה.
+ב-Android Studio: Device Explorer,
+<code>⁦data/data/com.myschool.workoutlog/files⁩</code>, אחרי Synchronize.
+(1)</p>
+<h2 id="משימת-סיכום-מחוון-100-נקודות">משימת סיכום: מחוון (100
+נקודות)</h2>
+<p>הפתרון המלא: <code>⁦MainActivity.java⁩</code>
+ו-<code>⁦activity_main.xml⁩</code> בתיקיית הפתרון.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריטריון</th>
+<th>נקודות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>המסך עובד מקצה לקצה בטלפון אמיתי, בלי קריסה</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>הרשאות: בקשה בהקשר, טיפול בסירוב, בלי הרשאות מיותרות</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>בדיקות גרסה נכונות עם הערה (29 לצעדים, 30 למיקום, 31 לבקשה
+המשותפת)</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>עמידות: אין חיישן, אין מפות, אין עברית, מיקום כבוי</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>מוסכמות: strings.xml, AllConstants, שלושה צעדי ברזל, מאזין מלא</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>ביטול חיישנים ו-GPS, שחרור TTS</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>פסקת "למה זה מתאים"</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>טעויות צפויות במשימה:</strong> כל ההרשאות מבוקשות ב-onCreate.
+Toast במקום טקסט קבוע שמסביר מה לא זמין. פסקה כללית ("כי זה נושא
+במחוון") במקום הסבר שקשור לאימונים.</p>
+
+</main></body></html>

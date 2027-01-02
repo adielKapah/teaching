@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 6: שמירת נתונים – דף עבודה</title><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-06-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-6-שמירת-נתונים-דף-עבודה">יחידה 6: שמירת נתונים – דף
+עבודה</h1>
+<p>שם: ______________ כיתה: ______</p>
+<p>רשימת הקניות מיחידה 5 שוכחת הכול כשסוגרים אותה. בדף הזה היא תתחיל
+לזכור: הגדרה אחת ב-SharedPreferences, ייצוא לקובץ פנימי, ובעיקר מסד
+נתונים SQLite עם שתי טבלאות: <strong>categories</strong> (קטגוריות)
+ו-<strong>items</strong> (מוצרים). בסוף תהיה לכם אפליקציה עם CRUD מלא,
+JOIN ו-GROUP BY, כמו שהבוחן מצפה לראות.</p>
+<p>כללים: כל שם של טבלה, עמודה ומפתח במחלקת קבועים
+<code>⁦ShopConstants⁩</code>. כל פעולה על המסד במחלקה אחת,
+<code>⁦ShopDB⁩</code>. כל פעולה סוגרת את ה-Cursor ואת המסד. כל טקסט למשתמש
+ב-<code>⁦strings.xml⁩</code>.</p>
+<h2 id="תרגיל-1">תרגיל 1 ▂</h2>
+<p><strong>איפה שומרים?</strong> לכל נתון, סמנו איפה הייתם שומרים אותו,
+ונמקו במשפט.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>נתון</th>
+<th>raw</th>
+<th>קובץ פנימי</th>
+<th>SharedPreferences</th>
+<th>SQLite</th>
+<th>למה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>האם להסתיר מוצרים שנקנו</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>רשימת 400 מוצרים נפוצים להשלמה אוטומטית, שלא משתנה</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>כל המוצרים ברשימה, עם כמות וסימון "נקנה"</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>הערה חופשית לפני קנייה ("לבדוק מבצע על קפה")</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>שם החנות האחרונה שבחרתם</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>סיכום: כמה מוצרים בכל קטגוריה</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>שאלה: חבר שלכם שמר את כל המוצרים ב-SharedPreferences, כמחרוזת אחת
+ארוכה. האפליקציה עובדת. מה תגידו לו, ומה יגיד הבוחן לגבי סעיף 7
+במחוון?</p>
+<h2 id="תרגיל-2">תרגיל 2 ▂▄</h2>
+<p><strong>ייצוא לקובץ פנימי.</strong></p>
+<ol type="1">
+<li>צרו מחלקה <code>⁦ShopFile⁩</code> עם שתי פעולות סטטיות:
+<ul>
+<li><code>⁦boolean write(Context context, String fileName, String text)⁩</code>:
+כותבת מחדש (<code>⁦MODE_PRIVATE⁩</code>) ומחזירה <code>⁦true⁩</code> אם
+הצליחה.</li>
+<li><code>⁦String read(Context context, String fileName)⁩</code>: מחזירה
+את כל הקובץ, או <code>⁦null⁩</code> אם הוא לא קיים או שהייתה שגיאה. בדקו
+שהקובץ קיים <strong>לפני</strong> <code>⁦openFileInput⁩</code>.</li>
+</ul></li>
+<li>שם הקובץ, <code>⁦shopping_list.txt⁩</code>, בקבוע
+<code>⁦EXPORT_FILE⁩</code> ב-<code>⁦ShopConstants⁩</code>.</li>
+<li>הוסיפו כפתור "ייצוא לקובץ". בלחיצה: כותבים לקובץ את המוצרים (בינתיים
+מהרשימה בזיכרון, ובתרגיל 8 מהמסד), כל מוצר בשורה, ואחר כך קוראים את
+הקובץ ומציגים את התוכן ב-AlertDialog.</li>
+<li>פתחו את Device Explorer ומצאו את הקובץ. כתבו את הנתיב המלא:</li>
+</ol>
+<ol start="5" type="1">
+<li>אם נחליף את <code>⁦MODE_PRIVATE⁩</code> ב-<code>⁦MODE_APPEND⁩</code>
+ונלחץ "ייצוא" שלוש פעמים, מה יהיה בקובץ?</li>
+</ol>
+<h2 id="תרגיל-3">תרגיל 3 ▂▄</h2>
+<p><strong>הגדרה ב-SharedPreferences.</strong> הוסיפו למסך הראשי
+CheckBox בשם <code>⁦cbHideBought⁩</code> עם הטקסט "הסתר מוצרים שנקנו".</p>
+<ol type="1">
+<li>ב-<code>⁦ShopConstants⁩</code>: <code>⁦PREFS_NAME = "shop_prefs"⁩</code>
+ו-<code>⁦PREF_HIDE_BOUGHT = "hideBought"⁩</code>.</li>
+<li>ב-<code>⁦initComponents⁩</code>: קוראים את הערך השמור (ברירת מחדל
+<code>⁦false⁩</code>) ומסמנים את ה-CheckBox.</li>
+<li>מאזין <code>⁦setOnCheckedChangeListener⁩</code> (עם
+<code>⁦new CompoundButton.OnCheckedChangeListener()⁩</code>) ששומר את הערך
+החדש.</li>
+<li>בדקו: סמנו, סגרו את האפליקציה לגמרי, ופתחו שוב. הסימון נשאר?</li>
+</ol>
+<p>שאלה: מה ההבדל אם נקרא ל-<code>⁦setChecked⁩</code>
+<strong>אחרי</strong> שהוספנו את המאזין? (רמז: מה המאזין יעשה בפתיחת
+המסך?)</p>
+<h2 id="תרגיל-4">תרגיל 4 ▂</h2>
+<p><strong>מה יקרה?</strong> כתבו מה יראה המשתמש, ולמה.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קוד</th>
+<th>מה יקרה</th>
+<th>למה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦sp.edit().putBoolean(PREF_HIDE_BOUGHT, true);⁩</code> (בלי שום
+דבר אחרי)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>כתיבה לקובץ עם <code>⁦bw.write(text);⁩</code> בלי <code>⁦close()⁩</code>
+ובלי <code>⁦flush()⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>⁦openFileInput("shopping_list.txt")⁩</code> לפני שנלחץ אי פעם
+"ייצוא"</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>⁦sp.getString("hidebought", "")⁩</code> (אות קטנה, ובלי
+קבוע)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>מחקו את האפליקציה מהטלפון והתקינו מחדש. מה קרה לקובץ ולהגדרה?</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="תרגיל-5">תרגיל 5 ▂▄</h2>
+<p><strong>ShopDB: מחלקת המסד והטבלה הראשונה.</strong></p>
+<ol type="1">
+<li>הוסיפו ל-<code>⁦ShopConstants⁩</code>:
+<code>⁦DB_NAME = "shopping.db"⁩</code>, <code>⁦DB_VERSION = 1⁩</code>,
+<code>⁦TABLE_CATEGORIES = "categories"⁩</code>,
+<code>⁦CAT_ID = "cat_id"⁩</code>, <code>⁦CAT_NAME = "cat_name"⁩</code>.</li>
+<li>צרו <code>⁦ShopDB extends SQLiteOpenHelper⁩</code> (לחצן ימני על
+החבילה בתוך java). בנאי עם <code>⁦Context⁩</code> בלבד.</li>
+<li>ב-<code>⁦onCreate⁩</code>: טבלת categories עם
+<code>⁦cat_id INTEGER PRIMARY KEY AUTOINCREMENT⁩</code>
+ו-<code>⁦cat_name TEXT NOT NULL UNIQUE⁩</code>.</li>
+<li>עדיין ב-<code>⁦onCreate⁩</code>, הכניסו ארבע קטגוריות התחלה: ירקות
+ופירות, מקרר, מזון יבש, ניקיון (השמות ב-<code>⁦strings.xml⁩</code>).
+<strong>שימו לב:</strong> בתוך <code>⁦onCreate⁩</code> משתמשים
+ב-<code>⁦db⁩</code> שקיבלתם כפרמטר. אסור לקרוא שם
+ל-<code>⁦getWritableDatabase()⁩</code>.</li>
+<li>כתבו <code>⁦long insertCategory(String name)⁩</code>.</li>
+<li>כתבו כאן את המחרוזת שה-CREATE שלכם בונה, בדיוק (העתיקו
+מ-Logcat):</li>
+</ol>
+<p>שאלה: למה צריך ב-ShopDB שדה <code>⁦context⁩</code>, אם ב-HelpDB של
+היומן לא היה צריך?</p>
+<h2 id="תרגיל-6">תרגיל 6 ▂▄</h2>
+<p><strong>קריאה עם Cursor ומסך קטגוריות.</strong></p>
+<p>א. <strong>מצא את השגיאות.</strong> תלמיד כתב את הפעולה הבאה. כשהטבלה
+ריקה היא עובדת. כשיש בה קטגוריות, האפליקציה קורסת. אחרי שתיקן את הקריסה,
+האפליקציה נתקעת. ואחרי שתיקן גם את זה, נשארה בעיה שלישית שלא רואים על
+המסך. מצאו את <strong>שלוש</strong> השגיאות.</p>
+<pre><code>public ArrayList&lt;Category&gt; getAllCategories() {
+    ArrayList&lt;Category&gt; list = new ArrayList&lt;&gt;();
+    SQLiteDatabase db = getReadableDatabase();
+    Cursor c = db.query(TABLE_CATEGORIES, null, null, null, null, null, CAT_NAME);
+    c.moveToFirst();
+    while (!c.isAfterLast()) {
+        long id = c.getLong(c.getColumnIndex(&quot;catId&quot;));
+        String name = c.getString(1);
+        list.add(new Category(id, name));
+    }
+    return list;
+}</code></pre>
+<p>ובונוס: השורה <code>⁦c.getString(1)⁩</code> עובדת. למה היא בכל זאת
+מסוכנת?</p>
+<p>ב. כתבו את המחלקה <code>⁦Category⁩</code> (id, name,
+<code>⁦toString⁩</code> שמחזיר את השם) ואת הגרסה הנכונה של
+<code>⁦getAllCategories⁩</code>.</p>
+<p>ג. צרו <code>⁦CategoriesActivity⁩</code>: EditText, כפתור "הוסף
+קטגוריה" ו-ListView של כל הקטגוריות. אחרי כל הוספה קוראים שוב מהמסד. אם
+<code>⁦insertCategory⁩</code> החזירה <code>⁦-1⁩</code> (שם שכבר קיים, בגלל
+UNIQUE), מציגים <code>⁦setError⁩</code> "הקטגוריה כבר קיימת".</p>
+<h2 id="תרגיל-7">תרגיל 7 ▂▄</h2>
+<p><strong>טבלה שנייה ומפתח זר.</strong></p>
+<p>א. <strong>מצא את השגיאות.</strong> זו מחרוזת ה-CREATE של טבלת
+המוצרים. היא נכשלת בהרצה הראשונה. יש בה שתי שגיאות: אחת מפילה את
+ה-CREATE, והשנייה "שקטה" ותתגלה רק בהוספה הראשונה של מוצר. מצאו את
+שתיהן.</p>
+<pre><code>db.execSQL(&quot;CREATE TABLE &quot; + TABLE_ITEMS + &quot; (&quot;
+        + ITEM_ID + &quot; INTEGER PRIMARY KEY AUTOINCREMENT,&quot;
+        + ITEM_CAT + &quot;INTEGER NOT NULL, &quot;
+        + ITEM_NAME + &quot; TEXT NOT NULL, &quot;
+        + ITEM_QTY + &quot; INTEGER, &quot;
+        + ITEM_BOUGHT + &quot; INTEGER DEFAULT 0, )&quot;);</code></pre>
+<p>ב. הוסיפו את טבלת items (בגרסה הנכונה) ל-<code>⁦onCreate⁩</code>, ואת
+הקבועים: <code>⁦TABLE_ITEMS⁩</code>, <code>⁦ITEM_ID⁩</code>,
+<code>⁦ITEM_CAT⁩</code> (המפתח הזר), <code>⁦ITEM_NAME⁩</code>,
+<code>⁦ITEM_QTY⁩</code>, <code>⁦ITEM_BOUGHT⁩</code> (0 או 1). הריצו. אם
+קיבלתם <code>⁦no such table: items⁩</code>, כתבו למה, ומה עשיתם:</p>
+<p>ג. שנו את <code>⁦Item⁩</code>: הוסיפו <code>⁦id⁩</code>,
+<code>⁦categoryId⁩</code>, <code>⁦categoryName⁩</code>. בנאי חדש עם שישה
+פרמטרים:
+<code>⁦(long id, long categoryId, String categoryName, String name, int quantity, boolean bought)⁩</code>.</p>
+<p>ד. כתבו <code>⁦long insertItem(Item item)⁩</code>. איך שומרים
+<code>⁦boolean⁩</code> בעמודה <code>⁦INTEGER⁩</code>?</p>
+<p>ה. במסך הראשי: כפתור "קטגוריה" שפותח AlertDialog עם
+<code>⁦setItems⁩</code> ובו שמות הקטגוריות מהמסד. הקטגוריה שנבחרה נשמרת
+בשדה <code>⁦chosenCategory⁩</code>, והטקסט של הכפתור משתנה לשמה. כפתור
+"הוסף" בודק שם, כמות <strong>וקטגוריה</strong>, ושומר במסד.</p>
+<h2 id="תרגיל-8">תרגיל 8 ▂▄▆</h2>
+<p><strong>JOIN: הרשימה מהמסד.</strong></p>
+<ol type="1">
+<li>כתבו ב-ShopDB את
+<code>⁦ArrayList&lt;Item&gt; getItems(boolean hideBought)⁩</code> עם
+<code>⁦rawQuery⁩</code>:
+<ul>
+<li>JOIN בין items לבין categories, כדי לקבל את שם הקטגוריה.</li>
+<li>אם <code>⁦hideBought⁩</code> הוא <code>⁦true⁩</code>, מוסיפים
+<code>⁦WHERE i.item_bought = 0⁩</code>.</li>
+<li>ORDER BY לפי שם הקטגוריה ואחר כך לפי שם המוצר.</li>
+</ul></li>
+<li>לפני שאתם כותבים ב-Java, הריצו את השאילתה ב-DB Browser for SQLite על
+המסד מהטלפון (Device Explorer, Save As). הדביקו כאן את השאילתה
+שעבדה:</li>
+</ol>
+<ol start="3" type="1">
+<li>במסך הראשי: הרשימה נטענת ב-<code>⁦onResume⁩</code> (ולא
+ב-<code>⁦onCreate⁩</code>) עם <code>⁦clear()⁩</code>
+ו-<code>⁦addAll()⁩</code>, ואחר כך <code>⁦notifyDataSetChanged()⁩</code>.
+כשמשנים את <code>⁦cbHideBought⁩</code>, טוענים מחדש.</li>
+<li>ב-<code>⁦ItemAdapter⁩</code> שנו <code>⁦getCategory()⁩</code>
+ל-<code>⁦getCategoryName()⁩</code>.</li>
+</ol>
+<p>שאלות:</p>
+<ul>
+<li>למה <code>⁦onResume⁩</code>? מה לא יעבוד עם
+<code>⁦onCreate⁩</code>?</li>
+<li>למה <code>⁦items.clear(); items.addAll(...)⁩</code> ולא
+<code>⁦items = shopDB.getItems(...)⁩</code>?</li>
+</ul>
+<h2 id="תרגיל-9">תרגיל 9 ▂▄▆</h2>
+<p><strong>Update ו-Delete.</strong></p>
+<ol type="1">
+<li>כתבו <code>⁦int setBought(long itemId, boolean bought)⁩</code>: מעדכנת
+רק את העמודה <code>⁦item_bought⁩</code> של המוצר הזה, ומחזירה כמה שורות
+השתנו.</li>
+<li>כתבו <code>⁦int deleteItem(long itemId)⁩</code>.</li>
+<li>לחיצה על מוצר: מעדכנים במסד. רק אם חזר 1, מעדכנים בעצם ומודיעים
+ל-Adapter. <strong>מקרה מיוחד:</strong> אם "הסתר מוצרים שנקנו" מסומן
+ועכשיו סימנו מוצר כנקנה, הוא צריך להיעלם מהרשימה. איזו הודעה ל-Adapter
+מתאימה כאן?</li>
+<li>לחיצה ארוכה: AlertDialog לאישור, מחיקה מהמסד, ורק אם הצליחה, מהרשימה
+ומה-Adapter.</li>
+<li>סגרו את האפליקציה ופתחו שוב. הסימונים והמחיקות נשמרו?</li>
+</ol>
+<p>שאלה: מה יקרה אם ב-<code>⁦setBought⁩</code> נכתוב
+<code>⁦db.update(TABLE_ITEMS, cv, null, null)⁩</code>?</p>
+<h2 id="תרגיל-10">תרגיל 10 ▂▄▆</h2>
+<p><strong>GROUP BY: מסך סיכום.</strong></p>
+<ol type="1">
+<li>כתבו <code>⁦ArrayList&lt;String&gt; getSummaryPerCategory()⁩</code>:
+לכל קטגוריה, כמה מוצרים יש בה וכמה מהם נקנו. רמזים:
+<code>⁦COUNT(i.item_id)⁩</code>, <code>⁦SUM(i.item_bought)⁩</code>,
+<code>⁦GROUP BY c.cat_id⁩</code>, ממוין מהקטגוריה עם הכי הרבה מוצרים.</li>
+<li>כל שורה נבנית עם
+<code>⁦context.getString(R.string.summary_line, ...)⁩</code>,
+כשב-<code>⁦strings.xml⁩</code>:
+<code>⁦%1$s: %2$d מוצרים, %3$d נקנו⁩</code>.</li>
+<li>צרו <code>⁦SummaryActivity⁩</code> עם ListView שמציג את השורות.</li>
+<li>בדקו עם קטגוריה ריקה (למשל "ניקיון" בלי מוצרים). היא מופיעה בסיכום?
+אם לא, מה צריך לשנות בשאילתה? ומה קורה ל-<code>⁦SUM⁩</code> של קטגוריה
+ריקה?</li>
+</ol>
+<h2 id="תרגיל-11">תרגיל 11 ▂▄</h2>
+<p><strong>הסבר לבוחן.</strong> ענו בכתב, שלוש-ארבע שורות לכל שאלה, ואחר
+כך בעל פה לחבר:</p>
+<ol type="1">
+<li>מתי רצה <code>⁦onCreate⁩</code> של ShopDB? למה הוספת עמודה חדשה לשם לא
+עובדת בלי למחוק את האפליקציה?</li>
+<li>למה טבלת items שומרת את <code>⁦item_cat⁩</code> ולא את שם
+הקטגוריה?</li>
+<li>מה זה ה-<code>⁦?⁩</code> ב-<code>⁦ITEM_ID + " = ?"⁩</code>, ולמה לא פשוט
+מחברים את ה-id למחרוזת?</li>
+<li>למה בחרתם SharedPreferences להגדרת "הסתר מוצרים שנקנו" ולא את
+המסד?</li>
+</ol>
+<h2 id="משימת-סיכום">משימת סיכום ▂▄▆</h2>
+<p><strong>רשימת קניות במסד.</strong> האפליקציה המלאה:</p>
+<ol type="1">
+<li><strong>מסך ראשי:</strong> RecyclerView של המוצרים מהמסד (JOIN), עם
+שורה מעוצבת מיחידה 5. שדות להוספה (שם, כמות, קטגוריה מתוך AlertDialog).
+לחיצה מסמנת "נקנה" ושומרת במסד. לחיצה ארוכה מוחקת עם אישור. מונה של מספר
+המוצרים ברשימה.</li>
+<li><strong>הגדרה:</strong> CheckBox "הסתר מוצרים שנקנו" שנשמר
+ב-SharedPreferences ומשפיע על השאילתה.</li>
+<li><strong>קטגוריות:</strong> מסך להוספת קטגוריה, עם הגנה מכפילות.</li>
+<li><strong>סיכום:</strong> מסך עם GROUP BY (מוצרים ונקנו לכל קטגוריה,
+כולל קטגוריות ריקות).</li>
+<li><strong>ייצוא:</strong> כפתור שכותב לקובץ פנימי את המוצרים שעוד לא
+נקנו (מהמסד), וקורא אותו בחזרה ל-AlertDialog.</li>
+<li><strong>תיעוד:</strong> בתיקיית הפרויקט קובץ
+<code>⁦DATABASE.md⁩</code> עם שתי הטבלאות: שם, עמודות, טיפוסים, מפתח ראשי
+ומפתח זר, ושלוש השאילתות המרכזיות (JOIN, UPDATE, GROUP BY) בשפה פשוטה.
+זה יהיה הבסיס לפרק המסד בתיק.</li>
+</ol>
+<p>בדיקה עצמית לפני הגשה:</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />מחקתי את האפליקציה, התקנתי מחדש,
+והכול עובד מההתחלה (כולל ארבע הקטגוריות).</label></li>
+<li><label><input type="checkbox" />סגרתי ופתחתי: המוצרים, הסימונים
+וההגדרה נשמרו.</label></li>
+<li><label><input type="checkbox" />פתחתי את <code>⁦shopping.db⁩</code>
+ב-DB Browser וראיתי את מה שאני רואה באפליקציה.</label></li>
+<li><label><input type="checkbox" />אין אף מחרוזת של שם טבלה או עמודה
+מחוץ ל-<code>⁦ShopConstants⁩</code>.</label></li>
+<li><label><input type="checkbox" />כל פעולה ב-ShopDB סוגרת את ה-Cursor
+ואת המסד.</label></li>
+<li><label><input type="checkbox" />אני יכול להסביר כל שאילתה ב-ShopDB,
+ולשנות אותה כשהבוחן מבקש.</label></li>
+</ul>
+
+</main></body></html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 4: קלט, בדיקות תקינות, מחלקות ודיאלוגים – דף עבודה</title><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-04-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-4-קלט-בדיקות-תקינות-מחלקות-ודיאלוגים-דף-עבודה">יחידה 4:
+קלט, בדיקות תקינות, מחלקות ודיאלוגים – דף עבודה</h1>
+<p>שם: ______ כיתה: ______</p>
+<p>ביחידה הזו למדתם לקלוט נתונים מהמשתמש ב-EditText, לבדוק שהם תקינים
+לפני שמשתמשים בהם, לבחור תאריך ושעה בחלון, לשמור את הנתונים בעצם של
+מחלקה שכתבתם, להציג אותם ב-AlertDialog ולאסוף אותם ב-ArrayList. בדף הזה
+תתרגלו את כל אלה דרך אפליקציה חדשה: <strong>"הרשמה לחוגים"</strong>.
+תלמידים נרשמים לחוג (שחמט, רובוטיקה או תיאטרון) עם שם, אימייל, גיל,
+תאריך התחלה ושעה מועדפת.</p>
+<p>כללים: קלט נקרא רק בתוך אירוע. כל בדיקה לפני המרה. כל טקסט
+ב-strings.xml. מאזין מלא, בלי lambda.</p>
+<h2 id="תרגיל-1">תרגיל 1 ▂</h2>
+<p>מה יקרה? הקוד הזה כתוב ב-<code>⁦onCreate⁩</code>, אחרי
+<code>⁦initComponents()⁩</code>. המשתמש מקליד 15 בשדה הגיל.</p>
+<pre><code>String sAge = etAge.getText().toString();
+int age = Integer.parseInt(sAge);
+Toast.makeText(context, &quot;age: &quot; + age, Toast.LENGTH_SHORT).show();</code></pre>
+<p>א. מה יקרה כשהמסך נפתח? מה יופיע ב-Logcat? ב. למה ב-Java עם Scanner
+זה היה עובד, ובאנדרואיד לא? ג. לאן צריך להעביר את הקוד?</p>
+<h2 id="תרגיל-2">תרגיל 2 ▂</h2>
+<p>השלימו את הטבלה: איזה <code>⁦inputType⁩</code> מתאים לכל שדה, ואיזה
+<code>⁦hint⁩</code> הייתם כותבים?</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שדה</th>
+<th>inputType</th>
+<th>hint</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>שם מלא</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>אימייל</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>גיל</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>טלפון של הורה</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>הערות (כמה שורות)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>ועוד שאלה: למה לא מספיק <code>⁦inputType="number"⁩</code> כדי לדעת
+שהגיל תקין?</p>
+<h2 id="תרגיל-3">תרגיל 3 ▂</h2>
+<p>מצאו את השגיאות. יש כאן שתיים.</p>
+<pre><code>bRegister.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        String name = etName.getText();
+        if (name.isEmpty()) {
+            etName.setBackgroundColor(Color.parseColor(&quot;#FFCDD2&quot;));
+        }
+    }
+});</code></pre>
+<p>א. שגיאה אחת לא מתקמפלת. מה היא, ולמה? ב. השגיאה השנייה מתגלה רק בזמן
+ריצה: המשתמש השאיר את השם ריק, לחץ, ראה צבע אדום, הקליד שם ולחץ שוב. מה
+הוא רואה? איך מתקנים? ג. המשתמש הקליד שלושה רווחים בשדה. האם הבדיקה
+תתפוס את זה? אם לא, תקנו.</p>
+<h2 id="תרגיל-4">תרגיל 4 ▂▄</h2>
+<p>הנה הבדיקה שכתבנו בכיתה. לכל כתובת בטבלה, כתבו מה הפעולה מחזירה, ואם
+<code>⁦false⁩</code>, איזו שורה בקוד דחתה אותה.</p>
+<pre><code>public static boolean isValidEmail(String s) {
+    String t = s.trim();
+    if (t.contains(&quot; &quot;)) {
+        return false;
+    }
+    int at = t.indexOf(&#39;@&#39;);
+    if (at &lt;= 0) {
+        return false;
+    }
+    if (t.indexOf(&#39;@&#39;, at + 1) != -1) {
+        return false;
+    }
+    int dot = t.lastIndexOf(&#39;.&#39;);
+    if (dot &lt; at + 2) {
+        return false;
+    }
+    return dot &lt; t.length() - 1;
+}</code></pre>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>כתובת</th>
+<th>תוצאה</th>
+<th>איזו בדיקה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦noa@gmail.com⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>⁦noa.gmail.com⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>⁦@gmail.com⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>⁦noa@@gmail.com⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>⁦noa@.com⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>⁦noa@gmail.⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>⁦no a@gmail.com⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>⁦noa@school.org.il⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>ועוד: מצאו כתובת שגויה שהבדיקה הזו <strong>כן</strong> מקבלת. הציעו
+כלל נוסף שיתפוס אותה.</p>
+<h2 id="תרגיל-5">תרגיל 5 ▂▄</h2>
+<p>השלימו את הקוד. באפליקציה "הרשמה לחוגים" בוחרים תאריך התחלה. החוג לא
+יכול להתחיל בעבר. אחרי הבחירה, התאריך מוצג בפורמט
+<code>⁦dd/MM/yyyy⁩</code>.</p>
+<pre><code>private void openDatePicker() {
+    Calendar calendar = ________________;
+    DatePickerDialog dpd = new DatePickerDialog(context,
+            new DatePickerDialog.________________() {
+                @Override
+                public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
+                    myYear = year;
+                    myMonth = month;
+                    myDay = dayOfMonth;
+                    tvDate.setText(________________);
+                }
+            }, calendar.get(Calendar.YEAR), ________________,
+            calendar.get(Calendar.DAY_OF_MONTH));
+    dpd.getDatePicker().________________(System.currentTimeMillis());
+    ________________;
+}</code></pre>
+<p>שאלה: תלמיד בחר את 1 בספטמבר, והמסך מציג <code>⁦01/08/2026⁩</code>. מה
+הבאג?</p>
+<h2 id="תרגיל-6">תרגיל 6 ▂▄</h2>
+<p>מה יקרה? המשתמש בחר בחלון השעה 9:05.</p>
+<pre><code>String time = myHour + &quot;:&quot; + myMinute;
+tvTime.setText(time);</code></pre>
+<p>א. מה מוצג? למה? ב. תקנו עם <code>⁦String.format⁩</code>. הסבירו מה
+פירוש <code>⁦%02d⁩</code>. ג. למה מאתחלים את <code>⁦myHour⁩</code>
+ל-<code>⁦-1⁩</code> ולא ל-0?</p>
+<h2 id="תרגיל-7">תרגיל 7 ▂▄</h2>
+<p>תכננו מסך (סקיצה) למסך ההרשמה. בו: שם, אימייל, גיל, בחירת חוג אחד
+משלושה, תאריך התחלה, שעה מועדפת, כפתור "הרשמה" וכפתור "כל הנרשמים".</p>
+<p>א. ציירו את המסך. ליד כל רכיב כתבו סוג ו-id לפי הקידומות. ב. כמה
+EditText יש? האם זה בגבול שהמרצה המליץ עליו? ג. איך הייתם מסדרים את
+התאריך והשעה כדי שהמסך לא יהיה ארוך מדי? ומה עושים אם בכל זאת הוא לא
+נכנס במסך?</p>
+<h2 id="תרגיל-8">תרגיל 8 ▂▄</h2>
+<p>כתבו את המחלקה <code>⁦Member⁩</code> לאפליקציה:</p>
+<ul>
+<li>שדות פרטיים: שם, אימייל, גיל (<code>⁦int⁩</code>), חוג, תאריך התחלה,
+שעה.</li>
+<li>בנאי שמקבל את כל השדות, ו-getter לכל שדה.</li>
+<li><code>⁦toString⁩</code> שמחזיר שלוש שורות: שם וגיל, אימייל, חוג עם
+תאריך ושעה.</li>
+<li><code>⁦equals⁩</code>: שני נרשמים שווים אם יש להם אותו אימייל, בלי
+הבדל בין אותיות גדולות לקטנות. ו-<code>⁦hashCode⁩</code> מתאים.</li>
+<li>המחלקה צריכה לעבור ב-Intent.</li>
+</ul>
+<p>שאלה: למה דווקא האימייל קובע ולא השם?</p>
+<h2 id="תרגיל-9">תרגיל 9 ▂▄▆</h2>
+<p>השלימו: בלחיצה על "הרשמה", אחרי שכל הבדיקות עברו, נפתח AlertDialog עם
+כותרת "לאשר את ההרשמה?", הטקסט של הנרשם, ושלושה כפתורים: "אישור" (מוסיף
+לרשימה אם האימייל לא רשום כבר, אחרת מסמן שגיאה בשדה האימייל), "תיקון"
+(לא עושה כלום) ו"נקה הכל" (מנקה את הטופס). לחיצה מחוץ לחלון לא סוגרת
+אותו.</p>
+<p>כתבו את <code>⁦showMemberData()⁩</code> ואת
+<code>⁦addMember()⁩</code>.</p>
+<h2 id="תרגיל-10">תרגיל 10 ▂▄▆</h2>
+<p>מצאו את השגיאות. הקוד מתקמפל, אבל בלחיצה על "כל הנרשמים" האפליקציה
+קורסת. ב-Logcat:
+<code>⁦NotSerializableException: com.myschool.clubsignup.Member⁩</code>.</p>
+<pre><code>public class Member {
+    private String name;
+    private String email;
+    // ...
+}
+
+// SignupActivity
+Intent goMembers = new Intent(context, MembersActivity.class);
+goMembers.putExtra(&quot;members&quot;, allMembers);
+startActivity(goMembers);
+
+// MembersActivity
+allMembers = (ArrayList&lt;Member&gt;) getIntent().getSerializableExtra(&quot;Members&quot;);
+tvCounts.setText(&quot;&quot; + allMembers.size());</code></pre>
+<p>א. למה הקוד מתקמפל למרות ש-Member לא Serializable? ב. מה גורם לקריסה
+הנוכחית? תקנו. ג. אחרי התיקון תהיה קריסה אחרת. מה היא ולמה? תקנו בשתי
+דרכים: אחת שמונעת את הטעות ואחת שמגינה מפניה.</p>
+<h2 id="תרגיל-11">תרגיל 11 ▂▄▆</h2>
+<p>הסבר לבוחן. 2–4 משפטים לכל שאלה.</p>
+<p>א. "הקלדתי 'abc' בשדה הגיל. למה האפליקציה לא קורסת? תראה לי את השורה
+ששומרת עליך." ב. "מה ההבדל בין <code>⁦==⁩</code> ל-<code>⁦equals⁩</code>?
+איפה זה חשוב באפליקציה שלך?" ג. "למה בחרת AlertDialog ולא Toast להצגת
+הנתונים?" ד. "מה זו הכלה? יש לך הכלה באפליקציה?" (ענו לגבי יומן הביקורים
+מהכיתה: Visit ו-Place.) ה. "סובבתי את הטלפון ורשימת הנרשמים נעלמה. למה?
+איך מתקנים?"</p>
+<h2 id="משימת-סיכום-הרשמה-לחוגים">משימת סיכום: הרשמה לחוגים</h2>
+<p>בנו אפליקציה חדשה, <code>⁦com.myschool.clubsignup⁩</code>, עם שני
+מסכים.</p>
+<p><strong>מסך הרשמה (SignupActivity), המסך הראשון:</strong></p>
+<ul>
+<li>שלושה EditText: שם מלא, אימייל, גיל. לכל אחד inputType ו-hint
+מתאימים.</li>
+<li>RadioGroup לחוג (שחמט, רובוטיקה, תיאטרון), אחד מסומן מראש.</li>
+<li>ImageButton של לוח שנה ו-TextView לתאריך ההתחלה. אי אפשר לבחור תאריך
+שעבר.</li>
+<li>ImageButton של שעון ו-TextView לשעה מועדפת (שעון 24 שעות).</li>
+<li>כפתור "הרשמה": בודק את כל השדות ומסמן כל שדה שגוי עם
+<code>⁦setError⁩</code>. שם: לפחות 2 תווים בלי ספרות. אימייל: הבדיקה
+שכתבנו. גיל: בין 8 ל-18. חייבים תאריך ושעה.</li>
+<li>אם הכל תקין: עצם <code>⁦Member⁩</code> ו-AlertDialog כמו בתרגיל
+9.</li>
+<li>כפתור "כל הנרשמים": מעביר את הרשימה כולה למסך השני.</li>
+</ul>
+<p><strong>מסך נרשמים (MembersActivity):</strong> מספר הנרשמים, כמה בכל
+חוג, ורשימת כל הנרשמים כטקסט (<code>⁦toString⁩</code> של כל אחד, ממוספר).
+כפתור "חזרה" עם <code>⁦finish()⁩</code>. אם הרשימה ריקה: "עוד אין
+נרשמים".</p>
+<p>דרישות:</p>
+<ol type="1">
+<li>מחלקת <code>⁦InputChecker⁩</code> עם הבדיקות כפעולות
+<code>⁦static⁩</code>. בדקו אותה עם <code>⁦main⁩</code> לפני שאתם מחברים
+אותה למסך, ושמרו צילום של הפלט.</li>
+<li>מחלקת <code>⁦Member⁩</code> מתרגיל 8.</li>
+<li><code>⁦AllConstants⁩</code>: מפתח הרשימה, גיל מינימלי ומקסימלי.</li>
+<li>אחרי "אישור" הטופס מתנקה, כולל התאריך והשעה, והחוג חוזר לברירת
+המחדל.</li>
+<li>כל טקסט ב-strings.xml, כל צבע ב-colors.xml, המסך בתוך
+ScrollView.</li>
+</ol>
+<p>אתגר (לבחירה): רשימת הנרשמים, התאריך והשעה לא נעלמים בסיבוב מסך
+(<code>⁦putSerializable⁩</code> ו-<code>⁦putInt⁩</code>
+ב-onSaveInstanceState). ובכל חוג יש מקום ל-10 נרשמים לכל היותר: כשחוג
+מלא, "אישור" מציג הודעה ולא מוסיף.</p>
+
+</main></body></html>

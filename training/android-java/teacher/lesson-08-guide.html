@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 8: תהליכי רקע ורשת – מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-08-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-8-תהליכי-רקע-ורשת-מדריך-למורה">יחידה 8: תהליכי רקע ורשת –
+מדריך למורה</h1>
+<p>עד עכשיו כל הקוד של My Visit Diary רץ על "הפקיד היחיד" של האפליקציה:
+ה-UI Thread, שגם מצייר את המסך וגם מגיב ללחיצות. ביחידה הזאת לומדים
+להעביר עבודה איטית לתהליך רקע (Thread, ואחר כך ExecutorService), ולהחזיר
+את התוצאה למסך עם Handler. אחרי זה האפליקציה יוצאת לאינטרנט: בודקת שיש
+חיבור, שומעת שינויים בחיבור עם BroadcastReceiver, מורידה רשימת חגים
+מ-API ציבורי (Hebcal) עם HttpURLConnection, מפענחת JSON עם org.json,
+שומרת את הנתונים בטבלה חדשה ב-HelpDB, ומשתמשת בהם: אזהרה על ביקור שנקבע
+ביום חג.</p>
+<p>היקף: 26 שעות, כלומר 13 שיעורים כפולים של 90 דקות.</p>
+<p>היחידה משרתת את סעיף 6 במחוון (הורדת נתוני מידע ושימוש בהם, שעובר
+לסעיף 10 בתשפ"ח), את סעיף 10 (BroadcastReceiver, AsyncTask), את סעיף 7
+(מסד נתונים: הנתונים שהורדו נשמרים ונקראים מהמסד), ואת סעיף החובה 1:
+אפליקציה שרצה בבחינה בלי קריסה, גם כשאין אינטרנט.</p>
+<h2 id="מטרות">מטרות</h2>
+<ul>
+<li>התלמידים מסבירים מה זה UI Thread ומתי מופיע ANR, ומעבירים עבודה
+איטית לתהליך רקע עם Thread ו-Handler.</li>
+<li>התלמידים משתמשים ב-ExecutorService
+וב-<code>⁦Handler(Looper.getMainLooper())⁩</code> כדרך הקבועה להריץ פעולות
+HelpDB ורשת ברקע.</li>
+<li>התלמידים מסבירים את שלושת השלבים של AsyncTask ויודעים שהוא מיושן אך
+מופיע במחוון.</li>
+<li>התלמידים בודקים חיבור לאינטרנט עם ConnectivityManager, ורושמים
+BroadcastReceiver דינמי שמגיב לשינוי בחיבור.</li>
+<li>התלמידים מורידים JSON מ-API ציבורי עם HttpURLConnection, מפענחים
+אותו עם JSONObject ו-JSONArray לרשימת עצמים, ובודקים את הפענוח על
+המחשב.</li>
+<li>התלמידים שומרים את הנתונים שהורדו במסד, משתמשים בהם בשאילתה, ומטפלים
+בשגיאות ובמצב בלי אינטרנט.</li>
+</ul>
+<h2 id="חלוקה-לשיעורים">חלוקה לשיעורים</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שיעור</th>
+<th>נושא</th>
+<th>מה עושים בכיתה</th>
+<th>שקפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>UI Thread ו-ANR</td>
+<td>הדגמת תקיעה, הודעת "isn't responding", הפקיד היחיד</td>
+<td>u08-s01–s02</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Thread ו-Handler</td>
+<td>ספירה ברקע, handler.post, final, נעילת כפתור</td>
+<td>u08-s03–s04</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>ExecutorService</td>
+<td>עובד קבוע עם תור, execute, shutdown</td>
+<td>u08-s05</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>HelpDB ברקע</td>
+<td>טעינת הביקורים ברקע, נתוני דוגמה ברקע, משמעת של "רק ה-UI Thread נוגע
+במסך"</td>
+<td>u08-s05</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>AsyncTask (הסבר בלבד)</td>
+<td>שלושת השלבים, publishProgress, טבלת השוואה</td>
+<td>u08-s06</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>מה זה API ו-JSON</td>
+<td>כתובת, פרמטרים, פתיחת הקישור בדפדפן, אובייקט ומערך, הרשאת
+INTERNET</td>
+<td>u08-s07</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>בדיקת חיבור</td>
+<td>ConnectivityManager, NetworkCapabilities, ACCESS_NETWORK_STATE</td>
+<td>u08-s08</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>BroadcastReceiver</td>
+<td>רישום דינמי ב-BaseActivity, onResume ו-onPause, דריסה של
+onNetworkChanged</td>
+<td>u08-s09</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>HttpURLConnection</td>
+<td>הורדה עם timeout, קוד תשובה, קריאת הזרם, IOException</td>
+<td>u08-s10</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>פענוח JSON</td>
+<td>JSONObject, JSONArray, opt מול get, בדיקה עם java במחשב</td>
+<td>u08-s11</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>שמירה במסד</td>
+<td>טבלה חדשה, DB_VERSION ו-onUpgrade, transaction</td>
+<td>u08-s12</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>שימוש בנתונים ושגיאות</td>
+<td>JOIN של ביקורים עם חגים, הודעות שגיאה, מצב טיסה, הכנה לבחינה</td>
+<td>u08-s12–s13</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>משימת סיכום</td>
+<td>מזג אוויר לאימון, כרטיס יציאה</td>
+<td>u08-s14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="רקע-למורה-מה-צריך-לדעת">רקע למורה: מה צריך לדעת</h2>
+<h3 id="ה-ui-thread-וה-anr">ה-UI Thread וה-ANR</h3>
+<p><strong>Thread</strong> (תהליכון, "תהליך" בשפת המחוון) הוא רצף פקודות
+שרץ בפני עצמו. כל אפליקציה מתחילה עם Thread אחד, ה-<strong>UI
+Thread</strong> (נקרא גם main thread). הוא עושה שני דברים: מצייר את
+המסך, ומריץ כל קוד שכתבנו במאזינים וב-onCreate.</p>
+<p>אנלוגיה לכיתה: ה-UI Thread הוא פקיד יחיד בדלפק. אם הוא הולך לארכיון
+לחפש תיק שלוקח עשר דקות, התור עומד, אף אחד לא מקבל שירות, והמסך לא
+מתעדכן. אנדרואיד מודד: אם אירוע קלט (נגיעה, מקש) לא קיבל תשובה בתוך כ-5
+שניות, מופיעה הודעת <strong>ANR</strong> (Application Not Responding):
+"האפליקציה לא מגיבה. לסגור או לחכות?". במפגש 14 של ההשתלמות המרצה אמר
+שאחרי 5–7 שניות בלי תגובה מופיעה ההודעה, ולכן הוא דורש שכל שמירה במסד
+תרוץ בתהליך רקע. במפגש 10 הוא סיפר על בוגר שעובד בהייטק: "בתעשייה כל
+פעולה על מסד רצה בתהליך רקע".</p>
+<p>מה נחשב "איטי"? רשת (תמיד), מסד נתונים, קובץ גדול, חישוב ארוך. על רשת
+אנדרואיד לא מחכה ל-ANR: קריאה לרשת ב-UI Thread זורקת מיד
+<code>⁦NetworkOnMainThreadException⁩</code>.</p>
+<p>הכלל השני חשוב באותה מידה: <strong>רק ה-UI Thread נוגע במסך.</strong>
+אם Thread רקע כותב <code>⁦tvCounter.setText(...)⁩</code>, האפליקציה קורסת
+עם
+<code>⁦CalledFromWrongThreadException: Only the original thread that created a view hierarchy can touch its views⁩</code>.
+לכן תמיד יש שני חלקים: עבודה ברקע, והחזרת התוצאה ל-UI Thread.</p>
+<p>השוואה ל-C#: זה בדיוק אותו עיקרון כמו ב-WinForms או WPF, שבהם צריך
+<code>⁦Invoke⁩</code> או <code>⁦Dispatcher⁩</code> כדי לעדכן פקד מ-Thread
+אחר. ב-C# מודרני כותבים async/await וזה נראה פשוט. ב-Java לאנדרואיד אין
+await, ולכן כותבים את שני החלקים בעצמנו.</p>
+<h3 id="thread-ו-handler">Thread ו-Handler</h3>
+<pre><code>new Thread(new Runnable() { run() { slow work } }).start();</code></pre>
+<ul>
+<li><code>⁦Runnable⁩</code> הוא ממשק עם פעולה אחת, <code>⁦run()⁩</code>. זו
+"משימה ארוזה". כמו <code>⁦Action⁩</code> ב-C#.</li>
+<li><code>⁦new Thread(runnable).start()⁩</code> מריץ את המשימה ב-Thread
+חדש. אם כותבים <code>⁦run()⁩</code> במקום <code>⁦start()⁩</code>, המשימה רצה
+ב-Thread הנוכחי (ה-UI Thread), והמסך נתקע. טעות נפוצה ושאלת בוחן
+טובה.</li>
+<li><strong>Handler</strong> הוא "שליח" אל Thread מסוים.
+<code>⁦new Handler(Looper.getMainLooper())⁩</code> הוא שליח אל ה-UI
+Thread. <code>⁦handler.post(runnable)⁩</code> שם משימה בתור של ה-UI
+Thread, והיא תרוץ שם ברגע שיתפנה. כך מעדכנים את המסך מתוך הרקע.</li>
+</ul>
+<p>אנלוגיה: ה-Thread הוא שליח שיצא לארכיון. ה-Handler הוא תיבת הדואר של
+הפקיד בדלפק: השליח לא נכנס לדלפק, הוא שם פתק בתיבה, והפקיד מטפל בו בין
+לקוח ללקוח.</p>
+<p><strong>final:</strong> משתנה מקומי שמשתמשים בו בתוך מחלקה פנימית
+(Runnable, מאזין) חייב להיות final, או לפחות לא להשתנות אחרי שקיבל ערך
+("effectively final"). לכן בלולאה כותבים
+<code>⁦final int count = i;⁩</code> ומשתמשים ב-count, ולא ב-i שמשתנה. זה
+ייראה לתלמידים מוזר, וזה המקום להסביר: ה-Runnable ירוץ מאוחר יותר, אחרי
+שהלולאה כבר המשיכה, ולכן Java דורשת "צילום" של הערך.</p>
+<h3 id="executorservice-עובד-קבוע-עם-תור">ExecutorService: עובד קבוע עם
+תור</h3>
+<p>יצירת Thread חדש לכל משימה עובדת, אבל היא בזבזנית, ואם התלמיד לוחץ
+עשר פעמים, רצים עשרה Threads במקביל על אותו מסד.
+<strong>ExecutorService</strong> הוא "עובד קבוע" (או צוות עובדים) עם תור
+משימות.</p>
+<ul>
+<li><code>⁦Executors.newSingleThreadExecutor()⁩</code>: עובד אחד. המשימות
+רצות אחת אחרי השנייה, לפי הסדר. זו הבחירה שלנו, כי היא מונעת שתי פעולות
+על המסד באותו זמן.</li>
+<li><code>⁦executor.execute(runnable)⁩</code>: שם משימה בתור.</li>
+<li><code>⁦executor.shutdown()⁩</code> ב-onDestroy: העובד מסיים את מה
+שבידיו ולא מקבל משימות חדשות.</li>
+</ul>
+<p>ה-SPEC של הערכה קובע: <strong>ExecutorService +
+Handler(Looper.getMainLooper()) היא הדרך הראשית</strong> בכל היחידות
+הבאות. Thread ו-Handler נלמדים קודם, כי הם מראים את הרעיון בצורה הכי
+גלויה.</p>
+<p>הערה למורה: כל פעולה ב-HelpDB פותחת וסוגרת את המסד. זה בסדר כל עוד
+שתי פעולות מסד לא רצות במקביל, ו-executor של עובד אחד מבטיח את זה בתוך
+מסך. אם בכל זאת מופיעה שגיאת "מסד סגור", הפתרון הפשוט הוא executor אחד
+משותף לכל האפליקציה (שדה static).</p>
+<h3 id="asynctask-מיושן-אבל-במחוון">AsyncTask: מיושן, אבל במחוון</h3>
+<p>AsyncTask הייתה הדרך המקובלת עד Android 11. היא deprecated מ-API 30,
+ובכל זאת מופיעה במחוון בסעיף 10. במפגש 14 המרצה אמר שהיא נחשבת מיושנת,
+אבל לדעתו קל מאוד להסביר אותה: לפני הרקע, ברקע, אחרי הרקע. היא עדיין
+מותרת.</p>
+<p>ביחידה מסבירים אותה ומריצים דוגמה אחת קצרה (כפתור "AsyncTask" במסך
+הראשי), אבל לא בונים איתה כלום. אם תלמיד רוצה את סעיף 10.4, כדאי שיבין
+שהוא מקבל אותו על AsyncTask בלבד, ושב-HelpDB ורשת הוא עדיין משתמש
+ב-ExecutorService.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Thread + Handler</th>
+<th>ExecutorService + Handler</th>
+<th>AsyncTask</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מצב</td>
+<td>בסיסי, תמיד עובד</td>
+<td>הדרך המומלצת בערכה</td>
+<td>deprecated מ-API 30</td>
+</tr>
+<tr class="even">
+<td>חזרה למסך</td>
+<td><code>⁦handler.post⁩</code></td>
+<td><code>⁦handler.post⁩</code></td>
+<td>onPostExecute לבד</td>
+</tr>
+<tr class="odd">
+<td>כמה משימות במקביל</td>
+<td>Thread לכל משימה</td>
+<td>תור מסודר</td>
+<td>מסובך לשלוט</td>
+</tr>
+<tr class="even">
+<td>במחוון</td>
+<td>לא כסעיף נפרד</td>
+<td>לא כסעיף נפרד</td>
+<td>סעיף 10</td>
+</tr>
+</tbody>
+</table>
+<h3 id="מה-זה-api-ו-json">מה זה API ו-JSON</h3>
+<p><strong>API</strong> ברשת הוא כתובת שמחזירה נתונים במקום דף. בדיוק
+כמו Web API שהמורה מכיר מ-ASP.NET: GET לכתובת, ומקבלים JSON. ביחידה
+אנחנו בצד הלקוח.</p>
+<p>ה-API שלנו: <strong>Hebcal</strong>, לוח שנה עברי, חינמי, בלי מפתח.
+הכתובת:</p>
+<pre><code>https://www.hebcal.com/hebcal?v=1&amp;cfg=json&amp;maj=on&amp;min=on&amp;mod=on&amp;i=on&amp;c=off&amp;geo=none&amp;month=x&amp;year=2027</code></pre>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>פרמטר</th>
+<th>משמעות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦v=1⁩</code></td>
+<td>חובה</td>
+</tr>
+<tr class="even">
+<td><code>⁦cfg=json⁩</code></td>
+<td>תשובה ב-JSON</td>
+</tr>
+<tr class="odd">
+<td><code>⁦maj=on⁩</code>, <code>⁦min=on⁩</code>, <code>⁦mod=on⁩</code></td>
+<td>חגים גדולים, קטנים, ומועדים מודרניים (יום העצמאות וכו')</td>
+</tr>
+<tr class="even">
+<td><code>⁦i=on⁩</code></td>
+<td>לוח החגים של ישראל</td>
+</tr>
+<tr class="odd">
+<td><code>⁦c=off⁩</code>, <code>⁦geo=none⁩</code></td>
+<td>בלי זמני הדלקת נרות ובלי מיקום</td>
+</tr>
+<tr class="even">
+<td><code>⁦month=x⁩</code>, <code>⁦year=2027⁩</code></td>
+<td>כל השנה 2027</td>
+</tr>
+</tbody>
+</table>
+<p>מומלץ שהמורה והתלמידים יפתחו את הכתובת בדפדפן לפני שכותבים קוד.
+Chrome מציג JSON כטקסט, ואפשר לסמן "Pretty print". זה הרגע להסביר את
+המבנה.</p>
+<p>מבנה התשובה, מקוצר: השדות העליונים ופריט אחד מתוך items (השמות
+והסוגים נבדקו מול תשובה אמיתית של Hebcal לשנת 2027):</p>
+<pre><code>{
+  &quot;title&quot;: &quot;...&quot;,
+  &quot;date&quot;: &quot;...&quot;,
+  &quot;location&quot;: { ... },
+  &quot;range&quot;: { ... },
+  &quot;items&quot;: [
+    {
+      &quot;title&quot;: &quot;Purim&quot;,
+      &quot;date&quot;: &quot;2027-03-23&quot;,
+      &quot;hdate&quot;: &quot;14 Adar II 5787&quot;,
+      &quot;category&quot;: &quot;holiday&quot;,
+      &quot;subcat&quot;: &quot;major&quot;,
+      &quot;hebrew&quot;: &quot;פורים&quot;,
+      &quot;link&quot;: &quot;...&quot;,
+      &quot;memo&quot;: &quot;...&quot;
+    },
+    ...
+  ]
+}</code></pre>
+<p><strong>JSON</strong> בנוי משני סוגי "קופסאות":</p>
+<ul>
+<li><strong>אובייקט</strong> <code>⁦{ ... }⁩</code>: זוגות של שם וערך.
+ב-Java: <code>⁦JSONObject⁩</code>, קוראים עם
+<code>⁦getString("date")⁩</code>.</li>
+<li><strong>מערך</strong> <code>⁦[ ... ]⁩</code>: רשימה לפי מיקום. ב-Java:
+<code>⁦JSONArray⁩</code>, עוברים עם for מ-0 עד <code>⁦length()⁩</code>,
+ולוקחים <code>⁦getJSONObject(i)⁩</code>.</li>
+</ul>
+<p>שם שחסר: <code>⁦getString⁩</code> זורק <code>⁦JSONException⁩</code>,
+<code>⁦optString("name", "default")⁩</code> מחזיר את ברירת המחדל. בפריטים
+של Hebcal השדה <code>⁦hebrew⁩</code> קיים כמעט תמיד, ו-<code>⁦subcat⁩</code>
+לא תמיד. לכן <code>⁦opt⁩</code> לשדות שאולי חסרים, ו-<code>⁦get⁩</code>
+לשדות שבלעדיהם אין טעם בפריט.</p>
+<p>רישיון: התוכן של Hebcal ברישיון CC BY 4.0. צריך לתת קרדיט, ולכן במסך
+החגים ובמסך אודות כתוב "נתוני החגים: Hebcal.com". זה גם הרגל טוב
+לביבליוגרפיה של ספר הפרויקט.</p>
+<h3 id="הרשאות-internet-ו-access_network_state">הרשאות: INTERNET
+ו-ACCESS_NETWORK_STATE</h3>
+<p>שתי ההרשאות הן הרשאות "רגילות" (normal): מספיק להצהיר עליהן
+ב-Manifest, ואין חלון "האפליקציה מבקשת גישה". הרשאות זמן ריצה (מיקום,
+מצלמה) נלמדות ביחידה 9.</p>
+<pre><code>&lt;uses-permission android:name=&quot;android.permission.INTERNET&quot; /&gt;
+&lt;uses-permission android:name=&quot;android.permission.ACCESS_NETWORK_STATE&quot; /&gt;</code></pre>
+<p>שוכחים INTERNET? ההורדה נכשלת עם חריגה (בדרך כלל
+<code>⁦SecurityException⁩</code> עם ההודעה "missing INTERNET permission?",
+או <code>⁦SocketException⁩</code> עם EPERM, לפי הגרסה). אצלנו זה נתפס
+כ-IOException או קורס, תלוי בסוג. הדרך הכי מהירה לזהות: לחפש
+"permission" ב-Logcat.</p>
+<h3 id="בדיקת-חיבור-connectivitymanager">בדיקת חיבור:
+ConnectivityManager</h3>
+<p><code>⁦ConnectivityManager⁩</code> הוא שירות מערכת שיודע על הרשתות.
+מבקשים אותו עם
+<code>⁦getSystemService(Context.CONNECTIVITY_SERVICE)⁩</code>.
+<code>⁦getActiveNetwork()⁩</code> מחזיר את הרשת הפעילה (או null במצב
+טיסה), ו-<code>⁦getNetworkCapabilities(network)⁩</code> אומר מה היא יודעת
+לעשות. <code>⁦hasCapability(NET_CAPABILITY_INTERNET)⁩</code> אומר שהרשת
+אמורה לספק אינטרנט.</p>
+<p>שימו לב: "יש רשת" זה לא "השרת עונה". אפשר להיות מחוברים לוויפי של בית
+הספר בלי גישה החוצה, או שהשרת של Hebcal למטה. לכן גם אחרי בדיקה חיובית,
+ההורדה עצמה עטופה ב-try-catch.</p>
+<h3 id="broadcastreceiver-הרדיו-של-המערכת">BroadcastReceiver: הרדיו של
+המערכת</h3>
+<p><strong>BroadcastReceiver</strong> הוא רכיב שמקשיב ל"שידורים"
+(Broadcasts). המערכת משדרת הודעות כמו "הסוללה חלשה", "המכשיר הופעל
+מחדש", "החיבור השתנה". אנלוגיה: רדיו. המערכת משדרת בתדר מסוים
+(ה-action), ומי שכיוון את הרדיו לתדר הזה (IntentFilter) שומע.</p>
+<p>שתי דרכים לרשום Receiver:</p>
+<ul>
+<li><strong>סטטית</strong>, ב-Manifest: עובדת גם כשהאפליקציה סגורה.
+מאנדרואיד 8 רוב השידורים ה"מרומזים" כבר לא מגיעים לרישום כזה. נשתמש בה
+ביחידה 10 (AlarmManager).</li>
+<li><strong>דינמית</strong>, בקוד:
+<code>⁦registerReceiver(receiver, filter)⁩</code>. עובדת כל עוד הרישום
+פעיל. את השידור <code>⁦ConnectivityManager.CONNECTIVITY_ACTION⁩</code>
+מקבלים רק ברישום דינמי (מאנדרואיד 7). זו הדרך שלנו.</li>
+</ul>
+<p>הכלל: <strong>רושמים ב-onResume, מבטלים ב-onPause.</strong> המסך
+מקשיב רק כשהוא גלוי. שוכחים unregister? ב-Logcat מופיעה שגיאה "Activity
+has leaked IntentReceiver", והמסך ממשיך לקבל שידורים גם כשהוא לא
+גלוי.</p>
+<p><code>⁦CONNECTIVITY_ACTION⁩</code> מסומן deprecated מ-API 28. הוא עדיין
+נשלח ל-Receiver שנרשם בקוד. החלופה המודרנית היא
+<code>⁦registerDefaultNetworkCallback⁩</code> עם
+<code>⁦NetworkCallback⁩</code>. בחרנו ב-BroadcastReceiver כי הוא מופיע
+במחוון בסעיף 10, וכי במפגש 12 של ההשתלמות המרצה אמר שהוא דורש בפרויקטים
+"בדיקת חיבור לאינטרנט עם BroadcastReceiver" כחלק קבוע.</p>
+<p>מאנדרואיד 14, רישום דינמי צריך לציין אם ה-Receiver פתוח לאפליקציות
+אחרות (<code>⁦RECEIVER_EXPORTED⁩</code> או
+<code>⁦RECEIVER_NOT_EXPORTED⁩</code>). יש חריגה: Receiver שמקשיב
+<strong>רק לשידורי מערכת</strong>, כמו שלנו, נרשם בלי הדגל. ככה כתוב
+בתיעוד הרשמי של שינויי ההתנהגות ב-Android 14.</p>
+<p>את ה-Receiver שמנו ב-BaseActivity מיחידה 7. כך כל מסך מקשיב בלי לכתוב
+שורה, וכל מסך יכול לדרוס את <code>⁦onNetworkChanged⁩</code> ולהגיב בדרך
+שלו. זו הורשה ופולימורפיזם, שוב בסעיף 12. ה-Receiver הוא מחלקה פנימית
+אנונימית, ולכן לא מצהירים עליו ב-Manifest.</p>
+<h3 id="httpurlconnection-ההורדה-עצמה">HttpURLConnection: ההורדה
+עצמה</h3>
+<p><code>⁦HttpURLConnection⁩</code> הוא חלק מ-Java עצמה, בלי ספריות.
+הצעדים:</p>
+<ol type="1">
+<li><code>⁦new URL(text)⁩</code> ואז <code>⁦openConnection()⁩</code>,
+וממירים ל-<code>⁦HttpURLConnection⁩</code>.</li>
+<li><code>⁦setRequestMethod("GET")⁩</code>, <code>⁦setConnectTimeout⁩</code>
+ו-<code>⁦setReadTimeout⁩</code>. בלי timeout, אפליקציה עם רשת גרועה מחכה
+דקות.</li>
+<li><code>⁦getResponseCode()⁩</code>: 200 זה הצלחה. 404 כתובת לא קיימת,
+500 שגיאת שרת.</li>
+<li><code>⁦getInputStream()⁩</code> וקריאה שורה אחרי שורה עם
+<code>⁦BufferedReader⁩</code>, בדיוק כמו קריאת קובץ מ-res/raw ביחידה 5.
+הקידוד: UTF-8, אחרת העברית יוצאת סימני שאלה.</li>
+<li><code>⁦disconnect()⁩</code> ב-finally.</li>
+</ol>
+<p>הכל זורק <code>⁦IOException⁩</code> (אין חיבור, timeout, שם שרת לא
+ידוע). את החריגה לא תופסים בתוך המחלקה, אלא מעבירים למעלה עם
+<code>⁦throws⁩</code>, ותופסים במסך, שם מחליטים מה להציג.</p>
+<p>אנדרואיד חוסם http רגיל (בלי s) כברירת מחדל. Hebcal ו-Open-Meteo
+עובדים ב-https, ולכן אין צורך בהגדרות נוספות.</p>
+<h3 id="שמירת-הנתונים-טבלה-שלישית-ו-onupgrade">שמירת הנתונים: טבלה
+שלישית ו-onUpgrade</h3>
+<p>את החגים שומרים בטבלה <code>⁦holidays⁩</code> (תאריך, שם, סוג). למה
+לשמור ולא רק להציג?</p>
+<ol type="1">
+<li><strong>בלי אינטרנט</strong> המסך עדיין עובד, עם הנתונים מהפעם
+הקודמת. במפגש 14 המרצה אמר: "בבחינה אסור לתלות הכל באינטרנט. פעם שרת של
+חברה נסגר ביום הבחינה."</li>
+<li><strong>שימוש בנתונים</strong>: אפשר לעשות JOIN בין הביקורים לחגים.
+הבוחן לא מקבל "הורדתי כי דרשו". בשאילתה <code>⁦getVisitsOnHolidays⁩</code>
+מחברים שלוש טבלאות לפי תאריך, ומציגים אזהרה "ביקור ביום חג". זו ההצדקה
+של הנתונים באפליקציה.</li>
+</ol>
+<p>כאן חוזר הבאג המפורסם מיחידה 6: הוספנו טבלה ב-onCreate, אבל אצל מי
+שכבר התקין את האפליקציה onCreate לא ירוץ שוב. לכן:</p>
+<ul>
+<li>מעלים את <code>⁦DB_VERSION⁩</code> מ-1 ל-2 ב-AllConstants.</li>
+<li>ב-onCreate (התקנה חדשה) יוצרים את שלוש הטבלאות.</li>
+<li>ב-onUpgrade (התקנה ישנה) יוצרים רק את הטבלה החדשה, והביקורים
+נשמרים.</li>
+<li><code>⁦CREATE TABLE IF NOT EXISTS⁩</code> מגן מפני יצירה כפולה.</li>
+</ul>
+<p>זו הפעם הראשונה ש-onUpgrade כתוב באמת. במפגש 10 המרצה אמר שבתעשייה זו
+הפעולה הכי חשובה, ושבבגרות היא בדרך כלל ריקה. כאן יש סיבה אמיתית למלא
+אותה, והתלמידים רואים את זה עובד על המכשיר שלהם, בלי למחוק את
+האפליקציה.</p>
+<p>שמירת הרשימה ב-<strong>transaction</strong>:
+<code>⁦beginTransaction⁩</code>, מחיקה והכנסות,
+<code>⁦setTransactionSuccessful⁩</code>, ו-<code>⁦endTransaction⁩</code>
+ב-finally. אם משהו נכשל באמצע, הכל מתבטל, ולא נשארים עם חצי רשימה. גם
+מהיר בהרבה מעשרות insert נפרדים.</p>
+<h3 id="טיפול-בשגיאות-ובלי-אינטרנט">טיפול בשגיאות ובלי אינטרנט</h3>
+<p>תרחישים שכל אפליקציה צריכה לעבור לפני בחינה:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מצב</th>
+<th>מה המשתמש רואה אצלנו</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מצב טיסה לפני לחיצה</td>
+<td>הכפתור כבוי, הודעה "אין אינטרנט, מוצגים השמורים"</td>
+</tr>
+<tr class="even">
+<td>ניתוק באמצע הורדה</td>
+<td>IOException, הודעה "ההורדה נכשלה", הרשימה השמורה נשארת</td>
+</tr>
+<tr class="odd">
+<td>השרת מחזיר שגיאה (למשל 500)</td>
+<td>IOException עם קוד התשובה, אותה הודעה</td>
+</tr>
+<tr class="even">
+<td>השרת מחזיר משהו שאינו JSON</td>
+<td>JSONException, הודעה "התשובה לא בפורמט הצפוי"</td>
+</tr>
+<tr class="odd">
+<td>הפעלה ראשונה בלי אינטרנט</td>
+<td>רשימה ריקה והודעה, בלי קריסה</td>
+</tr>
+</tbody>
+</table>
+<h2 id="מהלך-השיעורים">מהלך השיעורים</h2>
+<h3 id="שיעור-1-ה-ui-thread-וה-anr">שיעור 1: ה-UI Thread וה-ANR</h3>
+<p><strong>מטרה:</strong> התלמידים רואים ומרגישים מסך תקוע, ומבינים
+למה.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): "מה קורה כשאפליקציה נתקעת?" אוספים חוויות. מציגים את
+הודעת ANR בצילום מסך.</li>
+<li>הדגמה (20): בונים את המסך הראשי של יחידה 8 עם כפתור "תקיעה". לוחצים,
+ואז נוגעים במסך כמה פעמים בזמן התקיעה. אחרי כ-5 שניות מופיעה הודעת ANR.
+מראים שגם הטקסט "עובד..." לא הופיע: המסך לא יכול להתעדכן כשהפקיד
+עסוק.</li>
+<li>דיון (15): אנלוגיית הפקיד היחיד. רושמים את שני הכללים על הלוח: (1)
+עבודה איטית לא ב-UI Thread. (2) רק ה-UI Thread נוגע במסך.</li>
+<li>עבודה (35): בתרגיל 1 ו-2 של דף העבודה התלמידים מסבירים ומוצאים
+שגיאות. אחר כך כל תלמיד מוסיף כפתור "תקיעה" לאפליקציית התרגול ורואה ANR
+בעצמו.</li>
+<li>סיכום (10): "מה איטי?" רשימה: רשת, מסד, קובץ, חישוב ארוך.</li>
+</ul>
+<p>ה-layout של המסך הראשי (<code>⁦activity_main.xml⁩</code>): LinearLayout
+אנכי עם שורת סטטוס של החיבור (<code>⁦tvNetStatus⁩</code>), כותרת, מונה
+(<code>⁦tvCounter⁩</code>), ארבעה כפתורים (<code>⁦bFreeze⁩</code>,
+<code>⁦bThread⁩</code>, <code>⁦bExecutor⁩</code>, <code>⁦bAsyncTask⁩</code>)
+ו-ListView לביקורים (<code>⁦lvVisits⁩</code>) עם
+<code>⁦layout_weight="1"⁩</code>. כל הצבעים מ-colors.xml.</p>
+<p>הפעולה הגרועה, בכוונה:</p>
+<pre><code>    // BAD on purpose: 6 seconds of work on the UI thread. The screen freezes.
+    // After about 5 seconds of a touch with no answer, Android shows &quot;isn&#39;t responding&quot; (ANR).
+    private void freezeTheScreen() {
+        tvCounter.setText(R.string.counter_freeze); // will not even show: the screen cannot redraw
+        try {
+            Thread.sleep(6000);
+        } catch (InterruptedException e) {
+            // nothing
+        }
+        tvCounter.setText(R.string.counter_after_freeze);
+    }</code></pre>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>ANR לא מופיע אם לא נוגעים במסך. ההגדרה היא "אירוע קלט שלא נענה". לכן
+בהדגמה נוגעים שוב בזמן התקיעה.</li>
+<li><code>⁦Thread.sleep(6000)⁩</code> מדמה עבודה איטית. בעולם האמיתי זו
+הורדה או שאילתה.</li>
+<li>הקוד הזה הוא דוגמה רעה. מסמנים בהערה BAD, ומשאירים אותו באפליקציה
+כדי להשוות.</li>
+</ul>
+<h3 id="שיעור-2-thread-ו-handler">שיעור 2: Thread ו-Handler</h3>
+<p><strong>מטרה:</strong> אותה עבודה איטית, בלי לתקוע את המסך.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): "מה יקרה?" (שקף u08-s04): Thread שכותב ישר
+ל-TextView.</li>
+<li>הדגמה (30): כותבים את countWithThread בשלבים. קודם Thread עם setText
+ישיר, מריצים, וקורסים עם CalledFromWrongThreadException. קוראים יחד את
+ההודעה ב-Logcat. אחר כך מוסיפים Handler ו-post. מראים את שגיאת
+הקומפילציה כשמשתמשים ב-i בתוך ה-Runnable, ופותרים עם
+<code>⁦final int count = i⁩</code>.</li>
+<li>עבודה (40): תרגיל 3 בדף העבודה.</li>
+<li>סיכום (10): "start או run?" כל תלמיד מנחש מה יקרה עם run, ומריצים
+לבדוק.</li>
+</ul>
+<pre><code>    // GOOD: Thread does the slow work, Handler carries each result back to the UI thread
+    private void countWithThread() {
+        bThread.setEnabled(false); // &quot;lock the button&quot; like the CountDownTimer in unit 2
+        Thread worker = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                for (int i = 1; i &lt;= 5; i++) {
+                    try {
+                        Thread.sleep(1000); // pretend to work for one second
+                    } catch (InterruptedException e) {
+                        return;
+                    }
+                    final int count = i; // a variable used inside the inner class must be final
+                    handler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            tvCounter.setText(getString(R.string.counter_value, count)); // UI thread
+                        }
+                    });
+                }
+                handler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        bThread.setEnabled(true);
+                    }
+                });
+            }
+        });
+        worker.start(); // start(), not run(): run() would work on the UI thread
+    }</code></pre>
+<p>ה-Handler הוא שדה בראש המחלקה:
+<code>⁦Handler handler = new Handler(Looper.getMainLooper());⁩</code>.</p>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li><code>⁦Looper.getMainLooper()⁩</code>: ה-Handler שולח ל-UI Thread. בלי
+הפרמטר יש אזהרה (deprecated), וזה גם פחות ברור.</li>
+<li>נעילת הכפתור בזמן העבודה, כמו ב-CountDownTimer ביחידה 2. אחרת לוחצים
+חמש פעמים ומקבלים חמישה Threads.</li>
+<li><code>⁦getString⁩</code> עובד גם מתוך Runnable, כי הוא שייך
+ל-Activity.</li>
+</ul>
+<h3 id="שיעור-3-executorservice">שיעור 3: ExecutorService</h3>
+<p><strong>מטרה:</strong> במקום Thread חדש בכל פעם, עובד קבוע עם
+תור.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): לוחצים מהר עשר פעמים על כפתור שמפעיל Thread (בלי נעילה).
+מה קרה? עשרה Threads. "איך נבטיח שמשימה אחת רצה בכל פעם?"</li>
+<li>הדגמה (25): שני השדות (executor ו-handler),
+<code>⁦executor.execute⁩</code>, ו-shutdown ב-onDestroy. משווים: Thread
+מול execute, הקוד כמעט זהה.</li>
+<li>עבודה (45): תרגיל 4 (המרה מ-Thread ל-ExecutorService).</li>
+<li>סיכום (10): אנלוגיה: "Thread הוא שליח חד־פעמי. Executor הוא עובד
+קבוע עם סל משימות."</li>
+</ul>
+<pre><code>    HelpDB db;
+    // The &quot;worker&quot; that runs jobs in the background (one thread, jobs wait in a line)
+    ExecutorService executor = Executors.newSingleThreadExecutor();
+    // The &quot;messenger&quot; back to the UI thread
+    Handler handler = new Handler(Looper.getMainLooper());</code></pre>
+<p>וב-onCreate, אחרי initComponents, נתוני הדוגמה ממולאים ברקע:
+<code>⁦executor.execute(new Runnable() { ... DemoData.fillIfEmpty(db); ... });⁩</code>.</p>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>ה-executor וה-handler הם שדות. יוצרים אותם פעם אחת למסך.</li>
+<li><code>⁦newSingleThreadExecutor⁩</code>: משימה אחת בכל פעם, לפי הסדר.
+גם נתוני הדוגמה ממלאים את המסד ברקע.</li>
+<li>shutdown ב-onDestroy: אחרת העובד ממשיך לחיות אחרי שהמסך נסגר.</li>
+</ul>
+<h3 id="שיעור-4-helpdb-ברקע">שיעור 4: HelpDB ברקע</h3>
+<p><strong>מטרה:</strong> טעינת הביקורים מהמסד עוברת לרקע. זה הדפוס
+שילווה את התלמידים עד הבגרות.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): מזכירים את loadVisits מיחידה 7, שקראה ל-db.getAllVisits
+ב-UI Thread. "עם 5 ביקורים זה מהיר. עם 5,000?"</li>
+<li>הדגמה (25): loadVisitsInBackground. מסמנים בצבעים על הלוח: ירוק לרקע
+(קריאה למסד), כחול ל-UI (adapter ו-setText).</li>
+<li>עבודה (45): תרגיל 5: התלמידים מעבירים את טעינת הרשימה ואת השמירה של
+אימון לרקע באפליקציית התרגול.</li>
+<li>סיכום (10): כלל לפרויקט: "כל קריאה ל-db בתוך execute. כל נגיעה במסך
+בתוך post."</li>
+</ul>
+<pre><code>    // The main pattern of the course: ExecutorService for the work, Handler for the screen
+    private void loadVisitsInBackground() {
+        tvCounter.setText(R.string.loading);
+        executor.execute(new Runnable() {
+            @Override
+            public void run() {
+                // Background thread: database work is allowed here, the screen is not
+                final ArrayList&lt;Visit&gt; visits = db.getAllVisits();
+                handler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        // UI thread again: now we may touch the views
+                        lvVisits.setAdapter(new ArrayAdapter&lt;&gt;(context, R.layout.row_text, visits));
+                        tvCounter.setText(getString(R.string.visits_loaded, visits.size()));
+                    }
+                });
+            }
+        });
+    }</code></pre>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li><code>⁦final ArrayList&lt;Visit&gt; visits⁩</code>: שוב final, כי
+משתמשים ברשימה בתוך ה-Runnable השני.</li>
+<li>אם ה-Fragment או ה-Activity נסגרו בזמן שהרקע עבד, ה-post עלול לגעת
+במסך שכבר לא קיים. בפרויקטים קטנים זה נדיר. מי שרוצה להגן: לבדוק
+<code>⁦isFinishing()⁩</code> בתחילת ה-Runnable של ה-post.</li>
+<li>שמירה (insert) עובדת באותו דפוס. אם אין מה להציג אחריה, מספיק Toast
+בתוך post.</li>
+</ul>
+<h3 id="שיעור-5-asynctask-הסבר-בלבד">שיעור 5: AsyncTask – הסבר בלבד</h3>
+<p><strong>מטרה:</strong> התלמידים מכירים את AsyncTask, יודעים להסביר
+אותה לבוחן, ויודעים שהיא מיושנת.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): "בקוד שתמצאו ברשת, בעיקר ישן, תראו AsyncTask. מה
+היא?"</li>
+<li>הסבר (25): שלושת השלבים על הלוח, ואז הקוד. מריצים את הכפתור במסך
+הראשי.</li>
+<li>דיון (15): טבלת ההשוואה (רקע למורה). למה AsyncTask הפכה
+ל-deprecated? (קל לטעות בה עם סיבוב מסך ודליפת זיכרון, ו-Google המליצה
+על java.util.concurrent.)</li>
+<li>עבודה (30): חזרה על תרגילים 3–5 למי שלא סיים. תלמידים חזקים: לכתוב
+את ספירת השיעור השני כ-AsyncTask.</li>
+<li>סיכום (10): כל תלמיד כותב במשפט אחד מה רץ ב-UI Thread ומה ברקע
+ב-AsyncTask.</li>
+</ul>
+<pre><code>// AsyncTask: deprecated since API 30, shown only because it is still in the marking guide (10.4).
+// Three stages: before the background, in the background, after the background.
+public class CountAsyncTask extends AsyncTask&lt;Integer, Integer, String&gt; {
+
+    private TextView tvCounter;
+
+    public CountAsyncTask(TextView tvCounter) {
+        this.tvCounter = tvCounter;
+    }
+
+    @Override
+    protected void onPreExecute() {          // UI thread, before
+        tvCounter.setText(&quot;AsyncTask: start&quot;);
+    }
+
+    @Override
+    protected String doInBackground(Integer... params) {   // background thread
+        int seconds = params[0];
+        for (int i = 1; i &lt;= seconds; i++) {
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                return &quot;AsyncTask: stopped&quot;;
+            }
+            publishProgress(i);              // sends i to onProgressUpdate
+        }
+        return &quot;AsyncTask: done&quot;;
+    }
+
+    @Override
+    protected void onProgressUpdate(Integer... values) {   // UI thread, during
+        tvCounter.setText(&quot;AsyncTask: &quot; + values[0]);
+    }
+
+    @Override
+    protected void onPostExecute(String result) {          // UI thread, after
+        tvCounter.setText(result);
+    }
+}</code></pre>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>שלושה טיפוסים בסוגריים המשולשים: מה נכנס, מה מדווח בדרך, מה
+יוצא.</li>
+<li><code>⁦doInBackground⁩</code> הוא היחיד שרץ ברקע. בו אסור לגעת
+במסך.</li>
+<li>Android Studio מסמן את המחלקה בקו חוצה (deprecated). זה בסדר, הקוד
+עדיין עובד.</li>
+</ul>
+<h3 id="שיעור-6-מה-זה-api-ו-json">שיעור 6: מה זה API ו-JSON</h3>
+<p><strong>מטרה:</strong> התלמידים קוראים JSON אמיתי ומבינים את המבנה
+לפני שכותבים קוד.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (15): פותחים את כתובת Hebcal בדפדפן. "מה אתם רואים? איפה
+התאריך של פורים?" מסמנים סוגריים מסולסלים ומרובעים.</li>
+<li>הסבר (20): אובייקט ומערך. משנים בכתובת את year ואת i=on, ורואים
+שהתשובה משתנה. זה ה-API.</li>
+<li>עבודה (35): תרגיל 9 בדף העבודה: קריאת JSON ביד. אחר כך התלמידים
+פותחים בדפדפן את כתובת Open-Meteo של אפליקציית התרגול, ומסמנים את
+המערכים.</li>
+<li>הדגמה (10): מוסיפים את שתי ההרשאות ל-Manifest.</li>
+<li>סיכום (10): כל תלמיד כותב את המסלול: <code>⁦root⁩</code> ואז
+<code>⁦items⁩</code> ואז <code>⁦getJSONObject(i)⁩</code> ואז
+<code>⁦getString("date")⁩</code>.</li>
+</ul>
+<p>ההתחלה של ה-Manifest ביחידה 8:</p>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+
+    &lt;!-- Unit 8: internet, and permission to ask &quot;is there a connection?&quot; --&gt;
+    &lt;!-- Both are &quot;normal&quot; permissions: no runtime dialog, the Manifest is enough --&gt;
+    &lt;uses-permission android:name=&quot;android.permission.INTERNET&quot; /&gt;
+    &lt;uses-permission android:name=&quot;android.permission.ACCESS_NETWORK_STATE&quot; /&gt;</code></pre>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>ה-API לא מחזיר רק חגים. יש בו גם פרשות שבוע, הדלקת נרות ועוד, לפי
+הפרמטרים. לכן בפענוח מסננים לפי <code>⁦category⁩</code>.</li>
+<li>כל API משתנה עם הזמן. לפני שמלמדים, פותחים את הכתובת ובודקים שהמבנה
+לא השתנה.</li>
+<li>מקור המידע נכתב באפליקציה ובספר (CC BY 4.0).</li>
+</ul>
+<h3 id="שיעור-7-בדיקת-חיבור">שיעור 7: בדיקת חיבור</h3>
+<p><strong>מטרה:</strong> פעולה אחת <code>⁦isOnline⁩</code> שעונה "יש
+אינטרנט?".</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): "מה יקרה אם נלחץ 'הורד' במצב טיסה?" רושמים השערות.</li>
+<li>הדגמה (25): NetworkUtil, ושורת סטטוס במסך הראשי שמתעדכנת ב-onResume.
+מפעילים מצב טיסה, יוצאים וחוזרים למסך.</li>
+<li>עבודה (45): תרגיל 7. התלמידים מוסיפים NetworkUtil לאפליקציית התרגול
+ושורת סטטוס.</li>
+<li>סיכום (10): "למה 'יש רשת' לא אומר 'השרת יענה'?"</li>
+</ul>
+<pre><code>package com.myschool.visitdiary;
+
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+
+// Is there internet right now? Needs ACCESS_NETWORK_STATE in the Manifest.
+public class NetworkUtil {
+
+    public static boolean isOnline(Context context) {
+        ConnectivityManager cm = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (cm == null) {
+            return false;
+        }
+        Network network = cm.getActiveNetwork();     // the network in use now (wifi, cellular...)
+        if (network == null) {
+            return false;                            // airplane mode, or no network at all
+        }
+        NetworkCapabilities caps = cm.getNetworkCapabilities(network);
+        return caps != null &amp;&amp; caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+    }
+}</code></pre>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>מחלקה עם פעולה סטטית: אין צורך ליצור עצם. כמו
+<code>⁦Math.max⁩</code>.</li>
+<li><code>⁦ACCESS_NETWORK_STATE⁩</code> ב-Manifest. בלעדיה
+<code>⁦getActiveNetwork⁩</code> זורק SecurityException.</li>
+<li>בשלב הזה הסטטוס מתעדכן רק כשחוזרים למסך. בשיעור הבא נגרום לו להתעדכן
+מיד.</li>
+</ul>
+<h3 id="שיעור-8-broadcastreceiver-דינמי">שיעור 8: BroadcastReceiver
+דינמי</h3>
+<p><strong>מטרה:</strong> המסך מגיב מיד כשהחיבור משתנה.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): אנלוגיית הרדיו. "אילו שידורים מערכת יכולה לשלוח?"
+(סוללה, טעינה, שעון, חיבור, הפעלה מחדש.)</li>
+<li>הדגמה (30): ה-Receiver ב-BaseActivity, register ב-onResume,
+unregister ב-onPause, ו-onNetworkChanged. דורסים ב-MainActivity. מפעילים
+ומכבים מצב טיסה בזמן שהמסך פתוח: הסטטוס משתנה מיד.</li>
+<li>ניסוי (10): מוחקים את unregisterReceiver, עוברים מסך, ומראים את
+ההודעה האדומה ב-Logcat. מחזירים.</li>
+<li>עבודה (30): תרגיל 8.</li>
+<li>סיכום (10): שאלת בוחן: "איך האפליקציה שלך יודעת שהאינטרנט
+נותק?"</li>
+</ul>
+<pre><code>// Every screen extends BaseActivity: one options menu, and one receiver that hears network changes.
+public class BaseActivity extends AppCompatActivity {
+
+    // ---------- the network &quot;radio&quot; (BroadcastReceiver) ----------
+    // The system announces &quot;the connection changed&quot;. Every screen that is open hears it.
+    private BroadcastReceiver networkReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            onNetworkChanged(NetworkUtil.isOnline(context));
+        }
+    };
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Dynamic registration: listen only while the screen is visible.
+        // CONNECTIVITY_ACTION is deprecated (API 28) but still sent to receivers registered in code.
+        IntentFilter filter = new IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION);
+        registerReceiver(networkReceiver, filter); // a system broadcast: no export flag needed
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        unregisterReceiver(networkReceiver); // every register needs an unregister
+    }
+
+    // Default reaction. A screen can override it (HolidaysActivity does).
+    protected void onNetworkChanged(boolean online) {
+        if (!online) {
+            Toast.makeText(this, R.string.net_lost, Toast.LENGTH_SHORT).show();
+        }
+    }</code></pre>
+<p>במסך הראשי <code>⁦onResume⁩</code> קורא ל-<code>⁦super.onResume()⁩</code>
+ואז מציג את מצב החיבור, ו-<code>⁦onNetworkChanged⁩</code> דרוס כך שיעדכן
+את <code>⁦tvNetStatus⁩</code>.</p>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li><code>⁦super.onResume()⁩</code> ב-MainActivity חובה, אחרת ה-Receiver
+לא נרשם.</li>
+<li>כשנרשמים, השידור האחרון יכול להגיע מיד, ולכן onReceive רץ גם בכניסה
+למסך. בגלל זה גם קוראים ל-isOnline ב-onResume, כדי לא לתלות הכל
+בשידור.</li>
+<li>ה-Receiver הוא מחלקה פנימית, לא מוצהר ב-Manifest. Receiver סטטי
+ב-Manifest נלמד ביחידה 10.</li>
+<li><code>⁦onReceive⁩</code> רץ ב-UI Thread. מותר לגעת בו במסך, ואסור
+לעשות בו עבודה ארוכה.</li>
+</ul>
+<h3 id="שיעור-9-httpurlconnection">שיעור 9: HttpURLConnection</h3>
+<p><strong>מטרה:</strong> מחלקה אחת שמורידה טקסט מכתובת.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): מה קורה בדפדפן כשכותבים כתובת? בקשה, תשובה, קוד 200,
+גוף.</li>
+<li>הדגמה (30): HolidayDownloader. קודם מנסים לקרוא לו ישירות ממאזין
+(בלי רקע) ומקבלים NetworkOnMainThreadException. אחר כך מעבירים לתוך
+execute ומדפיסים ל-Logcat את 200 התווים הראשונים.</li>
+<li>עבודה (40): התלמידים כותבים ForecastDownloader באפליקציית התרגול
+ומדפיסים ל-Logcat.</li>
+<li>סיכום (10): "מה זה timeout ולמה הוא חשוב בבחינה?"</li>
+</ul>
+<pre><code>// Downloads text from the internet. Must run in a background thread:
+// on the UI thread Android throws NetworkOnMainThreadException.
+public class HolidayDownloader {
+
+    public static String buildUrl(int year) {
+        return AllConstants.HEBCAL_URL + year;
+    }
+
+    public static String download(int year) throws IOException {
+        HttpURLConnection conn = null;
+        try {
+            URL url = new URL(buildUrl(year));
+            conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod(&quot;GET&quot;);
+            conn.setConnectTimeout(AllConstants.TIMEOUT_MS); // wait at most 10 s to connect
+            conn.setReadTimeout(AllConstants.TIMEOUT_MS);    // and at most 10 s for the answer
+
+            int code = conn.getResponseCode();               // 200 = OK
+            if (code != HttpURLConnection.HTTP_OK) {
+                throw new IOException(&quot;Server answered &quot; + code);
+            }
+            return readAll(conn.getInputStream());
+        } finally {
+            if (conn != null) {
+                conn.disconnect();
+            }
+        }
+    }</code></pre>
+<p>הפעולה הפרטית <code>⁦readAll(InputStream in)⁩</code> קוראת את הזרם עם
+<code>⁦BufferedReader⁩</code>
+ו-<code>⁦InputStreamReader(in, StandardCharsets.UTF_8)⁩</code>, שורה אחרי
+שורה לתוך StringBuilder, וסוגרת ב-finally. בדיוק כמו קובץ מ-res/raw
+ביחידה 5.</p>
+<p>ב-AllConstants הכתובת היא הקבוע <code>⁦HEBCAL_URL⁩</code> (בלי השנה),
+ו-<code>⁦TIMEOUT_MS = 10000⁩</code>.</p>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li><code>⁦throws IOException⁩</code>: המחלקה לא מחליטה מה להציג. המסך
+מחליט.</li>
+<li><code>⁦finally⁩</code> עם disconnect: רץ גם בהצלחה וגם בשגיאה.</li>
+<li><code>⁦StandardCharsets.UTF_8⁩</code>: אחרת "פורים" מגיע
+כג'יבריש.</li>
+<li>הכתובת בקבוע. השנה מתווספת בסוף, כי היא משתנה.</li>
+</ul>
+<h3 id="שיעור-10-פענוח-json-עם-org.json">שיעור 10: פענוח JSON עם
+org.json</h3>
+<p><strong>מטרה:</strong> מהטקסט לרשימת עצמים מסוג Holiday.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): מחזירים את ה-JSON מהדפדפן. "איזה עצם Java מתאים לפריט
+אחד?" בונים יחד את המחלקה Holiday.</li>
+<li>הדגמה (30): HolidayParser. מסבירים get מול opt, וסינון לפי
+category.</li>
+<li>הדגמה (15): בדיקה על המחשב, בלי טלפון: קובץ JSON שמור ותוכנית main
+קצרה (בתיקייה <code>⁦jvm-test⁩</code>). מריצים, ובודקים גם JSON שבור.</li>
+<li>עבודה (25): תרגיל 10: ForecastParser לאפליקציית התרגול.</li>
+<li>סיכום (10): "למה המחלקה שמפענחת לא מכירה את המסך ולא את הרשת?"
+(הפרדת לוגיקה מתצוגה, סעיף 12. אפשר לבדוק אותה לבד.)</li>
+</ul>
+<pre><code>// Turns the JSON text from Hebcal into a list of Holiday objects.
+// No Android classes here, so it can be tested with plain java on the computer.
+public class HolidayParser {
+
+    public static ArrayList&lt;Holiday&gt; parse(String json) throws JSONException {
+        ArrayList&lt;Holiday&gt; list = new ArrayList&lt;&gt;();
+        JSONObject root = new JSONObject(json);       // { ... }  the whole answer
+        JSONArray items = root.getJSONArray(&quot;items&quot;); // [ ... ]  the list of events
+
+        for (int i = 0; i &lt; items.length(); i++) {
+            JSONObject item = items.getJSONObject(i);
+            // Only holidays (Hebcal can also send candle times, Torah portions and more)
+            if (!item.optString(&quot;category&quot;).equals(&quot;holiday&quot;)) {
+                continue;
+            }
+            String date = item.getString(&quot;date&quot;);           // &quot;2027-03-23&quot;
+            if (date.length() &gt; 10) {
+                date = date.substring(0, 10);                // keep only yyyy-MM-dd
+            }
+            // Hebrew name if there is one, otherwise the English title
+            String title = item.optString(&quot;hebrew&quot;, item.getString(&quot;title&quot;));
+            String kind = item.optString(&quot;subcat&quot;, &quot;&quot;);
+            list.add(new Holiday(date, title, kind));
+        }
+        return list;
+    }
+}</code></pre>
+<p>המחלקה <code>⁦Holiday⁩</code> פשוטה: שלושה שדות (date, title, kind),
+בנאי, getters, <code>⁦getDisplayDate()⁩</code> שהופך
+<code>⁦yyyy-MM-dd⁩</code> ל-<code>⁦dd/MM/yyyy⁩</code>,
+ו-<code>⁦toString()⁩</code> שמחזיר תאריך ושם, בשביל ה-ArrayAdapter.</p>
+<p>בדיקה במחשב. קובץ הבדיקה <code>⁦jvm-test/HolidayParserTest.java⁩</code>
+קורא את <code>⁦jvm-test/hebcal-sample.json⁩</code>. צריך ספריית org.json
+"אמיתית": ה-android.jar של ה-SDK מכיל רק שלדים שזורקים
+<code>⁦RuntimeException: Stub!⁩</code> כשמריצים אותם במחשב. מורידים את
+<code>⁦json.jar⁩</code> של org.json מ-Maven Central (הקבוצה
+<code>⁦org.json⁩</code>, הספרייה <code>⁦json⁩</code>), ומריצים מתיקיית
+<code>⁦code/u08-visitdiary⁩</code>:</p>
+<pre><code>javac -encoding UTF-8 -d out -cp json.jar app/src/main/java/com/myschool/visitdiary/Holiday.java app/src/main/java/com/myschool/visitdiary/HolidayParser.java jvm-test/HolidayParserTest.java
+java -cp out:json.jar HolidayParserTest jvm-test/hebcal-sample.json</code></pre>
+<p>(ב-Windows מפרידים ב-<code>⁦;⁩</code> במקום <code>⁦:⁩</code>. בערכה
+הבדיקה הורצה מול org.json שבתוך android-all של Robolectric, שהוא הקוד של
+אנדרואיד עצמו.)</p>
+<p>הפלט הצפוי (חמישה חגים, הפרשה והדלקת הנרות סוננו):</p>
+<pre><code>holidays: 5
+2027-01-23 | ט״ו בִּשְׁבָט | minor | 23/01/2027   ט״ו בִּשְׁבָט
+2027-03-22 | ערב פורים | major | 22/03/2027   ערב פורים
+2027-03-23 | פורים | major | 23/03/2027   פורים
+2027-04-17 | יום העליה | modern | 17/04/2027   יום העליה
+2027-04-21 | Erev Pesach | major | 21/04/2027   Erev Pesach
+broken JSON -&gt; JSONException: OK</code></pre>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>הפריט האחרון בדוגמה בלי <code>⁦hebrew⁩</code>, ולכן מוצג השם באנגלית.
+זה <code>⁦optString⁩</code> עם ברירת מחדל.</li>
+<li><code>⁦date.substring(0, 10)⁩</code>: יש פריטים שהתאריך שלהם כולל שעה.
+אנחנו רוצים <code>⁦yyyy-MM-dd⁩</code>, כמו בטבלת הביקורים, כדי שה-JOIN
+יעבוד.</li>
+<li>המחלקה לא מכירה Context. לכן אפשר לבדוק אותה במחשב. זה גם מה שהמרצה
+קרא לו "מלכודת לבוחן" חיובית: הבוחן שואל "איך בדקת?" והתלמיד מראה.</li>
+</ul>
+<h3 id="שיעור-11-שמירה-במסד">שיעור 11: שמירה במסד</h3>
+<p><strong>מטרה:</strong> החגים נשמרים בטבלה חדשה, בלי לאבד את הביקורים
+הקיימים.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): "הוספנו טבלה ב-onCreate. מה יקרה בטלפון שכבר מותקנת בו
+האפליקציה?" (יחידה 6: היא לא תיווצר, וקריסה "no such table".)</li>
+<li>הדגמה (30): קבועים חדשים, DB_VERSION=2, createHolidaysTable,
+onUpgrade, replaceHolidays עם transaction, getHolidaysFrom. מתקינים את
+הגרסה החדשה <strong>מעל</strong> הגרסה של יחידה 7, ובודקים ב-DB Browser
+שהביקורים נשארו והטבלה החדשה קיימת.</li>
+<li>עבודה (40): תרגיל 11: טבלת forecast באפליקציית התרגול.</li>
+<li>סיכום (10): "מה עושה setTransactionSuccessful? מה יקרה בלעדיו?" (הכל
+מתבטל.)</li>
+</ul>
+<p>ב-onCreate נוספה בסוף השורה <code>⁦createHolidaysTable(db);⁩</code>,
+והפעולה הפרטית <code>⁦createHolidaysTable⁩</code> מריצה
+<code>⁦CREATE TABLE IF NOT EXISTS holidays (...)⁩</code> עם ארבע עמודות.
+וה-onUpgrade:</p>
+<pre><code>    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        // Unit 8: DB_VERSION went from 1 to 2. Phones that already have version 1
+        // keep their places and visits, and only get the new table.
+        if (oldVersion &lt; 2) {
+            createHolidaysTable(db);
+        }
+    }</code></pre>
+<p>השמירה עם transaction:</p>
+<pre><code>    // ---------- holidays (unit 8) ----------
+    // Deletes the old holidays and saves the new list. A transaction = all or nothing.
+    public void replaceHolidays(ArrayList&lt;Holiday&gt; holidays) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            db.delete(TABLE_HOLIDAYS, null, null);
+            for (Holiday h : holidays) {
+                ContentValues cv = new ContentValues();
+                cv.put(HOLIDAY_DATE, h.getDate());
+                cv.put(HOLIDAY_TITLE, h.getTitle());
+                cv.put(HOLIDAY_KIND, h.getKind());
+                db.insert(TABLE_HOLIDAYS, null, cv);
+            }
+            db.setTransactionSuccessful(); // without this line endTransaction cancels everything
+        } finally {
+            db.endTransaction();
+            db.close();
+        }
+    }</code></pre>
+<p>הקריאה <code>⁦getHolidaysFrom(fromDate)⁩</code> בנויה כמו getAllPlaces
+מיחידה 6, עם תנאי <code>⁦holiday_date &gt;= ?⁩</code> ומיון לפי תאריך.</p>
+<p>ב-AllConstants נוספו קבועים לטבלה (<code>⁦TABLE_HOLIDAYS⁩</code>,
+<code>⁦HOLIDAY_ID⁩</code>, <code>⁦HOLIDAY_DATE⁩</code>,
+<code>⁦HOLIDAY_TITLE⁩</code>, <code>⁦HOLIDAY_KIND⁩</code>),
+ו-<code>⁦DB_VERSION⁩</code> עלה מ-1 ל-2.</p>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>אותו פורמט תאריך <code>⁦yyyy-MM-dd⁩</code> בשתי הטבלאות. רק כך אפשר
+להשוות ולמיין.</li>
+<li><code>⁦CREATE TABLE IF NOT EXISTS⁩</code> מונע קריסה אם הטבלה כבר
+קיימת.</li>
+<li>replace ולא insert: כל הורדה מחליפה את הרשימה, ולא מכפילה אותה.</li>
+<li>זו גם ההזדמנות לחזור על onUpgrade לקראת הבחינה: "מה תעשה אם תצטרך
+עמודה חדשה אחרי שהאפליקציה כבר אצל משתמשים?"</li>
+</ul>
+<h3 id="שיעור-12-שימוש-בנתונים-שגיאות-ומצב-בלי-אינטרנט">שיעור 12: שימוש
+בנתונים, שגיאות ומצב בלי אינטרנט</h3>
+<p><strong>מטרה:</strong> מסך החגים המלא: הורדה ברקע, שמירה, הצגה מהמסד,
+אזהרה על ביקורים ביום חג, והתנהגות נכונה בכל תקלה.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): "הורדנו חגים. בשביל מה?" הבוחן לא מקבל "הורדתי כי
+דרשו".</li>
+<li>הדגמה (30): getVisitsOnHolidays (JOIN של שלוש טבלאות). מסך החגים:
+downloadHolidays ו-loadSavedHolidays. בנתוני הדוגמה יש ביקור
+ב-23/03/2027, פורים, והאזהרה מופיעה.</li>
+<li>תרגיל בדיקות (25): כל זוג עובר על טבלת התרחישים (רקע למורה) עם
+הטלפון: מצב טיסה, ניתוק באמצע (מכבים ויפי מיד אחרי הלחיצה), כתובת שגויה
+(משנים זמנית את הקבוע ל-hebcal.com/xxx כדי לקבל 404).</li>
+<li>סיכום (25): הכנה לבחינה: שאלות בוחן מהסעיף "קשר למחוון". כל תלמיד
+עונה על אחת בעל פה.</li>
+</ul>
+<p>השאילתה שמשתמשת בנתונים:</p>
+<pre><code>    // Using the downloaded data: visits that fall on a holiday (JOIN of three tables)
+    public ArrayList&lt;String&gt; getVisitsOnHolidays() {
+        ArrayList&lt;String&gt; lines = new ArrayList&lt;&gt;();
+        String sql = &quot;SELECT p.&quot; + PLACE_NAME + &quot;, v.&quot; + VISIT_DATE + &quot;, h.&quot; + HOLIDAY_TITLE
+                + &quot; FROM &quot; + TABLE_VISITS + &quot; v&quot;
+                + &quot; JOIN &quot; + TABLE_PLACES + &quot; p ON v.&quot; + VISIT_PLACE + &quot; = p.&quot; + PLACE_ID
+                + &quot; JOIN &quot; + TABLE_HOLIDAYS + &quot; h ON v.&quot; + VISIT_DATE + &quot; = h.&quot; + HOLIDAY_DATE
+                + &quot; ORDER BY v.&quot; + VISIT_DATE;
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery(sql, null);
+        c.moveToFirst();
+        while (!c.isAfterLast()) {
+            lines.add(c.getString(0) + &quot;, &quot; + c.getString(1) + &quot;: &quot; + c.getString(2));
+            c.moveToNext();
+        }
+        c.close();
+        db.close();
+        return lines;
+    }</code></pre>
+<p>מסך החגים, ההורדה (החלק שרץ ברקע):</p>
+<pre><code>    private void downloadHolidays() {
+        if (!NetworkUtil.isOnline(context)) {
+            Toast.makeText(context, R.string.offline_saved, Toast.LENGTH_LONG).show();
+            return;
+        }
+        pbLoading.setVisibility(View.VISIBLE);
+        bDownload.setEnabled(false);
+        tvStatus.setText(R.string.downloading);
+        final int year = Calendar.getInstance().get(Calendar.YEAR);
+
+        executor.execute(new Runnable() {
+            @Override
+            public void run() {
+                // ---- background thread: network + JSON + database ----
+                int errorText = 0; // 0 = no error
+                int count = 0;
+                try {
+                    ArrayList&lt;Holiday&gt; all = new ArrayList&lt;&gt;();
+                    // This year and the next one: a school year crosses January
+                    for (int y = year; y &lt;= year + 1; y++) {
+                        String json = HolidayDownloader.download(y);
+                        all.addAll(HolidayParser.parse(json));
+                    }
+                    db.replaceHolidays(all);
+                    count = all.size();
+                } catch (IOException e) {
+                    errorText = R.string.err_network;  // no connection, timeout, server error
+                } catch (JSONException e) {
+                    errorText = R.string.err_json;     // the answer is not the JSON we expected
+                }</code></pre>
+<p>אחרי ה-try-catch מעתיקים את התוצאות למשתנים final,
+ו-<code>⁦handler.post⁩</code> מסתיר את ה-ProgressBar, מדליק את הכפתור,
+כותב הודעה (שגיאה או "נשמרו N חגים") וקורא
+ל-<code>⁦loadSavedHolidays()⁩</code>.</p>
+<p>הצגת מה שבמסד (גם בלי אינטרנט). הפעולה <code>⁦showClashes⁩</code> בונה
+מהרשימה טקסט אחד עם StringBuilder, או "אין ביקורים שנקבעו ביום חג"
+כשהרשימה ריקה:</p>
+<pre><code>    // Reads from HelpDB in the background and shows the list and the clashes
+    private void loadSavedHolidays() {
+        final String today = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;, Locale.US).format(Calendar.getInstance().getTime());
+        executor.execute(new Runnable() {
+            @Override
+            public void run() {
+                final ArrayList&lt;Holiday&gt; holidays = db.getHolidaysFrom(today);
+                final ArrayList&lt;String&gt; clashes = db.getVisitsOnHolidays();
+                handler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        lvHolidays.setAdapter(new ArrayAdapter&lt;&gt;(context, R.layout.row_text, holidays));
+                        showClashes(clashes);
+                    }
+                });
+            }
+        });
+    }</code></pre>
+<p>מסך החגים דורס גם את <code>⁦onNetworkChanged⁩</code>: כשאין חיבור
+הכפתור כבוי והסטטוס אומר שמוצגים החגים השמורים.</p>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>סדר הפעולות בהורדה: בדיקת חיבור (UI), ProgressBar וכפתור כבוי (UI),
+הורדה, פענוח ושמירה (רקע), הסתרת ProgressBar והודעה (UI), הצגה מהמסד
+(רקע ואז UI).</li>
+<li>שתי שנים (השנה והבאה), כי שנת לימודים חוצה את ינואר.</li>
+<li>הרשימה תמיד מוצגת <strong>מהמסד</strong>, גם אחרי הורדה. כך יש רק
+דרך אחת להציג, והיא עובדת בלי אינטרנט.</li>
+<li><code>⁦errorText⁩</code> הוא מזהה של מחרוזת, ולכן
+<code>⁦setText(finalError)⁩</code> נכון כאן. זה ה"באג" של setText(int)
+מיחידה 2, אבל הפעם בכוונה, עם הערה.</li>
+<li>קרדיט ל-Hebcal בתחתית המסך.</li>
+</ul>
+<h3 id="שיעור-13-משימת-סיכום">שיעור 13: משימת סיכום</h3>
+<p><strong>מטרה:</strong> התלמידים בונים לבד מסך "מזג אוויר לאימון"
+ביומן האימונים.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): מציגים את המשימה (סוף דף העבודה) ואת Open-Meteo
+בדפדפן.</li>
+<li>עבודה (65): בזוגות או לבד. המורה עובר ובודק לפי המחוון בקובץ
+הפתרונות.</li>
+<li>סיכום (15): כרטיס יציאה (שקף u08-s14).</li>
+</ul>
+<h2 id="מה-ישתבש">מה ישתבש</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תקלה</th>
+<th>מה רואים</th>
+<th>הסיבה</th>
+<th>התיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>המסך תקוע, ANR</td>
+<td>"האפליקציה לא מגיבה"</td>
+<td>עבודה איטית (מסד, sleep, רשת) במאזין</td>
+<td>להעביר ל-executor.execute</td>
+</tr>
+<tr class="even">
+<td>קריסה CalledFromWrongThreadException</td>
+<td>Only the original thread that created a view hierarchy can touch its
+views</td>
+<td>setText או setAdapter מתוך Thread רקע</td>
+<td>לעטוף ב-handler.post</td>
+</tr>
+<tr class="odd">
+<td>קריסה NetworkOnMainThreadException</td>
+<td>קריסה מיד בלחיצה על "הורד"</td>
+<td>HttpURLConnection ב-UI Thread</td>
+<td>לקרוא להורדה בתוך execute</td>
+</tr>
+<tr class="even">
+<td>שגיאת קומפילציה בתוך Runnable</td>
+<td>Variable used in inner class should be final</td>
+<td>שימוש ב-i של לולאה או במשתנה שמשתנה</td>
+<td><code>⁦final int count = i;⁩</code></td>
+</tr>
+<tr class="odd">
+<td>ההורדה נכשלת תמיד</td>
+<td>IOException, ב-Logcat "permission"</td>
+<td>חסרה הרשאת INTERNET</td>
+<td>להוסיף uses-permission ב-Manifest</td>
+</tr>
+<tr class="even">
+<td>SecurityException ב-isOnline</td>
+<td>קריסה בבדיקת חיבור</td>
+<td>חסרה ACCESS_NETWORK_STATE</td>
+<td>להוסיף uses-permission</td>
+</tr>
+<tr class="odd">
+<td>הסטטוס לא מתעדכן</td>
+<td>צריך לצאת ולחזור למסך</td>
+<td>ה-Receiver לא נרשם, או חסר super.onResume</td>
+<td>לבדוק register ב-BaseActivity ו-super בדריסה</td>
+</tr>
+<tr class="even">
+<td>שגיאה אדומה ב-Logcat במעבר מסך</td>
+<td>Activity has leaked IntentReceiver</td>
+<td>חסר unregisterReceiver</td>
+<td>unregister ב-onPause</td>
+</tr>
+<tr class="odd">
+<td>העברית מגיעה כסימני שאלה</td>
+<td>ג'יבריש ברשימה</td>
+<td>InputStreamReader בלי UTF-8</td>
+<td><code>⁦new InputStreamReader(in, StandardCharsets.UTF_8)⁩</code></td>
+</tr>
+<tr class="even">
+<td>JSONException: No value for</td>
+<td>הודעת "פורמט לא צפוי"</td>
+<td>שם שדה לא נכון (אותיות, רבים/יחיד) או שדה שחסר בחלק מהפריטים</td>
+<td>להשוות לשם בדפדפן. שדה לא תמיד קיים: opt</td>
+</tr>
+<tr class="odd">
+<td>no such table: holidays</td>
+<td>קריסה במסך החגים</td>
+<td>הטבלה נוספה ב-onCreate בלי להעלות DB_VERSION</td>
+<td>DB_VERSION=2 ו-onUpgrade, או למחוק את האפליקציה (רק בפיתוח)</td>
+</tr>
+<tr class="even">
+<td>הרשימה מוכפלת אחרי כל הורדה</td>
+<td>כל חג מופיע פעמיים ושלוש</td>
+<td>insert בלי מחיקה קודמת</td>
+<td>replaceHolidays: delete ואז insert בתוך transaction</td>
+</tr>
+<tr class="odd">
+<td>JOIN לא מוצא אף ביקור</td>
+<td>"אין ביקורים ביום חג" גם כשיש</td>
+<td>פורמט תאריך שונה בטבלאות (למשל עם שעה, או dd/MM/yyyy)</td>
+<td>לשמור הכל כ-yyyy-MM-dd</td>
+</tr>
+<tr class="even">
+<td>database is locked או already closed</td>
+<td>קריסה אקראית</td>
+<td>שתי פעולות מסד במקביל משני Threads</td>
+<td>executor של עובד אחד, לא new Thread לכל פעולה</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שאלות-שהתלמידים-ישאלו">שאלות שהתלמידים ישאלו</h2>
+<p><strong>למה לא פשוט להשתמש ב-Retrofit או Volley, כמו שה-AI
+מציע?</strong> אלה ספריות טובות, אבל הן מסתירות את מה שקורה. בבחינה צריך
+להסביר כל שורה. HttpURLConnection ו-org.json הם חלק מהמערכת, בלי Gradle
+ובלי ספריות. מי שמבין אותם יבין גם ספרייה.</p>
+<p><strong>למה לא async/await כמו ב-C#?</strong> ב-Java אין await.
+ב-Kotlin יש Coroutines שדומות לזה, אבל אנחנו ב-Java. ExecutorService
+ו-Handler הם המקבילה.</p>
+<p><strong>כמה זמן לוקח עד ANR?</strong> כ-5 שניות לאירוע קלט שלא נענה.
+אבל גם שנייה אחת של תקיעה מורגשת. לא מחכים ל-ANR כדי להעביר לרקע.</p>
+<p><strong>ה-API נפל. מה עושים בבחינה?</strong> בגלל זה שומרים במסד.
+מורידים לפני הבחינה, והאפליקציה מציגה את מה ששמור. אם שואלים, מראים את
+ההודעה "מוצגים השמורים" ומסבירים.</p>
+<p><strong>למה צריך גם isOnline וגם try-catch?</strong> isOnline אומר אם
+יש רשת. try-catch מטפל בכל מה שיכול להשתבש גם כשיש רשת: השרת למטה,
+timeout, תשובה לא צפויה.</p>
+<p><strong>ה-BroadcastReceiver מקבל שידור כשאני נכנס למסך, גם בלי שינוי.
+זה באג?</strong> לא. לפעמים המערכת שולחת את השידור האחרון מיד ברישום.
+בגלל זה הקוד שלנו לא מניח שהגיע "שינוי", אלא בודק את המצב הנוכחי עם
+isOnline.</p>
+<h2 id="ai-בשיעור">AI בשיעור</h2>
+<ul>
+<li><strong>מתי מותר:</strong> אחרי שהתלמיד כתב בעצמו Thread ו-Handler
+(שיעור 2) ופענוח של מערך אחד (שיעור 10). AI עוזר מאוד בקריאת תיעוד של
+API חדש לפרויקט.</li>
+<li><strong>פרומפט מומלץ:</strong> "אני תלמיד בכיתה י"א, לא מתכנת
+מקצועי. אני כותב אפליקציית אנדרואיד ב-Java, בלי Kotlin, בלי Retrofit,
+בלי Volley ובלי ספריות. תסביר לי איך לפענח עם org.json (JSONObject
+ו-JSONArray) את התשובה הזאת לרשימה של עצמים: [מדביקים 20 שורות מהתשובה].
+תשתמש במאזינים מלאים ולא ב-lambda." במפגש 10 המרצה אמר שבלי "אני תלמיד"
+ה-AI דוחף את הפתרון המקצועי (שם זה היה Room).</li>
+<li><strong>ללמוד API:</strong> במפגש 14 המרצה סיפר על תלמיד שלמד API של
+מתכונים ובנה מסד מקומי בעזרת AI. שימוש טוב: "תסביר לי מה כל פרמטר בכתובת
+הזאת עושה".</li>
+<li><strong>Fix with AI</strong> מותר על CalledFromWrongThreadException
+ודומותיה, בתנאי שהתלמיד כותב בהערה מה התיקון עשה ("moved setText into
+handler.post").</li>
+<li><strong>זהירות:</strong> AI כותב לפעמים <code>⁦runOnUiThread⁩</code>
+במקום Handler (נכון, אבל דרך אחרת), וממציא לפעמים שמות שדות ב-JSON. תמיד
+משווים לתשובה האמיתית בדפדפן.</li>
+<li><strong>תיעוד:</strong> קוד שנכתב עם AI מסומן בהדגשה בנספח הקוד של
+התיק, והשימוש מתואר בביבליוגרפיה.</li>
+</ul>
+<h2 id="קשר-למחוון-ולבחינה">קשר למחוון ולבחינה</h2>
+<ul>
+<li><strong>סעיף 6:</strong> "הורדת נתוני מידע ושימוש בהם". שני החלקים
+חשובים: ההורדה, והשימוש (אצלנו JOIN עם הביקורים). בתשפ"ח הנושא עובר
+לסעיף 10.</li>
+<li><strong>סעיף 7:</strong> הנתונים נכתבים ונקראים מהמסד. טבלה שלישית
+עם שאילתה על שלוש טבלאות מחזקת גם את "מסד עם יחסים מורכבים" בסעיף
+6.</li>
+<li><strong>סעיף 10:</strong> BroadcastReceiver (בדיקת חיבור), AsyncTask
+(אם התלמיד בחר בו).</li>
+<li><strong>סעיף 1 (חובה):</strong> בלי קריסה בבחינה. במפגש 14 המרצה
+הזהיר לא לתלות הכל באינטרנט.</li>
+<li><strong>סעיף 12:</strong> הפרדת לוגיקה מתצוגה (Parser, Downloader,
+NetworkUtil בנפרד מהמסך), הורשה ופולימורפיזם (onNetworkChanged).</li>
+<li><strong>התיק:</strong> בפרק הארכיטקטורה: תרשים של זרימת ההורדה (UI,
+רקע, UI). בביבליוגרפיה: מקור ה-API ורישיונו.</li>
+</ul>
+<p>שאלות שבוחן יכול לשאול:</p>
+<ol type="1">
+<li><strong>"למה שמרת במסד בתהליך רקע?"</strong> כי פעולה על מסד יכולה
+לקחת זמן, ואם היא רצה ב-UI Thread המסך נתקע, ואחרי כ-5 שניות בלי תגובה
+לנגיעה מופיע ANR. השתמשתי ב-ExecutorService לעבודה וב-Handler של ה-Main
+Looper כדי לעדכן את המסך, כי רק ה-UI Thread מותר לגעת ב-Views.</li>
+<li><strong>"מה יקרה אם אכבה עכשיו את האינטרנט וללחוץ על
+הורדה?"</strong> הכפתור כבר כבוי, כי ה-BroadcastReceiver קיבל את השינוי.
+אם החיבור נפל באמצע ההורדה, נתפס IOException, מוצגת הודעה, והרשימה מהמסד
+נשארת.</li>
+<li><strong>"תראה לי איפה אתה מפענח את ה-JSON. מה זה items?"</strong>
+ב-HolidayParser: JSONObject לכל התשובה, getJSONArray("items") לרשימת
+האירועים, לולאה על האורך, ולכל אחד getString של date ו-optString של
+hebrew. מסננים לפי category כדי לקחת רק חגים.</li>
+<li><strong>"איך אתה משתמש בנתונים שהורדת?"</strong> שאילתת JOIN בין
+הביקורים, המקומות והחגים לפי תאריך, שמציגה אזהרה על ביקור שנקבע ביום חג.
+גם רשימת החגים הקרובים מוצגת מהמסד.</li>
+<li><strong>(הרחבה חיה)</strong> <strong>"תוסיף למסך החגים מספר: כמה
+חגים נשארו השנה."</strong> ב-loadSavedHolidays, בתוך ה-post,
+<code>⁦tvStatus.setText(...)⁩</code> עם <code>⁦holidays.size()⁩</code>,
+והמחרוזת עם <code>⁦%1$d⁩</code> ב-strings.xml. או שאילתת COUNT חדשה
+ב-HelpDB, וגם אותה ב-execute.</li>
+</ol>
+<h2 id="קבצי-הקוד">קבצי הקוד</h2>
+<p>אפליקציית ההדגמה: <code>⁦code/u08-visitdiary/⁩</code> (חבילה
+<code>⁦com.myschool.visitdiary⁩</code>).</p>
+<ul>
+<li><code>⁦app/src/main/AndroidManifest.xml⁩</code> – הרשאות INTERNET
+ו-ACCESS_NETWORK_STATE, ארבע Activities.</li>
+<li><code>⁦java/.../AllConstants.java⁩</code> – כמו ב-_shared, ועוד:
+DB_VERSION=2, קבועי טבלת החגים, HEBCAL_URL, TIMEOUT_MS.</li>
+<li><code>⁦java/.../HelpDB.java⁩</code> – כמו ב-_shared, ועוד: טבלת
+holidays, onUpgrade, replaceHolidays, getHolidaysFrom,
+getVisitsOnHolidays.</li>
+<li><code>⁦java/.../Place.java⁩</code>, <code>⁦Visit.java⁩</code> – בלי
+שינוי.</li>
+<li><code>⁦java/.../BaseActivity.java⁩</code> – תפריט (מיחידה 7)
+ו-BroadcastReceiver לחיבור.</li>
+<li><code>⁦java/.../MainActivity.java⁩</code> – תקיעה, Thread+Handler,
+ExecutorService, AsyncTask, טעינת ביקורים ברקע.</li>
+<li><code>⁦java/.../CountAsyncTask.java⁩</code> – דוגמת AsyncTask.</li>
+<li><code>⁦java/.../HolidaysActivity.java⁩</code> – הורדה, שמירה, הצגה
+ואזהרה.</li>
+<li><code>⁦java/.../Holiday.java⁩</code>, <code>⁦HolidayParser.java⁩</code>,
+<code>⁦HolidayDownloader.java⁩</code>, <code>⁦NetworkUtil.java⁩</code>.</li>
+<li><code>⁦java/.../DemoData.java⁩</code>,
+<code>⁦GuideActivity.java⁩</code>, <code>⁦AboutActivity.java⁩</code>.</li>
+<li><code>⁦res/layout/activity_main.xml⁩</code>,
+<code>⁦activity_holidays.xml⁩</code>, <code>⁦activity_guide.xml⁩</code>,
+<code>⁦activity_about.xml⁩</code>, <code>⁦row_text.xml⁩</code>;
+<code>⁦res/menu/main_menu.xml⁩</code>;
+<code>⁦res/drawable/ic_home.xml⁩</code>, <code>⁦ic_event.xml⁩</code>,
+<code>⁦ic_help.xml⁩</code>, <code>⁦ic_info.xml⁩</code>;
+<code>⁦res/values/strings.xml⁩</code>, <code>⁦colors.xml⁩</code>,
+<code>⁦themes.xml⁩</code>; <code>⁦res/values-night/colors.xml⁩</code>.</li>
+<li><code>⁦jvm-test/HolidayParserTest.java⁩</code>,
+<code>⁦jvm-test/hebcal-sample.json⁩</code> – בדיקת הפענוח במחשב.</li>
+</ul>
+<p>פתרון התרגול (יומן אימונים עם מזג אוויר):
+<code>⁦code/u08-workoutweather/⁩</code> (חבילה
+<code>⁦com.myschool.workoutlog⁩</code>): BaseActivity, MainActivity,
+WeatherActivity, HelpDB (טבלאות workouts ו-forecast), DayForecast,
+ForecastParser, ForecastDownloader, NetworkUtil, Workout, AllConstants,
+ו-<code>⁦jvm-test/ForecastParserTest.java⁩</code> עם
+<code>⁦jvm-test/meteo-sample.json⁩</code>.</p>
+
+</main></body></html>

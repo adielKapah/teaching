@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 3: מסכים ומעברים – מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-03-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-3-מסכים-ומעברים-מדריך-למורה">יחידה 3: מסכים ומעברים –
+מדריך למורה</h1>
+<p>עד עכשיו כל האפליקציה של התלמידים חיה במסך אחד. ביחידה הזאת היא מקבלת
+עוד מסכים: מסך פתיחה, המסך הראשי שכבר קיים, ומסך מבחן קטן. התלמידים
+לומדים לעבור בין מסכים עם Intent, להעביר נתון ממסך למסך, לבנות שאלה עם
+RadioGroup ו-CheckBox, ולהבין מה אנדרואיד עושה למסך שלהם מאחורי הקלעים:
+מתי הוא נוצר, מתי הוא מושהה ומתי הוא נהרס. היחידה ממשיכה את אפליקציית
+"מספר אקראי" (חבילה <code>⁦com.myschool.randomnumber⁩</code>) מיחידות
+1–2.</p>
+<p>היקף: 16 שעות (8 שיעורים כפולים של 90 דקות). מבוססת על מפגשים 3 ו-5
+של ההשתלמות. מחזור החיים של Activity לא נלמד בהשתלמות, ולכן החלק הזה
+כתוב כאן בפירוט רב יותר.</p>
+<p>סעיפים במחוון: חובה 3 (ממשק עם כמה מסכים והנדסת אנוש), חובה 4
+(אירועים, כולל אירועי מערכת כמו סיבוב מסך), סעיף 10 (CountDownTimer),
+וסעיף 14 (מוסכמות: AllConstants, שמות רכיבים).</p>
+<h2 id="מטרות">מטרות</h2>
+<ul>
+<li>התלמידים יוסיפו Activity שנייה לפרויקט, יבינו מה נוצר (Java, XML,
+שורה במניפסט) ויעברו אליה עם Intent מפורש.</li>
+<li>התלמידים יעבירו נתון בין מסכים עם <code>⁦putExtra⁩</code>
+ו-<code>⁦getIntent⁩</code>, וישתמשו במחלקת קבועים
+<code>⁦AllConstants⁩</code> כדי שהמפתח לא יישבר.</li>
+<li>התלמידים יבנו שאלה עם RadioGroup ו-RadioButton, יוסיפו CheckBox,
+ויבדקו את התשובה רק בלחיצה על כפתור.</li>
+<li>התלמידים יסבירו את מחזור החיים של Activity (onCreate עד onDestroy),
+יראו אותו ב-Logcat, ויידעו למה מסך "שוכח" נתונים בסיבוב ואיך
+<code>⁦onSaveInstanceState⁩</code> פותר את זה.</li>
+<li>התלמידים יבנו מסך פתיחה עם <code>⁦animate()⁩</code> ו-CountDownTimer,
+יבטלו את הטיימר בזמן (<code>⁦cancel⁩</code>), ויסגרו מסכים עם
+<code>⁦finish()⁩</code> מתוך הבנה של מחסנית המסכים.</li>
+</ul>
+<h2 id="חלוקה-לשיעורים">חלוקה לשיעורים</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שיעור</th>
+<th>נושא</th>
+<th>מה עושים בכיתה</th>
+<th>שקפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Activity שנייה ו-Intent מפורש</td>
+<td>סקיצה של מסך המבחן, יצירת TestActivity, בדיקת המניפסט, כפתור "בחן
+אותי" שעובר מסך</td>
+<td>u03-s01–s03</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>העברת נתון ו-AllConstants</td>
+<td><code>⁦putExtra⁩</code> ו-<code>⁦getIntent⁩</code>, המרה עם
+<code>⁦parseInt⁩</code>, בדיקת null, הבאג של "Number" מול "number", מחלקת
+קבועים</td>
+<td>u03-s04–s05</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>RadioGroup ו-RadioButton</td>
+<td>גרירה נכונה לתוך הקבוצה, ברירת מחדל "לא יודע", בדיקה עם
+<code>⁦isChecked⁩</code>, צביעת התשובה ואיפוס</td>
+<td>u03-s06</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>CheckBox, finish ומחסנית המסכים</td>
+<td>CheckBox "המספר זוגי", בדיקה משולבת, כפתור חזרה עם
+<code>⁦finish()⁩</code>, הבאג של startActivity אחורה</td>
+<td>u03-s07, u03-s12</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>מחזור החיים של Activity</td>
+<td>Log.d בכל פעולות מחזור החיים, ניסויים: Home, Back, מעבר מסך, טבלת
+תצפיות</td>
+<td>u03-s08</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>סיבוב מסך ו-onSaveInstanceState</td>
+<td>"מה יקרה?" על סיבוב, שמירה ב-Bundle ושחזור ב-onCreate, מה נשמר לבד
+ומה לא</td>
+<td>u03-s09–s10</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>מסך פתיחה</td>
+<td><code>⁦animate()⁩</code>, CountDownTimer שמור במשתנה,
+<code>⁦cancel()⁩</code>, הפעלה ב-onStart וביטול ב-onStop, LAUNCHER
+במניפסט</td>
+<td>u03-s11</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>תרגול מסכם</td>
+<td>אפליקציית "הפיצה של הכיתה" מדף העבודה, באגים נפוצים, כרטיס
+יציאה</td>
+<td>u03-s13–s14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="רקע-למורה-מה-צריך-לדעת">רקע למורה: מה צריך לדעת</h2>
+<h3 id="activity-הוא-מסך">Activity הוא מסך</h3>
+<p>Activity הוא מסך אחד באפליקציה. הוא בנוי משני קבצים: קובץ XML שמתאר
+איך המסך נראה (<code>⁦activity_test.xml⁩</code>) ומחלקת Java שמתארת מה הוא
+עושה (<code>⁦TestActivity.java⁩</code>). הקישור ביניהם הוא השורה
+<code>⁦setContentView(R.layout.activity_test)⁩</code> בתוך
+<code>⁦onCreate⁩</code>.</p>
+<p>השוואה ל-C#: Activity דומה ל-Form ב-WinForms או ל-Razor Page
+ב-ASP.NET Core: קובץ תצוגה וקובץ קוד שעובדים יחד. ההבדל: ב-WinForms אתם
+יוצרים את הטופס בעצמכם (<code>⁦new Form2().Show()⁩</code>). באנדרואיד אסור
+לכתוב <code>⁦new TestActivity()⁩</code>. מבקשים מהמערכת לפתוח את המסך,
+והיא יוצרת את העצם.</p>
+<h3 id="המניפסט">המניפסט</h3>
+<p>כל Activity חייבת להופיע ב-<code>⁦AndroidManifest.xml⁩</code>. כשיוצרים
+Activity דרך New, Activity, Empty Views Activity, הסטודיו מוסיף את השורה
+לבד. כשמעתיקים קובץ Java מפרויקט אחר, צריך להוסיף אותה ביד, אחרת
+האפליקציה קורסת במעבר המסך עם <code>⁦ActivityNotFoundException⁩</code>,
+והודעה שאומרת "have you declared this activity in your
+AndroidManifest.xml?".</p>
+<p>ה-Activity שנפתחת ראשונה היא זו שיש לה <code>⁦intent-filter⁩</code> עם
+<code>⁦MAIN⁩</code> ו-<code>⁦LAUNCHER⁩</code>. כשמוסיפים מסך פתיחה, מעבירים
+את ה-intent-filter אליו. <code>⁦android:exported="true"⁩</code> נדרש רק
+למסך שנפתח מבחוץ (מהמסך הבית של הטלפון). לשאר המסכים
+<code>⁦false⁩</code>.</p>
+<h3 id="intent-מפורש">Intent מפורש</h3>
+<p>Intent הוא בקשה למערכת: "תפתחי לי מסך". ב-Intent מפורש (explicit)
+אומרים בדיוק לאיזו מחלקה ללכת:</p>
+<pre><code>Intent goTest = new Intent(context, TestActivity.class);
+startActivity(goTest);</code></pre>
+<p>הפרמטר הראשון הוא מאיפה יוצאים (Context, כלומר המסך הנוכחי). השני הוא
+לאן הולכים, עם <code>⁦.class⁩</code>. ביחידה 9 יופיע Intent מרומז
+(implicit), שבו לא אומרים לאיזו מחלקה, אלא מה רוצים לעשות ("תפתחי מפה"),
+והמערכת בוחרת אפליקציה.</p>
+<p>המטאפורה של המרצה במפגש 3 של ההשתלמות: <strong>Intent הוא
+שליח</strong>. אומרים לו מאיפה לצאת ולאן לנסוע, אבל הוא לא זז עד שאומרים
+לו "לך" (<code>⁦startActivity⁩</code>). כמו המורה לספורט: "היכון" ואז
+"צא".</p>
+<h3 id="העברת-נתון-extras">העברת נתון: Extras</h3>
+<p>ל-Intent אפשר לצרף נתונים קטנים, כל אחד עם מפתח (מחרוזת) וערך:</p>
+<pre><code>goTest.putExtra(AllConstants.KEY_NUMBER, &quot;&quot; + x);</code></pre>
+<p>ובמסך השני:</p>
+<pre><code>Intent takeIt = getIntent();
+String sNumber = takeIt.getStringExtra(AllConstants.KEY_NUMBER);</code></pre>
+<p>המטאפורה של המרצה: <strong>putExtra היא מעטפה</strong>. המפתח כתוב על
+המעטפה, הערך בפנים. <code>⁦getIntent()⁩</code> הוא השק שהשליח מביא,
+ומוציאים ממנו רק את המכתב עם השם שלך.</p>
+<p>השוואה ל-C#: זה כמו Query String ב-ASP.NET
+(<code>⁦/Test?number=5⁩</code>) או <code>⁦TempData⁩</code>. גם שם מפתח לא
+נכון מחזיר <code>⁦null⁩</code> בלי שגיאה.</p>
+<p>אפשר לשים ב-Extras מחרוזות, מספרים (<code>⁦int⁩</code>,
+<code>⁦double⁩</code>), <code>⁦boolean⁩</code>, מערכים שלהם, ועצמים שמממשים
+<code>⁦Serializable⁩</code> (יחידה 4). לכל סוג יש פעולת קריאה משלו:
+<code>⁦getStringExtra(key)⁩</code> מחזירה <code>⁦null⁩</code> אם אין מפתח
+כזה. <code>⁦getIntExtra(key, defaultValue)⁩</code>
+ו-<code>⁦getBooleanExtra(key, defaultValue)⁩</code> מחייבות ערך ברירת
+מחדל, ומחזירות אותו אם המפתח לא קיים. זה מסוכן: מפתח שגוי לא קורס, הוא
+פשוט מחזיר את ברירת המחדל, והתלמיד לא מבין למה "תמיד יוצא 0".</p>
+<p>בהשתלמות המרצה מעביר את המספר כמחרוזת (<code>⁦"" + x⁩</code>) וממיר בצד
+השני עם <code>⁦Integer.parseInt⁩</code>. כך אנחנו עושים גם כאן, כי יש
+בדיקת null טבעית. החלופה <code>⁦putExtra(KEY, x)⁩</code> עם
+<code>⁦getIntExtra(KEY, 0)⁩</code> לגיטימית, ואפשר להראות אותה לתלמידים
+חזקים.</p>
+<h3 id="allconstants">AllConstants</h3>
+<p>הבאג הנפוץ ביותר במעבר נתונים הוא מפתח שנכתב אחרת בשני המסכים:
+<code>⁦"Number"⁩</code> במסך אחד ו-<code>⁦"number"⁩</code> במסך השני. Java
+לא מתלוננת, והערך שמתקבל הוא <code>⁦null⁩</code>. הפתרון שהמרצה מלמד:
+מחלקה אחת עם קבועים,
+<code>⁦public static final String KEY_NUMBER = "number";⁩</code>, ושני
+המסכים משתמשים בה. טעות הקלדה בשם הקבוע היא שגיאת קומפילציה, ולא באג שקט
+בזמן ריצה. נשתמש ב-AllConstants מעכשיו לכל מפתח: Intent, Bundle, ובהמשך
+SharedPreferences ושמות עמודות במסד.</p>
+<h3 id="radiogroup-radiobutton-ו-checkbox">RadioGroup, RadioButton
+ו-CheckBox</h3>
+<p>RadioButton הוא עיגול לבחירה. כשכמה RadioButton נמצאים בתוך
+RadioGroup אחד, אפשר לבחור רק אחד מהם: בחירה חדשה מבטלת את הקודמת.
+RadioButton שנגרר מחוץ לקבוצה לא שייך אליה, ואז אפשר לסמן כמה. בודקים
+ב-Component Tree שכל הכפתורים מוזחים פנימה מתחת ל-RadioGroup.</p>
+<p>CheckBox הוא ריבוע לסימון. כל CheckBox עצמאי: אפשר לסמן כמה, או אף
+אחד. משתמשים בו לשאלות כן/לא ולבחירה מרובה (תוספות לפיצה).</p>
+<p>שתי שאלות שימושיות בקוד: <code>⁦rbPositive.isChecked()⁩</code>
+ו-<code>⁦cbEven.isChecked()⁩</code> מחזירות <code>⁦boolean⁩</code>.
+<code>⁦rgSign.getCheckedRadioButtonId()⁩</code> מחזירה את ה-id של הכפתור
+הנבחר בקבוצה (או <code>⁦-1⁩</code> אם אף אחד לא נבחר).</p>
+<p>שתי החלטות של המרצה: (1) לא מחברים מאזין לכל RadioButton, כדי שהתלמיד
+יוכל לשנות את דעתו. בודקים רק בלחיצה על כפתור "בדוק". (2) ברירת מחדל:
+RadioButton "לא יודע" מסומן מראש (<code>⁦android:checked="true"⁩</code>).
+לדבריו זה ויכוח פתוח בין מעצבים למתכנתים. החלופות: לבדוק בקוד שלא נבחר
+כלום, או לנטרל את כפתור הבדיקה עד שבוחרים.</p>
+<h3 id="מחסנית-המסכים-ו-finish">מחסנית המסכים ו-finish()</h3>
+<p>אנדרואיד שומר את המסכים הפתוחים במחסנית (Back Stack), כמו ערימת
+צלחות. <code>⁦startActivity⁩</code> שם מסך חדש למעלה. כפתור Back של
+הטלפון, או <code>⁦finish()⁩</code> בקוד, מוריד את המסך העליון ומחזיר את זה
+שמתחתיו, בדיוק כמו שהשארנו אותו.</p>
+<p>הבאג הקלאסי: בכפתור "חזרה" במסך המבחן התלמיד כותב
+<code>⁦startActivity(new Intent(context, MainActivity.class))⁩</code>. זה
+לא חוזר. זה פותח עותק חדש של המסך הראשי מעל מסך המבחן. אחרי כמה סבבים יש
+במחסנית שישה מסכים, וכדי לצאת צריך ללחוץ Back שש פעמים. המספר שהוגרל
+במסך הראשי גם "נעלם", כי זה מסך חדש. התיקון: <code>⁦finish()⁩</code>.</p>
+<p><code>⁦finish()⁩</code> לא מחזיר נתונים למסך הקודם (מסך שמחזיר תוצאה
+הוא נושא מתקדם שלא נלמד כאן). ב-Splash משתמשים ב-<code>⁦finish()⁩</code>
+מיד אחרי <code>⁦startActivity⁩</code>, כדי שלחיצה על Back במסך הראשי לא
+תחזיר למסך הפתיחה.</p>
+<h3 id="מחזור-החיים-של-activity">מחזור החיים של Activity</h3>
+<p>המערכת, לא התלמיד, מחליטה מתי המסך נוצר ומתי הוא נהרס. בכל שינוי היא
+קוראת לפעולה מוגדרת מראש במחלקה שלנו. אם דרסנו אותה
+(<code>⁦@Override⁩</code>), הקוד שלנו רץ.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>פעולה</th>
+<th>מתי נקראת</th>
+<th>מה עושים בה בדרך כלל</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦onCreate⁩</code></td>
+<td>פעם אחת, כשהמסך נוצר</td>
+<td><code>⁦setContentView⁩</code>, <code>⁦initComponents⁩</code>, קריאת
+Intent, שחזור מ-Bundle</td>
+</tr>
+<tr class="even">
+<td><code>⁦onStart⁩</code></td>
+<td>המסך עומד להיות גלוי</td>
+<td>הפעלת דברים שצריכים לרוץ רק כשרואים את המסך (טיימר של Splash)</td>
+</tr>
+<tr class="odd">
+<td><code>⁦onResume⁩</code></td>
+<td>המסך גלוי ואפשר ללחוץ עליו</td>
+<td>חידוש פעולה (בהמשך: חיישנים, מצלמה)</td>
+</tr>
+<tr class="even">
+<td><code>⁦onPause⁩</code></td>
+<td>משהו מכסה חלקית או שעוזבים</td>
+<td>עצירה מהירה של מה שהתחיל ב-onResume</td>
+</tr>
+<tr class="odd">
+<td><code>⁦onStop⁩</code></td>
+<td>המסך לא נראה בכלל</td>
+<td>ביטול טיימר, עצירת עבודה כבדה</td>
+</tr>
+<tr class="even">
+<td><code>⁦onRestart⁩</code></td>
+<td>חוזרים למסך שהיה ב-onStop</td>
+<td>נדיר</td>
+</tr>
+<tr class="odd">
+<td><code>⁦onDestroy⁩</code></td>
+<td>המסך נהרס: <code>⁦finish()⁩</code>, Back, או סיבוב</td>
+<td>ניקוי אחרון</td>
+</tr>
+</tbody>
+</table>
+<p>הזוגות חשובים יותר מהרשימה: onCreate מול onDestroy (נולד ומת),
+onStart מול onStop (גלוי ולא גלוי), onResume מול onPause (בפוקוס ולא
+בפוקוס). מה שמתחילים בפעולה אחת מהזוג, עוצרים בבת הזוג שלה.</p>
+<p>חובה לקרוא ל-<code>⁦super.onStart()⁩</code> וכו' בשורה הראשונה. בלי זה
+האפליקציה קורסת עם <code>⁦SuperNotCalledException⁩</code>.</p>
+<p>מה רואים ב-Logcat בתרחישים העיקריים (בדקו בעצמכם לפני השיעור, על
+המכשיר של הכיתה):</p>
+<ul>
+<li>פתיחת המסך: <code>⁦onCreate⁩</code>, <code>⁦onStart⁩</code>,
+<code>⁦onResume⁩</code>.</li>
+<li>לחיצה על Home: <code>⁦onPause⁩</code>, <code>⁦onStop⁩</code>
+(ו-<code>⁦onSaveInstanceState⁩</code>). חזרה לאפליקציה:
+<code>⁦onRestart⁩</code>, <code>⁦onStart⁩</code>,
+<code>⁦onResume⁩</code>.</li>
+<li>מעבר ל-TestActivity: אצל MainActivity <code>⁦onPause⁩</code>, אחר כך
+TestActivity נוצרת, ורק אז <code>⁦onStop⁩</code> של MainActivity.
+MainActivity לא נהרסת. היא מחכה במחסנית.</li>
+<li>Back מ-TestActivity: TestActivity מקבלת <code>⁦onDestroy⁩</code>,
+ו-MainActivity מקבלת <code>⁦onRestart⁩</code>, <code>⁦onStart⁩</code>,
+<code>⁦onResume⁩</code>.</li>
+<li>סיבוב מסך: <code>⁦onPause⁩</code>, <code>⁦onStop⁩</code>,
+<code>⁦onSaveInstanceState⁩</code>, <code>⁦onDestroy⁩</code>, ואז מסך חדש:
+<code>⁦onCreate⁩</code>, <code>⁦onStart⁩</code>, <code>⁦onResume⁩</code>.</li>
+</ul>
+<p>הערה: באפליקציות שמכוונות ל-API 28 ומעלה
+<code>⁦onSaveInstanceState⁩</code> נקרא אחרי <code>⁦onStop⁩</code>. בגרסאות
+ישנות הוא נקרא לפני. אל תבנו על הסדר המדויק שלו. הערה נוספת: מאנדרואיד
+12, Back על מסך שהוא שורש המשימה ויש לו LAUNCHER לא סוגר את המסך אלא רק
+מעביר את האפליקציה לרקע (onStop בלי onDestroy). אצלנו מסך הפתיחה סוגר את
+עצמו ו-MainActivity אינו LAUNCHER, ולכן Back ב-MainActivity כן מגיע
+ל-onDestroy. אם בכיתה רואים משהו אחר, זה המקום לבדוק.</p>
+<p>השוואה ל-C#: ב-WinForms יש אירועים כמו <code>⁦Load⁩</code>,
+<code>⁦Shown⁩</code>, <code>⁦FormClosing⁩</code>. ב-ASP.NET WebForms היה
+Page Lifecycle (<code>⁦Page_Init⁩</code>, <code>⁦Page_Load⁩</code>). הרעיון
+דומה: המערכת קוראת לנו בנקודות קבועות.</p>
+<h3 id="סיבוב-מסך-למה-המסך-שוכח">סיבוב מסך: למה המסך שוכח</h3>
+<p>כשמסובבים את הטלפון, אנדרואיד <strong>הורס את ה-Activity ובונה אותה
+מחדש</strong>, כדי לטעון עיצוב שאולי מתאים יותר לרוחב (שינוי תצורה,
+configuration change). עצם Java חדש נוצר, וכל השדות חוזרים לערכים
+ההתחלתיים: <code>⁦x⁩</code> חוזר ל-0, <code>⁦hasNumber⁩</code> ל-false.</p>
+<p>מה נשמר לבד: רכיבים שיש להם id שומרים את המצב "של המשתמש": טקסט
+ב-EditText, סימון ב-RadioButton וב-CheckBox, מיקום של SeekBar. מה לא
+נשמר לבד: הטקסט של TextView ששינינו בקוד, תמונה ששינינו ב-ImageView,
+visibility, צבעי רקע, וכל שדה Java.</p>
+<p>הפתרון: לפני ההריסה המערכת קוראת
+ל-<code>⁦onSaveInstanceState(Bundle outState)⁩</code>. שמים שם את מה
+שחשוב. אותו Bundle מגיע לעצם החדש כפרמטר <code>⁦savedInstanceState⁩</code>
+של <code>⁦onCreate⁩</code>. בפתיחה רגילה הוא <code>⁦null⁩</code>, ולכן
+בודקים <code>⁦if (savedInstanceState != null)⁩</code>.</p>
+<p>Bundle הוא "מילון" של מפתח וערך, כמו
+<code>⁦Dictionary&lt;string, object&gt;⁩</code> ב-C#, עם
+<code>⁦putInt⁩</code>/<code>⁦getInt⁩</code> וכו'. מפתחות ב-AllConstants.</p>
+<p>גבולות: Bundle מיועד לנתון קטן ולזמן קצר. כשהמשתמש סוגר את האפליקציה
+בעצמו (Back או החלקה מהרשימה), Bundle לא נשמר. לשמירה אמיתית יש קבצים,
+SharedPreferences ומסד נתונים (יחידה 6). בתעשייה משתמשים גם ב-ViewModel.
+אנחנו לא מלמדים אותו ביחידה הזו, אבל אם תלמיד שואל, זו התשובה.</p>
+<p>אפשר "לנעול" כיוון מסך במניפסט
+(<code>⁦android:screenOrientation="portrait"⁩</code>). זה פתרון לגיטימי
+בפרויקט, אבל לא תירוץ להבין את מחזור החיים: גם הכנסת מצב לילה, שינוי שפה
+או גודל גופן בהגדרות בונים את המסך מחדש.</p>
+<h3 id="מסך-פתיחה">מסך פתיחה</h3>
+<p>המרצה דורש מסך פתיחה בכל פרויקט: כותרת, תמונה וכפתור "בוא נתחיל". הוא
+אומר: "להראות לבוחן שאתה יודע להשקיע".</p>
+<p><code>⁦animate()⁩</code>: לכל View יש אנימציה מובנית.
+<code>⁦ivLogo.animate().alpha(1f).rotation(360).setDuration(2500).start();⁩</code>
+מעלים את האטימות מ-0 ל-1 ומסובב סיבוב מלא בשתי שניות וחצי. יש גם
+<code>⁦scaleX⁩</code>, <code>⁦scaleY⁩</code>, <code>⁦translationX⁩</code>,
+<code>⁦translationY⁩</code>. הערכים הם יעד, לא שינוי:
+<code>⁦rotation(360)⁩</code> אומר "הגע לזווית 360". לפי המרצה, אנימציה
+ירדה מהמחוון, אבל היא משפרת מאוד את המראה.</p>
+<p>CountDownTimer מעביר מסך לבד אחרי כמה שניות. שתי בעיות שמגיעות
+מהשטח:</p>
+<ol type="1">
+<li>המשתמש לוחץ "בוא נתחיל" אחרי שנייה, עובר מסך, והטיימר ממשיך לרוץ.
+אחרי 4 שניות המסך הראשי נפתח פעם שנייה. הפתרון של המרצה: שומרים את
+הטיימר בשדה <code>⁦cdt⁩</code> וקוראים <code>⁦cdt.cancel()⁩</code> בלחיצה.
+במפגש 5 משתתף ניסה <code>⁦cdt.onFinish()⁩</code> במקום
+<code>⁦cancel()⁩</code>. זה לא אותו דבר: <code>⁦onFinish()⁩</code> מריץ
+עכשיו את מה שבתוכו (כלומר עובר מסך), והטיימר ממשיך לרוץ.</li>
+<li>המשתמש לוחץ Home או Back בזמן מסך הפתיחה. הטיימר ממשיך ופותח את
+האפליקציה מחדש באמצע משהו אחר. הפתרון כאן משתמש במחזור החיים: יוצרים
+ומפעילים את הטיימר ב-<code>⁦onStart⁩</code>, ומבטלים
+ב-<code>⁦onStop⁩</code>. מה שמתחילים כשהמסך גלוי, עוצרים כשהוא לא
+גלוי.</li>
+</ol>
+<h3 id="logcat-ו-log.d">Logcat ו-Log.d</h3>
+<p><code>⁦Log.d(TAG, "onCreate")⁩</code> כותב שורה ל-Logcat ברמת Debug.
+TAG הוא מחרוזת קצרה לסינון. בחלון Logcat כותבים בשורת הסינון
+<code>⁦tag:LifeMain⁩</code>. זה הכלי לראות את מחזור החיים: ה-Toast לא
+מתאים, כי הוא נעלם, ובחלק מהשלבים המסך לא גלוי בכלל.</p>
+<h2 id="מהלך-השיעורים">מהלך השיעורים</h2>
+<h3 id="שיעור-1-activity-שנייה-ו-intent-מפורש">שיעור 1: Activity שנייה
+ו-Intent מפורש</h3>
+<p><strong>מטרה:</strong> התלמידים יוסיפו מסך שני ויעברו אליו
+בלחיצה.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה וסקיצה 15, הדגמה 25, עבודה
+עצמית 40, סיכום 10.</p>
+<p><strong>פתיחה (15):</strong> מראים את האפליקציה הגמורה של יחידה 2.
+שואלים: "איך הייתם בודקים שהמשתמש מבין אם המספר חיובי?" מגיעים לרעיון של
+מסך מבחן. התלמידים מציירים סקיצה של המסך השני על דף: כותרת, המספר, ארבע
+אפשרויות, כפתור בדיקה. המרצה: "ברגע שאתה מצייר אתה שואל את עצמך אם זה
+מתאים". מזכירים: 3–5 רכיבים במסך, לא יותר.</p>
+<p><strong>הדגמה (25):</strong> יצירת Activity:</p>
+<ol type="1">
+<li>מסמנים את התיקייה <code>⁦app⁩</code> בעץ הפרויקט (לא את תיקיית
+ה-Java). קליק ימני, New, Activity, Empty Views Activity.</li>
+<li>שם: <code>⁦TestActivity⁩</code>. קובץ ה-XML נקרא
+<code>⁦activity_test⁩</code> לבד. שפה Java.</li>
+<li>פותחים את <code>⁦AndroidManifest.xml⁩</code> ומראים את השורה
+החדשה.</li>
+<li>ב-<code>⁦TestActivity.java⁩</code> מוחקים את קוד ה-EdgeToEdge
+וה-Insets, כמו ביחידה 1.</li>
+</ol>
+<p>עכשיו כפתור במסך הראשי. ב-<code>⁦activity_main.xml⁩</code> מוסיפים
+כפתור עם <code>⁦android:id="@+id/bTest"⁩</code>
+ו-<code>⁦android:text="@string/b_test"⁩</code>. ב-Java, שלושת צעדי הברזל:
+שדה <code>⁦Button bTest;⁩</code>, <code>⁦findViewById⁩</code>
+ב-<code>⁦initComponents()⁩</code>, ומאזין:</p>
+<pre><code>bTest.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        goToTest();
+    }
+});</code></pre>
+<pre><code>private void goToTest() {
+    Intent goTest = new Intent(context, TestActivity.class);  // from here, to there
+    startActivity(goTest);                                    // go!
+}</code></pre>
+<p>מדגישים: <code>⁦context⁩</code> הוא השדה
+<code>⁦Context context = MainActivity.this;⁩</code> מיחידה 2. בתוך המאזין
+<code>⁦this⁩</code> הוא המאזין, לא המסך, ולכן לא כותבים
+<code>⁦new Intent(this, ...)⁩</code>.</p>
+<p><strong>עבודה עצמית (40):</strong> התלמידים יוצרים את TestActivity,
+בונים את ה-XML לפי הסקיצה (בינתיים רק כותרת ו-TextView בשם
+<code>⁦tvShowNumber⁩</code> וכפתור <code>⁦bBack⁩</code> בלי קוד), ומוסיפים
+את כפתור המעבר. תלמידים מהירים: מסך שלישי "אודות" עם כפתור נוסף.</p>
+<p><strong>סיכום (10):</strong> "השליח": מה הפרמטר הראשון של Intent ומה
+השני? מה קורה בלי <code>⁦startActivity⁩</code>? מה יקרה אם נמחק את השורה
+מהמניפסט? (לנסות! לראות את הקריסה ב-Logcat ואת ההודעה.)</p>
+<h3 id="שיעור-2-העברת-נתון-ו-allconstants">שיעור 2: העברת נתון
+ו-AllConstants</h3>
+<p><strong>מטרה:</strong> המסך השני יידע איזה מספר הוגרל.</p>
+<p><strong>מהלך (90):</strong> חזרה 10, הדגמה 30, "שבור את זה" 20, עבודה
+20, סיכום 10.</p>
+<p><strong>הדגמה (30):</strong> קודם מחלקת קבועים. קליק ימני על תיקיית
+ה-Java (כאן כן תיקיית ה-Java, כי זו מחלקה בלי XML), New, Java Class,
+<code>⁦AllConstants⁩</code>:</p>
+<pre><code>public class AllConstants {
+    // Intent extras (MainActivity -&gt; TestActivity)
+    public static final String KEY_NUMBER = &quot;number&quot;;
+}</code></pre>
+<p>ב-MainActivity, לפני <code>⁦startActivity⁩</code>:</p>
+<pre><code>private void goToTest() {
+    if (!hasNumber) {
+        Toast.makeText(context, R.string.msg_no_number, Toast.LENGTH_SHORT).show();
+        return;
+    }
+    Intent goTest = new Intent(context, TestActivity.class);
+    goTest.putExtra(AllConstants.KEY_NUMBER, &quot;&quot; + x);   // the envelope
+    startActivity(goTest);
+}</code></pre>
+<p>ביחידה 2 <code>⁦x⁩</code> היה משתנה מקומי בתוך ה-onClick של
+<code>⁦bNext⁩</code>. עכשיו גם <code>⁦goToTest()⁩</code> צריכה אותו, ולכן
+הוא הופך לשדה (<code>⁦int x = 0;⁩</code> למעלה), ובמאזין כותבים
+<code>⁦x = ...⁩</code> בלי <code>⁦int⁩</code>. שאלה לכיתה: מה יקרה אם נשאיר
+<code>⁦int x = ...⁩</code> בתוך המאזין? (נוצר משתנה מקומי חדש שמסתיר את
+השדה, והשדה נשאר 0. אין שגיאה, והמבחן תמיד על 0.)</p>
+<p><code>⁦hasNumber⁩</code> הוא שדה <code>⁦boolean⁩</code> שמקבל
+<code>⁦true⁩</code> בהגרלה הראשונה. בלעדיו אפשר להיכנס למבחן לפני שהוגרל
+מספר, ואז נבחנים על 0. זו בדיקת תקינות קטנה, והבוחן אוהב אותה.</p>
+<p>ב-TestActivity, בתוך <code>⁦onCreate⁩</code> אחרי
+<code>⁦initComponents()⁩</code>:</p>
+<pre><code>Intent takeIt = getIntent();
+String sNumber = takeIt.getStringExtra(AllConstants.KEY_NUMBER);
+if (sNumber == null) {           // wrong key, or opened without a number
+    Toast.makeText(context, R.string.msg_missing_number, Toast.LENGTH_LONG).show();
+    finish();
+    return;
+}
+x = Integer.parseInt(sNumber);   // without this line x stays 0
+tvShowNumber.setText(&quot;&quot; + x);</code></pre>
+<p><strong>"שבור את זה" (20):</strong> שלושה ניסויים מכוונים, כל אחד
+דקות ספורות:</p>
+<ol type="1">
+<li>משנים במסך השני את המפתח ל-<code>⁦"Number"⁩</code> (ביד, בלי הקבוע).
+מה רואים? Toast "לא התקבל מספר". בלי בדיקת ה-null היינו מקבלים
+<code>⁦NumberFormatException⁩</code> ב-<code>⁦parseInt(null)⁩</code>. כאן
+מסבירים למה AllConstants.</li>
+<li>מוחקים את השורה <code>⁦x = Integer.parseInt(sNumber);⁩</code>. אין
+שגיאה, והמבחן "חושב" שהמספר תמיד 0. למה? לשדה <code>⁦int⁩</code> יש ערך
+ברירת מחדל 0. זה מהבאגים שהמרצה ראה אצל תלמידים.</li>
+<li>כותבים <code>⁦tvShowNumber.setText(x)⁩</code>. האפליקציה קורסת עם
+<code>⁦Resources$NotFoundException⁩</code>, הבאג מיחידה 2. חוזרים על הכלל:
+אף פעם לא <code>⁦setText⁩</code> עם <code>⁦int⁩</code>.</li>
+</ol>
+<p>במסך המבחן המספר מוצג ב-TextView משלו עם
+<code>⁦android:textDirection="ltr"⁩</code>, כמו <code>⁦tvNumber⁩</code>
+ביחידה 2, כדי ש-<code>⁦-5⁩</code> לא יוצג כ-<code>⁦5-⁩</code> בתוך שורה
+בעברית. הכותרת "המספר שהוגרל:" היא TextView נפרד.</p>
+<p><strong>עבודה (20):</strong> התלמידים מוסיפים AllConstants, מעבירים
+את המספר ומציגים אותו. מהירים: מעבירים גם את הטווח (<code>⁦range⁩</code>)
+ומציגים "המספר נבחר מתוך -5 עד 5".</p>
+<p><strong>סיכום (10):</strong> "מעטפה": מה כתוב על המעטפה ומה בפנים? מה
+מחזירה <code>⁦getStringExtra⁩</code> כשאין מפתח כזה? מה מחזירה
+<code>⁦getIntExtra(KEY, 0)⁩</code>? (את 0. ולכן קשה יותר לגלות את
+הבאג.)</p>
+<h3 id="שיעור-3-radiogroup-ו-radiobutton">שיעור 3: RadioGroup
+ו-RadioButton</h3>
+<p><strong>מטרה:</strong> מסך המבחן שואל "חיובי, שלילי או אפס?"
+ובודק.</p>
+<p><strong>מהלך (90):</strong> בנייה ב-Design 25, קוד בדיקה 25, עבודה
+30, סיכום 10.</p>
+<p><strong>בנייה (25):</strong> ב-Palette, קבוצת Buttons: קודם גוררים
+RadioGroup, ורק אחר כך ארבעה RadioButton <strong>לתוך</strong> הקבוצה.
+בודקים ב-Component Tree שהם מוזחים מתחתיה. RadioGroup תופס
+<code>⁦match_parent⁩</code> לבד. משנים ל-<code>⁦wrap_content⁩</code>. רקע
+בהיר ל-RadioGroup מראה שהכפתורים שייכים לקבוצה.</p>
+<pre><code>&lt;RadioGroup
+    android:id=&quot;@+id/rgSign&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginTop=&quot;16dp&quot;
+    android:background=&quot;@color/bg_group&quot;
+    android:padding=&quot;10dp&quot;&gt;
+
+    &lt;RadioButton
+        android:id=&quot;@+id/rbPositive&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:text=&quot;@string/rb_positive&quot;
+        android:textSize=&quot;20sp&quot; /&gt;
+
+    &lt;!-- rbNegative and rbZero are the same, with their own id and text --&gt;
+
+    &lt;RadioButton
+        android:id=&quot;@+id/rbDontKnow&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:checked=&quot;true&quot;
+        android:text=&quot;@string/rb_dont_know&quot;
+        android:textSize=&quot;20sp&quot; /&gt;
+&lt;/RadioGroup&gt;</code></pre>
+<p>אזהרה מהשטח: שכפול RadioButton בהעתק-הדבק משכפל גם את ה-id. לשנות
+מיד.</p>
+<p><strong>קוד בדיקה (25):</strong> הבדיקה רצה רק בלחיצה על
+<code>⁦bCheck⁩</code>. המרצה כותב סדרת <code>⁦if⁩</code> נפרדים ולא
+<code>⁦else if⁩</code> ולא לולאה, "כי תלמידים מבינים את זה טוב יותר":</p>
+<pre><code>private void checkAnswer() {
+    resetColors();
+    if (rbDontKnow.isChecked()) {
+        tvResult.setText(R.string.result_dont_know);
+        return;
+    }
+    boolean signOk = false;
+    if (rbPositive.isChecked() &amp;&amp; x &gt; 0) {
+        signOk = true;
+    }
+    if (rbNegative.isChecked() &amp;&amp; x &lt; 0) {
+        signOk = true;
+    }
+    if (rbZero.isChecked() &amp;&amp; x == 0) {
+        signOk = true;
+    }
+    // ... coloring, see below
+}</code></pre>
+<p>צביעת התשובה שנבחרה דרך הקבוצה. זה הרעיון שאחד המשתתפים הציע
+בהשתלמות, וחוסך ארבעה <code>⁦if⁩</code>:</p>
+<pre><code>int checkedId = rgSign.getCheckedRadioButtonId();
+RadioButton rbChosen = findViewById(checkedId);
+if (signOk) {
+    rbChosen.setBackgroundColor(ContextCompat.getColor(context, R.color.right_answer));
+} else {
+    rbChosen.setBackgroundColor(ContextCompat.getColor(context, R.color.wrong_answer));
+}</code></pre>
+<p>ואיפוס לפני כל בדיקה. במפגש 3 זה נשאר פתוח. בלי איפוס, אחרי שתי
+בדיקות יש שני כפתורים צבועים:</p>
+<pre><code>private void resetColors() {
+    rbPositive.setBackgroundColor(Color.TRANSPARENT);
+    rbNegative.setBackgroundColor(Color.TRANSPARENT);
+    rbZero.setBackgroundColor(Color.TRANSPARENT);
+    rbDontKnow.setBackgroundColor(Color.TRANSPARENT);
+    tvResult.setText(&quot;&quot;);
+}</code></pre>
+<p><code>⁦ContextCompat.getColor(context, R.color.x)⁩</code> קורא צבע
+מ-colors.xml. אפשר גם <code>⁦Color.GREEN⁩</code>, אבל אנחנו שומרים צבעים
+ב-colors.xml.</p>
+<p><strong>עבודה (30):</strong> התלמידים בונים את הקבוצה ואת הבדיקה.
+מהירים: מוסיפים מונה תשובות נכונות שמוצג במסך.</p>
+<p><strong>סיכום (10):</strong> למה לא מאזין על כל RadioButton? (כדי לתת
+לשנות דעה.) מה מחזירה <code>⁦getCheckedRadioButtonId⁩</code> כשאף כפתור לא
+מסומן? (<code>⁦-1⁩</code>. אצלנו זה לא קורה, כי "לא יודע" מסומן מראש. שאלה
+טובה לבוחן.)</p>
+<h3 id="שיעור-4-checkbox-finish-ומחסנית-המסכים">שיעור 4: CheckBox,
+finish ומחסנית המסכים</h3>
+<p><strong>מטרה:</strong> שאלה שנייה עם CheckBox, וחזרה נכונה למסך
+הקודם.</p>
+<p><strong>מהלך (90):</strong> CheckBox 25, מחסנית המסכים 25, עבודה 30,
+סיכום 10.</p>
+<p><strong>CheckBox (25):</strong> מוסיפים מתחת לקבוצה (ולא בתוכה)
+CheckBox "המספר זוגי":</p>
+<pre><code>&lt;CheckBox
+    android:id=&quot;@+id/cbEven&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginTop=&quot;12dp&quot;
+    android:text=&quot;@string/cb_even&quot;
+    android:textSize=&quot;20sp&quot; /&gt;</code></pre>
+<p>והבדיקה, אחרי בדיקת הסימן:</p>
+<pre><code>boolean isEven = (x % 2 == 0);              // works for negatives too
+boolean evenOk = (cbEven.isChecked() == isEven);
+
+if (signOk &amp;&amp; evenOk) {
+    tvResult.setText(R.string.result_all_right);
+} else if (!signOk) {
+    tvResult.setText(R.string.result_sign_wrong);
+} else {
+    tvResult.setText(R.string.result_even_wrong);
+}</code></pre>
+<p>שאלה לכיתה: האם <code>⁦x % 2 == 1⁩</code> היה עובד לבדיקת אי-זוגי? (לא
+למספרים שליליים: ב-Java <code>⁦-3 % 2⁩</code> הוא <code>⁦-1⁩</code>. לכן
+בודקים <code>⁦== 0⁩</code>.) והאם 0 זוגי? (כן.)
+<code>⁦cbEven.isChecked() == isEven⁩</code> היא השוואה בין שני
+<code>⁦boolean⁩</code>: נכון אם שניהם אמת או ששניהם שקר.</p>
+<p><strong>מחסנית המסכים (25):</strong> מציירים על הלוח ערימת צלחות. מה
+במחסנית אחרי שפותחים את האפליקציה? אחרי "בחן אותי"? אחרי Back? עכשיו
+כפתור חזרה:</p>
+<pre><code>bBack.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        finish();   // close this screen, MainActivity is under it
+    }
+});</code></pre>
+<p>ואז ההדגמה ההפוכה: מחליפים זמנית את <code>⁦finish()⁩</code>
+ב-<code>⁦startActivity(new Intent(context, MainActivity.class))⁩</code>.
+מגרילים, נכנסים למבחן, "חוזרים", שלוש פעמים. שואלים: המספר נשאר? (לא, זה
+מסך חדש.) לוחצים Back פעם אחרי פעם ומונים כמה מסכים יש במחסנית. מחזירים
+את <code>⁦finish()⁩</code>.</p>
+<p><strong>עבודה (30):</strong> CheckBox ובדיקה משולבת, כפתור חזרה.
+מהירים: CheckBox שני "המספר גדול מ-5 בערך מוחלט".</p>
+<p><strong>סיכום (10):</strong> במה CheckBox שונה מ-RadioButton? מה
+ההבדל בין <code>⁦finish()⁩</code> ל-<code>⁦startActivity⁩</code> למסך
+הקודם?</p>
+<h3 id="שיעור-5-מחזור-החיים-של-activity">שיעור 5: מחזור החיים של
+Activity</h3>
+<p><strong>מטרה:</strong> התלמידים יראו בעיניים מתי אנדרואיד קורא לכל
+פעולה.</p>
+<p><strong>מהלך (90):</strong> שאלת פתיחה 10, הסבר 20, ניסויים 45, סיכום
+15.</p>
+<p><strong>פתיחה (10):</strong> "כשאתם מקבלים שיחת טלפון באמצע משחק,
+ואחר כך חוזרים, מי זוכר איפה הייתם? מי שם את המשחק בצד?" מגיעים לרעיון
+שהמערכת מודיעה למסך מה קורה לו.</p>
+<p><strong>הסבר (20):</strong> שקף u03-s08: הטבלה והזוגות. משל אפשרי:
+תלמיד בכיתה. onCreate: נרשם לבית הספר. onStart: נכנס לכיתה. onResume:
+מקשיב למורה. onPause: הסתכל לרגע בטלפון. onStop: יצא מהכיתה. onDestroy:
+עזב את בית הספר.</p>
+<p><strong>ניסויים (45):</strong> מוסיפים ל-MainActivity את כל פעולות
+מחזור החיים. Code, Override Methods (Ctrl+O), מקלידים
+<code>⁦onStart⁩</code> וכן הלאה. בכל אחת שורת Log:</p>
+<pre><code>private static final String TAG = &quot;LifeMain&quot;;   // filter Logcat by this word
+
+@Override
+protected void onStart() {
+    super.onStart();
+    Log.d(TAG, &quot;onStart&quot;);
+}
+
+@Override
+protected void onResume() {
+    super.onResume();
+    Log.d(TAG, &quot;onResume&quot;);
+}
+
+@Override
+protected void onPause() {
+    super.onPause();
+    Log.d(TAG, &quot;onPause&quot;);
+}</code></pre>
+<p>וכך גם <code>⁦onStop⁩</code>, <code>⁦onRestart⁩</code>,
+<code>⁦onDestroy⁩</code>. ב-<code>⁦onCreate⁩</code> מוסיפים
+<code>⁦Log.d(TAG, "onCreate");⁩</code>. ב-TestActivity מוסיפים
+<code>⁦onCreate⁩</code> ו-<code>⁦onDestroy⁩</code> עם TAG אחר
+(<code>⁦LifeTest⁩</code>).</p>
+<p>בלוגקאט מסננים <code>⁦tag:LifeMain⁩</code> (ובשלב השני
+<code>⁦tag:Life⁩</code> כדי לראות את שני המסכים). התלמידים ממלאים טבלה
+(בדף העבודה, תרגיל 6): מה רואים בפתיחה, ב-Home, בחזרה מהרשימה של
+האפליקציות האחרונות, במעבר למבחן, ב-Back מהמבחן, ב-Back מהמסך הראשי.</p>
+<p>מדגישים את מה שמפתיע תלמידים: במעבר למבחן MainActivity
+<strong>לא</strong> נהרסת. היא ב-onStop ומחכה. וב-Back מהמבחן,
+TestActivity כן נהרסת (onDestroy). זה הקשר לשיעור הקודם.</p>
+<p><strong>סיכום (15):</strong> מבקשים מכל זוג להסביר במשפט: מה ההבדל
+בין onPause ל-onStop? למה צריך <code>⁦super⁩</code>? (תשובה: המחלקה שאנחנו
+יורשים ממנה עושה שם עבודה חשובה, ואנדרואיד בודק שקראנו לה.)</p>
+<h3 id="שיעור-6-סיבוב-מסך-ו-onsaveinstancestate">שיעור 6: סיבוב מסך
+ו-onSaveInstanceState</h3>
+<p><strong>מטרה:</strong> המספר לא ייעלם כשמסובבים את הטלפון.</p>
+<p><strong>מהלך (90):</strong> "מה יקרה?" 15, הסבר 15, הדגמה 25, עבודה
+25, סיכום 10.</p>
+<p><strong>"מה יקרה?" (15):</strong> שקף u03-s09. מגרילים מספר, ושואלים:
+"מה יהיה על המסך אחרי שנסובב את הטלפון?" אוספים ניחושים, ואז מסובבים.
+המספר והתמונה נעלמו, אבל ה-SeekBar נשאר במקום. ב-Logcat רואים את כל
+השרשרת: onPause, onStop, onDestroy, onCreate. מסקנה: הסיבוב יצר עצם חדש
+של MainActivity.</p>
+<p>באמולטור מסובבים עם כפתורי הסיבוב בסרגל הצד. בטלפון צריך שסיבוב
+אוטומטי יהיה פעיל בהגדרות המהירות.</p>
+<p><strong>הסבר (15):</strong> מה נשמר לבד ומה לא (ראו הרקע). ה-SeekBar
+שומר את המיקום, כי זה "קלט של המשתמש" ויש לו id. ה-TextView לא, כי את
+הטקסט כתבנו בקוד.</p>
+<p><strong>הדגמה (25):</strong></p>
+<pre><code>@Override
+protected void onSaveInstanceState(Bundle outState) {
+    super.onSaveInstanceState(outState);
+    outState.putInt(AllConstants.KEY_SAVED_NUMBER, x);
+    outState.putBoolean(AllConstants.KEY_HAS_NUMBER, hasNumber);
+    Log.d(TAG, &quot;onSaveInstanceState x=&quot; + x);
+}</code></pre>
+<p>וב-<code>⁦onCreate⁩</code>, אחרי <code>⁦initComponents()⁩</code>:</p>
+<pre><code>if (savedInstanceState != null) {
+    x = savedInstanceState.getInt(AllConstants.KEY_SAVED_NUMBER);
+    hasNumber = savedInstanceState.getBoolean(AllConstants.KEY_HAS_NUMBER);
+    if (hasNumber) {
+        showNumber();
+    }
+}</code></pre>
+<p>ביחידה 2 הפעולה <code>⁦showSign(x)⁩</code> הציגה את התמונה וגם את
+ה-Toast. אחרי סיבוב רוצים את המספר ואת התמונה שוב, אבל לא Toast. לכן
+מפצלים אותה לשתיים: <code>⁦showNumber()⁩</code> (טקסט ותמונה)
+ו-<code>⁦showToast()⁩</code>. זה הזמן ל-Extract Method: מסמנים את השורות,
+קליק ימני, Refactor, Extract Method. מוסיפים את שני המפתחות
+ל-AllConstants.</p>
+<p>שאלה לכיתה: למה <code>⁦hasNumber⁩</code> ולא רק <code>⁦x⁩</code>? (כי
+<code>⁦x == 0⁩</code> יכול להיות גם מספר שהוגרל באמת. בלי הדגל לא נדע אם
+להציג אותו.)</p>
+<p>ומה עם TestActivity? מסובבים את מסך המבחן: המספר נשאר! למה? כי
+ב-onCreate של העצם החדש <code>⁦getIntent()⁩</code> מחזיר את אותו Intent.
+ה-RadioButton שסימנו נשאר מסומן. הצבע של התשובה נעלם (צבע רקע לא
+נשמר).</p>
+<p><strong>עבודה (25):</strong> התלמידים מוסיפים שמירה ושחזור. מהירים:
+שומרים גם את תוצאת המבחן ב-TestActivity (את הטקסט של
+<code>⁦tvResult⁩</code>).</p>
+<p><strong>סיכום (10):</strong> מתי Bundle לא יעזור? (כשהמשתמש סוגר את
+האפליקציה בעצמו, או מכבה את הטלפון. לזה יש שמירה בקובץ ובמסד, ביחידה
+6.)</p>
+<h3 id="שיעור-7-מסך-פתיחה">שיעור 7: מסך פתיחה</h3>
+<p><strong>מטרה:</strong> מסך פתיחה עם אנימציה שעובר לבד למסך הראשי, ולא
+פותח אותו פעמיים.</p>
+<p><strong>מהלך (90):</strong> בנייה 20, אנימציה 15, טיימר וביטול 30,
+עבודה 15, סיכום 10.</p>
+<p><strong>בנייה (20):</strong> יוצרים <code>⁦SplashActivity⁩</code>
+(Empty Views Activity). בעיצוב: LinearLayout אנכי,
+<code>⁦gravity="center"⁩</code>, כותרת, ImageView בשם <code>⁦ivLogo⁩</code>,
+כפתור <code>⁦bStart⁩</code> "בוא נתחיל". במניפסט מעבירים את
+ה-intent-filter של MAIN ו-LAUNCHER מ-MainActivity ל-SplashActivity:</p>
+<pre><code>&lt;activity
+    android:name=&quot;.SplashActivity&quot;
+    android:exported=&quot;true&quot;&gt;
+    &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot; /&gt;
+        &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot; /&gt;
+    &lt;/intent-filter&gt;
+&lt;/activity&gt;
+
+&lt;activity
+    android:name=&quot;.MainActivity&quot;
+    android:exported=&quot;false&quot; /&gt;</code></pre>
+<p>שוכחים להעביר? האפליקציה עדיין נפתחת ישר ב-MainActivity, ומסך הפתיחה
+לא מופיע בכלל.</p>
+<p><strong>אנימציה (15):</strong> ב-onCreate, אחרי
+<code>⁦initComponents()⁩</code>:</p>
+<pre><code>ivLogo.setAlpha(0f);
+ivLogo.animate().alpha(1f).rotation(360).setDuration(2500).start();</code></pre>
+<p>מנסים יחד: <code>⁦rotation(720)⁩</code>, <code>⁦scaleX(2f)⁩</code>,
+<code>⁦translationY(-200f)⁩</code>. התלמידים בוחרים אנימציה אחת שמתאימה
+לאפליקציה. לא שלוש: אנימציה עמוסה היא כמו מסך עמוס.</p>
+<p><strong>טיימר וביטול (30):</strong> בשלב ראשון כותבים את הטיימר
+ב-onCreate, כמו במפגש 5 של ההשתלמות, ומראים את הבאג: לוחצים "בוא נתחיל"
+אחרי שנייה, וכעבור כמה שניות המסך הראשי נפתח שוב. בודקים: Back אחד לא
+מספיק כדי לצאת. מסבירים, מוסיפים <code>⁦cdt.cancel()⁩</code> בלחיצה.</p>
+<p>ואז הבאג השני: נכנסים לאפליקציה ולוחצים Back מיד. האפליקציה נסגרת,
+ואחרי כמה שניות נפתחת שוב לבד. זה הרגע לקשר למחזור החיים: מעבירים את
+יצירת הטיימר ל-onStart ומבטלים ב-onStop. הקוד הסופי:</p>
+<pre><code>public class SplashActivity extends AppCompatActivity {
+
+    ImageView ivLogo;
+    Button bStart;
+    CountDownTimer cdt;          // kept in a field so we can cancel it
+    Context context = SplashActivity.this;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_splash);
+        initComponents();
+        ivLogo.setAlpha(0f);
+        ivLogo.animate().alpha(1f).rotation(360).setDuration(2500).start();
+    }
+
+    private void initComponents() {
+        ivLogo = findViewById(R.id.ivLogo);
+        bStart = findViewById(R.id.bStart);
+        bStart.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                cdt.cancel();    // stop the timer, or it opens MainActivity again
+                goToMain();
+            }
+        });
+    }</code></pre>
+<pre><code>    @Override
+    protected void onStart() {
+        super.onStart();
+        cdt = new CountDownTimer(4000, 4000) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+            }
+
+            @Override
+            public void onFinish() {
+                goToMain();
+            }
+        }.start();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        cdt.cancel();    // Home, Back or a new screen: stop the timer
+    }
+
+    private void goToMain() {
+        Intent goMain = new Intent(context, MainActivity.class);
+        startActivity(goMain);
+        finish();    // remove the splash from the back stack
+    }
+}</code></pre>
+<p>מדגישים שלושה דברים: (1) בלי <code>⁦.start()⁩</code> הטיימר לא רץ. (2)
+<code>⁦cancel()⁩</code> ולא <code>⁦onFinish()⁩</code>. (3)
+<code>⁦finish()⁩</code> אחרי המעבר, כדי ש-Back במסך הראשי יוצא מהאפליקציה
+ולא חוזר לפתיחה. שאלה: אם יש ביטול ב-onStop, למה צריך גם ביטול בלחיצה?
+(זה הביטול המיידי. onStop מגיע רק אחרי שהמסך החדש כבר מכסה, ובמקרה גבולי
+הטיימר עלול להספיק לסיים לפני כן. זו גם רשת ביטחון כפולה שקל להסביר
+לבוחן.)</p>
+<p><strong>עבודה (15):</strong> התלמידים בונים מסך פתיחה לאפליקציה
+שלהם.</p>
+<p><strong>סיכום (10):</strong> מה ההבדל בין <code>⁦cdt.cancel()⁩</code>
+ל-<code>⁦cdt.onFinish()⁩</code>? למה הטיימר נוצר ב-onStart ולא
+ב-onCreate?</p>
+<h3 id="שיעור-8-תרגול-מסכם">שיעור 8: תרגול מסכם</h3>
+<p><strong>מטרה:</strong> התלמידים מיישמים את כל היחידה באפליקציה חדשה:
+"הפיצה של הכיתה" (משימת הסיכום בדף העבודה).</p>
+<p><strong>מהלך (90):</strong> הצגת המשימה וסקיצה 15, עבודה 55, באגים
+נפוצים 10, כרטיס יציאה 10.</p>
+<p>האפליקציה: מסך פתיחה עם פיצה מסתובבת, מסך הזמנה (RadioGroup לגודל,
+שלושה CheckBox לתוספות), מסך סיכום שמקבל את הבחירות ב-Intent, מחשב מחיר,
+ונותן לשנות כמות שנשמרת בסיבוב. הפתרון המלא בתיקייה
+<code>⁦code/u03-pizzaorder⁩</code> ובקובץ הפתרונות. חשוב: זו אפליקציה אחרת
+מאפליקציית ההדגמה, כדי שהתלמידים יעבדו ולא יעתיקו.</p>
+<p>תלמידים שמסיימים מוקדם: ממשיכים לסעיפי האתגר במשימה (כפתור "הזמנה
+חדשה" שמנקה את המסך הקודם, הנחה מעל שלוש פיצות).</p>
+<p>בסוף: שקף הבאגים הנפוצים (u03-s13) וכרטיס יציאה (u03-s14).</p>
+<h2 id="מה-ישתבש">מה ישתבש</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תקלה</th>
+<th>מה רואים</th>
+<th>הסיבה</th>
+<th>התיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Activity לא במניפסט</td>
+<td>קריסה במעבר, <code>⁦ActivityNotFoundException⁩</code></td>
+<td>הקובץ הועתק מפרויקט אחר או נוצר כמחלקה רגילה</td>
+<td>להוסיף
+<code>⁦&lt;activity android:name=".TestActivity" /&gt;⁩</code></td>
+</tr>
+<tr class="even">
+<td>Activity נוצרה כמחלקה רגילה</td>
+<td>אין XML ואין שורה במניפסט</td>
+<td>סומנה תיקיית ה-Java ונבחר Java Class</td>
+<td>למחוק וליצור מחדש עם <code>⁦app⁩</code> מסומן, New, Activity</td>
+</tr>
+<tr class="odd">
+<td>מפתח לא תואם</td>
+<td><code>⁦null⁩</code>, ואז קריסה ב-<code>⁦parseInt⁩</code> או "תמיד
+0"</td>
+<td><code>⁦"Number"⁩</code> מול <code>⁦"number"⁩</code></td>
+<td>AllConstants בשני המסכים, ובדיקת null</td>
+</tr>
+<tr class="even">
+<td>שכחו <code>⁦parseInt⁩</code></td>
+<td>אין שגיאה, המבחן חושב שהמספר 0</td>
+<td>לשדה <code>⁦int⁩</code> יש ברירת מחדל 0</td>
+<td><code>⁦x = Integer.parseInt(sNumber);⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦int x = ...⁩</code> נשאר במאזין</td>
+<td>המבחן תמיד על 0</td>
+<td>משתנה מקומי מסתיר את השדה <code>⁦x⁩</code></td>
+<td><code>⁦x = ...⁩</code> בלי <code>⁦int⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦setText(x)⁩</code> עם int</td>
+<td>קריסה, <code>⁦Resources$NotFoundException⁩</code></td>
+<td>Java מחפש משאב עם המספר הזה</td>
+<td><code>⁦"" + x⁩</code> או <code>⁦String.valueOf(x)⁩</code></td>
+</tr>
+<tr class="odd">
+<td>RadioButton מחוץ לקבוצה</td>
+<td>אפשר לסמן שניים</td>
+<td>נגרר ליד ה-RadioGroup ולא לתוכו</td>
+<td>לבדוק ב-Component Tree ולגרור פנימה</td>
+</tr>
+<tr class="even">
+<td>שכפול עם העתק-הדבק</td>
+<td>שני רכיבים עם אותו id, התנהגות מוזרה</td>
+<td>ה-id שוכפל</td>
+<td>לשנות id מיד אחרי ההדבקה</td>
+</tr>
+<tr class="odd">
+<td>צבע תשובה לא מתאפס</td>
+<td>אחרי שתי בדיקות שני כפתורים צבועים</td>
+<td>אין איפוס</td>
+<td><code>⁦resetColors()⁩</code> בתחילת הבדיקה</td>
+</tr>
+<tr class="even">
+<td>כפתור חזרה עם startActivity</td>
+<td>הרבה Back כדי לצאת, המספר נעלם</td>
+<td>נפתח עותק חדש של המסך</td>
+<td><code>⁦finish()⁩</code></td>
+</tr>
+<tr class="odd">
+<td>Context מקומי מסתיר את השדה</td>
+<td><code>⁦NullPointerException⁩</code></td>
+<td><code>⁦Context context = ...⁩</code> נכתב שוב בתוך
+<code>⁦initComponents⁩</code></td>
+<td>למחוק את המילה <code>⁦Context⁩</code> בשורה הפנימית</td>
+</tr>
+<tr class="even">
+<td>שכחו <code>⁦super.onStart()⁩</code></td>
+<td>קריסה, <code>⁦SuperNotCalledException⁩</code></td>
+<td>אנדרואיד בודק שקראנו לפעולה של האב</td>
+<td><code>⁦super⁩</code> בשורה הראשונה</td>
+</tr>
+<tr class="odd">
+<td>המספר נעלם בסיבוב</td>
+<td>מסך ריק אחרי סיבוב</td>
+<td>המסך נבנה מחדש, השדות התאפסו</td>
+<td><code>⁦onSaveInstanceState⁩</code> ושחזור ב-onCreate</td>
+</tr>
+<tr class="even">
+<td>קריאה מ-Bundle בלי בדיקה</td>
+<td>קריסה בפתיחה הראשונה</td>
+<td><code>⁦savedInstanceState⁩</code> הוא null בפתיחה רגילה</td>
+<td><code>⁦if (savedInstanceState != null)⁩</code></td>
+</tr>
+<tr class="odd">
+<td>מסך פתיחה לא מופיע</td>
+<td>האפליקציה נפתחת ישר בראשי</td>
+<td>ה-LAUNCHER נשאר ב-MainActivity</td>
+<td>להעביר את ה-intent-filter</td>
+</tr>
+<tr class="even">
+<td>המסך הראשי נפתח פעמיים</td>
+<td>Back לא יוצא, מסך כפול</td>
+<td>הטיימר לא בוטל אחרי לחיצה</td>
+<td><code>⁦cdt.cancel()⁩</code></td>
+</tr>
+<tr class="odd">
+<td>האפליקציה נפתחת לבד אחרי יציאה</td>
+<td>Back בפתיחה, וכעבור שניות היא חוזרת</td>
+<td>הטיימר ממשיך גם כשהמסך לא גלוי</td>
+<td>ביטול ב-onStop</td>
+</tr>
+<tr class="even">
+<td><code>⁦cdt.onFinish()⁩</code> במקום <code>⁦cancel()⁩</code></td>
+<td>מעבר מסך פעמיים</td>
+<td>onFinish רק מריץ את הקוד, לא עוצר</td>
+<td><code>⁦cancel()⁩</code></td>
+</tr>
+<tr class="odd">
+<td>שכחו <code>⁦.start()⁩</code></td>
+<td>הטיימר לא עושה כלום, כפתור נעול לתמיד</td>
+<td>הטיימר נוצר ולא הופעל</td>
+<td><code>⁦.start()⁩</code> בסוף</td>
+</tr>
+<tr class="even">
+<td>Back חוזר למסך הפתיחה</td>
+<td>מסך הפתיחה מופיע שוב</td>
+<td>אין <code>⁦finish()⁩</code> אחרי המעבר</td>
+<td><code>⁦finish()⁩</code> ב-<code>⁦goToMain⁩</code></td>
+</tr>
+<tr class="odd">
+<td>תמונה בעורך ולא במכשיר</td>
+<td>ImageView ריק בזמן ריצה</td>
+<td>נשאר <code>⁦tools:srcCompat⁩</code></td>
+<td><code>⁦android:src⁩</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="שאלות-שהתלמידים-ישאלו">שאלות שהתלמידים ישאלו</h2>
+<p><strong>למה אי אפשר לכתוב</strong>
+<code>⁦new TestActivity()⁩</code><strong>?</strong> כי את המסך יוצרת
+המערכת. היא צריכה לרשום אותו במחסנית, לחבר אותו למסך הפיזי ולנהל לו
+מחזור חיים. אנחנו רק מבקשים בעזרת Intent.</p>
+<p><strong>למה</strong> <code>⁦TestActivity.class⁩</code>
+<strong>ולא</strong> <code>⁦TestActivity⁩</code><strong>?</strong>
+<code>⁦.class⁩</code> הוא "תיאור המחלקה", לא עצם. אנחנו אומרים לשליח לאיזה
+סוג מסך לנסוע, והמערכת יוצרת את העצם.</p>
+<p><strong>אפשר להעביר כמה נתונים?</strong> כן, כמה
+<code>⁦putExtra⁩</code> שרוצים, כל אחד עם מפתח אחר. עצם שלם או רשימה נעביר
+ביחידה 4 (Serializable).</p>
+<p><strong>איך מחזירים נתון מהמסך השני לראשון?</strong>
+<code>⁦finish()⁩</code> לא מחזיר נתונים. יש מנגנון
+(<code>⁦registerForActivityResult⁩</code>) שנכיר ביחידה 9. בינתיים מעבירים
+רק קדימה.</p>
+<p><strong>למה הטלפון הורס את המסך בסיבוב? זה בזבוז.</strong> כי ייתכן
+שיש עיצוב אחר לרוחב (קובץ ב-<code>⁦layout-land⁩</code>), שפה אחרת או גופן
+אחר. הדרך הבטוחה לטעון הכל מחדש היא לבנות את המסך מחדש.</p>
+<p><strong>אפשר פשוט לנעול את המסך לאורך?</strong> אפשר, ובפרויקט זו
+החלטה לגיטימית אם מסבירים אותה לבוחן. אבל גם מצב לילה ושינוי שפה בונים
+מחדש את המסך, ולכן צריך להבין את המנגנון.</p>
+<p><strong>למה ה-SeekBar נשאר במקום בסיבוב וה-TextView לא?</strong>
+רכיבי קלט עם id שומרים את מה שהמשתמש עשה בהם. טקסט שהקוד כתב ב-TextView
+לא נחשב קלט.</p>
+<p><strong>מה ההבדל בין RadioButton ל-CheckBox?</strong> RadioButton
+בתוך קבוצה: בדיוק אחד. CheckBox: כל אחד עצמאי, כמה שרוצים.</p>
+<p><strong>למה הטיימר של מסך הפתיחה ב-onStart ולא ב-onCreate?</strong>
+כי onCreate נקרא פעם אחת, ו-onStart בכל פעם שהמסך חוזר להיות גלוי. מה
+שמתחילים ב-onStart עוצרים ב-onStop, וכך הטיימר רץ רק כשרואים את
+המסך.</p>
+<p><strong>מה זה</strong> <code>⁦exported⁩</code><strong>?</strong> האם
+אפליקציות אחרות (כמו מסך הבית) מורשות לפתוח את המסך. רק למסך עם LAUNCHER
+צריך <code>⁦true⁩</code>.</p>
+<h2 id="ai-בשיעור">AI בשיעור</h2>
+<ul>
+<li><strong>מתי מותר:</strong> אחרי שהתלמיד כתב את המעבר בעצמו לפחות פעם
+אחת. לפני כן, ה-AI כותב את כל המסך והתלמיד לא לומד את שלושת החלקים
+(Java, XML, מניפסט).</li>
+<li><strong>פרומפט מומלץ:</strong> "אני תלמיד בי"א, לא מתכנת מקצועי. אני
+לומד אנדרואיד ב-Java עם LinearLayout ומאזין מלא (new
+View.OnClickListener), בלי lambda. הסבר לי בעברית פשוטה מה ההבדל בין
+onPause ל-onStop, עם דוגמה מהחיים."</li>
+<li><strong>שאלות טובות ל-AI ביחידה הזו:</strong> "מה ההבדל בין
+<code>⁦cdt.cancel()⁩</code> ל-<code>⁦cdt.onFinish()⁩</code>?" (המרצה שלח לשם
+משתתף במפגש 5). "למה המסך שלי שוכח את המספר כשאני מסובב את הטלפון?"</li>
+<li><strong>זהירות:</strong> AI מציע לעיתים קרובות ViewModel לבעיית
+הסיבוב, ו-Handler עם postDelayed במקום CountDownTimer. המרצה: AI מציע
+פתרונות "מקצועיים מדי". אלה פתרונות נכונים, אבל לא מה שלומדים כאן,
+והתלמיד צריך לדעת להסביר כל שורה. לכן הפרומפט כולל "אני תלמיד בשנה
+ראשונה".</li>
+<li><strong>Fix with AI</strong> ב-Logcat מותר, בתנאי שהתלמיד מסביר בעל
+פה מה תוקן ולמה. המרצה: "אם זה יקרה בבגרות, אכלת אותה".</li>
+<li><strong>תיעוד:</strong> לבקש מהסוכן ליצור בתיקיית הפרויקט קובץ
+שמסביר בפשטות איך עוברים בין המסכים ואיזה נתון עובר. זה תחילת תרשים
+ה-Activities שנדרש בתיק.</li>
+</ul>
+<h2 id="קשר-למחוון-ולבחינה">קשר למחוון ולבחינה</h2>
+<ul>
+<li><strong>חובה 3:</strong> ממשק עם כמה מסכים והנדסת אנוש. מעבר מסודר,
+מסך פתיחה, ומסך שלא עמוס.</li>
+<li><strong>חובה 4:</strong> אירועים. לחיצות, וגם אירועי מערכת: מחזור
+החיים וסיבוב מסך הם אירועי מערכת אמיתיים.</li>
+<li><strong>סעיף 10:</strong> CountDownTimer הוא אחד הנושאים שם (חצי
+נושא מתקדם).</li>
+<li><strong>סעיף 14:</strong> מוסכמות: AllConstants, שמות רכיבים עם
+קידומות, שמות Activity משמעותיים. בבגרות היה תלמיד עם MainActivity עד
+MainActivity13 שלא ידע מה כל אחד עושה.</li>
+<li><strong>תיק:</strong> תרשים Activities (מי פותח את מי ומה עובר
+ביניהם) הוא חלק מפרק הארכיטקטורה.</li>
+</ul>
+<p>שאלות שבוחן יכול לשאול:</p>
+<ol type="1">
+<li><strong>"איך עובר המספר מהמסך הראשי למסך המבחן? תראה לי
+בקוד."</strong> תשובה: ב-MainActivity יוצרים Intent עם המסך הנוכחי
+ו-<code>⁦TestActivity.class⁩</code>, מוסיפים <code>⁦putExtra⁩</code> עם
+המפתח מ-AllConstants ומפעילים <code>⁦startActivity⁩</code>. ב-TestActivity
+קוראים <code>⁦getIntent().getStringExtra⁩</code> עם אותו מפתח, בודקים null
+וממירים עם <code>⁦parseInt⁩</code>.</li>
+<li><strong>"מה יקרה אם תסובב עכשיו את הטלפון?"</strong> תשובה: המסך
+נהרס ונבנה מחדש (onDestroy ואז onCreate). שדות חוזרים לערך ההתחלתי, ולכן
+שמרתי את המספר ב-onSaveInstanceState ושחזרתי ב-onCreate. התלמיד צריך
+לסובב ולהראות.</li>
+<li><strong>"למה כתבת</strong> <code>⁦finish()⁩</code>
+<strong>כאן?"</strong> תשובה: כדי להוריד את המסך מהמחסנית. אחרי מסך
+הפתיחה, כדי ש-Back לא יחזיר אליו. בכפתור חזרה, כדי לחזור למסך הקיים ולא
+לפתוח עותק חדש.</li>
+<li><strong>"מה ההבדל בין onPause ל-onStop?"</strong> תשובה: onPause
+כשהמסך מאבד פוקוס (למשל חלון צף מעליו), onStop כשהוא לא נראה בכלל (מסך
+אחר או Home).</li>
+<li><strong>"שנה את מסך הפתיחה כך שיעבור אחרי 2 שניות ולא 4."</strong>
+(הרחבה חיה) תשובה: לשנות את הפרמטר הראשון של CountDownTimer ל-2000. בוחן
+טוב ימשיך: "ואם המשתמש לחץ על הכפתור?" והתלמיד יראה את
+<code>⁦cancel()⁩</code>.</li>
+</ol>
+<h2 id="קבצי-הקוד">קבצי הקוד</h2>
+<p><code>⁦code/u03-randomnumber⁩</code> – אפליקציית ההדגמה (חבילה
+<code>⁦com.myschool.randomnumber⁩</code>):</p>
+<ul>
+<li><code>⁦package.txt⁩</code></li>
+<li><code>⁦app/src/main/AndroidManifest.xml⁩</code> (SplashActivity עם
+LAUNCHER)</li>
+<li><code>⁦app/src/main/java/com/myschool/randomnumber/AllConstants.java⁩</code></li>
+<li><code>⁦app/src/main/java/com/myschool/randomnumber/SplashActivity.java⁩</code></li>
+<li><code>⁦app/src/main/java/com/myschool/randomnumber/MainActivity.java⁩</code>
+(המסך של יחידה 2, ועוד מעבר למבחן, Log של מחזור החיים
+ו-onSaveInstanceState)</li>
+<li><code>⁦app/src/main/java/com/myschool/randomnumber/TestActivity.java⁩</code></li>
+<li><code>⁦app/src/main/res/layout/activity_splash.xml⁩</code>,
+<code>⁦activity_main.xml⁩</code>, <code>⁦activity_test.xml⁩</code></li>
+<li><code>⁦app/src/main/res/values/strings.xml⁩</code>,
+<code>⁦colors.xml⁩</code>, <code>⁦themes.xml⁩</code></li>
+<li><code>⁦app/src/main/res/drawable/logo.xml⁩</code> (חדש, למסך הפתיחה),
+ו-<code>⁦positive.xml⁩</code>, <code>⁦negative.xml⁩</code>,
+<code>⁦zero.xml⁩</code>, <code>⁦plus_minus.xml⁩</code> מיחידה 2. כולן תמונות
+וקטוריות פשוטות, ואפשר להחליף בתמונות של התלמידים.</li>
+</ul>
+<p><code>⁦code/u03-pizzaorder⁩</code> – פתרון משימת הסיכום "הפיצה של
+הכיתה" (חבילה <code>⁦com.myschool.pizzaorder⁩</code>):</p>
+<ul>
+<li><code>⁦app/src/main/java/com/myschool/pizzaorder/AllConstants.java⁩</code>,
+<code>⁦SplashActivity.java⁩</code>, <code>⁦OrderActivity.java⁩</code>,
+<code>⁦SummaryActivity.java⁩</code></li>
+<li><code>⁦app/src/main/res/layout/activity_splash.xml⁩</code>,
+<code>⁦activity_order.xml⁩</code>, <code>⁦activity_summary.xml⁩</code></li>
+<li><code>⁦app/src/main/res/values/strings.xml⁩</code>,
+<code>⁦colors.xml⁩</code>, <code>⁦themes.xml⁩</code>,
+<code>⁦app/src/main/res/drawable/pizza.xml⁩</code></li>
+</ul>
+<p>שתי האפליקציות עוברות את <code>⁦check_app.py⁩</code>. אפליקציית ההדגמה
+בנויה על <code>⁦code/u02-randomnumber⁩</code>: אותו layout, אותם משאבים
+ואותם שמות (<code>⁦ivSign⁩</code>, <code>⁦range⁩</code>,
+<code>⁦lockButton()⁩</code>). מה שנוסף ביחידה הזו: כפתור
+<code>⁦bTest⁩</code> ו-<code>⁦goToTest()⁩</code>, <code>⁦x⁩</code> כשדה
+ו-<code>⁦hasNumber⁩</code>, פיצול <code>⁦showSign⁩</code>
+ל-<code>⁦showNumber()⁩</code> ו-<code>⁦showToast()⁩</code>, פעולות מחזור
+החיים, <code>⁦onSaveInstanceState⁩</code>, ושני המסכים החדשים.</p>
+
+</main></body></html>

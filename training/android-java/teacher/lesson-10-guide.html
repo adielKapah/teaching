@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 10: התראות, שירותים וגרפיקה – מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-10-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-10-התראות-שירותים-וגרפיקה-מדריך-למורה">יחידה 10: התראות,
+שירותים וגרפיקה – מדריך למורה</h1>
+<p>עד עכשיו כל מה שהאפליקציה עשתה קרה כשהמשתמש מול המסך. ביחידה הזאת
+האפליקציה עובדת <strong>גם כשהמסך סגור</strong>: מזכירה ביקור בשעה
+שנקבעה, מודדת ביקור ברקע כשהטלפון בכיס, ושולחת סיכום שבועי. בסוף היחידה
+התלמידים גם מציירים בעצמם: View משלהם עם גרף ביקורים. היקף: 20 שעות (10
+שיעורים כפולים). היחידה משרתת את <strong>סעיף 9</strong> במחוון
+(AlarmManager עם Notification, ירושה מ-View), את <strong>סעיף 6</strong>
+(Service משמעותי, WorkManager), את <strong>סעיף 10</strong>
+(BroadcastReceiver) ואת <strong>סעיף 4</strong> (אירועי מערכת
+והרשאות).</p>
+<p>במפגש 8 של ההשתלמות המרצה אמר: "נושא הקבצים כמעט לא השתנה חמש שנים.
+לעומתו, Notifications משתנות כמעט כל חצי שנה". זה נכון לכל היחידה:
+התראות, שעונים מעוררים ושירותים הם התחום שבו אנדרואיד משנה כללים כמעט
+בכל גרסה. לכן לכל כלל במדריך כתוב מאיזו גרסה הוא חל, והכללים נבדקו מול
+developer.android.com בדצמבר 2026. לפני כל שנת לימודים כדאי לבדוק
+שוב.</p>
+<p>אפליקציית ההדגמה: My Visit Diary, עם תזכורת לביקור, "טיימר ביקור" שרץ
+כ-Foreground Service ושומר את הביקור במסד, סיכום שבועי ב-WorkManager
+ומסך גרף. אפליקציית התרגול: <strong>יומן אימונים</strong>, עם תזכורת
+יומית לאימון, שירות שמודד אימון (דקות וצעדים) וגרף שבועי.</p>
+<h2 id="מטרות">מטרות</h2>
+<ul>
+<li>התלמידים יוצרים NotificationChannel ומציגים התראה שפותחת מסך,
+ומבקשים <code>⁦POST_NOTIFICATIONS⁩</code> ב-Android 13 ומעלה.</li>
+<li>התלמידים קובעים תזכורת עם AlarmManager ו-BroadcastReceiver, ומבחינים
+בין התראה מדויקת ללא מדויקת ובהרשאות של כל אחת.</li>
+<li>התלמידים בונים Foreground Service שקשור באמת לאפליקציה, עם סוג שירות
+ב-Manifest, ומסבירים למה הוא Foreground.</li>
+<li>התלמידים מתזמנים עבודה מחזורית עם WorkManager ויודעים מתי לבחור בו
+ולא ב-AlarmManager או ב-Service.</li>
+<li>התלמידים יורשים מ-View, מציירים ב-onDraw גרף מנתוני המסד, ומסבירים
+את onDraw, invalidate ו-Paint לבוחן.</li>
+</ul>
+<h2 id="חלוקה-לשיעורים">חלוקה לשיעורים</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שיעור</th>
+<th>נושא</th>
+<th>מה עושים בכיתה</th>
+<th>שקפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>התראה ראשונה</td>
+<td>ערוץ, Builder, אייקון קטן, PendingIntent</td>
+<td>u10-s02–s04</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>הרשאת התראות</td>
+<td><code>⁦POST_NOTIFICATIONS⁩</code> ב-API 33, הסבר למשתמש, מה קורה
+בסירוב</td>
+<td>u10-s05</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>AlarmManager ו-BroadcastReceiver</td>
+<td>תזכורת לביקור: מקום, שעה, התראה</td>
+<td>u10-s06</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>התראות מדויקות ואתחול</td>
+<td><code>⁦SCHEDULE_EXACT_ALARM⁩</code>, ביטול,
+<code>⁦BOOT_COMPLETED⁩</code></td>
+<td>u10-s07</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>מה זה Service</td>
+<td>מחזור חיים, למה Foreground, מגבלות רקע</td>
+<td>u10-s02, s08</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Foreground Service</td>
+<td>טיימר ביקור, סוג שירות ב-Manifest, שמירה במסד</td>
+<td>u10-s08–s09</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>WorkManager</td>
+<td>Worker, עבודה מחזורית, עבודה ייחודית</td>
+<td>u10-s10</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>View משלך א'</td>
+<td>Canvas, Paint, onDraw, קואורדינטות</td>
+<td>u10-s11–s12</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>View משלך ב'</td>
+<td>גרף ביקורים מהמסד, ימין לשמאל, onMeasure</td>
+<td>u10-s11</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>דף עבודה ומשימת סיכום</td>
+<td>יומן האימונים, כרטיס יציאה</td>
+<td>u10-s13–s14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="רקע-למורה-מה-צריך-לדעת">רקע למורה: מה צריך לדעת</h2>
+<h3 id="ארבעה-כלים-לעבודה-מחוץ-למסך">ארבעה כלים לעבודה "מחוץ למסך"</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>כלי</th>
+<th>מתי</th>
+<th>דוגמה אצלנו</th>
+<th>ממשיך כשהאפליקציה סגורה?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Thread או ExecutorService (יחידה 8)</td>
+<td>עכשיו, משהו קצר, בזמן שהמסך חי</td>
+<td>שמירה במסד</td>
+<td>לא</td>
+</tr>
+<tr class="even">
+<td>AlarmManager + BroadcastReceiver</td>
+<td>בשעה מסוימת</td>
+<td>תזכורת לביקור ב-10:00</td>
+<td>כן</td>
+</tr>
+<tr class="odd">
+<td>Foreground Service</td>
+<td>עכשיו, משהו ארוך שהמשתמש יודע עליו</td>
+<td>טיימר ביקור</td>
+<td>כן, עם התראה קבועה</td>
+</tr>
+<tr class="even">
+<td>WorkManager</td>
+<td>"מתישהו", אבל בטוח שיקרה, גם אחרי הפעלה מחדש</td>
+<td>סיכום שבועי</td>
+<td>כן</td>
+</tr>
+</tbody>
+</table>
+<p>זו הטבלה שכדאי שהתלמידים ידעו בעל פה. השאלה "למה בחרת Service ולא
+WorkManager?" היא שאלת בוחן טבעית.</p>
+<h3 id="התראות-notifications">התראות (Notifications)</h3>
+<ul>
+<li><strong>ערוץ (NotificationChannel):</strong> מ-Android 8 (API 26) כל
+התראה חייבת ערוץ. התראה בלי ערוץ פשוט לא מופיעה, ונכתבת שגיאה ב-Logcat.
+ה-minSdk שלנו 28, ולכן יוצרים ערוצים בלי בדיקת גרסה. יצירת ערוץ קיים שוב
+לא עושה כלום, אז קוראים לה בכל הפעלה. את החשיבות (importance) <strong>אי
+אפשר לשנות</strong> אחרי היצירה: המשתמש שולט בה בהגדרות. בבדיקות: מוחקים
+את האפליקציה ומתקינים שוב.</li>
+<li><strong>Builder:</strong> <code>⁦NotificationCompat.Builder⁩</code>
+(מ-androidx, עובד בכל הגרסאות). חובה: <code>⁦setSmallIcon⁩</code>. אייקון
+קטן הוא צבע אחד על רקע שקוף. בלי אייקון האפליקציה קורסת.</li>
+<li><strong>מזהה התראה:</strong> מספר. <code>⁦notify⁩</code> עם אותו מספר
+<strong>מעדכן</strong> את ההתראה הקיימת במקום להוסיף חדשה. כך הטיימר
+מעדכן "עברו 12 דקות".</li>
+<li><strong>PendingIntent:</strong> "מכתב עם ייפוי כוח". אנחנו נותנים
+למערכת Intent שהיא תפעיל בשמנו מאוחר יותר, גם כשהאפליקציה סגורה:
+כשלוחצים על ההתראה, או כשהשעון המעורר מצלצל. מ-Android 12 (API 31) חובה
+לציין <code>⁦FLAG_IMMUTABLE⁩</code> או <code>⁦FLAG_MUTABLE⁩</code>, אחרת
+נזרקת חריגה. אצלנו תמיד <code>⁦FLAG_IMMUTABLE⁩</code>.</li>
+<li><strong>POST_NOTIFICATIONS:</strong> מ-Android 13 (API 33) הצגת
+התראות היא הרשאה מסוכנת. מבקשים אותה בהקשר (כשהמשתמש לוחץ "תזכורת"), עם
+<code>⁦RequestPermission⁩</code>, כמו ביחידה 9. בגרסאות 28–32 אין מה לבקש.
+גם בלי ההרשאה מותר להפעיל Foreground Service, אבל ההתראה שלו לא תופיע
+במגירת ההתראות אלא רק ב"מנהל המשימות" של המערכת.</li>
+<li>משתמש יכול לכבות התראות בהגדרות בכל גרסה.
+<code>⁦areNotificationsEnabled()⁩</code> בודק את זה.</li>
+</ul>
+<h3 id="alarmmanager-ו-broadcastreceiver">AlarmManager
+ו-BroadcastReceiver</h3>
+<p><strong>BroadcastReceiver</strong> הוא "פעמון בדלת": מחלקה שמתעוררת
+כשמגיעה הודעה. ביחידה 8 רשמנו Receiver דינמי לשינוי בחיבור לרשת. כאן
+ה-Receiver <strong>רשום ב-Manifest</strong>, ולכן הוא מתעורר גם
+כשהאפליקציה סגורה. <code>⁦onReceive⁩</code> רץ ב-UI Thread וחייב להיות
+קצר: מציגים התראה ומסיימים. מ-Android 12 (API 31) כל רכיב עם
+<code>⁦intent-filter⁩</code> חייב <code>⁦android:exported⁩</code> מפורש.</p>
+<p><strong>AlarmManager</strong> הוא השעון המעורר של המערכת. נותנים לו
+זמן ו-PendingIntent, והוא מעיר את ה-Receiver שלנו בזמן הזה.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>פעולה</th>
+<th>סוג</th>
+<th>הרשאה מיוחדת</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦set⁩</code>, <code>⁦setAndAllowWhileIdle⁩</code></td>
+<td>לא מדויקת: "אחרי הזמן הזה"</td>
+<td>אין</td>
+</tr>
+<tr class="even">
+<td><code>⁦setWindow⁩</code></td>
+<td>בתוך חלון זמן. מ-Android 12 החלון לפחות 10 דקות</td>
+<td>אין</td>
+</tr>
+<tr class="odd">
+<td><code>⁦setInexactRepeating⁩</code></td>
+<td>חוזרת, לא מדויקת (באימונים: כל יום)</td>
+<td>אין</td>
+</tr>
+<tr class="even">
+<td><code>⁦setExact⁩</code>, <code>⁦setExactAndAllowWhileIdle⁩</code>,
+<code>⁦setAlarmClock⁩</code></td>
+<td>מדויקת</td>
+<td><code>⁦SCHEDULE_EXACT_ALARM⁩</code> מ-API 31</td>
+</tr>
+</tbody>
+</table>
+<p>הכללים של התראה מדויקת, לפי הגרסה:</p>
+<ul>
+<li><strong>API 31 (Android 12):</strong> בלי הרשאת "שעונים מעוררים
+ותזכורות" <code>⁦setExact...⁩</code> זורק <code>⁦SecurityException⁩</code>.
+מצהירים על <code>⁦SCHEDULE_EXACT_ALARM⁩</code>.</li>
+<li><strong>API 34 (Android 14):</strong> ההרשאה <strong>כבר לא ניתנת
+מראש</strong> לרוב האפליקציות החדשות שמכוונות ל-Android 13 ומעלה. היא
+כבויה, והמשתמש מדליק אותה במסך הגדרות מיוחד. לכן <strong>תמיד</strong>
+בודקים <code>⁦canScheduleExactAlarms()⁩</code> לפני, ופותחים את ההגדרות עם
+<code>⁦Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM⁩</code> ו-Uri של
+<code>⁦package:⁩</code>.</li>
+<li><code>⁦USE_EXACT_ALARM⁩</code> ניתנת אוטומטית, אבל לפי מדיניות Google
+Play רק לאפליקציות שעון מעורר ויומן. לא מתאים לפרויקט שלנו.</li>
+</ul>
+<p>הפתרון שלנו: אם מותר, התראה מדויקת. אם לא, <code>⁦setWindow⁩</code> עם
+חלון של 10 דקות, והודעה למשתמש. לתזכורת ביקור זה מספיק.</p>
+<p><strong>הפעלה מחדש של הטלפון מוחקת את כל ההתראות.</strong> לכן שומרים
+את התזכורת ב-SharedPreferences, ו-Receiver שני מאזין
+ל-<code>⁦BOOT_COMPLETED⁩</code> וקובע אותה שוב. ההרשאה
+<code>⁦RECEIVE_BOOT_COMPLETED⁩</code> רגילה. ההודעה מגיעה רק אם המשתמש פתח
+את האפליקציה לפחות פעם אחת.</p>
+<h3 id="service-ו-foreground-service">Service ו-Foreground Service</h3>
+<p><strong>Service</strong> הוא רכיב בלי מסך. מחזור החיים של Service
+"מופעל" (started): <code>⁦onCreate⁩</code>, ואחר כך
+<code>⁦onStartCommand⁩</code> בכל <code>⁦startService⁩</code>, ובסוף
+<code>⁦onDestroy⁩</code> אחרי <code>⁦stopSelf()⁩</code>. <code>⁦onBind⁩</code>
+מחזיר null, כי לא "מתחברים" אליו. מלכודת חשובה: <strong>Service לא רץ
+בתהליך רקע</strong>. הקוד שלו רץ ב-UI Thread, ועבודה כבדה בו עדיין צריכה
+Executor.</p>
+<p>למה <strong>Foreground</strong>? מ-Android 8 (API 26) אפליקציה ברקע
+לא יכולה להחזיק Service רגיל. המערכת עוצרת אותו אחרי זמן קצר כדי לחסוך
+סוללה. Foreground Service הוא שירות "גלוי": הוא מציג התראה קבועה,
+והמשתמש יודע שהוא רץ. בתמורה המערכת לא עוצרת אותו.</p>
+<p>כללים לפי גרסה:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>כלל</th>
+<th>חל מ-</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>הרשאה רגילה <code>⁦FOREGROUND_SERVICE⁩</code></td>
+<td>API 28 (Android 9)</td>
+</tr>
+<tr class="even">
+<td><code>⁦startForegroundService⁩</code>, ואחריו חובה לקרוא
+ל-<code>⁦startForeground⁩</code> תוך שניות ספורות</td>
+<td>API 26</td>
+</tr>
+<tr class="odd">
+<td>התכונה <code>⁦foregroundServiceType⁩</code> ב-Manifest</td>
+<td>הופיעה ב-API 29</td>
+</tr>
+<tr class="even">
+<td>אי אפשר להפעיל Foreground Service כשהאפליקציה ברקע
+(<code>⁦ForegroundServiceStartNotAllowedException⁩</code>), חוץ מחריגים
+כמו לחיצה על התראה</td>
+<td>API 31 (Android 12)</td>
+</tr>
+<tr class="odd">
+<td>ההתראה של השירות מוסתרת אם <code>⁦POST_NOTIFICATIONS⁩</code>
+נדחתה</td>
+<td>API 33</td>
+</tr>
+<tr class="even">
+<td><strong>חובה</strong> סוג שירות ב-Manifest, הרשאת הסוג (למשל
+<code>⁦FOREGROUND_SERVICE_SPECIAL_USE⁩</code>) ואותו סוג
+ב-<code>⁦startForeground⁩</code></td>
+<td>API 34 (Android 14)</td>
+</tr>
+</tbody>
+</table>
+<p>איזה סוג? יש רשימה סגורה: <code>⁦location⁩</code>, <code>⁦health⁩</code>,
+<code>⁦mediaPlayback⁩</code>, <code>⁦dataSync⁩</code>,
+<code>⁦shortService⁩</code> (עד כ-3 דקות) ועוד. טיימר ביקור לא מתאים לאף
+אחד מהם, ולכן בחרנו <code>⁦specialUse⁩</code>, עם
+<code>⁦&lt;property&gt;⁩</code> שמסביר במילים מה השירות עושה (Google Play
+בודק את ההסבר הזה). באפליקציית האימונים השירות סופר צעדים, ולכן הסוג
+<code>⁦health⁩</code>, שדורש בנוסף הרשאה כמו
+<code>⁦ACTIVITY_RECOGNITION⁩</code>. זו השוואה טובה לכיתה: <strong>הסוג
+נקבע לפי מה שהשירות עושה</strong>.</p>
+<p>במפגש 14 המרצה דרש Service "שבאמת קשור לאפליקציה, ולא רק נגן מוזיקה
+ברקע" (המחוון: "MediaPlayer לבד לא מספיק"). הטיימר שלנו עומד בזה: הוא
+מודד את הביקור ושומר אותו ביומן.</p>
+<h3 id="workmanager">WorkManager</h3>
+<p>ספריית androidx (<code>⁦androidx.work:work-runtime⁩</code>, להוסיף
+ב-build.gradle ולבדוק את הגרסה העדכנית). מגדירים מחלקה שיורשת
+מ-<code>⁦Worker⁩</code> ומממשת <code>⁦doWork()⁩</code>. <strong>doWork כבר
+רץ בתהליך רקע</strong>, אז מותר לגשת למסד ישירות. מחזירים
+<code>⁦Result.success()⁩</code>, <code>⁦retry()⁩</code> (נסה שוב אחר כך) או
+<code>⁦failure()⁩</code>.</p>
+<ul>
+<li><code>⁦PeriodicWorkRequest⁩</code>: עבודה מחזורית. <strong>המרווח
+המינימלי 15 דקות.</strong> הזמן המדויק לא מובטח: המערכת מריצה כשנוח לה
+(סוללה, Doze, אילוצים).</li>
+<li><code>⁦enqueueUniquePeriodicWork⁩</code> עם שם
+ו-<code>⁦ExistingPeriodicWorkPolicy.KEEP⁩</code>: אם העבודה כבר מתוזמנת,
+לא יוצרים עוד אחת. בלי זה, כל פתיחה של האפליקציה מוסיפה עבודה חדשה.</li>
+<li>WorkManager שורד הפעלה מחדש של הטלפון בעצמו.</li>
+<li>במחוון: WorkManager/JobScheduler הוא נושא בסעיף 6.</li>
+</ul>
+<h3 id="view-משלך-ondraw">View משלך: onDraw</h3>
+<p>כל רכיב שראינו (TextView, Button) הוא מחלקה שיורשת מ-View ומציירת את
+עצמה. גם אנחנו יכולים:</p>
+<ul>
+<li>יורשים מ-<code>⁦View⁩</code>. בנאי עם
+<code>⁦(Context, AttributeSet)⁩</code> חובה כדי שאפשר יהיה לכתוב את ה-View
+ב-XML, עם שם המחלקה המלא כתגית.</li>
+<li><code>⁦onDraw(Canvas canvas)⁩</code>: הקנבס הוא הדף,
+<code>⁦Paint⁩</code> הוא המכחול (צבע, עובי, גודל טקסט).
+<code>⁦drawRect⁩</code>, <code>⁦drawLine⁩</code>, <code>⁦drawCircle⁩</code>,
+<code>⁦drawText⁩</code>.</li>
+<li><strong>הקואורדינטות בפיקסלים</strong>, ו-(0,0) בפינה השמאלית
+העליונה, גם בעברית. y גדל כלפי מטה. ב-<code>⁦drawText⁩</code> ה-y הוא
+<strong>קו הבסיס</strong> של הטקסט, לא החלק העליון שלו. ממירים dp ו-sp
+לפיקסלים עם <code>⁦DisplayMetrics⁩</code> ו-<code>⁦TypedValue⁩</code>.</li>
+<li><code>⁦onDraw⁩</code> רץ הרבה פעמים (סיבוב מסך, גלילה). <strong>לא
+יוצרים בו אובייקטים</strong> (Paint, מערכים): יוצרים פעם אחת בבנאי.</li>
+<li><code>⁦invalidate()⁩</code>: "הנתונים השתנו, צייר שוב".
+<code>⁦requestLayout()⁩</code>: "גם הגודל השתנה". <code>⁦onMeasure⁩</code>
+קובע את הגודל של ה-View.</li>
+<li><strong>ימין לשמאל:</strong> הקנבס לא יודע עברית.
+<code>⁦getLayoutDirection()⁩</code> אומר אם המסך RTL, ואז אנחנו מחליטים
+לצייר מימין.</li>
+<li>השוואה ל-C#: זה כמו <code>⁦OnPaint⁩</code> ב-Windows Forms עם
+<code>⁦Graphics⁩</code>, <code>⁦Pen⁩</code> ו-<code>⁦Brush⁩</code>.</li>
+</ul>
+<p>המחוון מונה "ירושה מ-View" בסעיף 9, וגם SurfaceView (לאנימציה
+ומשחקים). גרף שמצוייר מנתוני המסד הוא שימוש רלוונטי, לא קישוט.</p>
+<h2 id="מהלך-השיעורים">מהלך השיעורים</h2>
+<h3 id="שיעור-1-התראה-ראשונה">שיעור 1: התראה ראשונה</h3>
+<p><strong>מטרה:</strong> התלמידים יוצרים ערוצים ומציגים התראה שלחיצה
+עליה פותחת מסך.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 10 (כל אחד פותח בטלפון:
+הגדרות, אפליקציות, התראות של ווטסאפ, ורואה את הערוצים), הסבר 15, הדגמה
+25, עבודה 30 (תרגילים 1–3), סיכום 10.</p>
+<p>מחלקת עזר בלי מסך. קודם הערוצים:</p>
+<pre><code>public static void createChannels(Context context) {
+    NotificationManager nm = context.getSystemService(NotificationManager.class);
+
+    NotificationChannel reminders = new NotificationChannel(AllConstants.CHANNEL_REMINDERS,
+            context.getString(R.string.channel_reminders), NotificationManager.IMPORTANCE_HIGH);
+    reminders.setDescription(context.getString(R.string.channel_reminders_desc));
+
+    NotificationChannel timer = new NotificationChannel(AllConstants.CHANNEL_TIMER,
+            context.getString(R.string.channel_timer), NotificationManager.IMPORTANCE_LOW);
+    timer.setDescription(context.getString(R.string.channel_timer_desc));
+
+    NotificationChannel summary = new NotificationChannel(AllConstants.CHANNEL_SUMMARY,
+            context.getString(R.string.channel_summary), NotificationManager.IMPORTANCE_DEFAULT);
+
+    nm.createNotificationChannel(reminders);
+    nm.createNotificationChannel(timer);
+    nm.createNotificationChannel(summary);
+}</code></pre>
+<p>PendingIntent שפותח מסך:</p>
+<pre><code>public static PendingIntent openScreen(Context context, Class&lt;?&gt; screen, int requestCode) {
+    Intent intent = new Intent(context, screen);
+    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+    return PendingIntent.getActivity(context, requestCode, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+}</code></pre>
+<p>ובניית ההתראה. <code>⁦canNotify⁩</code> בודקת את ההרשאה (מופיעה בשיעור
+2):</p>
+<pre><code>public static boolean show(Context context, String channelId, int notificationId,
+                           String title, String text, PendingIntent onTap) {
+    if (!canNotify(context)) {
+        return false;
+    }
+    Notification n = new NotificationCompat.Builder(context, channelId)
+            .setSmallIcon(R.drawable.ic_notify)        // must exist, or the app crashes
+            .setContentTitle(title)
+            .setContentText(text)
+            .setPriority(NotificationCompat.PRIORITY_HIGH) // for Android 7.1 and older
+            .setContentIntent(onTap)
+            .setAutoCancel(true)                       // disappears after the tap
+            .build();
+    NotificationManagerCompat.from(context).notify(notificationId, n);
+    return true;
+}</code></pre>
+<p>ב-<code>⁦onCreate⁩</code> של MainActivity:
+<code>⁦NotificationHelper.createChannels(context);⁩</code>. האייקון
+<code>⁦ic_notify.xml⁩</code> הוא Vector Asset לבן (New, Vector Asset
+ב-Android Studio).</p>
+<p><strong>מה מדגישים:</strong> שמות הערוצים בעברית, כי המשתמש רואה אותם
+בהגדרות. שלושה ערוצים בשלוש חשיבויות: תזכורת קופצת עם צליל, טיימר שקט.
+<code>⁦setPriority⁩</code> משמש רק לאנדרואיד 7 ומטה, ואצלנו הוא לא משפיע
+(minSdk 28). הערוץ הוא שקובע.</p>
+<h3 id="שיעור-2-הרשאת-התראות">שיעור 2: הרשאת התראות</h3>
+<p><strong>מטרה:</strong> התלמידים מבקשים
+<code>⁦POST_NOTIFICATIONS⁩</code> בהקשר ומטפלים בסירוב.</p>
+<p><strong>מהלך:</strong> פתיחה 10 (חזרה על שלושת המקרים מיחידה 9),
+הדגמה 25, עבודה 45 (תרגיל 5), סיכום 10.</p>
+<p>ב-Manifest:
+<code>⁦&lt;uses-permission android:name="android.permission.POST_NOTIFICATIONS" /&gt;⁩</code>.</p>
+<pre><code>private ActivityResultLauncher&lt;String&gt; notifPermissionLauncher = registerForActivityResult(
+        new ActivityResultContracts.RequestPermission(),
+        new ActivityResultCallback&lt;Boolean&gt;() {
+            @Override
+            public void onActivityResult(Boolean granted) {
+                if (granted) {
+                    choosePlaceForReminder();
+                } else {
+                    tvReminder.setText(R.string.notif_denied);
+                }
+            }
+        });</code></pre>
+<pre><code>private void askNotificationPermission() {
+    if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.TIRAMISU
+            || ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+            == PackageManager.PERMISSION_GRANTED) {
+        choosePlaceForReminder();        // API 28-32: no runtime permission for notifications
+    } else if (ActivityCompat.shouldShowRequestPermissionRationale(this,
+            Manifest.permission.POST_NOTIFICATIONS)) {
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.why_notif_title)
+                .setMessage(R.string.why_notif_text)
+                .setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+                    }
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    } else {
+        notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+    }
+}</code></pre>
+<p>ולפני כל הצגה בודקים שוב, כי המשתמש יכול לכבות בכל רגע:</p>
+<pre><code>public static boolean canNotify(Context context) {
+    if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.TIRAMISU
+            &amp;&amp; ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED) {
+        return false;
+    }
+    return NotificationManagerCompat.from(context).areNotificationsEnabled();
+}</code></pre>
+<p><strong>מה מדגישים:</strong>
+<code>⁦Build.VERSION_CODES.TIRAMISU⁩</code> הוא 33. לא מבקשים ב-onCreate:
+המשתמש עוד לא יודע למה. לבדיקה בטלפון: מחיקת האפליקציה מחזירה את ההרשאה
+למצב "לא נשאל".</p>
+<h3 id="שיעור-3-תזכורת-לביקור">שיעור 3: תזכורת לביקור</h3>
+<p><strong>מטרה:</strong> התלמידים קובעים תזכורת בשעה שנבחרה, ומקבלים
+התראה גם כשהאפליקציה סגורה.</p>
+<p><strong>מהלך:</strong> פתיחה 10 (PendingIntent: מכתב עם ייפוי כוח),
+הדגמה 30, עבודה 40 (תרגיל 6), סיכום 10.</p>
+<p>ה-Receiver. קצר: מציג התראה ומסיים:</p>
+<pre><code>public class ReminderReceiver extends BroadcastReceiver {
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        String place = intent.getStringExtra(AllConstants.EXTRA_PLACE_NAME);
+        if (place == null) {
+            place = &quot;&quot;;
+        }
+        NotificationHelper.show(context, AllConstants.CHANNEL_REMINDERS, AllConstants.NOTIF_REMINDER,
+                context.getString(R.string.reminder_title),
+                context.getString(R.string.reminder_text, place),
+                NotificationHelper.openScreen(context, MainActivity.class, AllConstants.REQUEST_OPEN_APP));
+        ReminderScheduler.clearSaved(context); // it rang, nothing to restore after a restart
+    }
+}</code></pre>
+<p>וב-Manifest. <code>⁦exported="false"⁩</code>, כי רק ה-PendingIntent
+שלנו מעיר אותו:</p>
+<pre><code>&lt;!-- Woken only by our own PendingIntent, so no other app may call it --&gt;
+&lt;receiver
+    android:name=&quot;.ReminderReceiver&quot;
+    android:exported=&quot;false&quot; /&gt;</code></pre>
+<p>קביעת ההתראה. שימו לב לבדיקת הגרסה ולשתי הדרכים:</p>
+<pre><code>public static boolean schedule(Context context, long triggerAtMillis, String placeName) {
+    AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+    PendingIntent pi = reminderIntent(context, placeName);
+
+    boolean exact = Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.S || am.canScheduleExactAlarms();
+    if (exact) {
+        // Rings on time even in Doze (battery saving). Needs SCHEDULE_EXACT_ALARM on API 31+.
+        am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
+    } else {
+        // No permission needed. Rings sometime between trigger and trigger + 10 minutes.
+        am.setWindow(AlarmManager.RTC_WAKEUP, triggerAtMillis, WINDOW_MS, pi);
+    }
+
+    // Alarms are erased when the phone restarts, so we remember it for BootReceiver
+    SharedPreferences prefs = context.getSharedPreferences(AllConstants.PREFS_NAME, Context.MODE_PRIVATE);
+    prefs.edit()
+            .putLong(AllConstants.PREF_REMINDER_AT, triggerAtMillis)
+            .putString(AllConstants.PREF_REMINDER_PLACE, placeName)
+            .apply();
+    return exact;
+}</code></pre>
+<pre><code>private static PendingIntent reminderIntent(Context context, String placeName) {
+    Intent intent = new Intent(context, ReminderReceiver.class); // explicit: only our receiver
+    intent.putExtra(AllConstants.EXTRA_PLACE_NAME, placeName);
+    return PendingIntent.getBroadcast(context, AllConstants.REQUEST_REMINDER, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+}</code></pre>
+<p>ובמסך: בחירת מקום מרשימה (<code>⁦AlertDialog.setItems⁩</code>, מיחידה
+4) ואז שעה:</p>
+<pre><code>private void chooseTime(final String placeName) {
+    Calendar now = Calendar.getInstance();
+    new TimePickerDialog(context, new TimePickerDialog.OnTimeSetListener() {
+        @Override
+        public void onTimeSet(TimePicker view, int hourOfDay, int minute) {
+            Calendar at = Calendar.getInstance();
+            at.set(Calendar.HOUR_OF_DAY, hourOfDay);
+            at.set(Calendar.MINUTE, minute);
+            at.set(Calendar.SECOND, 0);
+            at.set(Calendar.MILLISECOND, 0);
+            if (at.getTimeInMillis() &lt;= System.currentTimeMillis()) {
+                at.add(Calendar.DAY_OF_MONTH, 1); // the hour already passed today: tomorrow
+            }
+            boolean exact = ReminderScheduler.schedule(context, at.getTimeInMillis(), placeName);
+            Toast.makeText(context, exact ? R.string.reminder_set_exact
+                    : R.string.reminder_set_window, Toast.LENGTH_LONG).show();
+            showReminderStatus();
+        }
+    }, now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE), true).show();
+}</code></pre>
+<p><strong>מה מדגישים:</strong> <code>⁦RTC_WAKEUP⁩</code> = שעון קיר,
+ומעיר את הטלפון. אם השעה כבר עברה היום, קובעים למחר.
+<code>⁦requestCode⁩</code> קבוע (<code>⁦REQUEST_REMINDER⁩</code>): כך תזכורת
+חדשה מחליפה את הקודמת. לבדיקה: קובעים לעוד שתי דקות, סוגרים את האפליקציה
+ונועלים את המסך.</p>
+<h3 id="שיעור-4-התראות-מדויקות-ביטול-והפעלה-מחדש">שיעור 4: התראות
+מדויקות, ביטול והפעלה מחדש</h3>
+<p><strong>מטרה:</strong> התלמידים מטפלים בהרשאת ההתראות המדויקות,
+מבטלים תזכורת ומשחזרים אותה אחרי הפעלה מחדש.</p>
+<p><strong>מהלך:</strong> פתיחה 10, הדגמה 30, עבודה 40, סיכום 10.</p>
+<p>ההרשאות ב-Manifest:</p>
+<pre><code>&lt;!-- API 31+: exact alarms. On API 34+ new installs start with it OFF (user switch in Settings) --&gt;
+&lt;uses-permission android:name=&quot;android.permission.SCHEDULE_EXACT_ALARM&quot; /&gt;
+&lt;!-- Normal permission: set the alarm again after the phone restarts --&gt;
+&lt;uses-permission android:name=&quot;android.permission.RECEIVE_BOOT_COMPLETED&quot; /&gt;</code></pre>
+<p>כפתור שמופיע רק כשהתראות מדויקות אסורות, ופותח את המתג בהגדרות:</p>
+<pre><code>bExactAlarms.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        // Opens the &quot;Alarms and reminders&quot; switch of our app (API 31+ only)
+        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.S) {
+            startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                    Uri.parse(&quot;package:&quot; + getPackageName())));
+        }
+    }
+});</code></pre>
+<p>הבדיקה נעשית ב-<code>⁦showReminderStatus()⁩</code>, שנקראת מ-onResume,
+כי המשתמש חוזר מההגדרות אל המסך: אם
+<code>⁦Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.S⁩</code>
+ו-<code>⁦canScheduleExactAlarms()⁩</code> מחזיר false, הכפתור מוצג.</p>
+<p>ביטול. אותה מחלקה ואותו requestCode נותנים "אותו" PendingIntent, גם
+בלי ה-extras:</p>
+<pre><code>public static void cancel(Context context) {
+    AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+    am.cancel(reminderIntent(context, null)); // same class + requestCode = same PendingIntent
+    clearSaved(context);
+}</code></pre>
+<p>שחזור אחרי הפעלה מחדש:</p>
+<pre><code>public class BootReceiver extends BroadcastReceiver {
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) {
+            ReminderScheduler.restoreAfterBoot(context);
+        }
+    }
+}</code></pre>
+<pre><code>public static void restoreAfterBoot(Context context) {
+    SharedPreferences prefs = context.getSharedPreferences(AllConstants.PREFS_NAME, Context.MODE_PRIVATE);
+    long at = prefs.getLong(AllConstants.PREF_REMINDER_AT, 0);
+    String place = prefs.getString(AllConstants.PREF_REMINDER_PLACE, &quot;&quot;);
+    if (at &gt; System.currentTimeMillis()) {
+        schedule(context, at, place);
+    } else {
+        clearSaved(context);
+    }
+}</code></pre>
+<p><strong>מה מדגישים:</strong> <code>⁦BOOT_COMPLETED⁩</code> נשלח רק על
+ידי המערכת, ולכן <code>⁦exported="true"⁩</code> בטוח כאן. בודקים את
+ה-action ב-onReceive. בבדיקה בכיתה: מכבים את הטלפון ומדליקים. זה לוקח
+זמן, אז מספיק להדגים פעם אחת.</p>
+<h3 id="שיעור-5-מה-זה-service">שיעור 5: מה זה Service</h3>
+<p><strong>מטרה:</strong> התלמידים מבינים את מחזור החיים של Service ולמה
+צריך Foreground.</p>
+<p><strong>מהלך:</strong> פתיחה 15 (ניסוי מחשבה: "מודדים ביקור עם
+CountDownTimer מיחידה 2 ונועלים את הטלפון לשעה. מה יקרה?"), הסבר 30
+(הטבלה של ארבעת הכלים, מחזור חיים, מגבלות רקע), הדגמה 20 (שלד השירות),
+עבודה 15 (תרגיל 4), סיכום 10.</p>
+<p>השלד: מה מגיע ב-Intent ומה עושים איתו:</p>
+<pre><code>public int onStartCommand(Intent intent, int flags, int startId) {
+    String action = intent == null ? null : intent.getAction();
+
+    if (AllConstants.ACTION_STOP_TIMER.equals(action)) {
+        finishVisit();
+        return START_NOT_STICKY;
+    }
+
+    // Start (or restore): keep the start time only if a timer is not running yet
+    if (prefs.getLong(AllConstants.PREF_TIMER_START, 0) == 0 &amp;&amp; intent != null) {
+        prefs.edit()
+                .putLong(AllConstants.PREF_TIMER_START, System.currentTimeMillis())
+                .putLong(AllConstants.PREF_TIMER_PLACE_ID, intent.getLongExtra(AllConstants.EXTRA_PLACE_ID, -1))
+                .putString(AllConstants.PREF_TIMER_PLACE_NAME, intent.getStringExtra(AllConstants.EXTRA_PLACE_NAME))
+                .apply();
+    }
+    // Must be called quickly after startForegroundService(), or Android stops the app
+    startInForeground(buildNotification());
+    handler.removeCallbacks(tick);
+    handler.postDelayed(tick, MINUTE_MS);
+    return START_NOT_STICKY; // if Android kills us, TimerActivity restarts us from the saved start time
+}</code></pre>
+<p><strong>מה מדגישים:</strong> פעולה (action) ב-Intent היא "פקודה"
+לשירות: התחל, עצור. זמן ההתחלה נשמר ב-SharedPreferences, ולא בשדה, כי אם
+המערכת הורגת את השירות, השדות נמחקים. <code>⁦START_NOT_STICKY⁩</code>: אם
+המערכת הרגה את השירות, היא לא מפעילה אותו לבד. המסך מפעיל אותו שוב
+כשהמשתמש חוזר (שיעור 6).</p>
+<h3 id="שיעור-6-foreground-service-טיימר-ביקור">שיעור 6: Foreground
+Service: טיימר ביקור</h3>
+<p><strong>מטרה:</strong> התלמידים מפעילים Foreground Service עם התראה
+מתעדכנת, ושומרים את הביקור כשהוא נעצר.</p>
+<p><strong>מהלך:</strong> פתיחה 10, הדגמה 35, עבודה 35 (תרגיל 7), סיכום
+10.</p>
+<p>ההצהרה ב-Manifest. ההרשאות, ואז השירות עם הסוג וההסבר:</p>
+<pre><code>&lt;!-- API 28+: any foreground service. API 34+: also the permission of its type --&gt;
+&lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE&quot; /&gt;
+&lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE_SPECIAL_USE&quot; /&gt;</code></pre>
+<pre><code>&lt;service
+    android:name=&quot;.VisitTimerService&quot;
+    android:exported=&quot;false&quot;
+    android:foregroundServiceType=&quot;specialUse&quot;&gt;
+    &lt;property
+        android:name=&quot;android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE&quot;
+        android:value=&quot;Visit timer: measures an inspection visit started by the user and saves its duration&quot; /&gt;
+&lt;/service&gt;</code></pre>
+<p>הכניסה ל-Foreground, לפי גרסה:</p>
+<pre><code>private void startInForeground(Notification n) {
+    if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        // API 34+: the type must match android:foregroundServiceType in the Manifest
+        startForeground(AllConstants.NOTIF_TIMER, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+    } else {
+        startForeground(AllConstants.NOTIF_TIMER, n);
+    }
+}</code></pre>
+<p>ההתראה הקבועה. <code>⁦setOngoing(true)⁩</code>: אי אפשר להחליק אותה
+הצידה:</p>
+<pre><code>private Notification buildNotification() {
+    long start = prefs.getLong(AllConstants.PREF_TIMER_START, System.currentTimeMillis());
+    long minutes = (System.currentTimeMillis() - start) / MINUTE_MS;
+    String place = prefs.getString(AllConstants.PREF_TIMER_PLACE_NAME, &quot;&quot;);
+    return new NotificationCompat.Builder(this, AllConstants.CHANNEL_TIMER)
+            .setSmallIcon(R.drawable.ic_notify)
+            .setContentTitle(getString(R.string.timer_title, place))
+            .setContentText(getString(R.string.timer_text, minutes))
+            .setOngoing(true) // the user cannot swipe it away while the visit runs
+            .setContentIntent(NotificationHelper.openScreen(this, TimerActivity.class,
+                    AllConstants.REQUEST_OPEN_TIMER))
+            .build();
+}</code></pre>
+<p>סיום: שמירה במסד ברקע, ועצירה:</p>
+<pre><code>private void finishVisit() {
+    final long start = prefs.getLong(AllConstants.PREF_TIMER_START, 0);
+    final long placeId = prefs.getLong(AllConstants.PREF_TIMER_PLACE_ID, -1);
+    prefs.edit()
+            .remove(AllConstants.PREF_TIMER_START)
+            .remove(AllConstants.PREF_TIMER_PLACE_ID)
+            .remove(AllConstants.PREF_TIMER_PLACE_NAME)
+            .apply();
+
+    if (start &gt; 0 &amp;&amp; placeId &gt; 0) {
+        final Context appContext = getApplicationContext();
+        executor.execute(new Runnable() {
+            @Override
+            public void run() {
+                int minutes = (int) Math.max(1, (System.currentTimeMillis() - start) / MINUTE_MS);
+                Date startDate = new Date(start);
+                String date = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;, Locale.US).format(startDate);
+                String time = new SimpleDateFormat(&quot;HH:mm&quot;, Locale.US).format(startDate);
+                new HelpDB(appContext).insertVisit(new Visit(0, placeId, null, null,
+                        date, time, minutes, &quot;&quot;));
+            }
+        });
+    }
+    handler.removeCallbacks(tick);
+    stopForeground(STOP_FOREGROUND_REMOVE); // remove the notification too
+    stopSelf();
+}</code></pre>
+<p>ומהמסך, הפעלה ועצירה:</p>
+<pre><code>private void startTimerService() {
+    Intent intent = new Intent(context, VisitTimerService.class);
+    intent.setAction(AllConstants.ACTION_START_TIMER);
+    intent.putExtra(AllConstants.EXTRA_PLACE_ID, chosenPlace.getId());
+    intent.putExtra(AllConstants.EXTRA_PLACE_NAME, chosenPlace.getName());
+    // We are visible now, so Android 12+ allows starting a foreground service
+    ContextCompat.startForegroundService(context, intent);
+    showState(true);
+    handler.removeCallbacks(uiTick);
+    handler.postDelayed(uiTick, 300); // let the service save the start time first
+}</code></pre>
+<pre><code>bStopTimer.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Intent intent = new Intent(context, VisitTimerService.class);
+        intent.setAction(AllConstants.ACTION_STOP_TIMER);
+        startService(intent); // the service saves the visit and stops itself
+        Toast.makeText(context, R.string.visit_saved, Toast.LENGTH_SHORT).show();
+        handler.removeCallbacks(uiTick);
+        showState(false);
+    }
+});</code></pre>
+<p><strong>מה מדגישים:</strong> ההפעלה קורית כשהמסך גלוי. מ-Android 12
+אי אפשר להפעיל Foreground Service מהרקע. המסך מציג שעון שמתעדכן כל שנייה
+(Handler, <code>⁦postDelayed⁩</code>), והשירות מעדכן את ההתראה רק פעם
+בדקה, כדי לא לבזבז סוללה. ב-onResume של TimerActivity, אם יש זמן התחלה
+שמור, מפעילים את השירות שוב (אם המערכת הרגה אותו, הוא חוזר עם אותו זמן
+התחלה). אחרי סיום, הביקור מופיע ברשימה במסך הראשי.</p>
+<h3 id="שיעור-7-workmanager">שיעור 7: WorkManager</h3>
+<p><strong>מטרה:</strong> התלמידים מתזמנים עבודה מחזורית שרצה גם
+כשהאפליקציה סגורה.</p>
+<p><strong>מהלך:</strong> פתיחה 10, הדגמה 25, עבודה 45 (תרגיל 9), סיכום
+10.</p>
+<p>ב-build.gradle (Module):
+<code>⁦implementation("androidx.work:work-runtime:...")⁩</code> עם הגרסה
+העדכנית (לבדוק בדף הגרסאות של androidx).</p>
+<pre><code>public class SummaryWorker extends Worker {
+
+    public SummaryWorker(Context context, WorkerParameters params) {
+        super(context, params);
+    }
+
+    @Override
+    public Result doWork() {
+        Context context = getApplicationContext();
+        Calendar weekAgo = Calendar.getInstance();
+        weekAgo.add(Calendar.DAY_OF_MONTH, -7);
+        String from = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;, Locale.US).format(weekAgo.getTime());
+
+        int count = new HelpDB(context).countVisitsSince(from);
+        NotificationHelper.show(context, AllConstants.CHANNEL_SUMMARY, AllConstants.NOTIF_SUMMARY,
+                context.getString(R.string.summary_title),
+                context.getString(R.string.summary_text, count),
+                NotificationHelper.openScreen(context, ChartActivity.class, AllConstants.REQUEST_OPEN_APP));
+        return Result.success(); // failure() = give up, retry() = try again later
+    }
+}</code></pre>
+<pre><code>private void scheduleWeeklySummary() {
+    PeriodicWorkRequest request = new PeriodicWorkRequest.Builder(
+            SummaryWorker.class, 7, TimeUnit.DAYS).build(); // minimum interval: 15 minutes
+    // KEEP: if it is already scheduled, do not start the count again on every app start
+    WorkManager.getInstance(context).enqueueUniquePeriodicWork(
+            AllConstants.WORK_WEEKLY_SUMMARY, ExistingPeriodicWorkPolicy.KEEP, request);
+}</code></pre>
+<p>ב-HelpDB נוספה <code>⁦countVisitsSince(String fromDate)⁩</code>. השוואת
+מחרוזות עובדת על תאריכים כי הם בפורמט <code>⁦yyyy-MM-dd⁩</code> (יחידה
+6).</p>
+<p><strong>מה מדגישים:</strong> לבדיקה בכיתה משנים זמנית ל-15 דקות
+(המינימום). ב-Android Studio יש חלון App Inspection, Background Task
+Inspector, שמראה את העבודות המתוזמנות. אם הוא לא מופיע בגרסה שלכם,
+בודקים לפי ההתראה.</p>
+<h3 id="שיעור-8-view-משלך-א-ציור">שיעור 8: View משלך א': ציור</h3>
+<p><strong>מטרה:</strong> התלמידים יורשים מ-View ומציירים צורות
+וטקסט.</p>
+<p><strong>מהלך:</strong> פתיחה 10 (דף משבצות: מציירים ביד ריבוע
+ב-(100,50) ומגלים ש-y גדל למטה), הדגמה 30, עבודה 40 (תרגילים 10 ו-8 חלק
+א'), סיכום 10.</p>
+<p>הבנאי והכנת המכחולים, פעם אחת:</p>
+<pre><code>public VisitsChartView(Context context, AttributeSet attrs) {
+    super(context, attrs);
+    init(context);
+}</code></pre>
+<pre><code>private void init(Context context) {
+    DisplayMetrics dm = getResources().getDisplayMetrics();
+    float density = dm.density;                                   // 1dp in pixels
+    textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 16, dm); // 16sp in pixels
+    barHeight = 22 * density;
+    gap = 8 * density;
+    rowHeight = textSize + barHeight + 3 * gap;
+
+    barPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    barPaint.setColor(ContextCompat.getColor(context, R.color.primary));
+
+    textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    textPaint.setColor(ContextCompat.getColor(context, R.color.chart_text));
+    textPaint.setTextSize(textSize);
+
+    emptyPaint = new Paint(textPaint);
+    emptyPaint.setTextAlign(Paint.Align.CENTER);
+}</code></pre>
+<p>הציור עצמו:</p>
+<pre><code>protected void onDraw(Canvas canvas) {
+    super.onDraw(canvas);
+    float left = getPaddingLeft();
+    float right = getWidth() - getPaddingRight();
+    float fullWidth = right - left;
+
+    if (names.isEmpty() || max == 0) {
+        canvas.drawText(getContext().getString(R.string.chart_empty),
+                getWidth() / 2f, getPaddingTop() + rowHeight / 2f, emptyPaint);
+        return;
+    }
+
+    // Hebrew is right to left: bars start at the right edge
+    boolean rtl = getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+    textPaint.setTextAlign(rtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
+    float textX = rtl ? right : left;
+
+    float y = getPaddingTop();
+    for (int i = 0; i &lt; names.size(); i++) {
+        // 1. label: &quot;place name (3)&quot;. y of drawText is the BASELINE of the text
+        canvas.drawText(names.get(i) + &quot; (&quot; + counts.get(i) + &quot;)&quot;, textX, y + textSize, textPaint);
+
+        // 2. bar: length in proportion to the biggest count
+        float barLength = fullWidth * counts.get(i) / max;
+        float top = y + textSize + gap;
+        if (rtl) {
+            canvas.drawRect(right - barLength, top, right, top + barHeight, barPaint);
+        } else {
+            canvas.drawRect(left, top, left + barLength, top + barHeight, barPaint);
+        }
+        y += rowHeight;
+    }
+}</code></pre>
+<p><strong>מה מדגישים:</strong> <code>⁦getWidth()⁩</code>
+ו-<code>⁦getHeight()⁩</code> זמינים רק אחרי שה-View קיבל גודל, ולכן
+משתמשים בהם ב-onDraw ולא בבנאי. Padding שומרים בעצמנו
+(<code>⁦getPaddingLeft⁩</code>). <code>⁦Paint.ANTI_ALIAS_FLAG⁩</code> מחליק
+קצוות.</p>
+<h3 id="שיעור-9-view-משלך-ב-גרף-מהמסד">שיעור 9: View משלך ב': גרף
+מהמסד</h3>
+<p><strong>מטרה:</strong> התלמידים מזינים ל-View נתונים מהמסד, ומעדכנים
+את הציור כשהנתונים משתנים.</p>
+<p><strong>מהלך:</strong> פתיחה 10, הדגמה 25, עבודה 45 (תרגיל 8), סיכום
+10.</p>
+<p>השאילתה ב-HelpDB. GROUP BY מיחידה 6, רק שהפעם מחזירים מפה של שם
+ומספר:</p>
+<pre><code>public LinkedHashMap&lt;String, Integer&gt; getVisitCountPerPlace() {
+    LinkedHashMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();
+    String sql = &quot;SELECT p.&quot; + PLACE_NAME + &quot;, COUNT(v.&quot; + VISIT_ID + &quot;) AS cnt&quot;
+            + &quot; FROM &quot; + TABLE_PLACES + &quot; p LEFT JOIN &quot; + TABLE_VISITS + &quot; v&quot;
+            + &quot; ON v.&quot; + VISIT_PLACE + &quot; = p.&quot; + PLACE_ID
+            + &quot; GROUP BY p.&quot; + PLACE_ID
+            + &quot; ORDER BY cnt DESC&quot;;
+    SQLiteDatabase db = getReadableDatabase();
+    Cursor c = db.rawQuery(sql, null);
+    c.moveToFirst();
+    while (!c.isAfterLast()) {
+        map.put(c.getString(0), c.getInt(1));
+        c.moveToNext();
+    }
+    c.close();
+    db.close();
+    return map;
+}</code></pre>
+<p>ה-View מקבל נתונים ומבקש ציור חדש:</p>
+<pre><code>public void setData(LinkedHashMap&lt;String, Integer&gt; data) {
+    names.clear();
+    counts.clear();
+    max = 0;
+    for (Map.Entry&lt;String, Integer&gt; e : data.entrySet()) {
+        names.add(e.getKey());
+        counts.add(e.getValue());
+        max = Math.max(max, e.getValue());
+    }
+    requestLayout(); // the height depends on the number of rows
+    invalidate();    // &quot;please call onDraw again&quot;
+}</code></pre>
+<pre><code>protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+    int wanted = (int) (Math.max(1, names.size()) * rowHeight + getPaddingTop() + getPaddingBottom());
+    int width = MeasureSpec.getSize(widthMeasureSpec);
+    setMeasuredDimension(width, resolveSize(wanted, heightMeasureSpec));
+}</code></pre>
+<p>ב-XML, שם המחלקה המלא:</p>
+<pre><code>&lt;com.myschool.visitdiary.VisitsChartView
+    android:id=&quot;@+id/chartVisits&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginTop=&quot;16dp&quot; /&gt;</code></pre>
+<p>וב-ChartActivity הנתונים נטענים ב-onResume ברקע (Executor),
+ו-<code>⁦chartVisits.setData(data)⁩</code> נקרא ב-Handler, בדיוק כמו טעינת
+הרשימה.</p>
+<p><strong>מה מדגישים:</strong> הפרדת לוגיקה ותצוגה: ה-View לא ניגש
+למסד, הוא רק מצייר מה שקיבל. <code>⁦LinkedHashMap⁩</code> שומר את הסדר של
+השאילתה (הכי הרבה ביקורים קודם). בלי <code>⁦invalidate⁩</code> הנתונים
+מתעדכנים והמסך לא.</p>
+<h3 id="שיעור-10-דף-עבודה-ומשימת-סיכום">שיעור 10: דף עבודה ומשימת
+סיכום</h3>
+<p>תרגילים בדף העבודה באפליקציית יומן האימונים, ומשימת הסיכום. בעשר
+הדקות האחרונות: כרטיס יציאה (שקף u10-s14). מי שסיים מוקדם: מוסיף להתראת
+התזכורת כפתור פעולה ("להתחיל טיימר") עם <code>⁦addAction⁩</code>, ובודק
+בתיעוד.</p>
+<h2 id="מה-ישתבש">מה ישתבש</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תקלה</th>
+<th>מה רואים</th>
+<th>הסיבה</th>
+<th>התיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>אין התראה, אין שגיאה</td>
+<td>כלום</td>
+<td>אין ערוץ, או ערוץ עם מזהה אחר</td>
+<td><code>⁦createChannels⁩</code> לפני הכל, אותו קבוע</td>
+</tr>
+<tr class="even">
+<td>אין התראה ב-Android 13</td>
+<td>כלום</td>
+<td>אין <code>⁦POST_NOTIFICATIONS⁩</code></td>
+<td>בקשה בזמן ריצה, ובדיקה ב-<code>⁦canNotify⁩</code></td>
+</tr>
+<tr class="odd">
+<td>קריסה ב-<code>⁦build()⁩</code> או ב-<code>⁦notify⁩</code></td>
+<td><code>⁦IllegalArgumentException⁩</code> על small icon</td>
+<td>אין <code>⁦setSmallIcon⁩</code></td>
+<td>אייקון וקטורי לבן</td>
+</tr>
+<tr class="even">
+<td>קריסה ביצירת PendingIntent</td>
+<td><code>⁦IllegalArgumentException⁩</code> על FLAG_IMMUTABLE</td>
+<td>מ-API 31 חובה דגל</td>
+<td><code>⁦FLAG_IMMUTABLE⁩</code></td>
+</tr>
+<tr class="odd">
+<td>שינוי חשיבות הערוץ לא עובד</td>
+<td>ההתראה עדיין שקטה</td>
+<td>אי אפשר לשנות ערוץ קיים</td>
+<td>להסיר ולהתקין, או ערוץ עם מזהה חדש</td>
+</tr>
+<tr class="even">
+<td>קריסה בקביעת תזכורת</td>
+<td><code>⁦SecurityException⁩</code> על exact alarm</td>
+<td>API 31+ בלי הרשאה</td>
+<td><code>⁦canScheduleExactAlarms()⁩</code> ו-<code>⁦setWindow⁩</code>
+כחלופה</td>
+</tr>
+<tr class="odd">
+<td>התזכורת מגיעה באיחור</td>
+<td>עד 10 דקות</td>
+<td><code>⁦setWindow⁩</code>, או Doze</td>
+<td>להסביר למשתמש, או לבקש את המתג</td>
+</tr>
+<tr class="even">
+<td>התזכורת נעלמה אחרי כיבוי</td>
+<td>לא מגיעה</td>
+<td>הפעלה מחדש מוחקת התראות</td>
+<td><code>⁦BootReceiver⁩</code> ושמירה ב-SharedPreferences</td>
+</tr>
+<tr class="odd">
+<td>Receiver לא מתעורר</td>
+<td>כלום</td>
+<td>לא הוצהר ב-Manifest</td>
+<td><code>⁦&lt;receiver&gt;⁩</code> ב-Manifest</td>
+</tr>
+<tr class="even">
+<td>השירות נעצר אחרי דקה</td>
+<td>הטיימר מתאפס</td>
+<td>Service רגיל ברקע</td>
+<td>Foreground Service</td>
+</tr>
+<tr class="odd">
+<td>קריסה בהפעלת השירות ב-Android 14</td>
+<td><code>⁦MissingForegroundServiceTypeException⁩</code></td>
+<td>אין <code>⁦foregroundServiceType⁩</code></td>
+<td>סוג ב-Manifest והרשאת הסוג</td>
+</tr>
+<tr class="even">
+<td>קריסה כמה שניות אחרי הפעלה</td>
+<td><code>⁦ForegroundServiceDidNotStartInTimeException⁩</code></td>
+<td>לא נקרא <code>⁦startForeground⁩</code></td>
+<td>לקרוא מיד ב-onStartCommand</td>
+</tr>
+<tr class="odd">
+<td>קריסה בהפעלה מהרקע</td>
+<td><code>⁦ForegroundServiceStartNotAllowedException⁩</code></td>
+<td>API 31+</td>
+<td>להפעיל רק כשהמסך גלוי</td>
+</tr>
+<tr class="even">
+<td>ANR בשירות</td>
+<td>"האפליקציה לא מגיבה"</td>
+<td>עבודה כבדה ב-Service, שרץ ב-UI Thread</td>
+<td>Executor</td>
+</tr>
+<tr class="odd">
+<td>עבודות כפולות ב-WorkManager</td>
+<td>כמה סיכומים בשבוע</td>
+<td><code>⁦enqueue⁩</code> בכל פתיחה</td>
+<td><code>⁦enqueueUniquePeriodicWork⁩</code> עם KEEP</td>
+</tr>
+<tr class="even">
+<td>ה-View ריק</td>
+<td>מלבן ריק</td>
+<td>נתונים בלי <code>⁦invalidate⁩</code>, או גובה 0</td>
+<td><code>⁦invalidate⁩</code>, <code>⁦onMeasure⁩</code></td>
+</tr>
+<tr class="odd">
+<td>קריסה בפתיחת המסך עם ה-View</td>
+<td><code>⁦NoSuchMethodException⁩</code> בבנאי</td>
+<td>אין בנאי <code>⁦(Context, AttributeSet)⁩</code></td>
+<td>להוסיף אותו</td>
+</tr>
+<tr class="even">
+<td>הגרף איטי ומקרטע</td>
+<td>גלילה קופצת</td>
+<td><code>⁦new Paint⁩</code> בתוך onDraw</td>
+<td>ליצור בבנאי</td>
+</tr>
+<tr class="odd">
+<td>הטקסט חתוך למעלה</td>
+<td>חצי מהאותיות</td>
+<td>y של <code>⁦drawText⁩</code> הוא קו הבסיס</td>
+<td>להוסיף את גובה הטקסט ל-y</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שאלות-שהתלמידים-ישאלו">שאלות שהתלמידים ישאלו</h2>
+<p><strong>"למה לא פשוט Thread שישן שעה ואז מציג התראה?"</strong> כי
+כשהאפליקציה נסגרת, ה-Thread מת איתה. AlarmManager שייך למערכת, לא
+לאפליקציה.</p>
+<p><strong>"למה ההתראה שלי מגיעה באיחור של 7 דקות?"</strong> אין הרשאה
+להתראה מדויקת, אז השתמשנו ב-<code>⁦setWindow⁩</code>. ב-Android 14 ההרשאה
+כבויה כברירת מחדל.</p>
+<p><strong>"אפשר להשתמש ב-USE_EXACT_ALARM ולגמור עם זה?"</strong> טכנית
+עובד, אבל לפי מדיניות Google Play רק לשעון מעורר ויומן. בבחינה צריך
+להסביר את הבחירה.</p>
+<p><strong>"למה השירות צריך התראה? זה מעצבן."</strong> זה המחיר של לרוץ
+ברקע: המשתמש צריך לדעת שמשהו עובד ולגזול סוללה. ההתראה בערוץ שקט.</p>
+<p><strong>"מה ההבדל בין Service ל-Thread?"</strong> Thread הוא "מי
+עובד" (מסלול ריצה). Service הוא "רכיב של האפליקציה" שהמערכת מכירה
+ומנהלת. Service לא יוצר Thread לבד.</p>
+<p><strong>"למה הגרף שלי מצויר הפוך?"</strong> ב-Canvas ה-y גדל כלפי
+מטה. עמודה "עולה" מתחילה ב-y גדול (התחתית) ונגמרת ב-y קטן.</p>
+<p><strong>"זה נחשב גרפיקה במחוון אם השתמשתי בספריית גרפים?"</strong>
+הסעיף הוא "ירושה מ-View". ספרייה מוכנה היא לא ירושה מ-View שלך. מותר
+להשתמש בה, אבל זה לא הסעיף.</p>
+<h2 id="ai-בשיעור">AI בשיעור</h2>
+<ul>
+<li><strong>מתי מותר:</strong> להסביר חריגה מ-Logcat (למשל
+<code>⁦MissingForegroundServiceTypeException⁩</code>), להציע צבעים ומידות
+לגרף, לבדוק אם סוג השירות מתאים.</li>
+<li><strong>פרומפט מומלץ:</strong> "אני תלמיד בי"א, לא מתכנת מקצועי. אני
+כותב אפליקציית אנדרואיד ב-Java, minSdk 28, targetSdk העדכני. תסביר לי
+במילים פשוטות מה השתנה ב-Android 14 בהפעלת Foreground Service, ותן דוגמה
+ב-Java בלי Kotlin ובלי ספריות חוץ מ-androidx."</li>
+<li><strong>שימו לב במיוחד ביחידה הזאת:</strong> הכללים משתנים מהר, ו-AI
+מתאמן על קוד ישן. הוא יכתוב PendingIntent בלי
+<code>⁦FLAG_IMMUTABLE⁩</code>, Service בלי סוג, <code>⁦setExact⁩</code> בלי
+בדיקה, או <code>⁦IntentService⁩</code> (deprecated). כל תשובה בודקים מול
+הטבלאות במדריך או מול developer.android.com.</li>
+<li><strong>Fix with AI</strong> רק עם הערה בקוד שמסבירה מה תוקן. בתיק:
+קוד מ-AI מודגש, והשימוש מתועד בביבליוגרפיה (מפגש 15).</li>
+</ul>
+<h2 id="קשר-למחוון-ולבחינה">קשר למחוון ולבחינה</h2>
+<ul>
+<li><strong>סעיף 9:</strong> "AlarmManager+Notification" (תזכורת)
+ו"ירושה מ-View" (הגרף). שני נושאים מסעיף 9, ועוד שניים מסעיף 10, עונים
+על סעיף 8.</li>
+<li><strong>סעיף 6:</strong> "Service משמעותי" (הטיימר, ששומר ביקור
+במסד) ו-"WorkManager/JobScheduler" (הסיכום השבועי). צריך לפחות שניים
+מסעיף 6. אחד מהם יכול להיות RecyclerView מיחידה 5 או המסד עם JOIN
+ו-GROUP BY מיחידה 6.</li>
+<li><strong>סעיף 10:</strong> BroadcastReceiver (התזכורת וההפעלה
+מחדש).</li>
+<li><strong>סעיף 4:</strong> אירועי מערכת (התעוררות, הפעלה מחדש) והרשאות
+בזמן ריצה.</li>
+<li>בבחינה בעל פה, "סעיף 6" שווה 10 נקודות ו"שליטה בקוד" 25. הבוחן ישאל
+על השירות.</li>
+</ul>
+<p><strong>שאלות שבוחן יכול לשאול:</strong></p>
+<ol type="1">
+<li><strong>"למה בחרת Foreground Service ולא WorkManager
+לטיימר?"</strong> תשובה: הטיימר צריך לרוץ עכשיו, ברציפות, והמשתמש יודע
+עליו. WorkManager מתאים לעבודה שיכולה לחכות, והזמן שלה לא מובטח.</li>
+<li><strong>"מה קורה לתזכורת אם מכבים את הטלפון?"</strong> תשובה: כל
+ההתראות של AlarmManager נמחקות. שמרתי את הזמן ב-SharedPreferences,
+ו-BootReceiver קובע אותה שוב כשהטלפון עולה.</li>
+<li><strong>"מה זה specialUse, ולמה לא dataSync?"</strong> תשובה:
+ב-Android 14 חובה להצהיר סוג שמתאר את השירות. הטיימר לא מסנכרן נתונים
+ולא מנגן. specialUse הוא לשימוש שלא מתאים לסוג אחר, עם הסבר
+ב-property.</li>
+<li><strong>"הרחבה חיה: הוסף לגרף קו שמראה את הממוצע."</strong> תשובה:
+ב-setData מחשבים ממוצע. ב-onDraw מציירים <code>⁦drawLine⁩</code> אנכי
+במיקום <code>⁦fullWidth * avg / max⁩</code>, עם Paint נוסף שנוצר
+ב-init.</li>
+<li><strong>"מה יקרה אם תמחק את invalidate מ-setData?"</strong> תשובה:
+הנתונים ישתנו, אבל המסך לא יצויר מחדש עד שמשהו אחר יגרום לציור (סיבוב,
+גלילה).</li>
+</ol>
+<h2 id="קבצי-הקוד">קבצי הקוד</h2>
+<p>אפליקציית ההדגמה <code>⁦code/u10-visitdiary-services/⁩</code> (חבילה
+<code>⁦com.myschool.visitdiary⁩</code>):</p>
+<ul>
+<li><code>⁦AllConstants.java⁩</code>: הקנונית + קבועי ערוצים, מזהי התראות,
+פעולות, מפתחות SharedPreferences ושם העבודה.</li>
+<li><code>⁦HelpDB.java⁩</code>: הקנונית +
+<code>⁦getVisitCountPerPlace()⁩</code> ו-<code>⁦countVisitsSince()⁩</code>.
+<code>⁦Place.java⁩</code>, <code>⁦Visit.java⁩</code>: בלי שינוי.</li>
+<li><code>⁦NotificationHelper.java⁩</code>: ערוצים, בדיקת הרשאה,
+PendingIntent, הצגת התראה.</li>
+<li><code>⁦ReminderScheduler.java⁩</code>,
+<code>⁦ReminderReceiver.java⁩</code>, <code>⁦BootReceiver.java⁩</code>:
+תזכורת לביקור.</li>
+<li><code>⁦VisitTimerService.java⁩</code>,
+<code>⁦TimerActivity.java⁩</code>: טיימר ביקור כ-Foreground Service.</li>
+<li><code>⁦SummaryWorker.java⁩</code>: סיכום שבועי ב-WorkManager.</li>
+<li><code>⁦VisitsChartView.java⁩</code>, <code>⁦ChartActivity.java⁩</code>:
+גרף ביקורים לפי מקום.</li>
+<li><code>⁦MainActivity.java⁩</code>: רשימה, תזכורת, מעבר לטיימר ולגרף,
+תזמון העבודה.</li>
+<li><code>⁦res/layout/⁩</code>: <code>⁦activity_main.xml⁩</code>,
+<code>⁦activity_timer.xml⁩</code>, <code>⁦activity_chart.xml⁩</code>,
+<code>⁦row_visit.xml⁩</code>. <code>⁦res/drawable/ic_notify.xml⁩</code>.
+<code>⁦res/values/⁩</code>: <code>⁦strings.xml⁩</code>,
+<code>⁦colors.xml⁩</code>, <code>⁦themes.xml⁩</code>.
+<code>⁦AndroidManifest.xml⁩</code>.</li>
+</ul>
+<p>פתרון התרגול <code>⁦code/u10-workoutlog-sol/⁩</code> (חבילה
+<code>⁦com.myschool.workoutlog⁩</code>): <code>⁦AllConstants⁩</code>,
+<code>⁦WorkoutStore⁩</code>, <code>⁦Notifier⁩</code>,
+<code>⁦TrainingAlarm⁩</code>, <code>⁦TrainingReminderReceiver⁩</code>,
+<code>⁦WorkoutTimerService⁩</code> (סוג <code>⁦health⁩</code>),
+<code>⁦WeekChartView⁩</code>, <code>⁦WeeklyWorker⁩</code>,
+<code>⁦MainActivity⁩</code>, ומשאבים.</p>
+<p>שתי האפליקציות עוברות <code>⁦python3 -I _build/check_app.py⁩</code>.
+ספריות androidx נבדקו מול stubs ולא מול הספריות האמיתיות (ראו
+u10-report.md).</p>
+
+</main></body></html>

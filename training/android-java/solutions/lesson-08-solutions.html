@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 8: תהליכי רקע ורשת – פתרונות ומחוון</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-08-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-8-תהליכי-רקע-ורשת-פתרונות-ומחוון">יחידה 8: תהליכי רקע ורשת
+– פתרונות ומחוון</h1>
+<p>הפתרון המלא של יומן האימונים עם מסך מזג האוויר נמצא בתיקייה
+<code>⁦code/u08-workoutweather/⁩</code> (חבילה
+<code>⁦com.myschool.workoutlog⁩</code>) ועובר בדיקת קומפילציה. הפענוח
+(<code>⁦ForecastParser⁩</code>) נבדק במחשב עם
+<code>⁦jvm-test/ForecastParserTest.java⁩</code> מול
+<code>⁦jvm-test/meteo-sample.json⁩</code>. ניקוד מוצע: 100 נקודות לתרגילים
+1–12, ומשימת הסיכום נבדקת בנפרד (100 נקודות).</p>
+<h2 id="תרגיל-1-6-נקודות">תרגיל 1 (6 נקודות)</h2>
+<p>כל 3,000 ההכנסות רצות ב-UI Thread. המסך קופא: הרשימה לא נגללת,
+והכפתורים לא מגיבים. אם המשתמש נוגע במסך וזה לוקח יותר מכ-5 שניות,
+מופיעה הודעת ANR: "האפליקציה לא מגיבה", עם אפשרות לסגור או לחכות.</p>
+<p>המשתמש <strong>לא</strong> יראה "שומר...". ה-UI Thread עסוק בלולאה
+ולא מצייר את המסך עד שהפעולה נגמרת, ואז הטקסט כבר "נשמר".</p>
+<p>ניקוד: 2 על "המסך קופא", 2 על ANR, 2 על ההסבר למה "שומר..." לא
+מופיע.</p>
+<p>טעויות צפויות: "האפליקציה תקרוס". היא לא קורסת, היא נתקעת. ANR זה לא
+קריסה, זו שאלה למשתמש.</p>
+<h2 id="תרגיל-2-6-נקודות">תרגיל 2 (6 נקודות)</h2>
+<p>א.
+<code>⁦CalledFromWrongThreadException: Only the original thread that created a view hierarchy can touch its views.⁩</code></p>
+<p>ב. רק ה-UI Thread נוגע במסך. setText רץ כאן ב-Thread הרקע. הקריאה
+למסד ברקע נכונה, אבל את setText צריך להעביר ל-UI Thread עם
+<code>⁦handler.post⁩</code>.</p>
+<p>ניקוד: 3 ו-3. בסעיף א מספיק "שגיאה שרק ה-Thread שיצר את המסך יכול
+לגעת בו".</p>
+<h2 id="תרגיל-3-10-נקודות">תרגיל 3 (10 נקודות)</h2>
+<pre><code>Handler handler = new Handler(Looper.getMainLooper());
+
+private void countToTen() {
+    bCount.setEnabled(false);
+    Thread worker = new Thread(new Runnable() {
+        @Override
+        public void run() {
+            for (int i = 1; i &lt;= 10; i++) {
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    return;
+                }
+                final int count = i;
+                handler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        tvCounter.setText(String.valueOf(count));
+                    }
+                });
+            }
+            handler.post(new Runnable() {
+                @Override
+                public void run() {
+                    bCount.setEnabled(true);
+                }
+            });
+        }
+    });
+    worker.start();
+}</code></pre>
+<p>אותו קוד בדיוק (עם 5 במקום 10 ומחרוזת מ-strings.xml) נמצא
+ב-<code>⁦code/u08-visitdiary⁩</code>, בפעולה <code>⁦countWithThread⁩</code>
+של MainActivity, ועבר קומפילציה.</p>
+<p>עם <code>⁦worker.run()⁩</code> הלולאה רצה ב-UI Thread עצמו: המסך תקוע
+10 שניות, ואולי ANR. <code>⁦run()⁩</code> היא סתם קריאה לפעולה. רק
+<code>⁦start()⁩</code> יוצרת Thread חדש.</p>
+<p>ניקוד: 1 לכל חור (6), 2 על פתיחת הכפתור בתוך post, 2 על התשובה
+לשאלה.</p>
+<p>טעויות צפויות: <code>⁦setEnabled(true)⁩</code> ישירות ב-Thread (קריסה).
+<code>⁦String.valueOf(i)⁩</code> במקום count (שגיאת קומפילציה).
+<code>⁦setText(count)⁩</code> עם int: זה הבאג מיחידה 2, setText(int) מחפש
+מחרוזת לפי מזהה וקורס.</p>
+<h2 id="תרגיל-4-8-נקודות">תרגיל 4 (8 נקודות)</h2>
+<p>שני השדות ב-Activity:</p>
+<pre><code>    HelpDB db;
+    ExecutorService executor = Executors.newSingleThreadExecutor();
+    Handler handler = new Handler(Looper.getMainLooper());</code></pre>
+<p>הטעינה, כמו ב-MainActivity של הפתרון:</p>
+<pre><code>    private void loadWorkouts() {
+        tvInfo.setText(R.string.loading);
+        executor.execute(new Runnable() {
+            @Override
+            public void run() {
+                if (db.getAllWorkouts().isEmpty()) {       // first run: sample data
+                    db.insertWorkout(new Workout(0, &quot;ריצה&quot;, &quot;2026-12-20&quot;, 35));
+                    db.insertWorkout(new Workout(0, &quot;שחייה&quot;, &quot;2026-12-22&quot;, 45));
+                    db.insertWorkout(new Workout(0, &quot;אופניים&quot;, &quot;2026-12-25&quot;, 60));
+                }
+                final ArrayList&lt;Workout&gt; workouts = db.getAllWorkouts();
+                handler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        lvWorkouts.setAdapter(new ArrayAdapter&lt;&gt;(context, R.layout.row_text, workouts));
+                        tvInfo.setText(getString(R.string.workouts_loaded, workouts.size()));
+                    }
+                });
+            }
+        });
+    }</code></pre>
+<p>וב-onDestroy:</p>
+<pre><code>    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        executor.shutdown();
+    }
+}</code></pre>
+<p>ניקוד: 2 על השדות, 3 על execute והקריאה למסד ברקע, 2 על post עם
+setText, 1 על shutdown.</p>
+<p>טעויות צפויות: יצירת executor חדש בכל לחיצה. <code>⁦list⁩</code> שאינו
+final ומשמש בתוך ה-Runnable השני.</p>
+<h2 id="תרגיל-5-10-נקודות">תרגיל 5 (10 נקודות)</h2>
+<p>HelpDB של יומן האימונים, יצירת הטבלאות:</p>
+<pre><code>public class HelpDB extends SQLiteOpenHelper {
+
+    public HelpDB(Context context) {
+        super(context, DB_NAME, null, DB_VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        db.execSQL(&quot;CREATE TABLE &quot; + TABLE_WORKOUTS + &quot; (&quot;
+                + WORKOUT_ID + &quot; INTEGER PRIMARY KEY AUTOINCREMENT, &quot;
+                + WORKOUT_TYPE + &quot; TEXT NOT NULL, &quot;
+                + WORKOUT_DATE + &quot; TEXT NOT NULL, &quot;
+                + WORKOUT_MINUTES + &quot; INTEGER)&quot;);
+        db.execSQL(&quot;CREATE TABLE &quot; + TABLE_FORECAST + &quot; (&quot;
+                + DAY_DATE + &quot; TEXT PRIMARY KEY, &quot;
+                + DAY_MAX_TEMP + &quot; REAL, &quot;
+                + DAY_RAIN + &quot; INTEGER)&quot;);
+    }</code></pre>
+<p>הקבועים ב-AllConstants:</p>
+<pre><code>public class AllConstants {
+    // Database
+    public static final String DB_NAME = &quot;workouts.db&quot;;
+    public static final int DB_VERSION = 1;
+
+    public static final String TABLE_WORKOUTS = &quot;workouts&quot;;
+    public static final String WORKOUT_ID = &quot;workout_id&quot;;
+    public static final String WORKOUT_TYPE = &quot;workout_type&quot;;
+    public static final String WORKOUT_DATE = &quot;workout_date&quot;;       // yyyy-MM-dd
+    public static final String WORKOUT_MINUTES = &quot;workout_minutes&quot;;
+
+    public static final String TABLE_FORECAST = &quot;forecast&quot;;
+    public static final String DAY_DATE = &quot;day_date&quot;;               // yyyy-MM-dd
+    public static final String DAY_MAX_TEMP = &quot;day_max_temp&quot;;       // REAL, Celsius
+    public static final String DAY_RAIN = &quot;day_rain&quot;;               // INTEGER, percent</code></pre>
+<p>ב-MainActivity, <code>⁦loadWorkouts⁩</code> מתרגיל 4 כוללת גם את נתוני
+הדוגמה (בתוך ה-Runnable, כשהטבלה ריקה). <code>⁦insertWorkout⁩</code>
+ו-<code>⁦getAllWorkouts⁩</code> כתובות כמו ב-HelpDB של יומן הביקורים
+(ContentValues ו-Cursor).</p>
+<p>ניקוד: 3 על הטבלה עם קבועים, 2 על insert ו-getAll, 3 על טעינה ברקע
+כולל נתוני הדוגמה, 2 על "N אימונים" עם מחרוזת <code>⁦%1$d⁩</code>.</p>
+<p>טעויות צפויות: הכנסת נתוני הדוגמה ב-UI Thread. בדיקת "טבלה ריקה"
+ברקע, אבל הכנסה מחוץ ל-Runnable.</p>
+<h2 id="תרגיל-6-6-נקודות">תרגיל 6 (6 נקודות)</h2>
+<p>א. INTERNET מאפשרת לפתוח חיבור לרשת. בלעדיה ההורדה נכשלת בחריגה (בדרך
+כלל SecurityException עם הטקסט "missing INTERNET permission?", או
+SocketException עם EPERM, לפי גרסת האנדרואיד).</p>
+<p>ב. ACCESS_NETWORK_STATE מאפשרת לשאול את ConnectivityManager על מצב
+הרשת. בלעדיה <code>⁦getActiveNetwork()⁩</code> זורק SecurityException
+והאפליקציה קורסת בבדיקת החיבור.</p>
+<p>ג. שתיהן הרשאות "רגילות" (normal), שלא חושפות מידע פרטי. מספיקה הצהרה
+ב-Manifest. חלון בזמן ריצה צריך רק להרשאות "מסוכנות" כמו מיקום ומצלמה
+(יחידה 9).</p>
+<p>ניקוד: 2 לכל סעיף.</p>
+<h2 id="תרגיל-7-8-נקודות">תרגיל 7 (8 נקודות)</h2>
+<pre><code>// Is there internet right now? Needs ACCESS_NETWORK_STATE in the Manifest.
+public class NetworkUtil {
+
+    public static boolean isOnline(Context context) {
+        ConnectivityManager cm = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (cm == null) {
+            return false;
+        }
+        Network network = cm.getActiveNetwork();     // the network in use now (wifi, cellular...)
+        if (network == null) {
+            return false;                            // airplane mode, or no network at all
+        }
+        NetworkCapabilities caps = cm.getNetworkCapabilities(network);
+        return caps != null &amp;&amp; caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+    }
+}</code></pre>
+<p>שתי סיבות לכישלון למרות true: השרת לא זמין או לא עונה (timeout, שגיאה
+500), או רשת בלי יציאה לאינטרנט (ויפי של בית ספר שדורש כניסה, חסימה).
+גם: כתובת שגויה (404), או ניתוק בדיוק באמצע ההורדה.</p>
+<p>ניקוד: 1 לכל חור (4), 2 לכל סיבה.</p>
+<h2 id="תרגיל-8-10-נקודות">תרגיל 8 (10 נקודות)</h2>
+<pre><code>public class BaseActivity extends AppCompatActivity {
+
+    private BroadcastReceiver networkReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            onNetworkChanged(NetworkUtil.isOnline(context));
+        }
+    };
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        registerReceiver(networkReceiver, new IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION));
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        unregisterReceiver(networkReceiver);
+    }
+
+    protected void onNetworkChanged(boolean online) {
+        if (!online) {
+            Toast.makeText(this, R.string.net_lost, Toast.LENGTH_SHORT).show();
+        }
+    }</code></pre>
+<p>א. כדי להקשיב רק כשהמסך גלוי. onResume ו-onPause הם זוג: כל כניסה
+למסך נרשמת וכל יציאה מבטלת. ב-onCreate אין זוג סימטרי (onDestroy לא תמיד
+נקרא בזמן), והמסך היה מקבל שידורים גם כשהוא ברקע.</p>
+<p>ב. שגיאה בנוסח "Activity has leaked IntentReceiver ... Are you
+missing a call to unregisterReceiver()?".</p>
+<p>ג. לא. ה-Receiver נרשם בקוד (רישום דינמי). מצהירים ב-Manifest רק על
+Receiver סטטי. וחוץ מזה, את <code>⁦CONNECTIVITY_ACTION⁩</code> מאנדרואיד 7
+מקבלים רק ברישום דינמי.</p>
+<p>ניקוד: 4 על הקוד, 2 לכל שאלה.</p>
+<p>טעויות צפויות: register ב-onCreate ו-unregister ב-onPause, ואז אחרי
+חזרה למסך אין רישום. מסך שדורס onResume בלי
+<code>⁦super.onResume()⁩</code>.</p>
+<h2 id="תרגיל-9-10-נקודות">תרגיל 9 (10 נקודות)</h2>
+<p>א. <code>⁦"Asia/Jerusalem"⁩</code></p>
+<p>ב. <code>⁦3⁩</code></p>
+<p>ג. <code>⁦"2026-12-31"⁩</code> (המיקום השני, כי סופרים מ-0)</p>
+<p>ד. <code>⁦21.0⁩</code></p>
+<p>ה. נזרקת <code>⁦JSONException⁩</code> (No value for city), כי אין שדה
+כזה ו-get מחייב אותו.</p>
+<p>ו. <code>⁦"לא ידוע"⁩</code>, כי opt מחזיר את ברירת המחדל.</p>
+<p>ז. שלושה ימים, לפי אורך המערך time. המערכים "מקבילים": מיקום 1 בכל
+מערך שייך לאותו יום. לכן היום השני הוא time[1], temperature_2m_max[1]
+ו-precipitation_probability_max[1].</p>
+<p>ניקוד: 1 על א–ו (6), 4 על ז (2 על "לפי האורך", 2 על "מקבילים לפי
+מיקום").</p>
+<p>טעויות צפויות: ספירה מ-1 בסעיף ג. "null" בסעיף ה.</p>
+<h2 id="תרגיל-10-12-נקודות">תרגיל 10 (12 נקודות)</h2>
+<pre><code>// One day of the forecast (one row in the forecast table).
+public class DayForecast {
+    private String date;     // yyyy-MM-dd
+    private double maxTemp;  // Celsius
+    private int rainChance;  // percent, 0-100
+
+    public DayForecast(String date, double maxTemp, int rainChance) {
+        this.date = date;
+        this.maxTemp = maxTemp;
+        this.rainChance = rainChance;
+    }
+
+    public String getDate() { return date; }
+    public double getMaxTemp() { return maxTemp; }
+    public int getRainChance() { return rainChance; }
+
+    // The logic that uses the downloaded data
+    public boolean isGoodForRun() {
+        return maxTemp &lt;= AllConstants.MAX_GOOD_TEMP &amp;&amp; rainChance &lt;= AllConstants.MAX_GOOD_RAIN;
+    }
+
+    @Override
+    public String toString() {
+        String verdict = isGoodForRun() ? &quot;מתאים לריצה&quot; : &quot;עדיף באולם&quot;;
+        return date + &quot; | &quot; + maxTemp + &quot;°C | גשם &quot; + rainChance + &quot;% | &quot; + verdict;
+    }
+}</code></pre>
+<p>הספים ב-AllConstants:</p>
+<pre><code>    // When is a day good for running outside?
+    public static final double MAX_GOOD_TEMP = 30.0;
+    public static final int MAX_GOOD_RAIN = 40;</code></pre>
+<pre><code>// Open-Meteo sends &quot;parallel arrays&quot;: day i is time[i], temperature[i], rain[i].
+public class ForecastParser {
+
+    public static ArrayList&lt;DayForecast&gt; parse(String json) throws JSONException {
+        ArrayList&lt;DayForecast&gt; list = new ArrayList&lt;&gt;();
+        JSONObject root = new JSONObject(json);
+        JSONObject daily = root.getJSONObject(&quot;daily&quot;);
+        JSONArray dates = daily.getJSONArray(&quot;time&quot;);
+        JSONArray temps = daily.getJSONArray(&quot;temperature_2m_max&quot;);
+        JSONArray rains = daily.getJSONArray(&quot;precipitation_probability_max&quot;);
+
+        for (int i = 0; i &lt; dates.length(); i++) {
+            String date = dates.getString(i);
+            double temp = temps.getDouble(i);
+            // Some days may come as null: treat as 0% and do not crash
+            int rain = rains.isNull(i) ? 0 : rains.getInt(i);
+            list.add(new DayForecast(date, temp, rain));
+        }
+        return list;
+    }
+}</code></pre>
+<p>בדיקה במחשב: <code>⁦jvm-test/ForecastParserTest.java⁩</code> עם
+<code>⁦jvm-test/meteo-sample.json⁩</code> (שבעה ימים, אחד מהם עם
+<code>⁦null⁩</code> בגשם, אחד חם מ-30). הפלט שהתקבל:</p>
+<pre><code>days: 7
+2026-12-30 | 19.4 | 10 | good=true
+2026-12-31 | 18.1 | 65 | good=false
+2027-01-01 | 21.0 | 0 | good=true
+2027-01-02 | 17.6 | 80 | good=false
+2027-01-03 | 16.9 | 35 | good=true
+2027-01-04 | 31.2 | 5 | good=false
+2027-01-05 | 20.3 | 0 | good=true
+missing array -&gt; JSONException: OK</code></pre>
+<p>ניקוד: 3 על DayForecast ו-isGoodForRun עם קבועים, 2 על שלושת המערכים,
+3 על הלולאה לפי האורך, 2 על isNull, 2 על throws ולא try-catch בתוך
+הפעולה.</p>
+<p>טעויות צפויות: <code>⁦getInt⁩</code> על ערך null (קריסה). לולאה לפי
+אורך של מערך אחד ושימוש במערך אחר שקצר ממנו. try-catch שבולע את החריגה
+ומחזיר רשימה ריקה בלי שהמסך יודע שהייתה בעיה.</p>
+<h2 id="תרגיל-11-10-נקודות">תרגיל 11 (10 נקודות)</h2>
+<pre><code>    // ---------- forecast (downloaded data) ----------
+    public void replaceForecast(ArrayList&lt;DayForecast&gt; days) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            db.delete(TABLE_FORECAST, null, null);
+            for (DayForecast d : days) {
+                ContentValues cv = new ContentValues();
+                cv.put(DAY_DATE, d.getDate());
+                cv.put(DAY_MAX_TEMP, d.getMaxTemp());
+                cv.put(DAY_RAIN, d.getRainChance());
+                db.insert(TABLE_FORECAST, null, cv);
+            }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+            db.close();
+        }
+    }
+
+    public ArrayList&lt;DayForecast&gt; getForecast() {
+        ArrayList&lt;DayForecast&gt; list = new ArrayList&lt;&gt;();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.query(TABLE_FORECAST, null, null, null, null, null, DAY_DATE);
+        c.moveToFirst();
+        while (!c.isAfterLast()) {
+            list.add(new DayForecast(
+                    c.getString(c.getColumnIndexOrThrow(DAY_DATE)),
+                    c.getDouble(c.getColumnIndexOrThrow(DAY_MAX_TEMP)),
+                    c.getInt(c.getColumnIndexOrThrow(DAY_RAIN))));
+            c.moveToNext();
+        }
+        c.close();
+        db.close();
+        return list;
+    }
+}</code></pre>
+<p>התשובה לשאלה: onCreate לא ירוץ שוב, כי קובץ המסד כבר קיים. בפעם
+הראשונה שהאפליקציה תנסה לגשת ל-forecast היא תקרוס עם "no such table:
+forecast". התיקון בלי למחוק נתונים: להעלות את <code>⁦DB_VERSION⁩</code>
+ל-2, ובפעולה <code>⁦onUpgrade⁩</code> ליצור רק את הטבלה החדשה, בתנאי
+<code>⁦if (oldVersion &lt; 2)⁩</code> ועם
+<code>⁦CREATE TABLE IF NOT EXISTS⁩</code>. כך עשינו ב-HelpDB של יומן
+הביקורים (<code>⁦code/u08-visitdiary⁩</code>, הפעולות
+<code>⁦createHolidaysTable⁩</code> ו-<code>⁦onUpgrade⁩</code>). בפיתוח בלבד
+אפשר גם למחוק את האפליקציה מהמכשיר.</p>
+<p>ניקוד: 2 על הטבלה, 3 על replace עם transaction (כולל
+setTransactionSuccessful ו-finally), 2 על getForecast, 3 על התשובה
+לשאלה.</p>
+<p>טעויות צפויות: insert בלי delete (הימים מוכפלים בכל הורדה). שכחת
+<code>⁦setTransactionSuccessful⁩</code>: שום דבר לא נשמר, בלי שגיאה.
+endTransaction מחוץ ל-finally.</p>
+<h2 id="תרגיל-12-4-נקודות">תרגיל 12 (4 נקודות)</h2>
+<p>א. "הורדה מהאינטרנט היא פעולה איטית ולא צפויה. אם היא רצה ב-UI Thread
+המסך נתקע, ואנדרואיד בכלל לא מרשה רשת ב-UI Thread וזורק
+NetworkOnMainThreadException. לכן ההורדה, הפענוח והשמירה במסד רצים
+ב-ExecutorService, ואת התוצאה אני מחזיר למסך עם Handler של ה-Main
+Looper, כי רק ה-UI Thread נוגע ב-Views."</p>
+<p>ב. "האפליקציה לא תקרוס. ה-BroadcastReceiver מזהה שאין חיבור, כפתור
+ההורדה כבוי, ומוצגת הודעה. התחזית האחרונה שמורה במסד, ולכן הרשימה
+וההמלצה ליום ריצה מוצגות גם בלי אינטרנט. לפני הבחינה אני מוריד תחזית
+עדכנית."</p>
+<p>ניקוד: 2 לכל סעיף: מושג נכון ונימוק.</p>
+<h2 id="משימת-סיכום-100-נקודות-נפרד">משימת סיכום (100 נקודות, נפרד)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>נקודות</th>
+<th>מה בודקים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>סטטוס חיבור ו-BroadcastReceiver</td>
+<td>15</td>
+<td>רישום וביטול בזוג, דריסה של onNetworkChanged, כפתור כבוי בלי
+חיבור</td>
+</tr>
+<tr class="even">
+<td>הורדה ברקע</td>
+<td>20</td>
+<td>executor, ProgressBar, HttpURLConnection עם timeout, קוד 200,
+UTF-8</td>
+</tr>
+<tr class="odd">
+<td>פענוח</td>
+<td>15</td>
+<td>שלושה מערכים מקבילים, isNull, JSONException למעלה</td>
+</tr>
+<tr class="even">
+<td>שמירה במסד</td>
+<td>15</td>
+<td>טבלת forecast, replace עם transaction, getForecast ברקע</td>
+</tr>
+<tr class="odd">
+<td>טיפול בשגיאות</td>
+<td>15</td>
+<td>הודעה שונה ל-IOException ול-JSONException, אין קריסה, הרשימה השמורה
+נשארת</td>
+</tr>
+<tr class="even">
+<td>שימוש בנתונים</td>
+<td>10</td>
+<td>"מתאים לריצה" לכל יום, היום הכי טוב, הודעה כשאין</td>
+</tr>
+<tr class="odd">
+<td>קרדיט ובדיקה</td>
+<td>10</td>
+<td>קרדיט ל-Open-Meteo, תיאור שלושת שלבי הבדיקה במצב טיסה</td>
+</tr>
+</tbody>
+</table>
+<p>מסך מזג האוויר בפתרון. הבדיקה של החיבור והדריסה:</p>
+<pre><code>    @Override
+    protected void onResume() {
+        super.onResume();
+        onNetworkChanged(NetworkUtil.isOnline(context));
+    }
+
+    @Override
+    protected void onNetworkChanged(boolean online) {
+        tvNet.setText(online ? R.string.net_online : R.string.net_offline);
+        bDownload.setEnabled(online);
+    }</code></pre>
+<p>ההורדה:</p>
+<pre><code>    private void downloadForecast() {
+        if (!NetworkUtil.isOnline(context)) {
+            tvStatus.setText(R.string.net_offline);
+            return;
+        }
+        pbLoading.setVisibility(View.VISIBLE);
+        bDownload.setEnabled(false);
+        executor.execute(new Runnable() {
+            @Override
+            public void run() {
+                int error = 0;
+                try {
+                    String json = ForecastDownloader.download();
+                    ArrayList&lt;DayForecast&gt; days = ForecastParser.parse(json);
+                    db.replaceForecast(days);
+                } catch (IOException e) {
+                    error = R.string.err_network;
+                } catch (JSONException e) {
+                    error = R.string.err_json;
+                }
+                final int finalError = error;
+                handler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        pbLoading.setVisibility(View.GONE);
+                        bDownload.setEnabled(true);
+                        tvStatus.setText(finalError == 0 ? R.string.forecast_saved : finalError);
+                        showSavedForecast();
+                    }
+                });
+            }
+        });
+    }</code></pre>
+<p>הצגה מהמסד ושימוש בנתונים:</p>
+<pre><code>    // Always shows what is in the database: works the same with or without internet
+    private void showSavedForecast() {
+        executor.execute(new Runnable() {
+            @Override
+            public void run() {
+                final ArrayList&lt;DayForecast&gt; days = db.getForecast();
+                handler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        lvDays.setAdapter(new ArrayAdapter&lt;&gt;(context, R.layout.row_text, days));
+                        tvBestDay.setText(findBestDay(days));
+                    }
+                });
+            }
+        });
+    }
+
+    // Uses the data: the coolest day that is good for running
+    private String findBestDay(ArrayList&lt;DayForecast&gt; days) {
+        DayForecast best = null;
+        for (DayForecast d : days) {
+            if (d.isGoodForRun() &amp;&amp; (best == null || d.getMaxTemp() &lt; best.getMaxTemp())) {
+                best = d;
+            }
+        }
+        if (days.isEmpty()) {
+            return getString(R.string.no_forecast);
+        }
+        if (best == null) {
+            return getString(R.string.no_good_day);
+        }
+        return getString(R.string.best_day, best.getDate());
+    }</code></pre>
+<p>שאר הקבצים בתיקיית הפתרון: <code>⁦ForecastDownloader.java⁩</code> (כמו
+HolidayDownloader של יומן הביקורים, בלי פרמטר שנה),
+<code>⁦Workout.java⁩</code>, וקובצי ה-res
+(<code>⁦activity_weather.xml⁩</code>, <code>⁦strings.xml⁩</code>,
+<code>⁦main_menu.xml⁩</code>, Manifest עם שתי ההרשאות).</p>
+<p>טעויות צפויות במשימה: הצגת הרשימה רק אחרי הורדה (ואז בלי אינטרנט המסך
+ריק, גם כשיש נתונים שמורים). ProgressBar שלא מוסתר אחרי שגיאה, כי ההסתרה
+נכתבה רק במסלול ההצלחה. Toast מתוך ה-Runnable של הרקע (קריסה או Toast
+שלא מופיע). הודעת שגיאה כללית אחת לכל המקרים.</p>
+
+</main></body></html>

@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 2: Java מאחורי המסך – מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-02-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-2-java-מאחורי-המסך-מדריך-למורה">יחידה 2: Java מאחורי המסך
+– מדריך למורה</h1>
+<p>ביחידה 1 בנינו מסך שלא עושה כלום. ביחידה הזו המסך מתעורר: מחברים את
+רכיבי ה-XML לקוד Java, מגיבים ללחיצה, מגרילים מספר, מציגים הודעות
+ותמונות, נועלים כפתור לזמן קצוב, ומוסיפים SeekBar. האפליקציה היא "מספר
+אקראי" מההשתלמות: לחיצה מגרילה מספר בין מינוס 9 ל-9, מציגה תמונה לפי
+הסימן שלו, ו-Toast. היקף: 18 שעות (9 שיעורים כפולים של 90 דקות). היחידה
+משרתת את סעיף 4 במחוון (אירועים: פקדים ומאזינים), את סעיף 10
+(CountDownTimer הוא אחד הנושאים בו), את סעיף 1 (אפליקציה שלא קורסת), ואת
+סעיף 14 (מוסכמות).</p>
+<p>במפגש 2 של ההשתלמות המרצה אמר שתרגיל של 10 דקות במדעי המחשב לוקח כאן
+שיעור שלם. זה נכון, וזה בכוונה: דרך תרגיל קטן לומדים את כל הדפוס של
+אנדרואיד, ואותו דפוס יחזור בכל מסך בפרויקט. השיטה היא "אפליקציה
+מתגלגלת": בונים שכבה, מריצים, ורק אז מוסיפים שכבה.</p>
+<h2 id="מטרות">מטרות</h2>
+<ul>
+<li>התלמידים יחברו רכיב XML לקוד בשלושה צעדים (id, שדה,
+<code>⁦findViewById⁩</code>), ויאספו את כל החיבורים בפעולה
+<code>⁦initComponents()⁩</code>.</li>
+<li>התלמידים יכתבו מאזין מלא <code>⁦new View.OnClickListener()⁩</code>
+ויסבירו מתי הקוד שבתוכו רץ.</li>
+<li>התלמידים ישתמשו ב-<code>⁦Random⁩</code>, יציגו מספר ב-TextView בלי
+ליפול בבאג <code>⁦setText(int)⁩</code>, וימצאו קריסה ב-Logcat.</li>
+<li>התלמידים יציגו Toast, ינעלו כפתור עם CountDownTimer, יחליפו תמונה
+ב-ImageView וישלטו ב-visibility.</li>
+<li>התלמידים יקראו ערך מ-SeekBar ב-<code>⁦onProgressChanged⁩</code>,
+וישתמשו ב-Alt+Enter כדי להשלים imports ופעולות חובה.</li>
+<li>התלמידים יכירו lambda כדרך קצרה לכתוב מאזין, ויידעו להסביר למה בכיתה
+כותבים מאזין מלא.</li>
+</ul>
+<h2 id="חלוקה-לשיעורים">חלוקה לשיעורים</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שיעור</th>
+<th>נושא</th>
+<th>מה עושים בכיתה</th>
+<th>שקפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>שלושה צעדי ברזל</td>
+<td>id, שדה, <code>⁦findViewById⁩</code>, <code>⁦initComponents⁩</code>, שדה
+<code>⁦context⁩</code></td>
+<td>u02-s01–s03</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>מאזין ו-Random</td>
+<td><code>⁦setOnClickListener⁩</code>, <code>⁦onClick⁩</code>,
+<code>⁦Random.nextInt⁩</code>, מתי הקוד רץ</td>
+<td>u02-s04–s05</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>הבאג הגדול ו-Logcat</td>
+<td><code>⁦setText(x)⁩</code> עם int, קריסה, Logcat, הקישור הכחול, Fix
+with AI</td>
+<td>u02-s06–s07</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Toast</td>
+<td><code>⁦Toast.makeText⁩</code>, חיובי/שלילי/אפס, תור של הודעות</td>
+<td>u02-s08</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>CountDownTimer</td>
+<td>נעילת כפתור, <code>⁦onTick⁩</code> ו-<code>⁦onFinish⁩</code>,
+<code>⁦start()⁩</code></td>
+<td>u02-s09</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>תמונות ו-visibility</td>
+<td>ImageView, drawable, <code>⁦setImageResource⁩</code>,
+visible/invisible/gone</td>
+<td>u02-s10</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>SeekBar</td>
+<td>min/max, <code>⁦OnSeekBarChangeListener⁩</code>,
+<code>⁦progress⁩</code>, טווח משתנה</td>
+<td>u02-s11</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>אפליקציית התרגול</td>
+<td>"קוביית משחק": הטלה, תמונה לפי ערך, אנימציה עם CountDownTimer</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>lambda, באגים וסיכום</td>
+<td>lambda כחלופה, סדר בקוד, הסבר לבוחן, כרטיס יציאה</td>
+<td>u02-s12–s14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="רקע-למורה-מה-צריך-לדעת">רקע למורה: מה צריך לדעת</h2>
+<h3 id="java-מול-c-מה-שונה-ביחידה-הזו">Java מול C#: מה שונה ביחידה
+הזו</h3>
+<p>אתה מכיר C#. רוב התחביר זהה. אלה ההבדלים שיופיעו ביחידה:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>C#</th>
+<th>Java באנדרואיד</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦label.Text = "5";⁩</code> (property)</td>
+<td><code>⁦tv.setText("5");⁩</code> (פעולה)</td>
+</tr>
+<tr class="even">
+<td><code>⁦rnd.Next(-9, 10)⁩</code></td>
+<td><code>⁦rnd.nextInt(19) - 9⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦x.ToString()⁩</code></td>
+<td><code>⁦"" + x⁩</code> או <code>⁦String.valueOf(x)⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦int.Parse(s)⁩</code></td>
+<td><code>⁦Integer.parseInt(s)⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦button.Click += (s, e) =&gt; {...};⁩</code></td>
+<td><code>⁦b.setOnClickListener(new View.OnClickListener() {...});⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦Console.WriteLine⁩</code> לבדיקה</td>
+<td><code>⁦Log.d(TAG, "...")⁩</code> ורואים ב-Logcat</td>
+</tr>
+<tr class="odd">
+<td><code>⁦using System;⁩</code></td>
+<td><code>⁦import java.util.Random;⁩</code></td>
+</tr>
+<tr class="even">
+<td>שמות פעולות באות גדולה</td>
+<td>שמות פעולות באות קטנה (<code>⁦onCreate⁩</code>,
+<code>⁦setText⁩</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>אין ב-Java properties. כל קריאה וכתיבה של תכונה היא פעולה:
+<code>⁦getText⁩</code>, <code>⁦setText⁩</code>, <code>⁦setEnabled⁩</code>,
+<code>⁦getVisibility⁩</code>.</p>
+<h3 id="שלושה-צעדי-ברזל">שלושה צעדי ברזל</h3>
+<p>כדי ש-Java ישנה רכיב, צריך הפניה (reference) אליו. זה תמיד אותם שלושה
+צעדים (המרצה קורא להם "שלושה צעדי ברזל"):</p>
+<ol type="1">
+<li><strong>id ב-XML:</strong> <code>⁦android:id="@+id/tvNumber"⁩</code>.
+נוצר <code>⁦R.id.tvNumber⁩</code>.</li>
+<li><strong>שדה ב-Java עם אותו שם:</strong>
+<code>⁦TextView tvNumber;⁩</code>. אותו שם בדיוק, כדי לא להתבלבל.</li>
+<li><strong>חיבור:</strong>
+<code>⁦tvNumber = findViewById(R.id.tvNumber);⁩</code>.</li>
+</ol>
+<p><code>⁦findViewById⁩</code> מחפש במסך הנוכחי רכיב עם ה-id הזה, ומחזיר
+את העצם שאנדרואיד בנה מה-XML. מכאן <code>⁦tvNumber⁩</code> מצביע על אותו
+עצם שרואים על המסך.</p>
+<p>שני כללים:</p>
+<ul>
+<li><code>⁦findViewById⁩</code> עובד רק <strong>אחרי</strong>
+<code>⁦setContentView⁩</code>. לפני כן אין עדיין מסך, והוא מחזיר
+<code>⁦null⁩</code>. זו סיבה נפוצה ל-NullPointerException.</li>
+<li>את כל ה-<code>⁦findViewById⁩</code> אוספים לפעולה אחת,
+<code>⁦initComponents()⁩</code>, שנקראת מ-<code>⁦onCreate⁩</code>. המרצה
+דורש את זה מהתלמידים. כותבים <code>⁦initComponents();⁩</code>, עומדים על
+השם האדום, Alt+Enter, ובוחרים Create method.</li>
+</ul>
+<p>בקוד ישן (ובתשובות של AI) רואים
+<code>⁦(TextView) findViewById(...)⁩</code> עם המרה. מאז API 26 אין צורך
+בהמרה, כי הפעולה גנרית. שתי הצורות עובדות.</p>
+<h3 id="השדה-context">השדה context</h3>
+<p>הרבה פעולות באנדרואיד מבקשות <code>⁦Context⁩</code>: "באיזה הקשר אני
+נמצא". ה-Activity עצמו הוא Context. בתוך <code>⁦onCreate⁩</code>,
+<code>⁦this⁩</code> הוא ה-Activity. אבל בתוך מאזין (מחלקה אנונימית),
+<code>⁦this⁩</code> הוא <strong>המאזין</strong>, ולא ה-Activity. לכן
+כותבים <code>⁦MainActivity.this⁩</code>.</p>
+<p>כדי לא להתבלבל, מגדירים פעם אחת שדה:
+<code>⁦Context context = MainActivity.this;⁩</code>, ומשתמשים
+ב-<code>⁦context⁩</code> בכל מקום. כך גם בתוך מאזין שבתוך <code>⁦if⁩</code>
+שבתוך טיימר, הכל עובד.</p>
+<p>באג מההשתלמות (מפגש 3): תלמיד הגדיר שדה <code>⁦Context context;⁩</code>
+בלי ערך, וכתב <code>⁦Context context = MainActivity.this;⁩</code>
+<strong>בתוך</strong> <code>⁦initComponents⁩</code>. זה יצר משתנה מקומי
+חדש עם אותו שם, שהסתיר את השדה. השדה נשאר <code>⁦null⁩</code>, והאפליקציה
+קרסה ב-NullPointerException. הלקח: שדה מגדירים פעם אחת, בראש המחלקה.</p>
+<h3 id="מאזין-listener">מאזין (Listener)</h3>
+<p>ב-C# כותבים <code>⁦button.Click += handler⁩</code>. ב-Java אין events
+ו-delegates. במקום זה יש <strong>ממשק</strong> (interface) עם פעולה אחת:
+<code>⁦View.OnClickListener⁩</code> עם <code>⁦onClick(View v)⁩</code>.
+יוצרים עצם שמממש את הממשק, ונותנים אותו לכפתור:</p>
+<pre><code>bNext.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        // runs every time the button is clicked
+    }
+});</code></pre>
+<p><code>⁦new View.OnClickListener() { ... }⁩</code> היא <strong>מחלקה
+אנונימית</strong>: מחלקה בלי שם, שנוצרת ומממשת את הממשק באותה שורה.
+הכפתור "שומר" את העצם, וכשמשתמש לוחץ, אנדרואיד קורא
+ל-<code>⁦onClick⁩</code> שלו.</p>
+<p>הנקודה החשובה ביותר לתלמידים: <strong>הקוד בתוך
+</strong><code>⁦onClick⁩</code> <strong>לא רץ כשהשורה הזו מתבצעת.</strong>
+השורה רק רושמת את המאזין. הקוד שבפנים רץ מאוחר יותר, בכל לחיצה. אפליקציה
+לא רצה מלמעלה למטה כמו תוכנית Console. היא מחכה לאירועים. (ביחידה 4 נראה
+איך הבלבול הזה גורם לקריאת קלט ריק.)</p>
+<p>המרצה מסביר מאזין עם תמונה של מאזין אקוסטי ממלחמת העולם הראשונה: חייל
+עם אוזניות ענקיות שמחכה לשמוע מטוס. הוא לא עושה כלום עד שיש רעש.</p>
+<p>השלמת הקוד של Gemini נוטה להציע lambda (<code>⁦v -&gt; {...}⁩</code>).
+בכיתה כותבים מאזין מלא, כי כך רואים את הממשק ואת הפעולה. טיפ מההשתלמות:
+כשההשלמה מציעה lambda, לוחצים Esc מהר, מקלידים <code>⁦new⁩</code> ובוחרים
+<code>⁦OnClickListener⁩</code>. lambda מוסבר בסוף היחידה כחלופה (שיעור
+9).</p>
+<h3 id="random">Random</h3>
+<pre><code>Random rnd = new Random();
+int x = rnd.nextInt(19) - 9;   // -9..9</code></pre>
+<p><code>⁦nextInt(n)⁩</code> מחזיר מספר שלם מ-0 עד n-1 (n לא כלול). כדי
+לקבל מ-9- עד 9 יש 19 ערכים אפשריים, אז <code>⁦nextInt(19)⁩</code> נותן 0
+עד 18, ומחסרים 9. בצורה כללית, לטווח מ-<code>⁦range-⁩</code> עד
+<code>⁦range⁩</code>: <code>⁦rnd.nextInt(2 * range + 1) - range⁩</code>.</p>
+<p>יוצרים עצם <code>⁦Random⁩</code> אחד, כשדה, ולא בכל לחיצה מחדש.</p>
+<h3 id="הבאג-הגדול-settext-עם-int">הבאג הגדול: setText עם int</h3>
+<pre><code>int x = 5;
+tvNumber.setText(x);   // compiles, but crashes at run time</code></pre>
+<p>לפעולה <code>⁦setText⁩</code> יש שתי גרסאות (overloading):</p>
+<ul>
+<li><code>⁦setText(CharSequence text)⁩</code> – מציגה את הטקסט.</li>
+<li><code>⁦setText(int resid)⁩</code> – מקבלת <strong>מספר של
+משאב</strong> מהמחלקה R, ומציגה את המחרוזת מ-strings.xml.</li>
+</ul>
+<p>כשמעבירים <code>⁦int⁩</code>, Java בוחר בגרסה השנייה. אין שגיאת
+קומפילציה. בזמן ריצה אנדרואיד מחפש מחרוזת שהמספר שלה 5, לא מוצא,
+והאפליקציה קורסת עם <code>⁦Resources$NotFoundException⁩</code>. לפי המרצה,
+שליש עד חצי מהתלמידים נופלים בזה.</p>
+<p>התיקון: להפוך לטקסט. <code>⁦tvNumber.setText("" + x);⁩</code> (כמו
+בהשתלמות) או <code>⁦tvNumber.setText(String.valueOf(x));⁩</code>.</p>
+<p>וזה גם ההסבר למה <code>⁦tvResult.setText(R.string.no_result)⁩</code>
+<strong>כן</strong> תקין: כאן ה-int הוא באמת מספר של משאב. אותה פעולה,
+אותו סוג פרמטר, משמעות שונה. זו שאלת בחינה מצוינת.</p>
+<h3 id="logcat">Logcat</h3>
+<p>Logcat הוא החלון שמציג את ההודעות של הטלפון בזמן ריצה (אייקון החתול
+בתחתית). כשהאפליקציה קורסת, יש שם שגיאה באדום.</p>
+<ul>
+<li>מצב תצוגה Compact (בתפריט של החלון) מקצר את השורות.</li>
+<li>מחפשים את השורה הראשונה של השגיאה, בדרך כלל
+<code>⁦FATAL EXCEPTION⁩</code> ואחריה סוג החריגה. השגיאה הראשונה היא
+הסיבה. השורות שאחריה הן נפילות שנגררו ממנה, רובן בקבצי מערכת (מפגש 7 של
+ההשתלמות).</li>
+<li>בתוך השגיאה יש קישור כחול לקובץ שלנו, למשל
+<code>⁦MainActivity.java:52⁩</code>. לחיצה עליו מובילה לשורה שקרסה.</li>
+<li>יש כפתור Fix with AI. מותר להשתמש בו, בתנאי שהתלמיד יודע להסביר מה
+תוקן.</li>
+</ul>
+<p>כדי לכתוב ל-Logcat בעצמנו:
+<code>⁦Log.d(TAG, "new number: " + x);⁩</code>, כש-<code>⁦TAG⁩</code> הוא
+קבוע עם שם האפליקציה. בשדה החיפוש של Logcat כותבים את ה-TAG ורואים רק את
+ההודעות שלנו. זה ה-<code>⁦Console.WriteLine⁩</code> של אנדרואיד.</p>
+<h3 id="toast">Toast</h3>
+<p>Toast היא הודעה קטנה שקופצת בתחתית המסך ונעלמת לבד. היא לא נמצאת
+ב-Palette, רק ב-Java:</p>
+<pre><code>Toast.makeText(context, R.string.msg_positive, Toast.LENGTH_SHORT).show();</code></pre>
+<ul>
+<li>פרמטר ראשון: Context.</li>
+<li>פרמטר שני: הטקסט. אפשר מחרוזת (<code>⁦"..."⁩</code>) או מספר משאב
+(<code>⁦R.string...⁩</code>). כאן ה-int כן תקין, כמו
+ב-<code>⁦setText⁩</code>.</li>
+<li>פרמטר שלישי: משך. <code>⁦LENGTH_SHORT⁩</code> (בערך 2 שניות) או
+<code>⁦LENGTH_LONG⁩</code> (בערך 3.5 שניות). אין משך מותאם אישית.</li>
+<li><code>⁦.show()⁩</code> בסוף. בלעדיו לא רואים כלום, ואין שגיאה.</li>
+</ul>
+<p>Toast טובה לבדיקה ולהודעה קצרה. המרצה מזכיר שבבחינה הוא מסתכל הצידה
+בכוונה בזמן שהתלמיד לוחץ, ו-Toast קל לפספס. להודעה חשובה יש AlertDialog
+(יחידה 4).</p>
+<h3 id="countdowntimer">CountDownTimer</h3>
+<p>הבעיה (שיעורי הבית ממפגש 2 של ההשתלמות): תלמיד לוחץ מהר עשר פעמים,
+ונוצר תור של עשר הודעות Toast. הן ממשיכות להופיע גם אחרי שסוגרים את
+האפליקציה. הפתרון של המרצה: לנעול את הכפתור עד שההודעה נעלמת.</p>
+<pre><code>bNext.setEnabled(false);
+new CountDownTimer(2000, 1000) {
+    @Override
+    public void onTick(long millisUntilFinished) {
+    }
+
+    @Override
+    public void onFinish() {
+        bNext.setEnabled(true);
+    }
+}.start();</code></pre>
+<ul>
+<li>פרמטר ראשון: משך כולל במילישניות (2000 = 2 שניות).</li>
+<li>פרמטר שני: כל כמה זמן נקראת <code>⁦onTick⁩</code>. המרצה: "כמו סיבוב
+של לולאה".</li>
+<li><code>⁦onTick⁩</code> – רצה כל פעם שעובר הזמן של הפרמטר השני. כאן
+ריקה.</li>
+<li><code>⁦onFinish⁩</code> – רצה פעם אחת בסוף.</li>
+<li><code>⁦.start()⁩</code> בסוף. בלעדיו הטיימר לא מתחיל, והכפתור נשאר
+נעול לתמיד (באג מההשתלמות).</li>
+</ul>
+<p><code>⁦CountDownTimer⁩</code> היא מחלקה מופשטת (abstract) עם שתי פעולות
+חובה. כשכותבים <code>⁦new CountDownTimer(2000, 1000) {}⁩</code>, הסטודיו
+מסמן באדום. Alt+Enter, ואז Implement methods, מוסיף את שתיהן.</p>
+<p>למה לא Handler או Thread? במפגש 3 המרצה סיפר ש-AI הציע לנעילת כפתור
+פתרון עם Handler ו-Looper. CountDownTimer פשוט ומובן לתלמיד בחודש
+הראשון. לכן בפרומפט כותבים "אני תלמיד בשנה ראשונה". Handler יגיע ביחידה
+8.</p>
+<p>CountDownTimer מופיע בסעיף 10 של המחוון. תלמיד שמשתמש בו באופן
+משמעותי בפרויקט (מסך פתיחה, הגבלת זמן לשאלה בחידון, ספירה לאחור) יכול
+לספור אותו.</p>
+<h3 id="imageview-drawable-ו-visibility">ImageView, drawable
+ו-visibility</h3>
+<p>המרצה: ImageView הוא "מסגרת לתמונה, לא התמונה". את התמונה מחליפים,
+המסגרת נשארת. אפשר להציג אותה תמונה בשתי מסגרות.</p>
+<pre><code>ivSign.setImageResource(R.drawable.positive);</code></pre>
+<p><code>⁦R.drawable.positive⁩</code> הוא מספר המשאב של הקובץ
+<code>⁦res/drawable/positive.xml⁩</code> (או <code>⁦positive.png⁩</code>).
+ריחוף עם העכבר על השם בסטודיו מציג את התמונה.</p>
+<p>visibility קובעת אם רואים את הרכיב:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ערך ב-XML</th>
+<th>קבוע ב-Java</th>
+<th>נראה?</th>
+<th>תופס מקום?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦visible⁩</code></td>
+<td><code>⁦View.VISIBLE⁩</code></td>
+<td>כן</td>
+<td>כן</td>
+</tr>
+<tr class="even">
+<td><code>⁦invisible⁩</code></td>
+<td><code>⁦View.INVISIBLE⁩</code></td>
+<td>לא</td>
+<td>כן</td>
+</tr>
+<tr class="odd">
+<td><code>⁦gone⁩</code></td>
+<td><code>⁦View.GONE⁩</code></td>
+<td>לא</td>
+<td>לא</td>
+</tr>
+</tbody>
+</table>
+<p>עם <code>⁦gone⁩</code> שאר הרכיבים "קופצים" כשהרכיב מופיע. המרצה מעדיף
+<code>⁦invisible⁩</code> לתמונה של "מספר אקראי", כדי שהמסך לא יזוז.
+באפליקציית התרגול דווקא <code>⁦gone⁩</code> מתאים: קוביות שלא בשימוש לא
+צריכות להשאיר חור. היכולת להסביר את הבחירה היא מה שהבוחן מחפש.</p>
+<h3 id="seekbar">SeekBar</h3>
+<p>SeekBar הוא פס גרירה (ב-Palette תחת Widgets). ב-XML קובעים
+<code>⁦android:min⁩</code>, <code>⁦android:max⁩</code>
+ו-<code>⁦android:progress⁩</code> (הערך ההתחלתי). <code>⁦min⁩</code> דורש
+API 26, ואצלנו minSdk 28, אז זה בסדר.</p>
+<pre><code>sbRange.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+    @Override
+    public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+        range = progress;
+    }
+    @Override
+    public void onStartTrackingTouch(SeekBar seekBar) { }
+    @Override
+    public void onStopTrackingTouch(SeekBar seekBar) { }
+});</code></pre>
+<p>לממשק יש שלוש פעולות חובה. משתמשים רק
+ב-<code>⁦onProgressChanged⁩</code>, כי רק בה יש הפרמטר
+<code>⁦progress⁩</code>: הערך הנוכחי. השתיים האחרות נשארות ריקות, אבל
+חייבות להיות (כי זה ממשק).</p>
+<h3 id="מחרוזת-עם-מקום-לערך">מחרוזת עם מקום לערך</h3>
+<p>כדי להציג "טווח: מינוס 9 עד 9" בלי טקסט עברי בתוך Java, כותבים
+ב-strings.xml תבנית עם מקום ריק:</p>
+<pre><code>&lt;string name=&quot;range_format&quot;&gt;טווח: מינוס %1$d עד %1$d&lt;/string&gt;</code></pre>
+<p><code>⁦%1$d⁩</code> הוא "הערך הראשון, מספר שלם" (d). ב-Java:
+<code>⁦getString(R.string.range_format, range)⁩</code>. זה כמו
+<code>⁦string.Format("{0}", x)⁩</code> ב-C#. שני המקומות בתבנית מקבלים את
+אותו ערך, כי שניהם <code>⁦%1$d⁩</code>.</p>
+<p>למה המילה "מינוס" ולא הסימן? כי בטקסט עברי (RTL) מספר שלילי כמו
+<code>⁦-9⁩</code> מוצג לפעמים עם המינוס בצד הלא נכון. זו בעיה של כיווניות
+טקסט. מאותה סיבה ל-<code>⁦tvNumber⁩</code> (שמציג רק מספר) יש
+<code>⁦android:textDirection="ltr"⁩</code>. ראו "מה ישתבש".</p>
+<h3 id="altenter">Alt+Enter</h3>
+<p>הקיצור החשוב ביחידה. עומדים על משהו אדום ולוחצים:</p>
+<ul>
+<li>שם מחלקה אדום (<code>⁦Random⁩</code>, <code>⁦Toast⁩</code>) – Import
+class.</li>
+<li><code>⁦new CountDownTimer(...) {}⁩</code> אדום – Implement
+methods.</li>
+<li>קריאה לפעולה שעוד לא קיימת (<code>⁦initComponents();⁩</code>) – Create
+method.</li>
+<li>טקסט קשיח ב-XML – Extract string resource.</li>
+</ul>
+<p>אחרי העתק והדבק, הסטודיו לרוב <strong>לא</strong> מוסיף imports לבד.
+Alt+Enter על כל מילה אדומה.</p>
+<h3 id="lambda">lambda</h3>
+<p>מאז Java 8 אפשר לכתוב מאזין בקיצור:</p>
+<pre><code>bNext.setOnClickListener(v -&gt; {
+    // same code as inside onClick
+});</code></pre>
+<p>זה עובד כי <code>⁦View.OnClickListener⁩</code> הוא ממשק עם פעולה אחת
+בלבד (functional interface). Java מבין לבד איזו פעולה מממשים. זה בדיוק
+כמו lambda ב-C#. ל-SeekBar אין קיצור כזה, כי לממשק שלו יש שלוש פעולות.
+בכיתה כותבים מאזין מלא, כי כך רואים מה קורה. אבל תלמיד שמקבל lambda מ-AI
+צריך לזהות אותו.</p>
+<h2 id="מהלך-השיעורים">מהלך השיעורים</h2>
+<p>הקוד המלא של האפליקציה נמצא ב-<code>⁦code/u02-randomnumber⁩</code>.
+בשיעורים בונים אותו בשכבות. כל קטע קוד כאן הוא חלק מהקובץ הסופי.</p>
+<h3 id="שיעור-1-שלושה-צעדי-ברזל">שיעור 1: שלושה צעדי ברזל</h3>
+<p><strong>מטרה:</strong> התלמידים מחברים את רכיבי המסך מיחידה 1 לשדות
+ב-Java.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>פתיחה (10):</strong> פותחים את הפרויקט מיחידה 1. "המסך יפה,
+אבל הכפתור לא עושה כלום. איך Java יודע על הכפתור?"</li>
+<li><strong>הקניה (20):</strong> שקף u02-s02. שלושת הצעדים. מראים על
+הלוח את הקשר: id ב-XML, שם השדה, <code>⁦R.id⁩</code>.</li>
+<li><strong>הדגמה (25):</strong> מוסיפים שדות,
+<code>⁦initComponents⁩</code> ושדה <code>⁦context⁩</code>. Alt+Enter על
+<code>⁦TextView⁩</code> האדום מוסיף import.</li>
+</ul>
+<pre><code>public class MainActivity extends AppCompatActivity {
+
+    private static final String TAG = &quot;RandomNumber&quot;;
+
+    // Step 2 of the &quot;three iron steps&quot;: fields with the same names as the ids
+    TextView tvNumber, tvRange;
+    Button bNext;
+    ImageView ivSign;
+    SeekBar sbRange;
+
+    Context context = MainActivity.this;
+    Random rnd = new Random();
+    int range = 9;</code></pre>
+<p>בשיעור הזה עוד אין <code>⁦tvRange⁩</code> ו-<code>⁦sbRange⁩</code>.
+מוסיפים אותם בשיעור 7. את <code>⁦TAG⁩</code>, <code>⁦rnd⁩</code>
+ו-<code>⁦range⁩</code> מוסיפים כשמגיעים אליהם.</p>
+<pre><code>    // Step 3 of the &quot;three iron steps&quot;: connect every field to its view
+    private void initComponents() {
+        tvNumber = findViewById(R.id.tvNumber);
+        tvRange = findViewById(R.id.tvRange);
+        bNext = findViewById(R.id.bNext);
+        ivSign = findViewById(R.id.ivSign);
+        sbRange = findViewById(R.id.sbRange);
+    }</code></pre>
+<p>ב-<code>⁦onCreate⁩</code>, הקריאה אחרי <code>⁦setContentView⁩</code>:</p>
+<pre><code>    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        initComponents();</code></pre>
+<ul>
+<li><strong>ניסוי (10):</strong> בודקים שזה עובד בלי מאזין: אחרי
+<code>⁦initComponents();⁩</code> כותבים
+<code>⁦tvNumber.setText("7");⁩</code> ומריצים. המסך מציג 7 במקום סימן
+שאלה. "Java שינה את מה שעיצבנו ב-XML."</li>
+<li><strong>ניסוי שני (10):</strong> משאירים את השורה של ה-7, ומעבירים
+את <code>⁦initComponents();⁩</code> לפני <code>⁦setContentView⁩</code>.
+מריצים: קריסה עם <code>⁦NullPointerException⁩</code>. "למה?" (אין עדיין
+מסך, <code>⁦findViewById⁩</code> מחזיר <code>⁦null⁩</code>, והשורה של ה-7
+משתמשת ב-null.) מחזירים למקום ומוחקים את השורה של ה-7.</li>
+<li><strong>עבודה (10):</strong> כל תלמיד עושה את אותו דבר בפרויקט
+שלו.</li>
+<li><strong>סיכום (5):</strong> "מה שלושת הצעדים?" בעל פה, שלושה
+תלמידים.</li>
+</ul>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>אותו שם ב-id ובשדה. <code>⁦tvNumber⁩</code> ב-XML,
+<code>⁦tvNumber⁩</code> ב-Java.</li>
+<li><code>⁦R.id.tvNumber⁩</code> הוא מספר. <code>⁦findViewById⁩</code> הופך
+אותו לעצם.</li>
+<li>השדה <code>⁦context⁩</code> מוגדר פעם אחת, בראש המחלקה. אף פעם לא שוב
+בתוך פעולה.</li>
+</ul>
+<h3 id="שיעור-2-מאזין-ו-random">שיעור 2: מאזין ו-Random</h3>
+<p><strong>מטרה:</strong> לחיצה על הכפתור מגרילה מספר ומציגה אותו.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>פתיחה (10):</strong> תמונת המאזין האקוסטי. "מה הוא עושה רוב
+הזמן?" (מחכה.)</li>
+<li><strong>הקניה (20):</strong> שקף u02-s04. הממשק
+<code>⁦OnClickListener⁩</code>, המחלקה האנונימית, ומתי הקוד רץ.</li>
+<li><strong>הדגמה (25):</strong> כותבים יחד את המאזין. מקלידים
+<code>⁦bNext.setOnClickListener(new ⁩</code> ובוחרים
+<code>⁦OnClickListener⁩</code> מההשלמה. הסטודיו כותב את השלד. אם ההשלמה
+מציעה lambda: Esc.</li>
+</ul>
+<pre><code>        bNext.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // nextInt(n) gives 0..n-1, so this gives -9..9
+                int x = rnd.nextInt(19) - 9;
+                tvNumber.setText(&quot;&quot; + x);
+            }
+        });</code></pre>
+<p>זו הגרסה של השיעור. בשיעור 7 <code>⁦19⁩</code> ו-<code>⁦9⁩</code> יוחלפו
+ב-<code>⁦range⁩</code>, כמו בקובץ הסופי.</p>
+<ul>
+<li><strong>ניסוי "מתי זה רץ" (10):</strong> מוסיפים
+<code>⁦Log.d(TAG, "before")⁩</code> לפני <code>⁦setOnClickListener⁩</code>,
+<code>⁦Log.d(TAG, "click")⁩</code> בתוך <code>⁦onClick⁩</code>,
+ו-<code>⁦Log.d(TAG, "after")⁩</code> אחריו. מריצים ופותחים Logcat עם חיפוש
+<code>⁦RandomNumber⁩</code>. רואים before ו-after מיד, ו-click רק בלחיצה.
+"השורה רושמת את המאזין, לא מפעילה אותו." (אפשר לעשות את הניסוי בלי
+Logcat, עם Toast, אחרי שיעור 4.)</li>
+<li><strong>עבודה (20):</strong> דף העבודה, תרגילים 1–2. מי שמסיים: מספר
+בין 1 ל-100.</li>
+<li><strong>סיכום (5):</strong> שקף u02-s05. שאלה: "איך מקבלים מספר מ-5
+עד 10?" (<code>⁦rnd.nextInt(6) + 5⁩</code>.)</li>
+</ul>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li><code>⁦nextInt(19)⁩</code> נותן 0 עד 18. 19 לא כלול.</li>
+<li><code>⁦Random⁩</code> אחד כשדה, לא <code>⁦new Random()⁩</code> בכל
+לחיצה.</li>
+</ul>
+<h3 id="שיעור-3-הבאג-הגדול-ו-logcat">שיעור 3: הבאג הגדול ו-Logcat</h3>
+<p><strong>מטרה:</strong> התלמידים חווים קריסה, מוצאים אותה ב-Logcat,
+ומבינים למה היא קרתה.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>פתיחה (10):</strong> שקף u02-s06, "מה יקרה?". הקוד עם
+<code>⁦tvNumber.setText(x)⁩</code>. רוב הכיתה תגיד "יוצג המספר". לא מגלים
+את התשובה.</li>
+<li><strong>הדגמה (20):</strong> משנים בקוד ל-<code>⁦setText(x)⁩</code>
+ומריצים. הסטודיו לא מסמן שגיאה. לוחצים על הכפתור. האפליקציה קורסת.</li>
+</ul>
+<pre><code>                int x = rnd.nextInt(19) - 9;
+                tvNumber.setText(x);   // BUG: crashes with Resources$NotFoundException</code></pre>
+<ul>
+<li><strong>Logcat (20):</strong> שקף u02-s07. פותחים Logcat, מצב
+Compact, מחפשים <code>⁦FATAL EXCEPTION⁩</code>. קוראים יחד:
+<code>⁦android.content.res.Resources$NotFoundException: String resource ID #0x...⁩</code>.
+לוחצים על הקישור הכחול <code>⁦MainActivity.java:...⁩</code> ומגיעים
+לשורה.</li>
+<li><strong>הסבר (15):</strong> שתי הגרסאות של <code>⁦setText⁩</code>.
+"Java חשב שאתם נותנים לו מספר של מחרוזת מ-strings.xml." מראים
+ש-<code>⁦setText(R.string.next)⁩</code> עובד ומציג "הגרל מספר". התיקון:
+<code>⁦"" + x⁩</code>.</li>
+<li><strong>Fix with AI (10):</strong> מכניסים את הבאג שוב, ולוחצים Fix
+with AI ב-Logcat. קוראים יחד מה הוא הציע. "עכשיו כל אחד כותב במשפט אחד
+מה תוקן ולמה." זה הכלל לשימוש ב-Fix with AI.</li>
+<li><strong>עבודה (10):</strong> דף העבודה, תרגיל 3 (מצא את
+השגיאה).</li>
+<li><strong>סיכום (5):</strong> "השגיאה הראשונה ב-Logcat היא הסיבה. השאר
+נגררו ממנה."</li>
+</ul>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>אין שגיאת קומפילציה. זה מה שהופך את הבאג למסוכן.</li>
+<li>הקישור הכחול הוא החבר הכי טוב שלכם.</li>
+</ul>
+<h3 id="שיעור-4-toast">שיעור 4: Toast</h3>
+<p><strong>מטרה:</strong> האפליקציה מודיעה אם המספר חיובי, שלילי או
+אפס.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>פתיחה (10):</strong> "איך האפליקציה יכולה להגיד משהו בלי
+שנוסיף רכיב למסך?"</li>
+<li><strong>הקניה (15):</strong> שקף u02-s08. שלושת הפרמטרים
+ו-<code>⁦.show()⁩</code>.</li>
+<li><strong>הדגמה (25):</strong> מוסיפים את ההודעות ל-strings.xml, ואת
+הבדיקה ל-Java. בשלב הזה בתוך <code>⁦onClick⁩</code>. בשיעור 6 היא עוברת
+לפעולה <code>⁦showSign⁩</code> יחד עם התמונה.</li>
+</ul>
+<pre><code>    &lt;string name=&quot;msg_positive&quot;&gt;המספר חיובי&lt;/string&gt;
+    &lt;string name=&quot;msg_negative&quot;&gt;המספר שלילי&lt;/string&gt;
+    &lt;string name=&quot;msg_zero&quot;&gt;יצא אפס&lt;/string&gt;</code></pre>
+<pre><code>                if (x &gt; 0) {
+                    Toast.makeText(context, R.string.msg_positive, Toast.LENGTH_SHORT).show();
+                } else if (x &lt; 0) {
+                    Toast.makeText(context, R.string.msg_negative, Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(context, R.string.msg_zero, Toast.LENGTH_SHORT).show();
+                }</code></pre>
+<p>המרצה כותב שלושה <code>⁦if⁩</code> נפרדים ("סגנון שלי"). כאן זה עובד
+בשתי הדרכים, כי התנאים לא חופפים. <code>⁦else if⁩</code> מבטא טוב יותר
+"בדיוק אחד מהשלושה", וקל יותר להסביר אותו לבוחן.</p>
+<ul>
+<li><strong>ניסוי (10):</strong> מוחקים <code>⁦.show()⁩</code>. אין שגיאה,
+אין הודעה. מחזירים. מחליפים <code>⁦context⁩</code> ב-<code>⁦this⁩</code>:
+שגיאה אדומה. "למה?" (בתוך המאזין <code>⁦this⁩</code> הוא המאזין, לא
+ה-Activity.) <code>⁦MainActivity.this⁩</code> עובד, וגם
+<code>⁦context⁩</code>.</li>
+<li><strong>עבודה (20):</strong> דף העבודה, תרגיל 4.</li>
+<li><strong>שיעורי בית (5):</strong> "לחצו מהר עשר פעמים. מה קורה? איך
+הייתם חוסמים את זה?" (בדיוק כמו בהשתלמות.)</li>
+<li><strong>סיכום (5):</strong> SHORT בערך 2 שניות, LONG בערך 3.5. אין
+משך אחר.</li>
+</ul>
+<h3 id="שיעור-5-countdowntimer">שיעור 5: CountDownTimer</h3>
+<p><strong>מטרה:</strong> הכפתור ננעל לשתי שניות אחרי כל לחיצה.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>פתיחה (15):</strong> דנים בשיעורי הבית. מה קרה בעשר לחיצות?
+(תור של הודעות, ממשיך גם אחרי יציאה.) רעיונות לפתרון.</li>
+<li><strong>הקניה (15):</strong> שקף u02-s09. שני הפרמטרים, שתי הפעולות,
+<code>⁦start()⁩</code>.</li>
+<li><strong>הדגמה (25):</strong> כותבים יחד פעולה
+<code>⁦lockButton()⁩</code>. מקלידים
+<code>⁦new CountDownTimer(2000, 1000) {}⁩</code>, Alt+Enter, Implement
+methods.</li>
+</ul>
+<pre><code>    // Lock the button while the Toast is on the screen (about 2 seconds)
+    private void lockButton() {
+        bNext.setEnabled(false);
+        new CountDownTimer(2000, 1000) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+                // nothing to do every second
+            }
+
+            @Override
+            public void onFinish() {
+                bNext.setEnabled(true);
+            }
+        }.start();
+    }</code></pre>
+<p>וקוראים לה בתחילת <code>⁦onClick⁩</code>:
+<code>⁦lockButton();⁩</code>.</p>
+<ul>
+<li><strong>ניסוי (10):</strong> מוחקים <code>⁦.start()⁩</code>. לוחצים
+פעם אחת, והכפתור נשאר נעול לתמיד. מחזירים. משנים
+ל-<code>⁦(5000, 1000)⁩</code> ובתוך <code>⁦onTick⁩</code> כותבים
+<code>⁦bNext.setText("" + millisUntilFinished / 1000);⁩</code>. רואים
+ספירה לאחור על הכפתור. (אחר כך מחזירים, כי הטקסט של הכפתור לא חוזר
+לבד.)</li>
+<li><strong>עבודה (20):</strong> דף העבודה, תרגיל 5. רעיונות של תלמידים
+מההשתלמות: מסך פתיחה שעובר לבד אחרי 5 שניות, הגבלת זמן לשאלה, תצוגת
+ספירה 5-4-3-2-1.</li>
+<li><strong>סיכום (5):</strong> CountDownTimer הוא אחד הנושאים בסעיף 10
+במחוון.</li>
+</ul>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>המספרים במילישניות. 2000 ולא 2.</li>
+<li><code>⁦onTick⁩</code> נקראת גם מיד בהתחלה, לא רק אחרי שנייה. לכן
+הספירה מתחילה מ-4 (בערך 4999 מילישניות, חלקי 1000) ולא מ-5. זה מבלבל
+תלמידים, ואפשר להפוך את זה לשאלה.</li>
+</ul>
+<h3 id="שיעור-6-תמונות-ו-visibility">שיעור 6: תמונות ו-visibility</h3>
+<p><strong>מטרה:</strong> התמונה במסך משתנה לפי סימן המספר.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>פתיחה (10):</strong> "המסגרת והתמונה": מראים מסגרת ריקה
+ומחליפים בה תמונות.</li>
+<li><strong>הדגמה עם XML (15):</strong> מכניסים שלוש תמונות ל-drawable:
+<code>⁦positive⁩</code>, <code>⁦negative⁩</code>, <code>⁦zero⁩</code>.
+ב-ImageView מגדירים <code>⁦visibility="invisible"⁩</code>: בהתחלה אין
+תמונה, אבל המקום שמור.</li>
+</ul>
+<pre><code>    &lt;!-- invisible: not seen, but keeps its place (the screen does not jump) --&gt;
+    &lt;ImageView
+        android:id=&quot;@+id/ivSign&quot;
+        android:layout_width=&quot;120dp&quot;
+        android:layout_height=&quot;120dp&quot;
+        android:layout_marginTop=&quot;24dp&quot;
+        android:contentDescription=&quot;@string/sign_image&quot;
+        android:src=&quot;@drawable/positive&quot;
+        android:visibility=&quot;invisible&quot; /&gt;</code></pre>
+<ul>
+<li><strong>הדגמה עם Java (20):</strong> מעבירים את הבדיקה של שיעור 4
+לפעולה <code>⁦showSign(int x)⁩</code>, ומוסיפים את התמונה.
+ב-<code>⁦onClick⁩</code> כותבים <code>⁦showSign(x);⁩</code> במקום
+ה-if-ים.</li>
+</ul>
+<pre><code>    private void showSign(int x) {
+        if (ivSign.getVisibility() != View.VISIBLE) {
+            ivSign.setVisibility(View.VISIBLE);
+        }
+        if (x &gt; 0) {
+            ivSign.setImageResource(R.drawable.positive);
+            Toast.makeText(context, R.string.msg_positive, Toast.LENGTH_SHORT).show();
+        } else if (x &lt; 0) {
+            ivSign.setImageResource(R.drawable.negative);
+            Toast.makeText(context, R.string.msg_negative, Toast.LENGTH_SHORT).show();
+        } else {
+            ivSign.setImageResource(R.drawable.zero);
+            Toast.makeText(context, R.string.msg_zero, Toast.LENGTH_SHORT).show();
+        }
+    }</code></pre>
+<ul>
+<li><strong>ניסוי (10):</strong> משנים ב-XML ל-<code>⁦gone⁩</code>
+ומריצים. בלחיצה הראשונה כל הרכיבים קופצים למטה. "זה ההבדל בין invisible
+ל-gone."</li>
+<li><strong>עבודה (30):</strong> דף העבודה, תרגיל 6. רעיון מההשתלמות
+לתלמידים: 10 תמונות של עצמך, וכל לחיצה מחליפה תמונה וטקסט.</li>
+<li><strong>סיכום (5):</strong> שקף u02-s10, הטבלה.</li>
+</ul>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>שמות קבצים ב-drawable: אותיות קטנות, בלי רווחים, לא מתחיל
+בספרה.</li>
+<li><code>⁦R.drawable.positive⁩</code> הוא שוב int.
+<code>⁦setImageResource⁩</code> מצפה בדיוק לזה.</li>
+<li>למה לפצל לפעולה <code>⁦showSign⁩</code>? כי <code>⁦onClick⁩</code> נשאר
+קצר וקריא, ובבחינה קל להצביע על "הפעולה שמציגה את הסימן". זו התחלה של
+"הפרדת לוגיקה ותצוגה" (סעיף 12).</li>
+</ul>
+<h3 id="שיעור-7-seekbar">שיעור 7: SeekBar</h3>
+<p><strong>מטרה:</strong> המשתמש בוחר את טווח ההגרלה בפס גרירה.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>פתיחה (10):</strong> "איפה ראיתם פס כזה?" (עוצמת קול,
+בהירות, טווח מחירים.)</li>
+<li><strong>הדגמה עם XML (15):</strong> מוסיפים TextView לערך ו-SeekBar
+מתחת למספר. בודקים ב-Component Tree.</li>
+</ul>
+<pre><code>    &lt;TextView
+        android:id=&quot;@+id/tvRange&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;16dp&quot;
+        android:textColor=&quot;@color/title_text&quot;
+        android:textSize=&quot;18sp&quot; /&gt;
+
+    &lt;!-- min needs API 26, our minSdk is 28 --&gt;
+    &lt;SeekBar
+        android:id=&quot;@+id/sbRange&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;8dp&quot;
+        android:max=&quot;9&quot;
+        android:min=&quot;1&quot;
+        android:progress=&quot;9&quot; /&gt;</code></pre>
+<ul>
+<li><strong>הדגמה עם Java (25):</strong> שלושה צעדי ברזל לשני הרכיבים
+החדשים. אחר כך המאזין. מקלידים
+<code>⁦sbRange.setOnSeekBarChangeListener(new ⁩</code> ובוחרים מההשלמה.
+נוצרות שלוש פעולות.</li>
+</ul>
+<pre><code>        sbRange.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                range = progress;
+                showRange();
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+                // not needed
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+                // not needed
+            }
+        });</code></pre>
+<p>הפעולה שמציגה את הטווח, והתבנית ב-strings.xml:</p>
+<pre><code>    private void showRange() {
+        tvRange.setText(getString(R.string.range_format, range));
+    }</code></pre>
+<pre><code>    &lt;!-- %1$d is a place for a whole number. A word instead of the minus sign avoids the RTL problem --&gt;
+    &lt;string name=&quot;range_format&quot;&gt;טווח: מינוס %1$d עד %1$d&lt;/string&gt;</code></pre>
+<p>ב-<code>⁦onCreate⁩</code>, מיד אחרי <code>⁦initComponents();⁩</code>,
+קוראים <code>⁦showRange();⁩</code>, כדי שהטווח יופיע כבר בפתיחה. ובהגרלה
+מחליפים את המספרים הקבועים ב-<code>⁦range⁩</code>:</p>
+<pre><code>                int x = rnd.nextInt(2 * range + 1) - range;</code></pre>
+<ul>
+<li><strong>עבודה (30):</strong> דף העבודה, תרגיל 7.</li>
+<li><strong>סיכום (10):</strong> שקף u02-s11. "למה כתבנו קוד רק באחת
+משלוש הפעולות?" (רק בה יש <code>⁦progress⁩</code>. השתיים האחרות חובה כי
+זה ממשק.)</li>
+</ul>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li><code>⁦range⁩</code> הוא שדה. המאזין של ה-SeekBar כותב אליו, והמאזין
+של הכפתור קורא ממנו. ככה שני מאזינים "מדברים".</li>
+<li><code>⁦min="1"⁩</code> ולא 0: טווח 0 יגריל תמיד 0. זו החלטה. אפשר
+לשאול את הכיתה מה היה קורה.</li>
+</ul>
+<h3 id="הקובץ-הסופי">הקובץ הסופי</h3>
+<p>אחרי שיעור 7 הקובץ <code>⁦MainActivity.java⁩</code> שלם. כך נראה
+<code>⁦onCreate⁩</code> המלא:</p>
+<pre><code>    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        initComponents();
+        showRange();
+
+        bNext.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                lockButton();
+                // nextInt(n) gives 0..n-1, so this gives -range..range
+                int x = rnd.nextInt(2 * range + 1) - range;
+                Log.d(TAG, &quot;new number: &quot; + x);
+                // setText(x) with an int would crash: it looks for a resource id
+                tvNumber.setText(&quot;&quot; + x);
+                showSign(x);
+            }
+        });</code></pre>
+<p>ואחריו המאזין של ה-SeekBar (שיעור 7) וסוגר את <code>⁦onCreate⁩</code>.
+הפעולות <code>⁦initComponents⁩</code>, <code>⁦showRange⁩</code>,
+<code>⁦showSign⁩</code> ו-<code>⁦lockButton⁩</code> מופיעות למעלה. ה-imports
+בראש הקובץ:</p>
+<pre><code>package com.myschool.randomnumber;
+
+import android.content.Context;
+import android.os.Bundle;
+import android.os.CountDownTimer;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.SeekBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.Random;</code></pre>
+<h3 id="שיעור-8-אפליקציית-התרגול">שיעור 8: אפליקציית התרגול</h3>
+<p><strong>מטרה:</strong> כל תלמיד מוסיף לבד לוגיקה ל"קוביית משחק"
+מיחידה 1.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>פתיחה (10):</strong> מה האפליקציה צריכה לעשות (דף העבודה,
+תרגיל 9 ומשימת הסיכום): הטלה של 1 עד 3 קוביות, תמונה לפי הערך, סכום,
+Toast על "שש" או על קוביות שוות, נעילה בזמן ההטלה, ו-SeekBar למספר
+הקוביות.</li>
+<li><strong>עבודה (70):</strong> התלמידים עובדים. המורה מסתובב ושואל
+"שאלות של בוחן".</li>
+<li><strong>סיכום (10):</strong> תלמיד אחד מציג.</li>
+</ul>
+<p>שני רעיונות בפתרון (בתיקייה <code>⁦code/u02-dicegame⁩</code>) שכדאי
+להכיר מראש:</p>
+<p>מערך של מספרי תמונות, במקום שישה <code>⁦if⁩</code>:</p>
+<pre><code>    // faces[0] is the picture of 1, faces[5] is the picture of 6
+    int[] faces = {R.drawable.dice_1, R.drawable.dice_2, R.drawable.dice_3,
+            R.drawable.dice_4, R.drawable.dice_5, R.drawable.dice_6};</code></pre>
+<p>ואז <code>⁦ivDice1.setImageResource(faces[d1 - 1]);⁩</code>.
+ה-<code>⁦1-⁩</code> הוא המקום שבו תלמידים טועים: קובייה עם 6 מחפשת
+<code>⁦faces[6]⁩</code>, ומקבלים
+<code>⁦ArrayIndexOutOfBoundsException⁩</code>.</p>
+<p>"אנימציה" של הטלה עם <code>⁦onTick⁩</code>: טיימר של שנייה, ובכל 100
+מילישניות פרצוף אקראי. בסוף, ב-<code>⁦onFinish⁩</code>, התוצאה
+האמיתית.</p>
+<pre><code>        // 1 second in total, a new random face every 100 ms
+        new CountDownTimer(1000, 100) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+                ivDice1.setImageResource(faces[rnd.nextInt(6)]);
+                ivDice2.setImageResource(faces[rnd.nextInt(6)]);
+                ivDice3.setImageResource(faces[rnd.nextInt(6)]);
+            }
+
+            @Override
+            public void onFinish() {
+                showFinalResult();
+                bRoll.setEnabled(true);
+                bReset.setEnabled(true);
+            }
+        }.start();</code></pre>
+<p>הקוד המלא בפתרונות (<code>⁦u02-sol.md⁩</code>, משימת הסיכום).</p>
+<h3 id="שיעור-9-lambda-באגים-וסיכום">שיעור 9: lambda, באגים וסיכום</h3>
+<p><strong>מטרה:</strong> מכירים lambda, חוזרים על הבאגים, ומתאמנים
+בהסבר לבוחן.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>lambda (20):</strong> שקף u02-s12. כותבים את המאזין של
+הכפתור בשתי הצורות זו ליד זו. שתיהן עושות אותו דבר:</li>
+</ul>
+<pre><code>        bNext.setOnClickListener(v -&gt; {
+            lockButton();
+            int x = rnd.nextInt(2 * range + 1) - range;
+            tvNumber.setText(&quot;&quot; + x);
+            showSign(x);
+        });</code></pre>
+<p>"מתי lambda עובד?" כשלממשק יש פעולה אחת בלבד. "למה לא ל-SeekBar?"
+(לממשק שלו יש שלוש.) "מה אנחנו כותבים בכיתה?" מאזין מלא, אבל צריך לזהות
+lambda כשהוא מגיע מ-AI.</p>
+<ul>
+<li><strong>באגים נפוצים (20):</strong> שקף u02-s13. לכל באג, תלמיד אחד
+מסביר למה הוא קורה.</li>
+<li><strong>הסבר לבוחן (35):</strong> בזוגות. אחד "בוחן", אחד "נבחן".
+הבוחן מצביע על שורה בקוד של "קוביית משחק" ושואל "מה זה עושה? מה יקרה אם
+אמחק?". מתחלפים אחרי 10 דקות. שאלות לדוגמה בדף העבודה, תרגיל 8.</li>
+<li><strong>כרטיס יציאה (15):</strong> שקף u02-s14.</li>
+</ul>
+<h2 id="מה-ישתבש">מה ישתבש</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תקלה</th>
+<th>מה רואים</th>
+<th>הסיבה</th>
+<th>התיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦setText⁩</code> עם int</td>
+<td>קריסה בלחיצה, <code>⁦Resources$NotFoundException⁩</code></td>
+<td>הגרסה <code>⁦setText(int resid)⁩</code> מחפשת מחרוזת עם המספר הזה</td>
+<td><code>⁦"" + x⁩</code> או <code>⁦String.valueOf(x)⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦findViewById⁩</code> מחזיר null</td>
+<td><code>⁦NullPointerException⁩</code> בשורה שמשתמשת ברכיב</td>
+<td><code>⁦initComponents()⁩</code> לפני <code>⁦setContentView⁩</code>, או
+id שייך למסך אחר</td>
+<td><code>⁦initComponents()⁩</code> אחרי <code>⁦setContentView⁩</code></td>
+</tr>
+<tr class="odd">
+<td>השדה <code>⁦context⁩</code> הוא null</td>
+<td><code>⁦NullPointerException⁩</code> ב-Toast</td>
+<td>השדה הוגדר בלי ערך, ובתוך פעולה כתבו שוב
+<code>⁦Context context = ...⁩</code>, וזה יצר משתנה מקומי שהסתיר את
+השדה</td>
+<td>למחוק את המילה <code>⁦Context⁩</code> מהשורה שבתוך הפעולה</td>
+</tr>
+<tr class="even">
+<td>Toast לא מופיע</td>
+<td>אין הודעה, אין שגיאה</td>
+<td>שכחו <code>⁦.show()⁩</code></td>
+<td>להוסיף <code>⁦.show()⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦this⁩</code> לא מתקבל ב-Toast</td>
+<td>שגיאה אדומה בתוך המאזין</td>
+<td>בתוך מאזין <code>⁦this⁩</code> הוא המאזין</td>
+<td><code>⁦context⁩</code> או <code>⁦MainActivity.this⁩</code></td>
+</tr>
+<tr class="even">
+<td>הכפתור נעול לתמיד</td>
+<td>אחרי לחיצה אחת הכפתור אפור</td>
+<td>שכחו <code>⁦.start()⁩</code> ב-CountDownTimer</td>
+<td>להוסיף <code>⁦.start()⁩</code></td>
+</tr>
+<tr class="odd">
+<td>תור של Toast</td>
+<td>הודעות ממשיכות גם אחרי יציאה</td>
+<td>לחיצות מהירות</td>
+<td>לנעול את הכפתור עם CountDownTimer</td>
+</tr>
+<tr class="even">
+<td>מילה אדומה אחרי העתק והדבק</td>
+<td><code>⁦Cannot resolve symbol⁩</code></td>
+<td>חסר import</td>
+<td>Alt+Enter, Import class</td>
+</tr>
+<tr class="odd">
+<td>הטיימר בשנייה אחת עובר מהר</td>
+<td>ספירה לאחור קצרה מאוד</td>
+<td>כתבו <code>⁦(2, 1)⁩</code> ולא <code>⁦(2000, 1000)⁩</code></td>
+<td>מילישניות</td>
+</tr>
+<tr class="even">
+<td>מספר שלילי מוצג הפוך</td>
+<td>המינוס מופיע אחרי הספרה ולא לפניה</td>
+<td>כיווניות טקסט בעברית (RTL)</td>
+<td><code>⁦android:textDirection="ltr"⁩</code> על TextView של המספר</td>
+</tr>
+<tr class="odd">
+<td>הרכיבים קופצים</td>
+<td>בלחיצה הראשונה הכל זז למטה</td>
+<td>התמונה <code>⁦gone⁩</code> ולא <code>⁦invisible⁩</code></td>
+<td><code>⁦invisible⁩</code> (או להשאיר <code>⁦gone⁩</code> ולהסביר)</td>
+</tr>
+<tr class="even">
+<td>התמונה לא מופיעה אף פעם</td>
+<td>המקום ריק</td>
+<td>התמונה <code>⁦invisible⁩</code> ואף פעם לא קראו
+ל-<code>⁦setVisibility(View.VISIBLE)⁩</code></td>
+<td>להוסיף את הבדיקה בתחילת <code>⁦showSign⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦ArrayIndexOutOfBoundsException⁩</code></td>
+<td>קריסה רק לפעמים</td>
+<td><code>⁦faces[d]⁩</code> במקום <code>⁦faces[d - 1]⁩</code></td>
+<td>אינדקס מתחיל ב-0</td>
+</tr>
+<tr class="even">
+<td>SeekBar לא משפיע</td>
+<td>הטווח לא משתנה</td>
+<td>כתבו קוד ב-<code>⁦onStopTrackingTouch⁩</code> ולא
+ב-<code>⁦onProgressChanged⁩</code>, או לא עדכנו את השדה</td>
+<td>לעדכן את <code>⁦range⁩</code> ב-<code>⁦onProgressChanged⁩</code></td>
+</tr>
+<tr class="odd">
+<td>ההשלמה כותבת lambda</td>
+<td><code>⁦v -&gt; {⁩</code> במקום מאזין מלא</td>
+<td>ההשלמה של Gemini או Copilot</td>
+<td>Esc, להקליד <code>⁦new⁩</code> ולבחור
+<code>⁦OnClickListener⁩</code></td>
+</tr>
+<tr class="even">
+<td>הקוד בתוך <code>⁦onClick⁩</code> "לא רץ"</td>
+<td>שום דבר לא קורה</td>
+<td>שכחו <code>⁦setOnClickListener⁩</code>, או שמו אותו על רכיב אחר</td>
+<td>לבדוק את שם הכפתור ואת <code>⁦R.id⁩</code></td>
+</tr>
+<tr class="odd">
+<td>שני רכיבים עם אותו id</td>
+<td><code>⁦findViewById⁩</code> מחזיר רכיב לא נכון</td>
+<td>העתק והדבק ב-XML</td>
+<td>id ייחודי לכל רכיב</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שאלות-שהתלמידים-ישאלו">שאלות שהתלמידים ישאלו</h2>
+<ul>
+<li><strong>למה לא כותבים פשוט</strong>
+<code>⁦tvNumber.setText(x)⁩</code><strong>, הרי ב-C# זה עובד עם
+ToString?</strong> ב-Java אין המרה אוטומטית כאן, ויש גרסה של
+<code>⁦setText⁩</code> שמקבלת int ומשמעותה אחרת לגמרי. צריך להפוך לטקסט
+בעצמנו.</li>
+<li><strong>למה המאזין נראה כל כך מסובך?</strong> כי ב-Java אין events
+כמו ב-C#. יוצרים עצם שמממש ממשק. lambda מקצר את זה, ונלמד אותו
+בסוף.</li>
+<li><strong>למה</strong> <code>⁦MainActivity.this⁩</code>
+<strong>ולא</strong> <code>⁦this⁩</code><strong>?</strong> בתוך המאזין
+אנחנו בתוך מחלקה אחרת (אנונימית). <code>⁦this⁩</code> שם הוא המאזין. השדה
+<code>⁦context⁩</code> חוסך את השאלה.</li>
+<li><strong>אפשר להגדיר משך משלי ל-Toast?</strong> לא. רק SHORT או LONG.
+למשהו אחר משתמשים ב-TextView, או ב-AlertDialog (יחידה 4).</li>
+<li><strong>למה CountDownTimer ולא Thread.sleep?</strong>
+<code>⁦Thread.sleep⁩</code> היה מקפיא את כל המסך, כי הקוד שלנו רץ ב-Thread
+של המסך. CountDownTimer לא עוצר כלום, הוא רק קורא לנו כשהזמן עובר.
+(ביחידה 8 נבין את זה לעומק.)</li>
+<li><strong>למה הסטודיו מזהיר על</strong>
+<code>⁦"" + x⁩</code><strong>?</strong> האזהרה הצהובה אומרת שלא כדאי לחבר
+טקסט בתוך <code>⁦setText⁩</code>, בגלל תרגום. למספר לבד זה בסדר. לטקסט עם
+מילים משתמשים בתבנית ב-strings.xml, כמו <code>⁦range_format⁩</code>.</li>
+<li><strong>מה זה</strong> <code>⁦boolean fromUser⁩</code>
+<strong>ב-SeekBar?</strong> האם המשתמש גרר, או שהקוד שינה את הערך
+(<code>⁦setProgress⁩</code>). כרגע לא צריך.</li>
+<li><strong>למה צריך</strong> <code>⁦initComponents⁩</code><strong>? אפשר
+לכתוב הכל ב-onCreate.</strong> אפשר, אבל אחרי חמישה רכיבים
+<code>⁦onCreate⁩</code> הופך לבלגן. בבחינה הבוחן רוצה לראות סדר.</li>
+</ul>
+<h2 id="ai-בשיעור">AI בשיעור</h2>
+<ul>
+<li><strong>השאלה שכדאי לתרגל:</strong> "יש לי קריסה. זו השגיאה
+מ-Logcat: ... מה הסיבה? תסביר לי כמו לתלמיד בי"א." המרצה: AI מועיל יותר
+לשגיאות מאשר לכתיבת קוד. הוא מעתיק את השורות האדומות מ-Logcat
+לצ'אט.</li>
+<li><strong>Fix with AI ב-Logcat:</strong> מותר, בתנאי שהתלמיד כותב
+במשפט אחד מה תוקן ולמה. בלי המשפט, התיקון לא נחשב.</li>
+<li><strong>מה AI יציע שלא מתאים:</strong> lambda במקום מאזין מלא,
+Handler ו-Looper במקום CountDownTimer, ConstraintLayout, ViewBinding
+במקום <code>⁦findViewById⁩</code>. בפרומפט כותבים: "אני תלמיד בשנה ראשונה.
+אני משתמש ב-findViewById, במאזין מלא new View.OnClickListener,
+ו-CountDownTimer."</li>
+<li><strong>הערות בקוד:</strong> Gemini במצב Agent: "הוסף הערות בעברית
+לכל פקודה, עבור תלמידים". זה טוב ללמידה. בקוד של הפרויקט ההערות באנגלית,
+לפי מוסכמת הכיתה.</li>
+<li><strong>תיעוד:</strong> כל קטע שנכתב בעזרת AI מסומן בהערה בקוד ונרשם
+בביבליוגרפיה של התיק. "אין מה להסתיר."</li>
+<li><strong>משל התייר ברומא</strong> (מפגש 3): לפני שקובעים כללים, המורה
+צריך לראות איך התלמידים משתמשים ב-AI. כדאי לבקש מכמה תלמידים להראות את
+השיחה שלהם.</li>
+</ul>
+<h2 id="קשר-למחוון-ולבחינה">קשר למחוון ולבחינה</h2>
+<ul>
+<li><strong>סעיף 4 (אירועים):</strong> מאזין ללחיצה, מאזין ל-SeekBar. זה
+הבסיס לכל האירועים בפרויקט.</li>
+<li><strong>סעיף 10:</strong> CountDownTimer הוא אחד הנושאים ברשימה. כדי
+שייחשב, הוא צריך שימוש משמעותי בפרויקט, לא רק נעילה של כפתור.</li>
+<li><strong>סעיף 1:</strong> האפליקציה רצה בבחינה בלי קריסה. הבאגים של
+היחידה (setText, null, אינדקס) הם מהקריסות הנפוצות.</li>
+<li><strong>סעיף 14 (מוסכמות):</strong> <code>⁦initComponents⁩</code>,
+קידומות, שדה <code>⁦context⁩</code>, טקסטים ב-strings.xml.</li>
+<li><strong>בחינה בעל פה, שליטה בקוד (25) והרחבות חיות (20):</strong>
+היחידה הזו היא האימון הראשון. ההרחבות החיות בבחינה נראות בדיוק כמו
+התרגילים כאן.</li>
+</ul>
+<p>שאלות שבוחן יכול לשאול:</p>
+<ol type="1">
+<li><strong>"למה כתבת</strong> <code>⁦"" + x⁩</code> <strong>ולא</strong>
+<code>⁦x⁩</code><strong>?"</strong> כי ל-<code>⁦setText⁩</code> יש גרסה
+שמקבלת int, והיא מחפשת מחרוזת מ-strings.xml עם המספר הזה. בלי ההמרה
+האפליקציה קורסת בזמן ריצה.</li>
+<li><strong>"מתי הקוד בתוך</strong> <code>⁦onClick⁩</code>
+<strong>רץ?"</strong> בכל פעם שהמשתמש לוחץ על הכפתור. השורה
+<code>⁦setOnClickListener⁩</code> רק רושמת את המאזין.</li>
+<li><strong>"מה המספרים 2000 ו-1000 ב-CountDownTimer? מה יקרה
+בלי</strong> <code>⁦start()⁩</code><strong>?"</strong> 2000 מילישניות זה
+המשך הכולל, ו-1000 זה כל כמה זמן נקראת <code>⁦onTick⁩</code>. בלי
+<code>⁦start()⁩</code> הטיימר לא מתחיל, ו-<code>⁦onFinish⁩</code> לא נקראת,
+ולכן הכפתור נשאר נעול.</li>
+<li><strong>"מה ההבדל בין invisible ל-gone? למה בחרת
+invisible?"</strong> שניהם לא נראים. invisible שומר את המקום, gone לא.
+בחרתי invisible כדי שהמסך לא יקפוץ כשהתמונה מופיעה.</li>
+<li><strong>"תוסיף עכשיו: אם המספר הוא 7, ההודעה תהיה 'מזל!'."</strong>
+(הרחבה חיה.) מחרוזת חדשה ב-strings.xml, ובתחילת <code>⁦showSign⁩</code>
+בדיקה <code>⁦if (x == 7)⁩</code> עם Toast. התלמיד צריך לדעת איפה להוסיף
+ולמה לפני ה-if-ים האחרים או במקומם.</li>
+</ol>
+<h2 id="קבצי-הקוד">קבצי הקוד</h2>
+<p>בתיקייה <code>⁦code/u02-randomnumber/⁩</code> (חבילה
+<code>⁦com.myschool.randomnumber⁩</code>), האפליקציה "מספר אקראי" בסוף
+היחידה:</p>
+<ul>
+<li><code>⁦package.txt⁩</code></li>
+<li><code>⁦app/src/main/AndroidManifest.xml⁩</code></li>
+<li><code>⁦app/src/main/java/com/myschool/randomnumber/MainActivity.java⁩</code></li>
+<li><code>⁦app/src/main/res/layout/activity_main.xml⁩</code></li>
+<li><code>⁦app/src/main/res/values/strings.xml⁩</code>,
+<code>⁦colors.xml⁩</code>, <code>⁦themes.xml⁩</code></li>
+<li><code>⁦app/src/main/res/drawable/positive.xml⁩</code>,
+<code>⁦negative.xml⁩</code>, <code>⁦zero.xml⁩</code>,
+<code>⁦plus_minus.xml⁩</code></li>
+</ul>
+<p>בתיקייה <code>⁦code/u02-dicegame/⁩</code> (חבילה
+<code>⁦com.myschool.dicegame⁩</code>), פתרון התרגול "קוביית משחק" עם
+לוגיקה:</p>
+<ul>
+<li><code>⁦package.txt⁩</code></li>
+<li><code>⁦app/src/main/AndroidManifest.xml⁩</code></li>
+<li><code>⁦app/src/main/java/com/myschool/dicegame/MainActivity.java⁩</code></li>
+<li><code>⁦app/src/main/res/layout/activity_main.xml⁩</code></li>
+<li><code>⁦app/src/main/res/values/strings.xml⁩</code>,
+<code>⁦colors.xml⁩</code>, <code>⁦themes.xml⁩</code></li>
+<li><code>⁦app/src/main/res/drawable/dice_1.xml⁩</code> עד
+<code>⁦dice_6.xml⁩</code></li>
+</ul>
+<p>ביחידה 3 האפליקציה "מספר אקראי" ממשיכה: מסך שני (TestActivity) ומעבר
+עם Intent. בתיקיות אין קובצי Gradle ואין אייקון. כדי להריץ: פרויקט חדש
+עם אותו שם חבילה, ומעתיקים את התיקיות <code>⁦java⁩</code>
+ו-<code>⁦res⁩</code>.</p>
+
+</main></body></html>

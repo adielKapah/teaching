@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 3: מסכים ומעברים – דף עבודה</title><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-03-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-3-מסכים-ומעברים-דף-עבודה">יחידה 3: מסכים ומעברים – דף
+עבודה</h1>
+<p>שם: ______ כיתה: ______</p>
+<p>ביחידה הזו האפליקציה שלכם קיבלה עוד מסכים. למדתם לעבור בין מסכים עם
+Intent, להעביר נתון עם <code>⁦putExtra⁩</code>, לבנות שאלה עם RadioGroup
+ו-CheckBox, ולהבין מה קורה למסך כשמסובבים את הטלפון או לוחצים Home. בדף
+הזה תתרגלו את כל אלה, ובסוף תבנו אפליקציה חדשה: "הפיצה של הכיתה".</p>
+<p>כללים: כל מפתח הולך ל-AllConstants. כל טקסט בממשק הולך ל-strings.xml.
+מאזין מלא (<code>⁦new View.OnClickListener⁩</code>), בלי lambda.</p>
+<h2 id="תרגיל-1">תרגיל 1 ▂</h2>
+<p>מה יקרה כשלוחצים על הכפתור? הסבירו במשפט אחד.</p>
+<pre><code>bTest.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Intent goTest = new Intent(context, TestActivity.class);
+        goTest.putExtra(AllConstants.KEY_NUMBER, &quot;&quot; + x);
+    }
+});</code></pre>
+<p>תשובה: ______________________________________________</p>
+<h2 id="תרגיל-2">תרגיל 2 ▂</h2>
+<p>מצאו את השגיאה. האפליקציה לא קורסת, אבל המסך השני תמיד מציג "לא התקבל
+מספר".</p>
+<pre><code>// MainActivity
+goTest.putExtra(&quot;Number&quot;, &quot;&quot; + x);
+startActivity(goTest);
+
+// TestActivity
+String sNumber = getIntent().getStringExtra(&quot;number&quot;);
+if (sNumber == null) {
+    tvShowNumber.setText(R.string.msg_missing_number);
+}</code></pre>
+<p>א. מה השגיאה? ב. איך מונעים אותה כך שהיא לא תוכל לחזור? כתבו את
+המחלקה המתאימה ואת שתי השורות המתוקנות.</p>
+<h2 id="תרגיל-3">תרגיל 3 ▂</h2>
+<p>השלימו את הקוד של <code>⁦onCreate⁩</code> ב-TestActivity כך שהמספר
+יוצג, ושהאפליקציה לא תקרוס אם המסך נפתח בלי מספר.</p>
+<pre><code>@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_test);
+    initComponents();
+
+    Intent takeIt = ________________;
+    String sNumber = takeIt.________________(AllConstants.KEY_NUMBER);
+    if (________________) {
+        Toast.makeText(context, R.string.msg_missing_number, Toast.LENGTH_LONG).show();
+        ________________;
+        return;
+    }
+    x = ________________;
+    tvShowNumber.setText(________________);
+}</code></pre>
+<h2 id="תרגיל-4">תרגיל 4 ▂▄</h2>
+<p>מצאו את השגיאה. במכשיר אפשר לסמן גם "חיובי" וגם "אפס" באותו זמן.</p>
+<pre><code>&lt;RadioGroup
+    android:id=&quot;@+id/rgSign&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;&gt;
+
+    &lt;RadioButton
+        android:id=&quot;@+id/rbPositive&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:text=&quot;@string/rb_positive&quot; /&gt;
+
+    &lt;RadioButton
+        android:id=&quot;@+id/rbNegative&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:text=&quot;@string/rb_negative&quot; /&gt;
+&lt;/RadioGroup&gt;
+
+&lt;RadioButton
+    android:id=&quot;@+id/rbZero&quot;
+    android:layout_width=&quot;wrap_content&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:text=&quot;@string/rb_zero&quot; /&gt;</code></pre>
+<p>א. מה השגיאה ואיך רואים אותה ב-Component Tree? ב. מה ההבדל בין
+RadioButton ל-CheckBox? תנו דוגמה לשאלה שמתאימה לכל אחד.</p>
+<h2 id="תרגיל-5">תרגיל 5 ▂▄</h2>
+<p>תכננו מסך (סקיצה). באפליקציית "הפיצה של הכיתה" יש מסך הזמנה: בוחרים
+גודל אחד מתוך שלושה (קטנה, בינונית, משפחתית), אפשר לבחור תוספות (זיתים,
+פטריות, תוספת גבינה), ויש כפתור "לסיכום ההזמנה".</p>
+<p>א. ציירו את המסך על דף. ליד כל רכיב כתבו את סוגו ואת ה-id שלו לפי
+הקידומות שלמדנו. ב. איזה RadioButton יהיה מסומן מראש? הסבירו את ההחלטה
+במשפט. ג. כמה רכיבים יש במסך? האם הוא עמוס? מה הייתם עושים אם הייתה
+דרישה להוסיף עוד חמש תוספות?</p>
+<h2 id="תרגיל-6">תרגיל 6 ▂▄</h2>
+<p>ניסוי: מחזור החיים. הוסיפו ל-MainActivity את שבע פעולות מחזור החיים
+עם <code>⁦Log.d(TAG, "...")⁩</code> (ול-TestActivity את onCreate
+ו-onDestroy עם TAG אחר). הריצו, סננו ב-Logcat, ומלאו את הטבלה לפי הסדר
+שאתם רואים.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה עשיתי</th>
+<th>מה הופיע ב-Logcat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>פתחתי את האפליקציה (אחרי מסך הפתיחה)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>לחצתי Home</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>חזרתי לאפליקציה מרשימת האפליקציות האחרונות</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>לחצתי "בחן אותי"</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>לחצתי Back במסך המבחן</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>סובבתי את הטלפון במסך הראשי</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>לחצתי Back במסך הראשי</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>שאלה: כשעברתם למסך המבחן, האם MainActivity נהרסה? איך אתם יודעים?</p>
+<h2 id="תרגיל-7">תרגיל 7 ▂▄</h2>
+<p>מה יקרה? במסך יש כפתור שמוסיף 1 למונה ומציג אותו.</p>
+<pre><code>int counter = 0;
+
+bAdd.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        counter++;
+        tvCounter.setText(&quot;&quot; + counter);
+    }
+});</code></pre>
+<p>א. לחצתי 5 פעמים וסובבתי את הטלפון. מה מוצג על המסך? מה הערך של
+<code>⁦counter⁩</code>? הסבירו למה. ב. לחצתי פעם אחת נוספת אחרי הסיבוב. מה
+מוצג? ג. כתבו את <code>⁦onSaveInstanceState⁩</code> ואת הקוד שצריך להוסיף
+ל-<code>⁦onCreate⁩</code> כדי שהמונה ישרוד את הסיבוב. השתמשו בקבוע
+<code>⁦KEY_COUNTER⁩</code> מ-AllConstants. ד. אם בשורה הזו היה EditText
+שהמשתמש הקליד בו, האם הטקסט היה נשמר בסיבוב גם בלי הקוד שלכם? למה?</p>
+<h2 id="תרגיל-8">תרגיל 8 ▂▄</h2>
+<p>מצאו את השגיאה. זה הכפתור "חזרה" במסך המבחן:</p>
+<pre><code>bBack.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Intent goBack = new Intent(context, MainActivity.class);
+        startActivity(goBack);
+    }
+});</code></pre>
+<p>א. נכנסתי למבחן ו"חזרתי" שלוש פעמים. ציירו את מחסנית המסכים אחרי זה.
+ב. כמה פעמים צריך ללחוץ Back כדי לצאת מהאפליקציה? ג. מה קרה למספר שהוגרל
+במסך הראשי? ד. תקנו את הקוד.</p>
+<h2 id="תרגיל-9">תרגיל 9 ▂▄▆</h2>
+<p>מצאו את השגיאות. זה קוד של מסך פתיחה. יש בו שלוש בעיות. משתמשים
+מתלוננים: (1) "לחצתי 'בוא נתחיל' והמסך הראשי נפתח פעמיים". (2) "יצאתי עם
+Back מיד, ואחרי כמה שניות האפליקציה נפתחה לבד". (3) "מהמסך הראשי Back
+מחזיר אותי למסך הפתיחה".</p>
+<pre><code>@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_splash);
+    initComponents();
+    cdt = new CountDownTimer(4000, 4000) {
+        public void onTick(long millisUntilFinished) { }
+        public void onFinish() { goToMain(); }
+    }.start();
+    bStart.setOnClickListener(new View.OnClickListener() {
+        public void onClick(View v) {
+            cdt.onFinish();
+        }
+    });
+}
+
+private void goToMain() {
+    startActivity(new Intent(context, MainActivity.class));
+}</code></pre>
+<p>לכל תלונה: מה הסיבה ומה התיקון. בסוף כתבו את הקוד המתוקן המלא, עם
+onStart ו-onStop.</p>
+<h2 id="תרגיל-10">תרגיל 10 ▂▄▆</h2>
+<p>הסבר לבוחן. ענו בכתב, כאילו הבוחן יושב לידכם ושואל. 2–4 משפטים לכל
+שאלה.</p>
+<p>א. "למה כתבת <code>⁦if (savedInstanceState != null)⁩</code>? מה יקרה
+בלי ה-if?" ב. "למה הבדיקה של התשובה היא בלחיצה על כפתור, ולא מאזין על כל
+RadioButton?" ג. "למה בכפתור 'בוא נתחיל' יש <code>⁦cancel()⁩</code> גם
+כשיש <code>⁦cancel()⁩</code> ב-onStop?" ד. "מה ההבדל בין
+<code>⁦getStringExtra⁩</code> ל-<code>⁦getIntExtra⁩</code> כשהמפתח לא
+קיים?"</p>
+<h2 id="משימת-סיכום-הפיצה-של-הכיתה">משימת סיכום: הפיצה של הכיתה</h2>
+<p>בנו אפליקציה חדשה, <code>⁦com.myschool.pizzaorder⁩</code>, עם שלושה
+מסכים.</p>
+<p><strong>מסך פתיחה (SplashActivity):</strong> שם האפליקציה, תמונה של
+פיצה (אפשר ליצור תמונה עם AI או לצייר), כפתור "בוא נזמין". התמונה
+מסתובבת וגדלה עם <code>⁦animate()⁩</code>. אחרי 5 שניות עוברים לבד למסך
+ההזמנה. הטיימר מתבטל בלחיצה וגם ב-onStop. אחרי המעבר, מסך הפתיחה
+נסגר.</p>
+<p><strong>מסך הזמנה (OrderActivity):</strong> RadioGroup לגודל (קטנה
+40, בינונית 50, משפחתית 60 ש"ח), שלושה CheckBox לתוספות (5 ש"ח כל אחת),
+כפתור "לסיכום ההזמנה". בלחיצה עוברים למסך הסיכום ומעבירים ב-Intent את
+הגודל ואת שלוש התוספות (<code>⁦putExtra⁩</code> עם
+<code>⁦boolean⁩</code>).</p>
+<p><strong>מסך סיכום (SummaryActivity):</strong> מציג את ההזמנה בטקסט
+("פיצה בינונית עם: זיתים, פטריות" או "בלי תוספות"). יש כפתורי
+<code>⁦-⁩</code> ו-<code>⁦+⁩</code> לכמות (1 עד 10), והמחיר הכולל מתעדכן.
+הכמות לא נעלמת בסיבוב מסך. כפתור "שינוי" חוזר למסך ההזמנה כשהבחירות
+עדיין שם. כפתור "אישור" מציג Toast "ההזמנה נשלחה" וחוזר.</p>
+<p>דרישות:</p>
+<ol type="1">
+<li>כל המפתחות, המחירים וקודי הגדלים ב-AllConstants.</li>
+<li>בדיקת null במסך הסיכום.</li>
+<li>חישוב המחיר בפעולה נפרדת שמקבלת מחיר בסיס, מספר תוספות וכמות,
+ומחזירה <code>⁦int⁩</code>.</li>
+<li>כל טקסט ב-strings.xml, כל צבע ב-colors.xml,
+<code>⁦marginStart/End⁩</code> ולא Left/Right.</li>
+<li>Logcat: הוסיפו ל-SummaryActivity את onCreate ו-onDestroy עם Log,
+והראו שכפתור "שינוי" הורס את המסך.</li>
+</ol>
+<p>אתגר (לבחירה): כפתור "איפוס" במסך ההזמנה שמחזיר את הבחירות לברירת
+המחדל (בינונית, בלי תוספות). והנחה של 10% כשמזמינים יותר משלוש פיצות,
+שמוצגת בשורה נפרדת במסך הסיכום.</p>
+
+</main></body></html>

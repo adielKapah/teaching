@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 1: סביבה ועיצוב מסכים ב-XML – מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-01-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-1-סביבה-ועיצוב-מסכים-ב-xml-מדריך-למורה">יחידה 1: סביבה
+ועיצוב מסכים ב-XML – מדריך למורה</h1>
+<p>היחידה הראשונה מכינה את הכיתה לעבודה: מתקינים Android Studio, מחברים
+טלפון אמיתי, מבינים ממה בנוי פרויקט, ומעצבים מסך ראשון ב-XML. בסוף
+היחידה יש מסך סטטי (בלי לוגיקה) של האפליקציה "מספר אקראי", ומסך סטטי של
+אפליקציית התרגול "קוביית משחק". הלוגיקה תגיע ביחידה 2. היקף: 18 שעות (9
+שיעורים כפולים של 90 דקות). היחידה משרתת את סעיף 3 במחוון (ממשק
+אינטראקטיבי והנדסת אנוש), את סעיף 14 (מוסכמות ותיעוד), ובונה את הבסיס
+לסעיף 1 (אפליקציה שרצה בלי קריסה).</p>
+<p>הגישה כמו בהשתלמות: "נעשה ונדע". לא מתחילים בהרצאה על ארכיטקטורה של
+אנדרואיד. מתחילים בסקיצה של מסך, בונים אותו, מריצים על הטלפון, ותוך כדי
+מסבירים את המושגים. במפגש 2 של ההשתלמות המרצה אמר: "מתחילים מעיצוב ולא
+מפקודות", והוסיף ששלב העיצוב לוקח עם תלמידים שבוע עד שבועיים. זה בסדר.
+זה הזמן שבו הם לומדים את הסביבה.</p>
+<h2 id="מטרות">מטרות</h2>
+<ul>
+<li>התלמידים יתקינו Android Studio, ייצרו פרויקט Java חדש לפי ההגדרות של
+הכיתה, ויריצו אותו על טלפון אמיתי בכבל USB (ועל אמולטור כגיבוי).</li>
+<li>התלמידים יזהו את חלקי הפרויקט: AndroidManifest.xml, תיקיית java,
+תיקיית res ותתי-התיקיות שלה, וקובץ Gradle של המודול.</li>
+<li>התלמידים יסבירו ש-Activity הוא זוג קבצים: XML לעיצוב ו-Java
+להתנהגות, ושהקשר ביניהם הוא <code>⁦setContentView⁩</code>.</li>
+<li>התלמידים יעצבו מסך ב-LinearLayout (אנכי ואופקי, כולל קינון) עם
+TextView, Button ו-ImageView, וישתמשו נכון ב-width/height, gravity מול
+layout_gravity, padding מול margin, dp מול sp.</li>
+<li>התלמידים יעבירו טקסטים ל-strings.xml וצבעים ל-colors.xml, ויתכננו
+מסך בסקיצה לפני שהם כותבים XML.</li>
+<li>התלמידים ישתמשו ב-Gemini שבתוך Android Studio כמורה פרטי, ויידעו
+להסביר כל שורה שהוא כתב.</li>
+</ul>
+<h2 id="חלוקה-לשיעורים">חלוקה לשיעורים</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שיעור</th>
+<th>נושא</th>
+<th>מה עושים בכיתה</th>
+<th>שקפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>למה אנדרואיד, והתקנה</td>
+<td>שיחת פתיחה על הבגרות, התקנה, SDK Manager, הגדרות ראשונות</td>
+<td>u01-s01–s02</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>פרויקט ראשון</td>
+<td>Empty Views Activity, Java, minSdk 28, שם חבילה, הרצה על
+אמולטור</td>
+<td>u01-s03</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>טלפון אמיתי</td>
+<td>Developer Options, USB debugging, Device Mirroring, פתרון תקלות</td>
+<td>u01-s04</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>מבנה פרויקט ו-Activity</td>
+<td>Manifest, java, res, Gradle, תצוגת Android מול Project, XML+Java,
+מחיקת קוד EdgeToEdge</td>
+<td>u01-s05–s06</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>LinearLayout ורכיבים</td>
+<td>המרה ל-LinearLayout, Design בלי Blueprint, TextView, Button,
+ImageView, width/height</td>
+<td>u01-s07–s08</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>מיקום ומרווחים</td>
+<td>gravity מול layout_gravity, padding מול margin, dp ו-sp, קבצי
+הדגמה</td>
+<td>u01-s08–s09</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>משאבים</td>
+<td>strings.xml, colors.xml, נורה צהובה, Extract string resource, תמונות
+ב-drawable</td>
+<td>u01-s10</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>סקיצה, הנדסת אנוש ו-Gemini</td>
+<td>סקיצה לפני קוד, 3–5 רכיבים, קינון LinearLayout, Gemini במצב Ask
+ו-Agent</td>
+<td>u01-s11</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>אפליקציית התרגול וסיכום</td>
+<td>בניית מסך "קוביית משחק", משימת סיכום, כרטיס יציאה</td>
+<td>u01-s12–s14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="רקע-למורה-מה-צריך-לדעת">רקע למורה: מה צריך לדעת</h2>
+<p>החלק הזה מסביר את החומר עצמו. הוא כתוב בשבילך, לא בשביל התלמידים.
+כדאי לקרוא אותו לפני שיעור 1, ולבנות לבד את שתי האפליקציות של היחידה
+(בתיקיית הקוד) לפני שמלמדים.</p>
+<h3 id="android-studio-sdk-ו-gradle">Android Studio, SDK ו-Gradle</h3>
+<p><strong>Android Studio</strong> הוא סביבת הפיתוח (כמו Visual Studio
+ב-C#). הוא מבוסס על IntelliJ, ולכן קיצורי המקלדת דומים לשל IntelliJ ולא
+לשל Visual Studio. הקיצור החשוב ביותר הוא Alt+Enter: הוא מציע תיקון לכל
+מה שמסומן באדום או בצהוב.</p>
+<p><strong>SDK</strong> (Software Development Kit) הוא אוסף הספריות
+והכלים של גרסת אנדרואיד מסוימת. כל גרסת אנדרואיד מקבלת מספר API. לדוגמה,
+אנדרואיד 9 הוא API 28. ב-SDK Manager (בתפריט Tools) מתקינים כמה גרסאות.
+בהשתלמות המליצו להתקין 28, 29, 33 ו-35, ולא רק את האחרונה.</p>
+<p>שלושה מספרים בקובץ <code>⁦build.gradle.kts⁩</code> של המודול:</p>
+<ul>
+<li><code>⁦minSdk⁩</code> – הגרסה הנמוכה ביותר שהאפליקציה תרוץ עליה. אצלנו
+28 (אנדרואיד 9). לפי המרצה זה מכסה בערך 95% מהמכשירים.</li>
+<li><code>⁦targetSdk⁩</code> – הגרסה שהאפליקציה "מכוונת" אליה. התבנית
+קובעת אותה לבד. לא נוגעים.</li>
+<li><code>⁦compileSdk⁩</code> – הגרסה שמולה מקמפלים. גם אותה לא
+נוגעים.</li>
+</ul>
+<p><strong>Gradle</strong> הוא מערכת הבנייה (כמו MSBuild ו-NuGet ביחד).
+הוא מוריד ספריות, מקמפל ובונה קובץ APK. בזמן ש-Gradle רץ יש פס כחול
+בתחתית החלון. כלל הברזל מההשתלמות: לא נוגעים בפרויקט כל עוד Gradle רץ.
+המרצה ממליץ על התוסף Nyan Progress Bar, שהופך את הפס לבולט, "והתלמידים
+מפסיקים לקלקל פרויקטים".</p>
+<h3 id="ההשוואה-שתעזור-לך-asp.net-razor-pages">ההשוואה שתעזור לך:
+ASP.NET Razor Pages</h3>
+<p>אתה מכיר Razor Pages. המבנה של מסך באנדרואיד דומה מאוד:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Razor Pages</th>
+<th>אנדרואיד</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦Index.cshtml⁩</code> (סימון, HTML)</td>
+<td><code>⁦activity_main.xml⁩</code> (עיצוב, XML)</td>
+</tr>
+<tr class="even">
+<td><code>⁦Index.cshtml.cs⁩</code> (PageModel, התנהגות)</td>
+<td><code>⁦MainActivity.java⁩</code> (התנהגות)</td>
+</tr>
+<tr class="odd">
+<td><code>⁦div⁩</code> עם <code>⁦display:flex⁩</code></td>
+<td><code>⁦LinearLayout⁩</code></td>
+</tr>
+<tr class="even">
+<td>CSS <code>⁦padding⁩</code> ו-<code>⁦margin⁩</code></td>
+<td><code>⁦android:padding⁩</code>
+ו-<code>⁦android:layout_margin⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦text-align⁩</code> בתוך רכיב</td>
+<td><code>⁦android:gravity⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦align-self⁩</code> של רכיב בתוך ההורה</td>
+<td><code>⁦android:layout_gravity⁩</code></td>
+</tr>
+<tr class="odd">
+<td>קובץ <code>⁦resx⁩</code> למחרוזות</td>
+<td><code>⁦res/values/strings.xml⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦wwwroot/images⁩</code></td>
+<td><code>⁦res/drawable⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦Program.cs⁩</code> והגדרות</td>
+<td><code>⁦AndroidManifest.xml⁩</code> ו-Gradle</td>
+</tr>
+</tbody>
+</table>
+<p>ההבדל הגדול: ב-Razor השרת מייצר HTML והדפדפן מצייר. באנדרואיד הטלפון
+עצמו קורא את ה-XML ובונה ממנו עצמים של Java בזמן ריצה. לכל תגית ב-XML יש
+מחלקת Java עם אותו שם: <code>⁦&lt;TextView&gt;⁩</code> הופך לעצם מסוג
+<code>⁦TextView⁩</code>. זה מה שיאפשר ביחידה 2 לשלוט ברכיבים מתוך
+Java.</p>
+<h3 id="מבנה-הפרויקט">מבנה הפרויקט</h3>
+<p>בעץ הקבצים יש שתי תצוגות: <strong>Android</strong>
+ו-<strong>Project</strong>. בתצוגת Android (ברירת המחדל) הסטודיו מסתיר
+קבצים שלא צריך, ומקבץ את השאר לפי סוג. עובדים בה. תצוגת Project מראה את
+התיקיות כמו שהן בדיסק, ונחוצה רק כשמחפשים קובץ ב-Explorer או מכינים ZIP
+להגשה.</p>
+<p>הקבצים החשובים:</p>
+<ul>
+<li><code>⁦AndroidManifest.xml⁩</code> – "תעודת הזהות" של האפליקציה: השם
+שלה, האייקון, ערכת הנושא (Theme), ורשימת כל ה-Activities. המסך שמופיע
+ראשון מסומן ב-<code>⁦intent-filter⁩</code> עם <code>⁦MAIN⁩</code>
+ו-<code>⁦LAUNCHER⁩</code>. ביחידה הזו רק מסתכלים עליו, לא עורכים ידנית.
+כשיוצרים Activity חדש דרך התפריט (יחידה 3), הסטודיו מוסיף אותו למניפסט
+לבד.</li>
+<li><code>⁦java/com.myschool.randomnumber/MainActivity.java⁩</code> –
+הקוד. (יש עוד שתי תיקיות עם אותו שם חבילה ו-(test) או (androidTest)
+בסוגריים. אלה לבדיקות אוטומטיות, לא נוגעים בהן.)</li>
+<li><code>⁦res⁩</code> – המשאבים (resources). כל מה שאינו קוד:
+<ul>
+<li><code>⁦drawable⁩</code> – תמונות וציורים.</li>
+<li><code>⁦layout⁩</code> – קובצי עיצוב המסכים.</li>
+<li><code>⁦mipmap⁩</code> – אייקון האפליקציה בכמה גדלים.</li>
+<li><code>⁦values⁩</code> – <code>⁦strings.xml⁩</code>,
+<code>⁦colors.xml⁩</code>, <code>⁦themes.xml⁩</code>.</li>
+<li><code>⁦xml⁩</code> – קובצי הגדרות נוספים (לא צריך עכשיו).</li>
+</ul></li>
+<li><code>⁦Gradle Scripts/build.gradle.kts (Module :app)⁩</code> –
+ה-minSdk, targetSdk והספריות.</li>
+</ul>
+<h3 id="המחלקה-r">המחלקה R</h3>
+<p>כל משאב ב-res מקבל מספר זיהוי במחלקה <code>⁦R⁩</code> שהסטודיו מייצר
+לבד. <code>⁦R.layout.activity_main⁩</code> הוא מספר שמייצג את קובץ העיצוב.
+<code>⁦R.drawable.positive⁩</code> הוא מספר שמייצג תמונה.
+<code>⁦R.string.title⁩</code> הוא מספר שמייצג מחרוזת. ב-XML כותבים
+<code>⁦@+id/tvNumber⁩</code>, ואז נוצר גם <code>⁦R.id.tvNumber⁩</code>.
+הסימן <code>⁦+⁩</code> אומר "צור מזהה חדש". בלי <code>⁦+⁩</code>
+(<code>⁦@id/...⁩</code>) רק מפנים למזהה שכבר קיים.</p>
+<p>חשוב להבין כבר עכשיו ש-R מכיל <strong>מספרים שלמים</strong> (int).
+ביחידה 2 זה יסביר את הבאג הכי נפוץ בקורס: <code>⁦setText⁩</code> עם
+int.</p>
+<h3 id="activity-xml-java">Activity = XML + Java</h3>
+<p>Activity הוא מסך. הוא בנוי משני קבצים:</p>
+<ul>
+<li><code>⁦activity_main.xml⁩</code> – איך המסך נראה.</li>
+<li><code>⁦MainActivity.java⁩</code> – מה המסך עושה.</li>
+</ul>
+<p>הקשר ביניהם הוא שורה אחת בתוך <code>⁦onCreate⁩</code>:
+<code>⁦setContentView(R.layout.activity_main)⁩</code>. הפעולה
+<code>⁦onCreate⁩</code> רצה פעם אחת כשהמסך נוצר. היא המקבילה של
+<code>⁦OnGet⁩</code> ב-Razor, או של הבנאי של טופס ב-WinForms.</p>
+<p>התבנית Empty Views Activity מייצרת היום גם קוד של EdgeToEdge
+ו-Insets. בהשתלמות מחקו אותו כי הוא "לא נחוץ ומבלבל תלמידים". אנחנו
+עושים אותו דבר (ראו שיעור 4). הערה חשובה: באנדרואיד 15 ומעלה,
+כשה-targetSdk הוא 35 ומעלה, האפליקציה מצוירת מקצה לקצה גם בלי הקוד הזה.
+כלומר, התוכן יכול להיכנס מתחת לשורת הסטטוס למעלה. במסך שהתוכן שלו ממורכז
+(<code>⁦gravity="center"⁩</code>) זה כמעט לא מורגש. אם בטלפון של תלמיד
+הכותרת נחתכת למעלה, ראו את הטבלה "מה ישתבש".</p>
+<h3 id="linearlayout">LinearLayout</h3>
+<p><strong>Layout</strong> (תסדיר) הוא רכיב שמכיל רכיבים אחרים ומסדר
+אותם. <strong>LinearLayout</strong> מסדר את הילדים שלו בשורה אחת: אחד
+מתחת לשני (<code>⁦orientation="vertical"⁩</code>) או אחד ליד השני
+(<code>⁦orientation="horizontal"⁩</code>). זה בדיוק
+<code>⁦flex-direction: column⁩</code> או <code>⁦row⁩</code>.</p>
+<p>התבנית יוצרת ConstraintLayout. זה תסדיר גמיש מאוד, שבו כל רכיב "נקשר"
+בחוטים לקצוות המסך או לרכיבים אחרים. המרצה ממליץ לוותר עליו בהתחלה, כי
+הוא "לאנשי מקצוע": התלמידים גוררים רכיב, שוכחים לקשור אותו, ובטלפון הוא
+קופץ לפינה. מראים אותו פעם אחת (בשיעור 5) כדי שידעו שהוא קיים, ועוברים
+ל-LinearLayout.</p>
+<p>כשצריך שורה של כפתורים בתוך מסך אנכי, <strong>מקננים</strong>:
+LinearLayout אופקי בתוך LinearLayout אנכי. זה מה שעושים באפליקציית
+התרגול.</p>
+<h3 id="רכיבים-ותכונות">רכיבים ותכונות</h3>
+<p><strong>רכיב</strong> (View) הוא חלק מוכן מה-Palette: TextView
+(טקסט), Button (כפתור), ImageView (מסגרת לתמונה). <strong>תכונה</strong>
+(attribute) היא הגדרה של רכיב, כמו <code>⁦android:textSize⁩</code>.
+ב-Component Tree רואים את העץ: מי בתוך מי.</p>
+<p>שתי תכונות חובה לכל רכיב: <code>⁦layout_width⁩</code>
+ו-<code>⁦layout_height⁩</code>. יש להן שלושה סוגי ערכים:</p>
+<ul>
+<li><code>⁦match_parent⁩</code> – כמו ההורה (כל הרוחב שנשאר).</li>
+<li><code>⁦wrap_content⁩</code> – בדיוק כמו התוכן (הטקסט או התמונה).</li>
+<li>מספר ב-dp, למשל <code>⁦150dp⁩</code>.</li>
+</ul>
+<p>תכונה מומלצת: <code>⁦id⁩</code>. נותנים id <strong>רק</strong> לרכיבים
+ש-Java יצטרך לגשת אליהם. כותרת קבועה לא צריכה id. השמות לפי מוסכמת
+הכיתה: <code>⁦tv⁩</code> ל-TextView, <code>⁦b⁩</code> ל-Button,
+<code>⁦iv⁩</code> ל-ImageView. כך <code>⁦tvNumber⁩</code>,
+<code>⁦bNext⁩</code>, <code>⁦ivSign⁩</code>.</p>
+<h3 id="gravity-מול-layout_gravity">gravity מול layout_gravity</h3>
+<p>זו השאלה שעלתה כבר במפגש 1 של ההשתלמות.</p>
+<ul>
+<li><code>⁦android:gravity⁩</code> – איפה <strong>התוכן</strong> נמצא
+<strong>בתוך</strong> הרכיב. ב-TextView רחב,
+<code>⁦gravity="center"⁩</code> ממרכז את הטקסט בתוכו. ב-LinearLayout,
+<code>⁦gravity="center"⁩</code> ממרכז את כל הילדים.</li>
+<li><code>⁦android:layout_gravity⁩</code> – איפה <strong>הרכיב
+עצמו</strong> נמצא <strong>בתוך ההורה</strong> שלו. כל מה שמתחיל
+ב-<code>⁦layout_⁩</code> הוא בקשה של הרכיב מההורה.</li>
+</ul>
+<p>כלל אצבע לתלמידים: "gravity זה מה שאני עושה לילדים שלי.
+layout_gravity זה מה שאני מבקש מאבא שלי."</p>
+<p>מלכודת: ב-LinearLayout אנכי, <code>⁦layout_gravity⁩</code> עובד רק
+לרוחב (center_horizontal, start, end). למעלה ולמטה הוא לא עובד, כי
+ה-LinearLayout ממילא מסדר את הילדים אחד מתחת לשני.</p>
+<h3 id="padding-מול-margin">padding מול margin</h3>
+<ul>
+<li><code>⁦padding⁩</code> – מרווח <strong>פנימי</strong>: בין הגבול של
+הרכיב לתוכן שלו. הרכיב גדל.</li>
+<li><code>⁦layout_margin⁩</code> – מרווח <strong>חיצוני</strong>: בין
+הרכיב לשכנים שלו. הרכיב לא גדל, הוא מתרחק.</li>
+</ul>
+<p>כמו ב-CSS. דרך הכי טובה לראות: לתת רקע צבעוני לרכיב. ב-padding הצבע
+מתרחב. ב-margin הצבע נשאר קטן והרכיב זז. בקובץ
+<code>⁦demo_spacing.xml⁩</code> יש הדגמה מוכנה.</p>
+<p>עברית ו-RTL: משתמשים ב-<code>⁦marginStart⁩</code>
+ו-<code>⁦marginEnd⁩</code> ולא ב-<code>⁦marginLeft⁩</code>
+ו-<code>⁦marginRight⁩</code>. Start הוא "הצד שבו מתחילים לקרוא". בעברית זה
+ימין, באנגלית שמאל. כך המסך נראה נכון בשתי השפות. במניפסט יש
+<code>⁦android:supportsRtl="true"⁩</code>, והתבנית כבר שמה אותו.</p>
+<h3 id="dp-ו-sp">dp ו-sp</h3>
+<ul>
+<li><strong>dp</strong> (density-independent pixel) – יחידת גודל שנראית
+באותו גודל פיזי בכל טלפון, בלי קשר לצפיפות המסך. משתמשים בה לגדלים
+ומרווחים.</li>
+<li><strong>sp</strong> (scale-independent pixel) – כמו dp, אבל משתנה גם
+לפי גודל הכתב שהמשתמש בחר בהגדרות הטלפון. משתמשים בה <strong>רק</strong>
+לטקסט (<code>⁦textSize⁩</code>). כך אדם עם ראייה חלשה שהגדיל את הכתב יראה
+גם את האפליקציה שלנו בגדול.</li>
+</ul>
+<p>לא משתמשים ב-px. פיקסל אחד בטלפון זול גדול פי שלושה מפיקסל בטלפון
+יקר.</p>
+<h3 id="strings.xml-ו-colors.xml">strings.xml ו-colors.xml</h3>
+<p>כשכותבים טקסט ישירות ב-XML (<code>⁦android:text="שלום"⁩</code>),
+הסטודיו מסמן אזהרה צהובה: Hardcoded string. האפליקציה תעבוד, אבל זה הרגל
+רע. כל טקסט עובר ל-<code>⁦res/values/strings.xml⁩</code>, וכל צבע
+ל-<code>⁦res/values/colors.xml⁩</code>. ב-XML מפנים אליהם עם
+<code>⁦@string/title⁩</code> ו-<code>⁦@color/bg_main⁩</code>.</p>
+<p>למה זה חשוב: (1) תרגום לשפה אחרת הוא קובץ strings.xml נוסף, בלי לגעת
+בעיצוב. (2) שינוי צבע במקום אחד משנה אותו בכל המסכים. (3) בבחינה בעל פה
+הבוחן רואה סדר. ביחידה 7 נראה גם שצבע שכתוב ישירות כ-hex מתנגש במצב
+לילה.</p>
+<p>הדרך המהירה: עומדים על הטקסט הקשיח, Alt+Enter, ובוחרים Extract string
+resource. הסטודיו מבקש שם (באותיות קטנות וקו תחתון), ומעביר לבד.</p>
+<p>מלכודת מההשתלמות (מפגש 3): הסימן <code>⁦?⁩</code> בתחילת מחרוזת
+ב-strings.xml גורם לשגיאה, כי לאנדרואיד <code>⁦?⁩</code> בהתחלה פירושו
+הפניה לתכונה של ה-Theme. כותבים <code>⁦\?⁩</code>. אותו דבר לגרש:
+<code>⁦\'⁩</code>.</p>
+<h3 id="תמונות-ב-drawable">תמונות ב-drawable</h3>
+<ul>
+<li>גוררים קובץ PNG או JPG לתיקייה <code>⁦res/drawable⁩</code> (או העתק
+והדבק).</li>
+<li>שם הקובץ: אותיות אנגליות קטנות, ספרות וקו תחתון. לא מתחיל בספרה. בלי
+רווחים ובלי מקף. <code>⁦dice_6.png⁩</code> תקין, <code>⁦Dice 6.png⁩</code>
+ו-<code>⁦6dice.png⁩</code> לא.</li>
+<li>מקטינים לפני שמכניסים, בערך 300 על 300 פיקסלים. תמונה בגודל של מסך
+מחשב יכולה להקריס את האפליקציה (המרצה משתמש ב-Paint.NET).</li>
+<li>ב-ImageView משתמשים ב-<code>⁦android:src="@drawable/..."⁩</code>.
+כשגוררים ImageView מה-Palette הסטודיו כותב <code>⁦app:srcCompat⁩</code>,
+ובהשתלמות החליפו ל-<code>⁦android:src⁩</code>.</li>
+</ul>
+<p>בתיקיית הקוד של היחידה התמונות הן <strong>Vector Drawable</strong>:
+קובצי XML שמציירים צורה. הם נראים חדים בכל גודל ולא צריכים הקטנה. יוצרים
+כאלה ב-File &gt; New &gt; Vector Asset. לתלמידים מספיק PNG רגיל.</p>
+<h3 id="material-3-וכפתורים">Material 3 וכפתורים</h3>
+<p>התבנית משתמשת ב-Theme של Material 3. לכן
+<code>⁦android:background⁩</code> לא משנה את צבע הכפתור, ומשתמשים
+ב-<code>⁦android:backgroundTint⁩</code> (כמו בהשתלמות).</p>
+<h3 id="gemini-בתוך-android-studio">Gemini בתוך Android Studio</h3>
+<p>ב-Android Studio יש Gemini מובנה (החלון בצד ימין). שני מצבים:</p>
+<ul>
+<li><strong>Ask</strong> – שואלים והוא עונה. לא נוגע בקבצים.</li>
+<li><strong>Agent</strong> – הוא כותב ומשנה קוד בפרויקט. כל שינוי מחכה
+לאישור (Accept), ובסוף Keep. מצב Agent דורש התחברות לחשבון Google.</li>
+</ul>
+<p>ההגדרות ב-Settings &gt; Tools &gt; AI. במפגש 5 של ההשתלמות עלה
+ש-Gemini בסטודיו דורש חשבון Google של בן 18 ומעלה, ולכן חלק מהתלמידים
+ייחסמו. כדאי לבדוק את זה מראש מול בית הספר, ולתכנן שיעור 8 כך שמי שנחסם
+עובד בזוג עם מי שלא.</p>
+<h2 id="מהלך-השיעורים">מהלך השיעורים</h2>
+<h3 id="שיעור-1-למה-אנדרואיד-והתקנה">שיעור 1: למה אנדרואיד, והתקנה</h3>
+<p><strong>מטרה:</strong> התלמידים מבינים מה הם בונים השנה ולמה,
+ומתחילים התקנה.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>פתיחה (15):</strong> "כמה אפליקציות פתחתם היום?" ספרו יחד.
+מראים אפליקציה פשוטה שבנית מראש (u02-randomnumber) על הטלפון שלך, דרך
+Device Mirroring על המקרן. "עד סוף החודש כל אחד מכם יבנה את זה."</li>
+<li><strong>הבגרות בקצרה (15):</strong> שקף u01-s02. פרויקט אישי שרץ על
+טלפון, תיק פרויקט, בחינה בעל פה. להדגיש שני דברים מהמחוון: בחינה בעל פה
+שבה "שליטה בקוד" שווה 25 נקודות והרחבות חיות שוות 20. ומשפט המרצה: מי
+שרק ביקש מה-AI לכתוב ולא מבין, "ילך הביתה עם 50".</li>
+<li><strong>התקנה (50):</strong> הורדת Android Studio מהאתר הרשמי, התקנה
+עם ברירות המחדל. בזמן שההורדה רצה מסבירים מה זה SDK ו-Gradle. אחרי
+ההתקנה: SDK Manager, לסמן API 28, 29, 33 ו-35.</li>
+<li><strong>סיכום (10):</strong> רשימת בדיקה על הלוח: Android Studio
+נפתח, SDK מותקנים. מי שלא סיים, מסיים בבית.</li>
+</ul>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>שם המשתמש ב-Windows חייב להיות באותיות אנגליות בלבד. אחרת ההתקנה
+נכשלת בדרכים מוזרות. לבדוק את זה לפני ההתקנה, לא אחרי.</li>
+<li>מחשב מומלץ: 16GB RAM. במחשבי בית ספר עם 8GB האמולטור יהיה איטי מאוד,
+וזו עוד סיבה לטלפון אמיתי.</li>
+<li>בבתי ספר, חסימות אינטרנט ותוכנות הגנה תוקעות את ההורדות של Gradle.
+כדאי לבקש מראש מרכז המחשבים לפתוח את האתרים של Google ו-Maven.</li>
+<li>פעם בשבוע: Help &gt; Check for Updates.</li>
+</ul>
+<h3 id="שיעור-2-פרויקט-ראשון">שיעור 2: פרויקט ראשון</h3>
+<p><strong>מטרה:</strong> כל תלמיד יוצר פרויקט לפי ההגדרות של הכיתה
+ומריץ אותו.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>פתיחה (10):</strong> שקף u01-s03, הצעדים.</li>
+<li><strong>הדגמה (25):</strong> יוצרים יחד פרויקט:
+<ol type="1">
+<li>New Project &gt; Empty Views Activity (לא Empty Activity, שהיא
+Compose ו-Kotlin).</li>
+<li>Name: <code>⁦Random Number⁩</code>.</li>
+<li>Package name: <code>⁦com.myschool.randomnumber⁩</code>. מחליפים את
+<code>⁦com.example⁩</code> בשם אישי או של בית הספר. בלי זה אי אפשר להעלות
+ל-Google Play.</li>
+<li>Language: <strong>Java</strong>.</li>
+<li>Minimum SDK: <strong>API 28</strong>.</li>
+<li>Finish, ומחכים שהפס הכחול של Gradle ייעלם.</li>
+</ol></li>
+<li><strong>עבודה (40):</strong> כל תלמיד יוצר פרויקט ומריץ על אמולטור:
+Device Manager &gt; + &gt; Create Virtual Device &gt; Medium Phone &gt;
+Finish. אחר כך הכפתור הירוק Run.</li>
+<li><strong>סיכום (15):</strong> איך יוצאים מפרויקט נכון: File &gt;
+Close Project. איפה הפרויקט נשמר בדיסק (בדרך כלל בתיקייה
+AndroidStudioProjects).</li>
+</ul>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>השם Empty Views Activity הוא החשוב. התבנית Empty Activity יוצרת
+פרויקט ב-Kotlin עם Jetpack Compose, ותלמיד שבחר בה לא ימצא קובץ
+XML.</li>
+<li>האמולטור תופס כ-11GB ושוחק זיכרון. הוא גיבוי. בשיעור הבא עוברים
+לטלפון.</li>
+<li>לא נוגעים בשום קובץ כשהפס הכחול רץ.</li>
+</ul>
+<h3 id="שיעור-3-טלפון-אמיתי">שיעור 3: טלפון אמיתי</h3>
+<p><strong>מטרה:</strong> כל תלמיד מריץ את הפרויקט על טלפון (שלו או של
+בית הספר).</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>פתיחה (10):</strong> למה טלפון ולא אמולטור: מהירות, מצלמה
+ו-GPS אמיתיים (ביחידה 9), וזה מה שהבוחן יראה.</li>
+<li><strong>הדגמה (20):</strong> שקף u01-s04.
+<ol type="1">
+<li>בטלפון: Settings &gt; About phone, ולחיצה 7 פעמים על Build number
+(המיקום משתנה לפי יצרן: בסמסונג זה תחת Software information).</li>
+<li>חוזרים להגדרות. נוסף תפריט Developer options. מפעילים בו USB
+debugging.</li>
+<li>מחברים בכבל USB. בטלפון בוחרים בהתראות מצב "העברת קבצים", לא "טעינה
+בלבד".</li>
+<li>בטלפון מופיעה שאלה "Allow USB debugging?". מסמנים Always allow
+ומאשרים.</li>
+<li>בסטודיו הטלפון מופיע ברשימת המכשירים ליד כפתור Run.</li>
+</ol></li>
+<li><strong>עבודה (45):</strong> כל תלמיד מחבר ומריץ. המורה מסתובב. מי
+שהצליח עוזר לשכן.</li>
+<li><strong>סיכום (15):</strong> Device Mirroring (בהגדרות של הסטודיו,
+תחת Tools &gt; Device Mirroring): מסך הטלפון מופיע בתוך הסטודיו. נוח
+להדגמה בכיתה ולצילומי מסך לתיק.</li>
+</ul>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>כבל טעינה בלבד לא יעבוד. בדיקה פשוטה: אם הטלפון לא מופיע ככונן
+ב-Explorer, הכבל או המצב לא נכונים.</li>
+<li>חלק מהטלפונים מבקשים אישור בכל חיבור. להסתכל על מסך הטלפון.</li>
+<li>אם כלום לא עוזר: File &gt; Invalidate Caches &gt; Invalidate and
+Restart, ואחר כך Build &gt; Clean Project ו-Rebuild Project. אם גם זה לא
+עוזר, ממשיכים על אמולטור ולא מבזבזים שיעור.</li>
+</ul>
+<h3 id="שיעור-4-מבנה-פרויקט-ו-activity">שיעור 4: מבנה פרויקט
+ו-Activity</h3>
+<p><strong>מטרה:</strong> התלמידים מכירים את חלקי הפרויקט, ומבינים
+ש-Activity הוא זוג קבצים.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>פתיחה (10):</strong> "איפה לדעתכם נמצא הטקסט Hello World?"
+נותנים להם לחפש בעץ הקבצים.</li>
+<li><strong>הקניה (30):</strong> שקף u01-s05. סיור בעץ: תצוגת Android
+מול Project, המניפסט (רק מסתכלים), java, res ותתי-התיקיות, Gradle (מראים
+את <code>⁦minSdk = 28⁩</code>). שקף u01-s06: Activity = XML + Java.</li>
+<li><strong>הדגמה (20):</strong> מוחקים את הקוד המיותר מ-onCreate.</li>
+</ul>
+<p>זה הקוד שהתבנית יוצרת:</p>
+<pre><code>@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    EdgeToEdge.enable(this);
+    setContentView(R.layout.activity_main);
+    ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {
+        Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+        v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+        return insets;
+    });
+}</code></pre>
+<p>מוחקים את השורה של <code>⁦EdgeToEdge⁩</code> ואת כל הבלוק של
+<code>⁦ViewCompat⁩</code>. אחר כך ה-imports שלא בשימוש נצבעים באפור, ואפשר
+למחוק אותם (Code &gt; Optimize Imports, או Ctrl+Alt+O). זה מה שנשאר,
+והוא הקובץ <code>⁦MainActivity.java⁩</code> בתיקיית הקוד:</p>
+<pre><code>package com.myschool.randomnumber;
+
+import android.os.Bundle;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+/**
+ * Unit 1: an Activity is a pair of files.
+ * activity_main.xml describes how the screen looks,
+ * this class describes how it behaves (nothing yet).
+ * The EdgeToEdge and Insets lines from the template were deleted.
+ */
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // Connect this Java class to its XML design
+        setContentView(R.layout.activity_main);
+    }
+}</code></pre>
+<ul>
+<li><strong>עבודה (20):</strong> התלמידים מוחקים בעצמם ומריצים. ניסוי:
+משנים ב-activity_main.xml את הטקסט של Hello World ומריצים שוב. "שיניתי
+XML, והמסך השתנה. לא נגעתי ב-Java."</li>
+<li><strong>סיכום (10):</strong> שאלה לכיתה: "מה יקרה אם נמחק את השורה
+<code>⁦setContentView⁩</code>?" (תשובה: המסך יהיה ריק. ה-Activity קיים,
+אבל אף אחד לא אמר לו איזה עיצוב להציג.) כדאי לנסות.</li>
+</ul>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li><code>⁦extends AppCompatActivity⁩</code> – ה-Activity שלנו יורש מחלקה
+מוכנה. אנחנו רק דורסים (<code>⁦@Override⁩</code>) את
+<code>⁦onCreate⁩</code>. התלמידים מכירים ירושה מ-C#, זה אותו רעיון.</li>
+<li><code>⁦super.onCreate(...)⁩</code> חייב להיות ראשון. בלעדיו האפליקציה
+קורסת.</li>
+<li>המחיקה של קוד ה-Insets אינה חובה. היא החלטה של הכיתה כדי לפשט. אם
+בטלפון מסוים התוכן נכנס מתחת לשורת הסטטוס, מחזירים אותו (ראו "מה
+ישתבש").</li>
+</ul>
+<h3 id="שיעור-5-linearlayout-ורכיבים">שיעור 5: LinearLayout ורכיבים</h3>
+<p><strong>מטרה:</strong> התלמידים בונים את המסך של "מספר אקראי"
+ב-LinearLayout.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>פתיחה (10):</strong> סקיצה על הלוח של המסך: כותרת, שורת
+הסבר, תמונה, מספר גדול, כפתור. "קודם מציירים, אחר כך בונים."</li>
+<li><strong>הדגמה (35):</strong>
+<ol type="1">
+<li>מצבי העורך בפינה הימנית העליונה: Code, Split, Design. ממליצים על
+Split.</li>
+<li>בסרגל של Design בוחרים Design בלבד (לא Blueprint, ולא Design +
+Blueprint). אם תצוגת המסך קטנה, בוחרים מכשיר תצוגה Medium Phone.</li>
+<li>מראים ConstraintLayout לרגע: גוררים כפתור, לא קושרים אותו, מריצים.
+הכפתור קופץ לפינה. "בגלל זה אנחנו לא עובדים איתו."</li>
+<li>ממירים: ב-Component Tree, קליק ימני על התסדיר הראשי &gt; Convert
+view &gt; LinearLayout. מוסיפים
+<code>⁦orientation="vertical"⁩</code>.</li>
+<li>מוחקים את Hello World ובונים את המסך. כותבים תכונות לפי האותיות
+הראשונות ובוחרים מההשלמה האוטומטית.</li>
+</ol></li>
+<li><strong>עבודה (35):</strong> התלמידים בונים את אותו מסך. מי שמסיים
+משנה צבעים.</li>
+<li><strong>סיכום (10):</strong> שקף u01-s08: width ו-height.</li>
+</ul>
+<p>זה קובץ העיצוב המלא של המסך, <code>⁦activity_main.xml⁩</code>. מראים
+אותו בחלקים. קודם התסדיר הראשי והכותרות:</p>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;!-- Unit 1: the static first screen of the Random Number app. No Java logic yet. --&gt;
+&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    android:background=&quot;@color/bg_main&quot;
+    android:gravity=&quot;center&quot;
+    android:orientation=&quot;vertical&quot;
+    android:padding=&quot;24dp&quot;
+    tools:context=&quot;.MainActivity&quot;&gt;
+
+    &lt;TextView
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:text=&quot;@string/title&quot;
+        android:textColor=&quot;@color/title_text&quot;
+        android:textSize=&quot;32sp&quot;
+        android:textStyle=&quot;bold&quot; /&gt;
+
+    &lt;TextView
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;8dp&quot;
+        android:gravity=&quot;center&quot;
+        android:text=&quot;@string/subtitle&quot;
+        android:textColor=&quot;@color/title_text&quot;
+        android:textSize=&quot;16sp&quot; /&gt;</code></pre>
+<p>שימו לב: לשתי הכותרות אין id. Java לא צריך לגשת אליהן.
+<code>⁦gravity="center"⁩</code> של ה-LinearLayout ממרכז את כל הילדים.
+<code>⁦gravity="center"⁩</code> של שורת ההסבר ממרכז את הטקסט בתוכה, למקרה
+שהוא יורד לשתי שורות.</p>
+<p>אחר כך התמונה, המספר והכפתור:</p>
+<pre><code>    &lt;ImageView
+        android:id=&quot;@+id/ivSign&quot;
+        android:layout_width=&quot;150dp&quot;
+        android:layout_height=&quot;150dp&quot;
+        android:layout_marginTop=&quot;24dp&quot;
+        android:contentDescription=&quot;@string/sign_image&quot;
+        android:src=&quot;@drawable/plus_minus&quot; /&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/tvNumber&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;16dp&quot;
+        android:text=&quot;@string/no_number&quot;
+        android:textColor=&quot;@color/number_text&quot;
+        android:textSize=&quot;72sp&quot;
+        android:textStyle=&quot;bold&quot; /&gt;
+
+    &lt;Button
+        android:id=&quot;@+id/bNext&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;32dp&quot;
+        android:backgroundTint=&quot;@color/button_bg&quot;
+        android:paddingStart=&quot;32dp&quot;
+        android:paddingEnd=&quot;32dp&quot;
+        android:text=&quot;@string/next&quot;
+        android:textColor=&quot;@color/white&quot;
+        android:textSize=&quot;20sp&quot; /&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+<p>לשלושת הרכיבים האלה יש id, כי ביחידה 2 Java ישנה אותם: יחליף תמונה,
+יכתוב מספר, ויגיב ללחיצה. <code>⁦contentDescription⁩</code> הוא טקסט לקורא
+מסך של עיוורים. הסטודיו מזהיר כשהוא חסר, וזו נקודה טובה להנדסת אנוש.</p>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>המרה ידנית (מחיקת המילה ConstraintLayout והקלדת LinearLayout) לא
+מוסיפה <code>⁦orientation⁩</code>. בלי orientation ברירת המחדל היא
+<strong>אופקי</strong>, וכל הרכיבים נדחסים בשורה אחת ונעלמים מימין. זה
+באג מההשתלמות.</li>
+<li>כשגוררים כפתור, הסטודיו לפעמים מוסיף <code>⁦layout_weight="1"⁩</code>
+שמותח אותו. מוחקים.</li>
+<li>הצבעים כבר כאן מופנים ל-<code>⁦@color⁩</code>. אם עוד לא עברתם על
+colors.xml, כתבו קודם צבע ישיר (<code>⁦#3949AB⁩</code>) והעבירו בשיעור 7.
+זה מראה לתלמידים למה צריך את הקובץ.</li>
+</ul>
+<h3 id="שיעור-6-מיקום-ומרווחים">שיעור 6: מיקום ומרווחים</h3>
+<p><strong>מטרה:</strong> התלמידים מבחינים בין gravity ל-layout_gravity,
+בין padding ל-margin, ובין dp ל-sp.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>פתיחה (10):</strong> שאלה: "איך מזיזים את הכפתור קצת למטה?"
+אוספים תשובות.</li>
+<li><strong>הדגמה (30):</strong> שני קובצי ההדגמה שבתיקיית הקוד,
+<code>⁦demo_gravity.xml⁩</code> ו-<code>⁦demo_spacing.xml⁩</code>. פותחים
+אותם ב-Design ומשנים ערכים חיים מול הכיתה. לא צריך להריץ: התצוגה מתעדכנת
+מיד.</li>
+</ul>
+<p>קובץ ההדגמה של gravity:</p>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;!-- Lesson 6 demo: gravity vs layout_gravity. Open in Design or Split view only. --&gt;
+&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    android:orientation=&quot;vertical&quot;
+    android:padding=&quot;16dp&quot;&gt;
+
+    &lt;!-- gravity: where the TEXT sits inside this wide TextView --&gt;
+    &lt;TextView
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;100dp&quot;
+        android:background=&quot;@color/demo_box&quot;
+        android:gravity=&quot;center&quot;
+        android:text=&quot;@string/demo_gravity_text&quot;
+        android:textSize=&quot;18sp&quot; /&gt;
+
+    &lt;!-- layout_gravity: where this small TextView sits inside its parent --&gt;
+    &lt;TextView
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_gravity=&quot;center_horizontal&quot;
+        android:layout_marginTop=&quot;16dp&quot;
+        android:background=&quot;@color/demo_inner&quot;
+        android:text=&quot;@string/demo_layout_gravity_text&quot;
+        android:textSize=&quot;18sp&quot; /&gt;</code></pre>
+<p>והחלק השלישי שלו מראה ש-<code>⁦end⁩</code> בעברית הוא שמאל:</p>
+<pre><code>    &lt;!-- layout_gravity=&quot;end&quot;: in RTL (Hebrew) end is the LEFT side --&gt;
+    &lt;TextView
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_gravity=&quot;end&quot;
+        android:layout_marginTop=&quot;16dp&quot;
+        android:background=&quot;@color/demo_inner&quot;
+        android:text=&quot;@string/demo_text&quot;
+        android:textSize=&quot;18sp&quot; /&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+<p>ניסויים מול הכיתה:</p>
+<ol type="1">
+<li>בתיבה הראשונה משנים <code>⁦gravity⁩</code> ל-<code>⁦start⁩</code>,
+ל-<code>⁦end⁩</code>, ל-<code>⁦bottom⁩</code>. הטקסט זז בתוך התיבה הכתומה,
+התיבה לא זזה.</li>
+<li>בתיבה השנייה משנים את <code>⁦layout_gravity⁩</code>. התיבה הכחולה עצמה
+זזה.</li>
+<li>בתיבה השנייה מוסיפים <code>⁦gravity="center"⁩</code>. כלום לא משתנה.
+למה? כי הרוחב <code>⁦wrap_content⁩</code>, ואין מקום לזוז בתוכו.</li>
+<li>בתיבה הראשונה מנסים <code>⁦layout_gravity="center_horizontal"⁩</code>.
+כלום לא משתנה. למה? כי הרוחב <code>⁦match_parent⁩</code>, והיא כבר תופסת
+את כל השורה.</li>
+</ol>
+<p>ניסויים 3 ו-4 הם הלב של השיעור. הם מראים שהמיקום תלוי גם ברוחב.</p>
+<p>בקובץ <code>⁦demo_spacing.xml⁩</code> יש שני TextView עם רקע כחול:
+לראשון <code>⁦padding="32dp"⁩</code>, לשני
+<code>⁦layout_margin="32dp"⁩</code>. ההערות בקובץ מסבירות מה רואים. מבקשים
+מהתלמידים לנחש לפני שמשנים ערך.</p>
+<ul>
+<li><strong>dp ו-sp (10):</strong> בטלפון של אחד התלמידים מגדילים את
+גודל הגופן בהגדרות הנגישות, ומריצים את המסך של "מספר אקראי". הטקסט גדל
+(sp), התמונה לא (dp). זה ניסוי שזוכרים.</li>
+<li><strong>עבודה (30):</strong> דף העבודה, תרגילים 1–4.</li>
+<li><strong>סיכום (10):</strong> שקף u01-s09. המשפט "gravity זה מה שאני
+עושה לילדים שלי. layout_gravity זה מה שאני מבקש מאבא שלי."</li>
+</ul>
+<h3 id="שיעור-7-משאבים">שיעור 7: משאבים</h3>
+<p><strong>מטרה:</strong> התלמידים מעבירים את כל הטקסטים והצבעים לקבצים,
+ומוסיפים תמונה.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>פתיחה (10):</strong> "למה יש אזהרות צהובות על הטקסטים שלנו?"
+מראים את Hardcoded string.</li>
+<li><strong>הדגמה (25):</strong> Alt+Enter על טקסט &gt; Extract string
+resource. אחר כך פותחים את strings.xml ומראים מה נוצר. אותו דבר ידנית
+ל-colors.xml. ואז מגלים יחד את בעיית ה-<code>⁦?⁩</code>.</li>
+</ul>
+<p>קטע מהקובץ <code>⁦strings.xml⁩</code> של היחידה (הקובץ המלא בתיקיית
+הקוד):</p>
+<pre><code>&lt;resources&gt;
+    &lt;string name=&quot;app_name&quot;&gt;מספר אקראי&lt;/string&gt;
+    &lt;string name=&quot;title&quot;&gt;מספר אקראי&lt;/string&gt;
+    &lt;!-- A string that starts with ? must be escaped --&gt;
+    &lt;string name=&quot;no_number&quot;&gt;\?&lt;/string&gt;
+    &lt;string name=&quot;next&quot;&gt;הגרל מספר&lt;/string&gt;
+&lt;/resources&gt;</code></pre>
+<p>הקובץ <code>⁦colors.xml⁩</code> בנוי באותה צורה, עם תגיות
+<code>⁦&lt;color name="..."&gt;⁩</code>.</p>
+<p>הסבר על צבע: <code>⁦#AARRGGBB⁩</code>. שתי הספרות הראשונות הן השקיפות
+(FF = אטום לגמרי), ואחריהן אדום, ירוק וכחול. אפשר גם
+<code>⁦#RRGGBB⁩</code> בלי שקיפות. בסטודיו יש ריבוע צבע בשוליים השמאליים
+של הקובץ, ולחיצה עליו פותחת בוחר צבעים.</p>
+<ul>
+<li><strong>תמונות (15):</strong> גוררים PNG ל-drawable. מראים מה קורה
+כשהשם <code>⁦My Pic.png⁩</code> (שגיאת בנייה). ריחוף על
+<code>⁦@drawable/...⁩</code> מראה את התמונה.</li>
+<li><strong>עבודה (30):</strong> כל תלמיד מנקה את כל האזהרות הצהובות
+במסך שלו. אין אזהרות = סיימת.</li>
+<li><strong>סיכום (10):</strong> "למה זה חשוב?" שלוש סיבות: תרגום, שינוי
+במקום אחד, סדר בבחינה.</li>
+</ul>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li><code>⁦string-array⁩</code> ב-strings.xml שימושי לרשימות ולאפליקציה
+רב-לשונית. נגיע אליו כשנצטרך.</li>
+<li>שם משאב: אותיות קטנות, ספרות וקו תחתון. <code>⁦title_text⁩</code> ולא
+<code>⁦titleText⁩</code>.</li>
+</ul>
+<h3 id="שיעור-8-סקיצה-הנדסת-אנוש-ו-gemini">שיעור 8: סקיצה, הנדסת אנוש
+ו-Gemini</h3>
+<p><strong>מטרה:</strong> התלמידים מתכננים מסך לפני שבונים, ומשתמשים
+ב-Gemini כמורה פרטי.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>פתיחה (10):</strong> מראים שני צילומי מסך: אחד עמוס (10
+רכיבים, כתב ירוק על רקע צהוב) ואחד נקי. "איזה מהם הבוחן יעדיף?" המרצה
+מספר שבבגרות מורידים על "בלגן", ו-3 עד 5 רכיבים במסך זה המקסימום.</li>
+<li><strong>סקיצה (25):</strong> שקף u01-s11. כל תלמיד מצייר על דף את
+המסך של "קוביית משחק" (דף העבודה, תרגיל 7): כותרת, תמונת קובייה, תוצאה,
+שני כפתורים זה ליד זה. מסמנים על הסקיצה: איזה רכיב צריך id, איזה
+LinearLayout אופקי ואיזה אנכי. "ברגע שאתה מצייר אתה שואל את עצמך אם זה
+מתאים."</li>
+<li><strong>Gemini (30):</strong> הדגמה בחלון Gemini בסטודיו.
+<ol type="1">
+<li>מצב Ask: "מה ההבדל בין gravity ל-layout_gravity? קח בחשבון שאני
+תלמיד בי"א ולא מתכנת מקצועי." משווים את התשובה למה שלמדנו.</li>
+<li>מצב Agent: "הוסף הערות בעברית לכל תכונה בקובץ activity_main.xml,
+עבור תלמידים." מראים את Accept ואת Keep All. אחר כך קוראים יחד את ההערות
+ובודקים שהן נכונות.</li>
+<li>מראים טעות: מבקשים "תעצב לי מסך יפה". Gemini כנראה יחזיר
+ConstraintLayout או רכיבים שלא למדנו. "למה זה לא טוב לנו?" כי לא נדע
+להסביר את זה לבוחן.</li>
+</ol></li>
+<li><strong>עבודה (15):</strong> מתחילים לבנות את המסך מהסקיצה.</li>
+<li><strong>סיכום (10):</strong> הכלל: מותר להשתמש ב-AI, בתנאי שאתה יודע
+להסביר כל שורה.</li>
+</ul>
+<h3 id="שיעור-9-אפליקציית-התרגול-וסיכום">שיעור 9: אפליקציית התרגול
+וסיכום</h3>
+<p><strong>מטרה:</strong> כל תלמיד בונה לבד מסך שלם של אפליקציה חדשה,
+ומסכם את היחידה.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li><strong>פתיחה (5):</strong> תזכורת: פרויקט חדש, חבילה
+<code>⁦com.myschool.dicegame⁩</code>.</li>
+<li><strong>עבודה (55):</strong> בניית המסך של "קוביית משחק" לפי הסקיצה
+(דף העבודה, משימת הסיכום). המורה מסתובב ושואל כל תלמיד שאלה אחת "של
+בוחן": "למה כאן margin ולא padding?"</li>
+<li><strong>שקף "מה יקרה?" (10):</strong> u01-s12.</li>
+<li><strong>באגים וכרטיס יציאה (20):</strong> שקפים u01-s13
+ו-u01-s14.</li>
+</ul>
+<p>הפתרון המלא של המסך נמצא ב-<code>⁦u01-sol.md⁩</code> (משימת הסיכום)
+ובתיקייה <code>⁦code/u01-dicegame⁩</code>. החלק העליון דומה למסך של "מספר
+אקראי". ההבדל: בתסדיר הראשי <code>⁦gravity="center_horizontal"⁩</code> ולא
+<code>⁦center⁩</code>, כך שהרכיבים ממורכזים לרוחב אבל מתחילים מלמעלה. זו
+החלטה עיצובית, ואפשר לשאול עליה את התלמידים.</p>
+<p>החלק החשוב הוא השורה התחתונה, עם LinearLayout אופקי מקונן:</p>
+<pre><code>    &lt;!-- A horizontal LinearLayout inside the vertical one: two buttons side by side --&gt;
+    &lt;LinearLayout
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;32dp&quot;
+        android:orientation=&quot;horizontal&quot;&gt;
+
+        &lt;Button
+            android:id=&quot;@+id/bRoll&quot;
+            android:layout_width=&quot;wrap_content&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:backgroundTint=&quot;@color/roll_bg&quot;
+            android:text=&quot;@string/roll&quot;
+            android:textColor=&quot;@color/white&quot;
+            android:textSize=&quot;20sp&quot; /&gt;
+
+        &lt;Button
+            android:id=&quot;@+id/bReset&quot;
+            android:layout_width=&quot;wrap_content&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginStart=&quot;16dp&quot;
+            android:backgroundTint=&quot;@color/reset_bg&quot;
+            android:text=&quot;@string/reset&quot;
+            android:textColor=&quot;@color/white&quot;
+            android:textSize=&quot;20sp&quot; /&gt;
+    &lt;/LinearLayout&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+<p>ה-LinearLayout הפנימי הוא <code>⁦wrap_content⁩</code> לרוחב. בגלל זה
+ה-<code>⁦gravity⁩</code> של ההורה ממרכז אותו. אם תלמיד שם בו
+<code>⁦match_parent⁩</code>, שני הכפתורים יידחקו לצד ימין (Start). המרווח
+בין הכפתורים הוא <code>⁦marginStart⁩</code> של הכפתור השני, ולא
+<code>⁦marginLeft⁩</code>.</p>
+<p><strong>מה מדגישים:</strong> זה המסך שימשיך ליחידה 2. התלמידים ישמרו
+את הפרויקט.</p>
+<h2 id="מה-ישתבש">מה ישתבש</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תקלה</th>
+<th>מה רואים</th>
+<th>הסיבה</th>
+<th>התיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ההתקנה או Gradle נכשלים בלי סיבה ברורה</td>
+<td>שגיאות על נתיב או קבצים חסרים</td>
+<td>שם משתמש Windows בעברית, או נתיב פרויקט עם עברית</td>
+<td>משתמש עם שם באנגלית, פרויקט בתיקייה עם שם באנגלית</td>
+</tr>
+<tr class="even">
+<td>פרויקט "התקלקל"</td>
+<td>שגיאות אדומות בקבצים שלא נגעו בהם</td>
+<td>נגעו בקבצים בזמן ש-Gradle רץ, או הורדה שנכשלה</td>
+<td>File &gt; Invalidate Caches &gt; Invalidate and Restart, ואז Clean
+ו-Rebuild</td>
+</tr>
+<tr class="odd">
+<td>הטלפון לא מופיע בסטודיו</td>
+<td>רשימת המכשירים ריקה</td>
+<td>כבל טעינה בלבד, מצב USB "טעינה", או לא אישרו USB debugging</td>
+<td>כבל אחר, מצב "העברת קבצים", לאשר בטלפון</td>
+</tr>
+<tr class="even">
+<td>אין קובץ XML בפרויקט</td>
+<td>יש רק <code>⁦MainActivity.kt⁩</code></td>
+<td>בחרו Empty Activity (Compose, Kotlin)</td>
+<td>פרויקט חדש עם Empty Views Activity ו-Java</td>
+</tr>
+<tr class="odd">
+<td>כל הרכיבים בשורה אחת ונעלמים</td>
+<td>רואים רק רכיב אחד או חצי</td>
+<td>המירו ל-LinearLayout ידנית ולא הוסיפו <code>⁦orientation⁩</code></td>
+<td><code>⁦android:orientation="vertical"⁩</code></td>
+</tr>
+<tr class="even">
+<td>רכיב "נעלם" מהמסך</td>
+<td>ב-Design הוא קיים, בטלפון לא</td>
+<td>המסך עמוס, הרכיב נדחק החוצה</td>
+<td>פחות רכיבים, margins קטנים יותר</td>
+</tr>
+<tr class="odd">
+<td>שגיאת בנייה על strings.xml</td>
+<td><code>⁦AAPT: error⁩</code> על מחרוזת</td>
+<td>מחרוזת שמתחילה ב-<code>⁦?⁩</code>, או גרש לא מסומן</td>
+<td><code>⁦\?⁩</code> ו-<code>⁦\'⁩</code></td>
+</tr>
+<tr class="even">
+<td>שגיאת בנייה אחרי הוספת תמונה</td>
+<td>שגיאה על שם קובץ ב-drawable</td>
+<td>אות גדולה, רווח, מקף, או ספרה בהתחלה</td>
+<td>לשנות שם: Refactor &gt; Rename</td>
+</tr>
+<tr class="odd">
+<td>האפליקציה קורסת כשמוצגת תמונה</td>
+<td>קריסה מיד כשהמסך עולה</td>
+<td>תמונה ענקית (אלפי פיקסלים)</td>
+<td>להקטין לבערך 300 על 300</td>
+</tr>
+<tr class="even">
+<td>צבע הכפתור לא משתנה</td>
+<td>הכפתור נשאר סגול</td>
+<td><code>⁦background⁩</code> על כפתור ב-Material 3</td>
+<td><code>⁦backgroundTint⁩</code></td>
+</tr>
+<tr class="odd">
+<td>כפתור מתוח לכל הרוחב</td>
+<td>כפתור ענק</td>
+<td><code>⁦layout_weight="1"⁩</code> שנוסף בגרירה, או
+<code>⁦match_parent⁩</code></td>
+<td>למחוק את weight, <code>⁦wrap_content⁩</code></td>
+</tr>
+<tr class="even">
+<td>הכותרת נחתכת למעלה</td>
+<td>התוכן מתחת לשורת הסטטוס</td>
+<td>אנדרואיד 15 ומעלה מצייר מקצה לקצה, ומחקנו את קוד ה-Insets</td>
+<td>להחזיר את קוד ה-Insets מהתבנית (עם
+<code>⁦android:id="@+id/main"⁩</code> על התסדיר הראשי), או להגדיל את
+ה-padding העליון. לבדוק בטלפון</td>
+</tr>
+<tr class="odd">
+<td>עיצוב נראה הפוך באנגלית</td>
+<td>רווח בצד הלא נכון</td>
+<td><code>⁦marginLeft⁩</code>/<code>⁦marginRight⁩</code></td>
+<td><code>⁦marginStart⁩</code>/<code>⁦marginEnd⁩</code></td>
+</tr>
+<tr class="even">
+<td>שני רכיבים עם אותו id</td>
+<td>שגיאה או רכיב "לא נכון" ביחידה 2</td>
+<td>העתק והדבק של רכיב משכפל גם את ה-id</td>
+<td>לשנות id אחרי כל הדבקה</td>
+</tr>
+<tr class="odd">
+<td>ה-Design מבלבל</td>
+<td>שני מסכים כחולים</td>
+<td>מצב Blueprint</td>
+<td>לבחור Design בלבד</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שאלות-שהתלמידים-ישאלו">שאלות שהתלמידים ישאלו</h2>
+<ul>
+<li><strong>למה Java ולא Kotlin? גוגל ממליצה על Kotlin.</strong> נכון.
+אבל Java קרובה מאוד ל-C# שלמדתם, וכל החומר וההשתלמות של המורים בנויים
+עליה. מה שלומדים כאן עובר בקלות ל-Kotlin.</li>
+<li><strong>למה לא ConstraintLayout, אם התבנית בוחרת בו?</strong> הוא
+מתאים למסכים מורכבים, ודורש לקשור כל רכיב. אצלנו הוא גורם לרכיבים לקפוץ.
+LinearLayout מספיק לרוב המסכים בפרויקט, וקל להסביר אותו לבוחן.</li>
+<li><strong>אפשר לעצב רק בגרירה, בלי XML?</strong> אפשר להתחיל בגרירה,
+אבל בבחינה צריך להבין כל תכונה. לכן עובדים ב-Split ורואים את ה-XML
+שנוצר.</li>
+<li><strong>מה ההבדל בין dp ל-sp, אם הם נראים אותו דבר?</strong> הם
+נראים אותו דבר רק כשגודל הגופן בטלפון רגיל. sp גדל כשהמשתמש מגדיל את
+הגופן. לכן sp רק לטקסט.</li>
+<li><strong>למה לכתוב טקסט ב-strings.xml, אם זה עובד גם ככה?</strong>
+תרגום, שינוי במקום אחד, וסדר. הבוחן רואה את זה.</li>
+<li><strong>למה הכפתור שלי כתוב באותיות גדולות?</strong> ב-Material 3
+כפתורים לא אמורים להיות באותיות גדולות. אם זה קורה, זו ערכת נושא ישנה.
+אפשר <code>⁦android:textAllCaps="false"⁩</code>.</li>
+<li><strong>האם אפשר לשים תמונה מהאינטרנט?</strong> כן, אבל רק תמונה
+שמותר להשתמש בה, ומקטינים אותה לפני. ליחידה הזו עדיף לצייר או ליצור עם
+כלי AI לתמונות, ולציין את זה בתיק.</li>
+<li><strong>האמולטור לא עולה אצלי בבית.</strong> הוא צריך זיכרון רב.
+עדיף טלפון. אם אין, מקטינים את רזולוציית האמולטור ב-Device Manager.</li>
+</ul>
+<h2 id="ai-בשיעור">AI בשיעור</h2>
+<ul>
+<li><strong>מתי מותר:</strong> לשאלות "איך עושים" (צבע, גודל, תכונה),
+להסבר של קוד קיים, ולהערות בקוד. בהשתלמות אמרו שבשאלות טכניות פשוטות
+התלמידים שואלים קודם את ה-AI ולא את המורה. זה בסדר.</li>
+<li><strong>מתי לא:</strong> "תבנה לי את המסך" בלי סקיצה ובלי הבנה.
+המטרה ביחידה הזו היא שהתלמיד ידע לכתוב LinearLayout לבד.</li>
+<li><strong>הפרומפט הבסיסי של הכיתה:</strong> "אני תלמיד בי"א, לא מתכנת
+מקצועי. אני כותב אפליקציית אנדרואיד ב-Java עם LinearLayout ו-XML. תסביר
+לי בפשטות..." בלי המשפט הזה Gemini נוטה לפתרונות מקצועיים מדי
+(ConstraintLayout, Compose, Kotlin).</li>
+<li><strong>Fix with AI:</strong> בשגיאות בנייה מותר, בתנאי שהתלמיד כותב
+במשפט אחד מה תוקן ולמה.</li>
+<li><strong>בדיקת עיצוב:</strong> מצלמים מסך ומבקשים מ-AI ביקורת עיצובית
+(הצעה מהמפגש האחרון של ההשתלמות). מבקשים שלוש הערות, ומחליטים לבד מה
+לקבל.</li>
+<li><strong>גיל:</strong> Gemini בסטודיו דורש חשבון Google של בן 18
+ומעלה. לתכנן עבודה בזוגות, ולבדוק את מדיניות בית הספר.</li>
+<li><strong>מסר חוזר:</strong> "מי שרק מבקש מה-AI לכתוב ולא מבין, ילך
+הביתה עם 50" (מפגש 2 של ההשתלמות).</li>
+</ul>
+<h2 id="קשר-למחוון-ולבחינה">קשר למחוון ולבחינה</h2>
+<ul>
+<li><strong>סעיף 3 (ממשק והנדסת אנוש):</strong> מסך לא עמוס, ניגודיות
+טובה, טקסט ב-sp, <code>⁦contentDescription⁩</code>, עקביות בצבעים. המרצה:
+הבוחן בודק אם יש השקעה בעיצוב, לא אם הוא יפה.</li>
+<li><strong>סעיף 14 (מוסכמות ותיעוד):</strong> קידומות בשמות
+(<code>⁦tv⁩</code>, <code>⁦b⁩</code>, <code>⁦iv⁩</code>), strings.xml
+ו-colors.xml, שמות משאבים תקינים.</li>
+<li><strong>סעיף 1 (רצה בלי קריסה):</strong> מקורות קריסה כבר ביחידה
+הזו: תמונה ענקית, משאב חסר.</li>
+<li><strong>תיק הפרויקט:</strong> הסקיצות הן התחלה של פרק "ממשק". לשמור
+אותן.</li>
+</ul>
+<p>שאלות שבוחן יכול לשאול על הנושא:</p>
+<ol type="1">
+<li><strong>"מה ההבדל בין gravity ל-layout_gravity? תראה לי במסך
+שלך."</strong> gravity קובע איפה התוכן בתוך הרכיב. layout_gravity קובע
+איפה הרכיב בתוך ההורה. במסך שלי ה-LinearLayout הראשי עם
+<code>⁦gravity="center"⁩</code>, ולכן כל הרכיבים ממורכזים.</li>
+<li><strong>"למה כתבת sp בגודל הטקסט ו-dp בגודל התמונה?"</strong> sp
+משתנה לפי גודל הכתב שהמשתמש בחר בטלפון, ולכן מתאים לטקסט. dp קבוע בגודל
+הפיזי בכל מסך, ולכן מתאים לתמונות ולמרווחים.</li>
+<li><strong>"איפה מוגדר איזה מסך נפתח ראשון?"</strong>
+ב-AndroidManifest.xml, ב-Activity שיש לו <code>⁦intent-filter⁩</code> עם
+<code>⁦MAIN⁩</code> ו-<code>⁦LAUNCHER⁩</code>.</li>
+<li><strong>"למה לכותרת אין id?"</strong> כי Java לא צריך לגשת אליה.
+נותנים id רק לרכיבים שהקוד משנה או מאזין להם.</li>
+<li><strong>"תוסיף עכשיו כפתור שלישי בשורה, עם רווח מהשני."</strong>
+(הרחבה חיה.) מוסיפים Button בתוך ה-LinearLayout האופקי, עם
+<code>⁦layout_marginStart⁩</code>, טקסט חדש ב-strings.xml, ו-id עם הקידומת
+<code>⁦b⁩</code>.</li>
+</ol>
+<h2 id="קבצי-הקוד">קבצי הקוד</h2>
+<p>בתיקייה <code>⁦code/u01-randomnumber/⁩</code> (חבילה
+<code>⁦com.myschool.randomnumber⁩</code>), המסך הסטטי של "מספר אקראי":</p>
+<ul>
+<li><code>⁦package.txt⁩</code></li>
+<li><code>⁦app/src/main/AndroidManifest.xml⁩</code></li>
+<li><code>⁦app/src/main/java/com/myschool/randomnumber/MainActivity.java⁩</code></li>
+<li><code>⁦app/src/main/res/layout/activity_main.xml⁩</code></li>
+<li><code>⁦app/src/main/res/layout/demo_gravity.xml⁩</code> (הדגמה לשיעור
+6)</li>
+<li><code>⁦app/src/main/res/layout/demo_spacing.xml⁩</code> (הדגמה לשיעור
+6)</li>
+<li><code>⁦app/src/main/res/values/strings.xml⁩</code>,
+<code>⁦colors.xml⁩</code>, <code>⁦themes.xml⁩</code></li>
+<li><code>⁦app/src/main/res/drawable/plus_minus.xml⁩</code>,
+<code>⁦positive.xml⁩</code>, <code>⁦negative.xml⁩</code>,
+<code>⁦zero.xml⁩</code> (Vector Drawables. שלושת האחרונים מוכנים ליחידה
+2)</li>
+</ul>
+<p>בתיקייה <code>⁦code/u01-dicegame/⁩</code> (חבילה
+<code>⁦com.myschool.dicegame⁩</code>), פתרון התרגול "קוביית משחק":</p>
+<ul>
+<li><code>⁦package.txt⁩</code></li>
+<li><code>⁦app/src/main/AndroidManifest.xml⁩</code></li>
+<li><code>⁦app/src/main/java/com/myschool/dicegame/MainActivity.java⁩</code></li>
+<li><code>⁦app/src/main/res/layout/activity_main.xml⁩</code></li>
+<li><code>⁦app/src/main/res/values/strings.xml⁩</code>,
+<code>⁦colors.xml⁩</code>, <code>⁦themes.xml⁩</code></li>
+<li><code>⁦app/src/main/res/drawable/dice_1.xml⁩</code> עד
+<code>⁦dice_6.xml⁩</code></li>
+</ul>
+<p>בתיקיות אין קובצי Gradle ואין אייקון (mipmap). כדי להריץ: יוצרים
+פרויקט חדש ב-Android Studio עם אותו שם חבילה, ומעתיקים לתוכו את התיקיות
+<code>⁦java⁩</code> ו-<code>⁦res⁩</code> (מחליפים את הקבצים הקיימים).</p>
+
+</main></body></html>

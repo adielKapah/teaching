@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 2: Java מאחורי המסך – פתרונות ומחוון</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-02-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-2-java-מאחורי-המסך-פתרונות-ומחוון">יחידה 2: Java מאחורי
+המסך – פתרונות ומחוון</h1>
+<p>הניקוד מוצע לבדיקה. סך הכול 100 נקודות: תרגילים 1–11 שווים 70, משימת
+הסיכום 30. הקוד המלא של הפתרונות נמצא
+ב-<code>⁦code/u02-dicegame-step1⁩</code> (תרגיל 9)
+וב-<code>⁦code/u02-dicegame⁩</code> (משימת הסיכום).</p>
+<h2 id="תרגיל-1-6-נקודות">תרגיל 1 (6 נקודות)</h2>
+<p><strong>א.</strong> (2) 1, 2, 3, 4, 5, 6. <code>⁦nextInt(6)⁩</code>
+נותן 0 עד 5, ועוד 1.</p>
+<p><strong>ב.</strong> (1) הערכים יהיו 0 עד 5. אין קובייה עם 0, ואין
+6.</p>
+<p><strong>ג.</strong> (2) <code>⁦int x = rnd.nextInt(11) + 10;⁩</code>.
+מ-10 עד 20 יש 11 ערכים.</p>
+<p><strong>ד.</strong> (1) לא. השורה <code>⁦setOnClickListener⁩</code> רק
+רושמת את המאזין. הקוד בתוך <code>⁦onClick⁩</code> רץ רק כשהמשתמש לוחץ, בכל
+לחיצה מחדש.</p>
+<p><strong>טעויות צפויות:</strong> <code>⁦nextInt(20) + 10⁩</code> (נותן
+עד 29). <code>⁦nextInt(10) + 10⁩</code> (20 לא כלול).</p>
+<h2 id="תרגיל-2-7-נקודות-1-לכל-חסר">תרגיל 2 (7 נקודות, 1 לכל חסר)</h2>
+<pre><code>&lt;ImageView
+    android:id=&quot;@+id/ivDice1&quot;
+    ... /&gt;
+
+&lt;TextView
+    android:id=&quot;@+id/tvResult&quot;
+    ... /&gt;
+
+&lt;Button
+    android:id=&quot;@+id/bRoll&quot;
+    ... /&gt;</code></pre>
+<pre><code>public class MainActivity extends AppCompatActivity {
+
+    ImageView ivDice1;
+    TextView tvResult;
+    Button bRoll;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        initComponents();
+    }
+
+    private void initComponents() {
+        ivDice1 = findViewById(R.id.ivDice1);
+        tvResult = findViewById(R.id.tvResult);
+        bRoll = findViewById(R.id.bRoll);
+    }
+}</code></pre>
+<p><strong>טעויות צפויות:</strong> <code>⁦@id/⁩</code> בלי <code>⁦+⁩</code>
+ב-XML. <code>⁦R.id.ivdice1⁩</code> (אות קטנה, שם לא תואם).
+<code>⁦findViewByID⁩</code>.</p>
+<h2 id="תרגיל-3-8-נקודות">תרגיל 3 (8 נקודות)</h2>
+<p><strong>א.</strong> (2) השורה <code>⁦tvResult.setText(d);⁩</code>, שורה
+41 בקובץ. ב-Logcat מחפשים את השורה הראשונה שמזכירה <strong>את הקוד
+שלנו</strong> (<code>⁦com.myschool.dicegame⁩</code>). השורות שמעליה הן
+קבצי מערכת. הקישור הכחול <code>⁦MainActivity.java:41⁩</code> מוביל
+אליה.</p>
+<p><strong>ב.</strong> (2) <code>⁦0x4⁩</code> הוא המספר 4 בבסיס 16. זה
+הערך של <code>⁦d⁩</code> באותה הטלה. אנדרואיד חיפש מחרוזת שמספר המשאב שלה
+הוא 4.</p>
+<p><strong>ג.</strong> (3) ל-<code>⁦setText⁩</code> יש שתי גרסאות: אחת
+מקבלת טקסט, ואחת מקבלת int שהוא מספר של משאב מ-R. כשמעבירים int, Java
+בוחר בגרסה השנייה, וזה חוקי, ולכן אין שגיאת קומפילציה. בזמן ריצה אין
+משאב כזה, והאפליקציה קורסת. תיקונים:
+<code>⁦tvResult.setText("" + d);⁩</code> או
+<code>⁦tvResult.setText(String.valueOf(d));⁩</code>.</p>
+<p><strong>ד.</strong> (1) <code>⁦R.string.no_result⁩</code> הוא באמת מספר
+של משאב שקיים ב-strings.xml. זה בדיוק השימוש שהגרסה הזו של
+<code>⁦setText⁩</code> נועדה לו.</p>
+<p><strong>טעות צפויה:</strong> לתקן ל-<code>⁦Integer.toString(d)⁩</code>
+ולחשוב שזה "המרה אחרת". זה תיקון נכון, רק לא צריך שלוש דרכים.</p>
+<h2 id="תרגיל-4-6-נקודות">תרגיל 4 (6 נקודות)</h2>
+<p><strong>א.</strong> (2)</p>
+<pre><code>&lt;string name=&quot;msg_six&quot;&gt;שש!&lt;/string&gt;</code></pre>
+<pre><code>if (d == 6) {
+    Toast.makeText(context, R.string.msg_six, Toast.LENGTH_SHORT).show();
+}</code></pre>
+<p><strong>ב.</strong> (3)</p>
+<ul>
+<li><code>⁦this⁩</code> בתוך מאזין הוא המאזין, לא ה-Activity. שגיאת
+קומפילציה. תיקון: <code>⁦context⁩</code> או
+<code>⁦MainActivity.this⁩</code>. (1.5)</li>
+<li>חסר <code>⁦.show()⁩</code>. אין שגיאה, אבל ההודעה לא מוצגת. (1.5)</li>
+</ul>
+<p><strong>ג.</strong> (1) לא. יש רק <code>⁦LENGTH_SHORT⁩</code> (בערך 2
+שניות) ו-<code>⁦LENGTH_LONG⁩</code> (בערך 3.5 שניות). להודעה ארוכה יותר:
+TextView במסך, או AlertDialog (יחידה 4).</p>
+<h2 id="תרגיל-5-7-נקודות">תרגיל 5 (7 נקודות)</h2>
+<p><strong>א.</strong> (3) מיד בלחיצה הכפתור ננעל (אפור),
+ו-<code>⁦onTick⁩</code> נקראת כבר בהתחלה. ב-<code>⁦tvResult⁩</code> מופיעה
+ספירה לאחור, פעם בשנייה, בערך 2, 1, 0 (או 3, 2, 1: החילוק
+<code>⁦/ 1000⁩</code> הוא חילוק שלם, וזה תלוי בכמה מילישניות כבר עברו).
+אחרי 3 שניות <code>⁦onFinish⁩</code> רצה: מופיע מספר אקראי מ-1 עד 6,
+והכפתור חוזר לעבוד.</p>
+<p><strong>ב.</strong> (1) הטיימר לא מתחיל. <code>⁦onTick⁩</code>
+ו-<code>⁦onFinish⁩</code> לא נקראות לעולם, והכפתור נשאר נעול לתמיד.</p>
+<p><strong>ג.</strong> (1) המספרים הם במילישניות. 3 מילישניות זה כמעט
+מיד: הכפתור כמעט לא ננעל, והספירה לא נראית.</p>
+<p><strong>ד.</strong> (2) <code>⁦CountDownTimer⁩</code> היא מחלקה מופשטת
+עם שתי פעולות חובה, <code>⁦onTick⁩</code> ו-<code>⁦onFinish⁩</code>. עומדים
+על הקו האדום, Alt+Enter, ובוחרים Implement methods.</p>
+<h2 id="תרגיל-6-6-נקודות">תרגיל 6 (6 נקודות)</h2>
+<p><strong>א.</strong> (3)</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מצב של <code>⁦ivDice1⁩</code></th>
+<th>רואים את התמונה?</th>
+<th><code>⁦tvResult⁩</code> זז למעלה?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦View.VISIBLE⁩</code></td>
+<td>כן</td>
+<td>לא</td>
+</tr>
+<tr class="even">
+<td><code>⁦View.INVISIBLE⁩</code></td>
+<td>לא</td>
+<td>לא, המקום שמור</td>
+</tr>
+<tr class="odd">
+<td><code>⁦View.GONE⁩</code></td>
+<td>לא</td>
+<td>כן, אין מקום שמור</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ב.</strong> (2)</p>
+<ol type="1">
+<li><code>⁦gone⁩</code>. הקוביות בשורה ממורכזת. עם <code>⁦gone⁩</code> השורה
+מתמרכזת מחדש לפי הקוביות שבשימוש. עם <code>⁦invisible⁩</code> הקובייה
+הראשונה תהיה בצד, ליד "חור".</li>
+<li><code>⁦invisible⁩</code>. רוצים שהמקום יישמר, כדי שהכפתורים לא יקפצו
+כשהגביע מופיע.</li>
+</ol>
+<p>(מקבלים גם תשובה אחרת, אם ההסבר נכון. מה שחשוב הוא ההסבר.)</p>
+<p><strong>ג.</strong> (1)
+<code>⁦ivDice1.setImageResource(R.drawable.dice_3);⁩</code></p>
+<h2 id="תרגיל-7-7-נקודות">תרגיל 7 (7 נקודות)</h2>
+<p><strong>א.</strong> (2)</p>
+<pre><code>sbDice.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+    @Override
+    public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+        count = progress;
+        showCount();
+    }
+
+    @Override
+    public void onStartTrackingTouch(SeekBar seekBar) {
+    }
+
+    @Override
+    public void onStopTrackingTouch(SeekBar seekBar) {
+    }
+});</code></pre>
+<p><strong>ב.</strong> (4) ב-strings.xml:</p>
+<pre><code>&lt;string name=&quot;count_format&quot;&gt;מספר קוביות: %1$d&lt;/string&gt;</code></pre>
+<p>ב-Java:</p>
+<pre><code>    // Show the number of dice and hide the dice that are not used
+    private void showCount() {
+        tvCount.setText(getString(R.string.count_format, count));
+        if (count &gt;= 2) {
+            ivDice2.setVisibility(View.VISIBLE);
+        } else {
+            ivDice2.setVisibility(View.GONE);
+        }
+        if (count == 3) {
+            ivDice3.setVisibility(View.VISIBLE);
+        } else {
+            ivDice3.setVisibility(View.GONE);
+        }
+    }</code></pre>
+<p>ניקוד: הטקסט עם <code>⁦getString⁩</code> ותבנית (1), שני תנאים נכונים
+(2), <code>⁦GONE⁩</code> ו-<code>⁦VISIBLE⁩</code> בשני הכיוונים (1).</p>
+<p><strong>ג.</strong> (1) <code>⁦OnSeekBarChangeListener⁩</code> הוא ממשק
+עם שלוש פעולות. מי שמממש ממשק חייב לממש את כל הפעולות שלו, גם אם הן
+ריקות.</p>
+<p><strong>טעויות צפויות:</strong> רק
+<code>⁦setVisibility(View.VISIBLE)⁩</code> בלי הכיוון ההפוך, ואז קובייה
+שהופיעה לא נעלמת כשמקטינים. <code>⁦tvCount.setText(count)⁩</code> (הבאג
+מתרגיל 3).</p>
+<h2 id="תרגיל-8-6-נקודות-2-לכל-סעיף">תרגיל 8 (6 נקודות, 2 לכל סעיף)</h2>
+<p><strong>א.</strong> בתוך המאזין אנחנו בתוך מחלקה אנונימית, ושם
+<code>⁦this⁩</code> הוא המאזין ולא ה-Activity. Toast צריך Context. השדה
+<code>⁦context⁩</code> מצביע על ה-Activity
+(<code>⁦MainActivity.this⁩</code>), ומשתמשים בו בכל מקום בלי לחשוב איפה
+אנחנו.</p>
+<p><strong>ב.</strong> <code>⁦setOnClickListener⁩</code> רץ פעם אחת,
+ב-<code>⁦onCreate⁩</code>, ורק רושם את המאזין אצל הכפתור. הקוד בתוך
+<code>⁦onClick⁩</code> רץ בכל לחיצה של המשתמש, מאוחר יותר. אפליקציה לא רצה
+מלמעלה למטה, היא מחכה לאירועים.</p>
+<p><strong>ג.</strong> <code>⁦initComponents⁩</code> מרכזת את כל החיבורים
+בין XML ל-Java במקום אחד, ו-<code>⁦onCreate⁩</code> נשאר קצר וקריא. הקריאה
+אחרי <code>⁦setContentView⁩</code>, כי רק אז המסך קיים. לפני כן
+<code>⁦findViewById⁩</code> מחזיר <code>⁦null⁩</code>, והשימוש הראשון ברכיב
+מקריס את האפליקציה.</p>
+<h2 id="תרגיל-9-6-נקודות">תרגיל 9 (6 נקודות)</h2>
+<p>הפתרון המלא בתיקייה <code>⁦code/u02-dicegame-step1⁩</code>.
+ב-strings.xml נוספה השורה
+<code>⁦&lt;string name="msg_six"&gt;שש!&lt;/string&gt;⁩</code> (ה-Toast של
+"שש!" הוא תוספת קטנה מתרגיל 4). החלק הראשון של
+<code>⁦MainActivity.java⁩</code>:</p>
+<pre><code>package com.myschool.dicegame;
+
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.Random;
+
+/**
+ * Unit 2 practice app, step 1 (worksheet exercise 9): roll one die.
+ */
+public class MainActivity extends AppCompatActivity {
+
+    ImageView ivDice1;
+    TextView tvResult;
+    Button bRoll, bReset;
+
+    Context context = MainActivity.this;
+    Random rnd = new Random();
+    // faces[0] is the picture of 1, faces[5] is the picture of 6
+    int[] faces = {R.drawable.dice_1, R.drawable.dice_2, R.drawable.dice_3,
+            R.drawable.dice_4, R.drawable.dice_5, R.drawable.dice_6};
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);</code></pre>
+<p>והמאזינים ו-<code>⁦initComponents⁩</code>:</p>
+<pre><code>        initComponents();
+
+        bRoll.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                int d = rnd.nextInt(6) + 1;
+                tvResult.setText(&quot;&quot; + d);
+                ivDice1.setImageResource(faces[d - 1]);
+                if (d == 6) {
+                    Toast.makeText(context, R.string.msg_six, Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
+        bReset.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                tvResult.setText(R.string.no_result);
+                ivDice1.setImageResource(R.drawable.dice_6);
+            }
+        });
+    }
+
+    private void initComponents() {
+        ivDice1 = findViewById(R.id.ivDice1);
+        tvResult = findViewById(R.id.tvResult);
+        bRoll = findViewById(R.id.bRoll);
+        bReset = findViewById(R.id.bReset);
+    }
+}</code></pre>
+<p>ניקוד: שדות ו-<code>⁦initComponents⁩</code> (1), <code>⁦context⁩</code>
+ו-<code>⁦rnd⁩</code> כשדות (1), המערך (1), "הטל" עם <code>⁦"" + d⁩</code>
+ותמונה לפי המערך (2), "איפוס" (1).</p>
+<p><strong>השאלה:</strong> עם <code>⁦faces[d]⁩</code>, כשיוצא 6 מבקשים
+<code>⁦faces[6]⁩</code>, אבל במערך יש רק אינדקסים 0 עד 5. האפליקציה קורסת
+עם <code>⁦ArrayIndexOutOfBoundsException⁩</code>, <strong>רק כשיוצא
+6</strong>. בשאר ההטלות היא מציגה תמונה לא נכונה (יוצא 3 ורואים 4). זה
+באג מסוכן, כי בבדיקה מהירה הוא יכול לא להופיע.</p>
+<h2 id="תרגיל-10-6-נקודות-2-לכל-סעיף">תרגיל 10 (6 נקודות, 2 לכל
+סעיף)</h2>
+<p><strong>א.</strong> השורה בתוך <code>⁦initComponents⁩</code> יוצרת
+<strong>משתנה מקומי חדש</strong> בשם <code>⁦context⁩</code>, שמסתיר את
+השדה. המשתנה המקומי מקבל ערך ונעלם בסוף הפעולה. השדה נשאר
+<code>⁦null⁩</code>. בלחיצה, ה-Toast מקבל <code>⁦null⁩</code> והאפליקציה
+קורסת עם <code>⁦NullPointerException⁩</code>. תיקון: לכתוב את הערך בשורת
+ההגדרה של השדה, <code>⁦Context context = MainActivity.this;⁩</code>,
+ולמחוק את השורה מ-<code>⁦initComponents⁩</code>. (זה באג שקרה בהשתלמות,
+מפגש 3.)</p>
+<p><strong>ב.</strong> <code>⁦initComponents⁩</code> רצה לפני שיש מסך,
+ו-<code>⁦findViewById⁩</code> מחזיר <code>⁦null⁩</code> לכל הרכיבים. השורה
+<code>⁦tvResult.setText(...)⁩</code> משתמשת ב-<code>⁦null⁩</code>,
+והאפליקציה קורסת מיד כשהיא עולה, עם <code>⁦NullPointerException⁩</code>.
+תיקון: להחליף את הסדר של שתי השורות הראשונות.</p>
+<p><strong>ג.</strong> כלום לא משתנה, אף פעם. <code>⁦count⁩</code> לא
+מתעדכן בשום מקום, כי <code>⁦progress⁩</code> קיים רק
+ב-<code>⁦onProgressChanged⁩</code>. גם אם היו כותבים
+ב-<code>⁦onStopTrackingTouch⁩</code> את
+<code>⁦count = seekBar.getProgress();⁩</code>, העדכון היה קורה רק כשמרימים
+את האצבע, ולא בזמן הגרירה.</p>
+<h2 id="תרגיל-11-5-נקודות">תרגיל 11 (5 נקודות)</h2>
+<p><strong>א.</strong> (2)</p>
+<pre><code>bRoll.setOnClickListener(v -&gt; {
+    int d = rnd.nextInt(6) + 1;
+    tvResult.setText(&quot;&quot; + d);
+});</code></pre>
+<p><strong>ב.</strong> (2) lambda אפשרי רק לממשק עם פעולה אחת בלבד
+(functional interface). ל-<code>⁦View.OnClickListener⁩</code> יש רק
+<code>⁦onClick⁩</code>, ולכן Java יודע איזו פעולה ה-lambda מממש.
+ל-<code>⁦SeekBar.OnSeekBarChangeListener⁩</code> יש שלוש פעולות, ולכן אי
+אפשר.</p>
+<p><strong>ג.</strong> (1) סיבה: במאזין מלא רואים את הממשק ואת שם
+הפעולה, וקל יותר להבין ולהסביר לבוחן מה קורה. מצב להכיר lambda: ההשלמה
+האוטומטית או AI מציעים אותו, ובקוד מהאינטרנט הוא נפוץ. צריך לזהות אותו
+ולהבין שזה אותו דבר.</p>
+<h2 id="משימת-סיכום-30-נקודות">משימת סיכום (30 נקודות)</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>ניקוד</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SeekBar עובד: <code>⁦count⁩</code> מתעדכן
+ב-<code>⁦onProgressChanged⁩</code>, הטקסט מתעדכן</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>קוביות שלא בשימוש מוסתרות ב-<code>⁦GONE⁩</code> ומופיעות שוב</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>נעילת שני הכפתורים ושחרורם ב-<code>⁦onFinish⁩</code></td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>"אנימציה" ב-<code>⁦onTick⁩</code> עם <code>⁦(1000, 100)⁩</code>
+ו-<code>⁦start()⁩</code></td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>ערכים אמיתיים, תמונות לפי המערך עם <code>⁦d - 1⁩</code>, סכום רק של
+הקוביות שבשימוש</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>שני ה-Toast לפי התנאים</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>"איפוס" מלא</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>מוסכמות: strings.xml, <code>⁦initComponents⁩</code>, מאזינים מלאים,
+שמות, חלוקה לפעולות</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>שתי הרחבות חיות עם הסבר</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="פתרון-לדוגמה">פתרון לדוגמה</h3>
+<p>הפתרון המלא בתיקייה <code>⁦code/u02-dicegame⁩</code>. הוא עובר את בדיקת
+הקומפילציה של הערכה.</p>
+<p><strong>strings.xml:</strong></p>
+<pre><code>&lt;resources&gt;
+    &lt;string name=&quot;app_name&quot;&gt;קוביית משחק&lt;/string&gt;
+    &lt;string name=&quot;title&quot;&gt;קוביית משחק&lt;/string&gt;
+    &lt;string name=&quot;dice_image&quot;&gt;תמונה של קובייה&lt;/string&gt;
+    &lt;string name=&quot;no_result&quot;&gt;\?&lt;/string&gt;
+    &lt;string name=&quot;roll&quot;&gt;הטל&lt;/string&gt;
+    &lt;string name=&quot;reset&quot;&gt;איפוס&lt;/string&gt;
+    &lt;string name=&quot;count_format&quot;&gt;מספר קוביות: %1$d&lt;/string&gt;
+    &lt;string name=&quot;msg_six&quot;&gt;שש!&lt;/string&gt;
+    &lt;string name=&quot;msg_same&quot;&gt;כל הקוביות שוות!&lt;/string&gt;
+&lt;/resources&gt;</code></pre>
+<p><strong>activity_main.xml</strong>, התסדיר הראשי והכותרת:</p>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;!-- Unit 2 practice app (solution): Dice Game with logic. --&gt;
+&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    android:background=&quot;@color/bg_main&quot;
+    android:gravity=&quot;center_horizontal&quot;
+    android:orientation=&quot;vertical&quot;
+    android:padding=&quot;24dp&quot;
+    tools:context=&quot;.MainActivity&quot;&gt;
+
+    &lt;TextView
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;32dp&quot;
+        android:text=&quot;@string/title&quot;
+        android:textColor=&quot;@color/title_text&quot;
+        android:textSize=&quot;34sp&quot;
+        android:textStyle=&quot;bold&quot; /&gt;</code></pre>
+<p>שורת הקוביות. הקוביות 2 ו-3 מתחילות ב-<code>⁦gone⁩</code>:</p>
+<pre><code>    &lt;!-- Row of dice. Dice 2 and 3 are gone: no picture and no place --&gt;
+    &lt;LinearLayout
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;40dp&quot;
+        android:orientation=&quot;horizontal&quot;&gt;
+
+        &lt;ImageView
+            android:id=&quot;@+id/ivDice1&quot;
+            android:layout_width=&quot;96dp&quot;
+            android:layout_height=&quot;96dp&quot;
+            android:contentDescription=&quot;@string/dice_image&quot;
+            android:src=&quot;@drawable/dice_6&quot; /&gt;
+
+        &lt;ImageView
+            android:id=&quot;@+id/ivDice2&quot;
+            android:layout_width=&quot;96dp&quot;
+            android:layout_height=&quot;96dp&quot;
+            android:layout_marginStart=&quot;8dp&quot;
+            android:contentDescription=&quot;@string/dice_image&quot;
+            android:src=&quot;@drawable/dice_6&quot;
+            android:visibility=&quot;gone&quot; /&gt;
+
+        &lt;ImageView
+            android:id=&quot;@+id/ivDice3&quot;
+            android:layout_width=&quot;96dp&quot;
+            android:layout_height=&quot;96dp&quot;
+            android:layout_marginStart=&quot;8dp&quot;
+            android:contentDescription=&quot;@string/dice_image&quot;
+            android:src=&quot;@drawable/dice_6&quot;
+            android:visibility=&quot;gone&quot; /&gt;
+    &lt;/LinearLayout&gt;</code></pre>
+<p>התוצאה, מספר הקוביות וה-SeekBar:</p>
+<pre><code>    &lt;TextView
+        android:id=&quot;@+id/tvResult&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;24dp&quot;
+        android:text=&quot;@string/no_result&quot;
+        android:textColor=&quot;@color/result_text&quot;
+        android:textSize=&quot;48sp&quot;
+        android:textStyle=&quot;bold&quot; /&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/tvCount&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;16dp&quot;
+        android:textColor=&quot;@color/title_text&quot;
+        android:textSize=&quot;18sp&quot; /&gt;
+
+    &lt;SeekBar
+        android:id=&quot;@+id/sbDice&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;8dp&quot;
+        android:max=&quot;3&quot;
+        android:min=&quot;1&quot;
+        android:progress=&quot;1&quot; /&gt;</code></pre>
+<p>שורת הכפתורים (כמו ביחידה 1):</p>
+<pre><code>    &lt;LinearLayout
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;32dp&quot;
+        android:orientation=&quot;horizontal&quot;&gt;
+
+        &lt;Button
+            android:id=&quot;@+id/bRoll&quot;
+            android:layout_width=&quot;wrap_content&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:backgroundTint=&quot;@color/roll_bg&quot;
+            android:text=&quot;@string/roll&quot;
+            android:textColor=&quot;@color/white&quot;
+            android:textSize=&quot;20sp&quot; /&gt;
+
+        &lt;Button
+            android:id=&quot;@+id/bReset&quot;
+            android:layout_width=&quot;wrap_content&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginStart=&quot;16dp&quot;
+            android:backgroundTint=&quot;@color/reset_bg&quot;
+            android:text=&quot;@string/reset&quot;
+            android:textColor=&quot;@color/white&quot;
+            android:textSize=&quot;20sp&quot; /&gt;
+    &lt;/LinearLayout&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+<p><strong>MainActivity.java</strong>, השדות. המערך <code>⁦faces⁩</code>
+מחזיק את מספרי התמונות לפי הסדר:</p>
+<pre><code>package com.myschool.dicegame;
+
+import android.content.Context;
+import android.os.Bundle;
+import android.os.CountDownTimer;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.SeekBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.Random;
+
+/**
+ * Unit 2 practice app (solution): roll 1 to 3 dice.
+ * A CountDownTimer shows a short &quot;rolling&quot; animation and locks the buttons.
+ */
+public class MainActivity extends AppCompatActivity {
+
+    TextView tvResult, tvCount;
+    Button bRoll, bReset;
+    ImageView ivDice1, ivDice2, ivDice3;
+    SeekBar sbDice;
+
+    Context context = MainActivity.this;
+    Random rnd = new Random();
+    int count = 1;
+    // faces[0] is the picture of 1, faces[5] is the picture of 6
+    int[] faces = {R.drawable.dice_1, R.drawable.dice_2, R.drawable.dice_3,
+            R.drawable.dice_4, R.drawable.dice_5, R.drawable.dice_6};</code></pre>
+<p><code>⁦onCreate⁩</code> עם שלושת המאזינים. המאזינים של הכפתורים רק
+קוראים לפעולות, כדי ש-<code>⁦onCreate⁩</code> יישאר קריא:</p>
+<pre><code>    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        initComponents();
+        showCount();
+
+        bRoll.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                roll();
+            }
+        });
+
+        bReset.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                reset();
+            }
+        });
+
+        sbDice.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                count = progress;
+                showCount();
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
+        });
+    }</code></pre>
+<p><code>⁦initComponents⁩</code>, <code>⁦showCount⁩</code>
+ו-<code>⁦rollOne⁩</code>:</p>
+<pre><code>    private void initComponents() {
+        tvResult = findViewById(R.id.tvResult);
+        tvCount = findViewById(R.id.tvCount);
+        bRoll = findViewById(R.id.bRoll);
+        bReset = findViewById(R.id.bReset);
+        ivDice1 = findViewById(R.id.ivDice1);
+        ivDice2 = findViewById(R.id.ivDice2);
+        ivDice3 = findViewById(R.id.ivDice3);
+        sbDice = findViewById(R.id.sbDice);
+    }
+
+    // Show the number of dice and hide the dice that are not used
+    private void showCount() {
+        tvCount.setText(getString(R.string.count_format, count));
+        if (count &gt;= 2) {
+            ivDice2.setVisibility(View.VISIBLE);
+        } else {
+            ivDice2.setVisibility(View.GONE);
+        }
+        if (count == 3) {
+            ivDice3.setVisibility(View.VISIBLE);
+        } else {
+            ivDice3.setVisibility(View.GONE);
+        }
+    }
+
+    // A number from 1 to 6
+    private int rollOne() {
+        return rnd.nextInt(6) + 1;
+    }</code></pre>
+<p>ההטלה: נעילה, וטיימר שמחליף פרצופים כל 100 מילישניות:</p>
+<pre><code>    private void roll() {
+        bRoll.setEnabled(false);
+        bReset.setEnabled(false);
+        // 1 second in total, a new random face every 100 ms
+        new CountDownTimer(1000, 100) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+                ivDice1.setImageResource(faces[rnd.nextInt(6)]);
+                ivDice2.setImageResource(faces[rnd.nextInt(6)]);
+                ivDice3.setImageResource(faces[rnd.nextInt(6)]);
+            }
+
+            @Override
+            public void onFinish() {
+                showFinalResult();
+                bRoll.setEnabled(true);
+                bReset.setEnabled(true);
+            }
+        }.start();
+    }</code></pre>
+<p>התוצאה הסופית: ערכים, תמונות, סכום ו-Toast. מגרילים תמיד שלוש קוביות,
+אבל מחברים ובודקים רק את אלה שבשימוש:</p>
+<pre><code>    private void showFinalResult() {
+        int d1 = rollOne();
+        int d2 = rollOne();
+        int d3 = rollOne();
+        ivDice1.setImageResource(faces[d1 - 1]);
+        ivDice2.setImageResource(faces[d2 - 1]);
+        ivDice3.setImageResource(faces[d3 - 1]);
+
+        int sum = d1;
+        if (count &gt;= 2) {
+            sum = sum + d2;
+        }
+        if (count == 3) {
+            sum = sum + d3;
+        }
+        tvResult.setText(&quot;&quot; + sum);
+
+        if (count == 1 &amp;&amp; d1 == 6) {
+            Toast.makeText(context, R.string.msg_six, Toast.LENGTH_SHORT).show();
+        } else if (count == 2 &amp;&amp; d1 == d2) {
+            Toast.makeText(context, R.string.msg_same, Toast.LENGTH_SHORT).show();
+        } else if (count == 3 &amp;&amp; d1 == d2 &amp;&amp; d2 == d3) {
+            Toast.makeText(context, R.string.msg_same, Toast.LENGTH_SHORT).show();
+        }
+    }</code></pre>
+<p>האיפוס. כאן <code>⁦setText⁩</code> עם int תקין, כי זה מספר של משאב:</p>
+<pre><code>    private void reset() {
+        // setText with an int is fine HERE: R.string.no_result is a real resource id
+        tvResult.setText(R.string.no_result);
+        ivDice1.setImageResource(R.drawable.dice_6);
+        ivDice2.setImageResource(R.drawable.dice_6);
+        ivDice3.setImageResource(R.drawable.dice_6);
+        sbDice.setProgress(1);
+    }
+}</code></pre>
+<p><strong>הרחבות חיות לדוגמה:</strong></p>
+<ul>
+<li>"תוסיף TextView של שיא, שמציג את הסכום הכי גבוה עד עכשיו." שדה
+<code>⁦int best⁩</code>, ובסוף <code>⁦showFinalResult⁩</code> בדיקה
+<code>⁦if (sum &gt; best)⁩</code> ועדכון הטקסט עם תבנית
+ב-strings.xml.</li>
+<li>"תעשה שההטלה תימשך 2 שניות ותהיה איטית יותר." לשנות
+ל-<code>⁦new CountDownTimer(2000, 200)⁩</code>.</li>
+<li>"תוסיף כפתור שמטיל רק את הקובייה הראשונה." כפתור חדש, id, שדה,
+<code>⁦findViewById⁩</code>, ומאזין שקורא לגרסה של ההטלה לקובייה אחת.</li>
+</ul>
+<p><strong>טעויות צפויות במשימה:</strong></p>
+<ul>
+<li>לחשב סכום של שלוש הקוביות גם כשבחרו אחת.</li>
+<li>לשחרר את הכפתורים מיד אחרי <code>⁦start()⁩</code> ולא
+ב-<code>⁦onFinish⁩</code>. הטיימר לא עוצר את הקוד, ולכן הכפתורים לא ננעלים
+בכלל.</li>
+<li><code>⁦faces[d]⁩</code> במקום <code>⁦faces[d - 1]⁩</code>.</li>
+<li>"איפוס" שלא מחזיר את ה-SeekBar, ואז מוצגות שלוש קוביות עם
+<code>⁦count⁩</code> של 1.</li>
+<li>להגריל את התוצאה ב-<code>⁦roll⁩</code> לפני הטיימר, ולהציג אותה מיד.
+אז ה"אנימציה" באה אחרי התוצאה.</li>
+</ul>
+
+</main></body></html>

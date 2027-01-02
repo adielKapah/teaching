@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 5: רשימות – דף עבודה</title><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-05-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-5-רשימות-דף-עבודה">יחידה 5: רשימות – דף עבודה</h1>
+<p>שם: ______________ כיתה: ______</p>
+<p>בדף הזה תבנו אפליקציה חדשה: <strong>רשימת קניות</strong> (חבילה
+<code>⁦com.myschool.shoppinglist⁩</code>). קודם תקראו רשימת מוצרים מקובץ
+ותציגו אותה ב-ListView. אחר כך תבנו אותה מחדש ב-RecyclerView, עם שורה
+מעוצבת, סימון "נקנה", הוספה ומחיקה. ביחידה 6 נשמור את הרשימה במסד
+נתונים, אז כדאי לבנות אותה טוב.</p>
+<p>כללים: כל טקסט שהמשתמש רואה ב-<code>⁦strings.xml⁩</code>. שלושת צעדי
+הברזל ו-<code>⁦initComponents()⁩</code> בכל מסך. מאזין מלא
+(<code>⁦new View.OnClickListener() {...}⁩</code>), לא lambda.</p>
+<h2 id="תרגיל-1">תרגיל 1 ▂</h2>
+<p><strong>קובץ מוצרים בתיקיית raw.</strong></p>
+<p>א. צרו בפרויקט תיקיית <code>⁦raw⁩</code> (לחצן ימני על
+<code>⁦res⁩</code>, New, Android Resource Directory, Resource type:
+raw).</p>
+<p>ב. צרו בה קובץ <code>⁦products.txt⁩</code> עם 15 מוצרים. כל מוצר בשורה
+אחת, והשדות מופרדים בנקודה-פסיק: שם, כמות, קטגוריה. למשל:</p>
+<pre><code>חלב;2;מקרר
+לחם;1;מאפים
+עגבניות;6;ירקות</code></pre>
+<p>אפשר לבקש מ-Gemini ליצור את הקובץ. כתבו כאן את הפרומפט ששלחתם:</p>
+<p>ג. ענו בקצרה:</p>
+<ol type="1">
+<li>האם האפליקציה יכולה להוסיף מוצר לקובץ הזה בזמן ריצה? למה?</li>
+<li>למה אי אפשר לקרוא לקובץ <code>⁦Products List.txt⁩</code>?</li>
+<li>תנו שתי דוגמאות לנתונים שמתאימים לקובץ ב-raw גם באפליקציה אמיתית (לא
+רק לבדיקה).</li>
+</ol>
+<h2 id="תרגיל-2">תרגיל 2 ▂▄</h2>
+<p><strong>מצא את השגיאות.</strong> תלמיד כתב את הקוד הבא. בלחיצה
+הראשונה על הכפתור האפליקציה קורסת. אחרי שתיקן את זה, הלחיצה הראשונה
+עובדת והשנייה קורסת. ובכל מקרה, חצי מהמוצרים חסרים. מצאו
+<strong>שלוש</strong> שגיאות, הסבירו כל אחת וכתבו תיקון.</p>
+<pre><code>ArrayList&lt;Item&gt; products;
+BufferedReader br;
+
+private void initComponents() {
+    bLoad = findViewById(R.id.bLoad);
+    br = new BufferedReader(new InputStreamReader(
+            getResources().openRawResource(R.raw.products)));
+    bLoad.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            try {
+                while (br.readLine() != null) {
+                    String[] parts = br.readLine().split(&quot;;&quot;);
+                    products.add(new Item(parts[0], Integer.parseInt(parts[1]), parts[2]));
+                }
+            } catch (IOException e) {
+                Toast.makeText(context, R.string.read_error, Toast.LENGTH_LONG).show();
+            } finally {
+                try {
+                    br.close();
+                } catch (IOException e) {
+                    Toast.makeText(context, R.string.read_error, Toast.LENGTH_LONG).show();
+                }
+            }
+        }
+    });
+}</code></pre>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מספר</th>
+<th>השגיאה</th>
+<th>מה קורה בגללה</th>
+<th>התיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="תרגיל-3">תרגיל 3 ▂</h2>
+<p><strong>תכנון מסך.</strong> לפני שכותבים XML, משרטטים. על דף, שרטטו
+את המסך <code>⁦ProductsActivity⁩</code>: רשימת מוצרים שתופסת את רוב המסך,
+וכפתור "טען מוצרים" בתחתית שתמיד נראה.</p>
+<p>ליד כל רכיב כתבו: סוג הרכיב, id (עם קידומת נכונה),
+<code>⁦layout_width⁩</code> ו-<code>⁦layout_height⁩</code>, ואם צריך
+<code>⁦layout_weight⁩</code>.</p>
+<p>שאלה: תלמיד נתן לרשימה <code>⁦layout_height="wrap_content"⁩</code> ולא
+ראה את הכפתור. הסבירו למה, ומה צריך לכתוב במקום.</p>
+<h2 id="תרגיל-4">תרגיל 4 ▂▄</h2>
+<p><strong>משימת בנייה: ListView של מוצרים.</strong></p>
+<ol type="1">
+<li>צרו מחלקה <code>⁦Item⁩</code> עם השדות <code>⁦name⁩</code> (String),
+<code>⁦quantity⁩</code> (int), <code>⁦category⁩</code> (String),
+<code>⁦bought⁩</code> (boolean, מתחיל ב-false). בנאי עם שלושת הראשונים,
+getters, <code>⁦setBought⁩</code>, ו-<code>⁦toString⁩</code> שמחזיר למשל
+<code>⁦חלב x2⁩</code>.</li>
+<li>צרו מחלקה <code>⁦ItemsFile⁩</code> עם פעולה סטטית
+<code>⁦readFromRaw(Context context, int rawId)⁩</code> שמחזירה
+<code>⁦ArrayList&lt;Item&gt;⁩</code>. כל שורה: <code>⁦split(";")⁩</code>,
+ואם יש בדיוק 3 חלקים יוצרים <code>⁦Item⁩</code>. שורה לא תקינה מדלגים עליה
+(ולא קורסים). סגירה ב-finally.</li>
+<li>צרו <code>⁦ProductsActivity⁩</code> עם ListView וכפתור. בלחיצה: קוראים
+את הקובץ ומציגים את המוצרים עם
+<code>⁦ArrayAdapter&lt;Item&gt;⁩</code>.</li>
+</ol>
+<p>בדיקה: הוסיפו לקובץ שורה שבורה, למשל <code>⁦חלב;שתיים;מקרר⁩</code>.
+האפליקציה לא קורסת, והשורה פשוט לא מופיעה.</p>
+<h2 id="תרגיל-5">תרגיל 5 ▂▄</h2>
+<p><strong>לחיצה על מוצר.</strong> הוסיפו
+ל-<code>⁦ProductsActivity⁩</code> מאזין ללחיצה על שורה. בלחיצה נפתח
+AlertDialog עם הכותרת "פרטי המוצר" ובו שם, כמות וקטגוריה, וכפתור
+"אישור".</p>
+<ol type="1">
+<li>איזו פעולה משתמשים בה: <code>⁦setOnClickListener⁩</code> או
+<code>⁦setOnItemClickListener⁩</code>? למה?</li>
+<li>איך יודעים על איזה מוצר לחצו?</li>
+<li>למה AlertDialog עדיף כאן על Toast? (רמז: מה הבוחן עושה בזמן שאתם
+לוחצים?)</li>
+</ol>
+<h2 id="תרגיל-6">תרגיל 6 ▂</h2>
+<p><strong>עיצוב שורה.</strong> מעכשיו עוברים ל-RecyclerView. שרטטו על
+דף שורה אחת של רשימת הקניות: שם המוצר גדול ומודגש, הקטגוריה קטנה מתחתיו,
+הכמות בצד, ומילה "לקנות" או "נקנה" בקצה.</p>
+<p>אחר כך כתבו את <code>⁦res/layout/row_item.xml⁩</code>. בדקו:</p>
+<ul>
+<li>השורש הוא LinearLayout אופקי עם
+<code>⁦layout_height="wrap_content"⁩</code>.</li>
+<li>העמודה של שם וקטגוריה היא LinearLayout אנכי עם
+<code>⁦layout_width="0dp"⁩</code> ו-<code>⁦layout_weight="1"⁩</code>.</li>
+<li>ids: <code>⁦tvName⁩</code>, <code>⁦tvCategory⁩</code>,
+<code>⁦tvQuantity⁩</code>, <code>⁦tvStatus⁩</code>.</li>
+<li><code>⁦layout_marginStart⁩</code> / <code>⁦layout_marginEnd⁩</code>, לא
+Left / Right.</li>
+</ul>
+<h2 id="תרגיל-7">תרגיל 7 ▂▄</h2>
+<p><strong>השלם את הקוד.</strong> זה ה-Adapter של רשימת הקניות. השלימו
+את המקומות הריקים (כל קו תחתון הוא מילה או ביטוי אחד).</p>
+<pre><code>public class ItemAdapter extends RecyclerView.Adapter&lt;ItemAdapter.ItemViewHolder&gt; {
+
+    private ArrayList&lt;Item&gt; items;
+
+    public ItemAdapter(ArrayList&lt;Item&gt; items) {
+        this.items = items;
+    }
+
+    @Override
+    public ItemViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        View row = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.________, parent, ______);
+        return new ________(row);
+    }
+
+    @Override
+    public void onBindViewHolder(ItemViewHolder holder, int position) {
+        Item item = items.get(________);
+        holder.tvName.setText(item.getName());
+        holder.tvCategory.setText(item.getCategory());
+    }
+
+    @Override
+    public int getItemCount() {
+        return ________;
+    }
+
+    public class ItemViewHolder extends RecyclerView.________ {
+        TextView tvName, tvCategory;
+
+        public ItemViewHolder(View itemView) {
+            ________(itemView);
+            tvName = ________.findViewById(R.id.tvName);
+            tvCategory = itemView.findViewById(R.id.tvCategory);
+        }
+    }
+}</code></pre>
+<p>עכשיו צרו <code>⁦ShoppingActivity⁩</code> עם RecyclerView, קראו את
+המוצרים עם <code>⁦ItemsFile⁩</code>, וחברו את ה-Adapter. אל תשכחו את השורה
+שבלעדיה המסך ריק. איזו שורה זו? ______________________</p>
+<h2 id="תרגיל-8">תרגיל 8 ▂▄</h2>
+<p><strong>מה יקרה?</strong> כתבו מה יראה המשתמש בכל מקרה, ולמה. אחר כך
+נסו באמת ובדקו.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מקרה</th>
+<th>מה יקרה</th>
+<th>למה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מחקו את השורה <code>⁦rvItems.setLayoutManager(...)⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>בשורש של <code>⁦row_item.xml⁩</code> כתבו
+<code>⁦layout_height="match_parent"⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>⁦getItemCount⁩</code> מחזיר <code>⁦0⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>ב-<code>⁦inflate⁩</code> הפרמטר השלישי הוא <code>⁦true⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>ב-<code>⁦onBindViewHolder⁩</code> צובעים באפור מוצר שנקנה, בלי
+<code>⁦else⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>מוחקים מוצר מהרשימה ולא קוראים ל-<code>⁦notifyItemRemoved⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="תרגיל-9">תרגיל 9 ▂▄▆</h2>
+<p><strong>לחיצה מסמנת "נקנה".</strong></p>
+<ol type="1">
+<li>הוסיפו ל-<code>⁦ItemAdapter⁩</code> ממשק פנימי
+<code>⁦OnItemClickListener⁩</code> עם שתי פעולות:
+<code>⁦onItemClick(int position)⁩</code>
+ו-<code>⁦onItemLongClick(int position)⁩</code>. הוסיפו שדה
+<code>⁦listener⁩</code> ופרמטר בבנאי.</li>
+<li>בבנאי של ה-ViewHolder שימו מאזין לחיצה על <code>⁦itemView⁩</code>. קחו
+את המיקום עם <code>⁦getBindingAdapterPosition()⁩</code>, ובדקו שהוא לא
+<code>⁦RecyclerView.NO_POSITION⁩</code>.</li>
+<li>ב-<code>⁦ShoppingActivity⁩</code>, בלחיצה: הופכים את
+<code>⁦bought⁩</code> של המוצר (true ל-false ולהפך), ומודיעים ל-Adapter
+שרק השורה הזאת השתנתה.</li>
+<li>ב-<code>⁦onBindViewHolder⁩</code>: מוצר שנקנה מוצג באפור, עם קו חוצה,
+והמילה "נקנה". מוצר שלא נקנה בצבע רגיל, בלי קו, והמילה "לקנות".</li>
+</ol>
+<p>רמז לקו חוצה:</p>
+<pre><code>holder.tvName.setPaintFlags(holder.tvName.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);</code></pre>
+<p>ולהסרה: <code>⁦&amp; ~Paint.STRIKE_THRU_TEXT_FLAG⁩</code>.</p>
+<p>שאלה: למה לא שומרים את <code>⁦position⁩</code> של
+<code>⁦onBindViewHolder⁩</code> בשדה של ה-ViewHolder, ומשתמשים בו
+בלחיצה?</p>
+<h2 id="תרגיל-10">תרגיל 10 ▂▄▆</h2>
+<p><strong>הוספה ומחיקה.</strong></p>
+<p>א. <strong>הוספה.</strong> בתחתית <code>⁦ShoppingActivity⁩</code>
+הוסיפו שורה אופקית: EditText לשם (<code>⁦etName⁩</code>, משקל 3), EditText
+לכמות (<code>⁦etQuantity⁩</code>, <code>⁦inputType="number"⁩</code>, משקל 1)
+וכפתור "הוסף". בלחיצה:</p>
+<ul>
+<li>שם ריק: <code>⁦setError⁩</code> ולא מוסיפים.</li>
+<li>כמות ריקה: 1. כמות שאינה בין 1 ל-99: <code>⁦setError⁩</code>.</li>
+<li>הקטגוריה של מוצר חדש: "כללי" (מ-<code>⁦strings.xml⁩</code>).</li>
+<li>מוסיפים לסוף הרשימה, מודיעים ל-Adapter, גוללים אליו ומנקים את
+השדות.</li>
+</ul>
+<p>ב. <strong>מחיקה.</strong> לחיצה ארוכה פותחת AlertDialog: "למחוק את
+חלב מהרשימה?" עם "כן, למחוק" ו"ביטול", בלי אפשרות לסגור בלחיצה מחוץ
+לחלון. ב"כן" מוחקים ומודיעים ל-Adapter.</p>
+<p>ג. מה צריך להחזיר <code>⁦onLongClick⁩</code>? מה יקרה אם תחזירו את הערך
+השני?</p>
+<h2 id="תרגיל-11">תרגיל 11 ▂▄</h2>
+<p><strong>הסבר לבוחן.</strong> ענו בעל פה לחבר, ואחר כך בכתב,
+בשלוש-ארבע שורות לכל שאלה:</p>
+<ol type="1">
+<li>מה התפקיד של ה-Adapter? תנו משל מחיי היום-יום.</li>
+<li>מה ההבדל בין <code>⁦onCreateViewHolder⁩</code> לבין
+<code>⁦onBindViewHolder⁩</code>? איזו נקראת יותר פעמים?</li>
+<li>מה זה "מיחזור" ב-RecyclerView ולמה הוא חוסך?</li>
+<li>איך לחיצה על שורה מגיעה מה-ViewHolder אל ה-Activity?</li>
+</ol>
+<h2 id="משימת-סיכום">משימת סיכום ▂▄▆</h2>
+<p><strong>רשימת קניות מלאה.</strong> בנו את האפליקציה כך:</p>
+<ol type="1">
+<li>מסך ראשי עם שני כפתורים: "כל המוצרים (ListView)" ו"רשימת קניות
+(RecyclerView)".</li>
+<li><code>⁦ProductsActivity⁩</code>: המוצרים מהקובץ ב-ListView, לחיצה
+פותחת פרטים (תרגילים 4–5).</li>
+<li><code>⁦ShoppingActivity⁩</code>: RecyclerView עם שורה מעוצבת, לחיצה
+מסמנת "נקנה", לחיצה ארוכה מוחקת עם אישור, הוספה עם בדיקות תקינות
+(תרגילים 7–10).</li>
+<li>בראש המסך: TextView שמראה "נשארו לקנות: 7 מתוך 15", ומתעדכן אחרי כל
+לחיצה, הוספה ומחיקה. כתבו פעולה אחת <code>⁦updateLeft()⁩</code> שסופרת
+בלולאה, ותקראו לה מכל המקומות.</li>
+<li><strong>הרחבה לבחירה</strong> (אחת לפחות):
+<ul>
+<li>צבע רקע לשורה לפי קטגוריה (למשל מקרר בתכלת, ירקות בירוק). זכרו את
+ה-<code>⁦else⁩</code>.</li>
+<li>כפתור "מיין לפי שם" (<code>⁦Collections.sort⁩</code> עם Comparator,
+ואז <code>⁦notifyDataSetChanged⁩</code>).</li>
+<li>תצוגת רשת של שתי עמודות עם <code>⁦GridLayoutManager⁩</code>.</li>
+</ul></li>
+</ol>
+<p>בדיקה עצמית לפני הגשה:</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />האפליקציה לא קורסת כשהקובץ מכיל שורה
+שבורה.</label></li>
+<li><label><input type="checkbox" />אחרי מחיקה של 3 מוצרים, לחיצה על כל
+שורה מציגה את המוצר הנכון.</label></li>
+<li><label><input type="checkbox" />גלילה מהירה למעלה ולמטה לא "מעבירה"
+אפור או קו חוצה למוצר שלא נקנה.</label></li>
+<li><label><input type="checkbox" />אין טקסט בעברית בקוד Java (הכול
+ב-<code>⁦strings.xml⁩</code>).</label></li>
+<li><label><input type="checkbox" />אני יכול להסביר כל שורה
+ב-<code>⁦ItemAdapter⁩</code>.</label></li>
+</ul>
+
+</main></body></html>

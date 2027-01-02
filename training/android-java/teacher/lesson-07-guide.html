@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 7: תפריטים, Fragments ועיצוב – מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-07-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-7-תפריטים-fragments-ועיצוב-מדריך-למורה">יחידה 7: תפריטים,
+Fragments ועיצוב – מדריך למורה</h1>
+<p>היחידה הזאת לוקחת את My Visit Diary, שכבר יודעת לשמור ביקורים במסד
+(יחידה 6), ונותנת לה "שלד" של אפליקציה אמיתית: תפריט עליון שמופיע בכל
+מסך, מסך מדריך למשתמש ומסך אודות, תפריט קטן על פריט ברשימה, ומסך ראשי
+אחד שמחליף בתוכו חלקי מסך (Fragments). בסוף היחידה מטפלים במראה: Theme,
+צבעים ב-colors.xml ומצב לילה, ומדברים על הנדסת אנוש.</p>
+<p>היקף: 18 שעות, כלומר 9 שיעורים כפולים של 90 דקות.</p>
+<p>היחידה משרתת בעיקר את סעיפי החובה במחוון (Smartphone-m-27): סעיף 3,
+ממשק אינטראקטיבי עם כמה מסכים או Fragments והנדסת אנוש, וסעיף 4,
+אירועים. היא משרתת גם את סעיף 12 (OOP: הורשה דרך BaseActivity) ואת סעיף
+13 (תפריטים ודיאלוגים). ViewPager עם Fragments מופיע בסעיף 10, ולכן
+נזכיר אותו, אבל לא נממש אותו.</p>
+<h2 id="מטרות">מטרות</h2>
+<ul>
+<li>התלמידים בונים Options Menu מקובץ XML בתיקיית res/menu, עם אייקונים
+ו-showAsAction, ומגיבים לבחירה ב-onOptionsItemSelected.</li>
+<li>התלמידים כותבים BaseActivity אחת שכל המסכים יורשים ממנה, ומסבירים
+לבוחן למה זו הורשה ומה היא חוסכת.</li>
+<li>התלמידים מוסיפים לכל אפליקציה מסך מדריך למשתמש ומסך אודות, שאפשר
+להגיע אליהם מכל מסך.</li>
+<li>התלמידים פותחים PopupMenu על פריט ברשימה ומחברים אותו ל-AlertDialog
+של מחיקה.</li>
+<li>התלמידים בונים Activity אחת עם FrameLayout, מחליפים בה Fragments עם
+FragmentTransaction, משתמשים ב-addToBackStack, ומעבירים נתונים
+ל-Fragment ב-Bundle.</li>
+<li>התלמידים מגדירים צבעים רק ב-colors.xml, מוסיפים גרסת לילה
+ב-values-night, ובודקים את האפליקציה במצב יום ובמצב לילה.</li>
+</ul>
+<h2 id="חלוקה-לשיעורים">חלוקה לשיעורים</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שיעור</th>
+<th>נושא</th>
+<th>מה עושים בכיתה</th>
+<th>שקפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Options Menu: קובץ ה-XML</td>
+<td>דיון "למה תפריט", יצירת תיקיית menu, קובץ main_menu.xml, אייקונים עם
+Vector Asset, showAsAction</td>
+<td>u07-s01–s03</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Options Menu: הקוד</td>
+<td>onCreateOptionsMenu, onOptionsItemSelected, getItemId, למה if ולא
+switch, return true</td>
+<td>u07-s04</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>BaseActivity</td>
+<td>הורשה, פעולה אחת openScreen, דריסה עם super, תת־תפריט,
+setVisible</td>
+<td>u07-s05</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>מדריך למשתמש ואודות</td>
+<td>שני מסכים חדשים, ScrollView, טקסטים ב-strings.xml, קשר לספר
+הפרויקט</td>
+<td>u07-s02, u07-s12</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>PopupMenu ומחיקה</td>
+<td>לחיצה ארוכה על פריט, PopupMenu, AlertDialog, רענון הרשימה.
+ContextMenu כאזכור</td>
+<td>u07-s06</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Fragment ראשון</td>
+<td>מה זה Fragment, FrameLayout, Fragment (Blank), onCreateView,
+view.findViewById</td>
+<td>u07-s07–s08</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>החלפת Fragments</td>
+<td>FragmentTransaction, replace, addToBackStack, commit, פעולה אחת
+showFragment</td>
+<td>u07-s09–s10</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>העברת נתונים ל-Fragment</td>
+<td>Bundle, newInstance, setArguments, getArguments, Fragment שמבקש
+מה-Activity. ViewPager2 כאזכור</td>
+<td>u07-s11</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>עיצוב והנדסת אנוש</td>
+<td>Theme, colors.xml, values-night, בדיקה במצב לילה, קבוצת מיקוד, כרטיס
+יציאה</td>
+<td>u07-s12–s14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="רקע-למורה-מה-צריך-לדעת">רקע למורה: מה צריך לדעת</h2>
+<h3 id="מה-זה-options-menu">מה זה Options Menu</h3>
+<p>ה-Options Menu הוא התפריט של המסך. הוא יושב בפס העליון של האפליקציה
+(Action Bar). חלק מהפריטים מופיעים כאייקון, והשאר מסתתרים מאחורי שלוש
+הנקודות בפינה.</p>
+<p>התפריט בנוי משני חלקים, כמו כל דבר באנדרואיד:</p>
+<ol type="1">
+<li><strong>קובץ XML</strong> בתיקייה <code>⁦res/menu⁩</code>. כל פריט הוא
+<code>⁦item⁩</code> עם id, title ו-icon. זה המקביל ל-layout של מסך.</li>
+<li><strong>קוד Java</strong> ב-Activity. שתי פעולות שה-Activity כבר
+מכירה, ואנחנו דורסים אותן:
+<ul>
+<li><code>⁦onCreateOptionsMenu(Menu menu)⁩</code>: אנדרואיד קורא לה פעם
+אחת כשהמסך נבנה. בתוכה "מנפחים" (inflate) את קובץ ה-XML לתפריט אמיתי,
+ומחזירים <code>⁦true⁩</code>. אם מחזירים <code>⁦false⁩</code>, התפריט לא
+מוצג.</li>
+<li><code>⁦onOptionsItemSelected(MenuItem item)⁩</code>: אנדרואיד קורא לה
+בכל בחירה בתפריט. בודקים <code>⁦item.getItemId()⁩</code> מול
+<code>⁦R.id⁩</code> של כל פריט.</li>
+</ul></li>
+</ol>
+<p>זה מאוד דומה למאזין של כפתור. ההבדל הוא שאת המאזין הזה לא רושמים עם
+<code>⁦setOnClickListener⁩</code>. הוא כבר קיים ב-Activity, ואנחנו רק
+דורסים אותו.</p>
+<p>התכונה <code>⁦showAsAction⁩</code> קובעת איפה הפריט יופיע:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ערך</th>
+<th>איפה הפריט מופיע</th>
+<th>מתי משתמשים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦never⁩</code></td>
+<td>רק בתוך שלוש הנקודות</td>
+<td>פעולות נדירות: אודות, מדריך, יציאה</td>
+</tr>
+<tr class="even">
+<td><code>⁦ifRoom⁩</code></td>
+<td>אייקון בפס העליון אם יש מקום, אחרת בשלוש הנקודות</td>
+<td>פעולות נפוצות: חזרה לראשי, רענון</td>
+</tr>
+<tr class="odd">
+<td><code>⁦always⁩</code></td>
+<td>תמיד אייקון בפס העליון</td>
+<td>פעולה אחת חשובה מאוד. לא להגזים, כי בטלפון צר הכותרת נחתכת</td>
+</tr>
+</tbody>
+</table>
+<p>שימו לב: את <code>⁦showAsAction⁩</code> כותבים עם הקידומת
+<code>⁦app:⁩</code> ולא <code>⁦android:⁩</code>, כי אנחנו עובדים עם
+AppCompat. צריך גם להוסיף בראש הקובץ
+<code>⁦xmlns:app="http://schemas.android.com/apk/res-auto"⁩</code>. אם
+כותבים <code>⁦android:showAsAction⁩</code>, האייקון פשוט לא יופיע בפס, בלי
+שום שגיאה.</p>
+<p><strong>למה if ולא switch?</strong> במפגש 11 של ההשתלמות המרצה אמר
+שאפשר לבדוק את הפריט עם if או עם switch. בגרסאות חדשות של Android Studio
+(Android Gradle Plugin 8 ומעלה) השדות במחלקה R כבר לא final. ב-Java מותר
+לכתוב ב-case רק קבוע, ולכן <code>⁦case R.id.action_home:⁩</code> נותן
+שגיאת קומפילציה. לכן בכל הערכה אנחנו כותבים if ו-else if. אם תלמיד מעתיק
+קוד ישן מהרשת עם switch, זו הסיבה לשגיאה.</p>
+<h3 id="baseactivity-תפריט-אחד-לכל-המסכים">BaseActivity: תפריט אחד לכל
+המסכים</h3>
+<p>כל מסך שרוצה תפריט צריך את שתי הפעולות. אם יש באפליקציה חמישה מסכים,
+שכפול הקוד חמש פעמים יעבוד, אבל כל שינוי בתפריט ידרוש חמישה תיקונים.
+הפתרון: מחלקה <code>⁦BaseActivity extends AppCompatActivity⁩</code> שכותבת
+את התפריט פעם אחת, וכל המסכים כותבים <code>⁦extends BaseActivity⁩</code>
+במקום <code>⁦extends AppCompatActivity⁩</code>.</p>
+<p>ב-C# זה בדיוק כמו מחלקת בסיס עם פעולה וירטואלית. ההבדל: ב-Java כל
+פעולה היא "וירטואלית" כברירת מחדל, ואין צורך במילה virtual. הסימון
+<code>⁦@Override⁩</code> הוא כמו override ב-C#, והקריאה
+<code>⁦super.onOptionsItemSelected(item)⁩</code> היא כמו
+<code>⁦base.OnOptionsItemSelected(item)⁩</code>.</p>
+<p>במפגש 11 של ההשתלמות המרצה הסביר שלתלמיד חלש מספיק לשכפל את הקוד, אבל
+ירושה מעלה את הציון ברמת התכנות (סעיף 12 במחוון: חלוקה למחלקות, הורשה).
+כדאי ללמד את BaseActivity לכולם, ולתת לתלמיד חלש להתחיל בשכפול ולעבור
+לירושה כשהוא מוכן.</p>
+<p>שלוש נקודות חשובות:</p>
+<ul>
+<li>את BaseActivity <strong>לא</strong> מצהירים ב-Manifest. היא אף פעם
+לא נפתחת לבד. רק מסכים שנפתחים צריכים הצהרה.</li>
+<li>מסך שרוצה פריט משלו (למשל "רענון" רק במסך הראשי) דורס את
+<code>⁦onOptionsItemSelected⁩</code>, מטפל בפריט שלו, ובשאר המקרים קורא
+ל-<code>⁦super⁩</code>. ככה התפריט המשותף ממשיך לעבוד. זו דוגמה טובה
+לפולימורפיזם שתלמיד יכול להראות לבוחן.</li>
+<li>הפעולה <code>⁦openScreen(Class&lt;?&gt; target)⁩</code> מקבלת את סוג
+המסך כפרמטר. זה אותו רעיון שהמרצה הדגיש במפגש 14: "פעולה אחת שמקבלת את
+הסוג", במקום קוד כפול לכל פריט. הדגל
+<code>⁦FLAG_ACTIVITY_CLEAR_TOP⁩</code> מונע ערימה של עותקים של אותו מסך
+במחסנית: אם המסך כבר פתוח מתחת, חוזרים אליו.</li>
+</ul>
+<h3 id="מסך-מדריך-למשתמש-ומסך-אודות">מסך מדריך למשתמש ומסך אודות</h3>
+<p>במפגש 11 המרצה אמר שהוא דורש מכל תלמיד מסך מדריך למשתמש שאפשר להגיע
+אליו מכל מסך דרך התפריט. את המדריך ממילא כותבים לספר הפרויקט (פרק "מדריך
+למשתמש" שווה 10 נקודות מתוך תוכן התיק). מסך אודות מציג שם, גרסה, מי כתב,
+ומקורות נתונים (ביחידה 8 נוסיף שם קרדיט ל-Hebcal).</p>
+<p>אלה מסכים פשוטים, כמעט בלי Java. הנקודה הטכנית היחידה היא
+<code>⁦ScrollView⁩</code>: מדריך ארוך לא נכנס במסך אחד. ל-ScrollView מותר
+ילד אחד בלבד, ולכן שמים בתוכו LinearLayout אנכי, ובתוכו את כל הטקסטים.
+כל הטקסטים ב-strings.xml, כך שקל לתקן אותם ולהעתיק לספר.</p>
+<h3 id="popupmenu-ו-contextmenu">PopupMenu ו-ContextMenu</h3>
+<p>ה-Options Menu שייך למסך. לפעמים צריך תפריט ששייך לפריט אחד ברשימה,
+למשל "פרטים" או "מחיקה" לביקור מסוים. יש שתי דרכים:</p>
+<ul>
+<li><strong>PopupMenu</strong>: תפריט קטן שנפתח ליד ה-View שנלחץ. יוצרים
+אותו בקוד: <code>⁦new PopupMenu(context, anchor)⁩</code>, מנפחים לתוכו
+קובץ menu, רושמים מאזין <code>⁦OnMenuItemClickListener⁩</code> ומפעילים
+<code>⁦show()⁩</code>. זו הדרך שאנחנו מלמדים, כי היא עובדת אותו דבר
+ב-Activity וב-Fragment.</li>
+<li><strong>ContextMenu</strong>: התפריט הקלאסי של לחיצה ארוכה. רושמים
+את הרשימה עם <code>⁦registerForContextMenu⁩</code>, ודורסים
+<code>⁦onCreateContextMenu⁩</code> ו-<code>⁦onContextItemSelected⁩</code>.
+מספיק להזכיר אותו. אם תלמיד רוצה, הוא יכול לממש לבד.</li>
+</ul>
+<p>החיבור ללחיצה ארוכה ב-ListView הוא
+<code>⁦setOnItemLongClickListener⁩</code>. המאזין מחזיר boolean:
+<code>⁦true⁩</code> אומר "טיפלתי", ואז לא תופעל גם לחיצה רגילה.</p>
+<h3 id="fragments-חלק-של-מסך">Fragments: חלק של מסך</h3>
+<p><strong>Fragment</strong> הוא חלק של מסך עם XML משלו ו-Java משלו, שחי
+בתוך Activity. Activity אחת יכולה להחליף בתוכה כמה Fragments, כמו מסגרת
+תמונה שמחליפים בה תמונות. המסגרת היא <code>⁦FrameLayout⁩</code> (או
+<code>⁦FragmentContainerView⁩</code>) ריק ב-XML של ה-Activity, עם id.</p>
+<p>אנלוגיה לכיתה: ה-Activity היא חדר. ה-FrameLayout הוא מסך טלוויזיה
+בקיר. ה-Fragments הם הערוצים. מחליפים ערוץ בלי לצאת מהחדר, והכפתורים
+שמעל הטלוויזיה (שורת הכפתורים ב-Activity) נשארים במקומם.</p>
+<p>ההבדלים החשובים בין Fragment ל-Activity:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ב-Activity</th>
+<th>ב-Fragment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦setContentView(R.layout...)⁩</code> ב-onCreate</td>
+<td><code>⁦inflater.inflate(R.layout..., container, false)⁩</code>
+ב-onCreateView, ומחזירים את ה-View</td>
+</tr>
+<tr class="even">
+<td><code>⁦findViewById(...)⁩</code></td>
+<td><code>⁦view.findViewById(...)⁩</code> על ה-View שנוצר</td>
+</tr>
+<tr class="odd">
+<td><code>⁦Context context = MainActivity.this;⁩</code></td>
+<td><code>⁦context = requireContext();⁩</code> בתוך onCreateView</td>
+</tr>
+<tr class="even">
+<td>מצהירים ב-Manifest</td>
+<td>לא מצהירים ב-Manifest</td>
+</tr>
+<tr class="odd">
+<td>נפתח עם Intent</td>
+<td>מוחלף עם FragmentTransaction</td>
+</tr>
+<tr class="even">
+<td>מקבל נתונים עם putExtra</td>
+<td>מקבל נתונים עם Bundle ב-setArguments</td>
+</tr>
+</tbody>
+</table>
+<p>במפגש 12 של ההשתלמות המרצה בנה כך מסך עם כפתורים "כניסה" ו"הרשמה"
+שמחליפים Fragments. הוא אמר ש-Fragments הם נושא שגם תלמיד ממוצע מינוס
+מסתדר איתו, ולכן הוא ממליץ עליהם לתלמיד חלש כנושא מתקדם. הוא הראה פרויקט
+בגרות של סימולציה עם שלוש Activities בלבד, וכל השאר Fragments.</p>
+<p><strong>יצירת Fragment ב-Android Studio:</strong> קליק ימני על
+החבילה, New, Fragment, Fragment (Blank). נוצרים קובץ Java וקובץ XML.
+Android Studio מייצר הרבה קוד מיותר (פרמטרים ARG_PARAM1 ו-newInstance עם
+שתי מחרוזות). במפגש 12 המרצה מחק הכל והשאיר רק
+<code>⁦onCreateView⁩</code>. כך נעשה גם אנחנו, ונוסיף newInstance משלנו
+כשנצטרך Bundle.</p>
+<h3 id="fragmenttransaction-ו-back-stack">FragmentTransaction ו-Back
+Stack</h3>
+<p>כדי להחליף Fragment:</p>
+<ol type="1">
+<li><code>⁦getSupportFragmentManager()⁩</code>: מנהל ה-Fragments של
+ה-Activity.</li>
+<li><code>⁦.beginTransaction()⁩</code>: פותח "עסקה", רשימת שינויים.</li>
+<li><code>⁦.replace(R.id.fragmentContainer, new XFragment())⁩</code>:
+מוציא את מה שיש במסגרת ושם את החדש.</li>
+<li><code>⁦.addToBackStack(null)⁩</code>: (לא חובה) רושם את השינוי
+במחסנית, כך שכפתור Back יחזיר ל-Fragment הקודם.</li>
+<li><code>⁦.commit()⁩</code>: מבצע. בלי commit לא קורה כלום, ואין שום
+שגיאה.</li>
+</ol>
+<p>בלי addToBackStack, כפתור Back של הטלפון לא חוזר ל-Fragment הקודם.
+הוא סוגר את ה-Activity כולה, ואם זו ה-Activity היחידה, יוצא מהאפליקציה.
+זה המקור לשאלה "למה כשאני לוחץ חזור האפליקציה נסגרת?". באפליקציה שלנו
+כפתור "כל הביקורים" מחליף בלי מחסנית (זה המסך הבסיסי), ו"סיכום" ו"פרטי
+ביקור" נכנסים למחסנית.</p>
+<p><code>⁦getParentFragmentManager().popBackStack()⁩</code> מתוך Fragment
+עושה בדיוק מה שכפתור Back עושה. כך עובד כפתור "חזרה לרשימה" במסך
+הפרטים.</p>
+<p><strong>סיבוב מסך:</strong> כשמסובבים את הטלפון, ה-Activity נבנית
+מחדש (יחידה 3). אנדרואיד שומר ומחזיר את ה-Fragment שהיה במסגרת לבד. לכן
+ב-onCreate מוסיפים את ה-Fragment הראשון רק
+כש-<code>⁦savedInstanceState == null⁩</code>. אחרת, אחרי סיבוב יהיו שני
+Fragments אחד על השני.</p>
+<h3 id="העברת-נתונים-ל-fragment-bundle">העברת נתונים ל-Fragment:
+Bundle</h3>
+<p>במפגש 12 המרצה מנה לפחות ארבע דרכים להעביר נתונים ל-Fragment: Bundle
+עם setArguments, SharedPreferences, ממשק, ו-ViewModel. הוא מלמד Bundle,
+כי הוא דומה ל-Intent, והתלמידים כבר מכירים את "המעטפה" של putExtra.
+"אנחנו לא בתעשייה, אנחנו במסגרת חינוכית", ולכן בוחרים את הדרך שהכי קל
+להסביר, גם כש-AI אומר שהיא מיושנת.</p>
+<p>המבנה המקובל הוא פעולה סטטית <code>⁦newInstance⁩</code> ב-Fragment: היא
+יוצרת את ה-Fragment, שמה את הנתונים ב-Bundle, ומחברת את ה-Bundle עם
+<code>⁦setArguments⁩</code>. ב-onCreateView ה-Fragment פותח את המעטפה עם
+<code>⁦getArguments()⁩</code>. למה לא בנאי עם פרמטרים? כי כשאנדרואיד בונה
+מחדש Fragment (למשל אחרי סיבוב), הוא קורא לבנאי הריק בלבד. הנתונים
+מ-setArguments נשמרים, ופרמטרים של בנאי הולכים לאיבוד.</p>
+<p>כדי ש-Visit ייכנס ל-Bundle, הוא צריך
+<code>⁦implements Serializable⁩</code>, וזה כבר קיים מיחידה 4.</p>
+<p><strong>Fragment שמבקש מה-Activity לעשות משהו:</strong> הרשימה צריכה
+לפתוח את מסך הפרטים. הדרך הפשוטה:
+<code>⁦((MainActivity) requireActivity()).showFragment(...)⁩</code>.
+ה-Fragment "יודע" שהוא חי בתוך MainActivity. זה פשוט להסביר, אבל אם יום
+אחד נשים את ה-Fragment ב-Activity אחרת, ההמרה תקרוס. הדרך המקצועית היא
+ממשק (interface) שה-Activity מממשת. כדאי להזכיר את זה לתלמידים חזקים
+כ"מלכודת לבוחן" ידועה: "למה עשית casting?" והתשובה מוכנה מראש.</p>
+<h3 id="viewpager2-אזכור-בלבד">ViewPager2: אזכור בלבד</h3>
+<p>ViewPager2 מציג Fragments שמחליפים בהחלקה של האצבע לצדדים, בדרך כלל
+עם לשוניות (TabLayout) מעל. "ViewPager עם Fragments" מופיע בסעיף 10
+במחוון. אנחנו לא מממשים אותו ביחידה, אבל כדאי להראות לתלמידים אפליקציה
+מוכרת שעובדת כך (למשל לשוניות בוואטסאפ) ולהגיד: "מי שבונה פרויקט עם הרבה
+Fragments, יכול להוסיף ViewPager2 ולקבל עוד נושא מסעיף 10". במפגש 11
+המרצה הזכיר גם לשוניות ו-Bottom Navigation כחלופה כשיש הרבה
+Fragments.</p>
+<h3 id="theme-colors.xml-ומצב-לילה">Theme, colors.xml ומצב לילה</h3>
+<p>ה-<strong>Theme</strong> מוגדר ב-<code>⁦res/values/themes.xml⁩</code>
+ומחובר לאפליקציה ב-Manifest (<code>⁦android:theme⁩</code>). הוא קובע צבעי
+בסיס לכל האפליקציה: צבע הפס העליון, צבע הכפתורים, צבע הרקע. Android
+Studio יוצר Theme שיורש מ-<code>⁦Theme.Material3.DayNight...⁩</code>.
+המילה DayNight אומרת: האפליקציה עוקבת אחרי הגדרת הטלפון, יום או
+לילה.</p>
+<p>איך עובד מצב לילה: לצד התיקייה <code>⁦res/values⁩</code> יוצרים תיקייה
+<code>⁦res/values-night⁩</code>, ושמים בה <code>⁦colors.xml⁩</code> עם
+<strong>אותם שמות</strong> של צבעים וערכים כהים. כשהטלפון במצב כהה,
+אנדרואיד לוקח את הצבעים מ-values-night. בלי לכתוב שורת Java.</p>
+<p>במפגש 15 של ההשתלמות המרצה הסביר את הבאג הקלאסי: צבע שכתוב ישירות
+כ-#hex ב-layout מתנגש עם ההגדרות שהמשתמש בחר בטלפון. למשל טקסט שחור קבוע
+על רקע שהפך כהה, והטקסט "נעלם". הכלל ליחידה: <strong>אין #hex בקובצי
+layout. רק </strong><code>⁦@color/...⁩</code>, וכל צבע ב-colors.xml קיים
+גם ב-values-night.</p>
+<p>מצב לילה מערכתי קיים מ-Android 10 (API 29). מפעילים אותו בהגדרות,
+תצוגה, עיצוב כהה, או באריח בהגדרות המהירות. ה-minSdk שלנו 28, אז במכשיר
+ישן מאוד פשוט לא יהיה מצב לילה, וזה בסדר. מי שרוצה כפתור "מצב לילה" בתוך
+האפליקציה משתמש ב-<code>⁦AppCompatDelegate.setDefaultNightMode⁩</code> עם
+<code>⁦MODE_NIGHT_YES⁩</code>, <code>⁦MODE_NIGHT_NO⁩</code> או
+<code>⁦MODE_NIGHT_FOLLOW_SYSTEM⁩</code>. זו הרחבה לתלמיד חזק ולא חלק
+מהאפליקציה שלנו.</p>
+<h3 id="הנדסת-אנוש">הנדסת אנוש</h3>
+<p>סעיף 3 במחוון כולל "הנדסת אנוש". במפגש 15 המרצה אמר שעיצוב ותכנות הם
+שני מקצועות נפרדים, והעיצוב הוא נקודת התורפה של התלמידים ("כתב ירוק על
+רקע צהוב"). רשימת בדיקה פשוטה לתלמידים:</p>
+<ul>
+<li>ניגודיות: טקסט כהה על רקע בהיר או להפך. בודקים גם במצב לילה.</li>
+<li>גודל: טקסט רגיל לפחות 16sp, כפתורים לפחות 48dp גובה (ברירת המחדל של
+Button כבר עומדת בזה).</li>
+<li>padding ל-LinearLayout הראשי, כדי שהתוכן לא ייגע בקצה המסך (מפגש
+12).</li>
+<li>עקביות: אותו צבע לכותרות בכל המסכים, אותו מקום לתפריט.</li>
+<li>משוב: כל פעולה נותנת תגובה (Toast, שינוי ברשימה, הודעה כשהרשימה
+ריקה).</li>
+<li>אישור לפני פעולה שאי אפשר לבטל (מחיקה עם AlertDialog).</li>
+<li>עברית: <code>⁦supportsRtl="true"⁩</code>
+ו-<code>⁦marginStart/End⁩</code>, כך שהמסך מתהפך נכון.</li>
+<li>"קבוצת מיקוד": לתת לתלמיד צעיר לנסות את האפליקציה בלי הסבר, ולרשום
+איפה נתקע. אפשר גם לבקש מ-AI ביקורת על צילום מסך (מפגש 15).</li>
+</ul>
+<p>החלטה עיצובית לא רגילה מתקבלת, בתנאי שהתלמיד יודע להסביר אותה
+לבוחן.</p>
+<h2 id="מהלך-השיעורים">מהלך השיעורים</h2>
+<h3 id="שיעור-1-options-menu-קובץ-ה-xml">שיעור 1: Options Menu – קובץ
+ה-XML</h3>
+<p><strong>מטרה:</strong> התלמידים יוצרים קובץ תפריט עם ארבעה פריטים,
+אייקונים ותת־תפריט, ומבינים את showAsAction.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): מראים שלוש אפליקציות מהטלפון של התלמידים (דפדפן, גלריה,
+וואטסאפ) ושואלים "איפה התפריט? מה יש בו? מה מופיע כאייקון ומה מוסתר
+בשלוש נקודות?". מסקנה: פעולות נפוצות כאייקון, נדירות בפנים.</li>
+<li>הדגמה (25): ב-My Visit Diary: קליק ימני על res, New, Android
+Resource Directory, Resource type: menu. קליק ימני על menu, New, Menu
+Resource File, שם <code>⁦main_menu⁩</code>. אחר כך אייקונים: קליק ימני על
+drawable, New, Vector Asset, Clip Art, בוחרים home, help, info, refresh.
+שמות: <code>⁦ic_home⁩</code> וכו'.</li>
+<li>עבודה (45): התלמידים בונים את התפריט באפליקציית התרגול שלהם (יומן
+אימונים, ראו דף העבודה).</li>
+<li>סיכום (10): שאלה: "מה ההבדל בין ifRoom ל-always?" והדגמה של סיבוב
+הטלפון: במצב רוחב יש יותר מקום, ופריטי ifRoom נוספים לפס.</li>
+</ul>
+<p>קובץ התפריט:</p>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;!-- The options menu that every screen gets from BaseActivity --&gt;
+&lt;menu xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot;&gt;
+
+    &lt;item
+        android:id=&quot;@+id/action_home&quot;
+        android:icon=&quot;@drawable/ic_home&quot;
+        android:title=&quot;@string/menu_home&quot;
+        app:showAsAction=&quot;ifRoom&quot; /&gt;
+
+    &lt;item
+        android:id=&quot;@+id/action_refresh&quot;
+        android:icon=&quot;@drawable/ic_refresh&quot;
+        android:title=&quot;@string/menu_refresh&quot;
+        app:showAsAction=&quot;ifRoom&quot; /&gt;
+
+    &lt;item
+        android:id=&quot;@+id/action_guide&quot;
+        android:icon=&quot;@drawable/ic_help&quot;
+        android:title=&quot;@string/menu_guide&quot;
+        app:showAsAction=&quot;never&quot; /&gt;
+
+    &lt;!-- A sub menu: a menu inside an item --&gt;
+    &lt;item
+        android:id=&quot;@+id/action_more&quot;
+        android:title=&quot;@string/menu_more&quot;
+        app:showAsAction=&quot;never&quot;&gt;
+        &lt;menu&gt;
+            &lt;item
+                android:id=&quot;@+id/action_about&quot;
+                android:icon=&quot;@drawable/ic_info&quot;
+                android:title=&quot;@string/menu_about&quot; /&gt;
+            &lt;item
+                android:id=&quot;@+id/action_exit&quot;
+                android:title=&quot;@string/menu_exit&quot; /&gt;
+        &lt;/menu&gt;
+    &lt;/item&gt;
+&lt;/menu&gt;</code></pre>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li><code>⁦xmlns:app⁩</code> בראש הקובץ, ו-<code>⁦app:showAsAction⁩</code>
+ולא <code>⁦android:showAsAction⁩</code>.</li>
+<li>לכל פריט יש title גם אם יש אייקון. ה-title מוצג כשהפריט בתוך שלוש
+הנקודות, ונקרא בקול על ידי TalkBack לעיוורים.</li>
+<li>תת־תפריט הוא <code>⁦menu⁩</code> בתוך <code>⁦item⁩</code>.</li>
+<li>במפגש 11 המרצה המליץ על Vector Asset ולא על Image Asset: תמונה רגילה
+לא מתאימה את הצבע שלה לרקע.</li>
+</ul>
+<h3 id="שיעור-2-options-menu-הקוד">שיעור 2: Options Menu – הקוד</h3>
+<p><strong>מטרה:</strong> התפריט מופיע ומגיב לבחירה.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): "שאלה פתוחה": התפריט מוכן ב-XML, אבל לא מופיע. מה חסר?
+(הקוד שמנפח אותו.)</li>
+<li>הדגמה (25): כותבים את שתי הפעולות ישר ב-MainActivity (עוד לפני
+BaseActivity). Alt+Insert, Override Methods, מקלידים
+onCreateOptionsMenu. אחר כך onOptionsItemSelected. בשלב זה כל פריט מציג
+Toast עם השם שלו.</li>
+<li>ניסוי (10): משנים <code>⁦return true⁩</code>
+ל-<code>⁦return false⁩</code> ומריצים. התפריט נעלם. מחזירים.</li>
+<li>ניסוי (5): כותבים switch עם <code>⁦case R.id.action_home:⁩</code>
+ומראים את השגיאה "Constant expression required". מסבירים למה (רקע למורה)
+ועוברים ל-if.</li>
+<li>עבודה (30): התלמידים כותבים את הקוד באפליקציה שלהם.</li>
+<li>סיכום (10): שקף u07-s04.</li>
+</ul>
+<p>זה הקוד הסופי (שנעבור אליו בשיעור 3 לתוך BaseActivity). כרגע מראים רק
+את שתי הפעולות:</p>
+<pre><code>    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main_menu, menu);
+
+        // The refresh item has a meaning only on the main screen
+        if (!(this instanceof MainActivity)) {
+            menu.findItem(R.id.action_refresh).setVisible(false);
+        }
+        return true; // false = the menu is not shown
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+        // if-else and not switch: in new Android Studio R.id values are not final
+        if (id == R.id.action_home) {
+            openScreen(MainActivity.class);
+            return true;
+        } else if (id == R.id.action_guide) {
+            openScreen(GuideActivity.class);
+            return true;
+        } else if (id == R.id.action_about) {
+            openScreen(AboutActivity.class);
+            return true;
+        } else if (id == R.id.action_exit) {
+            finishAffinity(); // closes all the screens of the app
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }</code></pre>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li><code>⁦getMenuInflater().inflate(...)⁩</code> הופך XML לתפריט, בדיוק
+כמו ש-setContentView הופך layout למסך.</li>
+<li><code>⁦return true⁩</code> בסוף onOptionsItemSelected אומר "טיפלתי
+בבחירה". <code>⁦super⁩</code> בסוף מטפל בכל מה שלא שלנו (למשל חץ
+חזרה).</li>
+<li><code>⁦menu.findItem(...).setVisible(false)⁩</code> מסתיר פריט בקוד.
+במפגש 11 המרצה הראה גם <code>⁦menu.add(...)⁩</code> שמוסיף פריט בקוד בלי
+XML.</li>
+</ul>
+<h3 id="שיעור-3-baseactivity-תפריט-אחד-לכל-המסכים">שיעור 3: BaseActivity
+– תפריט אחד לכל המסכים</h3>
+<p><strong>מטרה:</strong> התלמידים מעבירים את התפריט למחלקת בסיס,
+ומסבירים הורשה ודריסה.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): "יש לנו ארבעה מסכים. כמה פעמים נכתוב את התפריט?" רושמים
+על הלוח את הבעיה של שכפול: כל שינוי בארבעה מקומות.</li>
+<li>הדגמה (30): New, Java Class, שם BaseActivity,
+<code>⁦extends AppCompatActivity⁩</code>. מעבירים (גוזרים) את שתי הפעולות
+מ-MainActivity. משנים את MainActivity
+ל-<code>⁦extends BaseActivity⁩</code>. מריצים: התפריט עדיין שם. כותבים את
+openScreen.</li>
+<li>הדגמה (15): דורסים ב-MainActivity את onOptionsItemSelected רק בשביל
+"רענון", וקוראים ל-super בסוף. מראים מה קורה כששוכחים את ה-super (שאר
+התפריט מפסיק לעבוד).</li>
+<li>עבודה (25): התלמידים יוצרים BaseActivity באפליקציה שלהם.</li>
+<li>סיכום (10): "הסבר לבוחן" בעל פה: כל תלמיד מסביר לשכן בשלושה משפטים
+מה זו BaseActivity.</li>
+</ul>
+<p>openScreen (ההמשך של BaseActivity):</p>
+<pre><code>    // One method for all the menu items: open a screen, unless we are already there
+    protected void openScreen(Class&lt;?&gt; target) {
+        if (getClass() == target) {
+            Toast.makeText(this, R.string.already_here, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Intent intent = new Intent(this, target);
+        // If the screen is already in the stack, go back to it and do not open a second copy
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(intent);
+    }
+}</code></pre>
+<p>הדריסה ב-MainActivity:</p>
+<pre><code>    // Override: MainActivity adds the refresh item, the rest stays in BaseActivity
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.action_refresh) {
+            Fragment current = getSupportFragmentManager().findFragmentById(R.id.fragmentContainer);
+            if (current instanceof VisitsListFragment) {
+                ((VisitsListFragment) current).loadVisits();
+            } else {
+                showFragment(new VisitsListFragment(), false);
+            }
+            Toast.makeText(context, R.string.list_refreshed, Toast.LENGTH_SHORT).show();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+}</code></pre>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>BaseActivity לא נכנסת ל-Manifest. אם תלמיד מוסיף אותה, זה לא מזיק,
+אבל זה סימן שלא הבין.</li>
+<li><code>⁦getClass() == target⁩</code> משווה את סוג המסך הנוכחי לסוג
+המבוקש. אין צורך לפתוח את המסך שאנחנו כבר בו.</li>
+<li><code>⁦MainActivity.class⁩</code> הוא "הסוג עצמו" כפרמטר. אותו דבר
+שכתבנו ב-<code>⁦new Intent(context, TestActivity.class)⁩</code> ביחידה
+3.</li>
+<li>דריסה + super = המסך מוסיף התנהגות בלי לאבד את מה שירש.</li>
+</ul>
+<h3 id="שיעור-4-מסך-מדריך-למשתמש-ומסך-אודות">שיעור 4: מסך מדריך למשתמש
+ומסך אודות</h3>
+<p><strong>מטרה:</strong> לכל אפליקציה יש מדריך ואודות שנגישים מכל מסך.
+התלמידים כותבים טקסט ברור למשתמש.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (15): קוראים יחד מדריך גרוע ("לוחצים על הכפתור ואז זה עובד")
+ומדריך טוב (קצר, לפי משימות, עם שמות הכפתורים כמו שהם במסך). מה
+ההבדל?</li>
+<li>הדגמה (20): New, Activity, Empty Views Activity, GuideActivity.
+מוחקים EdgeToEdge, משנים ל-<code>⁦extends BaseActivity⁩</code>. ב-XML:
+ScrollView, בתוכו LinearLayout, בתוכו זוגות כותרת וטקסט. כל הטקסט
+ב-strings.xml. אותו דבר ל-AboutActivity.</li>
+<li>עבודה (45): כל תלמיד כותב מדריך של 4–5 סעיפים לאפליקציית התרגול שלו,
+וגם מעתיק אותו לקובץ "ספר הפרויקט" שלו.</li>
+<li>סיכום (10): מחליפים טלפונים בזוגות: השכן מנסה את האפליקציה רק לפי
+המדריך.</li>
+</ul>
+<p>ה-Java של המדריך קצר מאוד:</p>
+<pre><code>package com.myschool.visitdiary;
+
+import android.os.Bundle;
+
+// User guide screen. All the text is in strings.xml, so it is easy to fix and to copy to the project book.
+public class GuideActivity extends BaseActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_guide);
+    }
+}</code></pre>
+<p>ה-layout של המדריך, הסעיף הראשון. ארבעת הסעיפים הבאים באותו מבנה,
+ובסוף נסגרים <code>⁦&lt;/LinearLayout&gt;⁩</code>
+ו-<code>⁦&lt;/ScrollView&gt;⁩</code> (הקובץ המלא בתיקיית הקוד):</p>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;!-- ScrollView: the guide is longer than the screen --&gt;
+&lt;ScrollView xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    android:background=&quot;@color/screen_bg&quot;&gt;
+
+    &lt;LinearLayout
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:orientation=&quot;vertical&quot;
+        android:padding=&quot;16dp&quot;&gt;
+
+        &lt;TextView
+            android:layout_width=&quot;match_parent&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;12dp&quot;
+            android:text=&quot;@string/guide_head_1&quot;
+            android:textColor=&quot;@color/brand&quot;
+            android:textSize=&quot;20sp&quot;
+            android:textStyle=&quot;bold&quot; /&gt;
+
+        &lt;TextView
+            android:layout_width=&quot;match_parent&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;4dp&quot;
+            android:text=&quot;@string/guide_text_1&quot;
+            android:textColor=&quot;@color/text_main&quot;
+            android:textSize=&quot;17sp&quot; /&gt;</code></pre>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>ל-ScrollView מותר ילד אחד בלבד.</li>
+<li><code>⁦\"⁩</code> בתוך strings.xml כדי לכתוב מרכאות. גרש בודד (') צריך
+<code>⁦\'⁩</code>, אחרת יש שגיאת בנייה.</li>
+<li><code>⁦android:label⁩</code> ב-Manifest קובע את הכותרת בפס העליון של
+כל מסך.</li>
+<li>המדריך באפליקציה והמדריך בספר הם אותו טקסט. במפגש 15 המרצה אמר:
+"המדריך למשתמש נכתב גם לספר וגם כמסך בתוך האפליקציה". ספר שנכתב ביומיים
+האחרונים יוצא "מצומק", ולכן כותבים עכשיו.</li>
+</ul>
+<h3 id="שיעור-5-popupmenu-ומחיקה">שיעור 5: PopupMenu ומחיקה</h3>
+<p><strong>מטרה:</strong> לחיצה ארוכה על ביקור פותחת תפריט קטן. "מחיקה"
+מבקשת אישור ומוחקת מהמסד.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): חזרה על AlertDialog מיחידה 4 ועל deleteVisit מיחידה 6.
+"מה חסר כדי שהמשתמש יוכל למחוק ביקור אחד?"</li>
+<li>הדגמה (30): קובץ <code>⁦visit_popup.xml⁩</code>,
+setOnItemLongClickListener, showPopup, confirmDelete. בשלב זה הרשימה עוד
+ב-Activity רגילה או כבר ב-Fragment, לפי הקצב של הכיתה. הקוד למטה כבר
+בתוך VisitsListFragment של שיעור 6.</li>
+<li>עבודה (40): התלמידים מוסיפים PopupMenu לרשימה שלהם.</li>
+<li>סיכום (10): הזכרת ContextMenu כחלופה, בלי קוד.</li>
+</ul>
+<p>קובץ התפריט הקטן <code>⁦visit_popup.xml⁩</code> בנוי כמו main_menu, עם
+שני פריטים: <code>⁦popup_details⁩</code> ו-<code>⁦popup_delete⁩</code>, בלי
+אייקונים ובלי showAsAction.</p>
+<p>הלחיצה הארוכה (בתוך initComponents של הרשימה):</p>
+<pre><code>        lvVisits.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+            @Override
+            public boolean onItemLongClick(AdapterView&lt;?&gt; parent, View itemView, int position, long id) {
+                showPopup(itemView, visits.get(position));
+                return true; // true = the long click was handled, do not also run a normal click
+            }
+        });</code></pre>
+<p>ה-PopupMenu והמחיקה:</p>
+<pre><code>    // PopupMenu: a small menu next to the item that was long-clicked
+    private void showPopup(View anchor, final Visit visit) {
+        PopupMenu popup = new PopupMenu(context, anchor);
+        popup.getMenuInflater().inflate(R.menu.visit_popup, popup.getMenu());
+        popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
+            @Override
+            public boolean onMenuItemClick(MenuItem item) {
+                if (item.getItemId() == R.id.popup_details) {
+                    openDetails(visit);
+                    return true;
+                } else if (item.getItemId() == R.id.popup_delete) {
+                    confirmDelete(visit);
+                    return true;
+                }
+                return false;
+            }
+        });
+        popup.show();
+    }
+
+    private void confirmDelete(final Visit visit) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        builder.setTitle(R.string.delete_title);
+        builder.setMessage(context.getString(R.string.delete_message, visit.getPlaceName()));
+        builder.setPositiveButton(R.string.yes_delete, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                db.deleteVisit(visit.getId());
+                Toast.makeText(context, R.string.deleted, Toast.LENGTH_SHORT).show();
+                loadVisits();
+            }
+        });
+        builder.setNegativeButton(R.string.cancel, null);
+        builder.show();
+    }</code></pre>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li><code>⁦final Visit visit⁩</code> בפרמטר: משתנה שמשתמשים בו בתוך מחלקה
+פנימית (המאזין) חייב להיות final, או לפחות לא להשתנות. נחזור על זה הרבה
+ביחידה 8.</li>
+<li><code>⁦return true⁩</code> בלחיצה הארוכה. עם false תיפתח גם לחיצה
+רגילה, כלומר גם התפריט וגם מסך הפרטים.</li>
+<li>אחרי מחיקה קוראים שוב ל-loadVisits, אחרת הביקור נשאר על המסך אף
+שנמחק מהמסד.</li>
+<li><code>⁦setNegativeButton(R.string.cancel, null)⁩</code>: מאזין null
+פשוט סוגר את הדיאלוג.</li>
+</ul>
+<h3 id="שיעור-6-fragment-ראשון">שיעור 6: Fragment ראשון</h3>
+<p><strong>מטרה:</strong> התלמידים מבינים מה זה Fragment, יוצרים
+FrameLayout ו-Fragment ראשון שמוצג בו.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (15): אנלוגיית "חדר עם טלוויזיה" (רקע למורה). מראים בטלפון
+אפליקציה שבה החלק העליון נשאר וחלק המסך מתחלף.</li>
+<li>הדגמה (30): עורכים את activity_main: שורת כפתורים ו-FrameLayout עם
+<code>⁦layout_weight="1"⁩</code>. New, Fragment, Fragment (Blank), שם
+VisitsListFragment. מוחקים את כל הקוד המיותר ומשאירים onCreateView.
+מעבירים את הרשימה מה-Activity ל-Fragment. בשלב זה מציגים אותו עם replace
+פשוט.</li>
+<li>עבודה (35): התלמידים יוצרים את WorkoutListFragment באפליקציית
+התרגול.</li>
+<li>סיכום (10): טבלת ההבדלים בין Activity ל-Fragment (מהרקע) על
+הלוח.</li>
+</ul>
+<p>ה-layout של המסך הראשי:</p>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    android:background=&quot;@color/screen_bg&quot;
+    android:orientation=&quot;vertical&quot;
+    android:padding=&quot;16dp&quot;&gt;
+
+    &lt;!-- Row of buttons that switch fragments --&gt;
+    &lt;LinearLayout
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:orientation=&quot;horizontal&quot;&gt;
+
+        &lt;Button
+            android:id=&quot;@+id/bAllVisits&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginEnd=&quot;8dp&quot;
+            android:layout_weight=&quot;1&quot;
+            android:text=&quot;@string/b_all_visits&quot; /&gt;
+
+        &lt;Button
+            android:id=&quot;@+id/bSummary&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_weight=&quot;1&quot;
+            android:text=&quot;@string/b_summary&quot; /&gt;
+    &lt;/LinearLayout&gt;
+
+    &lt;!-- The empty place where fragments are shown --&gt;
+    &lt;FrameLayout
+        android:id=&quot;@+id/fragmentContainer&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;0dp&quot;
+        android:layout_marginTop=&quot;12dp&quot;
+        android:layout_weight=&quot;1&quot; /&gt;
+&lt;/LinearLayout&gt;</code></pre>
+<p>ה-Fragment של הרשימה, החלק העליון:</p>
+<pre><code>// A fragment = a piece of screen with its own XML and Java. It lives inside an Activity.
+public class VisitsListFragment extends Fragment {
+
+    Context context;
+    ListView lvVisits;
+    TextView tvEmpty;
+    ArrayList&lt;Visit&gt; visits;
+    HelpDB db;
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        // A fragment has no setContentView: it inflates its XML and returns the View
+        View view = inflater.inflate(R.layout.fragment_visits_list, container, false);
+        context = requireContext();
+        db = new HelpDB(context);
+        initComponents(view);
+        loadVisits();
+        return view;
+    }
+
+    private void initComponents(View view) {
+        // In a fragment: view.findViewById, not findViewById
+        lvVisits = view.findViewById(R.id.lvVisits);
+        tvEmpty = view.findViewById(R.id.tvEmpty);
+
+        lvVisits.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView&lt;?&gt; parent, View itemView, int position, long id) {
+                openDetails(visits.get(position));
+            }
+        });</code></pre>
+<p>וטעינת הרשימה:</p>
+<pre><code>    // Public, so MainActivity can call it from the refresh item in the menu
+    public void loadVisits() {
+        visits = db.getAllVisits(); // in unit 8 this moves to a background thread
+        ArrayAdapter&lt;Visit&gt; adapter = new ArrayAdapter&lt;&gt;(context,
+                R.layout.row_text, visits);
+        lvVisits.setAdapter(adapter);
+        tvEmpty.setVisibility(visits.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    private void openDetails(Visit visit) {
+        // The fragment asks its Activity to switch fragments
+        MainActivity activity = (MainActivity) requireActivity();
+        activity.showFragment(VisitDetailsFragment.newInstance(visit), true);
+    }</code></pre>
+<p>שורה לרשימה: הקובץ <code>⁦row_text.xml⁩</code> הוא TextView אחד
+(ArrayAdapter דורש layout שכולו TextView). אנחנו משתמשים בו ולא
+ב-<code>⁦android.R.layout.simple_list_item_1⁩</code>, כדי שצבע הטקסט יבוא
+מ-colors.xml ויעבוד גם בלילה.</p>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>ב-Fragment אין setContentView. יש inflate והחזרת ה-View.</li>
+<li><code>⁦view.findViewById⁩</code>. בלי ה-<code>⁦view.⁩</code> יש שגיאת
+קומפילציה, כי ל-Fragment אין findViewById משלו.</li>
+<li><code>⁦inflate(..., container, false)⁩</code>: ה-false אומר "אל תחבר
+לבד, ה-FragmentManager יחבר". עם true האפליקציה קורסת.</li>
+<li><code>⁦context = requireContext()⁩</code> רק בתוך onCreateView ואחריו,
+לא בשורת ההצהרה על השדה (שם עוד אין Context).</li>
+<li>DemoData ממלא כמה ביקורים כשהמסד ריק, כדי שכל שיעור יתחיל עם רשימה
+מלאה.</li>
+</ul>
+<h3 id="שיעור-7-החלפת-fragments-ו-back-stack">שיעור 7: החלפת Fragments
+ו-Back Stack</h3>
+<p><strong>מטרה:</strong> כפתורים מחליפים Fragments בפעולה אחת, וכפתור
+Back עובד נכון.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): "מה יקרה?" (שקף u07-s10): לוחצים "סיכום" ואז Back, בלי
+addToBackStack.</li>
+<li>הדגמה (25): כותבים showFragment עם פרמטר boolean. מחברים שני
+כפתורים. מוסיפים SummaryFragment (משתמש ב-getSummaryPerPlace מיחידה 6).
+מריצים ולוחצים Back.</li>
+<li>ניסוי (10): מוחקים את <code>⁦if (savedInstanceState == null)⁩</code>,
+מסובבים את הטלפון כמה פעמים ומראים שה-Fragments נערמים. מחזירים.</li>
+<li>עבודה (35): התלמידים מוסיפים AddWorkoutFragment ומחברים אותו.</li>
+<li>סיכום (10): כל תלמיד כותב על פתק את חמשת השלבים של transaction בסדר
+הנכון.</li>
+</ul>
+<p>ההתחלה: שדות, onCreate וה-Fragment הראשון.</p>
+<pre><code>// One Activity, many Fragments: the buttons switch what is shown in fragmentContainer.
+public class MainActivity extends BaseActivity {
+
+    Context context = MainActivity.this;
+    Button bAllVisits, bSummary;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        initComponents();
+
+        // Sample data so the lesson starts with a full list (only if the DB is empty)
+        DemoData.fillIfEmpty(new HelpDB(context));
+
+        // First fragment. After rotation Android restores the fragment by itself.
+        if (savedInstanceState == null) {
+            showFragment(new VisitsListFragment(), false);
+        }
+    }</code></pre>
+<p>הכפתורים ופעולת ההחלפה. שני הכפתורים קוראים לאותה פעולה, ורק הפרמטרים
+שונים:</p>
+<pre><code>    private void initComponents() {
+        bAllVisits = findViewById(R.id.bAllVisits);
+        bSummary = findViewById(R.id.bSummary);
+
+        bAllVisits.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showFragment(new VisitsListFragment(), false);
+            }
+        });
+
+        bSummary.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showFragment(new SummaryFragment(), true);
+            }
+        });
+    }
+
+    // One method for every button: gets the fragment to show as a parameter
+    public void showFragment(Fragment fragment, boolean addToBackStack) {
+        FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
+        ft.replace(R.id.fragmentContainer, fragment);
+        if (addToBackStack) {
+            ft.addToBackStack(null); // Back returns to the previous fragment
+        }
+        ft.commit();
+    }</code></pre>
+<p>ה-Fragment של הסיכום (<code>⁦SummaryFragment.java⁩</code>) קצר במיוחד:
+onCreateView מנפח layout עם ListView, קורא
+ל-<code>⁦getSummaryPerPlace()⁩</code> ומציג את השורות ב-ArrayAdapter.</p>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>פעולה אחת לכל הכפתורים. במפגש 14 המרצה הזכיר כבאג נפוץ "כל כפתור עם
+מאזין משלו וקוד כפול".</li>
+<li>בלי commit לא קורה כלום, בלי הודעת שגיאה. זה קשה לדבג.</li>
+<li><code>⁦findFragmentById(R.id.fragmentContainer)⁩</code> מחזיר את
+ה-Fragment שמוצג עכשיו. השתמשנו בזה בפריט "רענון".</li>
+<li>בשלב הזה DB נקרא ב-UI Thread. זה בסדר לטבלאות קטנות, וביחידה 8 נעביר
+את זה לרקע.</li>
+</ul>
+<h3 id="שיעור-8-העברת-נתונים-ל-fragment-עם-bundle">שיעור 8: העברת נתונים
+ל-Fragment עם Bundle</h3>
+<p><strong>מטרה:</strong> לחיצה על ביקור פותחת Fragment של פרטים,
+והביקור עובר אליו ב-Bundle.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): חזרה על putExtra ו-getSerializableExtra מיחידה 4:
+"המעטפה". "ל-Fragment אין Intent. איך נשלח לו ביקור?"</li>
+<li>הדגמה (30): VisitDetailsFragment עם newInstance, getArguments,
+וכפתור חזרה עם popBackStack. בכתיבה מסבירים למה לא בנאי עם פרמטר.</li>
+<li>עבודה (35): WorkoutDetailsFragment באפליקציית התרגול.</li>
+<li>סיכום (15): ViewPager2 כאזכור: מראים אפליקציה עם לשוניות ומסבירים
+שזה "Fragments שמתחלפים בהחלקה", סעיף 10 במחוון.</li>
+</ul>
+<pre><code>// Shows one visit. The visit arrives in a Bundle, like putExtra in an Intent.
+public class VisitDetailsFragment extends Fragment {
+
+    Context context;
+    TextView tvPlace, tvAddress, tvDate, tvDuration, tvNotes;
+    Button bBack;
+
+    // &quot;Factory&quot; method: builds the fragment and puts the visit in its envelope (Bundle)
+    public static VisitDetailsFragment newInstance(Visit visit) {
+        VisitDetailsFragment fragment = new VisitDetailsFragment();
+        Bundle args = new Bundle();
+        args.putSerializable(AllConstants.KEY_VISIT, visit);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_visit_details, container, false);
+        context = requireContext();
+        initComponents(view);
+
+        // Open the envelope
+        Bundle args = getArguments();
+        if (args != null) {
+            Visit visit = (Visit) args.getSerializable(AllConstants.KEY_VISIT);
+            showVisit(visit);
+        }
+        return view;
+    }</code></pre>
+<p>כפתור החזרה והצגת הנתונים:</p>
+<pre><code>    private void initComponents(View view) {
+        tvPlace = view.findViewById(R.id.tvPlace);
+        tvAddress = view.findViewById(R.id.tvAddress);
+        tvDate = view.findViewById(R.id.tvDate);
+        tvDuration = view.findViewById(R.id.tvDuration);
+        tvNotes = view.findViewById(R.id.tvNotes);
+        bBack = view.findViewById(R.id.bBack);
+
+        bBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Same as the Back key: take the top fragment off the back stack
+                getParentFragmentManager().popBackStack();
+            }
+        });
+    }
+
+    private void showVisit(Visit visit) {
+        tvPlace.setText(context.getString(R.string.details_place, visit.getPlaceName()));
+        tvAddress.setText(context.getString(R.string.details_address, visit.getAddress()));
+        tvDate.setText(context.getString(R.string.details_date, visit.getDisplayDate(), visit.getTime()));
+        tvDuration.setText(context.getString(R.string.details_duration, visit.getDuration()));
+        tvNotes.setText(context.getString(R.string.details_notes, visit.getNotes()));
+    }
+}</code></pre>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>המפתח <code>⁦AllConstants.KEY_VISIT⁩</code> משמש גם ב-putSerializable
+וגם ב-getSerializable. מפתח אחד, בקבוע אחד.</li>
+<li><code>⁦getString(R.string.details_place, visit.getPlaceName())⁩</code>:
+מחרוזת עם <code>⁦%1$s⁩</code> ב-strings.xml, והערך נכנס במקום. ככה גם
+המילה "מקום:" מתורגמת וגם הנתון מוצג.</li>
+<li><code>⁦getSerializable(String)⁩</code> מסומן כ-deprecated מ-API 33.
+הוא עדיין עובד. הגרסה החדשה מקבלת גם את המחלקה, אבל רק מ-API 33,
+וה-minSdk שלנו 28.</li>
+<li>ההמרה <code>⁦(MainActivity) requireActivity()⁩</code>: פשוטה, ומוכנה
+כתשובה לבוחן. חלופה מקצועית: ממשק.</li>
+</ul>
+<h3 id="שיעור-9-theme-צבעים-מצב-לילה-והנדסת-אנוש">שיעור 9: Theme, צבעים,
+מצב לילה והנדסת אנוש</h3>
+<p><strong>מטרה:</strong> האפליקציה נראית טוב ביום ובלילה, וכל תלמיד
+בודק את האפליקציה שלו מול רשימת הנדסת אנוש.</p>
+<p><strong>מהלך (90 דקות):</strong></p>
+<ul>
+<li>פתיחה (10): מפעילים במכשיר עיצוב כהה (הגדרות, תצוגה). פותחים
+אפליקציה של תלמיד שכתב #000000 ב-layout. הטקסט נעלם. "למה?"</li>
+<li>הדגמה (25): colors.xml עם שמות לפי תפקיד (brand, screen_bg,
+text_main) ולא לפי צבע (blue, white). יוצרים תיקייה values-night (קליק
+ימני על res, New, Android Resource Directory, Qualifier: Night Mode,
+Night). מעתיקים colors.xml ומשנים ערכים. themes.xml מחבר את הצבעים
+ל-Theme.</li>
+<li>עבודה (40): כל תלמיד: מחליף כל #hex ב-layout ב-@color, מוסיף
+values-night, בודק ביום ובלילה, ועובר על רשימת הנדסת האנוש עם שכן
+("קבוצת מיקוד" קטנה).</li>
+<li>סיכום (15): שקף באגים נפוצים וכרטיס יציאה.</li>
+</ul>
+<pre><code>&lt;resources&gt;
+    &lt;!-- Day colors. Every name here has a night version in values-night/colors.xml --&gt;
+    &lt;color name=&quot;brand&quot;&gt;#1565C0&lt;/color&gt;
+    &lt;color name=&quot;on_brand&quot;&gt;#FFFFFF&lt;/color&gt;
+    &lt;color name=&quot;accent&quot;&gt;#FF8F00&lt;/color&gt;
+    &lt;color name=&quot;screen_bg&quot;&gt;#F5F7FA&lt;/color&gt;
+    &lt;color name=&quot;card_bg&quot;&gt;#FFFFFF&lt;/color&gt;
+    &lt;color name=&quot;text_main&quot;&gt;#1C1C1E&lt;/color&gt;
+    &lt;color name=&quot;text_soft&quot;&gt;#5F6368&lt;/color&gt;
+&lt;/resources&gt;</code></pre>
+<p>הקובץ <code>⁦res/values-night/colors.xml⁩</code> מכיל בדיוק את אותם
+שבעה שמות, עם ערכים כהים לרקע (<code>⁦#121212⁩</code>) ובהירים לטקסט
+(<code>⁦#ECECEC⁩</code>).</p>
+<pre><code>&lt;resources&gt;
+    &lt;!-- DayNight = the theme follows the phone setting (light or dark) --&gt;
+    &lt;style name=&quot;Theme.VisitDiary&quot; parent=&quot;Theme.Material3.DayNight.DarkActionBar&quot;&gt;
+        &lt;item name=&quot;colorPrimary&quot;&gt;@color/brand&lt;/item&gt;
+        &lt;item name=&quot;colorOnPrimary&quot;&gt;@color/on_brand&lt;/item&gt;
+        &lt;item name=&quot;colorSecondary&quot;&gt;@color/accent&lt;/item&gt;
+        &lt;item name=&quot;android:colorBackground&quot;&gt;@color/screen_bg&lt;/item&gt;
+    &lt;/style&gt;
+&lt;/resources&gt;</code></pre>
+<p><strong>מה מדגישים:</strong></p>
+<ul>
+<li>שמות לפי תפקיד: אם קוראים לצבע <code>⁦white⁩</code>, בלילה הוא יהיה
+שחור והשם ישקר.</li>
+<li>רק colors.xml מוכפל. themes.xml אחד מספיק, כי הוא מפנה לשמות.</li>
+<li>במכשיר עם Android 9 (API 28) אין עיצוב כהה מערכתי. זה לא באג.</li>
+<li>מי שרוצה מתג "מצב לילה" בתוך האפליקציה:
+<code>⁦AppCompatDelegate.setDefaultNightMode⁩</code> (הרחבה, ראו
+רקע).</li>
+</ul>
+<h2 id="מה-ישתבש">מה ישתבש</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תקלה</th>
+<th>מה רואים</th>
+<th>הסיבה</th>
+<th>התיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>התפריט לא מופיע</td>
+<td>אין שלוש נקודות ואין אייקונים</td>
+<td>חסר <code>⁦return true⁩</code> ב-onCreateOptionsMenu, או Theme בלי
+Action Bar (NoActionBar)</td>
+<td>להחזיר true. לבדוק ש-parent של ה-Theme הוא DarkActionBar או
+ActionBar</td>
+</tr>
+<tr class="even">
+<td>האייקון לא בפס העליון</td>
+<td>הפריט מופיע רק בשלוש הנקודות</td>
+<td>נכתב <code>⁦android:showAsAction⁩</code> במקום
+<code>⁦app:showAsAction⁩</code>, או חסר xmlns:app</td>
+<td>להוסיף <code>⁦xmlns:app⁩</code> ולהחליף ל-<code>⁦app:⁩</code></td>
+</tr>
+<tr class="odd">
+<td>שגיאת קומפילציה ב-switch</td>
+<td>Constant expression required</td>
+<td>ב-AGP 8 השדות ב-R לא final</td>
+<td>לעבור ל-if ו-else if</td>
+</tr>
+<tr class="even">
+<td>פריט בתפריט ריק</td>
+<td>פריט בלי טקסט בשלוש הנקודות</td>
+<td>אין title לפריט</td>
+<td>להוסיף <code>⁦android:title="@string/..."⁩</code></td>
+</tr>
+<tr class="odd">
+<td>אייקון בצבע לא נכון</td>
+<td>ריבוע או אייקון כהה על פס כהה</td>
+<td>נוצר עם Image Asset ולא Vector Asset</td>
+<td>ליצור מחדש עם Vector Asset (Clip Art)</td>
+</tr>
+<tr class="even">
+<td>שאר התפריט הפסיק לעבוד במסך אחד</td>
+<td>רק "רענון" עובד</td>
+<td>דריסה של onOptionsItemSelected בלי <code>⁦super⁩</code> בסוף</td>
+<td>להוסיף <code>⁦return super.onOptionsItemSelected(item);⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦findViewById⁩</code> אדום ב-Fragment</td>
+<td>Cannot resolve method</td>
+<td>ל-Fragment אין findViewById</td>
+<td><code>⁦view.findViewById⁩</code> על ה-View מ-inflate</td>
+</tr>
+<tr class="even">
+<td>קריסה ב-inflate</td>
+<td>IllegalStateException: The specified child already has a parent</td>
+<td>נכתב <code>⁦true⁩</code> בפרמטר השלישי של inflate</td>
+<td><code>⁦inflate(R.layout.x, container, false)⁩</code></td>
+</tr>
+<tr class="odd">
+<td>Fragment לא מופיע</td>
+<td>המסגרת ריקה</td>
+<td>שכחו <code>⁦commit()⁩</code>, או id לא נכון ב-replace</td>
+<td>להוסיף commit, לבדוק את id המסגרת</td>
+</tr>
+<tr class="even">
+<td>Back יוצא מהאפליקציה</td>
+<td>במקום לחזור לרשימה האפליקציה נסגרת</td>
+<td>אין <code>⁦addToBackStack⁩</code></td>
+<td>להוסיף addToBackStack(null) במעבר הזה</td>
+</tr>
+<tr class="odd">
+<td>Fragments נערמים אחרי סיבוב</td>
+<td>שני Fragments אחד על השני, או רשימה כפולה</td>
+<td>ה-Fragment הראשון נוסף בכל onCreate</td>
+<td>לעטוף ב-<code>⁦if (savedInstanceState == null)⁩</code></td>
+</tr>
+<tr class="even">
+<td>NullPointerException ב-getArguments</td>
+<td>קריסה בפתיחת מסך הפרטים</td>
+<td>יצרו <code>⁦new VisitDetailsFragment()⁩</code> בלי newInstance</td>
+<td>לפתוח רק דרך newInstance, ולבדוק <code>⁦args != null⁩</code></td>
+</tr>
+<tr class="odd">
+<td>ClassCastException ב-requireActivity</td>
+<td>קריסה כשלוחצים על פריט</td>
+<td>ה-Fragment הוצב ב-Activity אחרת מ-MainActivity</td>
+<td>לבדוק איפה ה-Fragment מוצב, או לעבור לממשק</td>
+</tr>
+<tr class="even">
+<td>טקסט נעלם במצב לילה</td>
+<td>מסך שחור עם טקסט שחור</td>
+<td>צבע #hex קבוע ב-layout</td>
+<td>להעביר ל-colors.xml ולהוסיף values-night</td>
+</tr>
+<tr class="odd">
+<td>שגיאת בנייה ב-strings.xml</td>
+<td>Apostrophe not preceded by \</td>
+<td>גרש בודד בטקסט עברי (למשל י'), או מרכאות של קיצור</td>
+<td>לכתוב <code>⁦\'⁩</code> ו-<code>⁦\"⁩</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="שאלות-שהתלמידים-ישאלו">שאלות שהתלמידים ישאלו</h2>
+<p><strong>למה צריך גם title וגם icon לפריט?</strong> ה-icon מוצג בפס,
+ה-title מוצג בשלוש הנקודות, כשלוחצים לחיצה ארוכה על האייקון, ונקרא על
+ידי TalkBack.</p>
+<p><strong>אפשר תפריט המבורגר (שלושה פסים בצד)?</strong> כן, זה
+Navigation Drawer. הוא דורש DrawerLayout ו-NavigationView מספריית
+Material. זו הרחבה לתלמיד חזק. ב-Options Menu אפשר לעשות את כל מה שצריך
+לבגרות.</p>
+<p><strong>מה ההבדל בין Fragment ל-Activity נוספת? למה לא פשוט עוד
+מסך?</strong> Activity היא מסך שלם עם מחזור חיים משלו. Fragment הוא חלק
+של מסך: חלק מהמסך נשאר (כפתורים, כותרת), וחלק מתחלף. זה מהיר יותר, שומר
+על אותו תפריט, ומאפשר שני Fragments במסך אחד בטאבלט.</p>
+<p><strong>צריך להצהיר על Fragment ב-Manifest?</strong> לא. רק Activity,
+Service ו-BroadcastReceiver (שנלמד ביחידה 8 וב-10).</p>
+<p><strong>למה לא לכתוב בנאי ל-Fragment שמקבל Visit?</strong> כי
+אנדרואיד בונה Fragment מחדש עם בנאי ריק (למשל אחרי סיבוב), והנתונים
+מהבנאי יאבדו. Bundle ב-setArguments נשמר.</p>
+<p><strong>ה-AI אמר לי להשתמש ב-ViewModel ולא ב-Bundle. מי
+צודק?</strong> שניהם. ViewModel היא הדרך המקצועית לשתף נתונים בין
+Fragments. Bundle היא הדרך הפשוטה להעביר נתון אחד ל-Fragment חדש. במפגש
+12 המרצה בחר Bundle כי הוא דומה ל-Intent, והכי חשוב שתדעו להסביר את מה
+שכתבתם.</p>
+<p><strong>BaseActivity לא מופיעה ב-Manifest. זה לא יקרוס?</strong> לא.
+ה-Manifest צריך רק מסכים שנפתחים עם Intent. אף אחד לא פותח את
+BaseActivity עצמה.</p>
+<h2 id="ai-בשיעור">AI בשיעור</h2>
+<ul>
+<li><strong>מתי מותר:</strong> אחרי שהתלמיד בנה בעצמו את התפריט הראשון
+ואת ה-Fragment הראשון. לא לפני. מטרת השיעורים 1, 2 ו-6 היא שהתלמיד יעבור
+את הצעדים בידיים.</li>
+<li><strong>הסבר קוד:</strong> במפגש 11 המרצה השתמש ב-Gemini שבתוך
+Android Studio כדי להסביר קוד של תפריט. אפשר לסמן את
+onOptionsItemSelected ולבקש "Explain this code". כשתלמיד שואל שאלה, אפשר
+לענות "תשאל את ה-AI", ואחר כך לבקש ממנו להסביר לכיתה.</li>
+<li><strong>פרומפט מומלץ:</strong> "אני תלמיד בכיתה י"א, לא מתכנת
+מקצועי. אני כותב אפליקציית אנדרואיד ב-Java, בלי Kotlin, בלי ViewModel
+ובלי Navigation Component. תסביר לי איך להעביר אובייקט Serializable
+ל-Fragment עם Bundle ו-setArguments, בקוד פשוט עם מאזינים מלאים ולא
+lambda." במפגש 12 המרצה הסביר שבלי "אני תלמיד" ה-AI נותן את הפתרון
+"המקצועי" ולא את הפשוט.</li>
+<li><strong>Fix with AI</strong> מותר על שגיאה בשורה אדומה, בתנאי
+שהתלמיד כותב בהערה מה היה לא בסדר. דוגמה: "// AI: inflate had true
+instead of false".</li>
+<li><strong>ביקורת עיצוב:</strong> במפגש 15 המרצה הציע להעלות צילום מסך
+ל-AI ולבקש המלצות. פרומפט: "זה צילום מסך של אפליקציה שתלמיד בי"א בנה. תן
+5 הערות על קריאות, ניגודיות וסדר, בלי לשנות את הרעיון."</li>
+<li><strong>מדריך למשתמש:</strong> אפשר לבקש מ-AI לשפר ניסוח של מדריך
+שהתלמיד כתב, לא לכתוב אותו מאפס. השימוש מתועד בביבליוגרפיה של הספר.</li>
+</ul>
+<h2 id="קשר-למחוון-ולבחינה">קשר למחוון ולבחינה</h2>
+<ul>
+<li><strong>סעיף 3 (חובה):</strong> ממשק עם כמה מסכים או Fragments
+והנדסת אנוש. היחידה הזאת היא הבסיס שלו.</li>
+<li><strong>סעיף 4 (חובה):</strong> אירועים: בחירה בתפריט, לחיצה ארוכה,
+בחירה ב-PopupMenu, כפתור Back.</li>
+<li><strong>סעיף 10:</strong> ViewPager עם Fragments (אזכור, הרחבה
+אפשרית).</li>
+<li><strong>סעיף 12:</strong> OOP: הורשה (BaseActivity, Fragment), דריסה
+ופולימורפיזם, פעולה סטטית newInstance.</li>
+<li><strong>סעיף 13:</strong> תפריטים ודיאלוגים. במפגש 11 המרצה אמר
+שתפריט לא חובה (אפשר דיאלוג), ושבוחן שלא רואה תפריט ישאל "שמעת על תפריט?
+איפה אפשר להוסיף?" בלי להוריד ציון. בפועל קל לקבל את הנקודות.</li>
+<li><strong>התיק:</strong> מדריך למשתמש (10 נקודות מתוך התוכן), ובפרק
+הארכיטקטורה: תרשים Activities ו-Fragments, ולכל אחד צילום מסך, משתנים
+ופעולות.</li>
+</ul>
+<p>שאלות שבוחן יכול לשאול:</p>
+<ol type="1">
+<li><strong>"למה יש לך מחלקה BaseActivity? מה היא עושה?"</strong> תשובה:
+היא מחלקת בסיס שיורשת מ-AppCompatActivity, וכל המסכים יורשים ממנה.
+התפריט נכתב בה פעם אחת, אז כל שינוי בתפריט נעשה במקום אחד. זו הורשה,
+ומסך שצריך פריט נוסף דורס את onOptionsItemSelected וקורא ל-super.</li>
+<li><strong>"מה יקרה אם תחזיר false ב-onCreateOptionsMenu?"</strong>
+התפריט לא יוצג.</li>
+<li><strong>"תוסיף לתפריט פריט 'הגדרות' שפותח Toast."</strong> (הרחבה
+חיה) מוסיפים item ב-main_menu.xml עם id, title ו-showAsAction="never",
+ומוסיפים else if ב-BaseActivity עם Toast. כל המסכים מקבלים את הפריט בבת
+אחת.</li>
+<li><strong>"מה ההבדל בין replace ל-add, ולמה addToBackStack?"</strong>
+replace מחליף את מה שבמסגרת, add מוסיף מעליו. addToBackStack רושם את
+המעבר כך שכפתור Back יחזיר ל-Fragment הקודם. בלי זה Back סוגר את
+ה-Activity.</li>
+<li><strong>"איך הביקור הגיע ל-Fragment של הפרטים?"</strong> בפעולה
+newInstance יצרתי Bundle, שמתי בו את הביקור עם putSerializable ומפתח
+מ-AllConstants, וחיברתי עם setArguments. ב-onCreateView פתחתי עם
+getArguments. Visit מממש Serializable.</li>
+</ol>
+<h2 id="קבצי-הקוד">קבצי הקוד</h2>
+<p>אפליקציית ההדגמה: <code>⁦code/u07-visitdiary/⁩</code> (חבילה
+<code>⁦com.myschool.visitdiary⁩</code>).</p>
+<ul>
+<li><code>⁦app/src/main/AndroidManifest.xml⁩</code> – שלוש Activities
+(Main, Guide, About). BaseActivity לא מוצהרת.</li>
+<li><code>⁦java/.../AllConstants.java⁩</code>, <code>⁦Place.java⁩</code>,
+<code>⁦Visit.java⁩</code>, <code>⁦HelpDB.java⁩</code> – מחלקות הליבה
+הקנוניות מ-<code>⁦_shared⁩</code>, בלי שינוי.</li>
+<li><code>⁦java/.../BaseActivity.java⁩</code> – התפריט ו-openScreen.</li>
+<li><code>⁦java/.../MainActivity.java⁩</code> – כפתורים, FrameLayout,
+showFragment, דריסה של "רענון".</li>
+<li><code>⁦java/.../VisitsListFragment.java⁩</code> – רשימת ביקורים,
+לחיצה, לחיצה ארוכה, PopupMenu, מחיקה.</li>
+<li><code>⁦java/.../SummaryFragment.java⁩</code> – סיכום GROUP BY.</li>
+<li><code>⁦java/.../VisitDetailsFragment.java⁩</code> – newInstance
+ו-Bundle.</li>
+<li><code>⁦java/.../GuideActivity.java⁩</code>,
+<code>⁦AboutActivity.java⁩</code> – מדריך ואודות.</li>
+<li><code>⁦java/.../DemoData.java⁩</code> – נתוני דוגמה כשהמסד ריק.</li>
+<li><code>⁦res/menu/main_menu.xml⁩</code>,
+<code>⁦res/menu/visit_popup.xml⁩</code>.</li>
+<li><code>⁦res/layout/activity_main.xml⁩</code>,
+<code>⁦activity_guide.xml⁩</code>, <code>⁦activity_about.xml⁩</code>,
+<code>⁦fragment_visits_list.xml⁩</code>,
+<code>⁦fragment_summary.xml⁩</code>,
+<code>⁦fragment_visit_details.xml⁩</code>, <code>⁦row_text.xml⁩</code>.</li>
+<li><code>⁦res/drawable/ic_home.xml⁩</code>, <code>⁦ic_refresh.xml⁩</code>,
+<code>⁦ic_help.xml⁩</code>, <code>⁦ic_info.xml⁩</code>.</li>
+<li><code>⁦res/values/strings.xml⁩</code>, <code>⁦colors.xml⁩</code>,
+<code>⁦themes.xml⁩</code>, <code>⁦res/values-night/colors.xml⁩</code>.</li>
+</ul>
+<p>פתרון התרגול (יומן אימונים): <code>⁦code/u07-workoutlog/⁩</code> (חבילה
+<code>⁦com.myschool.workoutlog⁩</code>): BaseActivity, MainActivity,
+WorkoutListFragment, AddWorkoutFragment, WorkoutDetailsFragment,
+GuideActivity, AboutActivity, Workout, WorkoutStore, AllConstants.</p>
+
+</main></body></html>

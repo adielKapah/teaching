@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 9: יכולות מכשיר – מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-09-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-9-יכולות-מכשיר-מדריך-למורה">יחידה 9: יכולות מכשיר – מדריך
+למורה</h1>
+<p>ביחידה הזאת האפליקציה מפסיקה להיות "טופס עם מסד נתונים" ומתחילה
+להשתמש בטלפון עצמו: מפות, חייגן, שיתוף, מצלמה, גלריה, אנשי קשר, דיבור,
+חיישנים ומיקום. כל אחד מהנושאים קצר וקל יחסית. הקושי הוא בחיבור ביניהם,
+ובשני דברים שחוזרים בכל שיעור: <strong>הרשאות בזמן ריצה</strong>
+ו<strong>תוצאה שחוזרת מאפליקציה אחרת</strong> (ActivityResultContracts).
+היקף: 24 שעות (12 שיעורים כפולים). היחידה משרתת בעיקר את <strong>סעיף
+10</strong> במחוון (מצלמה וגלריה, GPS, חיישנים, TextToSpeech,
+SpeechToText, ActivityResultContract, שימוש ב-ContentProvider), את
+<strong>סעיף 9</strong> (מיקום ומאזיני מיקום ותנועה), ואת <strong>סעיף
+4</strong> (אירועים, כולל הרשאות בזמן ריצה), שבלעדיו הציון הוא 0.</p>
+<p>אפליקציית ההדגמה: My Visit Diary ממשיכה לגדול. נוסף מסך "כלי ביקור"
+(VisitActivity) ומסך "מקום חדש מהשטח" (NewPlaceActivity). אפליקציית
+התרגול של התלמידים: <strong>יומן אימונים</strong> (Workout Log), שבה
+התלמידים סופרים צעדים וקפיצות, מצלמים תמונת התקדמות, מכתיבים ומקריאים
+סיכום ושומרים נקודת התחלה של ריצה.</p>
+<h2 id="מטרות">מטרות</h2>
+<ul>
+<li>התלמידים מפעילים אפליקציה אחרת בעזרת Intent מרומז (מפה, חיוג, SMS,
+שיתוף) ומטפלים במצב שאין אפליקציה מתאימה.</li>
+<li>התלמידים מבקשים הרשאה מסוכנת בזמן ריצה עם
+<code>⁦ActivityResultContracts.RequestPermission⁩</code>, ומטפלים בשלושת
+המקרים: יש הרשאה, צריך הסבר, סירוב קבוע.</li>
+<li>התלמידים מקבלים תמונה ממצלמה או מגלריה, שומרים אותה כקובץ פנימי
+ושומרים במסד רק את הנתיב.</li>
+<li>התלמידים קוראים נתונים מ-ContentProvider קיים (אנשי קשר) עם
+Cursor.</li>
+<li>התלמידים משתמשים ב-TextToSpeech, ב-SpeechToText, במד התאוצה ובמיקום,
+ויודעים להסביר לבוחן למה הם צריכים את זה באפליקציה שלהם.</li>
+<li>התלמידים יודעים מאיזו גרסת אנדרואיד חל כל כלל, ובודקים את הגרסה בקוד
+כשצריך.</li>
+</ul>
+<h2 id="חלוקה-לשיעורים">חלוקה לשיעורים</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שיעור</th>
+<th>נושא</th>
+<th>מה עושים בכיתה</th>
+<th>שקפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Intent מרומז</td>
+<td>מפה, חיוג, SMS ושיתוף מתוך מסך ביקור.
+<code>⁦ActivityNotFoundException⁩</code></td>
+<td>u09-s02–s03</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>הרשאות בזמן ריצה</td>
+<td>רגילות מול מסוכנות, Manifest ובקשה בקוד, שלושת המקרים, סירוב</td>
+<td>u09-s04–s07</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>מצלמה</td>
+<td><code>⁦TakePicturePreview⁩</code>, שמירה לקובץ, עמודת נתיב במסד (גרסה
+2)</td>
+<td>u09-s08</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>גלריה ותמונות גדולות</td>
+<td><code>⁦GetContent⁩</code>, העתקת Uri לקובץ שלנו, הקטנת תמונה, עבודה
+ברקע</td>
+<td>u09-s08</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>ContentProvider קיים</td>
+<td>בחירת איש קשר, Cursor על ה-Uri שחזר, חיוג ו-SMS אליו</td>
+<td>u09-s09</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>TextToSpeech</td>
+<td>אתחול, שפה עברית, הקראת ביקור, שחרור ב-onDestroy</td>
+<td>u09-s10</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>SpeechToText</td>
+<td><code>⁦RecognizerIntent⁩</code>, הכתבת הערות,
+<code>⁦&lt;queries&gt;⁩</code></td>
+<td>u09-s10</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>חיישנים</td>
+<td>SensorManager, מד תאוצה, "ניעור", onResume ו-onPause, מונה
+צעדים</td>
+<td>u09-s11</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>מיקום</td>
+<td>שתי הרשאות יחד, ספקי מיקום, <code>⁦getCurrentLocation⁩</code> מול
+<code>⁦requestLocationUpdates⁩</code></td>
+<td>u09-s12</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>מיקום בשירות האפליקציה</td>
+<td>שמירת מקום חדש עם קואורדינטות, פתיחה במפה, מיקום כבוי</td>
+<td>u09-s12–s13</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>דף עבודה</td>
+<td>תרגילים 1–10 באפליקציית יומן האימונים</td>
+<td>u09-s13</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>משימת סיכום והסבר לבוחן</td>
+<td>תרגילים 11–12, משימת הסיכום, כרטיס יציאה</td>
+<td>u09-s14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="רקע-למורה-מה-צריך-לדעת">רקע למורה: מה צריך לדעת</h2>
+<h3 id="intent-מפורש-מול-intent-מרומז">Intent מפורש מול Intent
+מרומז</h3>
+<p>ביחידה 3 למדנו Intent <strong>מפורש</strong>: "פתח את TestActivity".
+אנחנו יודעים בדיוק לאיזו מחלקה הוא הולך. במפגש 3 של ההשתלמות המרצה קרא
+ל-Intent "שליח", ול-putExtra "מעטפה". ב-Intent <strong>מרומז</strong>
+השליח יוצא בלי כתובת. הוא אומר רק <strong>מה</strong> רוצים לעשות
+(ACTION) ועל <strong>מה</strong> (Data, Uri): "להציג את הכתובת הזאת על
+מפה", "לחייג למספר הזה", "לשלוח את הטקסט הזה". אנדרואיד מחפש אפליקציות
+שהצהירו שהן יודעות לעשות את זה, ואם יש כמה, המשתמש בוחר.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ACTION</th>
+<th>Uri או נתון</th>
+<th>מה קורה</th>
+<th>הרשאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦ACTION_VIEW⁩</code></td>
+<td><code>⁦geo:0,0?q=הרצל 10 חיפה⁩</code></td>
+<td>מפה עם חיפוש</td>
+<td>אין</td>
+</tr>
+<tr class="even">
+<td><code>⁦ACTION_DIAL⁩</code></td>
+<td><code>⁦tel:0501234567⁩</code></td>
+<td>החייגן נפתח עם המספר</td>
+<td>אין</td>
+</tr>
+<tr class="odd">
+<td><code>⁦ACTION_CALL⁩</code></td>
+<td><code>⁦tel:...⁩</code></td>
+<td>שיחה יוצאת מיד</td>
+<td><code>⁦CALL_PHONE⁩</code> (מסוכנת)</td>
+</tr>
+<tr class="even">
+<td><code>⁦ACTION_SENDTO⁩</code></td>
+<td><code>⁦smsto:...⁩</code> + <code>⁦sms_body⁩</code></td>
+<td>אפליקציית ההודעות עם טקסט מוכן</td>
+<td>אין</td>
+</tr>
+<tr class="odd">
+<td><code>⁦ACTION_SEND⁩</code></td>
+<td>סוג <code>⁦text/plain⁩</code> + <code>⁦EXTRA_TEXT⁩</code></td>
+<td>שיתוף לווטסאפ, ג'ימייל ועוד</td>
+<td>אין</td>
+</tr>
+</tbody>
+</table>
+<p>כלל עבודה: מעדיפים את הגרסה שבה <strong>המשתמש</strong> לוחץ את
+הלחיצה האחרונה (DIAL ולא CALL, SENDTO ולא שליחת SMS ישירה). כך לא צריך
+הרשאה מסוכנת, והמשתמש שולט.</p>
+<p><strong>נראות חבילות (Package visibility), מ-API 30 (Android
+11):</strong> אפליקציה לא "רואה" את כל האפליקציות המותקנות. לכן
+<code>⁦resolveActivity()⁩</code> יכול להחזיר null גם כשיש מפות בטלפון.
+ההמלצה הרשמית: פשוט לקרוא ל-<code>⁦startActivity()⁩</code> ולתפוס
+<code>⁦ActivityNotFoundException⁩</code>. רק כשצריך לדעת
+<strong>מראש</strong> אם משהו זמין (למשל מנוע דיבור), מוסיפים
+<code>⁦&lt;queries&gt;⁩</code> ב-Manifest.</p>
+<h3 id="הרשאות-רגילות-ומסוכנות">הרשאות: רגילות ומסוכנות</h3>
+<p>מ-Android 6 (API 23) יש שני סוגים של הרשאות. ה-minSdk שלנו הוא 28,
+ולכן זה תמיד חל.</p>
+<ul>
+<li><strong>רגילה (normal):</strong> מספיק לכתוב ב-Manifest והיא ניתנת
+בהתקנה. דוגמאות: <code>⁦INTERNET⁩</code> (יחידה 8),
+<code>⁦RECEIVE_BOOT_COMPLETED⁩</code> (יחידה 10).</li>
+<li><strong>מסוכנת (dangerous):</strong> נוגעת בפרטיות. כותבים
+ב-Manifest <strong>וגם</strong> מבקשים בזמן ריצה. המשתמש רואה חלון
+"לאפשר ל-My Visit Diary לגשת...". דוגמאות: מיקום, מצלמה, מיקרופון, אנשי
+קשר, פעילות גופנית (<code>⁦ACTIVITY_RECOGNITION⁩</code>, מ-API 29), התראות
+(<code>⁦POST_NOTIFICATIONS⁩</code>, מ-API 33, ביחידה 10).</li>
+</ul>
+<p>במפגש 14 של ההשתלמות המרצה הדגים בדיוק את זה עם המפות: "הצהרה
+ב-Manifest, ובנוסף בקשה בזמן ריצה בקוד Java". הוא גם הדגיש שבהדגמה בכיתה
+לא היו בדיקות if על הקלט, ובפרויקט בגרות זה חובה.</p>
+<p><strong>הדרך העדכנית לבקש:</strong>
+<code>⁦registerForActivityResult⁩</code> עם חוזה (Contract) מתוך
+<code>⁦ActivityResultContracts⁩</code>. החוזה אומר מה נכנס ומה יוצא:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>חוזה</th>
+<th>מה שולחים ב-launch</th>
+<th>מה חוזר ב-callback</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦RequestPermission⁩</code></td>
+<td>שם הרשאה אחת</td>
+<td><code>⁦Boolean⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦RequestMultiplePermissions⁩</code></td>
+<td>מערך שמות</td>
+<td><code>⁦Map&lt;String, Boolean&gt;⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦TakePicturePreview⁩</code></td>
+<td><code>⁦null⁩</code></td>
+<td><code>⁦Bitmap⁩</code> קטן, או null</td>
+</tr>
+<tr class="even">
+<td><code>⁦GetContent⁩</code></td>
+<td>סוג MIME, למשל <code>⁦"image/*"⁩</code></td>
+<td><code>⁦Uri⁩</code>, או null</td>
+</tr>
+<tr class="odd">
+<td><code>⁦PickContact⁩</code></td>
+<td><code>⁦null⁩</code></td>
+<td><code>⁦Uri⁩</code> של איש קשר</td>
+</tr>
+<tr class="even">
+<td><code>⁦StartActivityForResult⁩</code></td>
+<td><code>⁦Intent⁩</code></td>
+<td><code>⁦ActivityResult⁩</code> (קוד + Intent)</td>
+</tr>
+</tbody>
+</table>
+<p>השוואה ל-C#: כמו event עם delegate. רושמים מראש "מה לעשות כשהתשובה
+תגיע", ואחר כך מפעילים. הדרך הישנה
+(<code>⁦onRequestPermissionsResult⁩</code> עם requestCode) עדיין עובדת
+ותופיע ברשת ובתשובות של AI.</p>
+<p><strong>כלל ברזל:</strong> את ה-launcher רושמים <strong>כשדה</strong>
+של המחלקה (או ב-onCreate), אף פעם לא בתוך onClick. אנדרואיד דורש שהרישום
+יקרה לפני שהמסך מגיע למצב STARTED. רישום בתוך לחיצה זורק
+<code>⁦IllegalStateException⁩</code>. זו השאלה של שקף "מה יקרה?".</p>
+<p><strong>שלושת המקרים</strong> כשהמשתמש לוחץ על כפתור שצריך הרשאה:</p>
+<ol type="1">
+<li>יש כבר הרשאה (<code>⁦checkSelfPermission⁩</code> מחזיר
+<code>⁦PERMISSION_GRANTED⁩</code>): עושים את הפעולה.</li>
+<li>המשתמש סירב פעם אחת
+(<code>⁦shouldShowRequestPermissionRationale⁩</code> מחזיר true): מסבירים
+בדיאלוג למה צריך, ורק אחר כך מבקשים שוב.</li>
+<li>אחרת: מבקשים.</li>
+</ol>
+<p>אחרי שני סירובים אנדרואיד כבר לא מציג את החלון ("סירוב קבוע"). מה
+שנשאר: להסביר, ולהציע לפתוח את מסך ההגדרות של האפליקציה. <strong>סירוב
+לא מפיל את האפליקציה.</strong> הפעולה הזאת לא זמינה, ושאר האפליקציה
+עובדת. בוחן יבדוק בדיוק את זה: "תסרב עכשיו להרשאה ותראה לי מה קורה".</p>
+<h3 id="תמונה-bitmap-קובץ-ונתיב">תמונה: Bitmap, קובץ ונתיב</h3>
+<ul>
+<li><code>⁦TakePicturePreview⁩</code> פותח את אפליקציית המצלמה ומחזיר
+<code>⁦Bitmap⁩</code> <strong>קטן</strong> (תמונה ממוזערת). זה מספיק
+לתמונת ביקור. לתמונה מלאה יש <code>⁦TakePicture⁩</code>, שצריך לתת לו Uri
+של קובץ דרך FileProvider. זו הרחבה למתקדמים.</li>
+<li>אין צורך בהרשאת <code>⁦CAMERA⁩</code> כשמפעילים את אפליקציית המצלמה.
+מלכודת: אם <strong>מצהירים</strong> על <code>⁦CAMERA⁩</code> ב-Manifest
+ולא מקבלים אותה, הפעלת המצלמה דרך Intent זורקת
+<code>⁦SecurityException⁩</code>. לכן לא מוסיפים הרשאה "ליתר ביטחון".</li>
+<li><code>⁦GetContent⁩</code> פותח בורר קבצים או גלריה ומחזיר
+<code>⁦Uri⁩</code>. ההרשאה לקרוא את ה-Uri <strong>זמנית</strong>. לכן
+מעתיקים את הקובץ לתיקייה הפרטית של האפליקציה
+(<code>⁦getFilesDir()⁩</code>, מיחידה 6) ושומרים את הנתיב שלנו.</li>
+<li><strong>תמונה לא נשמרת במסד.</strong> במסד שומרים מחרוזת קצרה: הנתיב
+לקובץ. כמו בספרייה: בכרטיס הקטלוג כתוב איפה הספר עומד, הספר עצמו לא בתוך
+הכרטיס.</li>
+<li>תמונה מהגלריה יכולה להיות 4000 על 3000 פיקסלים. פענוח מלא שלה תופס
+עשרות מגה-בייטים. <code>⁦inSampleSize⁩</code> מפענח רק חלק מהפיקסלים (2 =
+חצי רוחב וחצי גובה).</li>
+<li>שמירת קובץ ועדכון מסד רצים ברקע (<code>⁦ExecutorService⁩</code> +
+<code>⁦Handler⁩</code>, יחידה 8), כמו שהמרצה דרש.</li>
+</ul>
+<p>כדי לשמור נתיב צריך עמודה חדשה בטבלת visits. זה בדיוק "הבאג של עמודה
+חדשה" מיחידה 6: אם רק משנים את onCreate, בטלפון שכבר יש בו מסד העמודה לא
+תיווצר. לכן מעלים את <code>⁦DB_VERSION⁩</code> ל-2 וכותבים ב-onUpgrade
+פקודת <code>⁦ALTER TABLE ... ADD COLUMN⁩</code>. בהשתלמות המרצה הסביר
+onUpgrade עם ספר טלפונים שמשנה מבנה. כאן רואים אותו בפעולה.</p>
+<h3 id="contentprovider-קיים">ContentProvider קיים</h3>
+<p>ContentProvider הוא "דלפק" שדרכו אפליקציה אחת נותנת נתונים לאחרות.
+אנשי הקשר, היומן והגלריה של הטלפון הם ContentProviders. הגישה אליהם
+נראית כמו SQL שלמדנו ביחידה 6:
+<code>⁦getContentResolver().query(uri, columns, ...)⁩</code> מחזיר
+<code>⁦Cursor⁩</code>.</p>
+<p>הדרך הבטוחה: לא מבקשים <code>⁦READ_CONTACTS⁩</code> (הרשאה מסוכנת לכל
+אנשי הקשר). פותחים את אפליקציית אנשי הקשר עם <code>⁦ACTION_PICK⁩</code>,
+המשתמש בוחר <strong>אחד</strong>, ואנחנו מקבלים Uri עם הרשאת קריאה זמנית
+<strong>לשורה הזאת בלבד</strong>. בחרנו לבחור מתוך טבלת מספרי הטלפון
+(<code>⁦Phone.CONTENT_URI⁩</code>), כי כך מקבלים שם ומספר בשורה אחת. החוזה
+<code>⁦PickContact⁩</code> מחזיר Uri של איש קשר שלם, ושם בשביל מספר טלפון
+צריך שאילתה נוספת ו-READ_CONTACTS.</p>
+<p>במפגש 14 המרצה הבחין: <strong>שימוש</strong> ב-ContentProvider קיים
+שייך לסעיף 10. <strong>כתיבת</strong> ContentProvider משלך היא סעיף 6,
+והוא "לא ראה אף פעם תלמיד שעשה את זה".</p>
+<h3 id="texttospeech-ו-speechtotext">TextToSpeech ו-SpeechToText</h3>
+<ul>
+<li><strong>TextToSpeech (TTS):</strong> מנוע הקראה שנמצא בטלפון. האתחול
+<strong>אסינכרוני</strong>: יוצרים אובייקט, ורק כשמגיע
+<code>⁦onInit⁩</code> עם <code>⁦SUCCESS⁩</code> אפשר לבחור שפה ולדבר. עברית
+לא תמיד מותקנת. <code>⁦setLanguage⁩</code> מחזיר
+<code>⁦LANG_MISSING_DATA⁩</code> או <code>⁦LANG_NOT_SUPPORTED⁩</code>, ואז
+מציגים הודעה. ב-onDestroy קוראים ל-<code>⁦stop()⁩</code>
+ול-<code>⁦shutdown()⁩</code>, אחרת המנוע נשאר תפוס.</li>
+<li><strong>SpeechToText (STT):</strong> הדרך הפשוטה היא
+<code>⁦RecognizerIntent.ACTION_RECOGNIZE_SPEECH⁩</code>. זה Intent
+לאפליקציה אחרת (של Google) שמחזירה רשימת משפטים אפשריים. הראשון הוא
+הסביר ביותר. אין צורך בהרשאת מיקרופון באפליקציה שלנו, כי אפליקציית
+הזיהוי היא זו שמקליטה.</li>
+<li>מ-API 30, כדי שהאפליקציה "תראה" את מנוע ההקראה ואת שירות הזיהוי,
+מוסיפים ב-Manifest <code>⁦&lt;queries&gt;⁩</code> עם
+<code>⁦android.intent.action.TTS_SERVICE⁩</code> ועם
+<code>⁦android.speech.RecognitionService⁩</code>. כך כתוב בתיעוד הרשמי של
+Package visibility.</li>
+</ul>
+<p>במפגש 14 המרצה אמר ש-SpeechToText ו-TextToSpeech "לא קשים, ועושים את
+האפליקציה ידידותית הרבה יותר", למשל ניווט בקול. באפליקציית הביקורים:
+מפקח במכונית מכתיב הערות ושומע סיכום, בלי להקליד.</p>
+<h3 id="חיישנים">חיישנים</h3>
+<p><code>⁦SensorManager⁩</code> נותן גישה לחיישנים. כל חיישן שולח אירועים
+ל-<code>⁦SensorEventListener⁩</code>, דרך
+<code>⁦onSensorChanged(SensorEvent event)⁩</code>.
+ב-<code>⁦event.values⁩</code> יש מערך מספרים. במד תאוצה: שלושה מספרים,
+תאוצה בצירים x, y, z במטר לשנייה בריבוע. טלפון שמונח על השולחן מראה בערך
+9.8 בציר אחד, כי כוח המשיכה תמיד פועל. מחלקים
+ב-<code>⁦SensorManager.GRAVITY_EARTH⁩</code> ומקבלים "כמה g". מחשבים אורך
+וקטור (פיתגורס בתלת-ממד): כ-1 במנוחה, מעל 2.5 בניעור חזק.</p>
+<ul>
+<li>נרשמים ב-<code>⁦onResume⁩</code> ומבטלים ב-<code>⁦onPause⁩</code>. חיישן
+שנשאר רשום כשהמסך מוסתר מרוקן סוללה.</li>
+<li><code>⁦getDefaultSensor⁩</code> מחזיר null בטלפון בלי החיישן.
+בודקים.</li>
+<li>מונה צעדים (<code>⁦TYPE_STEP_COUNTER⁩</code>) מחזיר את כל הצעדים
+<strong>מאז הדלקת הטלפון</strong>. שומרים את הערך הראשון ומחסרים. מ-API
+29 הוא דורש את ההרשאה המסוכנת <code>⁦ACTIVITY_RECOGNITION⁩</code>. זו
+הדוגמה של הרשאה אחת באפליקציית התרגול.</li>
+<li>במפגש 14 המרצה אמר: "הקוד פשוט. מה שקשה זה איך להשתמש יפה בתוצאה".
+הדוגמה שלו: יום ספורט עם מדידת זריקת טלפון. אצלנו: ניעור מנקה טופס (עם
+שאלה), ובאפליקציית התרגול: ספירת קפיצות.</li>
+</ul>
+<h3 id="מיקום">מיקום</h3>
+<ul>
+<li>שתי הרשאות: <code>⁦ACCESS_FINE_LOCATION⁩</code> (מדויק, GPS)
+ו-<code>⁦ACCESS_COARSE_LOCATION⁩</code> (משוער). <strong>מ-Android 12 (API
+31)</strong> המשתמש יכול לבחור "משוער" גם כשביקשנו מדויק. התיעוד מחייב
+לבקש את שתיהן <strong>באותה בקשה</strong>. בקשה של FINE לבד מתעלמים ממנה
+בחלק מגרסאות 12. לכן משתמשים
+ב-<code>⁦RequestMultiplePermissions⁩</code>.</li>
+<li>המשתמש יכול לבחור "רק הפעם". ההרשאה תיעלם כשהאפליקציה תיסגר, ולכן
+בודקים אותה בכל לחיצה, לא פעם אחת ב-onCreate.</li>
+<li><strong>ספקים:</strong> <code>⁦GPS_PROVIDER⁩</code> (לוויינים, מדויק,
+איטי, לא עובד טוב בתוך מבנה) ו-<code>⁦NETWORK_PROVIDER⁩</code> (אנטנות
+ו-Wi-Fi, מהיר, פחות מדויק). אם שניהם כבויים, מציעים לפתוח את הגדרות
+המיקום.</li>
+<li><strong>מיקום אחד:</strong> מ-API 30 יש
+<code>⁦getCurrentLocation⁩</code>, שמחזיר מיקום אחד ומפסיק לבד (או null אם
+לא נמצא בזמן). ב-API 28–29 משתמשים ב-<code>⁦requestLocationUpdates⁩</code>
+ומבטלים עם <code>⁦removeUpdates⁩</code> אחרי התוצאה הראשונה.
+<code>⁦requestSingleUpdate⁩</code> מסומן deprecated מ-API 30.</li>
+<li>ב-API 28–29 ל-<code>⁦LocationListener⁩</code> יש שלוש מתודות נוספות
+שחובה לממש (<code>⁦onStatusChanged⁩</code>,
+<code>⁦onProviderEnabled⁩</code>, <code>⁦onProviderDisabled⁩</code>). ב-API
+30 ומעלה הן default. מימוש ריק שלהן מגן מקריסה בטלפונים ישנים.</li>
+<li>מיקום <strong>ברקע</strong>
+(<code>⁦ACCESS_BACKGROUND_LOCATION⁩</code>) לא נדרש כאן ולא מלמדים
+אותו.</li>
+<li>פתיחת אפליקציית מפות ב-Intent היא לא Google Maps בתוך האפליקציה (SDK
+עם מפתח). ראו "קשר למחוון".</li>
+</ul>
+<h3 id="כללים-לפי-גרסה-נבדק-ב-developer.android.com-דצמבר-2026">כללים
+לפי גרסה (נבדק ב-developer.android.com, דצמבר 2026)</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>כלל</th>
+<th>חל מ-</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>הרשאה מסוכנת נבקשת גם בזמן ריצה</td>
+<td>API 23 (Android 6), כלומר תמיד אצלנו</td>
+</tr>
+<tr class="even">
+<td><code>⁦ACTIVITY_RECOGNITION⁩</code> למונה צעדים</td>
+<td>API 29 (Android 10)</td>
+</tr>
+<tr class="odd">
+<td>נראות חבילות, <code>⁦&lt;queries&gt;⁩</code>,
+<code>⁦getCurrentLocation⁩</code>, <code>⁦requestSingleUpdate⁩</code>
+deprecated</td>
+<td>API 30 (Android 11)</td>
+</tr>
+<tr class="even">
+<td>בקשת FINE חייבת לבוא יחד עם COARSE, המשתמש בוחר מדויק או משוער</td>
+<td>API 31 (Android 12)</td>
+</tr>
+<tr class="odd">
+<td><code>⁦POST_NOTIFICATIONS⁩</code> כהרשאה מסוכנת (ביחידה 10)</td>
+<td>API 33 (Android 13)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="מהלך-השיעורים">מהלך השיעורים</h2>
+<h3 id="שיעור-1-intent-מרומז">שיעור 1: Intent מרומז</h3>
+<p><strong>מטרה:</strong> התלמידים פותחים מפה, חייגן, הודעות ושיתוף מתוך
+מסך ביקור, ומטפלים במצב שאין אפליקציה מתאימה.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 10 ("איך ווטסאפ יודע לפתוח את
+המפה?"), הסבר 15, הדגמה 25, עבודה 30 (תרגילים 1 ו-3), סיכום 10.</p>
+<p>מתחילים ממסך הביקור. בשיעור הזה משתמשים רק בכפתורים מפה ושיתוף. החיוג
+וה-SMS יתחברו בשיעור 5, אחרי בחירת איש קשר.</p>
+<pre><code>bMap.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        // geo:0,0?q=... means &quot;search this text on the map&quot;
+        Uri uri = Uri.parse(&quot;geo:0,0?q=&quot; + Uri.encode(visit.getAddress()));
+        openOtherApp(new Intent(Intent.ACTION_VIEW, uri));
+    }
+});</code></pre>
+<p><code>⁦Uri.encode⁩</code> חשוב: כתובת בעברית עם רווחים חייבת קידוד,
+אחרת המפה מקבלת חצי כתובת.</p>
+<pre><code>bShare.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType(&quot;text/plain&quot;);
+        intent.putExtra(Intent.EXTRA_SUBJECT, visit.getPlaceName());
+        intent.putExtra(Intent.EXTRA_TEXT, visit.toString() + &quot;\n&quot; + etNotes.getText().toString());
+        // createChooser: the user picks the app every time (WhatsApp, Gmail...)
+        openOtherApp(Intent.createChooser(intent, getString(R.string.share_with)));
+    }
+});</code></pre>
+<p>כל Intent מרומז עובר דרך פעולה אחת שתופסת את המקרה "אין
+אפליקציה":</p>
+<pre><code>private void openOtherApp(Intent intent) {
+    try {
+        startActivity(intent);
+    } catch (ActivityNotFoundException e) {
+        Toast.makeText(context, R.string.no_app_found, Toast.LENGTH_SHORT).show();
+    }
+}</code></pre>
+<p><strong>מה מדגישים:</strong> השוואה ל-Intent מפורש מיחידה 3 (אותה
+מחלקה, בלי שם מחלקה). למה DIAL ולא CALL. למה <code>⁦createChooser⁩</code>:
+המשתמש בוחר כל פעם מחדש. בהדגמה של מפגש 14 המרצה בדק חיבור לאינטרנט לפני
+פתיחת המפות (יחידה 8, ConnectivityManager). אפשר להוסיף, אבל אפליקציית
+המפות יודעת להתמודד לבד.</p>
+<h3 id="שיעור-2-הרשאות-בזמן-ריצה">שיעור 2: הרשאות בזמן ריצה</h3>
+<p><strong>מטרה:</strong> התלמידים מבקשים הרשאה מסוכנת, ומטפלים באישור,
+בסירוב ובסירוב קבוע.</p>
+<p><strong>מהלך:</strong> פתיחה 10 (כל אחד פותח בטלפון שלו הגדרות,
+אפליקציות, הרשאות של ווטסאפ), הסבר 20 (רגילה מול מסוכנת, טבלת החוזים,
+שלושת המקרים), הדגמה 25, עבודה 25 (תרגיל 2 ותרגיל 6), סיכום 10 (שקף "מה
+יקרה?").</p>
+<p>ב-Manifest מצהירים על שתי הרשאות המיקום. בלי השורות האלה הבקשה בקוד
+נכשלת מיד, בלי חלון:</p>
+<pre><code>&lt;!-- Dangerous permissions: declared here AND asked at run time --&gt;
+&lt;uses-permission android:name=&quot;android.permission.ACCESS_FINE_LOCATION&quot; /&gt;
+&lt;uses-permission android:name=&quot;android.permission.ACCESS_COARSE_LOCATION&quot; /&gt;</code></pre>
+<p>ה-launcher נרשם כשדה. שימו לב: התשובה היא Map, כי ביקשנו שתי
+הרשאות:</p>
+<pre><code>// From Android 12 (API 31) FINE must be asked together with COARSE, in one request
+private final String[] LOCATION_PERMISSIONS = {
+        Manifest.permission.ACCESS_FINE_LOCATION,
+        Manifest.permission.ACCESS_COARSE_LOCATION};
+
+private ActivityResultLauncher&lt;String[]&gt; locationPermissionLauncher = registerForActivityResult(
+        new ActivityResultContracts.RequestMultiplePermissions(),
+        new ActivityResultCallback&lt;Map&lt;String, Boolean&gt;&gt;() {
+            @Override
+            public void onActivityResult(Map&lt;String, Boolean&gt; result) {
+                if (Boolean.TRUE.equals(result.get(Manifest.permission.ACCESS_FINE_LOCATION))
+                        || Boolean.TRUE.equals(result.get(Manifest.permission.ACCESS_COARSE_LOCATION))) {
+                    findLocation(); // precise or approximate: both are enough to continue
+                } else {
+                    onLocationDenied();
+                }
+            }
+        });</code></pre>
+<p>שלושת המקרים בפעולה אחת:</p>
+<pre><code>private void askLocationPermission() {
+    if (hasLocationPermission()) {
+        findLocation();                                   // case 1: already allowed
+    } else if (ActivityCompat.shouldShowRequestPermissionRationale(this,
+            Manifest.permission.ACCESS_FINE_LOCATION)) {
+        new AlertDialog.Builder(context)                  // case 2: refused once, explain why
+                .setTitle(R.string.why_location_title)
+                .setMessage(R.string.why_location_text)
+                .setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        locationPermissionLauncher.launch(LOCATION_PERMISSIONS);
+                    }
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    } else {
+        locationPermissionLauncher.launch(LOCATION_PERMISSIONS); // case 3: first time
+    }
+}</code></pre>
+<p>ומה עושים כשסירבו. אם
+<code>⁦shouldShowRequestPermissionRationale⁩</code> מחזיר false
+<strong>אחרי</strong> סירוב, זה סירוב קבוע:</p>
+<pre><code>private void onLocationDenied() {
+    tvLocation.setText(R.string.location_denied);
+    if (!ActivityCompat.shouldShowRequestPermissionRationale(this,
+            Manifest.permission.ACCESS_FINE_LOCATION)) {
+        // &quot;Don&#39;t ask again&quot;: the system will not show the window any more.
+        // Only the Settings screen of the app can change it now.
+        new AlertDialog.Builder(context)
+                .setMessage(R.string.open_settings_text)
+                .setPositiveButton(R.string.open_settings, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                Uri.fromParts(&quot;package&quot;, getPackageName(), null));
+                        startActivity(intent);
+                    }
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+}</code></pre>
+<p>הגרסה הפשוטה, הרשאה אחת עם <code>⁦RequestPermission⁩</code>, מופיעה
+באפליקציית התרגול (מונה צעדים). את הקוד הזה התלמידים כותבים בתרגיל
+6:</p>
+<pre><code>private ActivityResultLauncher&lt;String&gt; stepsPermissionLauncher = registerForActivityResult(
+        new ActivityResultContracts.RequestPermission(),
+        new ActivityResultCallback&lt;Boolean&gt;() {
+            @Override
+            public void onActivityResult(Boolean granted) {
+                if (granted) {
+                    startSteps();
+                } else {
+                    tvSteps.setText(R.string.steps_denied); // the rest of the app keeps working
+                }
+            }
+        });</code></pre>
+<p><strong>מה מדגישים:</strong> רישום כשדה ולא ב-onClick. ההרשאה נבדקת
+<strong>בכל לחיצה</strong>. סירוב לא מפיל, והאפליקציה מראה טקסט חלופי.
+ב-API 28 אין <code>⁦ACTIVITY_RECOGNITION⁩</code>, ולכן בודקים
+<code>⁦Build.VERSION.SDK_INT⁩</code>.</p>
+<h3 id="שיעור-3-מצלמה-קובץ-ונתיב-במסד">שיעור 3: מצלמה, קובץ ונתיב
+במסד</h3>
+<p><strong>מטרה:</strong> התלמידים מצלמים תמונת ביקור, שומרים אותה כקובץ
+ושומרים את הנתיב במסד.</p>
+<p><strong>מהלך:</strong> פתיחה 10 (מה נשמר במסד: התמונה או הכתובת
+שלה?), הדגמה 30 (מחלקת PhotoStorage, onUpgrade), עבודה 40 (תרגיל 7),
+סיכום 10.</p>
+<p>קודם המסד. ב-AllConstants מוסיפים
+<code>⁦VISIT_PHOTO = "visit_photo"⁩</code> ומשנים
+ל-<code>⁦DB_VERSION = 2⁩</code>. ב-HelpDB מוסיפים את העמודה ל-CREATE TABLE
+(לטלפון חדש), ואת onUpgrade (לטלפון שכבר יש בו גרסה 1):</p>
+<pre><code>public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+    // Unit 9: version 1 had no photo column. Add it without losing the visits.
+    if (oldVersion &lt; 2) {
+        db.execSQL(&quot;ALTER TABLE &quot; + TABLE_VISITS + &quot; ADD COLUMN &quot; + VISIT_PHOTO + &quot; TEXT&quot;);
+    }
+}</code></pre>
+<p>ונוספו שתי פעולות קצרות: <code>⁦updateVisitPhoto(visitId, path)⁩</code>
+(update של עמודה אחת עם ContentValues)
+ו-<code>⁦getVisitPhoto(visitId)⁩</code> (query שמחזיר את הנתיב או
+null).</p>
+<p>ה-launcher של המצלמה. הקלט הוא <code>⁦Void⁩</code>, ולכן
+<code>⁦launch(null)⁩</code>:</p>
+<pre><code>// Camera app returns a small Bitmap (a thumbnail). No CAMERA permission needed.
+private ActivityResultLauncher&lt;Void&gt; cameraLauncher = registerForActivityResult(
+        new ActivityResultContracts.TakePicturePreview(),
+        new ActivityResultCallback&lt;Bitmap&gt;() {
+            @Override
+            public void onActivityResult(Bitmap bitmap) {
+                if (bitmap == null) {
+                    return; // the user pressed Back in the camera
+                }
+                ivPhoto.setImageBitmap(bitmap);
+                savePhotoInBackground(bitmap, null);
+            }
+        });</code></pre>
+<p>מחלקת עזר בלי מסך, שמפרידה לוגיקה מתצוגה (סעיף 12 במחוון, OOP):</p>
+<pre><code>// Camera result: a small Bitmap in memory -&gt; jpg file. Returns the full path.
+public static String saveBitmap(Context context, Bitmap bitmap, String fileName) throws IOException {
+    File file = new File(context.getFilesDir(), fileName);
+    FileOutputStream out = new FileOutputStream(file); // overwrite
+    try {
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 90, out);
+    } finally {
+        out.close();
+    }
+    return file.getAbsolutePath();
+}</code></pre>
+<p>והשמירה עצמה ברקע, אותו דפוס של יחידה 8:</p>
+<pre><code>private void savePhotoInBackground(final Bitmap bitmap, final Uri uri) {
+    final String fileName = PhotoStorage.fileNameFor(visit.getId());
+    executor.execute(new Runnable() {
+        @Override
+        public void run() {
+            String path = null;
+            try {
+                if (bitmap != null) {
+                    path = PhotoStorage.saveBitmap(context, bitmap, fileName);
+                } else {
+                    path = PhotoStorage.copyUriToFile(context, uri, fileName);
+                }
+                helpDB.updateVisitPhoto(visit.getId(), path);
+            } catch (IOException e) {
+                path = null;
+            }
+            final Bitmap shown = PhotoStorage.loadScaled(path, 1024);
+            handler.post(new Runnable() {
+                @Override
+                public void run() {
+                    if (shown == null) {
+                        Toast.makeText(context, R.string.photo_failed, Toast.LENGTH_SHORT).show();
+                    } else {
+                        ivPhoto.setImageBitmap(shown);
+                        Toast.makeText(context, R.string.photo_saved, Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
+        }
+    });
+}</code></pre>
+<p><strong>מה מדגישים:</strong> <code>⁦bitmap == null⁩</code> כשהמשתמש לחץ
+"חזור" במצלמה. אין הרשאת CAMERA ב-Manifest, בכוונה. שם הקובץ לפי מזהה
+הביקור, כך שצילום חוזר מחליף את הישן. ב-Device Explorer (יחידה 6) רואים
+את הקובץ ב-<code>⁦data/data/com.myschool.visitdiary/files⁩</code>, אחרי
+Synchronize.</p>
+<h3 id="שיעור-4-גלריה-ותמונות-גדולות">שיעור 4: גלריה ותמונות גדולות</h3>
+<p><strong>מטרה:</strong> התלמידים בוחרים תמונה מהגלריה, מעתיקים אותה
+לקובץ פרטי ומציגים אותה בלי לחנוק את הזיכרון.</p>
+<p><strong>מהלך:</strong> פתיחה 10, הדגמה 25, עבודה 45 (הרחבת תרגיל 7
+לגלריה), סיכום 10.</p>
+<pre><code>// Gallery (or Files) returns a Uri of the picture the user chose
+private ActivityResultLauncher&lt;String&gt; galleryLauncher = registerForActivityResult(
+        new ActivityResultContracts.GetContent(),
+        new ActivityResultCallback&lt;Uri&gt;() {
+            @Override
+            public void onActivityResult(Uri uri) {
+                if (uri == null) {
+                    return; // nothing chosen
+                }
+                savePhotoInBackground(null, uri);
+            }
+        });</code></pre>
+<p>בלחיצה: <code>⁦galleryLauncher.launch("image/*")⁩</code> בתוך
+try-catch, בדיוק כמו המצלמה.</p>
+<p>למה מעתיקים? ה-Uri שחזר שייך לאפליקציה אחרת, והרשאת הקריאה שלו זמנית.
+מחר הוא כבר לא יעבוד. ההעתקה היא קריאה וכתיבה של זרמים, כמו
+ב-BufferedReader של יחידה 5, רק בבתים:</p>
+<pre><code>// Gallery result: a Uri we may read only for a short time -&gt; our own copy. Returns the full path.
+public static String copyUriToFile(Context context, Uri uri, String fileName) throws IOException {
+    File file = new File(context.getFilesDir(), fileName);
+    InputStream in = context.getContentResolver().openInputStream(uri);
+    if (in == null) {
+        throw new IOException(&quot;cannot open &quot; + uri);
+    }
+    OutputStream out = new FileOutputStream(file);
+    try {
+        byte[] buffer = new byte[8192];
+        int n;
+        while ((n = in.read(buffer)) != -1) {
+            out.write(buffer, 0, n);
+        }
+    } finally {
+        in.close();
+        out.close();
+    }
+    return file.getAbsolutePath();
+}</code></pre>
+<p>הצגה מוקטנת: קודם קוראים רק את המידות, אחר כך מפענחים חלק
+מהפיקסלים:</p>
+<pre><code>// Loads a picture file, scaled down so a 12MP gallery photo does not fill the memory.
+public static Bitmap loadScaled(String path, int maxSize) {
+    if (path == null || !new File(path).exists()) {
+        return null;
+    }
+    BitmapFactory.Options opt = new BitmapFactory.Options();
+    opt.inJustDecodeBounds = true;          // read only width and height
+    BitmapFactory.decodeFile(path, opt);
+    int sample = 1;
+    while (opt.outWidth / sample &gt; maxSize || opt.outHeight / sample &gt; maxSize) {
+        sample *= 2;
+    }
+    opt.inJustDecodeBounds = false;
+    opt.inSampleSize = sample;              // 2 = half width and half height
+    return BitmapFactory.decodeFile(path, opt);
+}</code></pre>
+<p>בכניסה למסך <code>⁦loadPhotoInBackground()⁩</code> קוראת את הנתיב מהמסד
+ברקע (<code>⁦getVisitPhoto⁩</code>), טוענת עם <code>⁦loadScaled⁩</code>
+ומציגה ב-Handler. אותו דפוס בדיוק.</p>
+<p><strong>מה מדגישים:</strong> <code>⁦"image/*"⁩</code> הוא סוג MIME (כמו
+ב-HTML ב-<code>⁦accept⁩</code>). מ-Android 13 יש בורר תמונות חדש
+(<code>⁦PickVisualMedia⁩</code>), ש-GetContent לפעמים פותח בעצמו. זה לא
+משנה את הקוד שלנו. לא לשמור Bitmap במסד ולא ב-SharedPreferences.</p>
+<h3 id="שיעור-5-contentprovider-קיים-אנשי-קשר">שיעור 5: ContentProvider
+קיים: אנשי קשר</h3>
+<p><strong>מטרה:</strong> התלמידים בוחרים איש קשר, קוראים ממנו שם ומספר
+עם Cursor, ומחייגים או שולחים לו SMS.</p>
+<p><strong>מהלך:</strong> פתיחה 10 (הדלפק: ContentProvider), הדגמה 25,
+עבודה 45, סיכום 10.</p>
+<pre><code>// Contacts app (an existing ContentProvider) returns a Uri of one phone number
+private ActivityResultLauncher&lt;Intent&gt; contactLauncher = registerForActivityResult(
+        new ActivityResultContracts.StartActivityForResult(),
+        new ActivityResultCallback&lt;ActivityResult&gt;() {
+            @Override
+            public void onActivityResult(ActivityResult result) {
+                if (result.getResultCode() == Activity.RESULT_OK &amp;&amp; result.getData() != null) {
+                    readContact(result.getData().getData());
+                }
+            }
+        });</code></pre>
+<pre><code>bContact.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        // Pick from the phone numbers table of the Contacts provider
+        Intent intent = new Intent(Intent.ACTION_PICK,
+                ContactsContract.CommonDataKinds.Phone.CONTENT_URI);
+        try {
+            contactLauncher.launch(intent);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(context, R.string.no_app_found, Toast.LENGTH_SHORT).show();
+        }
+    }
+});</code></pre>
+<p>קריאת השורה. זה Cursor בדיוק כמו ב-HelpDB:</p>
+<pre><code>private void readContact(Uri uri) {
+    if (uri == null) {
+        return;
+    }
+    String[] columns = {
+            ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
+            ContactsContract.CommonDataKinds.Phone.NUMBER};
+    // The uri came back from the Contacts app, so we may read this one row
+    // without the READ_CONTACTS permission
+    Cursor c = getContentResolver().query(uri, columns, null, null, null);
+    if (c == null) {
+        return;
+    }
+    if (c.moveToFirst()) {
+        contactName = c.getString(0);
+        contactPhone = c.getString(1);
+        tvContact.setText(getString(R.string.contact_line, contactName, contactPhone));
+    }
+    c.close();
+}</code></pre>
+<p>עכשיו החיוג. כפתור ה-SMS בנוי אותו דבר, עם
+<code>⁦ACTION_SENDTO⁩</code>, <code>⁦smsto:⁩</code>
+ו-<code>⁦putExtra("sms_body", ...)⁩</code>:</p>
+<pre><code>bDial.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        if (contactPhone == null) {
+            Toast.makeText(context, R.string.pick_contact_first, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        // ACTION_DIAL only fills the number. The user presses &quot;call&quot;. No permission.
+        openOtherApp(new Intent(Intent.ACTION_DIAL, Uri.parse(&quot;tel:&quot; + contactPhone)));
+    }
+});</code></pre>
+<p><strong>מה מדגישים:</strong> <code>⁦c.getString(0)⁩</code> הוא העמודה
+הראשונה <strong>במערך columns שלנו</strong>, לא בטבלה. לסגור Cursor.
+המספר לא נשמר במסד בהדגמה. בפרויקט אפשר להוסיף עמודת טלפון לטבלת places
+(ואז שוב onUpgrade).</p>
+<h3 id="שיעור-6-texttospeech">שיעור 6: TextToSpeech</h3>
+<p><strong>מטרה:</strong> התלמידים מקריאים בקול את פרטי הביקור, ומטפלים
+במצב שאין עברית.</p>
+<p><strong>מהלך:</strong> פתיחה 10 (מי משתמש בהקראה: נהגים, לקויי
+ראייה), הדגמה 20, עבודה 50 (תרגיל 9), סיכום 10.</p>
+<pre><code>private void initTextToSpeech() {
+    tts = new TextToSpeech(context, new TextToSpeech.OnInitListener() {
+        @Override
+        public void onInit(int status) {
+            if (status != TextToSpeech.SUCCESS) {
+                return; // no speech engine on this phone
+            }
+            int result = tts.setLanguage(Locale.forLanguageTag(AllConstants.SPEECH_LANGUAGE));
+            ttsReady = result != TextToSpeech.LANG_MISSING_DATA
+                    &amp;&amp; result != TextToSpeech.LANG_NOT_SUPPORTED;
+        }
+    });
+}</code></pre>
+<pre><code>bSpeak.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        if (!ttsReady) {
+            Toast.makeText(context, R.string.tts_not_ready, Toast.LENGTH_LONG).show();
+            return;
+        }
+        String text = getString(R.string.tts_intro, visit.getPlaceName(), visit.getDisplayDate())
+                + &quot; &quot; + etNotes.getText().toString();
+        tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, &quot;visit&quot; + visit.getId());
+    }
+});</code></pre>
+<pre><code>protected void onDestroy() {
+    if (tts != null) {
+        tts.stop();
+        tts.shutdown(); // free the speech engine
+    }
+    executor.shutdown();
+    super.onDestroy();
+}</code></pre>
+<p><strong>מה מדגישים:</strong> האתחול אסינכרוני. לחיצה מהירה לפני
+<code>⁦onInit⁩</code> לא תעבוד, ולכן יש <code>⁦ttsReady⁩</code>.
+<code>⁦QUEUE_FLUSH⁩</code> עוצר הקראה קודמת, <code>⁦QUEUE_ADD⁩</code> מוסיף
+לתור. בטלפון בלי קול עברי: הגדרות, נגישות או שפה, פלט הקראה, התקנת נתוני
+קול (המיקום משתנה לפי יצרן). יש לבדוק בכל מכשיר בכיתה.</p>
+<h3 id="שיעור-7-speechtotext">שיעור 7: SpeechToText</h3>
+<p><strong>מטרה:</strong> התלמידים מכתיבים הערות ביקור בקול.</p>
+<p><strong>מהלך:</strong> פתיחה 5, הדגמה 20, עבודה 55 (תרגיל 10), סיכום
+10.</p>
+<p>ב-Manifest, החלק שמאפשר לראות את מנוע ההקראה ואת שירות הזיהוי:</p>
+<pre><code>&lt;queries&gt;
+    &lt;intent&gt;
+        &lt;action android:name=&quot;android.intent.action.TTS_SERVICE&quot; /&gt;
+    &lt;/intent&gt;
+    &lt;intent&gt;
+        &lt;action android:name=&quot;android.speech.RecognitionService&quot; /&gt;
+    &lt;/intent&gt;
+&lt;/queries&gt;</code></pre>
+<pre><code>// Speech to text: the recognizer screen returns a list of possible sentences
+private ActivityResultLauncher&lt;Intent&gt; speechLauncher = registerForActivityResult(
+        new ActivityResultContracts.StartActivityForResult(),
+        new ActivityResultCallback&lt;ActivityResult&gt;() {
+            @Override
+            public void onActivityResult(ActivityResult result) {
+                if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null) {
+                    return;
+                }
+                ArrayList&lt;String&gt; texts = result.getData()
+                        .getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+                if (texts != null &amp;&amp; !texts.isEmpty()) {
+                    etNotes.append(texts.get(0) + &quot; &quot;); // the first one is the most likely
+                }
+            }
+        });</code></pre>
+<pre><code>bDictate.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, AllConstants.SPEECH_LANGUAGE);
+        intent.putExtra(RecognizerIntent.EXTRA_PROMPT, getString(R.string.speak_now));
+        try {
+            speechLauncher.launch(intent);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(context, R.string.no_speech_app, Toast.LENGTH_LONG).show();
+        }
+    }
+});</code></pre>
+<p><strong>מה מדגישים:</strong> <code>⁦append⁩</code> ולא
+<code>⁦setText⁩</code>, כדי לא למחוק מה שכבר הוכתב.
+<code>⁦EXTRA_LANGUAGE⁩</code> עם <code>⁦he-IL⁩</code>. באמולטור זה כמעט לא
+עובד (במפגש 1 המרצה המליץ על מכשיר אמיתי). שמירת ההערות במסד היא
+<code>⁦updateVisit⁩</code> מיחידה 6, ברקע.</p>
+<h3 id="שיעור-8-חיישנים">שיעור 8: חיישנים</h3>
+<p><strong>מטרה:</strong> התלמידים קוראים את מד התאוצה, מזהים ניעור,
+ונרשמים ומבטלים רישום בזמן הנכון.</p>
+<p><strong>מהלך:</strong> פתיחה 15 (אפליקציה חינמית כמו Sensor Test
+בטלפון: רואים את שלושת הערכים זזים), הדגמה 20, עבודה 45 (תרגיל 8, ספירת
+קפיצות), סיכום 10.</p>
+<pre><code>private SensorEventListener shakeListener = new SensorEventListener() {
+    @Override
+    public void onSensorChanged(SensorEvent event) {
+        // values[0..2] = acceleration on x, y, z in m/s2. Divide by g: a phone lying still gives about 1.
+        float gx = event.values[0] / SensorManager.GRAVITY_EARTH;
+        float gy = event.values[1] / SensorManager.GRAVITY_EARTH;
+        float gz = event.values[2] / SensorManager.GRAVITY_EARTH;
+        double gForce = Math.sqrt(gx * gx + gy * gy + gz * gz);
+        long now = System.currentTimeMillis();
+        if (gForce &gt; SHAKE_LIMIT &amp;&amp; now - lastShakeTime &gt; SHAKE_GAP_MS) {
+            lastShakeTime = now;
+            onShake();
+        }
+    }
+
+    @Override
+    public void onAccuracyChanged(Sensor sensor, int accuracy) { }
+};</code></pre>
+<pre><code>protected void onResume() {
+    super.onResume();
+    if (accelerometer != null) {
+        sensorManager.registerListener(shakeListener, accelerometer, SensorManager.SENSOR_DELAY_UI);
+    }
+}</code></pre>
+<p>וב-onPause:
+<code>⁦sensorManager.unregisterListener(shakeListener);⁩</code>.</p>
+<p>מה עושים עם הניעור: שואלים לפני שמוחקים. <code>⁦dialogOpen⁩</code> מונע
+עשרה דיאלוגים מניעור אחד:</p>
+<pre><code>private void onShake() {
+    boolean empty = etPlaceName.getText().length() == 0 &amp;&amp; etAddress.getText().length() == 0;
+    if (dialogOpen || empty) {
+        return;
+    }
+    dialogOpen = true;
+    new AlertDialog.Builder(context)
+            .setTitle(R.string.shake_title)
+            .setMessage(R.string.shake_text)
+            .setCancelable(false)
+            .setPositiveButton(R.string.clear, new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    etPlaceName.setText(&quot;&quot;);
+                    etAddress.setText(&quot;&quot;);
+                    tvLocation.setText(&quot;&quot;);
+                    dialogOpen = false;
+                }
+            })
+            .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    dialogOpen = false;
+                }
+            })
+            .show();
+}</code></pre>
+<p><strong>מה מדגישים:</strong> <code>⁦SHAKE_GAP_MS⁩</code> הוא אותו רעיון
+של "נעילת כפתור" מיחידה 2: לא להגיב פעמיים לאירוע אחד. מונה הצעדים
+באפליקציית התרגול: ערך ראשון כבסיס.</p>
+<h3 id="שיעור-9-מיקום">שיעור 9: מיקום</h3>
+<p><strong>מטרה:</strong> התלמידים מקבלים מיקום נוכחי אחד, בכל גרסה מ-28
+ומעלה.</p>
+<p><strong>מהלך:</strong> פתיחה 10 (מדויק מול משוער, בחלון ההרשאה של
+Android 12), הסבר 15 (ספקים, הגרסאות), הדגמה 25, עבודה 30 (תרגיל 11),
+סיכום 10.</p>
+<pre><code>private void findLocation() {
+    if (!hasLocationPermission()) {
+        return;
+    }
+    boolean fine = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION)
+            == PackageManager.PERMISSION_GRANTED;
+    String provider = null;
+    if (fine &amp;&amp; locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+        provider = LocationManager.GPS_PROVIDER;          // satellites: precise, slow indoors
+    } else if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+        provider = LocationManager.NETWORK_PROVIDER;      // cell + Wi-Fi: fast, less precise
+    }
+    if (provider == null) {
+        askToTurnOnLocation();
+        return;
+    }
+    tvLocation.setText(R.string.searching_location);
+    bLocate.setEnabled(false);
+    if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.R) {
+        // API 30+: one fresh location, then the phone stops listening by itself
+        locationManager.getCurrentLocation(provider, null, getMainExecutor(),
+                new Consumer&lt;Location&gt;() {
+                    @Override
+                    public void accept(Location location) {
+                        showLocation(location);
+                    }
+                });
+    } else {
+        // API 28-29: listen, and stop after the first result
+        locationManager.requestLocationUpdates(provider, 0, 0, oneTimeListener, Looper.getMainLooper());
+    }
+}</code></pre>
+<pre><code>private LocationListener oneTimeListener = new LocationListener() {
+    @Override
+    public void onLocationChanged(Location location) {
+        locationManager.removeUpdates(this); // without this the GPS keeps working and the battery drains
+        showLocation(location);
+    }
+
+    // These three must exist on API 28-29 (they became optional only in API 30)
+    @Override
+    public void onStatusChanged(String provider, int status, Bundle extras) { }
+
+    @Override
+    public void onProviderEnabled(String provider) { }
+
+    @Override
+    public void onProviderDisabled(String provider) { }
+};</code></pre>
+<p><code>⁦showLocation⁩</code> בודקת null ("לא נמצא מיקום"), כותבת את
+הקואורדינטות לשדה הכתובת עם
+<code>⁦String.format(Locale.US, "%.5f, %.5f", ...)⁩</code> ומציגה את הדיוק
+במטרים (<code>⁦getAccuracy()⁩</code>). <code>⁦Locale.US⁩</code> בפורמט: בלי
+זה, בטלפון בשפה מסוימת המספר ייכתב עם פסיק עשרוני, והמפה לא תבין.</p>
+<h3 id="שיעור-10-מקום-חדש-מהשטח">שיעור 10: מקום חדש מהשטח</h3>
+<p><strong>מטרה:</strong> התלמידים מחברים מיקום, טופס, בדיקות תקינות
+ומסד למסך שלם.</p>
+<p><strong>מהלך:</strong> פתיחה 10, בניית המסך 30, עבודה 40, סיכום
+10.</p>
+<p>שני שדות הטופס ב-XML. הכתובת היא שדה רגיל: אפשר להקליד, והמיקום רק
+ממלא אותו:</p>
+<pre><code>&lt;EditText
+    android:id=&quot;@+id/etPlaceName&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginTop=&quot;8dp&quot;
+    android:hint=&quot;@string/place_name_hint&quot;
+    android:inputType=&quot;textCapSentences&quot; /&gt;
+
+&lt;EditText
+    android:id=&quot;@+id/etAddress&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:hint=&quot;@string/address_hint&quot;
+    android:inputType=&quot;textPostalAddress&quot; /&gt;</code></pre>
+<p>(בהמשך הקובץ: <code>⁦tvLocation⁩</code>, שני כפתורים בשורה עם
+<code>⁦layout_weight⁩</code>, כפתור שמירה וטקסט על הניעור. כשהמיקום כבוי,
+<code>⁦askToTurnOnLocation()⁩</code> מציגה דיאלוג שפותח את
+<code>⁦Settings.ACTION_LOCATION_SOURCE_SETTINGS⁩</code>.)</p>
+<pre><code>private void savePlace() {
+    final String name = etPlaceName.getText().toString().trim();
+    final String address = etAddress.getText().toString().trim();
+    if (name.isEmpty()) {
+        etPlaceName.setError(getString(R.string.error_name));
+        return;
+    }
+    if (address.isEmpty()) {
+        etAddress.setError(getString(R.string.error_address));
+        return;
+    }
+    executor.execute(new Runnable() {
+        @Override
+        public void run() {
+            final long id = helpDB.insertPlace(new Place(0, name, address));
+            handler.post(new Runnable() {
+                @Override
+                public void run() {
+                    if (id == -1) {
+                        Toast.makeText(context, R.string.place_failed, Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(context, R.string.place_saved, Toast.LENGTH_SHORT).show();
+                        finish();
+                    }
+                }
+            });
+        }
+    });
+}</code></pre>
+<p><strong>מה מדגישים:</strong> המיקום ממלא שדה שהמשתמש יכול גם להקליד
+בעצמו. כך האפליקציה עובדת בלי הרשאה ובלי GPS. במפגש 14 המרצה אמר:
+"בבחינה אסור לתלות הכל באינטרנט". אותו דבר נכון ל-GPS בתוך כיתה.
+ב-Manifest יש <code>⁦uses-feature⁩</code> עם
+<code>⁦required="false"⁩</code>, כדי שהאפליקציה תותקן גם בטלפון בלי GPS או
+מצלמה.</p>
+<h3 id="שיעור-11-דף-עבודה">שיעור 11: דף עבודה</h3>
+<p>עבודה עצמית על תרגילים 1–10 באפליקציית יומן האימונים. המורה עובר בין
+התלמידים עם טלפון אמיתי לבדיקת מצלמה, חיישנים ודיבור. מומלץ לחלק את
+הכיתה לזוגות: מי שאין לו טלפון אנדרואיד עובד עם בן הזוג.</p>
+<h3 id="שיעור-12-משימת-סיכום-והסבר-לבוחן">שיעור 12: משימת סיכום והסבר
+לבוחן</h3>
+<p>תרגילים 11–12 ומשימת הסיכום. בעשר הדקות האחרונות כל תלמיד מסביר לבן
+הזוג, כמו לבוחן, יכולת אחת שבנה: למה היא באפליקציה, מה קורה בסירוב,
+ומאיזו גרסה חל הכלל. כרטיס יציאה (שקף u09-s14).</p>
+<h2 id="מה-ישתבש">מה ישתבש</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תקלה</th>
+<th>מה רואים</th>
+<th>הסיבה</th>
+<th>התיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>רישום launcher בתוך onClick</td>
+<td>קריסה, <code>⁦IllegalStateException⁩</code> עם LifecycleOwner</td>
+<td>רישום אחרי STARTED</td>
+<td>להעביר את <code>⁦registerForActivityResult⁩</code> לשדה</td>
+</tr>
+<tr class="even">
+<td>שכחו הרשאה ב-Manifest</td>
+<td>החלון לא מופיע, התשובה מיד false</td>
+<td>מבקשים הרשאה שלא הוצהרה</td>
+<td>להוסיף <code>⁦uses-permission⁩</code></td>
+</tr>
+<tr class="odd">
+<td>ביקשו רק FINE</td>
+<td>ב-Android 12 אין חלון, או שגיאה ב-Logcat</td>
+<td>חובה FINE ו-COARSE יחד</td>
+<td><code>⁦RequestMultiplePermissions⁩</code> עם שתיהן</td>
+</tr>
+<tr class="even">
+<td><code>⁦ActivityNotFoundException⁩</code></td>
+<td>קריסה בלחיצה על מפה או הכתבה</td>
+<td>אין אפליקציה מתאימה, או אמולטור</td>
+<td>try-catch והודעה</td>
+</tr>
+<tr class="odd">
+<td>הוסיפו CAMERA ב-Manifest</td>
+<td><code>⁦SecurityException⁩</code> בפתיחת המצלמה</td>
+<td>הרשאה מוצהרת שלא אושרה</td>
+<td>למחוק את השורה, או לבקש אותה</td>
+</tr>
+<tr class="even">
+<td>תמונה מהגלריה נעלמת אחרי יום</td>
+<td>ImageView ריק</td>
+<td>שמרו את ה-Uri ולא העתיקו</td>
+<td><code>⁦copyUriToFile⁩</code> ושמירת הנתיב שלנו</td>
+</tr>
+<tr class="odd">
+<td><code>⁦OutOfMemoryError⁩</code></td>
+<td>קריסה אחרי בחירת תמונה</td>
+<td>פענוח תמונה מלאה</td>
+<td><code>⁦loadScaled⁩</code> עם <code>⁦inSampleSize⁩</code></td>
+</tr>
+<tr class="even">
+<td>עמודת התמונה לא קיימת</td>
+<td><code>⁦no such column: visit_photo⁩</code></td>
+<td>שינו onCreate בלי להעלות גרסה</td>
+<td><code>⁦DB_VERSION = 2⁩</code> ו-ALTER TABLE ב-onUpgrade</td>
+</tr>
+<tr class="odd">
+<td>TTS שותק</td>
+<td>אין קול, אין שגיאה</td>
+<td>דיברו לפני <code>⁦onInit⁩</code>, או שאין עברית</td>
+<td><code>⁦ttsReady⁩</code>, הודעה למשתמש</td>
+</tr>
+<tr class="even">
+<td>הסוללה מתרוקנת</td>
+<td>הטלפון חם</td>
+<td>חיישן או GPS לא בוטלו</td>
+<td><code>⁦unregisterListener⁩</code> ב-onPause,
+<code>⁦removeUpdates⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦NullPointerException⁩</code> בחיישן</td>
+<td>קריסה ב-registerListener</td>
+<td>אין חיישן כזה בטלפון</td>
+<td>בדיקת null אחרי <code>⁦getDefaultSensor⁩</code></td>
+</tr>
+<tr class="even">
+<td>מיקום תמיד null</td>
+<td>"לא נמצא מיקום"</td>
+<td>בתוך מבנה, GPS בלבד</td>
+<td>NETWORK כחלופה, ליד חלון, או הקלדה ידנית</td>
+</tr>
+<tr class="odd">
+<td>קריסה ב-Android 9 בלבד</td>
+<td><code>⁦AbstractMethodError⁩</code> ב-LocationListener</td>
+<td>שלוש מתודות חובה לפני API 30</td>
+<td>מימוש ריק לשלושתן</td>
+</tr>
+<tr class="even">
+<td>קואורדינטות עם פסיק</td>
+<td>המפה לא מוצאת</td>
+<td>פורמט לפי שפת הטלפון</td>
+<td><code>⁦String.format(Locale.US, ...)⁩</code></td>
+</tr>
+<tr class="odd">
+<td>Cursor ריק או קריסה ב-getString</td>
+<td>שם לא מופיע</td>
+<td>אין <code>⁦moveToFirst⁩</code>, או אינדקס עמודה שגוי</td>
+<td><code>⁦if (c.moveToFirst())⁩</code>, אינדקס לפי columns</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שאלות-שהתלמידים-ישאלו">שאלות שהתלמידים ישאלו</h2>
+<p><strong>"למה לא לבקש את כל ההרשאות בהתחלה ולגמור עם זה?"</strong> כי
+משתמש שרואה חמישה חלונות בפתיחה מסרב לכולם. מבקשים בהקשר, כשלוחצים על
+הכפתור שצריך אותה. כך גם ממליץ התיעוד הרשמי.</p>
+<p><strong>"ה-AI כתב לי</strong>
+<code>⁦onRequestPermissionsResult⁩</code><strong>. זה לא טוב?"</strong> זו
+הדרך הישנה. היא עובדת, אבל אצלנו משתמשים בחוזים. בבחינה צריך להסביר את
+הקוד שלך, אז בוחרים דרך אחת ושולטים בה.</p>
+<p><strong>"למה התמונה קטנה ומטושטשת?"</strong>
+<code>⁦TakePicturePreview⁩</code> מחזיר תמונה ממוזערת. לתמונה מלאה יש
+<code>⁦TakePicture⁩</code> עם FileProvider. זו הרחבה טובה לפרויקט.</p>
+<p><strong>"למה ההקראה בעברית לא עובדת אצלי?"</strong> אין קול עברי
+מותקן. בודקים את מה שחזר מ-<code>⁦setLanguage⁩</code>.</p>
+<p><strong>"זה נחשב Google Maps במחוון?"</strong> פתיחת אפליקציית המפות
+ב-Intent היא Intent מרומז ומיקום. מפה בתוך האפליקציה (Maps SDK) היא נושא
+אחר, עם מפתח API.</p>
+<h2 id="ai-בשיעור">AI בשיעור</h2>
+<ul>
+<li><strong>מתי מותר:</strong> להסביר שגיאה מ-Logcat, להסביר קוד שכבר
+כתבנו, לבקש רעיון לשימוש בחיישן שמתאים לאפליקציה של התלמיד.</li>
+<li><strong>פרומפט מומלץ:</strong> "אני תלמיד בי"א, לא מתכנת מקצועי. אני
+כותב באנדרואיד ב-Java, minSdk 28, עם ActivityResultContracts ולא עם
+onRequestPermissionsResult. תסביר לי במילים פשוטות למה הקוד הזה קורס:
+..." ואחר כך מדביקים את השורות האדומות מ-Logcat (כמו שהמרצה עושה, מפגש
+1).</li>
+<li><strong>שימו לב:</strong> AI נוטה לכתוב Kotlin, לכתוב את דרך ההרשאות
+הישנה, להוסיף ספריות (Glide, Play Services Location), או לבקש את כל
+ההרשאות ב-onCreate. מבקשים במפורש "בלי ספריות חיצוניות" ו"Java".</li>
+<li><strong>Fix with AI</strong> ב-Android Studio מותר רק אם התלמיד כותב
+בהערה מה תוקן ולמה. קוד מ-AI מסומן בהדגשה בתיק (המחוון).</li>
+<li>רעיון: לבקש מ-AI "עשרה שימושים בחיישן תאוצה באפליקציה ל-X", והתלמיד
+בוחר ומסביר למה.</li>
+</ul>
+<h2 id="קשר-למחוון-ולבחינה">קשר למחוון ולבחינה</h2>
+<ul>
+<li><strong>סעיף 4 (אירועים והרשאות בזמן ריצה):</strong> חובה. בלי 1–4
+הציון 0. הרשאה בזמן ריצה שמטופלת כמו שצריך היא הוכחה ישירה.</li>
+<li><strong>סעיף 10:</strong> מצלמה וגלריה, GPS, ActivityResultContract,
+TextToSpeech, SpeechToText, חיישנים, שימוש ב-ContentProvider. כל אחד
+"חצי נושא מתקדם". שניים מסעיף 9 ושניים מ-10 (או שלושה מ-9) עונים על סעיף
+8.</li>
+<li><strong>סעיף 9:</strong> "Google Maps ומיקום" ו"מאזיני מיקום/תנועה".
+מאזין מיקום אמיתי (<code>⁦requestLocationUpdates⁩</code> לאורך זמן) עונה
+על זה טוב יותר ממיקום חד-פעמי.</li>
+<li><strong>סעיף 12 (OOP):</strong> PhotoStorage היא דוגמה להפרדת לוגיקה
+ותצוגה.</li>
+<li><strong>סעיף 16 (שימוש רלוונטי):</strong> המרצה דורש שכל יכולת תתאים
+לאפליקציה. "מוזיקה ברקע" בלי סיבה לא עוברת.</li>
+</ul>
+<p><strong>שאלות שבוחן יכול לשאול:</strong></p>
+<ol type="1">
+<li><strong>"תסרב עכשיו להרשאת המיקום. מה קורה?"</strong> תשובה: מופיעה
+הודעה "אין הרשאת מיקום, אפשר להקליד כתובת". שאר המסך עובד. אחרי סירוב
+שני מוצע מעבר להגדרות.</li>
+<li><strong>"למה ביקשת שתי הרשאות מיקום ולא אחת?"</strong> תשובה:
+מ-Android 12 חובה לבקש FINE ו-COARSE יחד, והמשתמש בוחר מדויק או משוער.
+האפליקציה עובדת עם שתיהן.</li>
+<li><strong>"איפה התמונה שמורה?"</strong> תשובה: קובץ jpg בתיקייה הפרטית
+של האפליקציה (<code>⁦getFilesDir⁩</code>). במסד, בעמודה
+<code>⁦visit_photo⁩</code>, שמור רק הנתיב. אפשר להראות ב-Device
+Explorer.</li>
+<li><strong>"למה אין לך הרשאת READ_CONTACTS?"</strong> תשובה: המשתמש
+בוחר איש קשר באפליקציית אנשי הקשר, ואנחנו מקבלים הרשאה זמנית לשורה אחת
+בלבד. זה בטוח יותר.</li>
+<li><strong>"הרחבה חיה: שנה את הניעור כך שיצטרכו לנער פעמיים."</strong>
+תשובה: מונה ניעורים, ורק כשהוא מגיע ל-2 בתוך 2 שניות מציגים את הדיאלוג.
+השינוי ב-<code>⁦onSensorChanged⁩</code> בלבד.</li>
+</ol>
+<h2 id="קבצי-הקוד">קבצי הקוד</h2>
+<p>אפליקציית ההדגמה <code>⁦code/u09-visitdiary-device/⁩</code> (חבילה
+<code>⁦com.myschool.visitdiary⁩</code>):</p>
+<ul>
+<li><code>⁦AllConstants.java⁩</code>: הקנונית + <code>⁦VISIT_PHOTO⁩</code>,
+<code>⁦DB_VERSION = 2⁩</code>, <code>⁦PHOTO_PREFIX⁩</code>,
+<code>⁦SPEECH_LANGUAGE⁩</code>.</li>
+<li><code>⁦HelpDB.java⁩</code>: הקנונית + עמודת תמונה, onUpgrade לגרסה 2,
+<code>⁦updateVisitPhoto⁩</code>, <code>⁦getVisitPhoto⁩</code>.</li>
+<li><code>⁦Place.java⁩</code>, <code>⁦Visit.java⁩</code>: הקנוניות, בלי
+שינוי.</li>
+<li><code>⁦PhotoStorage.java⁩</code>: שמירת Bitmap, העתקת Uri, טעינה
+מוקטנת.</li>
+<li><code>⁦MainActivity.java⁩</code>: רשימת ביקורים (ListView), נתוני
+דוגמה בהרצה ראשונה.</li>
+<li><code>⁦VisitActivity.java⁩</code>: מצלמה, גלריה, הכתבה, הקראה, איש
+קשר, מפה, חיוג, SMS, שיתוף.</li>
+<li><code>⁦NewPlaceActivity.java⁩</code>: הרשאות מיקום, מיקום נוכחי, ניעור
+לניקוי, שמירת מקום.</li>
+<li><code>⁦res/layout/⁩</code>: <code>⁦activity_main.xml⁩</code>,
+<code>⁦activity_visit.xml⁩</code>, <code>⁦activity_new_place.xml⁩</code>,
+<code>⁦row_visit.xml⁩</code>. <code>⁦res/values/⁩</code>:
+<code>⁦strings.xml⁩</code>, <code>⁦colors.xml⁩</code>,
+<code>⁦themes.xml⁩</code>. <code>⁦res/drawable/ic_photo.xml⁩</code>.
+<code>⁦AndroidManifest.xml⁩</code>.</li>
+</ul>
+<p>פתרון התרגול <code>⁦code/u09-workoutlog-sol/⁩</code> (חבילה
+<code>⁦com.myschool.workoutlog⁩</code>): <code>⁦AllConstants.java⁩</code>,
+<code>⁦MainActivity.java⁩</code> (צעדים עם הרשאה, קפיצות, תמונת התקדמות,
+הקראה, הכתבה, שיתוף, נקודת התחלה), <code>⁦activity_main.xml⁩</code>,
+משאבים ו-Manifest.</p>
+<p>שתי האפליקציות עוברות
+<code>⁦python3 -I _build/check_app.py⁩</code>.</p>
+
+</main></body></html>

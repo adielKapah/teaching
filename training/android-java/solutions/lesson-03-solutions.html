@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 3: מסכים ומעברים – פתרונות ומחוון</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-03-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-3-מסכים-ומעברים-פתרונות-ומחוון">יחידה 3: מסכים ומעברים –
+פתרונות ומחוון</h1>
+<p>הניקוד המוצע: 100 נקודות לתרגילים 1–10, ומשימת הסיכום נבדקת בנפרד
+(100 נקודות). אפשר להתאים את המשקלים לכיתה.</p>
+<h2 id="תרגיל-1-5-נקודות">תרגיל 1 (5 נקודות)</h2>
+<p><strong>תשובה:</strong> לא יקרה כלום. ה-Intent נוצר והמספר הוכנס
+למעטפה, אבל אין <code>⁦startActivity(goTest)⁩</code>, ולכן "השליח" לא יוצא
+לדרך.</p>
+<p><strong>ניקוד:</strong> 3 על "לא קורה כלום", 2 על ההסבר (חסר
+<code>⁦startActivity⁩</code>).</p>
+<p><strong>טעויות צפויות:</strong> "האפליקציה קורסת". לא: אין כאן שום
+פעולה שנכשלת.</p>
+<h2 id="תרגיל-2-8-נקודות">תרגיל 2 (8 נקודות)</h2>
+<p><strong>א.</strong> המפתח נכתב <code>⁦"Number"⁩</code> במסך אחד
+ו-<code>⁦"number"⁩</code> במסך השני. Java מבדילה בין אות גדולה לקטנה, ולכן
+<code>⁦getStringExtra⁩</code> לא מוצאת את המפתח ומחזירה
+<code>⁦null⁩</code>.</p>
+<p><strong>ב.</strong> מחלקת קבועים, ושני המסכים משתמשים באותו קבוע:</p>
+<pre><code>public class AllConstants {
+    public static final String KEY_NUMBER = &quot;number&quot;;
+}</code></pre>
+<pre><code>// MainActivity
+goTest.putExtra(AllConstants.KEY_NUMBER, &quot;&quot; + x);
+
+// TestActivity
+String sNumber = getIntent().getStringExtra(AllConstants.KEY_NUMBER);</code></pre>
+<p><strong>ניקוד:</strong> א – 3. ב – 5 (מחלקה 2, שתי השורות 3).</p>
+<p><strong>טעויות צפויות:</strong> תיקון רק של אחת המחרוזות ("number"
+בשני המקומות). זה עובד, אבל לא עונה על "שלא תוכל לחזור". יורד 2.</p>
+<h2 id="תרגיל-3-8-נקודות">תרגיל 3 (8 נקודות)</h2>
+<pre><code>Intent takeIt = getIntent();
+String sNumber = takeIt.getStringExtra(AllConstants.KEY_NUMBER);
+if (sNumber == null) {
+    Toast.makeText(context, R.string.msg_missing_number, Toast.LENGTH_LONG).show();
+    finish();
+    return;
+}
+x = Integer.parseInt(sNumber);
+tvShowNumber.setText(&quot;&quot; + x);</code></pre>
+<p><strong>ניקוד:</strong> כל אחד מששת המקומות הריקים 1 נקודה, ו-2
+נקודות על <code>⁦setText⁩</code> בלי <code>⁦int⁩</code> לבד (מחרוזת ולא
+<code>⁦setText(x)⁩</code>).</p>
+<p><strong>טעויות צפויות:</strong> <code>⁦getIntExtra⁩</code> (המספר נשלח
+כמחרוזת). <code>⁦setText(x)⁩</code>, שקורס עם
+<code>⁦Resources$NotFoundException⁩</code>. שכחו <code>⁦return⁩</code> אחרי
+<code>⁦finish()⁩</code>. <code>⁦finish()⁩</code> לא עוצר את הקוד שאחריו, ואז
+<code>⁦parseInt(null)⁩</code> קורס.</p>
+<h2 id="תרגיל-4-8-נקודות">תרגיל 4 (8 נקודות)</h2>
+<p><strong>א.</strong> <code>⁦rbZero⁩</code> נמצא מחוץ ל-RadioGroup (אחרי
+תגית הסגירה <code>⁦&lt;/RadioGroup&gt;⁩</code>). הוא לא שייך לקבוצה, ולכן
+לא מבטל ולא מתבטל עם האחרים. ב-Component Tree הוא מופיע באותה רמה כמו
+ה-RadioGroup, ולא מוזח מתחתיו. התיקון: להעביר את התגית לפני
+<code>⁦&lt;/RadioGroup&gt;⁩</code>.</p>
+<p><strong>ב.</strong> RadioButton בתוך קבוצה: בוחרים בדיוק אחד מכמה
+אפשרויות (מין, גודל פיצה, תשובה אמריקאית). CheckBox: כל אחד עצמאי, אפשר
+כמה או אף אחד (תוספות לפיצה, "אני מסכים לתנאים").</p>
+<p><strong>ניקוד:</strong> א – 5 (זיהוי 3, Component Tree ותיקון 2). ב –
+3.</p>
+<h2 id="תרגיל-5-10-נקודות">תרגיל 5 (10 נקודות)</h2>
+<p><strong>א.</strong> סקיצה סבירה, מלמעלה למטה:</p>
+<ul>
+<li>TextView כותרת "ההזמנה שלי" (בלי id, כי Java לא צריך לגשת אליו)</li>
+<li>TextView "גודל:"</li>
+<li>RadioGroup <code>⁦rgSize⁩</code> ובתוכו <code>⁦rbSmall⁩</code>,
+<code>⁦rbMedium⁩</code>, <code>⁦rbLarge⁩</code></li>
+<li>TextView "תוספות:"</li>
+<li>CheckBox <code>⁦cbOlives⁩</code>, <code>⁦cbMushrooms⁩</code>,
+<code>⁦cbCheese⁩</code></li>
+<li>Button <code>⁦bSummary⁩</code></li>
+</ul>
+<p><strong>ב.</strong> "בינונית" מסומנת מראש: זו הבחירה הנפוצה, והיא
+מבטיחה שתמיד נבחר גודל ולא צריך לבדוק "לא נבחר כלום". תשובה אחרת מתקבלת
+אם היא מנומקת (למשל: אף אחד לא מסומן, והכפתור מציג שגיאה אם לא נבחר
+גודל).</p>
+<p><strong>ג.</strong> יש 9–10 רכיבים, אבל הם מקובצים: שלוש קבוצות
+ברורות. זה גבולי. אם מוסיפים עוד חמש תוספות, המסך עמוס: אפשר ScrollView,
+תוספות בשתי עמודות (LinearLayout אופקי), או מסך תוספות נפרד.</p>
+<p><strong>ניקוד:</strong> א – 5 (סוגים 2, קידומות נכונות 2, מבנה הגיוני
+1). ב – 2. ג – 3.</p>
+<h2 id="תרגיל-6-10-נקודות">תרגיל 6 (10 נקודות)</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה עשיתי</th>
+<th>מה הופיע ב-Logcat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>פתחתי את האפליקציה</td>
+<td><code>⁦onCreate⁩</code>, <code>⁦onStart⁩</code>,
+<code>⁦onResume⁩</code></td>
+</tr>
+<tr class="even">
+<td>לחצתי Home</td>
+<td><code>⁦onPause⁩</code>, <code>⁦onStop⁩</code>
+(ו-<code>⁦onSaveInstanceState⁩</code> אם הוספתם בו Log)</td>
+</tr>
+<tr class="odd">
+<td>חזרתי לאפליקציה</td>
+<td><code>⁦onRestart⁩</code>, <code>⁦onStart⁩</code>,
+<code>⁦onResume⁩</code></td>
+</tr>
+<tr class="even">
+<td>לחצתי "בחן אותי"</td>
+<td><code>⁦onPause⁩</code> (Main), <code>⁦onCreate⁩</code> (Test),
+<code>⁦onStop⁩</code> (Main)</td>
+</tr>
+<tr class="odd">
+<td>Back במסך המבחן</td>
+<td><code>⁦onRestart⁩</code>, <code>⁦onStart⁩</code>, <code>⁦onResume⁩</code>
+(Main), <code>⁦onDestroy⁩</code> (Test)</td>
+</tr>
+<tr class="even">
+<td>סובבתי במסך הראשי</td>
+<td><code>⁦onPause⁩</code>, <code>⁦onStop⁩</code>,
+<code>⁦onSaveInstanceState⁩</code>, <code>⁦onDestroy⁩</code>,
+<code>⁦onCreate⁩</code>, <code>⁦onStart⁩</code>, <code>⁦onResume⁩</code></td>
+</tr>
+<tr class="odd">
+<td>Back במסך הראשי</td>
+<td><code>⁦onPause⁩</code>, <code>⁦onStop⁩</code>,
+<code>⁦onDestroy⁩</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>שאלה:</strong> לא, MainActivity לא נהרסה. ב-Logcat אין
+<code>⁦onDestroy⁩</code> שלה, רק <code>⁦onStop⁩</code>. וכשחוזרים מופיע
+<code>⁦onRestart⁩</code> ולא <code>⁦onCreate⁩</code>.</p>
+<p><strong>ניקוד:</strong> שורה 1 נקודה (7), שאלה 3.</p>
+<p><strong>הערות לבודק:</strong> הסדר בין שורות של שני מסכים יכול להיות
+מעט שונה במכשירים שונים (למשל <code>⁦onDestroy⁩</code> של Test לפני או
+אחרי <code>⁦onResume⁩</code> של Main). מקבלים כל סדר שהתלמיד באמת ראה.
+Back במסך הראשי: אם התלמיד רואה רק <code>⁦onPause⁩</code>
+ו-<code>⁦onStop⁩</code> בלי <code>⁦onDestroy⁩</code>, כנראה ש-MainActivity
+אצלו היא ה-LAUNCHER (אין לו עדיין מסך פתיחה). מאנדרואיד 12 Back על מסך
+כזה רק מעביר את האפליקציה לרקע. זו תשובה נכונה לפי מה שנראה.</p>
+<h2 id="תרגיל-7-12-נקודות">תרגיל 7 (12 נקודות)</h2>
+<p><strong>א.</strong> על המסך מוצג הטקסט שה-TextView קיבל ב-XML (ריק,
+או "0" אם כך נכתב ב-XML), ו-<code>⁦counter⁩</code> הוא 0. הסיבוב הרס את
+ה-Activity ויצר עצם חדש. השדה <code>⁦counter⁩</code> אותחל מחדש ל-0,
+והטקסט שכתבנו בקוד ב-TextView לא נשמר.</p>
+<p><strong>ב.</strong> 1. המונה ממשיך מ-0.</p>
+<p><strong>ג.</strong></p>
+<pre><code>@Override
+protected void onSaveInstanceState(Bundle outState) {
+    super.onSaveInstanceState(outState);
+    outState.putInt(AllConstants.KEY_COUNTER, counter);
+}</code></pre>
+<p>ב-<code>⁦onCreate⁩</code>, אחרי <code>⁦initComponents()⁩</code>:</p>
+<pre><code>if (savedInstanceState != null) {
+    counter = savedInstanceState.getInt(AllConstants.KEY_COUNTER);
+    tvCounter.setText(&quot;&quot; + counter);
+}</code></pre>
+<p><strong>ד.</strong> כן. רכיב קלט עם id (EditText, CheckBox,
+RadioButton, SeekBar) שומר לבד את מה שהמשתמש עשה בו. TextView שהקוד כתב
+בו לא נחשב קלט.</p>
+<p><strong>ניקוד:</strong> א – 3. ב – 1. ג – 6 (<code>⁦super⁩</code> 1,
+<code>⁦putInt⁩</code> 2, בדיקת null 1, שחזור והצגה 2). ד – 2.</p>
+<p><strong>טעויות צפויות:</strong> שחזור בלי
+<code>⁦if (savedInstanceState != null)⁩</code>, שקורס בפתיחה הראשונה.
+שחזור של <code>⁦counter⁩</code> בלי <code>⁦setText⁩</code>: הערך נכון אבל
+המסך ריק עד הלחיצה הבאה.</p>
+<h2 id="תרגיל-8-10-נקודות">תרגיל 8 (10 נקודות)</h2>
+<p><strong>א.</strong> מלמטה למעלה: Main (המקורי), Test, Main, Test,
+Main, Test, Main. כלומר 7 מסכים (בלי מסך הפתיחה, שסגר את עצמו). בכל
+"חזרה" נוסף Main חדש.</p>
+<p><strong>ב.</strong> 7 פעמים.</p>
+<p><strong>ג.</strong> במסך העליון (Main חדש) אין מספר: זה עצם חדש,
+ו-<code>⁦hasNumber⁩</code> הוא <code>⁦false⁩</code>. המספר המקורי עדיין שמור
+ב-Main התחתון.</p>
+<p><strong>ד.</strong></p>
+<pre><code>bBack.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        finish();
+    }
+});</code></pre>
+<p><strong>ניקוד:</strong> א – 3, ב – 2, ג – 2, ד – 3.</p>
+<h2 id="תרגיל-9-14-נקודות">תרגיל 9 (14 נקודות)</h2>
+<p><strong>תלונה 1 (המסך הראשי נפתח פעמיים):</strong>
+<code>⁦cdt.onFinish()⁩</code> לא עוצר את הטיימר. הוא רק מריץ עכשיו את הקוד
+שבתוכו (מעבר מסך), והטיימר ממשיך ומריץ אותו שוב אחרי 4 שניות. התיקון:
+<code>⁦cdt.cancel();⁩</code> ואז <code>⁦goToMain();⁩</code>.</p>
+<p><strong>תלונה 2 (נפתחת לבד אחרי יציאה):</strong> הטיימר נוצר
+ב-onCreate ורץ גם כשהמסך לא גלוי. התיקון: ליצור ולהפעיל ב-onStart, ולבטל
+ב-onStop.</p>
+<p><strong>תלונה 3 (Back חוזר לפתיחה):</strong> אחרי
+<code>⁦startActivity⁩</code> אין <code>⁦finish()⁩</code>, ולכן מסך הפתיחה
+נשאר במחסנית מתחת למסך הראשי.</p>
+<p><strong>הקוד המתוקן:</strong> זה בדיוק <code>⁦SplashActivity⁩</code> של
+אפליקציית ההדגמה:</p>
+<pre><code>@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_splash);
+    initComponents();
+}
+
+private void initComponents() {
+    ivLogo = findViewById(R.id.ivLogo);
+    bStart = findViewById(R.id.bStart);
+    bStart.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            cdt.cancel();
+            goToMain();
+        }
+    });
+}</code></pre>
+<pre><code>@Override
+protected void onStart() {
+    super.onStart();
+    cdt = new CountDownTimer(4000, 4000) {
+        @Override
+        public void onTick(long millisUntilFinished) {
+        }
+
+        @Override
+        public void onFinish() {
+            goToMain();
+        }
+    }.start();
+}
+
+@Override
+protected void onStop() {
+    super.onStop();
+    cdt.cancel();
+}
+
+private void goToMain() {
+    Intent goMain = new Intent(context, MainActivity.class);
+    startActivity(goMain);
+    finish();
+}</code></pre>
+<p><strong>ניקוד:</strong> לכל תלונה 3 (סיבה 1, תיקון 2), קוד מלא 5.</p>
+<p><strong>טעויות צפויות:</strong> ביטול ב-onPause במקום onStop. זה עובד
+ברוב המקרים ומתקבל, אבל צריך שהיצירה תהיה ב-onResume כדי שהזוג יהיה
+סימטרי. מורידים נקודה אם היצירה ב-onStart והביטול ב-onPause.
+<code>⁦cdt = null⁩</code> במקום <code>⁦cancel()⁩</code>: זה לא עוצר את
+הטיימר. הוא ממשיך לרוץ, רק שאין לנו יותר הפניה אליו.</p>
+<h2 id="תרגיל-10-15-נקודות">תרגיל 10 (15 נקודות)</h2>
+<p><strong>א.</strong> בפתיחה הרגילה של המסך אין Bundle שמור,
+ו-<code>⁦savedInstanceState⁩</code> הוא <code>⁦null⁩</code>. קריאה
+ל-<code>⁦getInt⁩</code> על <code>⁦null⁩</code> זורקת
+<code>⁦NullPointerException⁩</code> והאפליקציה קורסת. ה-Bundle קיים רק
+כשהמסך נבנה מחדש, למשל אחרי סיבוב.</p>
+<p><strong>ב.</strong> כדי שהמשתמש יוכל לשנות את דעתו לפני שהוא מחליט.
+מאזין על כל RadioButton היה בודק מיד בבחירה הראשונה, וזו בדיקה ולא שאלה.
+כך גם יש מקום אחד בקוד שבו נמצאת כל הבדיקה.</p>
+<p><strong>ג.</strong> הביטול בלחיצה מיידי. onStop מגיע רק אחרי שהמסך
+הבא כבר מכסה את מסך הפתיחה, ואם הלחיצה הייתה ממש לפני סוף הטיימר, הוא
+עלול להספיק לסיים ולפתוח מסך שני. ב-onStop הביטול מטפל במקרים שבהם לא
+לחצו בכלל, כמו Home או Back.</p>
+<p><strong>ד.</strong> כשהמפתח לא קיים, <code>⁦getStringExtra⁩</code>
+מחזירה <code>⁦null⁩</code>, ואפשר לבדוק את זה.
+<code>⁦getIntExtra(key, defaultValue)⁩</code> מחזירה את ערך ברירת המחדל
+שנתנו לה, למשל 0. אין שגיאה ואין null, ולכן קשה לגלות שהמפתח שגוי.</p>
+<p><strong>ניקוד:</strong> א – 4, ב – 3, ג – 4, ד – 4. ניקוד מלא רק למי
+שמשתמש במונחים: Bundle, null, onStop, ברירת מחדל.</p>
+<h2 id="משימת-הסיכום-הפיצה-של-הכיתה-100-נקודות">משימת הסיכום: הפיצה של
+הכיתה (100 נקודות)</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>נקודות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מסך פתיחה: אנימציה, מעבר אוטומטי, <code>⁦cancel⁩</code> בלחיצה
+וב-onStop, <code>⁦finish⁩</code></td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>מסך הזמנה: RadioGroup נכון עם ברירת מחדל, שלושה CheckBox</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>מעבר עם Intent: גודל ושלוש תוספות ב-<code>⁦putExtra⁩</code>, מפתחות
+ב-AllConstants</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>מסך סיכום: קריאת Intent, בדיקת null, טקסט ההזמנה</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>כמות ומחיר: כפתורי <code>⁦-⁩</code> ו-<code>⁦+⁩</code> עם גבולות, פעולת
+<code>⁦calcPrice⁩</code> נפרדת</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>הכמות שורדת סיבוב (onSaveInstanceState ושחזור)</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>כפתור "שינוי" עם <code>⁦finish()⁩</code>, Log של onCreate
+ו-onDestroy</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>מוסכמות: strings.xml, colors.xml, קידומות, marginStart/End, מסך לא
+עמוס</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>טעויות צפויות:</strong></p>
+<ul>
+<li><code>⁦getBooleanExtra(KEY_OLIVES)⁩</code> בלי ערך ברירת מחדל: לא
+מתקמפל. צריך <code>⁦getBooleanExtra(KEY_OLIVES, false)⁩</code>.</li>
+<li>המחיר מחושב ב-OrderActivity ונשלח כמספר. זה עובד, אבל אז במסך הסיכום
+אי אפשר לחשב מחדש כשמשנים כמות. מקבלים אם התלמיד שולח גם מחיר בסיס וגם
+מספר תוספות.</li>
+<li>השוואת מחרוזות עם <code>⁦==⁩</code> (<code>⁦size == "S"⁩</code>). ב-Java
+משווים מחרוזות עם <code>⁦equals⁩</code>. כאן זה "עובד במקרה" כי המחרוזות
+קבועות מאותה מחלקה, אבל זה הרגל רע ומורידים נקודה.</li>
+<li>כמות שמתאפסת ל-1 בסיבוב, כי <code>⁦quantity⁩</code> משוחזר לפני
+<code>⁦initComponents⁩</code> או שה-<code>⁦if⁩</code> על ה-Bundle חסר.</li>
+<li>המחיר לא מתעדכן אחרי שחזור, כי שכחו לקרוא
+ל-<code>⁦showQuantityAndPrice()⁩</code> אחרי השחזור.</li>
+</ul>
+<p><strong>בדיקת המחיר:</strong> בינונית (50) עם שתי תוספות (10) וכמות
+3: 180 ש"ח. אותה פיצה בכמות 4: 240, ועם ההנחה של האתגר 216 ש"ח.</p>
+<h3 id="הפתרון-המלא">הפתרון המלא</h3>
+<p>הקוד נמצא בתיקייה <code>⁦code/u03-pizzaorder⁩</code>. כאן הקבצים
+העיקריים.</p>
+<h4 id="allconstants.java">AllConstants.java</h4>
+<p>כל המפתחות, קודי הגדלים והמחירים במקום אחד.</p>
+<pre><code>package com.myschool.pizzaorder;
+
+// All keys and fixed values of the app in one place
+public class AllConstants {
+    // Intent extras (OrderActivity -&gt; SummaryActivity)
+    public static final String KEY_SIZE = &quot;size&quot;;
+    public static final String KEY_OLIVES = &quot;olives&quot;;
+    public static final String KEY_MUSHROOMS = &quot;mushrooms&quot;;
+    public static final String KEY_CHEESE = &quot;cheese&quot;;
+
+    // Bundle key for screen rotation
+    public static final String KEY_QUANTITY = &quot;quantity&quot;;
+
+    // Size codes that travel in the Intent
+    public static final String SIZE_SMALL = &quot;S&quot;;
+    public static final String SIZE_MEDIUM = &quot;M&quot;;
+    public static final String SIZE_LARGE = &quot;L&quot;;
+
+    // Prices in shekels
+    public static final int PRICE_SMALL = 40;
+    public static final int PRICE_MEDIUM = 50;
+    public static final int PRICE_LARGE = 60;
+    public static final int PRICE_TOPPING = 5;
+    public static final int MAX_QUANTITY = 10;
+    public static final int DISCOUNT_FROM = 4;       // 4 pizzas or more
+    public static final int DISCOUNT_PERCENT = 10;
+}</code></pre>
+<h4 id="activity_order.xml">activity_order.xml</h4>
+<p>מסך ההזמנה: קבוצה אחת לגודל ושלושה CheckBox עצמאיים.</p>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    android:background=&quot;@color/bg_screen&quot;
+    android:gravity=&quot;center_horizontal&quot;
+    android:orientation=&quot;vertical&quot;
+    android:padding=&quot;24dp&quot;&gt;
+
+    &lt;TextView
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:text=&quot;@string/order_title&quot;
+        android:textColor=&quot;@color/title&quot;
+        android:textSize=&quot;30sp&quot;
+        android:textStyle=&quot;bold&quot; /&gt;
+
+    &lt;TextView
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;16dp&quot;
+        android:text=&quot;@string/size_label&quot;
+        android:textSize=&quot;20sp&quot; /&gt;
+
+    &lt;RadioGroup
+        android:id=&quot;@+id/rgSize&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:background=&quot;@color/bg_group&quot;
+        android:padding=&quot;10dp&quot;&gt;
+
+        &lt;RadioButton
+            android:id=&quot;@+id/rbSmall&quot;
+            android:layout_width=&quot;wrap_content&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:text=&quot;@string/rb_small&quot;
+            android:textSize=&quot;18sp&quot; /&gt;</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>        &lt;RadioButton
+            android:id=&quot;@+id/rbMedium&quot;
+            android:layout_width=&quot;wrap_content&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:checked=&quot;true&quot;
+            android:text=&quot;@string/rb_medium&quot;
+            android:textSize=&quot;18sp&quot; /&gt;
+
+        &lt;RadioButton
+            android:id=&quot;@+id/rbLarge&quot;
+            android:layout_width=&quot;wrap_content&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:text=&quot;@string/rb_large&quot;
+            android:textSize=&quot;18sp&quot; /&gt;
+    &lt;/RadioGroup&gt;
+
+    &lt;TextView
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;16dp&quot;
+        android:text=&quot;@string/toppings_label&quot;
+        android:textSize=&quot;20sp&quot; /&gt;
+
+    &lt;CheckBox
+        android:id=&quot;@+id/cbOlives&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:text=&quot;@string/cb_olives&quot;
+        android:textSize=&quot;18sp&quot; /&gt;
+
+    &lt;CheckBox
+        android:id=&quot;@+id/cbMushrooms&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:text=&quot;@string/cb_mushrooms&quot;
+        android:textSize=&quot;18sp&quot; /&gt;</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>    &lt;CheckBox
+        android:id=&quot;@+id/cbCheese&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:text=&quot;@string/cb_cheese&quot;
+        android:textSize=&quot;18sp&quot; /&gt;
+
+    &lt;Button
+        android:id=&quot;@+id/bSummary&quot;
+        android:layout_width=&quot;220dp&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;20dp&quot;
+        android:backgroundTint=&quot;@color/button&quot;
+        android:text=&quot;@string/b_summary&quot;
+        android:textSize=&quot;20sp&quot; /&gt;
+
+    &lt;Button
+        android:id=&quot;@+id/bReset&quot;
+        android:layout_width=&quot;220dp&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;10dp&quot;
+        android:text=&quot;@string/b_reset&quot;
+        android:textSize=&quot;18sp&quot; /&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+<h4 id="orderactivity.java">OrderActivity.java</h4>
+<p>הגודל נקבע לפי ה-RadioButton המסומן. התוספות נשלחות
+כ-<code>⁦boolean⁩</code>.</p>
+<pre><code>package com.myschool.pizzaorder;
+
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.RadioButton;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class OrderActivity extends AppCompatActivity {
+
+    RadioButton rbSmall, rbMedium, rbLarge;
+    CheckBox cbOlives, cbMushrooms, cbCheese;
+    Button bSummary, bReset;
+    Context context = OrderActivity.this;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_order);
+        initComponents();
+    }
+
+    private void initComponents() {
+        rbSmall = findViewById(R.id.rbSmall);
+        rbMedium = findViewById(R.id.rbMedium);
+        rbLarge = findViewById(R.id.rbLarge);
+        cbOlives = findViewById(R.id.cbOlives);
+        cbMushrooms = findViewById(R.id.cbMushrooms);
+        cbCheese = findViewById(R.id.cbCheese);
+        bSummary = findViewById(R.id.bSummary);
+        bReset = findViewById(R.id.bReset);</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>        bSummary.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                goToSummary();
+            }
+        });
+
+        bReset.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                resetOrder();
+            }
+        });
+    }
+
+    // Challenge: back to the default choices
+    private void resetOrder() {
+        rbMedium.setChecked(true);
+        cbOlives.setChecked(false);
+        cbMushrooms.setChecked(false);
+        cbCheese.setChecked(false);
+    }
+
+    private void goToSummary() {
+        String size = AllConstants.SIZE_MEDIUM;   // medium is checked in the XML
+        if (rbSmall.isChecked()) {
+            size = AllConstants.SIZE_SMALL;
+        }
+        if (rbLarge.isChecked()) {
+            size = AllConstants.SIZE_LARGE;
+        }</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>        Intent goSummary = new Intent(context, SummaryActivity.class);
+        goSummary.putExtra(AllConstants.KEY_SIZE, size);
+        goSummary.putExtra(AllConstants.KEY_OLIVES, cbOlives.isChecked());
+        goSummary.putExtra(AllConstants.KEY_MUSHROOMS, cbMushrooms.isChecked());
+        goSummary.putExtra(AllConstants.KEY_CHEESE, cbCheese.isChecked());
+        startActivity(goSummary);
+    }
+}</code></pre>
+<h4 id="summaryactivity.java">SummaryActivity.java</h4>
+<p>קריאת ה-Intent, בניית הטקסט, כמות ומחיר, ושמירת הכמות בסיבוב.</p>
+<pre><code>package com.myschool.pizzaorder;
+
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class SummaryActivity extends AppCompatActivity {
+
+    private static final String TAG = &quot;LifeSummary&quot;;
+
+    TextView tvOrder, tvQuantity, tvPrice;
+    Button bMinus, bPlus, bConfirm, bChange;
+    Context context = SummaryActivity.this;
+
+    int basePrice;     // price of one pizza without toppings
+    int toppings;      // how many toppings were checked
+    int quantity = 1;  // must survive a rotation
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_summary);
+        Log.d(TAG, &quot;onCreate&quot;);
+        initComponents();</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>        Intent takeIt = getIntent();
+        String size = takeIt.getStringExtra(AllConstants.KEY_SIZE);
+        if (size == null) {
+            Toast.makeText(context, R.string.msg_missing, Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+        boolean olives = takeIt.getBooleanExtra(AllConstants.KEY_OLIVES, false);
+        boolean mushrooms = takeIt.getBooleanExtra(AllConstants.KEY_MUSHROOMS, false);
+        boolean cheese = takeIt.getBooleanExtra(AllConstants.KEY_CHEESE, false);
+
+        showOrder(size, olives, mushrooms, cheese);
+
+        if (savedInstanceState != null) {
+            quantity = savedInstanceState.getInt(AllConstants.KEY_QUANTITY, 1);
+        }
+        showQuantityAndPrice();
+    }
+
+    private void initComponents() {
+        tvOrder = findViewById(R.id.tvOrder);
+        tvQuantity = findViewById(R.id.tvQuantity);
+        tvPrice = findViewById(R.id.tvPrice);
+        bMinus = findViewById(R.id.bMinus);
+        bPlus = findViewById(R.id.bPlus);
+        bConfirm = findViewById(R.id.bConfirm);
+        bChange = findViewById(R.id.bChange);
+
+        bMinus.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (quantity &gt; 1) {
+                    quantity--;
+                    showQuantityAndPrice();
+                }
+            }
+        });</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>        bPlus.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (quantity &lt; AllConstants.MAX_QUANTITY) {
+                    quantity++;
+                    showQuantityAndPrice();
+                }
+            }
+        });
+
+        bConfirm.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(context, R.string.msg_sent, Toast.LENGTH_LONG).show();
+                finish();
+            }
+        });
+
+        bChange.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();   // back to OrderActivity, the choices are still there
+            }
+        });
+    }</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>    // Builds the order text and sets basePrice and toppings
+    private void showOrder(String size, boolean olives, boolean mushrooms, boolean cheese) {
+        String sizeName = getString(R.string.size_medium);
+        basePrice = AllConstants.PRICE_MEDIUM;
+        if (size.equals(AllConstants.SIZE_SMALL)) {
+            sizeName = getString(R.string.size_small);
+            basePrice = AllConstants.PRICE_SMALL;
+        }
+        if (size.equals(AllConstants.SIZE_LARGE)) {
+            sizeName = getString(R.string.size_large);
+            basePrice = AllConstants.PRICE_LARGE;
+        }
+
+        String text = getString(R.string.pizza_word) + &quot; &quot; + sizeName + &quot;\n&quot;;
+        String extras = &quot;&quot;;
+        toppings = 0;
+        if (olives) {
+            extras += getString(R.string.cb_olives) + &quot;\n&quot;;
+            toppings++;
+        }
+        if (mushrooms) {
+            extras += getString(R.string.cb_mushrooms) + &quot;\n&quot;;
+            toppings++;
+        }
+        if (cheese) {
+            extras += getString(R.string.cb_cheese) + &quot;\n&quot;;
+            toppings++;
+        }
+        if (toppings == 0) {
+            text += getString(R.string.no_toppings);
+        } else {
+            text += getString(R.string.with_word) + &quot;\n&quot; + extras;
+        }
+        tvOrder.setText(text);
+    }</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>    private void showQuantityAndPrice() {
+        tvQuantity.setText(getString(R.string.quantity_label) + &quot; &quot; + quantity);
+        int total = calcPrice(basePrice, toppings, quantity);
+        String priceText = getString(R.string.price_label) + &quot; &quot; + total + &quot; &quot; + getString(R.string.shekel);
+        if (quantity &gt;= AllConstants.DISCOUNT_FROM) {
+            priceText += &quot;\n&quot; + getString(R.string.discount_label);
+        }
+        tvPrice.setText(priceText);
+    }
+
+    // Pure Java: no Android inside, easy to test
+    public static int calcPrice(int basePrice, int toppings, int quantity) {
+        int total = (basePrice + toppings * AllConstants.PRICE_TOPPING) * quantity;
+        if (quantity &gt;= AllConstants.DISCOUNT_FROM) {          // challenge: discount
+            total = total * (100 - AllConstants.DISCOUNT_PERCENT) / 100;
+        }
+        return total;
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(AllConstants.KEY_QUANTITY, quantity);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        Log.d(TAG, &quot;onDestroy&quot;);   // &quot;change&quot; and &quot;confirm&quot; call finish(): you will see this
+    }
+}</code></pre>
+<h4 id="splashactivity.java">SplashActivity.java</h4>
+<p>זהה למסך הפתיחה של אפליקציית ההדגמה (תרגיל 9), עם
+<code>⁦scaleX⁩</code>, <code>⁦scaleY⁩</code> ו-<code>⁦rotation(720)⁩</code>
+באנימציה, 5 שניות בטיימר ומעבר ל-<code>⁦OrderActivity⁩</code>. הקובץ המלא
+בתיקייה.</p>
+
+</main></body></html>

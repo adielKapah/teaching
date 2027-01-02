@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 10: התראות, שירותים וגרפיקה – פתרונות ומחוון</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-10-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-10-התראות-שירותים-וגרפיקה-פתרונות-ומחוון">יחידה 10:
+התראות, שירותים וגרפיקה – פתרונות ומחוון</h1>
+<p>הקוד המלא של הפתרונות נמצא ב-<code>⁦code/u10-workoutlog-sol/⁩</code>
+(חבילה <code>⁦com.myschool.workoutlog⁩</code>) ועובר את בדיקת ההידור.
+מספרי התרגילים מופיעים בהערות בקוד. ניקוד כולל: 100 נקודות לתרגילים
+1–11, ומשימת הסיכום נבדקת בנפרד.</p>
+<h2 id="תרגיל-1-6-נקודות">תרגיל 1 (6 נקודות)</h2>
+<p>א. לא. מזהה הערוץ ב-Builder הוא <code>⁦"Training"⁩</code> ובערוץ שנוצר
+<code>⁦"training"⁩</code>. המזהים רגישים לאותיות גדולות וקטנות, ולכן זה
+ערוץ שלא קיים. מ-API 26 התראה בלי ערוץ קיים לא מופיעה, ורק נכתבת שגיאה
+ב-Logcat. תיקון: קבוע אחד ב-AllConstants לשני המקומות. (4)</p>
+<p>ב. התראה אחת. <code>⁦notify⁩</code> עם אותו מזהה (1) מעדכנת את ההתראה
+הקיימת. (2)</p>
+<h2 id="תרגיל-2-8-נקודות">תרגיל 2 (8 נקודות)</h2>
+<p>שגיאה 1 (4): אין <code>⁦setSmallIcon⁩</code>. התראה בלי אייקון קטן
+נדחית וזורקת <code>⁦IllegalArgumentException⁩</code>. מוסיפים
+<code>⁦.setSmallIcon(R.drawable.ic_notify)⁩</code>.</p>
+<p>שגיאה 2 (4): הדגלים של PendingIntent הם 0. מ-Android 12 (API 31) חובה
+לציין <code>⁦FLAG_IMMUTABLE⁩</code> או <code>⁦FLAG_MUTABLE⁩</code>, אחרת
+יצירת ה-PendingIntent זורקת <code>⁦IllegalArgumentException⁩</code>. הגרסה
+המתוקנת, מתוך הפתרון:</p>
+<pre><code>public static PendingIntent openApp(Context context) {
+    Intent intent = new Intent(context, MainActivity.class);
+    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+    return PendingIntent.getActivity(context, AllConstants.REQUEST_OPEN_APP, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+}</code></pre>
+<h2 id="תרגיל-3-6-נקודות">תרגיל 3 (6 נקודות)</h2>
+<pre><code>public static void createChannels(Context context) {
+    NotificationManager nm = context.getSystemService(NotificationManager.class);
+    nm.createNotificationChannel(new NotificationChannel(AllConstants.CHANNEL_TRAINING,
+            context.getString(R.string.channel_training), NotificationManager.IMPORTANCE_DEFAULT));
+    nm.createNotificationChannel(new NotificationChannel(AllConstants.CHANNEL_WORKOUT,
+            context.getString(R.string.channel_workout), NotificationManager.IMPORTANCE_LOW));
+}</code></pre>
+<p>ניקוד: <code>⁦NotificationManager.class⁩</code> (1),
+<code>⁦IMPORTANCE_DEFAULT⁩</code> (1), <code>⁦CHANNEL_WORKOUT⁩</code> (1),
+<code>⁦IMPORTANCE_LOW⁩</code> (1), תשובה (2).</p>
+<p>תשובה: ה-minSdk שלנו 28, וערוצים קיימים מ-26. כל טלפון שהאפליקציה
+מותקנת עליו כבר תומך בערוצים.</p>
+<h2 id="תרגיל-4-12-נקודות-2-לכל-שורה">תרגיל 4 (12 נקודות, 2 לכל
+שורה)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מצב</th>
+<th>כלי</th>
+<th>למה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>שמירת אימון אחרי לחיצה</td>
+<td>Executor</td>
+<td>קצר, עכשיו, המסך פתוח</td>
+</tr>
+<tr class="even">
+<td>תזכורת כל יום ב-18:00</td>
+<td>AlarmManager + BroadcastReceiver</td>
+<td>בשעה מסוימת, גם כשהאפליקציה סגורה</td>
+</tr>
+<tr class="odd">
+<td>מדידת ריצה של 40 דקות</td>
+<td>Foreground Service</td>
+<td>ארוך, עכשיו, המשתמש צריך לראות שזה רץ</td>
+</tr>
+<tr class="even">
+<td>גיבוי יומי מתי שנוח</td>
+<td>WorkManager</td>
+<td>יכול לחכות, אבל חייב לקרות, גם אחרי הפעלה מחדש</td>
+</tr>
+<tr class="odd">
+<td>הורדת מזג אוויר בכניסה למסך</td>
+<td>Executor (יחידה 8)</td>
+<td>קצר, קשור למסך הפתוח</td>
+</tr>
+<tr class="even">
+<td>ספירה לאחור של 30 שניות</td>
+<td>CountDownTimer או Handler (יחידה 2)</td>
+<td>קצר מאוד, רק כשהמסך פתוח</td>
+</tr>
+</tbody>
+</table>
+<p>השורה האחרונה בודקת שהתלמיד לא "מגזים": לא כל דבר צריך Service. תשובה
+של Executor בשורה האחרונה מתקבלת.</p>
+<h2 id="תרגיל-5-10-נקודות">תרגיל 5 (10 נקודות)</h2>
+<pre><code>public static boolean canNotify(Context context) {
+    if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.TIRAMISU
+            &amp;&amp; ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED) {
+        return false;
+    }
+    return NotificationManagerCompat.from(context).areNotificationsEnabled();
+}</code></pre>
+<pre><code>public static void show(Context context, int id, String title, String text) {
+    if (!canNotify(context)) {
+        return;
+    }
+    NotificationManagerCompat.from(context).notify(id,
+            new NotificationCompat.Builder(context, AllConstants.CHANNEL_TRAINING)
+                    .setSmallIcon(R.drawable.ic_notify)
+                    .setContentTitle(title)
+                    .setContentText(text)
+                    .setContentIntent(openApp(context))
+                    .setAutoCancel(true)
+                    .build());
+}</code></pre>
+<p>ב-MainActivity, ה-launcher כשדה:</p>
+<pre><code>private ActivityResultLauncher&lt;String&gt; notifLauncher = registerForActivityResult(
+        new ActivityResultContracts.RequestPermission(),
+        new ActivityResultCallback&lt;Boolean&gt;() {
+            @Override
+            public void onActivityResult(Boolean granted) {
+                if (granted) {
+                    pickReminderTime();
+                } else {
+                    Toast.makeText(context, R.string.notif_denied, Toast.LENGTH_LONG).show();
+                }
+            }
+        });</code></pre>
+<p>והלחיצה:</p>
+<pre><code>bReminder.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.TIRAMISU
+                &amp;&amp; ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+        } else {
+            pickReminderTime();
+        }
+    }
+});</code></pre>
+<p>ניקוד: Manifest (1), <code>⁦canNotify⁩</code> עם בדיקת גרסה
+ו-<code>⁦areNotificationsEnabled⁩</code> (3), <code>⁦show⁩</code> (2),
+launcher ולחיצה (3), סירוב (1).</p>
+<p><strong>טעויות צפויות:</strong> בקשה ב-onCreate. בקשה ב-API 32 ומטה.
+שכחה ש-<code>⁦show⁩</code> צריכה לבדוק שוב (המשתמש יכול לכבות בכל
+רגע).</p>
+<h2 id="תרגיל-6-10-נקודות">תרגיל 6 (10 נקודות)</h2>
+<pre><code>public class TrainingReminderReceiver extends BroadcastReceiver {
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        Notifier.show(context, AllConstants.NOTIF_REMINDER,
+                context.getString(R.string.reminder_title), context.getString(R.string.reminder_text));
+    }
+}</code></pre>
+<pre><code>public static void scheduleDaily(Context context, int hour, int minute) {
+    Calendar first = Calendar.getInstance();
+    first.set(Calendar.HOUR_OF_DAY, hour);
+    first.set(Calendar.MINUTE, minute);
+    first.set(Calendar.SECOND, 0);
+    if (first.getTimeInMillis() &lt;= System.currentTimeMillis()) {
+        first.add(Calendar.DAY_OF_MONTH, 1);
+    }
+    AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+    am.setInexactRepeating(AlarmManager.RTC_WAKEUP, first.getTimeInMillis(),
+            AlarmManager.INTERVAL_DAY, pendingIntent(context));
+}</code></pre>
+<pre><code>public static void cancel(Context context) {
+    AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+    am.cancel(pendingIntent(context));
+}</code></pre>
+<pre><code>private static PendingIntent pendingIntent(Context context) {
+    Intent intent = new Intent(context, TrainingReminderReceiver.class);
+    return PendingIntent.getBroadcast(context, AllConstants.REQUEST_REMINDER, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+}</code></pre>
+<p>ב-Manifest:</p>
+<pre><code>&lt;receiver
+    android:name=&quot;.TrainingReminderReceiver&quot;
+    android:exported=&quot;false&quot; /&gt;</code></pre>
+<p>ניקוד: Receiver והצהרה (3), חישוב הפעם הראשונה כולל "מחר" (2),
+<code>⁦setInexactRepeating⁩</code> (2), PendingIntent עם
+<code>⁦FLAG_IMMUTABLE⁩</code> ו-cancel (2), תשובה (1).</p>
+<p>תשובה: לתזכורת אימון לא חשוב אם היא מגיעה ב-18:00 או ב-18:07. התראה
+לא מדויקת לא צריכה הרשאה. מדויקת צריכה <code>⁦SCHEDULE_EXACT_ALARM⁩</code>
+(מ-API 31) ובדיקת <code>⁦canScheduleExactAlarms()⁩</code>, כי מ-Android 14
+ההרשאה כבויה בהתקנה חדשה והמשתמש צריך להדליק אותה בהגדרות.</p>
+<h2 id="תרגיל-7-16-נקודות">תרגיל 7 (16 נקודות)</h2>
+<p>ב-Manifest. הסוג <code>⁦health⁩</code>, כי השירות עוקב אחרי פעילות
+גופנית עם חיישן הצעדים (התיעוד: "exercise trackers"):</p>
+<pre><code>&lt;uses-permission android:name=&quot;android.permission.POST_NOTIFICATIONS&quot; /&gt;
+&lt;uses-permission android:name=&quot;android.permission.ACTIVITY_RECOGNITION&quot; /&gt;
+&lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE&quot; /&gt;
+&lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE_HEALTH&quot; /&gt;</code></pre>
+<pre><code>&lt;service
+    android:name=&quot;.WorkoutTimerService&quot;
+    android:exported=&quot;false&quot;
+    android:foregroundServiceType=&quot;health&quot; /&gt;</code></pre>
+<p>השירות, בשלושה חלקים. התחלה:</p>
+<pre><code>public int onStartCommand(Intent intent, int flags, int startId) {
+    if (intent != null &amp;&amp; AllConstants.ACTION_STOP.equals(intent.getAction())) {
+        stopWorkout();
+        return START_NOT_STICKY;
+    }
+    if (WorkoutStore.getWorkoutStart(this) == 0) {
+        WorkoutStore.setWorkoutStart(this, System.currentTimeMillis());
+    }
+    goForeground();
+    sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+    stepSensor = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER);
+    if (stepSensor != null) {
+        sensorManager.registerListener(stepListener, stepSensor, SensorManager.SENSOR_DELAY_NORMAL);
+    }
+    handler.removeCallbacks(tick);
+    handler.postDelayed(tick, MINUTE_MS);
+    return START_NOT_STICKY;
+}</code></pre>
+<p>כניסה ל-Foreground והתראה:</p>
+<pre><code>private void goForeground() {
+    Notification n = buildNotification();
+    if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        // API 34+: needs FOREGROUND_SERVICE_HEALTH + a granted ACTIVITY_RECOGNITION
+        startForeground(AllConstants.NOTIF_WORKOUT, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH);
+    } else {
+        startForeground(AllConstants.NOTIF_WORKOUT, n);
+    }
+}</code></pre>
+<pre><code>private Notification buildNotification() {
+    long minutes = (System.currentTimeMillis() - WorkoutStore.getWorkoutStart(this)) / MINUTE_MS;
+    return new NotificationCompat.Builder(this, AllConstants.CHANNEL_WORKOUT)
+            .setSmallIcon(R.drawable.ic_notify)
+            .setContentTitle(getString(R.string.workout_running))
+            .setContentText(getString(R.string.workout_progress, minutes, steps))
+            .setOngoing(true)
+            .setContentIntent(Notifier.openApp(this))
+            .build();
+}</code></pre>
+<p>ה-Runnable <code>⁦tick⁩</code> מעדכן את ההתראה פעם בדקה עם
+<code>⁦NotificationManagerCompat.notify⁩</code> ואותו מזהה, אם
+<code>⁦Notifier.canNotify⁩</code>.</p>
+<p>סיום:</p>
+<pre><code>private void stopWorkout() {
+    long start = WorkoutStore.getWorkoutStart(this);
+    if (start &gt; 0) {
+        int minutes = (int) Math.max(1, (System.currentTimeMillis() - start) / MINUTE_MS);
+        WorkoutStore.addMinutesToday(this, minutes); // small and fast: SharedPreferences.apply()
+        WorkoutStore.setWorkoutStart(this, 0);
+    }
+    stopForeground(STOP_FOREGROUND_REMOVE);
+    stopSelf();
+}</code></pre>
+<pre><code>public void onDestroy() {
+    handler.removeCallbacks(tick);
+    if (sensorManager != null) {
+        sensorManager.unregisterListener(stepListener);
+    }
+    super.onDestroy();
+}</code></pre>
+<p>ומהמסך, עם בדיקת <code>⁦ACTIVITY_RECOGNITION⁩</code>:</p>
+<pre><code>bStartWorkout.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.Q
+                &amp;&amp; ContextCompat.checkSelfPermission(context, Manifest.permission.ACTIVITY_RECOGNITION)
+                != PackageManager.PERMISSION_GRANTED) {
+            activityLauncher.launch(Manifest.permission.ACTIVITY_RECOGNITION);
+        } else {
+            startWorkout();
+        }
+    }
+});</code></pre>
+<pre><code>private void startWorkout() {
+    Intent intent = new Intent(context, WorkoutTimerService.class);
+    intent.setAction(AllConstants.ACTION_START);
+    ContextCompat.startForegroundService(context, intent);
+    tvWorkoutState.setText(R.string.workout_running);
+    showButtons(true);
+}</code></pre>
+<p>ניקוד: Manifest עם סוג והרשאות (3), <code>⁦startForeground⁩</code> לפי
+גרסה (3), התראה קבועה מתעדכנת (2), חיישן עם ערך התחלה (2), שמירה ועצירה
+(2), onDestroy (1), בדיקת הרשאה לפני הפעלה (2), תשובה (1).</p>
+<p>תשובה לשאלה: הטיימר של היומן רק מודד זמן, ואין סוג שמתאים לזה, ולכן
+<code>⁦specialUse⁩</code> עם הסבר. כאן השירות עוקב אחרי פעילות גופנית עם
+חיישן, ולכן <code>⁦health⁩</code>, שדורש גם הרשאה כמו
+<code>⁦ACTIVITY_RECOGNITION⁩</code>. הסוג נקבע לפי מה שהשירות עושה.</p>
+<p><strong>טעויות צפויות:</strong> שכחת
+<code>⁦FOREGROUND_SERVICE_HEALTH⁩</code>, ואז
+<code>⁦SecurityException⁩</code> ב-Android 14. הפעלת השירות לפני שההרשאה
+ניתנה. קריאה ל-<code>⁦startService⁩</code> במקום
+<code>⁦startForegroundService⁩</code>. ספירת הזמן בשדה ולא
+ב-SharedPreferences.</p>
+<h2 id="תרגיל-8-14-נקודות">תרגיל 8 (14 נקודות)</h2>
+<pre><code>public WeekChartView(Context context, AttributeSet attrs) {
+    super(context, attrs);
+    textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 14,
+            getResources().getDisplayMetrics());
+    barPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    barPaint.setColor(ContextCompat.getColor(context, R.color.primary));
+    textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    textPaint.setColor(ContextCompat.getColor(context, R.color.chart_text));
+    textPaint.setTextSize(textSize);
+    textPaint.setTextAlign(Paint.Align.CENTER);
+    linePaint = new Paint(textPaint);
+    linePaint.setStrokeWidth(2);
+}</code></pre>
+<pre><code>public void setData(int[] minutes, String[] labels) {
+    this.minutes = minutes;
+    this.labels = labels;
+    invalidate();
+}</code></pre>
+<pre><code>protected void onDraw(Canvas canvas) {
+    super.onDraw(canvas);
+    int max = 1; // not 0: we divide by it
+    for (int m : minutes) {
+        max = Math.max(max, m);
+    }
+    float bottom = getHeight() - getPaddingBottom() - textSize * 1.5f; // room for day labels
+    float top = getPaddingTop() + textSize * 1.5f;                     // room for numbers
+    float slot = (getWidth() - getPaddingLeft() - getPaddingRight()) / 7f;
+    boolean rtl = getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+
+    canvas.drawLine(getPaddingLeft(), bottom, getWidth() - getPaddingRight(), bottom, linePaint);
+    for (int i = 0; i &lt; 7; i++) {
+        int col = rtl ? 6 - i : i; // in Hebrew, today is on the left end of the row
+        float centerX = getPaddingLeft() + slot * col + slot / 2;
+        float barTop = bottom - (bottom - top) * minutes[i] / max;
+        canvas.drawRect(centerX - slot / 4, barTop, centerX + slot / 4, bottom, barPaint);
+        canvas.drawText(String.valueOf(minutes[i]), centerX, barTop - textSize / 3, textPaint);
+        canvas.drawText(labels[i], centerX, bottom + textSize * 1.3f, textPaint);
+    }
+}</code></pre>
+<p>ב-MainActivity, הזנת הנתונים (נקראת מ-onResume ואחרי סיום אימון):</p>
+<pre><code>private void refreshChart() {
+    String[] labels = new String[7];
+    SimpleDateFormat dayName = new SimpleDateFormat(&quot;EEEEE&quot;, Locale.getDefault());
+    Calendar day = Calendar.getInstance();
+    day.add(Calendar.DAY_OF_MONTH, -6);
+    for (int i = 0; i &lt; 7; i++) {
+        labels[i] = dayName.format(day.getTime());
+        day.add(Calendar.DAY_OF_MONTH, 1);
+    }
+    chartWeek.setData(WorkoutStore.lastSevenDays(context), labels);
+}</code></pre>
+<p>ב-XML:
+<code>⁦&lt;com.myschool.workoutlog.WeekChartView android:id="@+id/chartWeek" android:layout_height="220dp" ... /&gt;⁩</code>.</p>
+<p>ניקוד, חלק א': בנאי ו-Paint בבנאי (2), קו בסיס (1), עמודות יחסיות
+(3), מספרים ושמות ימים (2). חלק ב': setData עם invalidate (2), נתונים
+מ-WorkoutStore (2), RTL (1), אין חלוקה ב-0 (1).</p>
+<p><strong>טעויות צפויות:</strong> עמודות "תלויות מלמעלה" (שכחו ש-y גדל
+למטה). חלוקה שלמה <code>⁦minutes[i] / max⁩</code> שנותנת 0 (כאן הביטוי
+מתחיל ב-float, ולכן בסדר). <code>⁦new Paint⁩</code> בתוך onDraw.</p>
+<h2 id="תרגיל-9-8-נקודות">תרגיל 9 (8 נקודות)</h2>
+<pre><code>public class WeeklyWorker extends Worker {
+
+    public WeeklyWorker(Context context, WorkerParameters params) {
+        super(context, params);
+    }
+
+    @Override
+    public Result doWork() {
+        int total = 0;
+        for (int m : WorkoutStore.lastSevenDays(getApplicationContext())) {
+            total += m;
+        }
+        Notifier.show(getApplicationContext(), AllConstants.NOTIF_WEEKLY,
+                getApplicationContext().getString(R.string.weekly_title),
+                getApplicationContext().getString(R.string.weekly_text, total));
+        return Result.success();
+    }
+}</code></pre>
+<p>ב-onCreate של MainActivity:</p>
+<pre><code>// Exercise 9: weekly summary, scheduled once (KEEP)
+WorkManager.getInstance(context).enqueueUniquePeriodicWork(AllConstants.WORK_WEEKLY,
+        ExistingPeriodicWorkPolicy.KEEP,
+        new PeriodicWorkRequest.Builder(WeeklyWorker.class, 7, TimeUnit.DAYS).build());</code></pre>
+<p>ניקוד: Worker (3), תזמון ייחודי (2), תשובות (3).</p>
+<p>תשובות: א. בלי <code>⁦KEEP⁩</code> וייחודיות, כל פתיחה של האפליקציה
+מוסיפה עבודה חדשה, ואחרי שבוע יש עשרות סיכומים. ב. המרווח המינימלי הוא
+15 דקות. ערך קטן יותר מוחלף ב-15 דקות, ו-WorkManager כותב על זה אזהרה
+ב-Logcat. ג. כן. <code>⁦doWork⁩</code> של <code>⁦Worker⁩</code> כבר רץ
+בתהליך רקע.</p>
+<h2 id="תרגיל-10-4-נקודות">תרגיל 10 (4 נקודות)</h2>
+<p>הנקודה (0,0) בפינה השמאלית העליונה. קו אופקי לרוחב כל ה-View בגובה
+250 (2.5 משבצות מהתחתית). עמודה ראשונה: מ-x=40 עד 120, מ-y=150 עד 250,
+כלומר גובה 100. עמודה שנייה: מ-x=160 עד 240, מ-y=50 עד 250, כלומר גובה
+200. הטקסט "12" עם קו בסיס ב-y=140, מעל העמודה הראשונה (ב-x=80, שהוא
+אמצע העמודה אם <code>⁦textAlign⁩</code> הוא CENTER).</p>
+<p>כן, העמודה השנייה כפולה: 200 מול 100. (ניקוד: ציור נכון 3, תשובה
+1.)</p>
+<h2 id="תרגיל-11-6-נקודות">תרגיל 11 (6 נקודות)</h2>
+<p>א. זה Foreground Service. אנדרואיד מאפשר לו לרוץ ברקע רק אם המשתמש
+רואה שהוא רץ. בלי התראה אין Foreground, והמערכת תעצור את השירות. ההתראה
+בערוץ שקט. (1.5)</p>
+<p>ב. כל ההתראות של AlarmManager נמחקות כשהטלפון נכבה. פתרון:
+BroadcastReceiver ל-<code>⁦BOOT_COMPLETED⁩</code> (הרשאה רגילה
+<code>⁦RECEIVE_BOOT_COMPLETED⁩</code>) שקובע את התזכורת שוב, לפי השעה
+ששמורה ב-SharedPreferences. כך עשינו ביומן הביקורים
+(<code>⁦BootReceiver⁩</code>). (1.5)</p>
+<p>ג. <code>⁦invalidate⁩</code> מבקשת מהמערכת לקרוא שוב ל-onDraw. בלעדיה
+הנתונים מתעדכנים, אבל המסך מציג את הגרף הישן. (1.5)</p>
+<p>ד. ב-onDraw:
+<code>⁦barTop = bottom - (bottom - top) * minutes[i] / max⁩</code>. הגובה
+יחסי לערך הגבוה ביותר. (1.5)</p>
+<h2 id="משימת-סיכום-מחוון-100-נקודות">משימת סיכום: מחוון (100
+נקודות)</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קריטריון</th>
+<th>נקודות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>עובד מקצה לקצה: תזכורת מגיעה, אימון נמדד ונשמר, הגרף מתעדכן</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>השירות ממשיך אחרי סגירת האפליקציה, ופתיחה מחדש מציגה את המצב
+הנכון</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>הרשאות בהקשר, טיפול בסירוב, בדיקות גרסה עם הערה (29, 31, 33,
+34)</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>Manifest נכון: receiver, service עם סוג, הרשאות</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>View משלך: Paint בבנאי, invalidate, RTL, בלי חלוקה ב-0</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>מוסכמות: strings.xml, AllConstants, שלושה צעדי ברזל, מאזין מלא</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>פסקה לתיק עם נימוק לכל כלי</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>טעויות צפויות במשימה:</strong> שני כפתורי התחלה וסיום פעילים
+יחד. הגרף מתעדכן רק אחרי יציאה וחזרה. פסקה שמסבירה מה הכלי עושה, אבל לא
+למה הוא מתאים כאן.</p>
+
+</main></body></html>

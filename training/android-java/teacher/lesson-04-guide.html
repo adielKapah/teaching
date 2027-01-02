@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 4: קלט, בדיקות תקינות, מחלקות ודיאלוגים – מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-04-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-4-קלט-בדיקות-תקינות-מחלקות-ודיאלוגים-מדריך-למורה">יחידה 4:
+קלט, בדיקות תקינות, מחלקות ודיאלוגים – מדריך למורה</h1>
+<p>ביחידה הזו מתחילה האפליקציה המתגלגלת של שאר השנה: <strong>My Visit
+Diary</strong> (חבילה <code>⁦com.myschool.visitdiary⁩</code>), יומן
+ביקורים של מפקח. המפקח רושם ביקור: שם המקום, כתובת, משך, הערות, תאריך
+ושעה. האפליקציה בודקת שהקלט תקין, בונה עצם <code>⁦Visit⁩</code>, מציגה
+אותו למשתמש בחלון דו-שיח לאישור, אוספת את הביקורים ב-ArrayList ומעבירה
+את כל הרשימה למסך אחר. בדרך התלמידים לומדים את הנושא שהכי מבדיל בין
+"תרגיל" ל"אפליקציה": קלט חופשי, ומה עושים כשהמשתמש מקליד שטויות.</p>
+<p>היקף: 26 שעות (13 שיעורים כפולים של 90 דקות). מבוססת על מפגשים 5 ו-6
+של ההשתלמות.</p>
+<p>סעיפים במחוון: חובה 2 (לוגיקה: בדיקות תקינות), חובה 3 (ממשק
+אינטראקטיבי: מציגים למשתמש ונותנים לתקן), חובה 4 (אירועים), סעיף 12
+(OOP: מחלקות, הכלה, הפרדת לוגיקה ותצוגה), סעיף 13 (דיאלוגים), סעיף 15
+(מבני נתונים: ArrayList).</p>
+<h2 id="מטרות">מטרות</h2>
+<ul>
+<li>התלמידים יעצבו מסך קלט עם EditText מתאים לכל שדה (inputType, hint,
+רקע, מרווחים), ויקראו את הקלט רק בתוך אירוע.</li>
+<li>התלמידים יכתבו בעצמם בדיקות תקינות (ריק, מספר בטווח, שם, אימייל)
+במחלקה נפרדת, ויסמנו שדה שגוי עם <code>⁦setError⁩</code>.</li>
+<li>התלמידים יבחרו תאריך ושעה עם DatePickerDialog ו-TimePickerDialog,
+ויטפלו בחודש שמתחיל מ-0 ובפורמט התצוגה.</li>
+<li>התלמידים יבנו מחלקת מודל <code>⁦Visit⁩</code> (בנאי, get/set,
+<code>⁦toString⁩</code>, <code>⁦equals⁩</code>) שמכילה עצם
+<code>⁦Place⁩</code>, ויסבירו הכלה.</li>
+<li>התלמידים יציגו את הנתונים ב-AlertDialog עם שלושה כפתורים, יאספו
+עצמים ב-ArrayList, ויעבירו רשימה שלמה למסך אחר בעזרת Serializable.</li>
+</ul>
+<h2 id="חלוקה-לשיעורים">חלוקה לשיעורים</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שיעור</th>
+<th>נושא</th>
+<th>מה עושים בכיתה</th>
+<th>שקפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>פרויקט חדש: My Visit Diary</td>
+<td>פרויקט, מסך פתיחה (חזרה על יחידה 3), מסך ראשי, מסך הזנת נתונים ריק,
+העתקת AllConstants ו-Place</td>
+<td>u04-s01</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>EditText ועיצוב שדה</td>
+<td>סוגי EditText ב-Palette, inputType, hint מול text, רקע לבן, רוחב,
+padding, ScrollView</td>
+<td>u04-s02</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>קריאת קלט</td>
+<td><code>⁦getText().toString()⁩</code>, Editable, הבאג של קריאה
+ב-onCreate, קריאה רק באירוע</td>
+<td>u04-s03</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>בדיקות תקינות 1</td>
+<td>בדיקת ריק, <code>⁦setError⁩</code>, צבע רקע עם else, בדיקת כל השדות עם
+<code>⁦boolean ok⁩</code></td>
+<td>u04-s04</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>בדיקות תקינות 2</td>
+<td>מספר בלי קריסה, טווח, maxLength, מחלקת InputChecker עם פעולות
+סטטיות, בדיקה ב-main</td>
+<td>u04-s05</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>אימייל ו-TextInputLayout</td>
+<td>בדיקת אימייל ידנית לפי כללים, TextInputLayout ו-TextInputEditText,
+אייקון בשדה</td>
+<td>u04-s06</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Calendar ו-DatePickerDialog</td>
+<td><code>⁦Calendar.getInstance()⁩</code>, now מול my, המאזין, חודש מ-0,
+חסימת עתיד</td>
+<td>u04-s07</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>TimePickerDialog ופורמט</td>
+<td>שורת ImageButton, TimePickerDialog, <code>⁦String.format⁩</code> עם
+<code>⁦%02d⁩</code>, yyyy-MM-dd</td>
+<td>u04-s08</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>מחלקת Visit</td>
+<td>Generate: בנאי, getters, toString. הכלה של Place, החלטת פורמט
+התאריך</td>
+<td>u04-s09</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>AlertDialog</td>
+<td>Builder, שלושה כפתורים, <code>⁦setCancelable(false)⁩</code>, חלון
+יציאה במסך הראשי</td>
+<td>u04-s10</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>ArrayList ו-equals</td>
+<td><code>⁦add⁩</code>, <code>⁦size⁩</code>, <code>⁦get⁩</code>,
+<code>⁦contains⁩</code>, דריסת <code>⁦equals⁩</code>
+ו-<code>⁦hashCode⁩</code>, ניקוי הטופס</td>
+<td>u04-s11</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Serializable ומסך כל הביקורים</td>
+<td><code>⁦putExtra⁩</code> של רשימה, <code>⁦getSerializableExtra⁩</code>,
+לולאה שבונה טקסט, שמירת הרשימה בסיבוב</td>
+<td>u04-s12</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>חזרה על OOP ותרגול מסכם</td>
+<td>הכלה, toString, equals, שאלות בוחן, אפליקציית "הרשמה לחוגים", כרטיס
+יציאה</td>
+<td>u04-s13–s14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="רקע-למורה-מה-צריך-לדעת">רקע למורה: מה צריך לדעת</h2>
+<h3 id="edittext-ו-inputtype">EditText ו-inputType</h3>
+<p>EditText הוא שדה שהמשתמש מקליד בו. ב-Palette, בקבוצה Text, יש Plain
+Text, Password, E-mail, Phone, Number, Multiline ועוד. כולם אותו רכיב,
+EditText, רק עם <code>⁦inputType⁩</code> שונה. ה-inputType קובע איזו מקלדת
+תיפתח:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>inputType</th>
+<th>מקלדת</th>
+<th>לשדה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦text⁩</code></td>
+<td>אותיות</td>
+<td>שם מקום</td>
+</tr>
+<tr class="even">
+<td><code>⁦textPersonName⁩</code></td>
+<td>אותיות, אות גדולה בתחילת מילה</td>
+<td>שם אדם</td>
+</tr>
+<tr class="odd">
+<td><code>⁦textPostalAddress⁩</code></td>
+<td>אותיות ומספרים</td>
+<td>כתובת</td>
+</tr>
+<tr class="even">
+<td><code>⁦number⁩</code></td>
+<td>ספרות בלבד</td>
+<td>משך בדקות, גיל</td>
+</tr>
+<tr class="odd">
+<td><code>⁦textEmailAddress⁩</code></td>
+<td>אותיות עם @ ונקודה</td>
+<td>אימייל</td>
+</tr>
+<tr class="even">
+<td><code>⁦phone⁩</code></td>
+<td>חייגן</td>
+<td>טלפון</td>
+</tr>
+<tr class="odd">
+<td><code>⁦textMultiLine⁩</code></td>
+<td>אותיות, Enter יורד שורה</td>
+<td>הערות</td>
+</tr>
+</tbody>
+</table>
+<p>חשוב: inputType הוא נוחות למשתמש, לא בדיקה. גם בשדה
+<code>⁦number⁩</code> אפשר להשאיר ריק, ואפשר להדביק טקסט. לכן בודקים בקוד
+בכל מקרה.</p>
+<p>הנחיות העיצוב של המרצה (מפגש 5): רקע לבן (EditText שקוף כברירת מחדל),
+רוחב 300dp, <code>⁦padding⁩</code> ו-<code>⁦marginTop⁩</code>,
+<code>⁦hint⁩</code> ולא <code>⁦text⁩</code>, ומקסימום ארבעה EditText במסך.
+ההסברים בשיעור 2. בוחן ישאל "למה נפתחת מקלדת אותיות בשדה של מספר?".</p>
+<p><code>⁦maxLength⁩</code> מגביל את מספר התווים. בשדה משך בדקות
+<code>⁦maxLength="3"⁩</code> מונע מספר ענק.</p>
+<h3 id="קריאת-קלט-רק-בתוך-אירוע">קריאת קלט: רק בתוך אירוע</h3>
+<pre><code>String name = etPlaceName.getText().toString();</code></pre>
+<p><code>⁦getText()⁩</code> מחזיר <code>⁦Editable⁩</code>, אובייקט טקסט
+שאפשר לשנות (כמו <code>⁦StringBuilder⁩</code>), ולא <code>⁦String⁩</code>.
+<code>⁦toString()⁩</code> הופך אותו למחרוזת. בלי <code>⁦toString()⁩</code>
+ההשמה לא מתקמפלת.</p>
+<p>המסר המרכזי של מפגש 5: בתוכנית Java או C# רגילה,
+<code>⁦reader.nextInt()⁩</code> או <code>⁦Console.ReadLine()⁩</code>
+<strong>עוצרים ומחכים</strong> לקלט. אפליקציה לא מחכה. אם כותבים את שורת
+הקריאה ב-<code>⁦onCreate⁩</code>, היא רצה מיד כשהמסך נבנה, השדה ריק,
+ו-<code>⁦Integer.parseInt("")⁩</code> קורס עם
+<code>⁦NumberFormatException⁩</code>. לכן קוראים קלט רק בתוך תגובה לאירוע,
+למשל <code>⁦onClick⁩</code> של כפתור "שמירה". המרצה: "דווקא תלמידים טובים
+במדעי המחשב נופלים בזה", כי הם רגילים לתוכנית שרצה מלמעלה למטה.</p>
+<h3 id="בדיקות-תקינות">בדיקות תקינות</h3>
+<p>המרצה רואה בבדיקות תקינות את אחד המקומות המרכזיים שבהם תלמיד מראה רמת
+תכנות בבגרות, וראה פרויקטים בלי בדיקות בכלל. העקרונות שלנו:</p>
+<ol type="1">
+<li><strong>בודקים את כל השדות</strong> ומסמנים כל שדה שגוי
+(<code>⁦boolean ok⁩</code>).</li>
+<li><strong>מסמנים את השדה</strong>: <code>⁦setError⁩</code> מציג עיגול
+אדום עם ההודעה, שנעלם כשמקלידים. צבע רקע
+(<code>⁦setBackgroundColor⁩</code>) נשאר עד שמשנים אותו, ולכן צריך
+<code>⁦else⁩</code>.</li>
+<li><strong>בודקים לפני שממירים</strong>: לא קוראים
+<code>⁦Integer.parseInt⁩</code> על מחרוזת שלא בדקנו שהיא ספרות. כך
+האפליקציה לא קורסת גם בלי try-catch (try-catch נלמד ביחידה 5).</li>
+<li><strong>הבדיקות במחלקה נפרדת</strong> <code>⁦InputChecker⁩</code> עם
+פעולות <code>⁦static⁩</code>, בלי אנדרואיד בפנים. אפשר להריץ אותן עם
+<code>⁦main⁩</code> רגיל, וזו הפרדה בין לוגיקה לתצוגה.</li>
+<li><strong>התלמיד כותב את הבדיקה בעצמו.</strong> המרצה מעדיף בדיקת
+אימייל שהתלמיד בנה מכללים פשוטים (יש @, רק @ אחד, יש נקודה אחריו, לא
+צמודים) על פני שורה אחת מוכנה שה-AI מציע (ביטוי רגולרי או
+<code>⁦Patterns.EMAIL_ADDRESS⁩</code>). התלמיד צריך לדעת להסביר כל
+כלל.</li>
+</ol>
+<p>מה בודקים בשם? המרצה לא נותן כלל ("שם סיני של שתי אותיות", "שם ארוך
+שגולש מהשדה") ומבקש מהתלמידים לחשוב. אצלנו: לפחות 2 תווים אחרי
+<code>⁦trim()⁩</code>, בלי ספרות. זו החלטה, והתלמיד צריך לדעת לנמק
+אותה.</p>
+<p>אצלנו <code>⁦isBlank⁩</code> בודק עם <code>⁦trim()⁩</code>, כי שדה עם
+שלושה רווחים נראה מלא אבל הוא ריק. השוואה ל-C#:
+<code>⁦string.IsNullOrWhiteSpace⁩</code>.</p>
+<h3 id="textinputlayout">TextInputLayout</h3>
+<p>רכיב Material (חבילה
+<code>⁦com.google.android.material.textfield⁩</code>), לא חלק מליבת
+אנדרואיד, ולכן השם הארוך. עוטפים בו TextInputEditText אחד. ה-hint נכתב
+על ה-TextInputLayout, והוא לא נעלם כשמקלידים אלא עולה לפינה ונשאר.
+השגיאה מוצגת כטקסט אדום מתחת לשדה
+(<code>⁦tilPlaceName.setError(...)⁩</code>), ומנקים אותה עם
+<code>⁦setError(null)⁩</code>. מגבלה: בדיוק שדה אחד בתוכו. שני שדות בתוך
+TextInputLayout אחד מקריסים את המסך. בפרויקט חדש ספריית Material כבר
+כלולה. כאן משתמשים בו לשדה אחד (שם המקום) כהדגמה.</p>
+<p>דרך שלישית לסמן מה כותבים בשדה: אייקון בתוך השדה עם
+<code>⁦android:drawableStart="@drawable/..."⁩</code> (הציע משתתף
+בהשתלמות). אייקון עד כ-30 פיקסלים, אפשר ליצור Vector Asset: קליק ימני על
+drawable, New, Vector Asset, Clip Art.</p>
+<h3 id="calendar-datepickerdialog-ו-timepickerdialog">Calendar,
+DatePickerDialog ו-TimePickerDialog</h3>
+<p><code>⁦Calendar.getInstance()⁩</code> קורא את שעון המכשיר, ושולפים ממנו
+<code>⁦YEAR⁩</code>, <code>⁦MONTH⁩</code>, <code>⁦DAY_OF_MONTH⁩</code>,
+<code>⁦HOUR_OF_DAY⁩</code> (0–23) ו-<code>⁦MINUTE⁩</code>. המרצה נשאר עם
+Calendar ולא עם LocalDate כי קל להסביר אותו. קוראים לו בתוך ה-onClick,
+כדי לקבל את הזמן של הלחיצה. <strong>החודש מתחיל מ-0</strong> (מרץ הוא
+2), ובתצוגה ובשמירה מוסיפים 1. זה הבאג הנפוץ ביותר ביחידה.</p>
+<p>DatePickerDialog הוא חלון שצף מעל המסך (המרצה לא משתמש
+ב-CalendarView, שתופס עד שני שלישים מהמסך). בונים אותו עם Context, מאזין
+<code>⁦OnDateSetListener⁩</code> ותאריך התחלה, ובלי <code>⁦.show()⁩</code>
+לא קורה כלום. <code>⁦getDatePicker().setMaxDate(...)⁩</code> חוסם עתיד
+ו-<code>⁦setMinDate⁩</code> חוסם עבר, שניהם במילישניות
+(<code>⁦System.currentTimeMillis()⁩</code> הוא "עכשיו"). TimePickerDialog
+דומה, עם פרמטר אחרון <code>⁦is24HourView⁩</code>. אין שניות.</p>
+<p>שני סוגי שדות: <code>⁦now*⁩</code> (השעון) ו-<code>⁦my*⁩</code> (מה
+שנבחר). החלון לא זוכר בחירה קודמת, אלא אם פותחים אותו עם
+<code>⁦my*⁩</code>. אצלנו <code>⁦myYear = 0⁩</code>
+ו-<code>⁦myHour = -1⁩</code> פירושם "עוד לא נבחר".</p>
+<h3 id="פורמט-תאריך-ושעה">פורמט תאריך ושעה</h3>
+<p><code>⁦myHour + ":" + myMinute⁩</code> נותן <code>⁦9:5⁩</code> ולא
+<code>⁦09:05⁩</code>. הפתרון:
+<code>⁦String.format(Locale.US, "%02d:%02d", myHour, myMinute)⁩</code>.
+<code>⁦%02d⁩</code> פירושו "מספר שלם, לפחות שתי ספרות, השלמה באפס".
+<code>⁦Locale.US⁩</code> מבטיח ספרות 0–9 גם בטלפון שמוגדר לשפה שמשתמשת
+בספרות אחרות (למשל ערבית).</p>
+<p>פורמט התאריך הוא החלטה שצריך להסביר למשתמש: <code>⁦11/11⁩</code> ברור,
+<code>⁦02/07⁩</code> לא (2 ביולי או 7 בפברואר?). אנחנו
+<strong>שומרים</strong> <code>⁦yyyy-MM-dd⁩</code> (למשל
+<code>⁦2026-03-05⁩</code>), כמו שהמסד ביחידה 6 ישמור, כי אז מיון לפי טקסט
+הוא גם מיון לפי תאריך. אנחנו <strong>מציגים</strong>
+<code>⁦dd/MM/yyyy⁩</code> בעזרת <code>⁦getDisplayDate()⁩</code> במחלקה.
+במפגש 6 המרצה שמר <code>⁦dd/MM/yyyy⁩</code> ישר. שתי הדרכים לגיטימיות.
+הבחירה כאן חוסכת שינוי ביחידה 6.</p>
+<h3 id="מחלקת-מודל-visit-והכלה">מחלקת מודל Visit והכלה</h3>
+<p>מחלקת מודל היא מחלקה בלי מסך שמייצגת "דבר" מהעולם. יוצרים אותה בקליק
+ימני על <strong>תיקיית ה-Java</strong> (לא על app), New, Java Class,
+ומשתמשים ב-Code, Generate לבנאי, getters ו-toString. ה-toString האוטומטי
+"מכוער", ולכן כותבים אותו מחדש.</p>
+<p>ביחידה הזו Visit <strong>מכיל</strong> עצם Place (הכלה, "יש לו",
+בניגוד לירושה, "הוא סוג של"). Place כבר כתובה בתיקייה המשותפת של הערכה
+ומועתקת כמו שהיא. ל-Visit יש <code>⁦getPlaceName()⁩</code>
+ו-<code>⁦getAddress()⁩</code> שמבקשות מה-Place, כך שהמסכים לא יודעים איך
+Visit בנוי מבפנים. ביחידה 6 Visit ישתנה: במקום Place יהיה
+<code>⁦placeId⁩</code> (מפתח זר) ויתווסף <code>⁦id⁩</code>. שמות ה-getters
+נשארים, ולכן המסכים לא ישתנו. "מחלקה טובה מסתירה את מה שבפנים".</p>
+<p>הטקסט ב-toString באנגלית וקבוע, כי למחלקת מודל אין Context ואין לה
+גישה ל-strings.xml. תצוגה מלאה בעברית בונים במסך. שאלה טובה לבוחן.</p>
+<h3 id="equals-ו-hashcode">equals ו-hashCode</h3>
+<p><code>⁦allVisits.contains(v)⁩</code> שואל כל ביקור ברשימה
+<code>⁦equals(v)⁩</code>. ה-<code>⁦equals⁩</code> המקורי של Object משווה
+<strong>הפניות</strong>: שני עצמים שונים עם אותם נתונים "לא שווים". אם
+רוצים לזהות ביקור כפול, דורסים <code>⁦equals⁩</code>: אצלנו ביקור זהה הוא
+אותו מקום, אותו תאריך ואותה שעה. השוואה ל-C#: אותו דבר עם
+<code>⁦Equals⁩</code> ו-<code>⁦GetHashCode⁩</code>.</p>
+<p>כלל: מי שדורס <code>⁦equals⁩</code> דורס גם <code>⁦hashCode⁩</code>, עם
+אותם שדות. ArrayList לא משתמש ב-hashCode, אבל HashMap ו-HashSet כן,
+ובוחן עלול לשאול. Generate, equals() and hashCode() יוצר את שניהם.</p>
+<h3 id="alertdialog">AlertDialog</h3>
+<p>Toast קל לפספס. המרצה, כבוחן, מסתכל הצידה בכוונה בזמן שהתלמיד לוחץ.
+AlertDialog לא נעלם עד שמגיבים לו. העיקרון של המרצה: "מתכנת צריך לחשוב
+כמו מי שישתמש באפליקציה". אחרי קליטה תמיד מציגים את הנתונים ונותנים
+לתקן.</p>
+<p>בונים עם <code>⁦AlertDialog.Builder⁩</code>
+(מ-<code>⁦androidx.appcompat.app⁩</code>), "כמו לגו":
+<code>⁦setTitle⁩</code>, <code>⁦setMessage⁩</code>,
+<code>⁦setCancelable(false)⁩</code> (לחיצה מחוץ לחלון לא סוגרת), ועד שלושה
+כפתורים: <code>⁦setPositiveButton⁩</code>, <code>⁦setNegativeButton⁩</code>,
+<code>⁦setNeutralButton⁩</code>. לשמות אין משמעות מעבר למיקום. כל כפתור
+מקבל טקסט ומאזין <code>⁦DialogInterface.OnClickListener⁩</code>, וכל לחיצה
+סוגרת את החלון. בסוף <code>⁦adb.create().show()⁩</code>. אצלנו: "שמור"
+מוסיף לרשימה, "תיקון" לא עושה כלום (החלון נסגר והנתונים נשארים), "נקה
+הכל" מנקה את הטופס.</p>
+<h3 id="arraylist-ו-serializable">ArrayList ו-Serializable</h3>
+<p><code>⁦ArrayList&lt;Visit&gt;⁩</code> היא רשימה שגדלה לבד
+(<code>⁦add⁩</code>, <code>⁦size⁩</code>, <code>⁦get(i)⁩</code>,
+<code>⁦contains⁩</code>, <code>⁦remove⁩</code>, <code>⁦isEmpty⁩</code>), כמו
+<code>⁦List&lt;Visit&gt;⁩</code> ב-C#. <code>⁦get⁩</code> עם אינדקס שלא קיים
+זורק <code>⁦IndexOutOfBoundsException⁩</code>.</p>
+<p>Intent יודע להעביר מחרוזות, מספרים, boolean ומערכים שלהם, ועצמים
+שמממשים <code>⁦Serializable⁩</code>. זה ממשק בלי פעולות ("ממשק סימון")
+שאומר ל-Java שמותר להפוך את העצם לבתים ובחזרה. כל השדות צריכים להיות
+Serializable בעצמם: String ו-int כן, Place מממש אותו, ו-ArrayList גם.
+שולחים עם <code>⁦putExtra(key, allVisits)⁩</code> ומקבלים עם
+<code>⁦(ArrayList&lt;Visit&gt;) getIntent().getSerializableExtra(key)⁩</code>.
+ה-casting נדרש כי הפעולה מחזירה <code>⁦Serializable⁩</code> כללי. מ-API 33
+יש גרסה חדשה עם פרמטר מחלקה. minSdk שלנו 28, ולכן משתמשים בישנה,
+והסטודיו יסמן אותה כ-deprecated. המסך השני מקבל <strong>עותק</strong> של
+הרשימה.</p>
+<p>הרשימה חיה בתוך EnterDataActivity: היא נעלמת כשהמסך נסגר, וגם בסיבוב
+אם לא שומרים אותה ב-<code>⁦onSaveInstanceState⁩</code>. שמירה קבועה תגיע
+ביחידה 6.</p>
+<h2 id="מהלך-השיעורים">מהלך השיעורים</h2>
+<h3 id="שיעור-1-פרויקט-חדש-my-visit-diary">שיעור 1: פרויקט חדש, My Visit
+Diary</h3>
+<p><strong>מטרה:</strong> שלד של אפליקציה עם שלושה מסכים, בעזרת מה שנלמד
+ביחידה 3.</p>
+<p><strong>מהלך (90):</strong> הצגת האפליקציה 15, הקמה 30, עבודה 35,
+סיכום 10.</p>
+<p><strong>הצגה (15):</strong> מספרים את הסיפור: מפקח על מטפלות מבקר
+בגנים ובמעונות, ורוצה יומן בטלפון. מראים את אפליקציית ההדגמה הגמורה של
+היחידה. הסקיצה על הלוח: מסך פתיחה, תפריט ראשי (ביקור חדש, יציאה), מסך
+הזנת ביקור, מסך כל הביקורים.</p>
+<p><strong>הקמה (30):</strong> פרויקט חדש, Empty Views Activity, Java,
+minSdk 28, שם חבילה <code>⁦com.myschool.visitdiary⁩</code>. מוחקים
+EdgeToEdge. יוצרים <code>⁦SplashActivity⁩</code> (כמו ביחידה 3:
+<code>⁦animate()⁩</code>, CountDownTimer ב-onStart, <code>⁦cancel⁩</code>
+ב-onStop, LAUNCHER במניפסט), <code>⁦MainActivity⁩</code> עם שני כפתורים,
+ו-<code>⁦EnterDataActivity⁩</code> ריק עם כותרת. מעתיקים מהתיקייה המשותפת
+של הערכה את <code>⁦AllConstants.java⁩</code> ואת <code>⁦Place.java⁩</code>
+לתיקיית ה-Java. אחרי ההעתקה בודקים שהשורה
+<code>⁦package com.myschool.visitdiary;⁩</code> נכונה.</p>
+<p>ב-AllConstants יש כבר קבועים של מסד נתונים. אומרים לתלמידים: "חלק
+מהקבועים נשתמש בהם רק ביחידה 6. זה בסדר."</p>
+<p><strong>עבודה (35):</strong> התלמידים מקימים את השלד ומריצים. מעבר
+מהראשי להזנת נתונים עם Intent. תלמידים מהירים: לוגו משלהם ל-Splash (אפשר
+ליצור עם AI).</p>
+<p><strong>סיכום (10):</strong> מה במחסנית כשאנחנו במסך הזנת הנתונים?
+(Main ומעליו EnterData. Splash סגר את עצמו.)</p>
+<h3 id="שיעור-2-edittext-ועיצוב-שדה">שיעור 2: EditText ועיצוב שדה</h3>
+<p><strong>מטרה:</strong> מסך הזנת נתונים מעוצב עם ארבעה שדות.</p>
+<p><strong>מהלך (90):</strong> הדגמה ב-Design 30, דיון "איזו מקלדת" 15,
+עבודה 35, סיכום 10.</p>
+<p><strong>הדגמה (30):</strong> גוררים מ-Palette, קבוצת Text, Plain
+Text. מראים ב-Code שזה EditText. מעצבים יחד את שדה הכתובת:</p>
+<pre><code>&lt;EditText
+    android:id=&quot;@+id/etAddress&quot;
+    android:layout_width=&quot;300dp&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginTop=&quot;16dp&quot;
+    android:background=&quot;@color/field_bg&quot;
+    android:hint=&quot;@string/hint_address&quot;
+    android:inputType=&quot;textPostalAddress&quot;
+    android:padding=&quot;10dp&quot;
+    android:textSize=&quot;20sp&quot; /&gt;</code></pre>
+<p>ואז משך בדקות (מספר). שדה ההערות דומה, עם
+<code>⁦inputType="textMultiLine"⁩</code>, <code>⁦minLines="2"⁩</code>
+ו-<code>⁦gravity="top|start"⁩</code> (הקובץ המלא בתיקיית הקוד):</p>
+<pre><code>&lt;EditText
+    android:id=&quot;@+id/etDuration&quot;
+    android:layout_width=&quot;300dp&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginTop=&quot;16dp&quot;
+    android:background=&quot;@color/field_bg&quot;
+    android:hint=&quot;@string/hint_duration&quot;
+    android:inputType=&quot;number&quot;
+    android:maxLength=&quot;3&quot;
+    android:padding=&quot;10dp&quot;
+    android:textSize=&quot;20sp&quot; /&gt;</code></pre>
+<p>מסבירים כל תכונה. <code>⁦hint⁩</code> בעברית פותח מקלדת עברית. בשדה
+המשך ה-hint נותן דוגמה ("למשל 45"): זו אחת הדרכים של המרצה להסביר
+פורמט.</p>
+<p>הטופס יהיה ארוך (ארבעה שדות, תאריך, שעה, שני כפתורים). בטלפון קטן או
+במצב רוחב הוא לא ייכנס. לכן עוטפים את ה-LinearLayout ב-ScrollView:</p>
+<pre><code>&lt;ScrollView xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    android:background=&quot;@color/bg_screen&quot;&gt;
+
+    &lt;LinearLayout
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:gravity=&quot;center_horizontal&quot;
+        android:orientation=&quot;vertical&quot;
+        android:padding=&quot;20dp&quot;&gt;
+
+        &lt;!-- title, fields and buttons go here --&gt;
+
+    &lt;/LinearLayout&gt;
+&lt;/ScrollView&gt;</code></pre>
+<p>ל-ScrollView מותר ילד אחד בלבד, ולכן כל התוכן בתוך LinearLayout אחד,
+שגובהו <code>⁦wrap_content⁩</code>.</p>
+<p><strong>דיון (15):</strong> לכל שדה, איזו מקלדת צריך? מה יקרה
+ב-<code>⁦number⁩</code> כשמנסים להקליד מינוס? (אין מקש מינוס. אם צריך מספר
+שלילי, יש <code>⁦numberSigned⁩</code>.)</p>
+<p><strong>עבודה (35):</strong> התלמידים בונים את ארבעת השדות. את שדה שם
+המקום בונים בינתיים כ-EditText רגיל (<code>⁦etPlaceName⁩</code>). בשיעור 6
+נחליף אותו ב-TextInputLayout.</p>
+<p><strong>סיכום (10):</strong> למה <code>⁦hint⁩</code> ולא
+<code>⁦text⁩</code>? למה רקע לבן?</p>
+<h3 id="שיעור-3-קריאת-קלט">שיעור 3: קריאת קלט</h3>
+<p><strong>מטרה:</strong> התלמידים יבינו למה קוראים קלט רק באירוע.</p>
+<p><strong>מהלך (90):</strong> "מה יקרה?" 20, הדגמה 25, עבודה 35, סיכום
+10.</p>
+<p><strong>"מה יקרה?" (20):</strong> שקף u04-s03. כותבים ב-onCreate,
+אחרי <code>⁦initComponents()⁩</code>:</p>
+<pre><code>String duration = etDuration.getText().toString();
+int minutes = Integer.parseInt(duration);
+Toast.makeText(context, &quot;minutes: &quot; + minutes, Toast.LENGTH_SHORT).show();</code></pre>
+<p>שואלים מה יקרה כשנריץ ונקליד 45. מריצים: האפליקציה קורסת עוד לפני
+שאפשר להקליד. Logcat:
+<code>⁦NumberFormatException: For input string: ""⁩</code>. לוחצים על
+הקישור הכחול ומגיעים לשורה. ואם מוחקים את שורת ה-parseInt ומשאירים Toast
+של המחרוזת? Toast ריק מופיע מיד.</p>
+<p>ההסבר: ב-Java עם Scanner התוכנית עוצרת ומחכה. אנדרואיד לא מחכה.
+onCreate רץ פעם אחת, כשהשדות עוד ריקים. המשתמש מקליד אחר כך, ואף אחד לא
+קורא שוב.</p>
+<p><strong>הדגמה (25):</strong> מעבירים את הקריאה למאזין של
+<code>⁦bSave⁩</code>:</p>
+<pre><code>bSave.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        String name = etPlaceName.getText().toString();
+        Toast.makeText(context, name, Toast.LENGTH_SHORT).show();
+    }
+});</code></pre>
+<p>מסבירים את <code>⁦getText()⁩</code>: מחזיר Editable, לא String. מנסים
+<code>⁦String name = etPlaceName.getText();⁩</code> ורואים שגיאת
+קומפילציה. מראים <code>⁦etPlaceName.setText("")⁩</code> לניקוי.</p>
+<p><strong>עבודה (35):</strong> התלמידים קוראים את ארבעת השדות בלחיצה
+ומציגים אותם ב-Toast אחד. מה קורה כשלוחצים עם משך ריק? (אם כתבו
+parseInt, קריסה. זה בדיוק השיעור הבא.)</p>
+<p><strong>סיכום (10):</strong> המשפט שכל תלמיד צריך לזכור: "קוראים קלט
+רק בתוך אירוע".</p>
+<h3 id="שיעור-4-בדיקות-תקינות-1">שיעור 4: בדיקות תקינות 1</h3>
+<p><strong>מטרה:</strong> בדיקת ריק לכל שדה, וסימון השדות השגויים.</p>
+<p><strong>מהלך (90):</strong> הדגמה 30, "צבע שנשאר" 15, עבודה 35, סיכום
+10.</p>
+<p><strong>הדגמה (30):</strong> בונים פעולה <code>⁦checkInput()⁩</code>
+שמחזירה <code>⁦boolean⁩</code>. מתחילים בשדה אחד:</p>
+<pre><code>String address = etAddress.getText().toString();
+if (address.trim().isEmpty()) {
+    etAddress.setError(getString(R.string.err_address));
+}</code></pre>
+<p><code>⁦trim()⁩</code> מוריד רווחים מההתחלה ומהסוף, כדי ששדה עם רווחים
+בלבד ייחשב ריק. אחר כך מרחיבים לכל השדות, עם משתנה <code>⁦ok⁩</code>, כדי
+לסמן את כל השגיאות בבת אחת ולא רק את הראשונה:</p>
+<pre><code>private boolean checkInput() {
+    boolean ok = true;
+    String name = etPlaceName.getText().toString();
+    if (name.trim().isEmpty()) {
+        etPlaceName.setError(getString(R.string.err_place_name));
+        ok = false;
+    }
+    String address = etAddress.getText().toString();
+    if (address.trim().isEmpty()) {
+        etAddress.setError(getString(R.string.err_address));
+        ok = false;
+    }
+    // duration: next lesson
+    return ok;
+}</code></pre>
+<p>ובמאזין:
+<code>⁦if (checkInput()) { ... } else { Toast "יש שדות לתיקון" }⁩</code>.</p>
+<p><strong>"צבע שנשאר" (15):</strong> הדרך השנייה של המרצה:
+<code>⁦etAddress.setBackgroundColor(Color.parseColor("#FFCDD2"))⁩</code>
+בשגיאה. מריצים, טועים, מתקנים, ולוחצים שוב: השדה נשאר אדום. למה? אין
+<code>⁦else⁩</code> שמחזיר לבן. שאלה: למה ל-<code>⁦setError⁩</code> אין את
+הבעיה הזו? (השגיאה נמחקת לבד כשמקלידים בשדה. בשדה שלא מקלידים בו, כמו
+TextView של תאריך, צריך <code>⁦setError(null)⁩</code> בעצמנו.)</p>
+<p><strong>עבודה (35):</strong> בדיקות ריק לכל השדות. הערות הן שדה רשות,
+ולכן לא בודקים אותו.</p>
+<p><strong>סיכום (10):</strong> למה בודקים את כל השדות ולא עוצרים
+בראשון? (המשתמש רואה את כל מה שצריך לתקן בפעם אחת. זו הנדסת אנוש.)</p>
+<h3 id="שיעור-5-בדיקות-תקינות-2-ומחלקת-inputchecker">שיעור 5: בדיקות
+תקינות 2 ומחלקת InputChecker</h3>
+<p><strong>מטרה:</strong> בדיקת מספר בלי קריסה, והעברת הבדיקות
+למחלקה.</p>
+<p><strong>מהלך (90):</strong> הבעיה 10, מחלקה 30, בדיקה ב-main 20,
+עבודה 20, סיכום 10.</p>
+<p><strong>הבעיה (10):</strong> בשדה <code>⁦number⁩</code> אפשר להשאיר
+ריק, ואפשר להדביק "abc". <code>⁦Integer.parseInt⁩</code> על שניהם קורס.
+try-catch עוד לא נלמד (יחידה 5), ולכן בודקים <strong>לפני</strong>
+שממירים.</p>
+<p><strong>מחלקה (30):</strong> קליק ימני על תיקיית ה-Java, New, Java
+Class, <code>⁦InputChecker⁩</code>. פעולות <code>⁦static⁩</code>: לא צריך
+ליצור עצם כדי לקרוא להן (<code>⁦InputChecker.isBlank(s)⁩</code>), כמו
+<code>⁦Math.max⁩</code>. החלק הראשון:</p>
+<pre><code>public class InputChecker {
+
+    // Empty, or only spaces
+    public static boolean isBlank(String s) {
+        return s.trim().isEmpty();
+    }
+
+    // Not empty, and every character is 0-9
+    public static boolean isDigitsOnly(String s) {
+        if (s.isEmpty()) {
+            return false;
+        }
+        for (int i = 0; i &lt; s.length(); i++) {
+            char c = s.charAt(i);
+            if (c &lt; &#39;0&#39; || c &gt; &#39;9&#39;) {
+                return false;
+            }
+        }
+        return true;
+    }</code></pre>
+<pre><code>    // A whole number between min and max. Checked before parseInt,
+    // so parseInt never gets &quot;&quot; or &quot;abc&quot; and never crashes.
+    public static boolean isNumberInRange(String s, int min, int max) {
+        String t = s.trim();
+        if (!isDigitsOnly(t) || t.length() &gt; 6) {
+            return false;
+        }
+        int n = Integer.parseInt(t);
+        return n &gt;= min &amp;&amp; n &lt;= max;
+    }</code></pre>
+<p>למה <code>⁦t.length() &gt; 6⁩</code>? כי <code>⁦int⁩</code> מגיע עד כ-2.1
+מיליארד, ומחרוזת של 15 ספרות תקרוס ב-parseInt גם אם כולה ספרות. שאלה
+טובה לתלמידים חזקים.</p>
+<p><code>⁦isValidName⁩</code> (לפחות 2 תווים אחרי <code>⁦trim()⁩</code>, בלי
+ספרות) בנויה באותה צורה, עם לולאה על התווים. התלמידים כותבים אותה בעצמם.
+הפתרון ב-<code>⁦InputChecker.java⁩</code>.</p>
+<p><strong>בדיקה ב-main (20):</strong> כי המחלקה לא תלויה באנדרואיד,
+אפשר לבדוק אותה בלי טלפון. ב-Android Studio: מחלקה זמנית עם
+<code>⁦main⁩</code>, קליק ימני, Run (או להעתיק לסביבת Java מכיתה י').
+מריצים טבלת מקרים:</p>
+<pre><code>public static void main(String[] args) {
+    System.out.println(InputChecker.isNumberInRange(&quot;45&quot;, 5, 480));    // true
+    System.out.println(InputChecker.isNumberInRange(&quot;&quot;, 5, 480));      // false
+    System.out.println(InputChecker.isNumberInRange(&quot;abc&quot;, 5, 480));   // false
+    System.out.println(InputChecker.isNumberInRange(&quot;481&quot;, 5, 480));   // false
+    System.out.println(InputChecker.isValidName(&quot;גן 5&quot;));              // false
+}</code></pre>
+<p>זה הרגל טוב לבחינה: "איך בדקת שהבדיקה שלך נכונה?". את המחלקה הזמנית
+מוחקים אחר כך, כדי שלא תיכנס לפרויקט.</p>
+<p><strong>עבודה (20):</strong> <code>⁦checkInput()⁩</code> משתמש
+ב-InputChecker. המשך: בין 5 ל-480 דקות.</p>
+<pre><code>String duration = etDuration.getText().toString();
+if (!InputChecker.isNumberInRange(duration, 5, 480)) {
+    etDuration.setError(getString(R.string.err_duration));
+    ok = false;
+}</code></pre>
+<p><strong>סיכום (10):</strong> למה <code>⁦static⁩</code>? למה מחלקה נפרדת
+ולא פעולות בתוך המסך? (משותפת לכמה מסכים, נבדקת לבד, ומראה הפרדת לוגיקה
+מתצוגה.)</p>
+<h3 id="שיעור-6-אימייל-ו-textinputlayout">שיעור 6: אימייל
+ו-TextInputLayout</h3>
+<p><strong>מטרה:</strong> בדיקת אימייל שהתלמידים בונים מכללים, ושדה
+Material.</p>
+<p><strong>מהלך (90):</strong> כללי אימייל 30, TextInputLayout 25, עבודה
+25, סיכום 10.</p>
+<p><strong>כללי אימייל (30):</strong> ביומן הביקורים אין שדה אימייל, אבל
+באפליקציית התרגול ("הרשמה לחוגים") יש. כותבים את הבדיקה ב-InputChecker
+עכשיו. קודם על הלוח: מה הופך כתובת לתקינה? התלמידים מציעים, ומגיעים
+לכללים: (1) אין רווחים, (2) יש @ אחד בדיוק, והוא לא התו הראשון, (3) יש
+נקודה אחרי ה-@, ולא צמודה אליו, (4) הנקודה האחרונה היא לא התו
+האחרון.</p>
+<pre><code>public static boolean isValidEmail(String s) {
+    String t = s.trim();
+    if (t.contains(&quot; &quot;)) {
+        return false;
+    }
+    int at = t.indexOf(&#39;@&#39;);
+    if (at &lt;= 0) {                       // no @, or @ is first
+        return false;
+    }
+    if (t.indexOf(&#39;@&#39;, at + 1) != -1) {  // a second @
+        return false;
+    }
+    int dot = t.lastIndexOf(&#39;.&#39;);
+    if (dot &lt; at + 2) {                  // no dot after @, or &quot;@.&quot; together
+        return false;
+    }
+    return dot &lt; t.length() - 1;         // something after the last dot
+}</code></pre>
+<p><code>⁦indexOf('@', at + 1)⁩</code> מחפש @ נוסף החל מהמקום שאחרי
+הראשון. <code>⁦lastIndexOf⁩</code> מחזיר את המקום של הנקודה האחרונה, או
+-1. מריצים טבלת מקרים ב-main: <code>⁦dana@gmail.com⁩</code> (true),
+<code>⁦danagmail.com⁩</code>, <code>⁦@gmail.com⁩</code>,
+<code>⁦dana@@gmail.com⁩</code>, <code>⁦dana@gmail⁩</code>,
+<code>⁦dana@.com⁩</code>, <code>⁦dana@gmail.⁩</code> (כולם false). את
+התוצאות האלה בדקנו בהרצה.</p>
+<p>מה עם <code>⁦Patterns.EMAIL_ADDRESS⁩</code>? הוא קיים באנדרואיד ועובד.
+המרצה מעדיף שהתלמידים יכתבו בעצמם, כי בבחינה צריך להסביר. תלמיד שמשתמש
+בו צריך לדעת מה הוא בודק.</p>
+<p><strong>TextInputLayout (25):</strong> מחליפים את
+<code>⁦etPlaceName⁩</code> בשדה Material:</p>
+<pre><code>&lt;com.google.android.material.textfield.TextInputLayout
+    android:id=&quot;@+id/tilPlaceName&quot;
+    android:layout_width=&quot;300dp&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginTop=&quot;20dp&quot;
+    android:hint=&quot;@string/hint_place_name&quot;&gt;
+
+    &lt;com.google.android.material.textfield.TextInputEditText
+        android:id=&quot;@+id/etPlaceName&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:inputType=&quot;text&quot;
+        android:textSize=&quot;20sp&quot; /&gt;
+&lt;/com.google.android.material.textfield.TextInputLayout&gt;</code></pre>
+<p>ה-hint עבר ל-TextInputLayout. ב-Java שני שדות:
+<code>⁦TextInputLayout tilPlaceName⁩</code>
+ו-<code>⁦EditText etPlaceName⁩</code> (TextInputEditText יורש מ-EditText,
+ולכן מותר). השגיאה על ה-layout:</p>
+<pre><code>String name = etPlaceName.getText().toString();
+if (!InputChecker.isValidName(name)) {
+    tilPlaceName.setError(getString(R.string.err_place_name));
+    ok = false;
+} else {
+    tilPlaceName.setError(null);   // clear an old error
+}</code></pre>
+<p>כאן כן צריך <code>⁦else⁩</code>: השגיאה של TextInputLayout לא נמחקת לבד
+כשמקלידים. אם יש זמן, מראים גם <code>⁦android:drawableStart⁩</code> עם
+אייקון קטן בשדה הכתובת.</p>
+<p><strong>עבודה (25):</strong> התלמידים מוסיפים
+<code>⁦isValidEmail⁩</code> ל-InputChecker, בודקים ב-main, ומחליפים את שדה
+השם ב-TextInputLayout.</p>
+<p><strong>סיכום (10):</strong> למה לשם TextInputLayout יש שם כל כך
+ארוך? (רכיב Material, ספרייה נוספת ולא ליבת אנדרואיד. בוחן עלול
+לשאול.)</p>
+<h3 id="שיעור-7-calendar-ו-datepickerdialog">שיעור 7: Calendar
+ו-DatePickerDialog</h3>
+<p><strong>מטרה:</strong> בחירת תאריך בחלון צף.</p>
+<p><strong>מהלך (90):</strong> עיצוב השורה 15, Calendar 15,
+DatePickerDialog 30, עבודה 20, סיכום 10.</p>
+<p><strong>עיצוב (15):</strong> בתוך ה-LinearLayout האנכי מוסיפים
+LinearLayout אופקי ("מדף בארון"), ובו ImageButton <code>⁦ibDate⁩</code>
+ו-TextView <code>⁦tvDate⁩</code>. גובה השורה <code>⁦wrap_content⁩</code>, כי
+ברירת המחדל <code>⁦match_parent⁩</code> תופסת את כל המסך:</p>
+<pre><code>&lt;LinearLayout
+    android:layout_width=&quot;300dp&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginTop=&quot;16dp&quot;
+    android:gravity=&quot;center_vertical&quot;
+    android:orientation=&quot;horizontal&quot;&gt;
+
+    &lt;ImageButton
+        android:id=&quot;@+id/ibDate&quot;
+        android:layout_width=&quot;56dp&quot;
+        android:layout_height=&quot;56dp&quot;
+        android:contentDescription=&quot;@string/desc_date&quot;
+        android:src=&quot;@drawable/ic_calendar&quot; /&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/tvDate&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginStart=&quot;10dp&quot;
+        android:text=&quot;@string/no_date&quot;
+        android:textSize=&quot;18sp&quot; /&gt;
+&lt;/LinearLayout&gt;</code></pre>
+<p>אייקון חד-משמעי: לוח שנה לתאריך, שעון לשעה (המרצה: לא דלת, שיכולה
+להיות כניסה או יציאה). <code>⁦contentDescription⁩</code> הוא טקסט לקורא
+מסך, הנדסת אנוש לעיוורים.</p>
+<p><strong>Calendar (15):</strong> שדות במחלקה:
+<code>⁦Calendar calendar⁩</code>, חמישה שדות <code>⁦now*⁩</code> לשעון,
+<code>⁦int myYear = 0, myMonth, myDay⁩</code>
+ו-<code>⁦int myHour = -1, myMinute⁩</code> (הערכים 0 ומינוס 1 פירושם "עוד
+לא נבחר"). ופעולה שקוראת את השעון בזמן הלחיצה:</p>
+<pre><code>private void readClock() {
+    calendar = Calendar.getInstance();   // the time NOW, at the click
+    nowYear = calendar.get(Calendar.YEAR);
+    nowMonth = calendar.get(Calendar.MONTH);          // 0 = January
+    nowDay = calendar.get(Calendar.DAY_OF_MONTH);
+    nowHour = calendar.get(Calendar.HOUR_OF_DAY);     // 0-23
+    nowMinute = calendar.get(Calendar.MINUTE);
+}</code></pre>
+<p><strong>DatePickerDialog (30):</strong> הקוד המלא, כולל פתיחה על
+התאריך שכבר נבחר:</p>
+<pre><code>private void openDatePicker() {
+    readClock();
+    int startYear = nowYear, startMonth = nowMonth, startDay = nowDay;
+    if (myYear != 0) {
+        startYear = myYear;
+        startMonth = myMonth;
+        startDay = myDay;
+    }
+    DatePickerDialog dpd = new DatePickerDialog(context,
+            new DatePickerDialog.OnDateSetListener() {
+                @Override
+                public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
+                    myYear = year;
+                    myMonth = month;
+                    myDay = dayOfMonth;
+                    showDate();
+                }
+            }, startYear, startMonth, startDay);
+    // A visit is written after it happens: no future dates
+    dpd.getDatePicker().setMaxDate(System.currentTimeMillis());
+    dpd.show();   // without show() nothing opens
+}</code></pre>
+<p>מדגישים: ה-listener הוא מאזין מלא, כמו ב-onClick, עם פעולה אחת
+<code>⁦onDateSet⁩</code>. הקוד בתוכו רץ רק כשהמשתמש לוחץ OK, ולא בשורה שבה
+הוא כתוב. זה בדיוק כמו "קריאה רק באירוע".</p>
+<p>שלב "שבור את זה": מציגים
+<code>⁦myDay + "/" + myMonth + "/" + myYear⁩</code> ובוחרים את 5 במרץ.
+מופיע <code>⁦5/2/2026⁩</code>. למה? החודש מ-0. מתקנים עם
+<code>⁦myMonth + 1⁩</code>. ואז:</p>
+<pre><code>private void showDate() {
+    tvDate.setText(String.format(Locale.US, &quot;%02d/%02d/%04d&quot;, myDay, myMonth + 1, myYear));
+    tvDate.setError(null);
+}</code></pre>
+<p>בדיקת "לא נבחר תאריך" נכנסת ל-<code>⁦checkInput()⁩</code>:</p>
+<pre><code>if (myYear == 0) {
+    tvDate.setError(getString(R.string.err_date));
+    ok = false;
+}</code></pre>
+<p><strong>עבודה (20):</strong> התלמידים בונים את השורה ואת החלון.
+ניסוי: מוחקים את <code>⁦dpd.show()⁩</code> ורואים שלא קורה כלום.</p>
+<p><strong>סיכום (10):</strong> למה <code>⁦setMaxDate⁩</code>? מה היה קורה
+בלי <code>⁦readClock()⁩</code> בתוך הלחיצה, אם המשתמש פתח את המסך לפני
+חצות ובחר אחרי חצות?</p>
+<h3 id="שיעור-8-timepickerdialog-ופורמט">שיעור 8: TimePickerDialog
+ופורמט</h3>
+<p><strong>מטרה:</strong> בחירת שעה, ופורמט אחיד לשמירה.</p>
+<p><strong>מהלך (90):</strong> TimePickerDialog 25, פורמט 25, עבודה 30,
+סיכום 10.</p>
+<p><strong>TimePickerDialog (25):</strong> שורה שנייה עם
+<code>⁦ibTime⁩</code> ו-<code>⁦tvTime⁩</code>, כמו שורת התאריך. והחלון:</p>
+<pre><code>private void openTimePicker() {
+    readClock();
+    int startHour = nowHour, startMinute = nowMinute;
+    if (myHour != -1) {
+        startHour = myHour;
+        startMinute = myMinute;
+    }
+    TimePickerDialog tpd = new TimePickerDialog(context,
+            new TimePickerDialog.OnTimeSetListener() {
+                @Override
+                public void onTimeSet(TimePicker view, int hourOfDay, int minute) {
+                    myHour = hourOfDay;
+                    myMinute = minute;
+                    showTime();
+                }
+            }, startHour, startMinute, true);   // true = 24 hour clock
+    tpd.show();
+}</code></pre>
+<p>מנסים <code>⁦false⁩</code> ורואים AM/PM. בישראל <code>⁦true⁩</code> טבעי
+יותר.</p>
+<p><strong>פורמט (25):</strong> מציגים
+<code>⁦myHour + ":" + myMinute⁩</code> ובוחרים 9:05. מופיע
+<code>⁦9:5⁩</code>. מסבירים <code>⁦String.format⁩</code>
+ו-<code>⁦%02d⁩</code>. ואז ההחלטה: איך שומרים תאריך? מציגים את שלוש
+האפשרויות על הלוח (<code>⁦5/3/2026⁩</code>, <code>⁦05/03/2026⁩</code>,
+<code>⁦2026-03-05⁩</code>), ושואלים: איזו מהן תמוין נכון אם נמיין כטקסט?
+רק השלישית. לכן שומרים <code>⁦yyyy-MM-dd⁩</code>, ומציגים
+<code>⁦dd/MM/yyyy⁩</code>:</p>
+<pre><code>// yyyy-MM-dd for saving. Month + 1 because Calendar counts from 0.
+// Locale.US keeps the digits 0-9 on every phone.
+private String getDateText() {
+    return String.format(Locale.US, &quot;%04d-%02d-%02d&quot;, myYear, myMonth + 1, myDay);
+}
+
+// 09:05 and not 9:5
+private String getTimeText() {
+    return String.format(Locale.US, &quot;%02d:%02d&quot;, myHour, myMinute);
+}
+
+private void showTime() {
+    tvTime.setText(getTimeText());
+    tvTime.setError(null);
+}</code></pre>
+<p><strong>עבודה (30):</strong> שורת השעה, הבדיקה "לא נבחרה שעה"
+(<code>⁦myHour == -1⁩</code>) ב-checkInput. מהירים: לא לאפשר שעה עתידית
+כשהתאריך הוא היום.</p>
+<p><strong>סיכום (10):</strong> למה <code>⁦myHour⁩</code> מתחיל
+ב-<code>⁦-1⁩</code> ולא ב-0? (0 היא שעה חוקית, חצות.)</p>
+<h3 id="שיעור-9-מחלקת-visit">שיעור 9: מחלקת Visit</h3>
+<p><strong>מטרה:</strong> כל הנתונים של ביקור בעצם אחד.</p>
+<p><strong>מהלך (90):</strong> תכנון 15, Generate 25, הכלה 20, עבודה 20,
+סיכום 10.</p>
+<p><strong>תכנון (15):</strong> על הלוח: מה יש לביקור? מקום (שם וכתובת),
+תאריך, שעה, משך, הערות. שאלה: האם שם המקום והכתובת שייכים לביקור, או
+למקום? למקום. ולמקום יכולים להיות הרבה ביקורים. לכן Visit
+<strong>מכיל</strong> Place. מראים את <code>⁦Place.java⁩</code> שהעתקנו
+בשיעור 1.</p>
+<p><strong>Generate (25):</strong> יוצרים <code>⁦Visit⁩</code> (קליק ימני
+על תיקיית ה-Java). שדות פרטיים, ואז Code, Generate, Constructor (מסמנים
+את כל השדות), Getter and Setter, toString. מוחקים setters שלא צריך,
+ומשכתבים את toString. החלק הראשון של המחלקה:</p>
+<pre><code>public class Visit implements Serializable {
+    private Place place;      // containment: a visit HAS a place
+    private String date;      // yyyy-MM-dd (the order a database will use)
+    private String time;      // HH:mm
+    private int duration;     // minutes
+    private String notes;
+
+    public Visit(Place place, String date, String time, int duration, String notes) {
+        this.place = place;
+        this.date = date;
+        this.time = time;
+        this.duration = duration;
+        this.notes = notes;
+    }
+
+    // the only getters that are not &quot;return field;&quot;
+    public String getPlaceName() { return place.getName(); }
+    public String getAddress() { return place.getAddress(); }</code></pre>
+<p>ה-<code>⁦implements Serializable⁩</code> נכתב כבר עכשיו, וההסבר שלו
+בשיעור 12. Place כבר מממש Serializable. שאר ה-getters וה-setters נוצרו
+ב-Generate ונמצאים בקובץ המלא.</p>
+<p><strong>הכלה (20):</strong> <code>⁦getPlaceName()⁩</code> מחזיר
+<code>⁦place.getName()⁩</code>. המסכים לא יודעים שיש Place בפנים. מבקשים
+מהתלמידים להשלים את toString ואת <code>⁦getDisplayDate()⁩</code>:</p>
+<pre><code>    // Shows yyyy-MM-dd as dd/MM/yyyy for the user
+    public String getDisplayDate() {
+        String[] p = date.split(&quot;-&quot;);
+        if (p.length != 3) return date;
+        return p[2] + &quot;/&quot; + p[1] + &quot;/&quot; + p[0];
+    }
+
+    @Override
+    public String toString() {
+        String s = getPlaceName() + &quot;\n&quot;
+                + getAddress() + &quot;\n&quot;
+                + getDisplayDate() + &quot; &quot; + time + &quot; (&quot; + duration + &quot; min)&quot;;
+        if (!notes.isEmpty()) {
+            s += &quot;\n&quot; + notes;
+        }
+        return s;
+    }</code></pre>
+<p>ובמסך, אחרי שכל הבדיקות עברו, בונים את העצם:</p>
+<pre><code>// Called only after checkInput() returned true,
+// so parseInt gets digits and cannot crash.
+private void buildVisit() {
+    String name = etPlaceName.getText().toString().trim();
+    String address = etAddress.getText().toString().trim();
+    int duration = Integer.parseInt(etDuration.getText().toString().trim());
+    String notes = etNotes.getText().toString().trim();
+
+    Place place = new Place(0, name, address);   // id 0: not in a database yet
+    currentVisit = new Visit(place, getDateText(), getTimeText(), duration, notes);
+}</code></pre>
+<p>במפגש 6 המרצה יצר עצם ריק ב-initComponents
+(<code>⁦new Visit("", "", "", "", "")⁩</code>) ומילא אותו ב-setters. כאן
+יוצרים את העצם רק כשכל הנתונים תקינים, עם הבנאי. שתי הדרכים עובדות.
+היתרון כאן: אין אף פעם עצם "חצי מלא".</p>
+<p><strong>עבודה (20):</strong> התלמידים כותבים את Visit ואת buildVisit,
+ומציגים <code>⁦currentVisit.toString()⁩</code> ב-Toast.</p>
+<p><strong>סיכום (10):</strong> מה ההבדל בין הכלה לירושה? תנו דוגמה
+מהאפליקציה לכל אחת. (הכלה: ביקור יש לו מקום. ירושה:
+<code>⁦EnterDataActivity⁩</code> היא סוג של
+<code>⁦AppCompatActivity⁩</code>.)</p>
+<h3 id="שיעור-10-alertdialog">שיעור 10: AlertDialog</h3>
+<p><strong>מטרה:</strong> להציג את הביקור למשתמש ולתת לו להחליט.</p>
+<p><strong>מהלך (90):</strong> למה לא Toast 10, הדגמה 30, חלון יציאה 15,
+עבודה 25, סיכום 10.</p>
+<p><strong>למה לא Toast (10):</strong> המרצה כבוחן מסתכל הצידה בכוונה
+כשהתלמיד לוחץ. Toast נעלם תוך שתי שניות. מתכנת חושב כמו המשתמש: הוא רוצה
+לראות מה נשמר ולתקן.</p>
+<p><strong>הדגמה (30):</strong></p>
+<pre><code>private void showVisitData() {
+    AlertDialog.Builder adb = new AlertDialog.Builder(context);
+    adb.setTitle(R.string.dialog_title);
+    adb.setMessage(currentVisit.toString());
+    adb.setCancelable(false);   // a touch outside does not close it
+
+    adb.setPositiveButton(getString(R.string.b_ok), new DialogInterface.OnClickListener() {
+        @Override
+        public void onClick(DialogInterface dialog, int which) {
+            addVisit();
+        }
+    });
+    adb.setNegativeButton(getString(R.string.b_fix), new DialogInterface.OnClickListener() {
+        @Override
+        public void onClick(DialogInterface dialog, int which) {
+            // nothing: the dialog closes and the data stays for fixing
+        }
+    });
+    adb.setNeutralButton(getString(R.string.b_rewrite), new DialogInterface.OnClickListener() {
+        @Override
+        public void onClick(DialogInterface dialog, int which) {
+            clearForm();
+        }
+    });
+    adb.create().show();
+}</code></pre>
+<p>מדגישים: <code>⁦import androidx.appcompat.app.AlertDialog⁩</code> (יש
+גם <code>⁦android.app.AlertDialog⁩</code>. כשה-IDE שואל, בוחרים את
+androidx). <code>⁦DialogInterface.OnClickListener⁩</code> שונה
+מ-<code>⁦View.OnClickListener⁩</code>. "תיקון" ריק בכוונה. בשלב הזה
+<code>⁦addVisit()⁩</code> רק מציג Toast, ובשיעור הבא הוא יוסיף לרשימה.</p>
+<p>המאזין של <code>⁦bSave⁩</code> עכשיו שלם:</p>
+<pre><code>if (checkInput()) {
+    buildVisit();
+    showVisitData();
+} else {
+    Toast.makeText(context, R.string.err_fix_fields, Toast.LENGTH_SHORT).show();
+}</code></pre>
+<p><strong>חלון יציאה (15):</strong> במסך הראשי, כפתור "יציאה" פותח חלון
+עם שני כפתורים: "כן, לצאת" קורא ל-<code>⁦finish()⁩</code>, ו"לא" ריק. אותו
+Builder בדיוק, בלי <code>⁦setNeutralButton⁩</code>. התלמידים כותבים אותו
+לבד לפי החלון הראשון (הפתרון בפעולה <code>⁦askExit()⁩</code>
+ב-<code>⁦MainActivity.java⁩</code>). שאלה: למה <code>⁦finish()⁩</code> כאן
+יוצא מהאפליקציה? (כי מסך הפתיחה כבר סגר את עצמו, ו-MainActivity הוא המסך
+היחיד במחסנית.)</p>
+<p><strong>עבודה (25):</strong> חלון הביקור וחלון היציאה. ניסוי:
+<code>⁦setCancelable(true)⁩</code> ולחיצה מחוץ לחלון.</p>
+<p><strong>סיכום (10):</strong> כמה כפתורים יכולים להיות ב-AlertDialog?
+מה קורה לחלון אחרי לחיצה על כפתור? (נסגר לבד.)</p>
+<h3 id="שיעור-11-arraylist-ו-equals">שיעור 11: ArrayList ו-equals</h3>
+<p><strong>מטרה:</strong> לאסוף ביקורים, ולא לאפשר ביקור כפול.</p>
+<p><strong>מהלך (90):</strong> ArrayList 20, ביקור כפול 30, ניקוי 10,
+עבודה 20, סיכום 10.</p>
+<p><strong>ArrayList (20):</strong> שדה
+<code>⁦ArrayList&lt;Visit&gt; allVisits = new ArrayList&lt;&gt;();⁩</code>.
+ב-"שמור":</p>
+<pre><code>private void addVisit() {
+    if (allVisits.contains(currentVisit)) {   // uses Visit.equals()
+        Toast.makeText(context, R.string.msg_exists, Toast.LENGTH_LONG).show();
+        return;
+    }
+    allVisits.add(currentVisit);
+    Toast.makeText(context, getString(R.string.msg_saved) + &quot; &quot; + allVisits.size(),
+            Toast.LENGTH_SHORT).show();
+    clearForm();
+}</code></pre>
+<p><strong>ביקור כפול (30):</strong> קודם בלי <code>⁦equals⁩</code>.
+שומרים אותו ביקור פעמיים: <code>⁦contains⁩</code> לא מוצא אותו, והוא נכנס
+פעמיים. למה? שני עצמים שונים בזיכרון. <code>⁦equals⁩</code> של Object
+משווה כתובות. מוסיפים ל-Visit:</p>
+<pre><code>@Override
+public boolean equals(Object o) {
+    if (this == o) return true;
+    if (!(o instanceof Visit)) return false;
+    Visit other = (Visit) o;
+    return getPlaceName().equals(other.getPlaceName())
+            &amp;&amp; date.equals(other.date)
+            &amp;&amp; time.equals(other.time);
+}
+
+// Whoever overrides equals must override hashCode with the same fields
+@Override
+public int hashCode() {
+    return Objects.hash(getPlaceName(), date, time);
+}</code></pre>
+<p>מריצים שוב: "הביקור הזה כבר ברשימה". דיון: מה נחשב "אותו ביקור"?
+(החלטה של המתכנת. אפשר גם רק מקום ותאריך.) הערה: בתוך
+<code>⁦equals⁩</code> מותר לגשת לשדה הפרטי <code>⁦other.date⁩</code>, כי
+אנחנו באותה מחלקה.</p>
+<p><strong>ניקוי (10):</strong> המרצה במפגש 6: "לתת להם ליפול". אחרי
+"שמור" השדות לא מתנקים, והתלמידים מגלים את זה לבד. ואז:</p>
+<pre><code>private void clearForm() {
+    etPlaceName.setText(&quot;&quot;);
+    etAddress.setText(&quot;&quot;);
+    etDuration.setText(&quot;&quot;);
+    etNotes.setText(&quot;&quot;);
+    tilPlaceName.setError(null);
+    myYear = 0;
+    myHour = -1;
+    tvDate.setText(R.string.no_date);
+    tvTime.setText(R.string.no_time);
+    etPlaceName.requestFocus();
+}</code></pre>
+<p>שאלה: למה צריך גם <code>⁦myYear = 0⁩</code>? (אחרת הבדיקה הבאה "תחשוב"
+שנבחר תאריך, למרות שהשורה מציגה "לא נבחר תאריך".)</p>
+<p><strong>עבודה (20):</strong> התלמידים מוסיפים את הרשימה,
+<code>⁦equals⁩</code> ו-<code>⁦hashCode⁩</code>,
+ו-<code>⁦clearForm⁩</code>.</p>
+<p><strong>סיכום (10):</strong> מה ההבדל בין <code>⁦==⁩</code>
+ל-<code>⁦equals⁩</code>? (כתובת מול תוכן. אותו דבר במחרוזות: לא משווים
+<code>⁦String⁩</code> עם <code>⁦==⁩</code>.)</p>
+<h3 id="שיעור-12-serializable-ומסך-כל-הביקורים">שיעור 12: Serializable
+ומסך כל הביקורים</h3>
+<p><strong>מטרה:</strong> להעביר את כל הרשימה למסך אחר ולהציג אותה.</p>
+<p><strong>מהלך (90):</strong> הבעיה 10, שליחה וקבלה 30, הצגה 20, סיבוב
+15, סיכום 15.</p>
+<p><strong>הבעיה (10):</strong> מוחקים זמנית את
+<code>⁦implements Serializable⁩</code> מ-Visit ושולחים את הרשימה. הקוד
+מתקמפל, כי ArrayList עצמו Serializable. אבל בלחיצה האפליקציה קורסת,
+וב-Logcat מופיע
+<code>⁦NotSerializableException: com.myschool.visitdiary.Visit⁩</code>.
+מחזירים את <code>⁦implements Serializable⁩</code>. מסבירים: Intent עובר
+דרך מערכת ההפעלה ויודע להעביר רק דברים שאפשר להפוך לבתים, וכל עצם ברשימה
+חייב להיות כזה.</p>
+<p><strong>שליחה וקבלה (30):</strong> ב-EnterDataActivity:</p>
+<pre><code>private void goToAllVisits() {
+    Intent goAll = new Intent(context, ViewAllVisitsActivity.class);
+    // An Intent cannot carry any object. ArrayList and Visit are Serializable,
+    // so the whole list can travel in the envelope.
+    goAll.putExtra(AllConstants.KEY_ALL_VISITS, allVisits);
+    startActivity(goAll);
+}</code></pre>
+<p>יוצרים <code>⁦ViewAllVisitsActivity⁩</code> (שם מההשתלמות): כותרת,
+<code>⁦tvSummary⁩</code>, כפתור חזרה, ו-ScrollView עם
+<code>⁦tvAllVisits⁩</code>. הקבלה:</p>
+<pre><code>Intent takeIt = getIntent();
+// getSerializableExtra returns a general object: we cast it back to the list.
+// (From API 33 there is a newer version with a class parameter; minSdk is 28.)
+allVisits = (ArrayList&lt;Visit&gt;) takeIt.getSerializableExtra(AllConstants.KEY_ALL_VISITS);
+if (allVisits == null) {
+    allVisits = new ArrayList&lt;&gt;();
+}
+showVisits();</code></pre>
+<p><strong>הצגה (20):</strong> עד יחידה 5 (רשימות) מציגים טקסט אחד ארוך.
+לולאה שגם מחשבת סכום:</p>
+<pre><code>private void showVisits() {
+    if (allVisits.isEmpty()) {
+        tvSummary.setText(R.string.no_visits);
+        return;
+    }
+    String text = &quot;&quot;;
+    int totalMinutes = 0;
+    for (int i = 0; i &lt; allVisits.size(); i++) {
+        Visit v = allVisits.get(i);
+        text += (i + 1) + &quot;. &quot; + v.toString() + &quot;\n\n&quot;;
+        totalMinutes += v.getDuration();
+    }
+    tvSummary.setText(getString(R.string.count_label) + &quot; &quot; + allVisits.size() + &quot;\n&quot;
+            + getString(R.string.minutes_label) + &quot; &quot; + totalMinutes);
+    tvAllVisits.setText(text);
+}</code></pre>
+<p>ב-XML של המסך הכפתור "חזרה" נמצא מעל ה-ScrollView, כדי שרשימה ארוכה
+לא תדחוף אותו אל מחוץ למסך.</p>
+<p><strong>סיבוב (15):</strong> חזרה על יחידה 3. מכניסים שלושה ביקורים
+ומסובבים. "כל הביקורים" מראה רשימה ריקה. למה? EnterDataActivity נבנתה
+מחדש, והשדה <code>⁦allVisits⁩</code> חזר לרשימה ריקה. הפתרון, עם
+Serializable שלמדנו עכשיו:</p>
+<pre><code>@Override
+protected void onSaveInstanceState(Bundle outState) {
+    super.onSaveInstanceState(outState);
+    outState.putSerializable(AllConstants.KEY_ALL_VISITS, allVisits);
+    outState.putInt(KEY_YEAR, myYear);
+    outState.putInt(KEY_MONTH, myMonth);
+    outState.putInt(KEY_DAY, myDay);
+    outState.putInt(KEY_HOUR, myHour);
+    outState.putInt(KEY_MINUTE, myMinute);
+}</code></pre>
+<p>ב-<code>⁦onCreate⁩</code>:
+<code>⁦if (savedInstanceState != null) restoreState(savedInstanceState);⁩</code>.
+הפעולה <code>⁦restoreState⁩</code> נמצאת בקובץ המלא. המפתחות
+<code>⁦KEY_YEAR⁩</code> וחבריו הם קבועים פרטיים של המסך, כי אף מסך אחר לא
+משתמש בהם. תלמיד שמעדיף לשים אותם ב-AllConstants צודק גם הוא.</p>
+<p>שאלה פתוחה לכיתה: חזרנו למסך הראשי ונכנסנו שוב ל"ביקור חדש". הרשימה
+ריקה. האם onSaveInstanceState עוזר כאן? (לא. Back הורס את המסך, ו-Bundle
+לא נשמר כשהמשתמש עוזב. לזה יש מסד נתונים ביחידה 6.)</p>
+<p><strong>סיכום (15):</strong> מה זה Serializable? למה צריך casting?
+האם המסך השני מקבל את אותה רשימה או עותק?</p>
+<h3 id="שיעור-13-חזרה-על-oop-ותרגול-מסכם">שיעור 13: חזרה על OOP ותרגול
+מסכם</h3>
+<p><strong>מטרה:</strong> לחבר את כל היחידה, ולהתכונן לשאלות בוחן.</p>
+<p><strong>מהלך (90):</strong> חזרה על OOP 20, משימת הסיכום 55, כרטיס
+יציאה 15.</p>
+<p><strong>חזרה (20):</strong> מפת מחלקות על הלוח: <code>⁦Place⁩</code>,
+<code>⁦Visit⁩</code> (מכיל Place), <code>⁦InputChecker⁩</code> (פעולות
+סטטיות), ארבע Activity (יורשות מ-AppCompatActivity),
+<code>⁦AllConstants⁩</code>. לכל מחלקה: למה היא קיימת? מה היא יודעת? מי
+משתמש בה? זה גם הבסיס לפרק הארכיטקטורה בתיק. שואלים: איפה toString, איפה
+equals, ולמה כל אחד צריך?</p>
+<p><strong>משימת הסיכום (55):</strong> אפליקציית "הרשמה לחוגים" מדף
+העבודה (חבילה <code>⁦com.myschool.clubsignup⁩</code>): שם, אימייל, גיל,
+חוג ב-RadioGroup, תאריך התחלה (בלי עבר), שעה מועדפת, בדיקות תקינות,
+מחלקת <code>⁦Member⁩</code> עם <code>⁦equals⁩</code> לפי אימייל,
+AlertDialog, ArrayList, ומסך נרשמים עם ספירה לפי חוג. הפתרון
+ב-<code>⁦code/u04-clubsignup⁩</code>. אם לא מספיקים בשיעור, ממשיכים בבית
+או בשיעור הראשון של יחידה 5.</p>
+<p><strong>כרטיס יציאה (15):</strong> שקף u04-s14.</p>
+<h2 id="מה-ישתבש">מה ישתבש</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תקלה</th>
+<th>מה רואים</th>
+<th>הסיבה</th>
+<th>התיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>קריאת קלט ב-onCreate</td>
+<td>Toast ריק מיד, או קריסה <code>⁦NumberFormatException⁩</code></td>
+<td>הקוד רץ לפני שהמשתמש הקליד</td>
+<td>לקרוא רק בתוך onClick</td>
+</tr>
+<tr class="even">
+<td><code>⁦String s = et.getText();⁩</code></td>
+<td>שגיאת קומפילציה</td>
+<td><code>⁦getText()⁩</code> מחזיר Editable</td>
+<td><code>⁦.toString()⁩</code></td>
+</tr>
+<tr class="odd">
+<td>parseInt על שדה ריק</td>
+<td>קריסה <code>⁦NumberFormatException: ""⁩</code></td>
+<td>אין בדיקה לפני ההמרה</td>
+<td><code>⁦isNumberInRange⁩</code> לפני <code>⁦parseInt⁩</code></td>
+</tr>
+<tr class="even">
+<td>צבע שגיאה נשאר</td>
+<td>שדה נשאר אדום אחרי תיקון</td>
+<td>אין else שמחזיר לבן</td>
+<td>else, או <code>⁦setError⁩</code></td>
+</tr>
+<tr class="odd">
+<td>רק השגיאה הראשונה מסומנת</td>
+<td>המשתמש מתקן שדה אחד בכל פעם</td>
+<td><code>⁦return false⁩</code> מיד בשגיאה הראשונה</td>
+<td><code>⁦boolean ok⁩</code> ובדיקת כל השדות</td>
+</tr>
+<tr class="even">
+<td>שדה עם רווחים נחשב מלא</td>
+<td>נשמר שם ריק</td>
+<td><code>⁦isEmpty()⁩</code> בלי <code>⁦trim()⁩</code></td>
+<td><code>⁦trim().isEmpty()⁩</code></td>
+</tr>
+<tr class="odd">
+<td>שני שדות ב-TextInputLayout</td>
+<td>קריסה בפתיחת המסך</td>
+<td>הוא מחזיק בדיוק שדה אחד</td>
+<td>TextInputLayout לכל שדה</td>
+</tr>
+<tr class="even">
+<td>החלון לא נפתח</td>
+<td>לחיצה על האייקון לא עושה כלום</td>
+<td>שכחו <code>⁦dpd.show()⁩</code></td>
+<td><code>⁦.show()⁩</code></td>
+</tr>
+<tr class="odd">
+<td>חודש פחות 1</td>
+<td>5 במרץ מוצג 5/2</td>
+<td>Calendar סופר חודשים מ-0</td>
+<td><code>⁦myMonth + 1⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦9:5⁩</code> במקום <code>⁦09:05⁩</code></td>
+<td>שעה לא אחידה</td>
+<td>חיבור מחרוזות של int</td>
+<td><code>⁦String.format("%02d:%02d", ...)⁩</code></td>
+</tr>
+<tr class="odd">
+<td>קריסה בלחיצה על האייקון</td>
+<td><code>⁦NullPointerException⁩</code></td>
+<td>חסר <code>⁦findViewById⁩</code> ל-ImageButton</td>
+<td>שלושת צעדי הברזל</td>
+</tr>
+<tr class="even">
+<td>ביקור כפול נכנס לרשימה</td>
+<td><code>⁦contains⁩</code> לא מוצא</td>
+<td>אין <code>⁦equals⁩</code> ב-Visit</td>
+<td>לדרוס <code>⁦equals⁩</code> ו-<code>⁦hashCode⁩</code></td>
+</tr>
+<tr class="odd">
+<td>השדות לא מתנקים</td>
+<td>אחרי "שמור" הנתונים נשארים</td>
+<td>אין <code>⁦clearForm()⁩</code></td>
+<td>לנקות שדות, <code>⁦myYear⁩</code> ו-<code>⁦myHour⁩</code></td>
+</tr>
+<tr class="even">
+<td>קריסה בשליחת הרשימה</td>
+<td><code>⁦NotSerializableException⁩</code> ב-Logcat</td>
+<td>Visit (או Place) לא מממש Serializable</td>
+<td><code>⁦implements Serializable⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦ClassCastException⁩</code></td>
+<td>קריסה במסך כל הביקורים</td>
+<td>casting לסוג אחר, או מפתח שגוי</td>
+<td>אותו מפתח מ-AllConstants וסוג נכון</td>
+</tr>
+<tr class="even">
+<td>הרשימה ריקה אחרי סיבוב</td>
+<td>הביקורים נעלמו</td>
+<td>המסך נבנה מחדש</td>
+<td><code>⁦putSerializable⁩</code> ב-onSaveInstanceState</td>
+</tr>
+<tr class="odd">
+<td>הרשימה ריקה כשנכנסים שוב</td>
+<td>הביקורים של קודם נעלמו</td>
+<td>המסך נהרס ב-Back</td>
+<td>צפוי. שמירה קבועה ביחידה 6</td>
+</tr>
+<tr class="even">
+<td>AlertDialog לא מתקמפל</td>
+<td>שגיאה ב-setPositiveButton</td>
+<td>import של <code>⁦android.app.AlertDialog⁩</code> עם מאזין לא נכון</td>
+<td><code>⁦androidx.appcompat.app.AlertDialog⁩</code>
+ו-<code>⁦DialogInterface.OnClickListener⁩</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="שאלות-שהתלמידים-ישאלו">שאלות שהתלמידים ישאלו</h2>
+<p><strong>למה האפליקציה לא מחכה שאקליד, כמו Scanner?</strong> כי
+אפליקציה מגיבה לאירועים. אין "שורה הבאה" שמחכה. המשתמש יכול ללחוץ על כל
+כפתור בכל סדר, ולכן הקוד רץ כתגובה ללחיצה.</p>
+<p><strong>למה לא מספיק</strong>
+<code>⁦inputType="number"⁩</code><strong>?</strong> הוא קובע מקלדת, לא
+בודק. שדה ריק עדיין אפשרי, והדבקה עוקפת את המקלדת.</p>
+<p><strong>אפשר להשתמש ב-try-catch במקום isDigitsOnly?</strong> כן, וזה
+מה שעושים בתעשייה. נלמד try-catch ביחידה 5. בינתיים, בדיקה לפני המרה
+מראה שאתם מבינים מתי ההמרה נכשלת.</p>
+<p><strong>למה לשמור yyyy-MM-dd ולא dd/MM/yyyy?</strong> כי מיון של טקסט
+בפורמט הזה הוא גם מיון לפי תאריך, וכך גם המסד ביחידה 6 יעבוד. למשתמש
+מציגים בפורמט הישראלי.</p>
+<p><strong>מה ההבדל בין</strong> <code>⁦==⁩</code>
+<strong>ל-</strong><code>⁦equals⁩</code><strong>?</strong> <code>⁦==⁩</code>
+בודק אם זה אותו עצם בזיכרון. <code>⁦equals⁩</code> בודק אם התוכן שווה, לפי
+מה שהמחלקה הגדירה.</p>
+<p><strong>למה Serializable ולא פשוט להעביר את העצם?</strong> Intent
+עובר דרך מערכת ההפעלה, ולא ישירות בין המסכים. הוא חייב להפוך את הנתונים
+לבתים. Serializable אומר ל-Java שמותר.</p>
+<h2 id="ai-בשיעור">AI בשיעור</h2>
+<ul>
+<li><strong>בדיקות תקינות:</strong> הכלל של המרצה: התלמיד כותב את הבדיקה
+בעצמו. ה-AI "לא מיועד לתלמידים, הוא מיועד למתכנתים": לבדיקת אימייל הוא
+נותן שורה אחת מוכנה. מותר לבקש מה-AI מקרי בדיקה ("תן לי 10 כתובות אימייל
+שגויות מסוגים שונים") ולהריץ אותם ב-main. זה שימוש מצוין.</li>
+<li><strong>פרומפט מומלץ:</strong> "אני תלמיד בי"א, לא מתכנת מקצועי. אני
+כותב אפליקציית אנדרואיד ב-Java עם מאזין מלא ובלי lambda. כתבתי פעולה
+שבודקת אם מחרוזת היא אימייל תקין. אל תכתוב לי קוד חדש. תגיד לי איזה
+מקרים הבדיקה שלי לא תופסת."</li>
+<li><strong>Generate:</strong> בנאי, getters, toString, equals
+ו-hashCode נוצרים בכלי של Android Studio, לא ב-AI. זה בסדר גמור, ובוחן
+לא יוריד על זה. אבל צריך להבין כל שורה, ובמיוחד את equals.</li>
+<li><strong>Fix with AI:</strong> ה-AI ממליץ תמיד לבדוק null לפני שימוש
+בערך. המרצה מסכים, ותלמידים לא עושים את זה. אם ה-AI הוסיף בדיקת null,
+התלמיד צריך לדעת להסביר מתי הערך יכול להיות null (למשל
+<code>⁦getSerializableExtra⁩</code> עם מפתח שגוי).</li>
+<li><strong>השלמה אוטומטית:</strong> מציעה lambda ושוברת סוגריים
+במאזינים מקוננים (DatePickerDialog בתוך onClick). Esc מהר, להקליד
+<code>⁦new⁩</code> ולבחור את המאזין, או לכבות את ההשלמה בהגדרות.</li>
+</ul>
+<h2 id="קשר-למחוון-ולבחינה">קשר למחוון ולבחינה</h2>
+<ul>
+<li><strong>חובה 2 (לוגיקה):</strong> בדיקות התקינות הן הלוגיקה הראשונה
+שאינה טריוויאלית באפליקציה.</li>
+<li><strong>חובה 3 (ממשק):</strong> הצגת הנתונים לאישור, סימון שגיאות על
+השדה, מקלדת מתאימה, שדות לא צמודים. בוחן ישאל "למה נפתחת מקלדת אותיות
+בשדה של מספר?".</li>
+<li><strong>סעיף 12 (OOP):</strong> חלוקה למחלקות (Visit, Place,
+InputChecker), הכלה, הפרדת לוגיקה מתצוגה. הורשה תגיע ביחידה 7
+(BaseActivity).</li>
+<li><strong>סעיף 13 (תפריטים ודיאלוגים):</strong> AlertDialog,
+DatePickerDialog, TimePickerDialog.</li>
+<li><strong>סעיף 15 (מבני נתונים):</strong> ArrayList של עצמים.</li>
+<li><strong>תיק:</strong> לכל מחלקה (גם בלי מסך, כמו Visit
+ו-InputChecker) רשימת משתנים ורשימת פעולות.</li>
+</ul>
+<p>שאלות שבוחן יכול לשאול:</p>
+<ol type="1">
+<li><strong>"מה קורה אם אני מקליד 'abc' בשדה המשך ולוחץ שמירה?"</strong>
+תשובה: הבדיקה <code>⁦isNumberInRange⁩</code> עוברת על התווים, מוצאת תו
+שאינו ספרה ומחזירה false. השדה מסומן ב-setError, וה-parseInt לא נקרא
+בכלל, ולכן אין קריסה. בוחן ינסה את זה בפועל, וגם שדה ריק ורווחים.</li>
+<li><strong>"איך בדקת אימייל? תראה לי."</strong> התלמיד מראה את
+<code>⁦isValidEmail⁩</code> ומסביר כל כלל: רווחים, @ אחד שאינו ראשון,
+נקודה אחרי ה-@ ולא צמודה אליו, משהו אחרי הנקודה.</li>
+<li><strong>"למה כתבת</strong>
+<code>⁦myMonth + 1⁩</code><strong>?"</strong> תשובה: Calendar סופר חודשים
+מ-0, ולכן מרץ הוא 2. בתצוגה ובשמירה מוסיפים 1.</li>
+<li><strong>"איך עוברת הרשימה למסך השני?"</strong> תשובה: Visit ו-Place
+מממשים Serializable, ולכן אפשר <code>⁦putExtra⁩</code> עם ArrayList. במסך
+השני <code>⁦getSerializableExtra⁩</code> עם אותו מפתח, casting
+ל-<code>⁦ArrayList&lt;Visit&gt;⁩</code> ובדיקת null.</li>
+<li><strong>"הוסף עכשיו בדיקה שמשך הביקור לא יותר מ-4 שעות."</strong>
+(הרחבה חיה) תשובה: הגבול העליון כבר 480 דקות. אם צריך 240: לשנות את
+הפרמטר <code>⁦max⁩</code> בקריאה ל-<code>⁦isNumberInRange⁩</code> ואת הודעת
+השגיאה ב-strings.xml. תלמיד ששם את הגבולות בקבועים ישנה שורה אחת.</li>
+</ol>
+<h2 id="קבצי-הקוד">קבצי הקוד</h2>
+<p><code>⁦code/u04-visitdiary⁩</code> – אפליקציית ההדגמה (חבילה
+<code>⁦com.myschool.visitdiary⁩</code>).
+ב-<code>⁦app/src/main/java/com/myschool/visitdiary/⁩</code>:
+<code>⁦AllConstants.java⁩</code> ו-<code>⁦Place.java⁩</code> (מועתקים
+מהתיקייה המשותפת), <code>⁦Visit.java⁩</code> (גרסת יחידה 4: מכיל Place,
+בלי id), <code>⁦InputChecker.java⁩</code>,
+<code>⁦SplashActivity.java⁩</code>, <code>⁦MainActivity.java⁩</code>,
+<code>⁦EnterDataActivity.java⁩</code>,
+<code>⁦ViewAllVisitsActivity.java⁩</code>. ב-<code>⁦res/layout/⁩</code>:
+<code>⁦activity_splash.xml⁩</code>, <code>⁦activity_main.xml⁩</code>,
+<code>⁦activity_enter_data.xml⁩</code>,
+<code>⁦activity_view_all_visits.xml⁩</code>. ב-<code>⁦res/values/⁩</code>:
+<code>⁦strings.xml⁩</code>, <code>⁦colors.xml⁩</code>,
+<code>⁦themes.xml⁩</code>. ב-<code>⁦res/drawable/⁩</code>:
+<code>⁦logo.xml⁩</code>, <code>⁦ic_calendar.xml⁩</code>,
+<code>⁦ic_clock.xml⁩</code>.</p>
+<p><code>⁦code/u04-clubsignup⁩</code> – פתרון משימת הסיכום "הרשמה לחוגים"
+(חבילה <code>⁦com.myschool.clubsignup⁩</code>):
+<code>⁦AllConstants.java⁩</code>, <code>⁦InputChecker.java⁩</code>,
+<code>⁦Member.java⁩</code>, <code>⁦SignupActivity.java⁩</code>,
+<code>⁦MembersActivity.java⁩</code>, ושני קובצי layout.</p>
+<p>שתי האפליקציות עוברות את <code>⁦check_app.py⁩</code>. הפעולות של
+<code>⁦InputChecker⁩</code> הורצו גם ב-<code>⁦java⁩</code> רגיל עם טבלת
+מקרים, והתוצאות תואמות למה שכתוב במדריך.</p>
+
+</main></body></html>

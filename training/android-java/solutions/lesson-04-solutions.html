@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 4: קלט, בדיקות תקינות, מחלקות ודיאלוגים – פתרונות ומחוון</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-04-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-4-קלט-בדיקות-תקינות-מחלקות-ודיאלוגים-פתרונות-ומחוון">יחידה
+4: קלט, בדיקות תקינות, מחלקות ודיאלוגים – פתרונות ומחוון</h1>
+<p>הניקוד המוצע: 100 נקודות לתרגילים 1–11, ומשימת הסיכום נבדקת בנפרד
+(100 נקודות). הפתרון המלא של משימת הסיכום נמצא בתיקייה
+<code>⁦code/u04-clubsignup⁩</code>, והוא עובר את
+<code>⁦check_app.py⁩</code>. הבדיקות של <code>⁦InputChecker⁩</code> ושל
+<code>⁦Member.equals⁩</code> הורצו ב-<code>⁦java⁩</code> רגיל, והתוצאות
+בטבלאות כאן הן הפלט האמיתי.</p>
+<h2 id="תרגיל-1-6-נקודות">תרגיל 1 (6 נקודות)</h2>
+<p><strong>א.</strong> האפליקציה קורסת מיד כשהמסך נפתח, לפני שאפשר
+להקליד. ב-Logcat:
+<code>⁦NumberFormatException: For input string: ""⁩</code>. השדה ריק,
+ו-<code>⁦parseInt⁩</code> של מחרוזת ריקה נכשל.</p>
+<p><strong>ב.</strong> ב-Java עם Scanner, <code>⁦nextInt()⁩</code> עוצר את
+התוכנית ומחכה שהמשתמש יקליד. אפליקציה לא מחכה: <code>⁦onCreate⁩</code> רץ
+פעם אחת כשהמסך נבנה, והשדות עוד ריקים.</p>
+<p><strong>ג.</strong> לתוך <code>⁦onClick⁩</code> של כפתור (למשל
+"הרשמה"), ורק אחרי בדיקה שהגיל הוא מספר.</p>
+<p><strong>ניקוד:</strong> א – 2, ב – 2, ג – 2. בסעיף ג ניקוד מלא רק אם
+הוזכרה גם הבדיקה לפני ההמרה.</p>
+<h2 id="תרגיל-2-6-נקודות">תרגיל 2 (6 נקודות)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שדה</th>
+<th>inputType</th>
+<th>hint</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>שם מלא</td>
+<td><code>⁦textPersonName⁩</code></td>
+<td>שם מלא</td>
+</tr>
+<tr class="even">
+<td>אימייל</td>
+<td><code>⁦textEmailAddress⁩</code></td>
+<td>אימייל, למשל <a href="mailto:dana@gmail.com">dana@gmail.com</a></td>
+</tr>
+<tr class="odd">
+<td>גיל</td>
+<td><code>⁦number⁩</code></td>
+<td>גיל</td>
+</tr>
+<tr class="even">
+<td>טלפון של הורה</td>
+<td><code>⁦phone⁩</code></td>
+<td>טלפון, למשל 0501234567</td>
+</tr>
+<tr class="odd">
+<td>הערות</td>
+<td><code>⁦textMultiLine⁩</code></td>
+<td>הערות (לא חובה)</td>
+</tr>
+</tbody>
+</table>
+<p><code>⁦inputType⁩</code> קובע רק איזו מקלדת נפתחת. השדה עדיין יכול
+להיות ריק, אפשר להדביק טקסט, ואפשר להקליד גיל 99. לכן בודקים בקוד.</p>
+<p><strong>ניקוד:</strong> 1 לכל שורה, ו-1 לשאלה. <code>⁦text⁩</code> לשם
+מקבל חצי נקודה.</p>
+<h2 id="תרגיל-3-8-נקודות">תרגיל 3 (8 נקודות)</h2>
+<p><strong>א.</strong> <code>⁦String name = etName.getText();⁩</code> לא
+מתקמפל. <code>⁦getText()⁩</code> מחזיר <code>⁦Editable⁩</code>, לא
+<code>⁦String⁩</code>. צריך <code>⁦etName.getText().toString()⁩</code>.</p>
+<p><strong>ב.</strong> השדה נשאר אדום גם אחרי שהקליד שם, כי אין
+<code>⁦else⁩</code> שמחזיר את הצבע. התיקון:</p>
+<pre><code>if (name.trim().isEmpty()) {
+    etName.setBackgroundColor(Color.parseColor(&quot;#FFCDD2&quot;));
+} else {
+    etName.setBackgroundColor(Color.WHITE);
+}</code></pre>
+<p>או, עדיף,
+<code>⁦etName.setError(getString(R.string.err_name));⁩</code>, שנעלם לבד
+כשמקלידים.</p>
+<p><strong>ג.</strong> לא. <code>⁦"   ".isEmpty()⁩</code> מחזיר
+<code>⁦false⁩</code>. התיקון: <code>⁦name.trim().isEmpty()⁩</code> (כמו
+שכתוב בקוד שבסעיף ב).</p>
+<p><strong>ניקוד:</strong> א – 2, ב – 4, ג – 2.</p>
+<h2 id="תרגיל-4-10-נקודות">תרגיל 4 (10 נקודות)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>כתובת</th>
+<th>תוצאה</th>
+<th>איזו בדיקה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦noa@gmail.com⁩</code></td>
+<td>true</td>
+<td>עברה הכל</td>
+</tr>
+<tr class="even">
+<td><code>⁦noa.gmail.com⁩</code></td>
+<td>false</td>
+<td>אין @ (<code>⁦at &lt;= 0⁩</code>, כי <code>⁦indexOf⁩</code> מחזיר
+-1)</td>
+</tr>
+<tr class="odd">
+<td><code>⁦@gmail.com⁩</code></td>
+<td>false</td>
+<td>@ הוא התו הראשון (<code>⁦at &lt;= 0⁩</code>)</td>
+</tr>
+<tr class="even">
+<td><code>⁦noa@@gmail.com⁩</code></td>
+<td>false</td>
+<td>@ שני</td>
+</tr>
+<tr class="odd">
+<td><code>⁦noa@.com⁩</code></td>
+<td>false</td>
+<td>הנקודה צמודה ל-@ (<code>⁦dot &lt; at + 2⁩</code>)</td>
+</tr>
+<tr class="even">
+<td><code>⁦noa@gmail.⁩</code></td>
+<td>false</td>
+<td>הנקודה היא התו האחרון</td>
+</tr>
+<tr class="odd">
+<td><code>⁦no a@gmail.com⁩</code></td>
+<td>false</td>
+<td>יש רווח</td>
+</tr>
+<tr class="even">
+<td><code>⁦noa@school.org.il⁩</code></td>
+<td>true</td>
+<td>עברה הכל (<code>⁦lastIndexOf⁩</code> מוצא את הנקודה של il)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>כתובת שגויה שמתקבלת:</strong> <code>⁦noa@gmail..com⁩</code>
+(שתי נקודות צמודות) או <code>⁦noa.@gmail.com⁩</code> (נקודה ממש לפני ה-@).
+בדקנו: שתיהן מחזירות <code>⁦true⁩</code>. כלל נוסף:
+<code>⁦if (t.contains("..")) return false;⁩</code> או
+<code>⁦if (t.charAt(at - 1) == '.') return false;⁩</code>.</p>
+<p><strong>ניקוד:</strong> 1 לכל שורה (8), 2 על כתובת וכלל.</p>
+<p><strong>טעויות צפויות:</strong> בשורה השנייה תלמידים כותבים "אין
+נקודה אחרי @". נכון שאין @, וזה מה שדוחה. <code>⁦noa@school.org.il⁩</code>
+נראה לתלמידים "חשוד", אבל היא כתובת תקינה.</p>
+<h2 id="תרגיל-5-8-נקודות">תרגיל 5 (8 נקודות)</h2>
+<pre><code>private void openDatePicker() {
+    Calendar calendar = Calendar.getInstance();
+    DatePickerDialog dpd = new DatePickerDialog(context,
+            new DatePickerDialog.OnDateSetListener() {
+                @Override
+                public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
+                    myYear = year;
+                    myMonth = month;
+                    myDay = dayOfMonth;
+                    tvDate.setText(getDateText());
+                }
+            }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH),
+            calendar.get(Calendar.DAY_OF_MONTH));
+    dpd.getDatePicker().setMinDate(System.currentTimeMillis());
+    dpd.show();
+}
+
+private String getDateText() {
+    return String.format(Locale.US, &quot;%02d/%02d/%04d&quot;, myDay, myMonth + 1, myYear);
+}</code></pre>
+<p>מקבלים גם
+<code>⁦tvDate.setText(myDay + "/" + (myMonth + 1) + "/" + myYear)⁩</code>,
+בלי אפסים מובילים.</p>
+<p><strong>שאלה:</strong> Calendar סופר חודשים מ-0, ולכן ספטמבר הוא 8.
+התלמיד הציג את <code>⁦myMonth⁩</code> בלי <code>⁦+ 1⁩</code>.</p>
+<p><strong>ניקוד:</strong> 5 מקומות ריקים, נקודה לכל אחד, ו-3 לשאלה
+(זיהוי 1, הסבר 2).</p>
+<h2 id="תרגיל-6-6-נקודות">תרגיל 6 (6 נקודות)</h2>
+<p><strong>א.</strong> מוצג <code>⁦9:5⁩</code>. חיבור של <code>⁦int⁩</code>
+למחרוזת לא מוסיף אפס מוביל.</p>
+<p><strong>ב.</strong>
+<code>⁦String time = String.format(Locale.US, "%02d:%02d", myHour, myMinute);⁩</code>
+מציג <code>⁦09:05⁩</code>. <code>⁦%02d⁩</code> פירושו: מספר שלם
+(<code>⁦d⁩</code>), ברוחב 2 לפחות (<code>⁦2⁩</code>), עם השלמה באפסים
+(<code>⁦0⁩</code>).</p>
+<p><strong>ג.</strong> כי 0 היא שעה אמיתית (חצות). <code>⁦-1⁩</code> הוא
+ערך שאי אפשר לבחור, ולכן הוא מסמן "עוד לא נבחרה שעה", והבדיקה
+<code>⁦myHour == -1⁩</code> יודעת שחסרה שעה.</p>
+<p><strong>ניקוד:</strong> א – 2, ב – 2, ג – 2.</p>
+<h2 id="תרגיל-7-8-נקודות">תרגיל 7 (8 נקודות)</h2>
+<p><strong>א.</strong> מלמעלה: כותרת. <code>⁦etName⁩</code>,
+<code>⁦etEmail⁩</code>, <code>⁦etAge⁩</code> (EditText). RadioGroup
+<code>⁦rgClub⁩</code> עם <code>⁦rbChess⁩</code>, <code>⁦rbRobotics⁩</code>,
+<code>⁦rbDrama⁩</code> (אפשר אופקי, כדי לחסוך גובה). שורה: ImageButton
+<code>⁦ibDate⁩</code> ו-TextView <code>⁦tvDate⁩</code>. שורה:
+<code>⁦ibTime⁩</code> ו-<code>⁦tvTime⁩</code>. Button
+<code>⁦bRegister⁩</code>, Button <code>⁦bShowMembers⁩</code>.</p>
+<p><strong>ב.</strong> שלושה. בגבול: המרצה המליץ על ארבעה לכל היותר.</p>
+<p><strong>ג.</strong> כל אייקון בשורה אופקית עם הטקסט שלו (LinearLayout
+אופקי בתוך האנכי), או שתי השורות זו לצד זו. אם המסך עדיין לא נכנס (טלפון
+קטן או מצב רוחב), עוטפים את הכל ב-ScrollView.</p>
+<p><strong>ניקוד:</strong> א – 4 (סוגים וקידומות 3, סדר הגיוני 1), ב –
+1, ג – 3.</p>
+<h2 id="תרגיל-8-14-נקודות">תרגיל 8 (14 נקודות)</h2>
+<pre><code>public class Member implements Serializable {
+    private String name;
+    private String email;
+    private int age;
+    private String club;
+    private String startDate;   // dd/MM/yyyy
+    private String time;        // HH:mm
+
+    public Member(String name, String email, int age, String club, String startDate, String time) {
+        this.name = name;
+        this.email = email;
+        this.age = age;
+        this.club = club;
+        this.startDate = startDate;
+        this.time = time;
+    }
+
+    public String getName() { return name; }
+    public String getEmail() { return email; }
+    public int getAge() { return age; }
+    public String getClub() { return club; }
+    public String getStartDate() { return startDate; }
+    public String getTime() { return time; }</code></pre>
+<pre><code>    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Member)) return false;
+        Member other = (Member) o;
+        return email.equalsIgnoreCase(other.email);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(email.toLowerCase());
+    }
+
+    @Override
+    public String toString() {
+        return name + &quot; (&quot; + age + &quot;)\n&quot; + email + &quot;\n&quot; + club + &quot;, &quot; + startDate + &quot; &quot; + time;
+    }
+}</code></pre>
+<p>בדקנו: <code>⁦Noa@Gmail.com⁩</code> ו-<code>⁦noa@gmail.com⁩</code> נחשבים
+שווים, ו-<code>⁦contains⁩</code> מוצא את השני ברשימה.</p>
+<p><strong>שאלה:</strong> שני תלמידים יכולים להיקרא אותו שם. אימייל הוא
+אישי, ולכן מזהה אדם.</p>
+<p><strong>ניקוד:</strong> שדות ובנאי 3, getters 2, toString 2, equals 4
+(בדיקת סוג 1, השוואה בלי רישיות 2, casting 1), hashCode 2, Serializable
+1.</p>
+<p><strong>טעויות צפויות:</strong> <code>⁦equals(Member other)⁩</code>
+במקום <code>⁦equals(Object o)⁩</code>. זו העמסה ולא דריסה,
+ו-<code>⁦contains⁩</code> לא ישתמש בה. <code>⁦@Override⁩</code> היה מגלה את
+זה בקומפילציה, ולכן כותבים אותו תמיד. <code>⁦hashCode⁩</code> לפי
+<code>⁦email⁩</code> בלי <code>⁦toLowerCase⁩</code>: שני עצמים "שווים" עם
+hashCode שונה. <code>⁦email == other.email⁩</code>: משווה הפניות.</p>
+<h2 id="תרגיל-9-12-נקודות">תרגיל 9 (12 נקודות)</h2>
+<pre><code>private void showMemberData() {
+    AlertDialog.Builder adb = new AlertDialog.Builder(context);
+    adb.setTitle(R.string.dialog_title);
+    adb.setMessage(currentMember.toString());
+    adb.setCancelable(false);
+    adb.setPositiveButton(getString(R.string.b_ok), new DialogInterface.OnClickListener() {
+        @Override
+        public void onClick(DialogInterface dialog, int which) {
+            addMember();
+        }
+    });
+    adb.setNegativeButton(getString(R.string.b_fix), new DialogInterface.OnClickListener() {
+        @Override
+        public void onClick(DialogInterface dialog, int which) {
+        }
+    });
+    adb.setNeutralButton(getString(R.string.b_rewrite), new DialogInterface.OnClickListener() {
+        @Override
+        public void onClick(DialogInterface dialog, int which) {
+            clearForm();
+        }
+    });
+    adb.create().show();
+}</code></pre>
+<pre><code>private void addMember() {
+    if (allMembers.contains(currentMember)) {
+        etEmail.setError(getString(R.string.msg_exists));
+        return;
+    }
+    allMembers.add(currentMember);
+    Toast.makeText(context, getString(R.string.msg_added) + &quot; &quot; + allMembers.size(),
+            Toast.LENGTH_SHORT).show();
+    clearForm();
+}</code></pre>
+<p>(בפתרון המלא יש גם בדיקה שהחוג לא מלא, מהאתגר של משימת הסיכום.)</p>
+<p><strong>ניקוד:</strong> Builder, כותרת והודעה 2,
+<code>⁦setCancelable(false)⁩</code> 1, שלושה כפתורים עם מאזין
+<code>⁦DialogInterface.OnClickListener⁩</code> 4,
+<code>⁦create().show()⁩</code> 1, <code>⁦addMember⁩</code> עם
+<code>⁦contains⁩</code> 3, ניקוי 1.</p>
+<p><strong>טעויות צפויות:</strong> <code>⁦View.OnClickListener⁩</code>
+במקום <code>⁦DialogInterface.OnClickListener⁩</code> (לא מתקמפל). שכחו
+<code>⁦show()⁩</code>. import של <code>⁦android.app.AlertDialog⁩</code>
+(עובד, אבל בקורס משתמשים ב-androidx).</p>
+<h2 id="תרגיל-10-10-נקודות">תרגיל 10 (10 נקודות)</h2>
+<p><strong>א.</strong> <code>⁦putExtra⁩</code> מקבל
+<code>⁦Serializable⁩</code>, ו-ArrayList עצמו מממש Serializable. הקומפיילר
+לא בודק מה יש בתוך הרשימה. הבעיה מתגלה רק בזמן ריצה, כשמנסים להפוך כל
+Member לבתים.</p>
+<p><strong>ב.</strong> Member לא מממש Serializable. התיקון:
+<code>⁦public class Member implements Serializable⁩</code> (עם
+<code>⁦import java.io.Serializable;⁩</code>).</p>
+<p><strong>ג.</strong> המפתח בשליחה <code>⁦"members"⁩</code> ובקבלה
+<code>⁦"Members"⁩</code>. <code>⁦getSerializableExtra⁩</code> מחזיר
+<code>⁦null⁩</code>, ו-<code>⁦allMembers.size()⁩</code> זורק
+<code>⁦NullPointerException⁩</code>. התיקון שמונע: קבוע
+<code>⁦KEY_ALL_MEMBERS⁩</code> ב-AllConstants בשני המסכים. התיקון שמגן:
+בדיקת null:</p>
+<pre><code>allMembers = (ArrayList&lt;Member&gt;) getIntent().getSerializableExtra(AllConstants.KEY_ALL_MEMBERS);
+if (allMembers == null) {
+    allMembers = new ArrayList&lt;&gt;();
+}</code></pre>
+<p><strong>ניקוד:</strong> א – 2, ב – 3, ג – 5 (זיהוי 1, קבוע 2, בדיקת
+null 2).</p>
+<h2 id="תרגיל-11-12-נקודות">תרגיל 11 (12 נקודות)</h2>
+<p><strong>א.</strong> לפני ההמרה
+<code>⁦InputChecker.isNumberInRange⁩</code> בודקת כל תו בלולאה, ואם יש תו
+שאינו 0–9 היא מחזירה <code>⁦false⁩</code>. השדה מסומן
+ב-<code>⁦setError⁩</code> ו-<code>⁦checkInput⁩</code> מחזירה
+<code>⁦false⁩</code>. <code>⁦Integer.parseInt⁩</code> נקרא רק
+ב-<code>⁦buildMember⁩</code>, שרץ רק אם כל הבדיקות עברו.</p>
+<p><strong>ב.</strong> <code>⁦==⁩</code> בודק אם שני משתנים מצביעים לאותו
+עצם בזיכרון. <code>⁦equals⁩</code> בודק אם התוכן שווה, לפי מה שהמחלקה
+הגדירה. באפליקציה: <code>⁦contains⁩</code> משתמש ב-<code>⁦equals⁩</code> של
+Member כדי לגלות אימייל שכבר רשום. וגם השוואת מחרוזות
+(<code>⁦getClub().equals(...)⁩</code>) חייבת <code>⁦equals⁩</code>.</p>
+<p><strong>ג.</strong> Toast נעלם תוך שתי שניות וקל לפספס אותו.
+AlertDialog נשאר עד שהמשתמש מגיב, מראה לו את כל הנתונים, ונותן לו לבחור:
+לאשר, לתקן או לנקות. זו אינטראקציה, והיא חלק מהדרישה לממשק
+אינטראקטיבי.</p>
+<p><strong>ד.</strong> הכלה היא כשעצם אחד מחזיק עצם אחר כשדה ("יש לו").
+ביומן הביקורים, ל-Visit יש שדה <code>⁦Place place⁩</code>, ופעולות כמו
+<code>⁦getPlaceName()⁩</code> מבקשות את המידע מה-Place. זה שונה מירושה
+("הוא סוג של"), כמו
+<code>⁦EnterDataActivity extends AppCompatActivity⁩</code>.</p>
+<p><strong>ה.</strong> בסיבוב אנדרואיד הורס את המסך ובונה אותו מחדש,
+והשדה <code>⁦allMembers⁩</code> חוזר להיות רשימה חדשה וריקה. מתקנים עם
+<code>⁦onSaveInstanceState⁩</code>:
+<code>⁦outState.putSerializable(KEY, allMembers)⁩</code>, ושחזור
+ב-<code>⁦onCreate⁩</code> כש-<code>⁦savedInstanceState != null⁩</code>.</p>
+<p><strong>ניקוד:</strong> 2–3 לכל סעיף (א 3, ב 2, ג 2, ד 3, ה 2). ניקוד
+מלא רק עם מונחים נכונים.</p>
+<h2 id="משימת-הסיכום-הרשמה-לחוגים-100-נקודות">משימת הסיכום: הרשמה לחוגים
+(100 נקודות)</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>נקודות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>עיצוב: שלושה EditText עם inputType ו-hint, RadioGroup, שורות תאריך
+ושעה, ScrollView</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>קריאת קלט רק בלחיצה, בדיקת כל השדות עם <code>⁦setError⁩</code></td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>InputChecker: פעולות static, אימייל ידני, גיל בטווח בלי קריסה, צילום
+של בדיקת main</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>DatePickerDialog בלי עבר, TimePickerDialog 24 שעות,
+<code>⁦myMonth + 1⁩</code>, פורמט עם אפסים</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Member: בנאי, toString, equals ו-hashCode לפי אימייל,
+Serializable</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>AlertDialog עם שלושה כפתורים ו-<code>⁦setCancelable(false)⁩</code>,
+ArrayList, אימייל כפול נדחה, ניקוי טופס</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>מסך נרשמים: קבלה עם בדיקת null, ספירה לפי חוג, רשימה ממוספרת,
+<code>⁦finish()⁩</code></td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>בדיקה מהירה למורה:</strong> להריץ ולנסות: הכל ריק (כל השדות
+מסומנים, אין קריסה). גיל <code>⁦abc⁩</code> (אם הוא מצליח להדביק) או גיל
+7. אימייל <code>⁦noa@gmail⁩</code>. אותו אימייל פעמיים, פעם באותיות
+גדולות. לסובב את המסך באמצע (נדרש רק באתגר). "כל הנרשמים" כשהרשימה
+ריקה.</p>
+<p><strong>טעויות צפויות:</strong></p>
+<ul>
+<li>גיל נבדק עם <code>⁦parseInt⁩</code> לפני הבדיקה, וקריסה בשדה ריק.</li>
+<li><code>⁦return false⁩</code> אחרי השגיאה הראשונה, ולכן רק שדה אחד מסומן
+בכל פעם. מורידים 3.</li>
+<li><code>⁦myYear⁩</code> ו-<code>⁦myHour⁩</code> לא מתאפסים
+ב-<code>⁦clearForm⁩</code>, והנרשם הבא "יורש" תאריך שלא רואים במסך.</li>
+<li>ספירה לפי חוג עם <code>⁦==⁩</code> על מחרוזות. מורידים 2.</li>
+<li>החוג נשמר לפי <code>⁦getCheckedRadioButtonId⁩</code> כמספר. זה עובד,
+אבל מספר id משתנה בין בניות ואין לו משמעות למשתמש. מקבלים אם מתורגם לשם
+לפני ההצגה.</li>
+</ul>
+<h3 id="הפתרון-המלא">הפתרון המלא</h3>
+<p>הקבצים העיקריים מהתיקייה <code>⁦code/u04-clubsignup⁩</code>. האתגר
+(סיבוב מסך וחוג מלא) כלול בקוד ומסומן בהערות.</p>
+<h4 id="allconstants.java">AllConstants.java</h4>
+<p>המפתח של הרשימה, גבולות הגיל, וקבועי האתגר.</p>
+<pre><code>package com.myschool.clubsignup;
+
+public class AllConstants {
+    public static final String KEY_ALL_MEMBERS = &quot;allMembers&quot;;
+    public static final int MIN_AGE = 8;
+    public static final int MAX_AGE = 18;
+    public static final int MAX_PER_CLUB = 10;   // challenge: a full club
+
+    // Bundle keys (rotation, challenge)
+    public static final String KEY_YEAR = &quot;year&quot;;
+    public static final String KEY_MONTH = &quot;month&quot;;
+    public static final String KEY_DAY = &quot;day&quot;;
+    public static final String KEY_HOUR = &quot;hour&quot;;
+    public static final String KEY_MINUTE = &quot;minute&quot;;
+}</code></pre>
+<h4 id="inputchecker.java">InputChecker.java</h4>
+<p>אותה מחלקה כמו ביומן הביקורים, רק עם שם חבילה אחר.</p>
+<pre><code>package com.myschool.clubsignup;
+
+// Input checks shared by all screens. Pure Java: no Android inside,
+// so we can test it with a plain main() on the computer.
+public class InputChecker {
+
+    // Empty, or only spaces
+    public static boolean isBlank(String s) {
+        return s.trim().isEmpty();
+    }
+
+    // At least 2 letters after trim, and no digits
+    public static boolean isValidName(String s) {
+        String t = s.trim();
+        if (t.length() &lt; 2) {
+            return false;
+        }
+        for (int i = 0; i &lt; t.length(); i++) {
+            char c = t.charAt(i);
+            if (c &gt;= &#39;0&#39; &amp;&amp; c &lt;= &#39;9&#39;) {
+                return false;
+            }
+        }
+        return true;
+    }</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>    // Not empty, and every character is 0-9
+    public static boolean isDigitsOnly(String s) {
+        if (s.isEmpty()) {
+            return false;
+        }
+        for (int i = 0; i &lt; s.length(); i++) {
+            char c = s.charAt(i);
+            if (c &lt; &#39;0&#39; || c &gt; &#39;9&#39;) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // A whole number between min and max. Checked before parseInt,
+    // so parseInt never gets &quot;&quot; or &quot;abc&quot; and never crashes.
+    public static boolean isNumberInRange(String s, int min, int max) {
+        String t = s.trim();
+        if (!isDigitsOnly(t) || t.length() &gt; 6) {
+            return false;
+        }
+        int n = Integer.parseInt(t);
+        return n &gt;= min &amp;&amp; n &lt;= max;
+    }</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>    // Our own e-mail check (rules we wrote ourselves, not a ready-made one-liner):
+    // 1. no spaces  2. exactly one @, not first  3. a dot after the @,
+    // not right after it  4. the dot is not the last character
+    public static boolean isValidEmail(String s) {
+        String t = s.trim();
+        if (t.contains(&quot; &quot;)) {
+            return false;
+        }
+        int at = t.indexOf(&#39;@&#39;);
+        if (at &lt;= 0) {                       // no @, or @ is first
+            return false;
+        }
+        if (t.indexOf(&#39;@&#39;, at + 1) != -1) {  // a second @
+            return false;
+        }
+        int dot = t.lastIndexOf(&#39;.&#39;);
+        if (dot &lt; at + 2) {                  // no dot after @, or &quot;@.&quot; together
+            return false;
+        }
+        return dot &lt; t.length() - 1;         // something after the last dot
+    }
+}</code></pre>
+<h4 id="signupactivity.java">SignupActivity.java</h4>
+<p>המסך הראשי: שדות, חלונות תאריך ושעה, בדיקות, בניית Member, דיאלוג
+ורשימה.</p>
+<pre><code>package com.myschool.clubsignup;
+
+import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.DatePicker;
+import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.RadioButton;
+import android.widget.TextView;
+import android.widget.TimePicker;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Locale;
+
+public class SignupActivity extends AppCompatActivity {
+
+    EditText etName, etEmail, etAge;
+    RadioButton rbChess, rbRobotics, rbDrama;
+    ImageButton ibDate, ibTime;
+    TextView tvDate, tvTime;
+    Button bRegister, bShowMembers;
+    Context context = SignupActivity.this;
+
+    int myYear = 0, myMonth, myDay;   // 0 = no date yet
+    int myHour = -1, myMinute;        // -1 = no time yet</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>    Member currentMember;
+    ArrayList&lt;Member&gt; allMembers = new ArrayList&lt;&gt;();
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_signup);
+        initComponents();
+        if (savedInstanceState != null) {
+            restoreState(savedInstanceState);
+        }
+    }
+
+    private void initComponents() {
+        etName = findViewById(R.id.etName);
+        etEmail = findViewById(R.id.etEmail);
+        etAge = findViewById(R.id.etAge);
+        rbChess = findViewById(R.id.rbChess);
+        rbRobotics = findViewById(R.id.rbRobotics);
+        rbDrama = findViewById(R.id.rbDrama);
+        ibDate = findViewById(R.id.ibDate);
+        ibTime = findViewById(R.id.ibTime);
+        tvDate = findViewById(R.id.tvDate);
+        tvTime = findViewById(R.id.tvTime);
+        bRegister = findViewById(R.id.bRegister);
+        bShowMembers = findViewById(R.id.bShowMembers);</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>        ibDate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openDatePicker();
+            }
+        });
+        ibTime.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openTimePicker();
+            }
+        });
+        bRegister.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (checkInput()) {
+                    buildMember();
+                    showMemberData();
+                } else {
+                    Toast.makeText(context, R.string.err_fix_fields, Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+        bShowMembers.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent goMembers = new Intent(context, MembersActivity.class);
+                goMembers.putExtra(AllConstants.KEY_ALL_MEMBERS, allMembers);
+                startActivity(goMembers);
+            }
+        });
+    }</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>    private void openDatePicker() {
+        Calendar calendar = Calendar.getInstance();
+        DatePickerDialog dpd = new DatePickerDialog(context,
+                new DatePickerDialog.OnDateSetListener() {
+                    @Override
+                    public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
+                        myYear = year;
+                        myMonth = month;
+                        myDay = dayOfMonth;
+                        tvDate.setText(getDateText());
+                        tvDate.setError(null);
+                    }
+                }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH),
+                calendar.get(Calendar.DAY_OF_MONTH));
+        // A club starts today or later: block the past
+        dpd.getDatePicker().setMinDate(System.currentTimeMillis());
+        dpd.show();
+    }
+
+    private void openTimePicker() {
+        Calendar calendar = Calendar.getInstance();
+        TimePickerDialog tpd = new TimePickerDialog(context,
+                new TimePickerDialog.OnTimeSetListener() {
+                    @Override
+                    public void onTimeSet(TimePicker view, int hourOfDay, int minute) {
+                        myHour = hourOfDay;
+                        myMinute = minute;
+                        tvTime.setText(getTimeText());
+                        tvTime.setError(null);
+                    }
+                }, calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE), true);
+        tpd.show();
+    }
+
+    private String getDateText() {
+        return String.format(Locale.US, &quot;%02d/%02d/%04d&quot;, myDay, myMonth + 1, myYear);
+    }</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>    private String getTimeText() {
+        return String.format(Locale.US, &quot;%02d:%02d&quot;, myHour, myMinute);
+    }
+
+    private boolean checkInput() {
+        boolean ok = true;
+        if (!InputChecker.isValidName(etName.getText().toString())) {
+            etName.setError(getString(R.string.err_name));
+            ok = false;
+        }
+        if (!InputChecker.isValidEmail(etEmail.getText().toString())) {
+            etEmail.setError(getString(R.string.err_email));
+            ok = false;
+        }
+        if (!InputChecker.isNumberInRange(etAge.getText().toString(),
+                AllConstants.MIN_AGE, AllConstants.MAX_AGE)) {
+            etAge.setError(getString(R.string.err_age));
+            ok = false;
+        }
+        if (myYear == 0) {
+            tvDate.setError(getString(R.string.err_date));
+            ok = false;
+        }
+        if (myHour == -1) {
+            tvTime.setError(getString(R.string.err_time));
+            ok = false;
+        }
+        return ok;
+    }</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>    private void buildMember() {
+        String club = getString(R.string.rb_chess);
+        if (rbRobotics.isChecked()) {
+            club = getString(R.string.rb_robotics);
+        }
+        if (rbDrama.isChecked()) {
+            club = getString(R.string.rb_drama);
+        }
+        currentMember = new Member(
+                etName.getText().toString().trim(),
+                etEmail.getText().toString().trim(),
+                Integer.parseInt(etAge.getText().toString().trim()),
+                club, getDateText(), getTimeText());
+    }</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>    private void showMemberData() {
+        AlertDialog.Builder adb = new AlertDialog.Builder(context);
+        adb.setTitle(R.string.dialog_title);
+        adb.setMessage(currentMember.toString());
+        adb.setCancelable(false);
+        adb.setPositiveButton(getString(R.string.b_ok), new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                addMember();
+            }
+        });
+        adb.setNegativeButton(getString(R.string.b_fix), new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+            }
+        });
+        adb.setNeutralButton(getString(R.string.b_rewrite), new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                clearForm();
+            }
+        });
+        adb.create().show();
+    }</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>    private void addMember() {
+        if (allMembers.contains(currentMember)) {
+            etEmail.setError(getString(R.string.msg_exists));
+            return;
+        }
+        if (countInClub(currentMember.getClub()) &gt;= AllConstants.MAX_PER_CLUB) {
+            Toast.makeText(context, R.string.msg_club_full, Toast.LENGTH_LONG).show();
+            return;
+        }
+        allMembers.add(currentMember);
+        Toast.makeText(context, getString(R.string.msg_added) + &quot; &quot; + allMembers.size(),
+                Toast.LENGTH_SHORT).show();
+        clearForm();
+    }
+
+    private void clearForm() {
+        etName.setText(&quot;&quot;);
+        etEmail.setText(&quot;&quot;);
+        etAge.setText(&quot;&quot;);
+        rbChess.setChecked(true);
+        myYear = 0;
+        myHour = -1;
+        tvDate.setText(R.string.no_date);
+        tvTime.setText(R.string.no_time);
+        etName.requestFocus();
+    }
+
+    // Challenge: how many members are already in this club
+    private int countInClub(String club) {
+        int count = 0;
+        for (int i = 0; i &lt; allMembers.size(); i++) {
+            if (allMembers.get(i).getClub().equals(club)) {
+                count++;
+            }
+        }
+        return count;
+    }</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>    // Challenge: keep the list, date and time after a rotation
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putSerializable(AllConstants.KEY_ALL_MEMBERS, allMembers);
+        outState.putInt(AllConstants.KEY_YEAR, myYear);
+        outState.putInt(AllConstants.KEY_MONTH, myMonth);
+        outState.putInt(AllConstants.KEY_DAY, myDay);
+        outState.putInt(AllConstants.KEY_HOUR, myHour);
+        outState.putInt(AllConstants.KEY_MINUTE, myMinute);
+    }
+
+    @SuppressWarnings(&quot;unchecked&quot;)
+    private void restoreState(Bundle saved) {
+        ArrayList&lt;Member&gt; list = (ArrayList&lt;Member&gt;) saved.getSerializable(AllConstants.KEY_ALL_MEMBERS);
+        if (list != null) {
+            allMembers = list;
+        }
+        myYear = saved.getInt(AllConstants.KEY_YEAR);
+        myMonth = saved.getInt(AllConstants.KEY_MONTH);
+        myDay = saved.getInt(AllConstants.KEY_DAY);
+        myHour = saved.getInt(AllConstants.KEY_HOUR, -1);
+        myMinute = saved.getInt(AllConstants.KEY_MINUTE);
+        if (myYear != 0) {
+            tvDate.setText(getDateText());
+        }
+        if (myHour != -1) {
+            tvTime.setText(getTimeText());
+        }
+    }
+}</code></pre>
+<h4 id="membersactivity.java">MembersActivity.java</h4>
+<p>קבלת הרשימה, ספירה לפי חוג והצגה.</p>
+<pre><code>package com.myschool.clubsignup;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.ArrayList;
+
+public class MembersActivity extends AppCompatActivity {
+
+    TextView tvCounts, tvMembers;
+    Button bBack;
+    ArrayList&lt;Member&gt; allMembers;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_members);
+        initComponents();
+
+        allMembers = (ArrayList&lt;Member&gt;) getIntent().getSerializableExtra(AllConstants.KEY_ALL_MEMBERS);
+        if (allMembers == null) {
+            allMembers = new ArrayList&lt;&gt;();
+        }
+        showMembers();
+    }</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>    private void initComponents() {
+        tvCounts = findViewById(R.id.tvCounts);
+        tvMembers = findViewById(R.id.tvMembers);
+        bBack = findViewById(R.id.bBack);
+        bBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
+    }
+
+    private void showMembers() {
+        if (allMembers.isEmpty()) {
+            tvCounts.setText(R.string.no_members);
+            return;
+        }
+        int chess = 0, robotics = 0, drama = 0;
+        String text = &quot;&quot;;
+        for (int i = 0; i &lt; allMembers.size(); i++) {
+            Member m = allMembers.get(i);
+            text += (i + 1) + &quot;. &quot; + m.toString() + &quot;\n\n&quot;;
+            if (m.getClub().equals(getString(R.string.rb_chess))) chess++;
+            if (m.getClub().equals(getString(R.string.rb_robotics))) robotics++;
+            if (m.getClub().equals(getString(R.string.rb_drama))) drama++;
+        }
+        tvCounts.setText(getString(R.string.count_label) + &quot; &quot; + allMembers.size() + &quot;\n&quot;
+                + getString(R.string.rb_chess) + &quot;: &quot; + chess + &quot;, &quot;
+                + getString(R.string.rb_robotics) + &quot;: &quot; + robotics + &quot;, &quot;
+                + getString(R.string.rb_drama) + &quot;: &quot; + drama);
+        tvMembers.setText(text);
+    }
+}</code></pre>
+<h4 id="member.java">Member.java</h4>
+<p>הקוד המלא בתרגיל 8.</p>
+<h4 id="activity_signup.xml">activity_signup.xml</h4>
+<p>בתיקייה. שימו לב ל-RadioGroup עם
+<code>⁦android:orientation="horizontal"⁩</code> ולשורות האופקיות של התאריך
+והשעה, בתוך ScrollView.</p>
+
+</main></body></html>

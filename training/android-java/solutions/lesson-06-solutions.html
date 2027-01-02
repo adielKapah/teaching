@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 6: שמירת נתונים – פתרונות ומחוון</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-06-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-6-שמירת-נתונים-פתרונות-ומחוון">יחידה 6: שמירת נתונים –
+פתרונות ומחוון</h1>
+<p>הפתרון המלא נמצא בתיקייה <code>⁦code/u06-shoppinglist/⁩</code> (חבילה
+<code>⁦com.myschool.shoppinglist⁩</code>) ועובר קומפילציה. הקוד כאן לקוח
+משם. כל שאילתות ה-SQL נבדקו מול SQLite אמיתי (מודול sqlite3 של Python)
+עם אותן מחרוזות בדיוק. סך הניקוד לתרגילים 1–11: 100 נקודות. משימת הסיכום
+נבדקת בנפרד, מתוך 100.</p>
+<h2 id="תרגיל-1-6-נקודות-נקודה-לכל-שורה">תרגיל 1 (6 נקודות, נקודה לכל
+שורה)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>נתון</th>
+<th>איפה</th>
+<th>למה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>להסתיר מוצרים שנקנו</td>
+<td>SharedPreferences</td>
+<td>הגדרה אחת, ערך true או false</td>
+</tr>
+<tr class="even">
+<td>400 מוצרים נפוצים שלא משתנים</td>
+<td>raw</td>
+<td>נתונים קבועים, לקריאה בלבד, חלק מהאפליקציה</td>
+</tr>
+<tr class="odd">
+<td>כל המוצרים עם כמות וסימון</td>
+<td>SQLite</td>
+<td>מוסיפים, מעדכנים, מוחקים, מחפשים ומסכמים</td>
+</tr>
+<tr class="even">
+<td>הערה חופשית לפני קנייה</td>
+<td>קובץ פנימי</td>
+<td>טקסט חופשי, בלי מבנה</td>
+</tr>
+<tr class="odd">
+<td>שם החנות האחרונה</td>
+<td>SharedPreferences</td>
+<td>ערך יחיד שזוכרים בין הפעלות</td>
+</tr>
+<tr class="even">
+<td>סיכום לפי קטגוריה</td>
+<td>לא שומרים בכלל</td>
+<td>מחשבים מהמסד עם GROUP BY בכל פעם. נתון שאפשר לחשב לא שומרים
+פעמיים</td>
+</tr>
+</tbody>
+</table>
+<p>השורה האחרונה היא שאלה "מכשילה" בכוונה. תלמיד שסימן SQLite מקבל חצי
+נקודה, ואת הנקודה המלאה מי שכתב שמחשבים.</p>
+<p>התשובה לשאלה: SharedPreferences לא נועד לרשימה של נתונים. קשה לעדכן
+מוצר אחד בתוך מחרוזת ארוכה, אי אפשר לחפש או לסכם, וכל שינוי כותב מחדש את
+הכול. לגבי המחוון: סעיף 7 דורש מסד נתונים, ו-SharedPreferences לא נחשב.
+בלי מסד, אין סעיף חובה.</p>
+<h2 id="תרגיל-2-9-נקודות">תרגיל 2 (9 נקודות)</h2>
+<p>המחלקה <code>⁦ShopFile⁩</code>, הכתיבה (3 נק'):</p>
+<pre><code>// Internal file helpers (logic only, no screen code).
+public class ShopFile {
+
+    private static final String TAG = &quot;ShopFile&quot;;
+
+    // Writes text over the old content. Returns false on error.
+    public static boolean write(Context context, String fileName, String text) {
+        BufferedWriter bw = null;
+        try {
+            bw = new BufferedWriter(new OutputStreamWriter(
+                    context.openFileOutput(fileName, Context.MODE_PRIVATE)));
+            bw.write(text);
+            bw.flush(); // make sure the text reached the file before we say true
+            return true;
+        } catch (IOException e) {
+            Log.e(TAG, &quot;write failed&quot;, e);
+            return false;
+        } finally {
+            try {
+                if (bw != null) {
+                    bw.close();
+                }
+            } catch (IOException e) {
+                Log.e(TAG, &quot;close failed&quot;, e);
+            }
+        }
+    }</code></pre>
+<p><code>⁦flush()⁩</code> לפני <code>⁦return true⁩</code> מבטיח שהטקסט באמת
+הגיע לקובץ לפני שאומרים "הצלחתי". ה-finally עדיין סוגר.</p>
+<p>הקריאה (3 נק'):</p>
+<pre><code>    // Returns the whole file, or null if it does not exist or cannot be read.
+    public static String read(Context context, String fileName) {
+        File file = new File(context.getFilesDir(), fileName);
+        if (!file.exists()) {
+            return null;
+        }
+        StringBuilder sb = new StringBuilder();
+        BufferedReader br = null;
+        try {
+            br = new BufferedReader(new InputStreamReader(context.openFileInput(fileName)));
+            String line = br.readLine();
+            while (line != null) {
+                sb.append(line).append(&quot;\n&quot;);
+                line = br.readLine();
+            }
+            return sb.toString();
+        } catch (IOException e) {
+            Log.e(TAG, &quot;read failed&quot;, e);
+            return null;
+        } finally {
+            try {
+                if (br != null) {
+                    br.close();
+                }
+            } catch (IOException e) {
+                Log.e(TAG, &quot;close failed&quot;, e);
+            }
+        }
+    }
+}</code></pre>
+<p>הכפתור (2 נק'), בגרסה הסופית שקוראת מהמסד (תרגיל 8):</p>
+<pre><code>    // Writes the items that are not bought to an internal file, then reads it back
+    private void exportList() {
+        StringBuilder sb = new StringBuilder();
+        for (Item item : shopDB.getItems(true)) {
+            sb.append(item.toString()).append(&quot;\n&quot;);
+        }
+        if (!ShopFile.write(context, ShopConstants.EXPORT_FILE, sb.toString())) {
+            Toast.makeText(context, R.string.file_error, Toast.LENGTH_LONG).show();
+            return;
+        }
+        String saved = ShopFile.read(context, ShopConstants.EXPORT_FILE);
+        AlertDialog.Builder adb = new AlertDialog.Builder(context);
+        adb.setTitle(R.string.export_title);
+        adb.setMessage(saved == null ? getString(R.string.file_error) : saved);
+        adb.setPositiveButton(R.string.ok, null);
+        adb.create().show();
+    }
+}</code></pre>
+<p>סעיף 4:
+<code>⁦/data/data/com.myschool.shoppinglist/files/shopping_list.txt⁩</code>
+(בחלק מהמכשירים מוצג גם כ-<code>⁦/data/user/0/...⁩</code>). (חצי נק')</p>
+<p>סעיף 5: שלושה עותקים של הרשימה, אחד אחרי השני, כי
+<code>⁦MODE_APPEND⁩</code> מוסיף לסוף ולא מוחק. (חצי נק')</p>
+<p><strong>טעויות צפויות:</strong> <code>⁦openFileInput⁩</code> בלי לבדוק
+שהקובץ קיים (קריסה עם <code>⁦FileNotFoundException⁩</code> בפעם הראשונה);
+כתיבה בלי <code>⁦close⁩</code> (קובץ ריק); שימוש
+ב-<code>⁦getResources().openRawResource⁩</code> לקובץ פנימי (מבלבלים עם
+raw).</p>
+<h2 id="תרגיל-3-8-נקודות">תרגיל 3 (8 נקודות)</h2>
+<pre><code>        // set the box from prefs BEFORE adding its listener
+        cbHideBought.setChecked(sp.getBoolean(ShopConstants.PREF_HIDE_BOUGHT, false));
+        cbHideBought.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                SharedPreferences.Editor editor = sp.edit();
+                editor.putBoolean(ShopConstants.PREF_HIDE_BOUGHT, isChecked);
+                editor.apply();
+                loadItems();
+            }
+        });</code></pre>
+<p>ניקוד: קריאה עם ברירת מחדל (2), <code>⁦setChecked⁩</code> לפני המאזין
+(2), כתיבה עם <code>⁦edit⁩</code>, <code>⁦putBoolean⁩</code>,
+<code>⁦apply⁩</code> (3), קבועים ולא מחרוזות (1).</p>
+<p>התשובה לשאלה: אם מוסיפים את המאזין קודם ואז קוראים
+ל-<code>⁦setChecked(true)⁩</code>, המאזין מופעל כבר בפתיחת המסך, כאילו
+המשתמש לחץ. הוא שומר שוב את אותו ערך (מיותר), וקורא
+ל-<code>⁦loadItems()⁩</code>. בקוד שלנו ה-Adapter נוצר רק אחרי זה, ולכן
+<code>⁦adapter.notifyDataSetChanged()⁩</code> נופל עם
+<code>⁦NullPointerException⁩</code>. סדר הפקודות חשוב.</p>
+<h2 id="תרגיל-4-10-נקודות-2-לכל-שורה">תרגיל 4 (10 נקודות, 2 לכל
+שורה)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קוד</th>
+<th>מה יקרה</th>
+<th>למה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦putBoolean⁩</code> בלי <code>⁦apply⁩</code></td>
+<td>שום דבר לא נשמר. אחרי הפעלה מחדש הסימון חוזר ל-false</td>
+<td>השינוי נשאר ב-Editor ולא נכתב לקובץ. צריך <code>⁦apply()⁩</code> או
+<code>⁦commit()⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦write⁩</code> בלי <code>⁦close⁩</code> ובלי
+<code>⁦flush⁩</code></td>
+<td>הקובץ נוצר, אבל ריק (או חסר בסופו)</td>
+<td>BufferedWriter מחזיק את הטקסט בזיכרון ושולח אותו לקובץ רק כשהזיכרון
+מתמלא, ב-<code>⁦flush⁩</code> או ב-<code>⁦close⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦openFileInput⁩</code> לפני ייצוא</td>
+<td>קריסה: <code>⁦FileNotFoundException⁩</code> (אם אין try-catch)</td>
+<td>הקובץ עוד לא נוצר. בודקים קודם עם <code>⁦exists()⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦getString("hidebought", "")⁩</code></td>
+<td>תמיד מחזיר <code>⁦""⁩</code> (ברירת המחדל). ואם המפתח נשמר כ-boolean,
+<code>⁦getString⁩</code> עליו היה זורק
+<code>⁦ClassCastException⁩</code></td>
+<td>מפתחות רגישים לאותיות גדולות וקטנות, ויש טעות הקלדה. בדיוק בשביל זה
+קבועים</td>
+</tr>
+<tr class="odd">
+<td>מחיקה והתקנה מחדש</td>
+<td>הקובץ וההגדרה נמחקו</td>
+<td>הם בתיקייה הפרטית של האפליקציה, שנמחקת איתה</td>
+</tr>
+</tbody>
+</table>
+<p>הערה למורה: בשורה הרביעית, תלמיד שכתב רק "מחזיר מחרוזת ריקה" מקבל את
+מלוא הנקודות. החלק על <code>⁦ClassCastException⁩</code> הוא הרחבה.</p>
+<h2 id="תרגיל-5-10-נקודות">תרגיל 5 (10 נקודות)</h2>
+<p>הקבועים (2 נק'):</p>
+<pre><code>package com.myschool.shoppinglist;
+
+// Every key and every table/column name in one place.
+public class ShopConstants {
+    // SharedPreferences
+    public static final String PREFS_NAME = &quot;shop_prefs&quot;;
+    public static final String PREF_HIDE_BOUGHT = &quot;hideBought&quot;;
+
+    // internal file
+    public static final String EXPORT_FILE = &quot;shopping_list.txt&quot;;
+
+    // Database
+    public static final String DB_NAME = &quot;shopping.db&quot;;
+    public static final int DB_VERSION = 1;
+
+    public static final String TABLE_CATEGORIES = &quot;categories&quot;;
+    public static final String CAT_ID = &quot;cat_id&quot;;
+    public static final String CAT_NAME = &quot;cat_name&quot;;
+
+    public static final String TABLE_ITEMS = &quot;items&quot;;
+    public static final String ITEM_ID = &quot;item_id&quot;;
+    public static final String ITEM_CAT = &quot;item_cat&quot;;        // foreign key -&gt; categories.cat_id
+    public static final String ITEM_NAME = &quot;item_name&quot;;
+    public static final String ITEM_QTY = &quot;item_qty&quot;;
+    public static final String ITEM_BOUGHT = &quot;item_bought&quot;;  // 0 = not bought, 1 = bought
+}</code></pre>
+<p>ShopDB: בנאי, <code>⁦onCreate⁩</code> ונתוני התחלה (5 נק'). כאן מופיעות
+כבר שתי הטבלאות, כמו בגרסה הסופית. בתרגיל 5 התלמידים כותבים רק את
+הראשונה:</p>
+<pre><code>// The only class that talks to the database.
+public class ShopDB extends SQLiteOpenHelper {
+
+    private Context context;
+
+    public ShopDB(Context context) {
+        super(context, DB_NAME, null, DB_VERSION);
+        this.context = context;
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        db.execSQL(&quot;CREATE TABLE &quot; + TABLE_CATEGORIES + &quot; (&quot;
+                + CAT_ID + &quot; INTEGER PRIMARY KEY AUTOINCREMENT, &quot;
+                + CAT_NAME + &quot; TEXT NOT NULL UNIQUE)&quot;);
+        db.execSQL(&quot;CREATE TABLE &quot; + TABLE_ITEMS + &quot; (&quot;
+                + ITEM_ID + &quot; INTEGER PRIMARY KEY AUTOINCREMENT, &quot;
+                + ITEM_CAT + &quot; INTEGER NOT NULL, &quot;
+                + ITEM_NAME + &quot; TEXT NOT NULL, &quot;
+                + ITEM_QTY + &quot; INTEGER, &quot;
+                + ITEM_BOUGHT + &quot; INTEGER DEFAULT 0)&quot;);
+        // Starting data. Use the db we got here: getWritableDatabase() inside onCreate is an error.
+        int[] names = {R.string.cat_vegetables, R.string.cat_fridge, R.string.cat_dry, R.string.cat_cleaning};
+        for (int nameId : names) {
+            ContentValues cv = new ContentValues();
+            cv.put(CAT_NAME, context.getString(nameId));
+            db.insert(TABLE_CATEGORIES, null, cv);
+        }
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        // version 1 only
+    }</code></pre>
+<p><code>⁦insertCategory⁩</code> (2 נק'):</p>
+<pre><code>    // ---------- categories ----------
+    public long insertCategory(String name) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(CAT_NAME, name);
+        long id = db.insert(TABLE_CATEGORIES, null, cv); // -1 if the name already exists (UNIQUE)
+        db.close();
+        return id;
+    }</code></pre>
+<p>סעיף 6, המחרוזת (חצי נק'):</p>
+<pre><code>CREATE TABLE categories (cat_id INTEGER PRIMARY KEY AUTOINCREMENT, cat_name TEXT NOT NULL UNIQUE)</code></pre>
+<p>התשובה לשאלה (חצי נק'): ב-<code>⁦onCreate⁩</code> אנחנו צריכים את שמות
+הקטגוריות מ-<code>⁦strings.xml⁩</code>, ו-<code>⁦getString⁩</code> שייכת
+ל-Context. לכן שומרים את ה-Context בשדה. ב-HelpDB של היומן לא היה צורך
+בטקסט מהמשאבים.</p>
+<p><strong>טעויות צפויות:</strong> <code>⁦getWritableDatabase()⁩</code>
+בתוך <code>⁦onCreate⁩</code> (קריסה:
+<code>⁦getDatabase called recursively⁩</code>); <code>⁦UNIQUE⁩</code> חסר;
+שמות קטגוריות בעברית בתוך Java במקום <code>⁦strings.xml⁩</code>.</p>
+<h2 id="תרגיל-6-10-נקודות">תרגיל 6 (10 נקודות)</h2>
+<p>א. (4 נק')</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מספר</th>
+<th>השגיאה</th>
+<th>מה קורה</th>
+<th>התיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>⁦getColumnIndex("catId")⁩</code>: אין עמודה כזאת (השם הוא
+<code>⁦cat_id⁩</code>)</td>
+<td><code>⁦getColumnIndex⁩</code> מחזירה <code>⁦-1⁩</code>,
+ו-<code>⁦getLong(-1)⁩</code> קורסת: "Couldn't read row 0, col -1 from
+CursorWindow"</td>
+<td><code>⁦getColumnIndexOrThrow(CAT_ID)⁩</code> עם הקבוע</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>אין <code>⁦c.moveToNext()⁩</code></td>
+<td>לולאה אינסופית: אותה קטגוריה נוספת שוב ושוב. האפליקציה נתקעת, ואחרי
+כמה שניות ANR</td>
+<td><code>⁦c.moveToNext()⁩</code> בסוף הלולאה</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>אין <code>⁦c.close()⁩</code> ו-<code>⁦db.close()⁩</code></td>
+<td>לא רואים מיד. אחר כך: אזהרות ב-Logcat על Cursor שלא נסגר, ולפעמים
+<code>⁦database is locked⁩</code></td>
+<td>לסגור את שניהם לפני <code>⁦return⁩</code></td>
+</tr>
+</tbody>
+</table>
+<p>הבונוס: <code>⁦getString(1)⁩</code> עובד רק כי במקרה
+<code>⁦cat_name⁩</code> היא העמודה השנייה בטבלה. אם יום אחד יוסיפו עמודה
+לפניה, או ישנו את השאילתה, יקראו עמודה אחרת בלי שום שגיאה.
+<code>⁦getColumnIndexOrThrow(CAT_NAME)⁩</code> עמיד לשינויים. (Android
+Studio גם מסמן <code>⁦getColumnIndex⁩</code> בלי בדיקה של <code>⁦-1⁩</code>
+כאזהרה.)</p>
+<p>ב. (3 נק')</p>
+<pre><code>package com.myschool.shoppinglist;
+
+// One row in the categories table.
+public class Category {
+    private long id;
+    private String name;
+
+    public Category(long id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    public long getId() { return id; }
+    public String getName() { return name; }
+
+    @Override
+    public String toString() { return name; }
+}</code></pre>
+<pre><code>    public ArrayList&lt;Category&gt; getAllCategories() {
+        ArrayList&lt;Category&gt; list = new ArrayList&lt;&gt;();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.query(TABLE_CATEGORIES, null, null, null, null, null, CAT_NAME);
+        c.moveToFirst();
+        while (!c.isAfterLast()) {
+            list.add(new Category(c.getLong(c.getColumnIndexOrThrow(CAT_ID)),
+                    c.getString(c.getColumnIndexOrThrow(CAT_NAME))));
+            c.moveToNext();
+        }
+        c.close();
+        db.close();
+        return list;
+    }</code></pre>
+<p>ג. (3 נק')</p>
+<pre><code>public class CategoriesActivity extends AppCompatActivity {
+
+    Context context = CategoriesActivity.this;
+    EditText etCategory;
+    Button bAddCategory;
+    ListView lvCategories;
+    ShopDB shopDB;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_categories);
+        initComponents();
+        showCategories();
+    }</code></pre>
+<p>הלחיצה על "הוסף קטגוריה" והצגת הרשימה. <code>⁦-1⁩</code>
+מ-<code>⁦insertCategory⁩</code> אומר שהשם כבר קיים (UNIQUE):</p>
+<pre><code>    private void initComponents() {
+        etCategory = findViewById(R.id.etCategory);
+        bAddCategory = findViewById(R.id.bAddCategory);
+        lvCategories = findViewById(R.id.lvCategories);
+        shopDB = new ShopDB(context);
+
+        bAddCategory.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String name = etCategory.getText().toString().trim();
+                if (name.isEmpty()) {
+                    etCategory.setError(getString(R.string.error_empty));
+                    return;
+                }
+                if (shopDB.insertCategory(name) == -1) { // UNIQUE: the name is already there
+                    etCategory.setError(getString(R.string.category_exists));
+                    return;
+                }
+                etCategory.setText(&quot;&quot;);
+                showCategories();
+            }
+        });
+    }
+
+    private void showCategories() {
+        lvCategories.setAdapter(new ArrayAdapter&lt;&gt;(context, R.layout.row_simple,
+                shopDB.getAllCategories()));
+    }
+}</code></pre>
+<h2 id="תרגיל-7-12-נקודות">תרגיל 7 (12 נקודות)</h2>
+<p>א. (3 נק') שתי שגיאות:</p>
+<ol type="1">
+<li><strong>הפסיק אחרי העמודה האחרונה</strong>,
+<code>⁦DEFAULT 0, )⁩</code>. SQLite נכשל:
+<code>⁦near ")": syntax error⁩</code>. זו השגיאה שמפילה את ה-CREATE.</li>
+<li><strong>חסר רווח</strong> לפני <code>⁦INTEGER NOT NULL⁩</code>.
+המחרוזת יוצאת <code>⁦item_catINTEGER NOT NULL⁩</code>. SQLite
+<strong>לא</strong> נכשל: הוא יוצר עמודה בשם
+<code>⁦item_catINTEGER⁩</code> בלי טיפוס (ב-SQLite מותר). השגיאה מופיעה רק
+בהוספה הראשונה:
+<code>⁦table items has no column named item_cat⁩</code>.</li>
+</ol>
+<p>(הרווח החסר אחרי <code>⁦AUTOINCREMENT,⁩</code> לא מפריע: אחרי פסיק אין
+צורך ברווח.) בדקנו את שתי ההתנהגויות מול SQLite. זו הסיבה להדפיס את
+מחרוזת ה-CREATE ל-Logcat ולהריץ אותה ב-DB Browser.</p>
+<p>ב. (3 נק') הקוד הנכון מופיע ב-ShopDB בתרגיל 5 (שורות
+<code>⁦CREATE TABLE items⁩</code>). התשובה לשאלה: המסד כבר נוצר בהרצה
+הקודמת עם טבלה אחת, ו-<code>⁦onCreate⁩</code> רצה רק כשהקובץ לא קיים. לכן
+הטבלה החדשה לא נוצרה. מה עושים: מוחקים את האפליקציה מהמכשיר (או Clear
+storage) ומריצים שוב.</p>
+<p>ג. (2 נק')</p>
+<pre><code>package com.myschool.shoppinglist;
+
+// One row in the items table, joined with the name of its category.
+public class Item {
+    private long id;            // 0 until saved
+    private long categoryId;
+    private String categoryName; // filled by the JOIN query
+    private String name;
+    private int quantity;
+    private boolean bought;
+
+    public Item(long id, long categoryId, String categoryName, String name, int quantity, boolean bought) {
+        this.id = id;
+        this.categoryId = categoryId;
+        this.categoryName = categoryName;
+        this.name = name;
+        this.quantity = quantity;
+        this.bought = bought;
+    }
+
+    public long getId() { return id; }
+    public long getCategoryId() { return categoryId; }
+    public String getCategoryName() { return categoryName; }
+    public String getName() { return name; }
+    public int getQuantity() { return quantity; }
+    public boolean isBought() { return bought; }
+    public void setBought(boolean bought) { this.bought = bought; }
+
+    @Override
+    public String toString() {
+        return name + &quot; x&quot; + quantity + &quot; (&quot; + categoryName + &quot;)&quot;;
+    }
+}</code></pre>
+<p>ד. (2 נק') <code>⁦item.isBought() ? 1 : 0⁩</code>:</p>
+<pre><code>    // ---------- items: Create ----------
+    public long insertItem(Item item) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(ITEM_CAT, item.getCategoryId());
+        cv.put(ITEM_NAME, item.getName());
+        cv.put(ITEM_QTY, item.getQuantity());
+        cv.put(ITEM_BOUGHT, item.isBought() ? 1 : 0); // SQLite has no boolean
+        long id = db.insert(TABLE_ITEMS, null, cv);
+        db.close();
+        return id;
+    }</code></pre>
+<p>ה. (2 נק') בחירת הקטגוריה:</p>
+<pre><code>    private void chooseCategory() {
+        final ArrayList&lt;Category&gt; categories = shopDB.getAllCategories();
+        String[] names = new String[categories.size()];
+        for (int i = 0; i &lt; categories.size(); i++) {
+            names[i] = categories.get(i).getName();
+        }
+        AlertDialog.Builder adb = new AlertDialog.Builder(context);
+        adb.setTitle(R.string.choose_category);
+        adb.setItems(names, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                chosenCategory = categories.get(which);
+                bCategory.setText(chosenCategory.getName());
+            }
+        });
+        adb.create().show();
+    }</code></pre>
+<p>וההוספה, עם שלוש הבדיקות:</p>
+<pre><code>    private void addItem() {
+        String name = etName.getText().toString().trim();
+        String qtyText = etQuantity.getText().toString().trim();
+        if (name.isEmpty()) {
+            etName.setError(getString(R.string.error_empty));
+            return;
+        }
+        int qty = 1;
+        if (!qtyText.isEmpty()) {
+            try {
+                qty = Integer.parseInt(qtyText);
+            } catch (NumberFormatException e) {
+                qty = 0;
+            }
+            if (qty &lt; 1 || qty &gt; 99) {
+                etQuantity.setError(getString(R.string.error_quantity));
+                return;
+            }
+        }
+        if (chosenCategory == null) {
+            Toast.makeText(context, R.string.error_category, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        long id = shopDB.insertItem(new Item(0, chosenCategory.getId(), chosenCategory.getName(),
+                name, qty, false));
+        if (id == -1) {
+            Toast.makeText(context, R.string.db_error, Toast.LENGTH_LONG).show();
+            return;
+        }
+        etName.setText(&quot;&quot;);
+        etQuantity.setText(&quot;&quot;);
+        loadItems(); // the list is sorted by the database, so we read it again
+    }</code></pre>
+<p>אחרי ההוספה קוראים שוב מהמסד (<code>⁦loadItems⁩</code>) ולא מוסיפים
+לסוף הרשימה, כי המסד ממיין לפי קטגוריה ושם, והמוצר החדש צריך להופיע
+במקום הנכון.</p>
+<h2 id="תרגיל-8-12-נקודות">תרגיל 8 (12 נקודות)</h2>
+<p>השאילתה (6 נק'):</p>
+<pre><code>    // ---------- items: Read with JOIN (and WHERE when hideBought) ----------
+    public ArrayList&lt;Item&gt; getItems(boolean hideBought) {
+        ArrayList&lt;Item&gt; list = new ArrayList&lt;&gt;();
+        String sql = &quot;SELECT i.*, c.&quot; + CAT_NAME
+                + &quot; FROM &quot; + TABLE_ITEMS + &quot; i JOIN &quot; + TABLE_CATEGORIES + &quot; c&quot;
+                + &quot; ON i.&quot; + ITEM_CAT + &quot; = c.&quot; + CAT_ID
+                + (hideBought ? &quot; WHERE i.&quot; + ITEM_BOUGHT + &quot; = 0&quot; : &quot;&quot;)
+                + &quot; ORDER BY c.&quot; + CAT_NAME + &quot;, i.&quot; + ITEM_NAME;
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery(sql, null);
+        c.moveToFirst();
+        while (!c.isAfterLast()) {
+            list.add(new Item(
+                    c.getLong(c.getColumnIndexOrThrow(ITEM_ID)),
+                    c.getLong(c.getColumnIndexOrThrow(ITEM_CAT)),
+                    c.getString(c.getColumnIndexOrThrow(CAT_NAME)),
+                    c.getString(c.getColumnIndexOrThrow(ITEM_NAME)),
+                    c.getInt(c.getColumnIndexOrThrow(ITEM_QTY)),
+                    c.getInt(c.getColumnIndexOrThrow(ITEM_BOUGHT)) == 1));
+            c.moveToNext();
+        }
+        c.close();
+        db.close();
+        return list;
+    }</code></pre>
+<p>השאילתה כפי שהיא מגיעה ל-SQLite כש-<code>⁦hideBought⁩</code> הוא
+<code>⁦true⁩</code>:</p>
+<pre><code>SELECT i.*, c.cat_name FROM items i JOIN categories c ON i.item_cat = c.cat_id WHERE i.item_bought = 0 ORDER BY c.cat_name, i.item_name</code></pre>
+<p>הטעינה במסך (4 נק'):</p>
+<pre><code>    @Override
+    protected void onResume() {
+        super.onResume();
+        loadItems(); // also after we come back from the categories screen
+    }</code></pre>
+<pre><code>    private void loadItems() {
+        items.clear();
+        items.addAll(shopDB.getItems(cbHideBought.isChecked()));
+        adapter.notifyDataSetChanged();
+        tvLeft.setText(getString(R.string.left_count, items.size()));
+    }</code></pre>
+<p>התשובות (2 נק'):</p>
+<ul>
+<li><code>⁦onResume⁩</code> רצה גם כשחוזרים למסך ממסך אחר (למשל אחרי הוספת
+קטגוריה). <code>⁦onCreate⁩</code> רצה רק פעם אחת, כשהמסך נוצר. עם
+<code>⁦onCreate⁩</code> הרשימה לא תתעדכן אחרי חזרה.</li>
+<li>ה-Adapter קיבל בבנאי הפניה לרשימה <code>⁦items⁩</code>. אם נכתוב
+<code>⁦items = shopDB.getItems(...)⁩</code>, ניצור רשימה חדשה, והמשתנה
+יצביע עליה, אבל ה-Adapter ימשיך להחזיק את הישנה. <code>⁦clear⁩</code>
+ו-<code>⁦addAll⁩</code> משנים את התוכן של אותה רשימה.</li>
+</ul>
+<p><strong>טעויות צפויות:</strong>
+<code>⁦getColumnIndexOrThrow("c.cat_name")⁩</code> (בתוצאה השם הוא בלי
+הקידומת: <code>⁦cat_name⁩</code>); רווח חסר לפני <code>⁦WHERE⁩</code> או
+<code>⁦ORDER BY⁩</code> בחיבור המחרוזות; <code>⁦notifyDataSetChanged⁩</code>
+חסר אחרי הטעינה.</p>
+<h2 id="תרגיל-9-12-נקודות">תרגיל 9 (12 נקודות)</h2>
+<p>ב-ShopDB (4 נק'):</p>
+<pre><code>    // ---------- items: Update (only the bought column) ----------
+    public int setBought(long itemId, boolean bought) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(ITEM_BOUGHT, bought ? 1 : 0);
+        int rows = db.update(TABLE_ITEMS, cv, ITEM_ID + &quot; = ?&quot;, new String[]{String.valueOf(itemId)});
+        db.close();
+        return rows;
+    }
+
+    // ---------- items: Delete ----------
+    public int deleteItem(long itemId) {
+        SQLiteDatabase db = getWritableDatabase();
+        int rows = db.delete(TABLE_ITEMS, ITEM_ID + &quot; = ?&quot;, new String[]{String.valueOf(itemId)});
+        db.close();
+        return rows;
+    }</code></pre>
+<p>הלחיצה, כולל המקרה המיוחד (4 נק'):</p>
+<pre><code>    private void toggleBought(int position) {
+        Item item = items.get(position);
+        boolean newValue = !item.isBought();
+        if (shopDB.setBought(item.getId(), newValue) != 1) {
+            Toast.makeText(context, R.string.db_error, Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (cbHideBought.isChecked() &amp;&amp; newValue) {
+            items.remove(position);              // bought items are hidden
+            adapter.notifyItemRemoved(position);
+            tvLeft.setText(getString(R.string.left_count, items.size()));
+        } else {
+            item.setBought(newValue);
+            adapter.notifyItemChanged(position);
+        }
+    }</code></pre>
+<p>המקרה המיוחד: המוצר צריך להיעלם, ולכן
+<code>⁦items.remove(position)⁩</code>
+ו-<code>⁦notifyItemRemoved(position)⁩</code>, ולא
+<code>⁦notifyItemChanged⁩</code>.</p>
+<p>המחיקה (3 נק'):</p>
+<pre><code>    private void confirmDelete(int position) {
+        Item item = items.get(position);
+        AlertDialog.Builder adb = new AlertDialog.Builder(context);
+        adb.setTitle(R.string.delete_title);
+        adb.setMessage(getString(R.string.delete_question, item.getName()));
+        adb.setCancelable(false);
+        adb.setPositiveButton(R.string.yes_delete, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                if (shopDB.deleteItem(item.getId()) == 1) {
+                    items.remove(position);
+                    adapter.notifyItemRemoved(position);
+                    tvLeft.setText(getString(R.string.left_count, items.size()));
+                } else {
+                    Toast.makeText(context, R.string.db_error, Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+        adb.setNegativeButton(R.string.cancel, null);
+        adb.create().show();
+    }</code></pre>
+<p>התשובה לשאלה (1 נק'): בלי תנאי, <code>⁦update⁩</code> משנה <strong>את
+כל השורות</strong> בטבלה. כל המוצרים יסומנו כנקנו (או כלא נקנו).
+<code>⁦update⁩</code> תחזיר את מספר כל המוצרים, ולא 1.</p>
+<p><strong>טעויות צפויות:</strong> מעדכנים את העצם ואת המסך לפני שבודקים
+שהמסד הצליח; <code>⁦deleteItem(position)⁩</code> במקום
+<code>⁦deleteItem(item.getId())⁩</code> (מוחקים את המוצר שה-id שלו במקרה
+שווה למיקום ברשימה. נראה כאילו עובד בהתחלה, ואז מוחק מוצרים אחרים); שכחו
+<code>⁦String.valueOf⁩</code> במערך הארגומנטים.</p>
+<h2 id="תרגיל-10-7-נקודות">תרגיל 10 (7 נקודות)</h2>
+<pre><code>    // ---------- GROUP BY: items and bought items in each category ----------
+    public ArrayList&lt;String&gt; getSummaryPerCategory() {
+        ArrayList&lt;String&gt; lines = new ArrayList&lt;&gt;();
+        String sql = &quot;SELECT c.&quot; + CAT_NAME + &quot;, COUNT(i.&quot; + ITEM_ID + &quot;) AS cnt, &quot;
+                + &quot;IFNULL(SUM(i.&quot; + ITEM_BOUGHT + &quot;), 0) AS done&quot;
+                + &quot; FROM &quot; + TABLE_CATEGORIES + &quot; c LEFT JOIN &quot; + TABLE_ITEMS + &quot; i&quot;
+                + &quot; ON i.&quot; + ITEM_CAT + &quot; = c.&quot; + CAT_ID
+                + &quot; GROUP BY c.&quot; + CAT_ID
+                + &quot; ORDER BY cnt DESC&quot;;
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery(sql, null);
+        c.moveToFirst();
+        while (!c.isAfterLast()) {
+            lines.add(context.getString(R.string.summary_line, c.getString(0), c.getInt(1), c.getInt(2)));
+            c.moveToNext();
+        }
+        c.close();
+        db.close();
+        return lines;
+    }
+}</code></pre>
+<p>ב-<code>⁦strings.xml⁩</code>:</p>
+<pre><code>&lt;string name=&quot;summary_line&quot;&gt;%1$s: %2$d מוצרים, %3$d נקנו&lt;/string&gt;</code></pre>
+<p>המסך:</p>
+<pre><code>public class SummaryActivity extends AppCompatActivity {
+
+    Context context = SummaryActivity.this;
+    ListView lvSummary;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_summary);
+        initComponents();
+    }
+
+    private void initComponents() {
+        lvSummary = findViewById(R.id.lvSummary);
+        ShopDB shopDB = new ShopDB(context);
+        lvSummary.setAdapter(new ArrayAdapter&lt;&gt;(context, R.layout.row_simple,
+                shopDB.getSummaryPerCategory()));
+    }
+}</code></pre>
+<p>התשובה לסעיף 4: עם <code>⁦JOIN⁩</code> רגיל, קטגוריה בלי מוצרים
+<strong>לא מופיעה</strong>, כי אין לה שורה מתאימה בטבלת items. עם
+<code>⁦LEFT JOIN⁩</code> היא מופיעה, עם <code>⁦COUNT⁩</code> של 0
+(<code>⁦COUNT(i.item_id)⁩</code> סופר רק ערכים שאינם NULL).
+<code>⁦SUM⁩</code> של קטגוריה ריקה מחזיר NULL ולא 0, ולכן
+<code>⁦IFNULL(..., 0)⁩</code>. בבדיקה שלנו מול SQLite, עם ארבע קטגוריות
+ומוצרים בשלוש מהן, התוצאה הייתה: מקרר 2 ו-0, ירקות ופירות 1 ו-1, מזון
+יבש 1 ו-0, ניקיון 0 ו-0.</p>
+<p>ניקוד: SQL נכון (3), LEFT JOIN ו-IFNULL (2), שורה
+מ-<code>⁦strings.xml⁩</code> (1), המסך (1).</p>
+<h2 id="תרגיל-11-4-נקודות-נקודה-לכל-שאלה">תרגיל 11 (4 נקודות, נקודה לכל
+שאלה)</h2>
+<ol type="1">
+<li>פעם אחת, כשמבקשים את המסד וקובץ המסד עוד לא קיים במכשיר. אחרי ההרצה
+הראשונה הקובץ קיים, ולכן שינוי ב-<code>⁦onCreate⁩</code> לא משפיע. כדי
+שהשינוי ייכנס: למחוק את האפליקציה (או את הנתונים שלה), או להעלות את
+<code>⁦DB_VERSION⁩</code> ולטפל ב-<code>⁦onUpgrade⁩</code>.</li>
+<li>כדי לא לשכפל מידע. שם הקטגוריה כתוב פעם אחת בטבלת categories. אם
+משנים אותו, הוא משתנה לכל המוצרים. את השם מביאים עם JOIN.</li>
+<li>ה-<code>⁦?⁩</code> הוא מקום לערך שנשלח בנפרד, במערך. כך ערך עם גרש
+(למשל שם עם צ') לא שובר את השאילתה, ומשתמש לא יכול להזריק SQL משלו (SQL
+Injection).</li>
+<li>זה ערך אחד, הגדרה של המשתמש, ולא חלק מהנתונים. SharedPreferences
+נועד בדיוק לזה. במסד הייתי צריך טבלה עם שורה אחת.</li>
+</ol>
+<h2 id="משימת-סיכום-100-נקודות">משימת סיכום (100 נקודות)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>נקודות</th>
+<th>מה בודקים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ShopDB ומבנה המסד</td>
+<td>20</td>
+<td>שתי טבלאות, מפתח זר, קבועים, נתוני התחלה ב-<code>⁦onCreate⁩</code>,
+סגירה בכל פעולה</td>
+</tr>
+<tr class="even">
+<td>Create ו-Read עם JOIN</td>
+<td>15</td>
+<td>הוספה עם שלוש בדיקות, רשימה מהמסד עם שם הקטגוריה</td>
+</tr>
+<tr class="odd">
+<td>Update ו-Delete</td>
+<td>15</td>
+<td>בדיקת מספר השורות, עדכון המסך רק אחרי הצלחה, אישור מחיקה</td>
+</tr>
+<tr class="even">
+<td>SharedPreferences</td>
+<td>10</td>
+<td>ההגדרה נשמרת ומשפיעה על השאילתה (WHERE)</td>
+</tr>
+<tr class="odd">
+<td>קטגוריות</td>
+<td>10</td>
+<td>מסך הוספה, הגנה מכפילות עם UNIQUE ו-<code>⁦-1⁩</code></td>
+</tr>
+<tr class="even">
+<td>GROUP BY</td>
+<td>10</td>
+<td>LEFT JOIN, קטגוריות ריקות מופיעות, שורה
+מ-<code>⁦strings.xml⁩</code></td>
+</tr>
+<tr class="odd">
+<td>קובץ פנימי</td>
+<td>5</td>
+<td>ייצוא וקריאה בחזרה, בדיקת קיום</td>
+</tr>
+<tr class="even">
+<td><code>⁦DATABASE.md⁩</code></td>
+<td>10</td>
+<td>טבלאות, עמודות, טיפוסים, מפתחות, שלוש שאילתות בשפה פשוטה</td>
+</tr>
+<tr class="odd">
+<td>מוסכמות</td>
+<td>5</td>
+<td><code>⁦initComponents⁩</code>, מאזינים מלאים,
+<code>⁦strings.xml⁩</code>, קידומות</td>
+</tr>
+</tbody>
+</table>
+<p>דוגמה לקטע מתוך <code>⁦DATABASE.md⁩</code> של תלמיד (זה מסמך תיעוד, לא
+קוד, ולכן הוא לא בתיקיית הפתרון):</p>
+<pre><code>## טבלה: items (מוצרים)
+| עמודה       | טיפוס   | הערה                                  |
+| item_id     | INTEGER | מפתח ראשי, AUTOINCREMENT              |
+| item_cat    | INTEGER | מפתח זר: cat_id בטבלת categories      |
+| item_name   | TEXT    | חובה                                  |
+| item_qty    | INTEGER | כמות                                  |
+| item_bought | INTEGER | 0 = לא נקנה, 1 = נקנה (אין boolean)  |
+
+## שאילתת הרשימה
+מצרפים (JOIN) את items ל-categories לפי מספר הקטגוריה, כדי להציג את שם הקטגוריה.
+אם המשתמש סימן &quot;הסתר מוצרים שנקנו&quot;, מוסיפים תנאי item_bought = 0.</code></pre>
+<p><strong>טעויות צפויות במשימה:</strong> מחיקת האפליקציה לפני ההצגה
+בכיתה (והמסד ריק); <code>⁦DATABASE.md⁩</code> שנוצר ב-AI ולא מתאים לקוד
+(שמות עמודות אחרים); סיכום שמחושב בלולאה ב-Java במקום GROUP BY. גם זה
+עובד, אבל לא מראה את מה שהמחוון מבקש בסעיף 6.</p>
+
+</main></body></html>

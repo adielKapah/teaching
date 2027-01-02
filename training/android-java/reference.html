@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עזר: פיתוח אנדרואיד ב-Java</title><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="reference.docx" download>הורדה כקובץ Word</a></p><h1 id="דף-עזר-פיתוח-אנדרואיד-ב-java">דף עזר: פיתוח אנדרואיד ב-Java</h1>
+<p>דף אחד לשולחן של המורה ושל התלמיד. כל קטע Java בדף לקוח מאפליקציה
+אמיתית שעוברת בדיקת קומפילציה: <code>⁦code/ref-snippets/⁩</code> (חבילה
+<code>⁦com.myschool.visitdiary⁩</code>, אותן מחלקות ליבה של My Visit
+Diary). אם קטע נראה חסר הקשר, פותחים את הקובץ המלא שם.</p>
+<p>המוסכמות כמו בכל הערכה: תבנית Empty Views Activity, Java, minSdk 28,
+<code>⁦AppCompatActivity⁩</code>, LinearLayout, מאזין מלא (לא lambda),
+שלושה צעדי ברזל, <code>⁦initComponents()⁩</code>, שדה <code>⁦context⁩</code>
+אחד לכל מסך, וקבועים ב-<code>⁦AllConstants⁩</code>.</p>
+<h2 id="java-מול-c">1. Java מול C#</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>נושא</th>
+<th>Java</th>
+<th>C#</th>
+<th>שימו לב</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מחרוזת</td>
+<td><code>⁦String s = "abc";⁩</code></td>
+<td><code>⁦string s = "abc";⁩</code></td>
+<td>ב-Java אות גדולה, זו מחלקה</td>
+</tr>
+<tr class="even">
+<td>בוליאני</td>
+<td><code>⁦boolean ok = true;⁩</code></td>
+<td><code>⁦bool ok = true;⁩</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>הדפסה</td>
+<td><code>⁦System.out.println("x = " + x);⁩</code></td>
+<td><code>⁦Console.WriteLine(...)⁩</code></td>
+<td>באנדרואיד הפלט מגיע ל-Logcat בתג System.out. עדיף Log</td>
+</tr>
+<tr class="even">
+<td>הדפסה באנדרואיד</td>
+<td><code>⁦Log.d(TAG, "x = " + x);⁩</code></td>
+<td>אין</td>
+<td>רואים ב-Logcat</td>
+</tr>
+<tr class="odd">
+<td>השוואת מחרוזות</td>
+<td><code>⁦s.equals("abc")⁩</code></td>
+<td><code>⁦s == "abc"⁩</code></td>
+<td>ב-Java <code>⁦==⁩</code> משווה הפניות. באג קלאסי</td>
+</tr>
+<tr class="even">
+<td>השוואה בלי רישיות</td>
+<td><code>⁦s.equalsIgnoreCase("ABC")⁩</code></td>
+<td><code>⁦string.Equals(a, b, ...)⁩</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>אורך מחרוזת ומערך</td>
+<td><code>⁦s.length()⁩</code> ו-<code>⁦arr.length⁩</code></td>
+<td><code>⁦s.Length⁩</code> ו-<code>⁦arr.Length⁩</code></td>
+<td>במחרוזת פעולה עם סוגריים, במערך שדה</td>
+</tr>
+<tr class="even">
+<td>תת-מחרוזת</td>
+<td><code>⁦s.substring(1, 3)⁩</code></td>
+<td><code>⁦s.Substring(1, 2)⁩</code></td>
+<td>ב-Java הפרמטר השני הוא אינדקס הסוף (לא כולל). ב-C# זה אורך</td>
+</tr>
+<tr class="odd">
+<td>תו במקום</td>
+<td><code>⁦s.charAt(0)⁩</code></td>
+<td><code>⁦s[0]⁩</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>המרה למספר</td>
+<td><code>⁦Integer.parseInt("42")⁩</code></td>
+<td><code>⁦int.Parse("42")⁩</code></td>
+<td>גם <code>⁦Double.parseDouble("2.5")⁩</code></td>
+</tr>
+<tr class="odd">
+<td>מספר למחרוזת</td>
+<td><code>⁦String.valueOf(x)⁩</code></td>
+<td><code>⁦x.ToString()⁩</code></td>
+<td>גם <code>⁦"" + x⁩</code></td>
+</tr>
+<tr class="even">
+<td>עיצוב מחרוזת</td>
+<td><code>⁦String.format("%d visits", n)⁩</code></td>
+<td><code>⁦$"{n} visits"⁩</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>רשימה</td>
+<td><code>⁦ArrayList&lt;Integer&gt; list = new ArrayList&lt;&gt;();⁩</code></td>
+<td><code>⁦List&lt;int&gt; list = new List&lt;int&gt;();⁩</code></td>
+<td>ב-Java אין <code>⁦int⁩</code> בתוך <code>⁦&lt;&gt;⁩</code>. כותבים
+<code>⁦Integer⁩</code></td>
+</tr>
+<tr class="even">
+<td>פעולות רשימה</td>
+<td><code>⁦list.add(4)⁩</code>, <code>⁦list.get(0)⁩</code>,
+<code>⁦list.size()⁩</code>, <code>⁦list.remove(0)⁩</code></td>
+<td><code>⁦Add⁩</code>, <code>⁦[0]⁩</code>, <code>⁦Count⁩</code>,
+<code>⁦RemoveAt⁩</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>לולאת foreach</td>
+<td><code>⁦for (Visit one : visits)⁩</code></td>
+<td><code>⁦foreach (Visit one in visits)⁩</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>מספר אקראי</td>
+<td><code>⁦new Random().nextInt(10)⁩</code></td>
+<td><code>⁦new Random().Next(10)⁩</code></td>
+<td>שניהם 0 עד 9</td>
+</tr>
+<tr class="odd">
+<td>מערך דו-ממדי</td>
+<td><code>⁦int[][] m = new int[3][4];⁩</code></td>
+<td><code>⁦int[,] m = new int[3,4];⁩</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>קבוע</td>
+<td><code>⁦public static final int MAX = 10;⁩</code></td>
+<td><code>⁦const int MAX = 10;⁩</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>משתנה שלא משתנה</td>
+<td><code>⁦final int y = 7;⁩</code></td>
+<td><code>⁦readonly⁩</code> (בשדה)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>עטיפת מספר</td>
+<td><code>⁦a.equals(b)⁩</code> כש-<code>⁦Integer a⁩</code></td>
+<td><code>⁦a == b⁩</code></td>
+<td><code>⁦==⁩</code> על <code>⁦Integer⁩</code> גדול מ-127 עלול להחזיר
+false</td>
+</tr>
+<tr class="odd">
+<td>ירושה</td>
+<td><code>⁦class Square extends Shape implements Comparable&lt;Square&gt;⁩</code></td>
+<td><code>⁦class Square : Shape, IComparable&lt;Square&gt;⁩</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>דריסה</td>
+<td><code>⁦@Override⁩</code> מעל הפעולה</td>
+<td><code>⁦override⁩</code> במילה</td>
+<td>ב-Java כל פעולה וירטואלית מראש</td>
+</tr>
+<tr class="odd">
+<td>קריאה למחלקת האב</td>
+<td><code>⁦super("square");⁩</code></td>
+<td><code>⁦: base("square")⁩</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>תכונה (property)</td>
+<td><code>⁦getName()⁩</code> ו-<code>⁦setName(String name)⁩</code></td>
+<td><code>⁦public string Name { get; set; }⁩</code></td>
+<td>ב-Java אין properties. Code &gt; Generate יוצר getters
+ו-setters</td>
+</tr>
+<tr class="odd">
+<td>מרחב שמות</td>
+<td><code>⁦package⁩</code> ו-<code>⁦import⁩</code></td>
+<td><code>⁦namespace⁩</code> ו-<code>⁦using⁩</code></td>
+<td>חסר import? Alt+Enter</td>
+</tr>
+<tr class="even">
+<td>חריגה מסומנת</td>
+<td><code>⁦throws IOException⁩</code></td>
+<td>אין</td>
+<td>ב-Java חייבים try-catch או throws על IOException</td>
+</tr>
+<tr class="odd">
+<td>switch על מחרוזת</td>
+<td><code>⁦switch (s) { case "abc": ... }⁩</code></td>
+<td>אותו דבר</td>
+<td>לא לשכוח <code>⁦break⁩</code></td>
+</tr>
+<tr class="even">
+<td>אירועים</td>
+<td><code>⁦new View.OnClickListener() { ... }⁩</code></td>
+<td><code>⁦button.Click += ...⁩</code></td>
+<td>ב-Java מאזין הוא עצם שמממש ממשק</td>
+</tr>
+<tr class="odd">
+<td>שמות פעולות</td>
+<td><code>⁦getItemCount()⁩</code></td>
+<td><code>⁦GetItemCount()⁩</code></td>
+<td>ב-Java camelCase</td>
+</tr>
+</tbody>
+</table>
+<p>כל תא Java בטבלה נמצא בקובץ <code>⁦JavaVsCsharp.java⁩</code>
+ומתקמפל.</p>
+<h2 id="מחזור-החיים-של-activity">2. מחזור החיים של Activity</h2>
+<pre><code>        onCreate  -&gt;  onStart  -&gt;  onResume   (המסך פעיל)
+                                      |
+                                   onPause    (מסך אחר מכסה חלקית, או יוצאים)
+                                      |
+                                   onStop     (המסך לא נראה)
+                                   /      \
+                          onRestart        onDestroy   (finish, Back, או סיבוב מסך)
+                              |
+                           onStart -&gt; onResume</code></pre>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>פעולה</th>
+<th>מתי נקראת</th>
+<th>מה שמים בה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦onCreate⁩</code></td>
+<td>פעם אחת כשהמסך נוצר (וגם אחרי סיבוב מסך)</td>
+<td><code>⁦setContentView⁩</code>, <code>⁦initComponents()⁩</code>, מאזינים,
+שחזור מ-<code>⁦savedInstanceState⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦onStart⁩</code></td>
+<td>המסך עומד להיראות</td>
+<td>לרוב כלום</td>
+</tr>
+<tr class="odd">
+<td><code>⁦onResume⁩</code></td>
+<td>המסך בחזית ומקבל מגע</td>
+<td>רענון רשימה מהמסד, הפעלת חיישן</td>
+</tr>
+<tr class="even">
+<td><code>⁦onPause⁩</code></td>
+<td>מסך אחר מגיע לחזית</td>
+<td>עצירת חיישן, שמירה מהירה</td>
+</tr>
+<tr class="odd">
+<td><code>⁦onStop⁩</code></td>
+<td>המסך לא נראה (Home, מעבר מסך)</td>
+<td>שחרור משאבים כבדים</td>
+</tr>
+<tr class="even">
+<td><code>⁦onRestart⁩</code></td>
+<td>חוזרים למסך שהיה ב-onStop</td>
+<td>לרוב כלום</td>
+</tr>
+<tr class="odd">
+<td><code>⁦onDestroy⁩</code></td>
+<td>המסך נהרס</td>
+<td><code>⁦cdt.cancel()⁩</code>, <code>⁦executor.shutdown()⁩</code></td>
+</tr>
+</tbody>
+</table>
+<p>מה רואים בפועל (מומלץ להריץ את <code>⁦LifecycleActivity⁩</code> ולסנן
+ב-Logcat את התג <code>⁦Lifecycle⁩</code>):</p>
+<ul>
+<li>פתיחה: onCreate, onStart, onResume.</li>
+<li>Home: onPause, onStop. חזרה: onRestart, onStart, onResume.</li>
+<li>Back: onPause, onStop, onDestroy.</li>
+<li><strong>סיבוב מסך:</strong> onPause, onStop, onDestroy, ואז onCreate
+מחדש. כל השדות מתאפסים. לכן שומרים
+ב-<code>⁦onSaveInstanceState⁩</code>.</li>
+</ul>
+<pre><code>    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(KEY_COUNT, count); // survives rotation, not closing the app
+    }</code></pre>
+<p>ובתוך <code>⁦onCreate⁩</code>:</p>
+<pre><code>        if (savedInstanceState != null) {
+            count = savedInstanceState.getInt(KEY_COUNT, 0); // restore after rotation
+        }</code></pre>
+<p><code>⁦onSaveInstanceState⁩</code> לא שומר לתמיד. מה שצריך להישאר אחרי
+סגירת האפליקציה הולך ל-SharedPreferences או למסד.</p>
+<h2 id="רכיבים-נפוצים-ותכונות">3. רכיבים נפוצים ותכונות</h2>
+<h3 id="רכיבים">רכיבים</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>קידומת</th>
+<th>תכונות XML עיקריות</th>
+<th>Java עיקרי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TextView</td>
+<td><code>⁦tv⁩</code></td>
+<td><code>⁦text⁩</code>, <code>⁦textSize⁩</code> (sp),
+<code>⁦textColor⁩</code>, <code>⁦textStyle⁩</code></td>
+<td><code>⁦setText(...)⁩</code>, <code>⁦getText()⁩</code></td>
+</tr>
+<tr class="even">
+<td>Button</td>
+<td><code>⁦b⁩</code></td>
+<td><code>⁦text⁩</code>, <code>⁦backgroundTint⁩</code></td>
+<td><code>⁦setOnClickListener⁩</code>, <code>⁦setEnabled(false)⁩</code></td>
+</tr>
+<tr class="odd">
+<td>ImageView</td>
+<td><code>⁦iv⁩</code></td>
+<td><code>⁦src⁩</code> (לא <code>⁦tools:srcCompat⁩</code>),
+<code>⁦visibility⁩</code></td>
+<td><code>⁦setImageResource(R.drawable.x)⁩</code>,
+<code>⁦setVisibility(...)⁩</code></td>
+</tr>
+<tr class="even">
+<td>ImageButton</td>
+<td><code>⁦ib⁩</code></td>
+<td><code>⁦src⁩</code>, <code>⁦contentDescription⁩</code></td>
+<td><code>⁦setOnClickListener⁩</code></td>
+</tr>
+<tr class="odd">
+<td>EditText</td>
+<td><code>⁦et⁩</code></td>
+<td><code>⁦hint⁩</code>, <code>⁦inputType⁩</code>,
+<code>⁦background⁩</code></td>
+<td><code>⁦getText().toString()⁩</code>, <code>⁦setError(...)⁩</code></td>
+</tr>
+<tr class="even">
+<td>SeekBar</td>
+<td><code>⁦sb⁩</code></td>
+<td><code>⁦min⁩</code>, <code>⁦max⁩</code>, <code>⁦progress⁩</code></td>
+<td><code>⁦setOnSeekBarChangeListener⁩</code>,
+<code>⁦getProgress()⁩</code></td>
+</tr>
+<tr class="odd">
+<td>RadioGroup</td>
+<td><code>⁦rg⁩</code></td>
+<td><code>⁦orientation⁩</code></td>
+<td><code>⁦getCheckedRadioButtonId()⁩</code>,
+<code>⁦setOnCheckedChangeListener⁩</code></td>
+</tr>
+<tr class="even">
+<td>RadioButton</td>
+<td><code>⁦rb⁩</code></td>
+<td><code>⁦text⁩</code>, <code>⁦checked⁩</code></td>
+<td><code>⁦isChecked()⁩</code></td>
+</tr>
+<tr class="odd">
+<td>CheckBox</td>
+<td><code>⁦cb⁩</code></td>
+<td><code>⁦text⁩</code>, <code>⁦checked⁩</code></td>
+<td><code>⁦isChecked()⁩</code>, <code>⁦setChecked(...)⁩</code></td>
+</tr>
+<tr class="even">
+<td>Switch</td>
+<td><code>⁦sw⁩</code></td>
+<td><code>⁦text⁩</code>, <code>⁦checked⁩</code></td>
+<td><code>⁦isChecked()⁩</code></td>
+</tr>
+<tr class="odd">
+<td>ListView</td>
+<td><code>⁦lv⁩</code></td>
+<td><code>⁦divider⁩</code>, <code>⁦dividerHeight⁩</code></td>
+<td><code>⁦setAdapter⁩</code>, <code>⁦setOnItemClickListener⁩</code></td>
+</tr>
+<tr class="even">
+<td>RecyclerView</td>
+<td><code>⁦rv⁩</code></td>
+<td><code>⁦layout_height="0dp"⁩</code> +
+<code>⁦layout_weight="1"⁩</code></td>
+<td><code>⁦setLayoutManager⁩</code>, <code>⁦setAdapter⁩</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="תכונות-שמבלבלים-בהן">תכונות שמבלבלים בהן</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תכונה</th>
+<th>מה היא עושה</th>
+<th>טעות נפוצה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦layout_width⁩</code>, <code>⁦layout_height⁩</code></td>
+<td>חובה בכל רכיב: <code>⁦match_parent⁩</code>, <code>⁦wrap_content⁩</code>
+או גודל ב-dp</td>
+<td>RadioGroup או LinearLayout פנימי שנשאר <code>⁦match_parent⁩</code>
+לגובה</td>
+</tr>
+<tr class="even">
+<td><code>⁦gravity⁩</code> מול <code>⁦layout_gravity⁩</code></td>
+<td>מיקום התוכן בתוך הרכיב, מול מיקום הרכיב בתוך ההורה</td>
+<td>מצפים ש-<code>⁦gravity⁩</code> יזיז את הרכיב עצמו</td>
+</tr>
+<tr class="odd">
+<td><code>⁦padding⁩</code> מול <code>⁦layout_margin⁩</code></td>
+<td>מרווח פנימי (גבול-תוכן), מול מרווח חיצוני (רכיב-רכיב)</td>
+<td>טקסט צמוד לגבול ה-EditText</td>
+</tr>
+<tr class="even">
+<td>dp מול sp</td>
+<td>dp לגדלים, sp לטקסט (מכבד את גודל הכתב של המשתמש)</td>
+<td><code>⁦textSize="20dp"⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦layout_marginStart/End⁩</code></td>
+<td>מרווח שמתהפך נכון בעברית (RTL)</td>
+<td><code>⁦marginLeft/Right⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦layout_weight⁩</code></td>
+<td>חלוקת מקום שנשאר. עם <code>⁦0dp⁩</code> במימד הזה החלוקה יחסית</td>
+<td>ListView שתופס הכל ומעלים את הכפתור</td>
+</tr>
+<tr class="odd">
+<td><code>⁦visibility⁩</code></td>
+<td><code>⁦visible⁩</code>, <code>⁦invisible⁩</code> (שומר מקום),
+<code>⁦gone⁩</code> (לא שומר)</td>
+<td>רכיבים "קופצים" עם <code>⁦gone⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦hint⁩</code> מול <code>⁦text⁩</code></td>
+<td>רמז אפור שנעלם בהקלדה, מול טקסט שצריך למחוק</td>
+<td><code>⁦text⁩</code> בשדה קלט</td>
+</tr>
+<tr class="odd">
+<td><code>⁦inputType⁩</code></td>
+<td>איזו מקלדת נפתחת: <code>⁦text⁩</code>, <code>⁦number⁩</code>,
+<code>⁦textEmailAddress⁩</code>, <code>⁦phone⁩</code></td>
+<td>מקלדת אותיות בשדה מספר</td>
+</tr>
+<tr class="even">
+<td><code>⁦background⁩</code> מול <code>⁦backgroundTint⁩</code></td>
+<td>בכפתור צובעים עם <code>⁦backgroundTint⁩</code></td>
+<td><code>⁦background⁩</code> על Button לא משנה צבע בערכת Material</td>
+</tr>
+<tr class="odd">
+<td><code>⁦src⁩</code> מול <code>⁦tools:srcCompat⁩</code></td>
+<td><code>⁦tools:⁩</code> מוצג רק בעורך</td>
+<td>תמונה שנראית בעורך ולא במכשיר</td>
+</tr>
+</tbody>
+</table>
+<h3 id="xml-לשדה-קלט-מתוך-activity_main.xml">XML לשדה קלט (מתוך
+<code>⁦activity_main.xml⁩</code>)</h3>
+<pre><code>        &lt;EditText
+            android:id=&quot;@+id/etMinutes&quot;
+            android:layout_width=&quot;300dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;16dp&quot;
+            android:background=&quot;@color/field_bg&quot;
+            android:hint=&quot;@string/hint_minutes&quot;
+            android:inputType=&quot;number&quot;
+            android:padding=&quot;10dp&quot;
+            android:textSize=&quot;20sp&quot; /&gt;</code></pre>
+<h3 id="שלושה-צעדי-ברזל">שלושה צעדי ברזל</h3>
+<ol type="1">
+<li>ב-XML: <code>⁦android:id="@+id/etName"⁩</code>.</li>
+<li>ב-Java: שדה באותו שם, <code>⁦EditText etName;⁩</code>.</li>
+<li>ב-<code>⁦initComponents()⁩</code>:
+<code>⁦etName = findViewById(R.id.etName);⁩</code>.</li>
+</ol>
+<pre><code>    TextView tvNumber, tvRange;
+    Button bNext, bSave, bSecond, bDial, bMap, bShare;
+    ImageView ivPic;
+    SeekBar sbRange;
+    EditText etName, etEmail, etMinutes;
+    RadioGroup rgAnswer;
+    RadioButton rbYes, rbNo;
+    CheckBox cbRemember;
+
+    Context context = MainActivity.this;</code></pre>
+<pre><code>    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        initComponents();
+        setListeners();
+        loadUserName();
+    }
+
+    private void initComponents() {
+        tvNumber = findViewById(R.id.tvNumber);
+        tvRange = findViewById(R.id.tvRange);
+        bNext = findViewById(R.id.bNext);
+        etName = findViewById(R.id.etName);</code></pre>
+<p>שכחתם <code>⁦findViewById⁩</code> לרכיב אחד? אין שגיאת קומפילציה. יש
+NullPointerException בזמן ריצה.</p>
+<h2 id="מאזינים-ותבניות-קוד">4. מאזינים ותבניות קוד</h2>
+<h3 id="מאזין-לחיצה-מלא">מאזין לחיצה מלא</h3>
+<pre><code>        bNext.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                int x = rnd.nextInt(2 * range + 1) - range; // from -range to range
+                tvNumber.setText(String.valueOf(x));        // NOT setText(x)
+                Log.d(TAG, &quot;x = &quot; + x);
+                showSign(x);
+                lockButton();
+            }
+        });</code></pre>
+<p><code>⁦setText(x)⁩</code> כש-<code>⁦x⁩</code> הוא <code>⁦int⁩</code>
+מתקמפל, אבל קורס: אנדרואיד מחפש משאב עם המזהה x.</p>
+<p>אותו מאזין כ-lambda (רק אחרי שהתלמידים שולטים בצורה המלאה):</p>
+<pre><code>        bSecond.setOnClickListener(v -&gt; goToSecond());</code></pre>
+<h3 id="seekbar-שלוש-פעולות-חובה-משתמשים-באחת">SeekBar: שלוש פעולות
+חובה, משתמשים באחת</h3>
+<pre><code>        sbRange.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                range = progress;
+                tvRange.setText(getString(R.string.range_label, -progress, progress));
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
+        });</code></pre>
+<h3 id="radiogroup-ו-checkbox">RadioGroup ו-CheckBox</h3>
+<pre><code>        rgAnswer.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(RadioGroup group, int checkedId) {
+                if (checkedId == R.id.rbYes) {
+                    Log.d(TAG, &quot;yes&quot;);
+                } else if (checkedId == R.id.rbNo) {
+                    Log.d(TAG, &quot;no&quot;);
+                }
+            }
+        });
+
+        cbRemember.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                Log.d(TAG, &quot;remember = &quot; + isChecked);
+            }
+        });</code></pre>
+<p>ברוב המקרים לא צריך מאזין על RadioButton: בודקים
+<code>⁦isChecked()⁩</code> כשלוחצים על כפתור "בדוק", כך שהמשתמש יכול לשנות
+את דעתו.</p>
+<h3 id="טבלת-מאזינים">טבלת מאזינים</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>ממשק המאזין</th>
+<th>הפעולה שכותבים</th>
+<th>הערה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Button, ImageView, TextView, ImageButton</td>
+<td><code>⁦View.OnClickListener⁩</code></td>
+<td><code>⁦onClick(View v)⁩</code></td>
+<td>כל View יכול לקבל לחיצה</td>
+</tr>
+<tr class="even">
+<td>SeekBar</td>
+<td><code>⁦SeekBar.OnSeekBarChangeListener⁩</code></td>
+<td><code>⁦onProgressChanged⁩</code></td>
+<td>שתי האחרות נשארות ריקות</td>
+</tr>
+<tr class="odd">
+<td>RadioGroup</td>
+<td><code>⁦RadioGroup.OnCheckedChangeListener⁩</code></td>
+<td><code>⁦onCheckedChanged(group, checkedId)⁩</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>CheckBox, Switch</td>
+<td><code>⁦CompoundButton.OnCheckedChangeListener⁩</code></td>
+<td><code>⁦onCheckedChanged(buttonView, isChecked)⁩</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>ListView</td>
+<td><code>⁦AdapterView.OnItemClickListener⁩</code></td>
+<td><code>⁦onItemClick(parent, view, position, id)⁩</code></td>
+<td>לא <code>⁦setOnClickListener⁩</code></td>
+</tr>
+<tr class="even">
+<td>RecyclerView</td>
+<td>ממשק משלכם, למשל <code>⁦OnVisitClickListener⁩</code></td>
+<td><code>⁦onVisitClick(visit, position)⁩</code></td>
+<td>ראו סעיף 8</td>
+</tr>
+<tr class="odd">
+<td>AlertDialog</td>
+<td><code>⁦DialogInterface.OnClickListener⁩</code></td>
+<td><code>⁦onClick(dialog, which)⁩</code></td>
+<td>כל לחיצה סוגרת את החלון</td>
+</tr>
+<tr class="even">
+<td>DatePickerDialog</td>
+<td><code>⁦DatePickerDialog.OnDateSetListener⁩</code></td>
+<td><code>⁦onDateSet(view, year, month, dayOfMonth)⁩</code></td>
+<td>החודש מתחיל מ-0</td>
+</tr>
+<tr class="odd">
+<td>TimePickerDialog</td>
+<td><code>⁦TimePickerDialog.OnTimeSetListener⁩</code></td>
+<td><code>⁦onTimeSet(view, hourOfDay, minute)⁩</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>תפריט</td>
+<td>(פעולה של ה-Activity)</td>
+<td><code>⁦onOptionsItemSelected(MenuItem item)⁩</code></td>
+<td>ראו סעיף 12</td>
+</tr>
+</tbody>
+</table>
+<h3 id="toast-log-ותמונה-לפי-ערך">Toast, Log ותמונה לפי ערך</h3>
+<pre><code>    private void showSign(int x) {
+        if (ivPic.getVisibility() != View.VISIBLE) {
+            ivPic.setVisibility(View.VISIBLE);
+        }
+        if (x &gt; 0) {
+            ivPic.setImageResource(R.drawable.positive);
+            Toast.makeText(context, R.string.positive, Toast.LENGTH_SHORT).show();
+        } else if (x &lt; 0) {
+            ivPic.setImageResource(R.drawable.negative);
+            Toast.makeText(context, R.string.negative, Toast.LENGTH_SHORT).show();
+        } else {
+            ivPic.setVisibility(View.INVISIBLE);
+            Toast.makeText(context, R.string.zero, Toast.LENGTH_SHORT).show();
+        }
+    }</code></pre>
+<p>בלי <code>⁦.show()⁩</code> ה-Toast לא מופיע. <code>⁦LENGTH_SHORT⁩</code>
+הוא כ-2 שניות, <code>⁦LENGTH_LONG⁩</code> כ-3.5.</p>
+<h3 id="countdowntimer-נעילת-כפתור">CountDownTimer: נעילת כפתור</h3>
+<pre><code>    private void lockButton() {
+        bNext.setEnabled(false);
+        cdt = new CountDownTimer(2000, 1000) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+            }
+
+            @Override
+            public void onFinish() {
+                bNext.setEnabled(true);
+            }
+        }.start();
+    }</code></pre>
+<p>שוכחים <code>⁦.start()⁩</code>: הכפתור נעול לתמיד. טיימר שמעביר מסך:
+שומרים אותו בשדה וקוראים ל-<code>⁦cdt.cancel()⁩</code> כשהמשתמש עובר
+לבד.</p>
+<h3 id="בדיקות-תקינות-של-קלט">בדיקות תקינות של קלט</h3>
+<p>קוראים קלט רק בתוך אירוע (לחיצה), אף פעם לא
+ב-<code>⁦onCreate⁩</code>.</p>
+<pre><code>    private boolean isInputValid() {
+        boolean ok = true;
+        String name = etName.getText().toString().trim();
+        String email = etEmail.getText().toString().trim();
+        if (name.isEmpty()) {
+            etName.setError(getString(R.string.err_empty));
+            ok = false;
+        }
+        if (!isEmailValid(email)) {
+            etEmail.setError(getString(R.string.err_email));
+            ok = false;
+        }
+        if (readMinutes() &lt; 0) {
+            ok = false;
+        }
+        if (rgAnswer.getCheckedRadioButtonId() == -1) {
+            Toast.makeText(context, R.string.err_choose, Toast.LENGTH_SHORT).show();
+            ok = false;
+        }
+        return ok;
+    }</code></pre>
+<p>בדיקת אימייל ידנית (כמו בהשתלמות) ומספר עם try-catch:</p>
+<pre><code>    public static boolean isEmailValid(String email) {
+        int at = email.indexOf(&#39;@&#39;);
+        if (at &lt;= 0 || at != email.lastIndexOf(&#39;@&#39;)) {
+            return false;
+        }
+        int dot = email.lastIndexOf(&#39;.&#39;);
+        return dot &gt; at + 1 &amp;&amp; dot &lt; email.length() - 1;
+    }
+
+    // Returns the number, or -1 when the field is empty or not a number
+    private int readMinutes() {
+        String s = etMinutes.getText().toString().trim();
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            etMinutes.setError(getString(R.string.err_number));
+            return -1;
+        }
+    }</code></pre>
+<h3 id="alertdialog">AlertDialog</h3>
+<pre><code>    private void showConfirmDialog() {
+        AlertDialog.Builder adb = new AlertDialog.Builder(context);
+        adb.setTitle(R.string.confirm_title);
+        adb.setMessage(getString(R.string.confirm_msg) + &quot;\n&quot; + etName.getText().toString());
+        adb.setCancelable(false);
+        adb.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                saveUserName(etName.getText().toString().trim());
+                writeNote(etName.getText().toString().trim(), true);
+                Toast.makeText(context, R.string.saved, Toast.LENGTH_SHORT).show();
+            }
+        });
+        adb.setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                etName.setText(&quot;&quot;);
+            }
+        });
+        adb.setNeutralButton(getString(R.string.fix), null); // just closes the dialog
+        adb.create().show();
+    }</code></pre>
+<p>עד שלושה כפתורים (Positive, Negative, Neutral).
+<code>⁦setCancelable(false)⁩</code>: לחיצה מחוץ לחלון לא סוגרת אותו.
+ה-import הוא <code>⁦androidx.appcompat.app.AlertDialog⁩</code>.</p>
+<h2 id="intent">5. Intent</h2>
+<h3 id="intent-מפורש-מעבר-מסך-עם-נתונים">Intent מפורש: מעבר מסך עם
+נתונים</h3>
+<p>"Intent הוא שליח, <code>⁦putExtra⁩</code> היא מעטפה: המפתח כתוב עליה,
+הערך בפנים." המפתח תמיד מ-<code>⁦AllConstants⁩</code>.</p>
+<pre><code>    private void goToSecond() {
+        Visit visit = new Visit(0, 1, etName.getText().toString(), &quot;&quot;,
+                &quot;2027-01-10&quot;, &quot;10:00&quot;, 45, &quot;&quot;);
+        Intent goSecond = new Intent(context, SecondActivity.class);
+        goSecond.putExtra(AllConstants.KEY_VISIT_ID, 7L);
+        goSecond.putExtra(AllConstants.KEY_VISIT, visit); // Visit implements Serializable
+        startActivity(goSecond);
+    }</code></pre>
+<p>במסך המקבל:</p>
+<pre><code>        Intent takeIt = getIntent();
+        long visitId = takeIt.getLongExtra(AllConstants.KEY_VISIT_ID, -1); // -1 = default
+        Visit visit = (Visit) takeIt.getSerializableExtra(AllConstants.KEY_VISIT);
+        if (visit == null) {
+            finish(); // nothing was sent: close this screen
+            return;
+        }</code></pre>
+<ul>
+<li>מחרוזת: <code>⁦getStringExtra(key)⁩</code> מחזיר null אם המפתח לא
+נמצא. מספר: <code>⁦getIntExtra(key, ברירת מחדל)⁩</code>.</li>
+<li>עצם: המחלקה צריכה <code>⁦implements Serializable⁩</code>.
+<code>⁦getSerializableExtra(String)⁩</code> מסומן deprecated מ-API 33, אבל
+עובד ונשאר בערכה כי הוא פשוט.</li>
+<li><code>⁦finish()⁩</code> סוגר את המסך הנוכחי וחוזר למסך שמתחתיו
+במחסנית.</li>
+</ul>
+<h3 id="intent-מרומז-מישהו-במכשיר-תעשה-את-זה">Intent מרומז: "מישהו
+במכשיר, תעשה את זה"</h3>
+<pre><code>    private void dial(String phone) {
+        Intent dial = new Intent(Intent.ACTION_DIAL, Uri.parse(&quot;tel:&quot; + phone));
+        startSafely(dial);
+    }
+
+    private void showOnMap(String address) {
+        Uri geo = Uri.parse(&quot;geo:0,0?q=&quot; + Uri.encode(address));
+        Intent map = new Intent(Intent.ACTION_VIEW, geo);
+        startSafely(map);
+    }
+
+    private void shareText(String text) {
+        Intent share = new Intent(Intent.ACTION_SEND);
+        share.setType(&quot;text/plain&quot;);
+        share.putExtra(Intent.EXTRA_TEXT, text);
+        startSafely(Intent.createChooser(share, getString(R.string.share_with)));
+    }</code></pre>
+<pre><code>    private void sendSms(String phone, String text) {
+        Intent sms = new Intent(Intent.ACTION_SENDTO, Uri.parse(&quot;smsto:&quot; + phone));
+        sms.putExtra(&quot;sms_body&quot;, text);
+        startSafely(sms);
+    }
+
+    private void openWeb(String url) {
+        Intent web = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+        startSafely(web);
+    }
+
+    // No app can handle the Intent -&gt; ActivityNotFoundException, so catch it
+    private void startSafely(Intent intent) {
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(context, R.string.no_app, Toast.LENGTH_LONG).show();
+        }
+    }</code></pre>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה רוצים</th>
+<th>Action</th>
+<th>Uri או נתון</th>
+<th>צריך הרשאה?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>חלון חיוג עם מספר</td>
+<td><code>⁦Intent.ACTION_DIAL⁩</code></td>
+<td><code>⁦tel:0501234567⁩</code></td>
+<td>לא (המשתמש לוחץ חיוג)</td>
+</tr>
+<tr class="even">
+<td>מפה לכתובת</td>
+<td><code>⁦Intent.ACTION_VIEW⁩</code></td>
+<td><code>⁦geo:0,0?q=...⁩</code></td>
+<td>לא</td>
+</tr>
+<tr class="odd">
+<td>דף אינטרנט</td>
+<td><code>⁦Intent.ACTION_VIEW⁩</code></td>
+<td><code>⁦https://...⁩</code></td>
+<td>לא</td>
+</tr>
+<tr class="even">
+<td>שיתוף טקסט</td>
+<td><code>⁦Intent.ACTION_SEND⁩</code></td>
+<td><code>⁦setType("text/plain")⁩</code> + <code>⁦EXTRA_TEXT⁩</code></td>
+<td>לא</td>
+</tr>
+<tr class="odd">
+<td>SMS מוכן לשליחה</td>
+<td><code>⁦Intent.ACTION_SENDTO⁩</code></td>
+<td><code>⁦smsto:...⁩</code> + <code>⁦sms_body⁩</code></td>
+<td>לא (המשתמש שולח)</td>
+</tr>
+</tbody>
+</table>
+<p>למה try-catch ולא <code>⁦resolveActivity⁩</code>? מאנדרואיד 11,
+<code>⁦resolveActivity⁩</code> מחזיר null אם לא מצהירים על
+<code>⁦&lt;queries&gt;⁩</code> במניפסט, גם כשיש אפליקציה מתאימה. try-catch
+פשוט יותר לתלמידים.</p>
+<h2 id="sharedpreferences-וקובץ-פנימי">6. SharedPreferences וקובץ
+פנימי</h2>
+<p>"שלוש פקודות לשמור, שתיים לקרוא." מתאים להגדרות ול"זכור אותי", לא
+לרשימות ולא לסיסמה. <strong>לא נחשב מסד נתונים במחוון (סעיף
+7).</strong></p>
+<pre><code>    private void saveUserName(String name) {
+        SharedPreferences sp = getSharedPreferences(AllConstants.PREFS_NAME, MODE_PRIVATE);
+        SharedPreferences.Editor editor = sp.edit();
+        editor.putString(AllConstants.PREF_USER_NAME, name);
+        editor.putBoolean(AllConstants.PREF_REMEMBER_ME, cbRemember.isChecked());
+        editor.apply();
+    }
+
+    private void loadUserName() {
+        SharedPreferences sp = getSharedPreferences(AllConstants.PREFS_NAME, MODE_PRIVATE);
+        boolean remember = sp.getBoolean(AllConstants.PREF_REMEMBER_ME, false);
+        if (remember) {
+            etName.setText(sp.getString(AllConstants.PREF_USER_NAME, &quot;&quot;));
+            cbRemember.setChecked(true);
+        }
+    }</code></pre>
+<p><code>⁦apply()⁩</code> שומר ברקע, <code>⁦commit()⁩</code> מחכה ומחזיר
+true או false. רואים את הקובץ ב-Device Explorer:
+<code>⁦data/data/&lt;package&gt;/shared_prefs⁩</code> (לפני בדיקה: קליק
+ימני ו-Synchronize).</p>
+<p>קובץ טקסט פנימי (<code>⁦data/data/&lt;package&gt;/files⁩</code>), כתיבה
+עם הוספה או דריסה:</p>
+<pre><code>    private void writeNote(String line, boolean append) {
+        int mode = append ? MODE_APPEND : MODE_PRIVATE; // MODE_PRIVATE = overwrite
+        FileOutputStream fos = null;
+        try {
+            fos = openFileOutput(NOTES_FILE, mode);
+            fos.write((line + &quot;\n&quot;).getBytes());
+        } catch (IOException e) {
+            Log.e(TAG, &quot;write failed&quot;, e);
+        } finally {
+            try {
+                if (fos != null) fos.close();
+            } catch (IOException e) {
+                Log.e(TAG, &quot;close failed&quot;, e);
+            }
+        }
+    }</code></pre>
+<p>קריאה שורה אחרי שורה (אותו דפוס כמו קובץ ב-<code>⁦res/raw⁩</code>, רק
+עם <code>⁦openFileInput⁩</code>):</p>
+<pre><code>    private String readNotes() {
+        StringBuilder sb = new StringBuilder();
+        BufferedReader br = null;
+        try {
+            br = new BufferedReader(new InputStreamReader(openFileInput(NOTES_FILE)));
+            String line = br.readLine();
+            while (line != null) {
+                sb.append(line).append(&quot;\n&quot;);
+                line = br.readLine();
+            }
+        } catch (IOException e) {
+            Log.e(TAG, &quot;read failed (maybe no file yet)&quot;, e);
+        } finally {
+            try {
+                if (br != null) br.close();
+            } catch (IOException e) {
+                Log.e(TAG, &quot;close failed&quot;, e);
+            }
+        }
+        return sb.toString();
+    }</code></pre>
+<p>לקובץ ב-<code>⁦res/raw⁩</code> מחליפים את
+<code>⁦openFileInput(NOTES_FILE)⁩</code>
+ב-<code>⁦getResources().openRawResource(R.raw.all_visits)⁩</code>. raw הוא
+לקריאה בלבד.</p>
+<h2 id="sqlite-עם-helpdb">7. SQLite עם HelpDB</h2>
+<p>"HelpDB הוא השומר בכניסה, ו-SQLiteDatabase הם הפקידים." כל מסך מדבר
+עם המסד רק דרך HelpDB. הקוד המלא:
+<code>⁦code/_shared/.../HelpDB.java⁩</code> (טבלאות places ו-visits).</p>
+<h3 id="בנאי-ויצירת-טבלה">בנאי ויצירת טבלה</h3>
+<pre><code>public class HelpDB extends SQLiteOpenHelper {
+
+    public HelpDB(Context context) {
+        super(context, DB_NAME, null, DB_VERSION); // factory = null
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        // Runs once, only when the database file does not exist yet
+        db.execSQL(&quot;CREATE TABLE &quot; + TABLE_PLACES + &quot; (&quot;
+                + PLACE_ID + &quot; INTEGER PRIMARY KEY AUTOINCREMENT, &quot;
+                + PLACE_NAME + &quot; TEXT NOT NULL, &quot;
+                + PLACE_ADDRESS + &quot; TEXT)&quot;);</code></pre>
+<pre><code>    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        // Left empty: the project ships with version 1 only.
+    }</code></pre>
+<p>הוספתם עמודה ל-CREATE? <code>⁦onCreate⁩</code> לא ירוץ שוב. בפיתוח:
+מוחקים את האפליקציה מהמכשיר, או מעלים את <code>⁦DB_VERSION⁩</code> וכותבים
+<code>⁦onUpgrade⁩</code>.</p>
+<h3 id="הכנסה-create">הכנסה (Create)</h3>
+<pre><code>    public long insertPlace(Place p) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(PLACE_NAME, p.getName());
+        cv.put(PLACE_ADDRESS, p.getAddress());
+        long id = db.insert(TABLE_PLACES, null, cv); // -1 on error
+        db.close();
+        return id;
+    }</code></pre>
+<h3 id="קריאה-עם-cursor-read">קריאה עם Cursor (Read)</h3>
+<pre><code>    public ArrayList&lt;Place&gt; getAllPlaces() {
+        ArrayList&lt;Place&gt; list = new ArrayList&lt;&gt;();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.query(TABLE_PLACES, null, null, null, null, null, PLACE_NAME);
+        c.moveToFirst();
+        while (!c.isAfterLast()) {
+            list.add(new Place(
+                    c.getLong(c.getColumnIndexOrThrow(PLACE_ID)),
+                    c.getString(c.getColumnIndexOrThrow(PLACE_NAME)),
+                    c.getString(c.getColumnIndexOrThrow(PLACE_ADDRESS))));
+            c.moveToNext();
+        }
+        c.close();
+        db.close();
+        return list;
+    }</code></pre>
+<p>הפרמטרים של <code>⁦query⁩</code>: טבלה, עמודות (null = הכל), WHERE,
+ערכים ל-?, GROUP BY, HAVING, ORDER BY.</p>
+<h3 id="עדכון-ומחיקה-update-delete">עדכון ומחיקה (Update, Delete)</h3>
+<pre><code>    public int updateVisit(Visit v) {
+        SQLiteDatabase db = getWritableDatabase();
+        int rows = db.update(TABLE_VISITS, visitValues(v), VISIT_ID + &quot; = ?&quot;,
+                new String[]{String.valueOf(v.getId())});
+        db.close();
+        return rows; // number of rows changed
+    }
+
+    public int deleteVisit(long visitId) {
+        SQLiteDatabase db = getWritableDatabase();
+        int rows = db.delete(TABLE_VISITS, VISIT_ID + &quot; = ?&quot;, new String[]{String.valueOf(visitId)});
+        db.close();
+        return rows;
+    }</code></pre>
+<p>תמיד <code>⁦?⁩</code> עם מערך ערכים, ולא חיבור מחרוזות עם קלט של משתמש
+(SQL Injection, וגם גרש בשם כמו "בית ג'ני" שובר את השאילתה).</p>
+<h3 id="join-ו-group-by-סעיף-6-מסד-עם-יחסים">JOIN ו-GROUP BY (סעיף 6:
+מסד עם יחסים)</h3>
+<pre><code>        String sql = &quot;SELECT v.*, p.&quot; + PLACE_NAME + &quot;, p.&quot; + PLACE_ADDRESS
+                + &quot; FROM &quot; + TABLE_VISITS + &quot; v JOIN &quot; + TABLE_PLACES + &quot; p&quot;
+                + &quot; ON v.&quot; + VISIT_PLACE + &quot; = p.&quot; + PLACE_ID
+                + (where == null ? &quot;&quot; : &quot; WHERE &quot; + where)
+                + &quot; ORDER BY v.&quot; + VISIT_DATE + &quot; DESC, v.&quot; + VISIT_TIME + &quot; DESC&quot;;
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery(sql, args);</code></pre>
+<pre><code>        String sql = &quot;SELECT p.&quot; + PLACE_NAME + &quot;, COUNT(v.&quot; + VISIT_ID + &quot;) AS cnt, &quot;
+                + &quot;IFNULL(SUM(v.&quot; + VISIT_DURATION + &quot;), 0) AS total&quot;
+                + &quot; FROM &quot; + TABLE_PLACES + &quot; p LEFT JOIN &quot; + TABLE_VISITS + &quot; v&quot;
+                + &quot; ON v.&quot; + VISIT_PLACE + &quot; = p.&quot; + PLACE_ID
+                + &quot; GROUP BY p.&quot; + PLACE_ID
+                + &quot; ORDER BY cnt DESC&quot;;</code></pre>
+<p>תאריך נשמר כ-<code>⁦yyyy-MM-dd⁩</code>, ולכן מיון לפי טקסט הוא גם מיון
+לפי תאריך. לבדיקה: מורידים את <code>⁦allvisits.db⁩</code> מ-Device
+Explorer (<code>⁦data/data/&lt;package&gt;/databases⁩</code>) ופותחים ב-DB
+Browser for SQLite.</p>
+<h2 id="recyclerview-שלד">8. RecyclerView: שלד</h2>
+<p>ארבעה חלקים: layout לשורה, ViewHolder, Adapter, וחיבור במסך
+(LayoutManager + Adapter).</p>
+<p>layout לשורה (<code>⁦row_visit.xml⁩</code>), גובה
+<code>⁦wrap_content⁩</code>:</p>
+<pre><code>&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:orientation=&quot;vertical&quot;
+    android:padding=&quot;12dp&quot;&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/tvRowPlace&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:textSize=&quot;20sp&quot;
+        android:textStyle=&quot;bold&quot; /&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/tvRowDate&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:textSize=&quot;16sp&quot; /&gt;
+&lt;/LinearLayout&gt;</code></pre>
+<p>המחלקה, החלק הראשון: ממשק הלחיצה, הנתונים והבנאי.</p>
+<pre><code>public class VisitAdapter extends RecyclerView.Adapter&lt;VisitAdapter.VisitViewHolder&gt; {
+
+    // The screen that uses the adapter decides what a click does
+    public interface OnVisitClickListener {
+        void onVisitClick(Visit visit, int position);
+    }
+
+    private final ArrayList&lt;Visit&gt; visits;
+    private final OnVisitClickListener listener;
+
+    public VisitAdapter(ArrayList&lt;Visit&gt; visits, OnVisitClickListener listener) {
+        this.visits = visits;
+        this.listener = listener;
+    }</code></pre>
+<p>שלוש פעולות החובה:</p>
+<pre><code>    // Called only a few times: builds a row from row_visit.xml
+    @Override
+    public VisitViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        View row = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.row_visit, parent, false);
+        return new VisitViewHolder(row);
+    }
+
+    // Called for every position that scrolls into view: fills an old row with new data
+    @Override
+    public void onBindViewHolder(VisitViewHolder holder, int position) {
+        Visit v = visits.get(position);
+        holder.tvRowPlace.setText(v.getPlaceName());
+        holder.tvRowDate.setText(v.getDisplayDate() + &quot; &quot; + v.getTime());
+        holder.itemView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                int pos = holder.getBindingAdapterPosition();
+                if (pos != RecyclerView.NO_POSITION) {
+                    listener.onVisitClick(visits.get(pos), pos);
+                }
+            }
+        });
+    }
+
+    @Override
+    public int getItemCount() {
+        return visits.size();
+    }</code></pre>
+<p>ה-ViewHolder (מחלקה פנימית):</p>
+<pre><code>    public static class VisitViewHolder extends RecyclerView.ViewHolder {
+        TextView tvRowPlace, tvRowDate;
+
+        public VisitViewHolder(View itemView) {
+            super(itemView);
+            tvRowPlace = itemView.findViewById(R.id.tvRowPlace);
+            tvRowDate = itemView.findViewById(R.id.tvRowDate);
+        }
+    }</code></pre>
+<p>במסך:</p>
+<pre><code>    private void setupList() {
+        adapter = new VisitAdapter(visits, new VisitAdapter.OnVisitClickListener() {
+            @Override
+            public void onVisitClick(Visit visit, int position) {
+                askDelete(visit, position);
+            }
+        });
+        rvVisits.setLayoutManager(new LinearLayoutManager(context));
+        rvVisits.setAdapter(adapter);
+    }</code></pre>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>אחרי ש...</th>
+<th>קוראים ל-</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>הוספתם פריט בסוף</td>
+<td><code>⁦adapter.notifyItemInserted(visits.size() - 1)⁩</code></td>
+</tr>
+<tr class="even">
+<td>מחקתם פריט במקום p</td>
+<td><code>⁦adapter.notifyItemRemoved(p)⁩</code></td>
+</tr>
+<tr class="odd">
+<td>שיניתם פריט במקום p</td>
+<td><code>⁦adapter.notifyItemChanged(p)⁩</code></td>
+</tr>
+<tr class="even">
+<td>טענתם רשימה חדשה מהמסד</td>
+<td><code>⁦adapter.notifyDataSetChanged()⁩</code></td>
+</tr>
+</tbody>
+</table>
+<p>Android Studio מוסיף <code>⁦@NonNull⁩</code> לפרמטרים כשהוא יוצר את
+הפעולות (Alt+Enter, Implement methods). זה תקין ולא חובה. בלי
+<code>⁦setLayoutManager⁩</code> הרשימה ריקה ואין שגיאה. התלות ב-Gradle:
+<code>⁦androidx.recyclerview:recyclerview⁩</code> (בתבנית Empty Views
+Activity היא לרוב כבר מגיעה דרך Material, לבדוק ב-build.gradle.kts).</p>
+<h2 id="תהליכי-רקע-thread-handler-executorservice">9. תהליכי רקע:
+Thread, Handler, ExecutorService</h2>
+<p>כלל אחד: <strong>עבודה איטית (מסד, רשת, קובץ גדול) ברקע. נגיעה ב-View
+רק ב-UI Thread.</strong> עבודה ארוכה ב-UI Thread: אחרי כ-5 שניות מופיע
+ANR ("האפליקציה לא מגיבה").</p>
+<p>שדות במסך:</p>
+<pre><code>    ExecutorService executor = Executors.newSingleThreadExecutor();
+    Handler handler = new Handler(Looper.getMainLooper());</code></pre>
+<h3 id="הדרך-הראשית-בערכה-executorservice-handler">הדרך הראשית בערכה:
+ExecutorService + Handler</h3>
+<pre><code>    private void loadVisits() {
+        tvStatus.setText(R.string.loading);
+        executor.execute(new Runnable() {
+            @Override
+            public void run() {
+                // Background thread: database work, no UI here
+                ArrayList&lt;Visit&gt; fromDb = helpDB.getAllVisits();
+                handler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        // UI thread again: now it is safe to touch views
+                        visits.clear();
+                        visits.addAll(fromDb);
+                        adapter.notifyDataSetChanged();
+                        tvStatus.setText(getString(R.string.visits_count, visits.size()));
+                    }
+                });
+            }
+        });
+    }</code></pre>
+<p>ובסוף חיי המסך:</p>
+<pre><code>    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        executor.shutdown(); // no new tasks after the screen is gone
+    }</code></pre>
+<h3 id="הדרך-שמסבירים-קודם-thread-handler">הדרך שמסבירים קודם: Thread +
+Handler</h3>
+<pre><code>    private void countSeconds() {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                for (int i = 1; i &lt;= 5; i++) {
+                    try {
+                        Thread.sleep(1000); // fine here, NEVER on the UI thread
+                    } catch (InterruptedException e) {
+                        return;
+                    }
+                    int sec = i;
+                    handler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            tvStatus.setText(String.valueOf(sec));
+                        }
+                    });
+                }
+            }
+        }).start();
+    }</code></pre>
+<ul>
+<li>משתנה מקומי שמשתמשים בו בתוך מחלקה אנונימית חייב להיות final או
+"כמעט final" (לא משתנה אחרי ההשמה). לכן <code>⁦int sec = i;⁩</code>.</li>
+<li><code>⁦Thread⁩</code> בלי <code>⁦.start()⁩</code> לא רץ.
+<code>⁦run()⁩</code> ישירות מריץ ב-UI Thread.</li>
+<li><strong>AsyncTask:</strong> deprecated מ-API 30. לא כותבים חדש, אבל
+צריך להכיר: <code>⁦onPreExecute⁩</code> (לפני, ב-UI),
+<code>⁦doInBackground⁩</code> (ברקע), <code>⁦onPostExecute⁩</code> (אחרי,
+ב-UI). עדיין מופיע במחוון (סעיף 10).</li>
+</ul>
+<h2 id="הרשאות-בזמן-ריצה">10. הרשאות בזמן ריצה</h2>
+<p>שני שלבים: הצהרה במניפסט, ובקשה בזמן ריצה להרשאות "מסוכנות" (מיקום,
+מצלמה, מיקרופון, אנשי קשר, התראות מ-API 33).</p>
+<pre><code>    &lt;uses-permission android:name=&quot;android.permission.INTERNET&quot; /&gt;
+    &lt;uses-permission android:name=&quot;android.permission.ACCESS_FINE_LOCATION&quot; /&gt;
+    &lt;uses-permission android:name=&quot;android.permission.ACCESS_COARSE_LOCATION&quot; /&gt;
+    &lt;uses-permission android:name=&quot;android.permission.POST_NOTIFICATIONS&quot; /&gt;</code></pre>
+<p>INTERNET היא הרשאה רגילה: מספיק במניפסט.</p>
+<p>רישום ה-launcher (כשדה או ב-<code>⁦onCreate⁩</code>, לא בתוך
+לחיצה):</p>
+<pre><code>        locationLauncher = registerForActivityResult(
+                new ActivityResultContracts.RequestPermission(),
+                new ActivityResultCallback&lt;Boolean&gt;() {
+                    @Override
+                    public void onActivityResult(Boolean granted) {
+                        if (granted) {
+                            showLocation();
+                        } else {
+                            tvLocation.setText(R.string.permission_denied); // app keeps working
+                        }
+                    }
+                });</code></pre>
+<p>הבקשה עצמה, בשלושה שלבים: כבר יש? צריך להסביר? לבקש.</p>
+<pre><code>    private void askLocation() {
+        String perm = Manifest.permission.ACCESS_FINE_LOCATION;
+        if (ContextCompat.checkSelfPermission(context, perm) == PackageManager.PERMISSION_GRANTED) {
+            showLocation();
+        } else if (shouldShowRequestPermissionRationale(perm)) {
+            AlertDialog.Builder adb = new AlertDialog.Builder(context);
+            adb.setMessage(R.string.permission_why);
+            adb.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    locationLauncher.launch(perm);
+                }
+            });
+            adb.create().show();
+        } else {
+            locationLauncher.launch(perm);
+        }
+    }</code></pre>
+<ul>
+<li><code>⁦Manifest⁩</code> כאן הוא <code>⁦android.Manifest⁩</code>, לא
+המחלקה של האפליקציה.</li>
+<li>סירוב: האפליקציה ממשיכה לעבוד בלי היכולת ומסבירה למה. מאנדרואיד 11,
+אחרי שני סירובים המערכת לא מציגה שוב את החלון, והמשתמש צריך להפעיל
+בהגדרות.</li>
+<li><code>⁦getLastKnownLocation⁩</code> יכול להחזיר null (אין עדיין
+מיקום). בבית ספר, בתוך בניין, GPS לוקח זמן.</li>
+<li>הרשאות בזמן ריצה הן חלק מסעיף 4 במחוון (אירועים),
+ו-ActivityResultContract נמנה בסעיף 10.</li>
+</ul>
+<h2 id="התראה-notification">11. התראה (Notification)</h2>
+<p>שלושה צעדים: ערוץ (פעם אחת), הרשאה (API 33 ומעלה), בנייה והצגה.</p>
+<pre><code>    public static void createChannel(Context context) {
+        NotificationChannel channel = new NotificationChannel(CHANNEL_ID,
+                context.getString(R.string.channel_name),
+                NotificationManager.IMPORTANCE_DEFAULT);
+        channel.setDescription(context.getString(R.string.channel_desc));
+        NotificationManager nm = context.getSystemService(NotificationManager.class);
+        nm.createNotificationChannel(channel);
+    }</code></pre>
+<pre><code>    public static boolean canNotify(Context context) {
+        if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.TIRAMISU) {
+            return true; // before Android 13 there is no runtime permission
+        }
+        return ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+                == PackageManager.PERMISSION_GRANTED;
+    }</code></pre>
+<pre><code>    public static void show(Context context, String title, String text) {
+        if (!canNotify(context)) {
+            return;
+        }
+        Intent open = new Intent(context, VisitsActivity.class);
+        PendingIntent pi = PendingIntent.getActivity(context, 0, open,
+                PendingIntent.FLAG_IMMUTABLE);
+        Notification n = new NotificationCompat.Builder(context, CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_notify)
+                .setContentTitle(title)
+                .setContentText(text)
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+                .setContentIntent(pi)
+                .setAutoCancel(true)
+                .build();
+        NotificationManagerCompat.from(context).notify(NOTIFY_ID, n);
+    }</code></pre>
+<ul>
+<li>בלי ערוץ (מ-API 26) ההתראה פשוט לא מופיעה, בלי שגיאה. minSdk 28,
+ולכן אין צורך בבדיקת גרסה לערוץ.</li>
+<li><code>⁦setSmallIcon⁩</code> חובה. עדיף Vector Asset לבן ושקוף. בלי
+אייקון תקין: קריסה.</li>
+<li>כש-targetSdk הוא 31 ומעלה, כל PendingIntent חייב
+<code>⁦FLAG_IMMUTABLE⁩</code> או <code>⁦FLAG_MUTABLE⁩</code>.</li>
+<li>התראה מתוזמנת (AlarmManager + BroadcastReceiver) ושירות בחזית: יחידה
+10.</li>
+</ul>
+<h2 id="תפריט-אפשרויות-options-menu">12. תפריט אפשרויות (Options
+Menu)</h2>
+<p><code>⁦res/menu/main_menu.xml⁩</code>:</p>
+<pre><code>&lt;menu xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot;&gt;
+    &lt;item
+        android:id=&quot;@+id/action_guide&quot;
+        android:title=&quot;@string/menu_guide&quot;
+        app:showAsAction=&quot;never&quot; /&gt;
+    &lt;item
+        android:id=&quot;@+id/action_about&quot;
+        android:title=&quot;@string/menu_about&quot;
+        app:showAsAction=&quot;never&quot; /&gt;
+&lt;/menu&gt;</code></pre>
+<pre><code>    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main_menu, menu);
+        return true; // false = no menu
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.action_guide) {
+            startActivity(new Intent(context, LifecycleActivity.class));
+            return true;
+        } else if (id == R.id.action_about) {
+            startActivity(new Intent(context, VisitsActivity.class));
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }</code></pre>
+<p><code>⁦if⁩</code> ולא <code>⁦switch⁩</code>: מאז AGP 8 הערכים של
+<code>⁦R.id⁩</code> אינם קבועים, ו-<code>⁦switch⁩</code> עליהם לא
+מתקמפל.</p>
+<h2 id="שגיאות-נפוצות-ב-logcat">13. שגיאות נפוצות ב-Logcat</h2>
+<p>איך קוראים: Logcat (אייקון החתול), מסנן <code>⁦package:mine⁩</code>,
+רמה Error. מחפשים את השורה הראשונה של החריגה ואת <code>⁦Caused by⁩</code>.
+הקישור הכחול מוביל לשורה בקוד שלכם. השורות שאחריה הן לרוב קבצי מערכת
+שנגררו. Fix with AI מותר, בתנאי שהתלמיד מסביר מה תוקן.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה כתוב (תחילת השורה)</th>
+<th>מתי זה קורה</th>
+<th>הסיבה הנפוצה</th>
+<th>התיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦NullPointerException⁩</code> על View</td>
+<td>לחיצה או פתיחת מסך</td>
+<td>חסר <code>⁦findViewById⁩</code>, <code>⁦setContentView⁩</code> של layout
+אחר, או משתנה מקומי שמסתיר את השדה (<code>⁦Context context = ...⁩</code>
+בתוך פעולה)</td>
+<td>להשלים את שלושת צעדי הברזל, למחוק את ההכרזה הכפולה</td>
+</tr>
+<tr class="even">
+<td><code>⁦Resources$NotFoundException: String resource ID #0x...⁩</code></td>
+<td><code>⁦setText⁩</code></td>
+<td><code>⁦setText(x)⁩</code> כש-<code>⁦x⁩</code> הוא <code>⁦int⁩</code></td>
+<td><code>⁦String.valueOf(x)⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦NumberFormatException: For input string: ""⁩</code></td>
+<td>המרה למספר</td>
+<td><code>⁦parseInt⁩</code> על שדה ריק, או קריאת קלט
+ב-<code>⁦onCreate⁩</code></td>
+<td>לקרוא באירוע, לבדוק ריק, try-catch</td>
+</tr>
+<tr class="even">
+<td><code>⁦ActivityNotFoundException: Unable to find explicit activity class⁩</code></td>
+<td><code>⁦startActivity⁩</code></td>
+<td>ה-Activity לא מוצהרת במניפסט (נוצרה כ-Java Class)</td>
+<td>ליצור דרך New, Activity, או להוסיף
+<code>⁦&lt;activity&gt;⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦ActivityNotFoundException: No Activity found to handle Intent⁩</code></td>
+<td>Intent מרומז</td>
+<td>אין במכשיר אפליקציה מתאימה</td>
+<td>try-catch והודעה למשתמש</td>
+</tr>
+<tr class="even">
+<td><code>⁦ClassCastException: ...TextView cannot be cast to ...Button⁩</code></td>
+<td><code>⁦findViewById⁩</code></td>
+<td>id של רכיב מסוג אחר</td>
+<td>לבדוק את ה-id ואת הטיפוס</td>
+</tr>
+<tr class="odd">
+<td><code>⁦IndexOutOfBoundsException: Index 3 out of bounds for length 3⁩</code></td>
+<td><code>⁦list.get⁩</code></td>
+<td>אינדקס לא קיים, או <code>⁦position⁩</code> אחרי מחיקה</td>
+<td>לבדוק <code>⁦size()⁩</code>, <code>⁦notifyItemRemoved⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦SQLiteException: no such column⁩</code> או
+<code>⁦has no column named⁩</code></td>
+<td>שאילתה או insert</td>
+<td>עמודה נוספה ל-CREATE אחרי שהמסד כבר נוצר</td>
+<td>למחוק את האפליקציה מהמכשיר או להעלות גרסה</td>
+</tr>
+<tr class="odd">
+<td><code>⁦IllegalArgumentException: column '...' does not exist⁩</code></td>
+<td><code>⁦getColumnIndexOrThrow⁩</code></td>
+<td>השם לא בשאילתה (למשל חסר ב-SELECT של JOIN)</td>
+<td>להשתמש בקבועים ולבדוק את ה-SELECT</td>
+</tr>
+<tr class="even">
+<td><code>⁦IllegalStateException: attempt to re-open an already-closed object⁩</code></td>
+<td>Cursor או db</td>
+<td>שימוש אחרי <code>⁦close()⁩</code></td>
+<td>לסגור רק בסוף</td>
+</tr>
+<tr class="odd">
+<td><code>⁦SQLiteDatabaseLockedException: database is locked⁩</code></td>
+<td>כתיבה</td>
+<td>חיבור שלא נסגר, או כמה HelpDB שכותבים יחד</td>
+<td><code>⁦db.close()⁩</code> בכל פעולה, תהליך רקע אחד</td>
+</tr>
+<tr class="even">
+<td><code>⁦IOException: Stream closed⁩</code></td>
+<td>לחיצה שנייה</td>
+<td>זרם נפתח ב-<code>⁦initComponents⁩</code> ונסגר אחרי הלחיצה
+הראשונה</td>
+<td>לפתוח זרם בתוך המאזין, לסגור ב-finally</td>
+</tr>
+<tr class="odd">
+<td><code>⁦NetworkOnMainThreadException⁩</code></td>
+<td>רשת</td>
+<td><code>⁦HttpURLConnection⁩</code> ב-UI Thread</td>
+<td>ExecutorService</td>
+</tr>
+<tr class="even">
+<td><code>⁦CalledFromWrongThreadException: Only the original thread...⁩</code></td>
+<td>עדכון מסך</td>
+<td><code>⁦setText⁩</code> מתוך תהליך רקע</td>
+<td><code>⁦handler.post(...)⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦SecurityException: ... permission⁩</code></td>
+<td>מיקום, מצלמה, אנשי קשר</td>
+<td>חסרה הרשאה במניפסט או בזמן ריצה</td>
+<td>שני השלבים מסעיף 10</td>
+</tr>
+<tr class="even">
+<td><code>⁦IllegalArgumentException: Invalid notification (no valid small icon)⁩</code></td>
+<td><code>⁦notify⁩</code></td>
+<td>אין <code>⁦setSmallIcon⁩</code></td>
+<td>Vector Asset לבן</td>
+</tr>
+<tr class="odd">
+<td><code>⁦IllegalArgumentException: We already have an EditText, can only have one⁩</code></td>
+<td>פתיחת מסך</td>
+<td>שני EditText בתוך TextInputLayout אחד</td>
+<td>שדה אחד בכל TextInputLayout</td>
+</tr>
+<tr class="even">
+<td><code>⁦RuntimeException: Canvas: trying to draw too large bitmap⁩</code></td>
+<td>תמונה</td>
+<td>תמונה ענקית ב-drawable</td>
+<td>להקטין לכ-300x300 לפני שמכניסים</td>
+</tr>
+<tr class="odd">
+<td><code>⁦InflateException: Binary XML file line #N⁩</code></td>
+<td><code>⁦setContentView⁩</code></td>
+<td>טעות ב-XML בשורה N (שם תגית, משאב חסר)</td>
+<td>לפתוח את קובץ ה-XML בשורה N</td>
+</tr>
+<tr class="even">
+<td><code>⁦RuntimeException: Unable to start activity ComponentInfo{...}⁩</code></td>
+<td>פתיחת מסך</td>
+<td>עטיפה בלבד</td>
+<td>לגלול ל-<code>⁦Caused by⁩</code></td>
+</tr>
+<tr class="odd">
+<td>"האפליקציה לא מגיבה" (ANR)</td>
+<td>אחרי כ-5 שניות</td>
+<td>עבודה ארוכה ב-UI Thread</td>
+<td>להעביר לרקע</td>
+</tr>
+</tbody>
+</table>
+<p>שגיאות בלי קריסה, שאין להן שורה ב-Logcat: CountDownTimer בלי
+<code>⁦.start()⁩</code>, <code>⁦dpd.show()⁩</code> חסר, RecyclerView בלי
+LayoutManager, תפריט עם <code>⁦return false⁩</code>, מפתח Intent שונה
+("Number" מול "number") שמחזיר null, צבע שגיאה שלא מתאפס כי אין
+else.</p>
+<h2 id="קיצורי-android-studio">14. קיצורי Android Studio</h2>
+<p>מפת מקשים ברירת מחדל של Windows ו-Linux. ב-Mac: Help, Keyboard
+Shortcuts PDF (לבדוק שם, הקיצורים שונים).</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קיצור</th>
+<th>מה עושה</th>
+<th>מתי משתמשים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Alt+Enter</td>
+<td>תיקון מהיר: import, Implement methods, Create method, Extract string
+resource</td>
+<td>על כל קו אדום או נורה. הקיצור הכי חשוב</td>
+</tr>
+<tr class="even">
+<td>Shift+F6</td>
+<td>Refactor, Rename: שינוי שם בכל ההפניות</td>
+<td>שינוי שם Activity, משתנה, id. את קובץ ה-XML של המסך לבדוק בנפרד</td>
+</tr>
+<tr class="odd">
+<td>Ctrl+Alt+L</td>
+<td>Reformat Code: סידור הזחות ורווחים</td>
+<td>לפני הגשה ולפני שמחפשים סוגר חסר</td>
+</tr>
+<tr class="even">
+<td>Ctrl+Alt+M</td>
+<td>Extract Method: הופך שורות מסומנות לפעולה</td>
+<td>קוד כפול, למשל <code>⁦goToMain()⁩</code> מהטיימר ומהכפתור</td>
+</tr>
+<tr class="odd">
+<td>Code, Generate (Alt+Insert)</td>
+<td>Constructor, Getter and Setter, toString, Override Methods</td>
+<td>מחלקת מודל כמו Visit</td>
+</tr>
+<tr class="even">
+<td>Ctrl+Space</td>
+<td>השלמת קוד</td>
+<td>שמות תכונות ופעולות</td>
+</tr>
+<tr class="odd">
+<td>Ctrl+O</td>
+<td>Override Methods</td>
+<td><code>⁦onResume⁩</code>, <code>⁦onSaveInstanceState⁩</code></td>
+</tr>
+<tr class="even">
+<td>Ctrl+I</td>
+<td>Implement Methods</td>
+<td>מאזין או Adapter חדש</td>
+</tr>
+<tr class="odd">
+<td>Ctrl+Alt+V</td>
+<td>Extract Variable</td>
+<td>ביטוי ארוך למשתנה עם שם</td>
+</tr>
+<tr class="even">
+<td>Ctrl+Alt+C</td>
+<td>Extract Constant</td>
+<td>מחרוזת מפתח לקבוע</td>
+</tr>
+<tr class="odd">
+<td>Ctrl+Alt+O</td>
+<td>Optimize Imports</td>
+<td>ניקוי import מיותרים</td>
+</tr>
+<tr class="even">
+<td>Ctrl+/</td>
+<td>הערה או ביטול הערה לשורה</td>
+<td>ניסוי מהיר</td>
+</tr>
+<tr class="odd">
+<td>Ctrl+D</td>
+<td>שכפול שורה</td>
+<td>שימו לב: שכפול רכיב ב-XML משכפל גם את ה-id</td>
+</tr>
+<tr class="even">
+<td>Ctrl+Y</td>
+<td>מחיקת שורה</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Ctrl+B או Ctrl+לחיצה</td>
+<td>מעבר להגדרה</td>
+<td>בקוד שלכם. לא לערוך קבצי מערכת שנפתחים כך</td>
+</tr>
+<tr class="even">
+<td>Shift פעמיים</td>
+<td>Search Everywhere</td>
+<td>מציאת קובץ, מחלקה או הגדרה</td>
+</tr>
+<tr class="odd">
+<td>Ctrl+E</td>
+<td>קבצים אחרונים</td>
+<td>מעבר מהיר בין XML ל-Java</td>
+</tr>
+<tr class="even">
+<td>Ctrl+Shift+F</td>
+<td>חיפוש בכל הפרויקט</td>
+<td>איפה משתמשים במפתח</td>
+</tr>
+<tr class="odd">
+<td>Shift+F10</td>
+<td>הרצה</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Ctrl+F9</td>
+<td>Build</td>
+<td>בדיקה שהכל מתקמפל</td>
+</tr>
+</tbody>
+</table>
+<p>עוד פעולות שימושיות בתפריטים: File, Invalidate Caches (תקלות סביבה
+מוזרות), Build, Clean Project, File, Export, Export to Zip File (גיבוי
+קטן בלי קבצי build), VCS, Share Project on GitHub.</p>
+
+</main></body></html>

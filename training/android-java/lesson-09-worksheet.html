@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 9: יכולות מכשיר – דף עבודה</title><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-09-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-9-יכולות-מכשיר-דף-עבודה">יחידה 9: יכולות מכשיר – דף
+עבודה</h1>
+<p>שם: ______ כיתה: ______</p>
+<p>בדף הזה תבנו את <strong>יומן האימונים</strong> (Workout Log): מסך
+"האימון של היום" שסופר צעדים וקפיצות, מצלם תמונת התקדמות, מקריא סיכום,
+מקבל הערות בקול ושומר נקודת התחלה של ריצה. צרו פרויקט חדש: Empty Views
+Activity, שפה Java, minSdk 28, חבילה
+<code>⁦com.myschool.workoutlog⁩</code>.</p>
+<p>לפני שמתחילים:</p>
+<ul>
+<li>עובדים על <strong>טלפון אמיתי</strong>. מצלמה, חיישנים, דיבור ו-GPS
+כמעט לא עובדים באמולטור.</li>
+<li>כל launcher נרשם <strong>כשדה</strong> של המחלקה, לא בתוך
+onClick.</li>
+<li>כל לחיצה שפותחת אפליקציה אחרת נמצאת בתוך try-catch על
+<code>⁦ActivityNotFoundException⁩</code>.</li>
+<li>כל סירוב להרשאה מציג הודעה, ושאר המסך ממשיך לעבוד.</li>
+</ul>
+<h2 id="תרגיל-1-מה-יקרה-כשלוחצים">תרגיל 1 ▂ מה יקרה כשלוחצים?</h2>
+<pre><code>bCallCoach.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse(&quot;tel:0501234567&quot;));
+        startActivity(intent);
+    }
+});</code></pre>
+<p>א. מה יראה המשתמש בטלפון רגיל אחרי הלחיצה? האם השיחה כבר יצאה?</p>
+<p>ב. מחליפים את <code>⁦ACTION_DIAL⁩</code> ב-<code>⁦ACTION_CALL⁩</code> ולא
+משנים שום דבר אחר. מה יקרה? מה צריך להוסיף כדי שזה יעבוד?</p>
+<p>ג. מריצים את הקוד המקורי בטאבלט בלי אפליקציית טלפון. מה יקרה, ואיך
+מתקנים?</p>
+<h2 id="תרגיל-2-מצא-את-השגיאה">תרגיל 2 ▂ מצא את השגיאה</h2>
+<p>התלמיד רצה לצלם תמונת התקדמות. האפליקציה קורסת בלחיצה על הכפתור,
+ואחרי תיקון אחד היא קורסת שוב כשנפתחת המצלמה. מצאו <strong>שתי</strong>
+שגיאות, הסבירו כל אחת ותקנו.</p>
+<pre><code>// AndroidManifest.xml contains:
+// &lt;uses-permission android:name=&quot;android.permission.CAMERA&quot; /&gt;
+
+bPhoto.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        ActivityResultLauncher&lt;Void&gt; camera = registerForActivityResult(
+                new ActivityResultContracts.TakePicturePreview(),
+                new ActivityResultCallback&lt;Bitmap&gt;() {
+                    @Override
+                    public void onActivityResult(Bitmap bitmap) {
+                        ivProgress.setImageBitmap(bitmap);
+                    }
+                });
+        camera.launch(null);
+    }
+});</code></pre>
+<p>שאלת בונוס: מה יקרה אם המשתמש יפתח את המצלמה ויחזור בלי לצלם?</p>
+<h2 id="תרגיל-3-השלם-את-הקוד">תרגיל 3 ▂ השלם את הקוד</h2>
+<p>השלימו את כפתור השיתוף, כך שהמשתמש יבחר כל פעם לאן לשלוח (ווטסאפ,
+ג'ימייל...). הטקסט: "היום הלכת X צעדים וקפצת Y קפיצות", ואחריו ההערות
+מ-<code>⁦etWorkoutNotes⁩</code>.</p>
+<pre><code>bShare.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Intent intent = new Intent(__________);
+        intent.setType(__________);
+        intent.putExtra(__________, getString(R.string.summary, steps, jumps)
+                + &quot;\n&quot; + __________);
+        startActivity(Intent.__________(intent, getString(R.string.share_with)));
+    }
+});</code></pre>
+<h2 id="תרגיל-4-סיווג-הרשאות">תרגיל 4 ▂▄ סיווג הרשאות</h2>
+<p>השלימו את הטבלה. בעמודה האחרונה: מאיזו גרסת API חל הכלל, או "תמיד"
+(אצלנו minSdk 28).</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה האפליקציה עושה</th>
+<th>איזו הרשאה</th>
+<th>רגילה, מסוכנת או לא צריך</th>
+<th>Manifest בלבד, או גם בזמן ריצה</th>
+<th>מאיזו גרסה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>הורדת מזג אוויר מאתר</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>מיקום מדויק לנקודת התחלה</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>מונה צעדים</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>צילום עם <code>⁦TakePicturePreview⁩</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>בחירת איש קשר עם <code>⁦ACTION_PICK⁩</code> וקריאת השורה שחזרה</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>הצגת התראה (יחידה 10)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="תרגיל-5-תכנן-מסך">תרגיל 5 ▂ תכנן מסך</h2>
+<p>ציירו סקיצה של המסך "האימון של היום" (על דף, או בכלי ציור). המסך צריך
+לכלול:</p>
+<ul>
+<li>שתי שורות טקסט: צעדים וקפיצות, וכפתור לכל אחת.</li>
+<li>תמונת התקדמות גדולה וכפתור "צילום".</li>
+<li>שדה הערות, ושורה של שלושה כפתורים: הכתבה, הקראת סיכום, שיתוף.</li>
+<li>שורת "נקודת התחלה" עם שני כפתורים: שמירה ופתיחה במפה.</li>
+</ul>
+<p>סמנו על הסקיצה: id לכל רכיב (לפי הקידומות: tv, b, iv, et), איזה רכיב
+בתוך ScrollView, ואיפה משתמשים ב-<code>⁦layout_weight⁩</code>. כתבו מתחת:
+מה יופיע בשורת הצעדים אם המשתמש סירב להרשאה?</p>
+<h2 id="תרגיל-6-ספירת-צעדים-עם-הרשאה">תרגיל 6 ▂▄ ספירת צעדים עם
+הרשאה</h2>
+<p>ממשו את כפתור "ספירת צעדים":</p>
+<ol type="1">
+<li>קבלו את החיישן <code>⁦Sensor.TYPE_STEP_COUNTER⁩</code>. אם אין כזה,
+הציגו "אין בטלפון חיישן צעדים".</li>
+<li>מ-API 29 החיישן דורש את ההרשאה <code>⁦ACTIVITY_RECOGNITION⁩</code>.
+הוסיפו אותה ל-Manifest.</li>
+<li>רשמו launcher עם
+<code>⁦ActivityResultContracts.RequestPermission()⁩</code>.</li>
+<li>בלחיצה: אם הגרסה נמוכה מ-29 <strong>או</strong> שיש הרשאה, התחילו
+לספור. אחרת, בקשו.</li>
+<li>סירוב: כתבו בשורת הצעדים "בלי הרשאת פעילות גופנית אין ספירת
+צעדים".</li>
+<li>החיישן מחזיר את כל הצעדים מאז שהטלפון הודלק. הציגו רק את הצעדים
+<strong>מאז הלחיצה</strong>.</li>
+</ol>
+<p>שאלה: איפה רושמים את המאזין לחיישן ואיפה מבטלים אותו? למה?</p>
+<h2 id="תרגיל-7-תמונת-התקדמות">תרגיל 7 ▂▄ תמונת התקדמות</h2>
+<ol type="1">
+<li>כפתור "צילום" פותח את המצלמה עם
+<code>⁦TakePicturePreview⁩</code>.</li>
+<li>שמרו את ה-Bitmap כקובץ פנימי בשם <code>⁦progress.jpg⁩</code>
+(<code>⁦openFileOutput⁩</code>, <code>⁦compress⁩</code> ל-JPEG).</li>
+<li>כשהמסך נפתח, אם הקובץ קיים, הציגו אותו
+ב-<code>⁦ivProgress⁩</code>.</li>
+<li>טפלו במקרה שהמשתמש חזר בלי לצלם.</li>
+</ol>
+<p>שאלה: למה שומרים קובץ ולא את התמונה עצמה ב-SharedPreferences או במסד?
+אם הייתם שומרים במסד, מה הייתם שומרים שם?</p>
+<h2 id="תרגיל-8-ספירת-קפיצות-מד-תאוצה">תרגיל 8 ▂▄ ספירת קפיצות (מד
+תאוצה)</h2>
+<ol type="1">
+<li>כפתור אחד מתחיל ועוצר ספירה (הטקסט שלו מתחלף).</li>
+<li>בכל אירוע, חשבו כמה g פועלים על הטלפון:
+<code>⁦Math.sqrt(gx*gx + gy*gy + gz*gz)⁩</code>, אחרי חלוקה
+ב-<code>⁦SensorManager.GRAVITY_EARTH⁩</code>.</li>
+<li>קפיצה = יותר מ-2.0 g, ולפחות 0.4 שניות מהקפיצה הקודמת. שימו את שני
+המספרים ב-AllConstants.</li>
+<li>בטלו את המאזין ב-onPause, והחזירו אותו ב-onResume אם הספירה
+פעילה.</li>
+</ol>
+<p>שאלה: למה צריך את ה-0.4 שניות? מה יקרה בלעדיהן בקפיצה אחת?</p>
+<h2 id="תרגיל-9-הקראת-סיכום">תרגיל 9 ▂▄ הקראת סיכום</h2>
+<p>א. מצאו את הבעיה בקוד הזה. אין שגיאה וגם אין קול:</p>
+<pre><code>@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_main);
+    tts = new TextToSpeech(context, null);
+    tts.setLanguage(Locale.forLanguageTag(&quot;he-IL&quot;));
+    tts.speak(&quot;בוקר טוב, מתחילים אימון&quot;, TextToSpeech.QUEUE_FLUSH, null, &quot;hello&quot;);
+}</code></pre>
+<p>ב. ממשו כפתור "הקראת סיכום" שמקריא "היום הלכת X צעדים וקפצת Y
+קפיצות". אם אין עברית בטלפון, הציגו Toast. שחררו את המנוע כשהמסך
+נסגר.</p>
+<h2 id="תרגיל-10-הכתבת-הערות">תרגיל 10 ▂▄▆ הכתבת הערות</h2>
+<ol type="1">
+<li>כפתור "הכתבה" פותח זיהוי דיבור בעברית
+(<code>⁦RecognizerIntent⁩</code>, <code>⁦he-IL⁩</code>).</li>
+<li>המשפט הסביר ביותר <strong>מתווסף</strong> לסוף
+<code>⁦etWorkoutNotes⁩</code>, בלי למחוק את מה שכבר כתוב.</li>
+<li>אם אין בטלפון שירות זיהוי, הציגו הודעה. האפליקציה לא קורסת.</li>
+<li>הוסיפו ל-Manifest את מה שצריך מ-Android 11 כדי לראות את מנוע ההקראה
+ואת שירות הזיהוי.</li>
+</ol>
+<h2 id="תרגיל-11-נקודת-התחלה-של-ריצה">תרגיל 11 ▂▄▆ נקודת התחלה של
+ריצה</h2>
+<ol type="1">
+<li>כפתור "נקודת התחלה" מבקש את <strong>שתי</strong> הרשאות המיקום באותה
+בקשה (<code>⁦RequestMultiplePermissions⁩</code>). הסבירו בהערה בקוד למה
+שתיהן.</li>
+<li>אם אחת מהן אושרה, קבלו מיקום אחד: ב-API 30 ומעלה עם
+<code>⁦getCurrentLocation⁩</code>, ובגרסאות 28–29 עם
+<code>⁦requestLocationUpdates⁩</code> ו-<code>⁦removeUpdates⁩</code> אחרי
+התוצאה הראשונה.</li>
+<li>הציגו את הקואורדינטות עם 5 ספרות אחרי הנקודה (שימו לב
+ל-Locale).</li>
+<li>כפתור "במפה" פותח את הנקודה באפליקציית מפות. אם עוד לא נשמרה נקודה,
+Toast.</li>
+<li>אם שירותי המיקום כבויים, כתבו זאת בשורה.</li>
+</ol>
+<h2 id="תרגיל-12-הסבר-לבוחן">תרגיל 12 ▂▄ הסבר לבוחן</h2>
+<p>ענו בכתב, בשלוש-ארבע שורות לכל שאלה, כאילו הבוחן יושב מולכם:</p>
+<p>א. "תסרב עכשיו להרשאת הצעדים. מה קורה במסך?"</p>
+<p>ב. "למה ביקשת שתי הרשאות מיקום ולא אחת?"</p>
+<p>ג. "המשתמש בחר מיקום משוער. האפליקציה שלך עדיין עובדת?"</p>
+<p>ד. "איפה התמונה שלך שמורה? תראה לי אותה במחשב."</p>
+<h2 id="משימת-סיכום-מסך-האימון-המלא">משימת סיכום: מסך האימון המלא</h2>
+<p>חברו את תרגילים 3, 6–11 למסך אחד שעובד מקצה לקצה, לפי הסקיצה מתרגיל
+5. דרישות:</p>
+<ul>
+<li>כל הטקסטים ב-strings.xml, כל המפתחות והמספרים הקבועים
+ב-AllConstants.</li>
+<li>שלושה צעדי ברזל לכל רכיב, <code>⁦initComponents()⁩</code>, מאזין מלא
+(לא lambda).</li>
+<li>כל הרשאה נבקשת רק בלחיצה שצריכה אותה, עם טיפול בסירוב.</li>
+<li>בדיקת גרסה (<code>⁦Build.VERSION.SDK_INT⁩</code>) בכל מקום שהכלל תלוי
+בגרסה, עם הערה שאומרת מאיזו גרסה.</li>
+<li>המסך לא קורס בטלפון בלי חיישן צעדים, בלי אפליקציית מפות או בלי עברית
+בהקראה.</li>
+<li>בסוף: כתבו פסקה "למה היכולות האלה מתאימות ליומן אימונים", כמו שתכתבו
+בתיק הפרויקט. שימו לב: המחוון בודק שהנושאים מתאימים לאפליקציה.</li>
+</ul>
+
+</main></body></html>

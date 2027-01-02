@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 5: רשימות – מדריך למורה</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-05-guide.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-5-רשימות-מדריך-למורה">יחידה 5: רשימות – מדריך למורה</h1>
+<p>ביחידה הזאת יומן הביקורים מקבל מסך רשימה. קודם קוראים 15 ביקורים
+לדוגמה מקובץ טקסט בתיקיית <code>⁦res/raw⁩</code>, ומציגים אותם ב-ListView
+עם ArrayAdapter. אחר כך בונים את אותה רשימה מחדש ב-RecyclerView: שורה
+מעוצבת משלנו, Adapter עם ViewHolder, לחיצה על פריט, הוספה ומחיקה עם
+AlertDialog. היחידה נמשכת 22 שעות (11 שיעורים כפולים של 90 דקות).</p>
+<p>היא משרתת את המחוון בשלושה מקומות. RecyclerView הוא אחד הנושאים של
+סעיף 6 (צריך לפחות שניים מהרשימה). רשימה שהמשתמש לוחץ עליה, מוסיף לה
+ומוחק ממנה היא חלק מ"ממשק אינטראקטיבי" ו"אירועים" (סעיפים 3–4),
+ו-AlertDialog לאישור מחיקה נספר בסעיף 13 (תפריטים ודיאלוגים). בנוסף,
+ההפרדה בין קריאת הקובץ (מחלקה <code>⁦VisitsFile⁩</code>) לבין המסך היא
+דוגמה טובה ל"הפרדת לוגיקה ותצוגה" בסעיף 12.</p>
+<p>אפליקציית התרגול של התלמידים ביחידה הזאת וביחידה 6 היא <strong>רשימת
+קניות</strong> (חבילה <code>⁦com.myschool.shoppinglist⁩</code>).</p>
+<h2 id="מטרות">מטרות</h2>
+<ul>
+<li>התלמידים יוצרים קובץ נתוני בדיקה ב-<code>⁦res/raw⁩</code>, קוראים אותו
+שורה אחרי שורה עם BufferedReader, ומטפלים בשגיאות עם
+try-catch-finally.</li>
+<li>התלמידים מציגים רשימת עצמים ב-ListView עם ArrayAdapter, מגיבים
+ללחיצה על פריט עם <code>⁦setOnItemClickListener⁩</code>, ומשתמשים
+ב-<code>⁦layout_weight⁩</code> כדי שהרשימה לא תסתיר כפתורים.</li>
+<li>התלמידים מסבירים למה RecyclerView "ממחזר" שורות, ובונים את ארבעת
+החלקים שלו: layout לשורה, Adapter, ViewHolder ו-LayoutManager.</li>
+<li>התלמידים מעבירים לחיצה מהשורה אל המסך דרך ממשק (interface) משלהם,
+ומציגים פרטים ב-AlertDialog.</li>
+<li>התלמידים מוסיפים ומוחקים פריטים ומעדכנים את הרשימה עם
+<code>⁦notifyItemInserted⁩</code>, <code>⁦notifyItemRemoved⁩</code>
+ו-<code>⁦notifyItemChanged⁩</code>, עם אישור מחיקה ב-AlertDialog.</li>
+<li>התלמידים יודעים להסביר לבוחן כל שורה ב-Adapter שלהם, ולבצע בו שינוי
+חי (צבע, שדה נוסף, מיון).</li>
+</ul>
+<h2 id="חלוקה-לשיעורים">חלוקה לשיעורים</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שיעור</th>
+<th>נושא</th>
+<th>מה עושים בכיתה</th>
+<th>שקפים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>קובץ ב-raw ונתוני בדיקה</td>
+<td>יצירת <code>⁦all_visits.txt⁩</code> עם Gemini, שלושת הזרמים,
+<code>⁦readLine⁩</code>, try-catch-finally</td>
+<td>u05-s01–s04</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>ListView ו-ArrayAdapter</td>
+<td>עיצוב מסך עם ListView, <code>⁦layout_weight⁩</code>,
+<code>⁦divider⁩</code>, ArrayAdapter ו-<code>⁦toString⁩</code></td>
+<td>u05-s05–s06</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>לחיצה על פריט</td>
+<td><code>⁦setOnItemClickListener⁩</code>, <code>⁦position⁩</code>, רשימה
+מקוצרת ורשימה מלאה, באג "Stream closed"</td>
+<td>u05-s07</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>תרגול ListView</td>
+<td>דף עבודה, תרגילים 1–5 (רשימת קניות מקובץ)</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>למה RecyclerView</td>
+<td>השוואה ל-ListView, מיחזור שורות, תלות ב-Gradle,
+<code>⁦row_visit.xml⁩</code></td>
+<td>u05-s08–s09</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Adapter ו-ViewHolder</td>
+<td>כתיבת <code>⁦VisitAdapter⁩</code>, <code>⁦LinearLayoutManager⁩</code>,
+העברת הקריאה ל-<code>⁦VisitsFile⁩</code></td>
+<td>u05-s10</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>לחיצה ב-RecyclerView</td>
+<td>ממשק listener, <code>⁦getBindingAdapterPosition⁩</code>, AlertDialog
+עם פרטים</td>
+<td>u05-s11</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>הוספה ומחיקה</td>
+<td><code>⁦notifyItemInserted⁩</code>, <code>⁦notifyItemRemoved⁩</code>,
+אישור מחיקה, עיצוב לפי נתון</td>
+<td>u05-s12</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>תרגול RecyclerView</td>
+<td>דף עבודה, תרגילים 6–10</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>משימת סיכום</td>
+<td>רשימת קניות מלאה: הוספה, סימון "נקנה", מחיקה</td>
+<td>u05-s13</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>חזרה לבחינה</td>
+<td>הרחבות חיות בזוגות, שאלות בוחן, כרטיס יציאה</td>
+<td>u05-s14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="רקע-למורה-מה-צריך-לדעת">רקע למורה: מה צריך לדעת</h2>
+<h3 id="למה-בכלל-רשימה">למה בכלל רשימה</h3>
+<p>כמעט כל פרויקט בגרות מציג רשימה: ביקורים, מתכונים, אימונים, ציונים.
+רשימה היא מקום שבו התלמיד מראה לבוחן שהנתונים שלו "חיים": אפשר לגלול,
+ללחוץ, להוסיף ולמחוק. ביחידה הזאת הנתונים עוד לא באים ממסד נתונים. הם
+באים מקובץ טקסט קבוע. זה בכוונה. במפגש 7 של ההשתלמות המרצה הסביר
+שבתעשייה קודם בודקים אופליין עם נתוני דוגמה, ורק אחר כך מחברים מקור
+אמיתי. ביחידה 6 נחליף את הקובץ במסד, וה-Adapter שנכתוב כאן יישאר כמעט
+בלי שינוי.</p>
+<h3 id="תיקיית-raw">תיקיית raw</h3>
+<p><code>⁦res/raw⁩</code> היא תיקייה לקבצים כלליים: טקסט, אודיו, וידאו.
+היא נוצרת ידנית: לחצן ימני על <code>⁦res⁩</code>, אחר כך New, Android
+Resource Directory, ובוחרים Resource type בשם raw. שם קובץ בתיקייה הזאת:
+אותיות קטנות, ספרות וקו תחתון בלבד (<code>⁦all_visits.txt⁩</code>), כי
+Android יוצר ממנו קבוע <code>⁦R.raw.all_visits⁩</code>.</p>
+<p>חשוב להבין: קובץ ב-raw הוא <strong>לקריאה בלבד</strong> בזמן ריצה.
+הוא נארז בתוך ה-APK. המתכנת כותב אותו, האפליקציה רק קוראת. לכן הוא מתאים
+לנתוני בדיקה, למדריך למשתמש, לרשימה קבועה (שמות ערים, כוכבי לכת). הוא לא
+מתאים לנתונים שהמשתמש מוסיף. בשביל זה יש קובץ פנימי ומסד נתונים (יחידה
+6).</p>
+<h3 id="שלושת-הזרמים-streams">שלושת הזרמים (streams)</h3>
+<p>ב-C# קוראים קובץ בשורה אחת (<code>⁦File.ReadAllLines⁩</code>). ב-Java
+של אנדרואיד בונים שרשרת של שלושה עצמים. המרצה בהשתלמות השתמש בהובלת דירה
+כמשל:</p>
+<ul>
+<li><code>⁦InputStream⁩</code> הוא <strong>הערוץ</strong>: מאיפה לאן
+זורמים הבתים (bytes). מקבלים אותו
+מ-<code>⁦getResources().openRawResource(R.raw.all_visits)⁩</code>.</li>
+<li><code>⁦InputStreamReader⁩</code> הוא <strong>המוביל</strong>: הופך
+בתים לתווים (characters). באנדרואיד ברירת המחדל היא UTF-8, ולכן עברית
+נקראת נכון.</li>
+<li><code>⁦BufferedReader⁩</code> הוא <strong>המשאית</strong>: מביא שורה
+שלמה בבת אחת עם <code>⁦readLine()⁩</code>.</li>
+</ul>
+<p><code>⁦readLine()⁩</code> מחזירה את השורה הבאה, או <code>⁦null⁩</code>
+כשנגמר הקובץ. זה התנאי של הלולאה. בקובץ שלנו כל ביקור תופס חמש שורות
+(שם, כתובת, תאריך, שעה, משך), ולכן בכל סיבוב יש חמש קריאות.</p>
+<p>בסוף סוגרים. מספיק לסגור את ה-BufferedReader: הוא סוגר את המוביל ואת
+הערוץ שבתוכו. המרצה סגר את שלושתם ("משלמים למוביל ונפרדים"). שתי הדרכים
+נכונות. ערוץ שלא נסגר תופס זיכרון ועלול לגרום לשגיאות.</p>
+<h3 id="try-catch-finally">try-catch-finally</h3>
+<p>try-catch לא נמצא בתוכנית הלימודים של י', אבל Android Studio מחייב
+אותו כאן: <code>⁦readLine()⁩</code> מצהירה שהיא עלולה לזרוק
+<code>⁦IOException⁩</code>, ו-Java לא מקמפלת בלי טיפול. המרצה מסביר את זה
+כ"מעין if-else שהמערכת מטפלת בו", עם משל של מורה חדש שמתכנן כל דקה
+בשיעור, כולל "מה אם המקרן לא עובד".</p>
+<ul>
+<li><code>⁦try⁩</code>: הקוד הרגיל.</li>
+<li><code>⁦catch (IOException e)⁩</code>: מה עושים אם הייתה תקלה בקריאה.
+אפשר כמה <code>⁦catch⁩</code>, למשל גם <code>⁦NumberFormatException⁩</code>
+כשמשך הביקור אינו מספר.</li>
+<li><code>⁦finally⁩</code>: רץ <strong>תמיד</strong>, גם אחרי הצלחה וגם
+אחרי שגיאה. לכן שם סוגרים את הזרם.</li>
+</ul>
+<p>השוואה ל-C#: אותו מבנה בדיוק. ההבדל הוא ש-Java מחייבת לטפל בחריגות
+"בדוקות" (checked) כמו <code>⁦IOException⁩</code>, ו-C# לא.</p>
+<h3 id="listview-ו-arrayadapter">ListView ו-ArrayAdapter</h3>
+<p>ListView הוא רכיב ישן (בקבוצה Legacy בחלון הרכיבים), אבל הוא הדרך
+הקצרה ביותר להציג הרבה נתונים. יש בו שלושה חלקים:</p>
+<ol type="1">
+<li><strong>רכיב תצוגה</strong>: ה-ListView במסך.</li>
+<li><strong>נתונים</strong>: <code>⁦ArrayList⁩</code> של מחרוזות או של
+עצמים.</li>
+<li><strong>מתאם (Adapter)</strong>: מחבר ביניהם. המרצה השווה אותו למטען
+או ממיר: הנתונים לא יודעים לצייר את עצמם, והרכיב לא יודע מה יש
+ברשימה.</li>
+</ol>
+<p><code>⁦new ArrayAdapter&lt;&gt;(context, layout, list)⁩</code> מקבל
+קובץ layout של שורה אחת. גוגל נותנת קובץ מוכן,
+<code>⁦android.R.layout.simple_list_item_1⁩</code>, שיש בו TextView אחד.
+המערכת משכפלת אותו לכל פריט. בקוד של הערכה יצרנו העתק משלנו,
+<code>⁦row_simple.xml⁩</code>, כדי שאפשר יהיה לשנות גודל גופן וצבע. השורש
+של הקובץ חייב להיות TextView אחד.</p>
+<p>ArrayAdapter מציג טקסט. כשהרשימה היא של עצמים
+(<code>⁦ArrayList&lt;Visit&gt;⁩</code>), הוא קורא
+ל-<code>⁦toString()⁩</code> של כל עצם. לכן <code>⁦toString⁩</code> של
+<code>⁦Visit⁩</code> חשוב: בלעדיו רואים משהו כמו
+<code>⁦com.myschool.visitdiary.Visit@4a2b⁩</code>.</p>
+<h3 id="לחיצה-על-פריט">לחיצה על פריט</h3>
+<p><code>⁦setOnItemClickListener⁩</code> מגיב ללחיצה על שורה. תלמידים
+שכותבים מתוך הרגל <code>⁦setOnClickListener⁩</code> על ListView יקבלו
+קריסה מיד בפתיחת המסך, עם הודעה ברורה ב-Logcat: "Don't call
+setOnClickListener for an AdapterView. You probably want
+setOnItemClickListener instead" (בדקנו בקוד של המערכת). הפעולה
+<code>⁦onItemClick⁩</code> מקבלת <code>⁦position⁩</code>, שהוא בדיוק כמו
+אינדקס במערך: <code>⁦allVisits.get(position)⁩</code> מחזיר את העצם
+המלא.</p>
+<p>במפגש 7 המרצה הראה רעיון שימושי: שתי רשימות במקביל. <code>⁦info⁩</code>
+מכילה רק טקסט קצר (שם ותאריך) והיא מוצגת. <code>⁦allVisits⁩</code> מכילה
+את העצמים המלאים. אותו <code>⁦position⁩</code> מתאים לשתיהן.</p>
+<h3 id="layout_weight">layout_weight</h3>
+<p>ListView עם <code>⁦wrap_content⁩</code> או <code>⁦match_parent⁩</code>
+לגובה תופס את כל המסך, והכפתור שמתחתיו נעלם. הפתרון:
+<code>⁦layout_height="0dp"⁩</code> ו-<code>⁦layout_weight="1"⁩</code>
+לרשימה, ו-<code>⁦wrap_content⁩</code> לשאר. המשמעות: "כל רכיב לוקח את מה
+שהוא צריך, והרשימה לוקחת את מה שנשאר". משקל עובד רק בתוך LinearLayout,
+ובכיוון של ה-orientation שלו.</p>
+<p>הערה: במפגש המרצה הציג משקל כ"הפוך" (משקל גדול מקבל פחות). זה קורה רק
+כשהמימד הוא <code>⁦match_parent⁩</code>. עם <code>⁦0dp⁩</code>, שזו הדרך
+המומלצת, המשקל יחסי כרגיל: 1 ו-3 נותנים רבע ושלושה רבעים.</p>
+<h3 id="למה-recyclerview">למה RecyclerView</h3>
+<p>ListView עם 1,000 פריטים לא יוצר 1,000 שורות, אבל קשה לעצב אותו
+ולשלוט בו. RecyclerView נבנה מההתחלה סביב רעיון אחד:
+<strong>מיחזור</strong>. אם במסך נכנסות 8 שורות, RecyclerView יוצר בערך
+10 עצמי שורה. כשגוללים למטה, שורה שיצאה מלמעלה לא נמחקת: היא "ממוחזרת",
+מקבלת נתונים של פריט חדש, ונכנסת מלמטה. משל לכיתה: לא קונים כיסא חדש לכל
+תלמיד שנכנס לשיעור הבא, מושיבים אותו על הכיסא שהתפנה.</p>
+<p>החלקים של RecyclerView:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>חלק</th>
+<th>מה הוא עושה</th>
+<th>אצלנו</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>layout לשורה</td>
+<td>עיצוב של פריט אחד</td>
+<td><code>⁦row_visit.xml⁩</code></td>
+</tr>
+<tr class="even">
+<td>ViewHolder</td>
+<td>מחזיק את הרכיבים של שורה אחת, כדי ש-<code>⁦findViewById⁩</code> ירוץ
+פעם אחת לשורה</td>
+<td><code>⁦VisitAdapter.VisitViewHolder⁩</code></td>
+</tr>
+<tr class="odd">
+<td>Adapter</td>
+<td>יוצר שורות וממלא אותן בנתונים</td>
+<td><code>⁦VisitAdapter⁩</code></td>
+</tr>
+<tr class="even">
+<td>LayoutManager</td>
+<td>מחליט איך לסדר את השורות (אנכי, אופקי, רשת)</td>
+<td><code>⁦LinearLayoutManager⁩</code></td>
+</tr>
+</tbody>
+</table>
+<p>שלוש הפעולות שחובה לכתוב ב-Adapter:</p>
+<ul>
+<li><code>⁦onCreateViewHolder⁩</code>: נקראת <strong>מעט פעמים</strong>.
+"מנפחת" (inflate) את קובץ ה-XML של השורה ויוצרת ViewHolder.</li>
+<li><code>⁦onBindViewHolder⁩</code>: נקראת <strong>הרבה פעמים</strong>,
+בכל גלילה. מכניסה את הנתונים של פריט מספר <code>⁦position⁩</code> לשורה
+קיימת.</li>
+<li><code>⁦getItemCount⁩</code>: כמה פריטים יש. אם מחזירים 0, הרשימה
+ריקה.</li>
+</ul>
+<p>נקודה שתלמידים מפספסים: כיוון שהשורות ממוחזרות,
+ב-<code>⁦onBindViewHolder⁩</code> חייבים לקבוע <strong>את כל
+המצבים</strong>. אם צובעים באדום ביקור ארוך, חייבים גם להחזיר את הצבע
+הרגיל בביקור קצר (<code>⁦else⁩</code>). אחרת שורה אדומה ממוחזרת "תדביק" את
+הצבע לביקור אחר.</p>
+<h3 id="recyclerview-דורש-ספרייה">RecyclerView דורש ספרייה</h3>
+<p>RecyclerView לא נמצא בתוך Android עצמו. הוא ספרייה של AndroidX.
+בפרויקט Empty Views Activity הוא בדרך כלל כבר מגיע דרך ספריית Material.
+אם Android Studio לא מכיר את
+<code>⁦androidx.recyclerview.widget.RecyclerView⁩</code>, מוסיפים לקובץ
+<code>⁦app/build.gradle.kts⁩</code>:</p>
+<pre><code>dependencies {
+    implementation(&quot;androidx.recyclerview:recyclerview:1.4.0&quot;)
+}</code></pre>
+<p>ולוחצים Sync Now. הגרסה העדכנית בדף הגרסאות של AndroidX (נבדק בדצמבר
+2026: 1.4.0). ב-XML כותבים את השם המלא,
+<code>⁦androidx.recyclerview.widget.RecyclerView⁩</code>.</p>
+<h3 id="לחיצה-ב-recyclerview-ממשק-משלנו">לחיצה ב-RecyclerView: ממשק
+משלנו</h3>
+<p>ל-RecyclerView אין <code>⁦setOnItemClickListener⁩</code>. את הלחיצה
+שמים על <code>⁦itemView⁩</code> (השורה כולה) בתוך ה-ViewHolder. אבל מה
+לעשות בלחיצה זה עניין של המסך, לא של ה-Adapter. לכן מגדירים ממשק
+(interface) קטן בתוך ה-Adapter:</p>
+<ul>
+<li>ה-Adapter אומר: "כשלוחצים על שורה, אני אקרא
+ל-<code>⁦onVisitClick(position)⁩</code>".</li>
+<li>המסך מממש את הממשק (במחלקה אנונימית, כמו מאזין לכפתור) ומחליט מה
+קורה.</li>
+</ul>
+<p>זה בדיוק מה ש-<code>⁦View.OnClickListener⁩</code> עושה, רק שהפעם
+התלמידים כותבים אותו בעצמם. זה גם חומר טוב לשאלת תיאוריה בבחינה: "מה זה
+interface ולמה השתמשת בו?". ב-C# אותו רעיון נכתב בדרך כלל עם event או
+delegate.</p>
+<p>את המיקום לוקחים ברגע הלחיצה עם
+<code>⁦getBindingAdapterPosition()⁩</code>, ולא שומרים את
+<code>⁦position⁩</code> מ-<code>⁦onBindViewHolder⁩</code> בשדה. אחרי מחיקה
+המיקומים זזים, ומספר ששמרנו קודם כבר לא נכון. אם הפעולה מחזירה
+<code>⁦RecyclerView.NO_POSITION⁩</code> (השורה באמצע אנימציה), לא עושים
+כלום. ייתכן שבספרים ישנים תראו <code>⁦getAdapterPosition()⁩</code>. היא
+deprecated מגרסה 1.2.0 של הספרייה.</p>
+<h3 id="notifyitem...-לספר-ל-adapter-מה-השתנה">notifyItem...: לספר
+ל-Adapter מה השתנה</h3>
+<p>ה-Adapter מחזיק הפניה לאותה <code>⁦ArrayList⁩</code> שבמסך. כשמשנים את
+הרשימה, המסך <strong>לא</strong> מתעדכן לבד. צריך להודיע:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>שינוי ברשימה</th>
+<th>הודעה ל-Adapter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦list.add(0, v)⁩</code></td>
+<td><code>⁦notifyItemInserted(0)⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦list.add(v)⁩</code></td>
+<td><code>⁦notifyItemInserted(list.size() - 1)⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦list.remove(pos)⁩</code></td>
+<td><code>⁦notifyItemRemoved(pos)⁩</code></td>
+</tr>
+<tr class="even">
+<td>שינוי בתוך עצם</td>
+<td><code>⁦notifyItemChanged(pos)⁩</code></td>
+</tr>
+<tr class="odd">
+<td>הכול השתנה (טעינה מחדש)</td>
+<td><code>⁦notifyDataSetChanged()⁩</code></td>
+</tr>
+</tbody>
+</table>
+<p>הסדר תמיד: קודם משנים את הנתונים, אחר כך מודיעים. ההודעות הספציפיות
+עדיפות על <code>⁦notifyDataSetChanged⁩</code>, כי הן מציירות רק את מה
+שהשתנה ומראות אנימציה קטנה.</p>
+<h3 id="visit-ביחידה-הזאת">Visit ביחידה הזאת</h3>
+<p>ממשיכים עם <code>⁦Visit⁩</code> של יחידה 4, בלי שינוי: הוא
+<strong>מכיל</strong> עצם <code>⁦Place⁩</code> (שם וכתובת), ויש בו תאריך
+בפורמט <code>⁦yyyy-MM-dd⁩</code>, שעה, משך כ-<code>⁦int⁩</code> והערות.
+כשקוראים ביקור מהקובץ, בונים קודם
+<code>⁦new Place(0, vName, vAddress)⁩</code> (ה-id הוא 0 כי עוד אין מסד)
+ואותו מעבירים לבנאי של Visit. ה-Adapter משתמש רק ב-getters:
+<code>⁦getPlaceName()⁩</code>, <code>⁦getAddress()⁩</code>,
+<code>⁦getDisplayDate()⁩</code>, <code>⁦getTime()⁩</code>,
+<code>⁦getDuration()⁩</code>. ביחידה 6 המחלקה תשתנה (במקום עצם Place יהיו
+<code>⁦id⁩</code> ו-<code>⁦placeId⁩</code>), אבל שמות ה-getters יישארו, ולכן
+ה-Adapter שנכתוב כאן יעבוד שם בלי שינוי. זו דוגמה טובה לתלמידים למה
+מסתירים את המבנה הפנימי של מחלקה.</p>
+<p>הזכירו גם למה התאריך נשמר "הפוך": כך מיון של מחרוזות הוא גם מיון לפי
+תאריך, וזה יחסוך עבודה במסד. <code>⁦getDisplayDate()⁩</code> מציגה למשתמש
+<code>⁦dd/MM/yyyy⁩</code>.</p>
+<h2 id="מהלך-השיעורים">מהלך השיעורים</h2>
+<h3 id="שיעור-1-קובץ-נתונים-בתיקיית-raw">שיעור 1: קובץ נתונים בתיקיית
+raw</h3>
+<p><strong>מטרה:</strong> התלמידים יוצרים קובץ נתוני בדיקה וקוראים אותו
+לרשימת עצמים.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 10, הדגמה 35, עבודה 35, סיכום
+10.</p>
+<p><strong>פתיחה (10).</strong> שאלו: "כדי לבדוק מסך רשימה צריך 15
+ביקורים. מי רוצה להקליד אותם ביד בכל הרצה?" מכאן הרעיון של נתוני בדיקה.
+הדגישו: ארבעה פריטים לא ממלאים מסך, ולא רואים איך גלילה מתנהגת.</p>
+<p><strong>הדגמה (35).</strong> צרו את התיקייה <code>⁦raw⁩</code> ואת
+הקובץ <code>⁦all_visits.txt⁩</code>. בקשו מ-Gemini ב-Android Studio ליצור
+את הנתונים. פרומפט לדוגמה:</p>
+<pre><code>צור 15 ביקורים של מפקח בבתי ספר ובגנים בצפון הארץ.
+כל ביקור בחמש שורות נפרדות, בלי שורות ריקות ובלי מספור:
+שם המקום, כתובת, תאריך בפורמט yyyy-MM-dd בין ספטמבר לאוקטובר 2026,
+שעה בפורמט HH:mm בין 08:00 ל-14:00, משך הביקור בדקות (מספר בלבד בין 20 ל-120).</code></pre>
+<p>במפגש 7 המרצה קיבל בפעם הראשונה 15 ביקורים שכולם ביוני 2024. המסקנה
+שהוא הדגיש: לכתוב פרומפט מדויק ולתאר את התוצאה הרצויה. אחרי שהקובץ נוצר,
+ב-Gemini Agent לוחצים Accept ואז Keep. כך נראית ההתחלה של הקובץ:</p>
+<pre><code>בית ספר אלון
+רחוב הזית 12, חיפה
+2026-09-01
+08:30
+45
+גן רימון
+שדרות הרצל 5, עפולה
+2026-09-02
+09:15
+30</code></pre>
+<p>עכשיו כתבו את פעולת הקריאה. הקוד המלא נמצא
+ב-<code>⁦ListVisitsActivity.java⁩</code>. בשיעור הזה מספיק לקרוא לה מכפתור
+ולהציג Toast עם מספר הביקורים:</p>
+<pre><code>    // Reads all_visits.txt: 5 lines for each visit (name, address, date, time, minutes)
+    private void readVisitsFile() {
+        allVisits = new ArrayList&lt;&gt;(); // without new, add() crashes
+        BufferedReader br = null;
+        try {
+            // the streams are opened here, on every click, and not in initComponents
+            InputStream is = getResources().openRawResource(R.raw.all_visits);
+            InputStreamReader isr = new InputStreamReader(is);
+            br = new BufferedReader(isr);
+
+            String vName = br.readLine();
+            while (vName != null) { // null = end of file
+                String vAddress = br.readLine();
+                String vDate = br.readLine();
+                String vTime = br.readLine();
+                String vDuration = br.readLine();
+                if (vDuration == null) {
+                    break; // the last visit is not complete
+                }
+                int duration = Integer.parseInt(vDuration.trim());
+                allVisits.add(new Visit(new Place(0, vName, vAddress), vDate, vTime, duration, &quot;&quot;));
+                vName = br.readLine();
+            }
+            Toast.makeText(context, getString(R.string.loaded_count, allVisits.size()),
+                    Toast.LENGTH_SHORT).show();</code></pre>
+<p>עצרו כאן והסבירו את הלולאה: הקריאה הראשונה לפני הלולאה, והקריאה הבאה
+בסוף כל סיבוב. זו התבנית של "קריאה מקדימה". הבדיקה
+<code>⁦vDuration == null⁩</code> מגינה מקובץ שנחתך באמצע. שמות המשתנים
+מתחילים ב-<code>⁦v⁩</code> כי ב-Java יש מחלקות בשם <code>⁦Date⁩</code>
+ו-<code>⁦Time⁩</code>, ושם זהה מבלבל. עכשיו החלק השני של הפעולה:</p>
+<pre><code>        } catch (IOException e) {
+            Toast.makeText(context, R.string.read_error, Toast.LENGTH_LONG).show();
+        } catch (NumberFormatException e) {
+            Toast.makeText(context, R.string.number_error, Toast.LENGTH_LONG).show();
+        } finally {
+            // runs always: after success and after an error
+            try {
+                if (br != null) {
+                    br.close(); // closing the BufferedReader closes the other two streams too
+                }
+            } catch (IOException e) {
+                Toast.makeText(context, R.string.read_error, Toast.LENGTH_LONG).show();
+            }
+        }
+    }</code></pre>
+<p>הדגישו: <code>⁦br⁩</code> מוכרז <strong>מחוץ</strong> ל-try (עם
+<code>⁦null⁩</code>), כדי שאפשר יהיה לסגור אותו ב-finally. משתנה שמוכרז
+בתוך try לא קיים ב-finally. ה-try הפנימי ב-finally נראה מוזר, אבל גם
+<code>⁦close()⁩</code> עלולה לזרוק <code>⁦IOException⁩</code>.</p>
+<p><strong>עבודה (35).</strong> התלמידים יוצרים בפרויקט שלהם (רשימת
+קניות) את <code>⁦products.txt⁩</code> ואת פעולת הקריאה (דף עבודה, תרגילים
+1–2). שימו לב שבקובץ של רשימת הקניות כל מוצר בשורה אחת עם <code>⁦;⁩</code>
+בין השדות, ולכן שם משתמשים ב-<code>⁦split⁩</code>. כך התלמידים לא מעתיקים,
+אלא מתרגמים רעיון.</p>
+<p><strong>סיכום (10).</strong> שאלו: "מה יקרה אם נשנה בקובץ את משך
+הביקור הראשון ל-<code>⁦ארבעים⁩</code>?" (התשובה:
+<code>⁦NumberFormatException⁩</code>, ה-Toast של המספר, והרשימה תכיל רק את
+מה שנקרא עד אז.) נסו את זה בפועל.</p>
+<h3 id="שיעור-2-listview-ו-arrayadapter">שיעור 2: ListView
+ו-ArrayAdapter</h3>
+<p><strong>מטרה:</strong> הצגת הרשימה במסך, והבנת layout_weight.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 10, הדגמה 30, עבודה 40, סיכום
+10.</p>
+<p><strong>פתיחה (10).</strong> הראו את הרשימה שקראנו ב-Logcat או
+ב-Toast. "יש לנו 15 עצמים בזיכרון. איך הם מגיעים למסך?"</p>
+<p><strong>הדגמה (30).</strong> צרו Activity חדשה
+<code>⁦ListVisitsActivity⁩</code> (Empty Views Activity). הפכו את
+ה-ConstraintLayout ל-LinearLayout אנכי: בקוד ה-XML מסמנים את השם,
+מקלידים L ובוחרים ב-Tab (Enter משאיר שאריות), ומוסיפים
+<code>⁦orientation⁩</code>. גררו ListView מקבוצת Legacy. הראו את הבאג:
+הכפתור שמתחת לרשימה נעלם. ואז את התיקון:</p>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    android:orientation=&quot;vertical&quot;
+    android:padding=&quot;16dp&quot;&gt;
+
+    &lt;!-- height 0dp + weight 1: the list takes only the space that is left --&gt;
+    &lt;ListView
+        android:id=&quot;@+id/lvVisits&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;0dp&quot;
+        android:layout_weight=&quot;1&quot;
+        android:divider=&quot;@color/divider_gray&quot;
+        android:dividerHeight=&quot;1dp&quot; /&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/tvDetails&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;8dp&quot;
+        android:background=&quot;@color/row_background&quot;
+        android:padding=&quot;8dp&quot;
+        android:text=&quot;@string/details_hint&quot;
+        android:textSize=&quot;16sp&quot; /&gt;
+
+    &lt;Button
+        android:id=&quot;@+id/bLoad&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;8dp&quot;
+        android:text=&quot;@string/load_visits&quot; /&gt;
+&lt;/LinearLayout&gt;</code></pre>
+<p>הסבירו: מה שרואים ב-Design בתוך ה-ListView (Item 1, Sub Item 1) הוא
+רמז בלבד. בהרצה הרשימה ריקה עד שמחברים Adapter. עכשיו הקוד של ה-Adapter.
+התחילו בגרסה הכי פשוטה, עם עצמים מלאים והקובץ המוכן של גוגל:</p>
+<pre><code>ArrayAdapter&lt;Visit&gt; adapter = new ArrayAdapter&lt;&gt;(context,
+        android.R.layout.simple_list_item_1, allVisits);
+lvVisits.setAdapter(adapter);</code></pre>
+<p>הריצו. כל שורה מציגה את ה-<code>⁦toString()⁩</code> של Visit (שם בשורה
+אחת, תאריך ושעה בשנייה). עכשיו מחקו זמנית את <code>⁦toString⁩</code>
+מ-Visit והריצו שוב, כדי שיראו מה קורה בלעדיו. אחר כך עברו לגרסה הסופית,
+עם רשימה מקוצרת וקובץ שורה משלנו:</p>
+<pre><code>    private void showList() {
+        info = new ArrayList&lt;&gt;();
+        for (Visit v : allVisits) {
+            info.add(v.getPlaceName() + &quot; - &quot; + v.getDisplayDate());
+        }
+        // view + data + adapter that connects them.
+        // row_simple.xml is our copy of Google&#39;s simple_list_item_1 (one TextView),
+        // so we can change the font size and color.
+        ArrayAdapter&lt;String&gt; adapter = new ArrayAdapter&lt;&gt;(context, R.layout.row_simple, info);
+        lvVisits.setAdapter(adapter);
+    }</code></pre>
+<p>ואת קובץ השורה (<code>⁦res/layout/row_simple.xml⁩</code>):</p>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;!-- Our own row for ArrayAdapter: the root must be a single TextView. --&gt;
+&lt;TextView xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:padding=&quot;12dp&quot;
+    android:textAlignment=&quot;viewStart&quot;
+    android:textColor=&quot;@color/place_text&quot;
+    android:textSize=&quot;18sp&quot; /&gt;</code></pre>
+<p>אל תראו לתלמידים איך פותחים את קובצי המערכת של גוגל (Ctrl ולחיצה על
+<code>⁦simple_list_item_1⁩</code>). במפגש 7 המרצה סיפר שתלמידים כבר הרסו
+כך את ההתקנה.</p>
+<p><strong>טריק לבדיקה:</strong> בזמן הפיתוח אפשר לשנות זמנית את
+ה-Intent במסך הפתיחה כך שיקפוץ ישר למסך הרשימה, כדי לא לעבור בכל הרצה
+במסכים שכבר עובדים. זכרו להחזיר.</p>
+<p><strong>עבודה (40).</strong> דף עבודה, תרגיל 3 (תכנון מסך) ותרגיל 4
+(ListView של מוצרים).</p>
+<p><strong>סיכום (10).</strong> "מה ההבדל בין <code>⁦wrap_content⁩</code>,
+<code>⁦match_parent⁩</code> ו-<code>⁦0dp⁩</code> עם משקל?" שלושה תלמידים,
+שלוש תשובות.</p>
+<h3 id="שיעור-3-לחיצה-על-פריט">שיעור 3: לחיצה על פריט</h3>
+<p><strong>מטרה:</strong> תגובה ללחיצה על שורה, הצגת פרטים מלאים, והבנת
+באג הזרם הסגור.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 10, הדגמה 30, עבודה 40, סיכום
+10.</p>
+<p><strong>הדגמה (30).</strong> זה החלק של <code>⁦initComponents⁩</code>
+ב-<code>⁦ListVisitsActivity⁩</code>:</p>
+<pre><code>public class ListVisitsActivity extends AppCompatActivity {
+
+    Context context = ListVisitsActivity.this;
+    ListView lvVisits;
+    TextView tvDetails;
+    Button bLoad;
+
+    ArrayList&lt;Visit&gt; allVisits; // full data of every visit
+    ArrayList&lt;String&gt; info;     // short text for each row (name and date)
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_list_visits);
+        initComponents();
+    }
+
+    private void initComponents() {
+        lvVisits = findViewById(R.id.lvVisits);
+        tvDetails = findViewById(R.id.tvDetails);
+        bLoad = findViewById(R.id.bLoad);
+
+        bLoad.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                readVisitsFile();
+                showList();
+            }
+        });
+
+        // setOnItemClickListener (one row), not setOnClickListener (the whole list)
+        lvVisits.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView&lt;?&gt; parent, View view, int position, long id) {
+                Visit v = allVisits.get(position); // position works like an array index
+                tvDetails.setText(getString(R.string.details_format, v.getPlaceName(),
+                        v.getAddress(), v.getDisplayDate(), v.getTime(), v.getDuration()));
+            }
+        });
+    }</code></pre>
+<p>הסבירו את ארבעת הפרמטרים של <code>⁦onItemClick⁩</code>. בפועל משתמשים
+כמעט רק ב-<code>⁦position⁩</code>. המחרוזת <code>⁦details_format⁩</code>
+ב-<code>⁦strings.xml⁩</code> היא תבנית עם <code>⁦%1$s⁩</code> עד
+<code>⁦%5$d⁩</code>, ו-<code>⁦getString⁩</code> ממלא אותה. כך הטקסט בעברית
+נשאר ב-<code>⁦strings.xml⁩</code>.</p>
+<p><strong>באג הזרם הסגור.</strong> הראו גרסה שגויה בכוונה:
+ה-InputStream נפתח ב-<code>⁦initComponents⁩</code> ונשמר בשדה, והקריאה
+נעשית בלחיצה. לחיצה ראשונה עובדת. בלחיצה השנייה האפליקציה קורסת עם
+<code>⁦IOException: Stream closed⁩</code>, כי הזרם נסגר ב-finally של
+הלחיצה הראשונה. התיקון: פותחים בתוך המאזין, בכל לחיצה, וסוגרים
+ב-finally. זה בדיוק הבאג ש-Gemini מצא כשהמרצה ביקש ממנו לבדוק את הקוד
+במפגש 7.</p>
+<p><strong>עבודה (40).</strong> דף עבודה, תרגיל 5 (לחיצה על מוצר פותחת
+AlertDialog). תלמידים מהירים: תרגיל 2 (מצא את השגיאה).</p>
+<p><strong>סיכום (10).</strong> "מה ההבדל בין <code>⁦allVisits⁩</code>
+לבין <code>⁦info⁩</code>? למה צריך את שתיהן?"</p>
+<h3 id="שיעור-4-תרגול-listview">שיעור 4: תרגול ListView</h3>
+<p>עבודה עצמית על תרגילים 1–5 בדף העבודה. המורה עובר בין התלמידים ומבקש
+מכל אחד להסביר שורה אחת בקוד שלו, כמו בבחינה. מי שמסיים: הוסיפו
+<code>⁦divider⁩</code> צבעוני, ו-TextView ליד הרשימה (LinearLayout אופקי
+עם משקלים 1 ו-3) שמציג את הפרטים, כמו בהדגמה של המרצה.</p>
+<h3 id="שיעור-5-למה-recyclerview-ועיצוב-שורה">שיעור 5: למה RecyclerView,
+ועיצוב שורה</h3>
+<p><strong>מטרה:</strong> התלמידים מבינים מיחזור שורות ומעצבים שורה
+משלהם.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 15, הסבר 25, הדגמה 25, עבודה
+20, סיכום 5.</p>
+<p><strong>פתיחה (15).</strong> בקשו מהתלמידים לנסות לעצב את ה-ListView:
+שם מודגש בשורה אחת, תאריך קטן מתחת, אייקון בצד. עם ArrayAdapter זה כמעט
+בלתי אפשרי. במפגש 7 המרצה אמר את זה במפורש: "לעיצוב צריך Adapter מותאם
+או RecyclerView". ובמפגש 14, כשעבר על המחוון, הדגיש שבסעיף 6 נספר
+"RecyclerView עם Adapter מעוצב".</p>
+<p><strong>הסבר (25).</strong> משל הכיסאות בכיתה למיחזור (ראו ברקע).
+ציירו על הלוח מסך עם 8 שורות, ושורה שיוצאת מלמעלה ונכנסת מלמטה עם נתונים
+חדשים. רשמו את ארבעת החלקים (טבלה ברקע). בדקו שה-Gradle מכיר את
+RecyclerView.</p>
+<p><strong>הדגמה (25).</strong> קובץ השורה,
+<code>⁦res/layout/row_visit.xml⁩</code>:</p>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;!-- One row of the RecyclerView. Height must be wrap_content, not match_parent. --&gt;
+&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginBottom=&quot;8dp&quot;
+    android:background=&quot;@color/row_background&quot;
+    android:gravity=&quot;center_vertical&quot;
+    android:orientation=&quot;horizontal&quot;
+    android:padding=&quot;12dp&quot;&gt;
+
+    &lt;ImageView
+        android:id=&quot;@+id/ivIcon&quot;
+        android:layout_width=&quot;40dp&quot;
+        android:layout_height=&quot;40dp&quot;
+        android:layout_marginEnd=&quot;12dp&quot;
+        android:contentDescription=&quot;@string/visit_details&quot;
+        android:src=&quot;@drawable/ic_visit&quot; /&gt;</code></pre>
+<p>עצרו והדגישו את <code>⁦layout_height="wrap_content"⁩</code> בשורש. אם
+כותבים <code>⁦match_parent⁩</code> (ברירת המחדל כשיוצרים layout חדש!), כל
+שורה תופסת מסך שלם, והתלמידים חושבים שיש רק פריט אחד. המשך הקובץ: עמודה
+של שם ותאריך שתופסת את המקום שנשאר, ומשך הביקור בצד:</p>
+<pre><code>    &lt;LinearLayout
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_weight=&quot;1&quot;
+        android:orientation=&quot;vertical&quot;&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/tvPlace&quot;
+            android:layout_width=&quot;match_parent&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:textColor=&quot;@color/place_text&quot;
+            android:textSize=&quot;18sp&quot;
+            android:textStyle=&quot;bold&quot; /&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/tvDateTime&quot;
+            android:layout_width=&quot;match_parent&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:textSize=&quot;14sp&quot; /&gt;
+    &lt;/LinearLayout&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/tvDuration&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginStart=&quot;8dp&quot;
+        android:textSize=&quot;14sp&quot;
+        android:textStyle=&quot;bold&quot; /&gt;
+&lt;/LinearLayout&gt;</code></pre>
+<p>האייקון <code>⁦ic_visit⁩</code> הוא Vector Drawable (סיכה של מפה).
+יוצרים אותו ב-res/drawable, לחצן ימני, New, Vector Asset, ובוחרים Clip
+Art. שימו לב ל-<code>⁦layout_marginStart⁩</code> ולא <code>⁦Left⁩</code>:
+בעברית המסך הפוך, ו-Start/End מתהפכים איתו.</p>
+<p><strong>עבודה (20).</strong> כל תלמיד מעצב <code>⁦row_item.xml⁩</code>
+לרשימת הקניות (דף עבודה, תרגיל 6: סקיצה על דף לפני הקוד).</p>
+<p><strong>סיכום (5).</strong> "למה לשורש של השורה צריך
+<code>⁦wrap_content⁩</code>?"</p>
+<h3 id="שיעור-6-adapter-ו-viewholder">שיעור 6: Adapter ו-ViewHolder</h3>
+<p><strong>מטרה:</strong> כתיבת ה-Adapter וחיבור הרשימה למסך.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 5, הדגמה 45, עבודה 30, סיכום
+10.</p>
+<p><strong>הדגמה (45).</strong> צרו מחלקה חדשה <code>⁦VisitAdapter⁩</code>
+(לחצן ימני על תיקיית java, לא על app). כתבו
+<code>⁦extends RecyclerView.Adapter&lt;VisitAdapter.VisitViewHolder&gt;⁩</code>.
+Android Studio יסמן שגיאה: הנורה האדומה, Implement methods, והוא ייצור
+את שלוש הפעולות. הוא גם יוסיף <code>⁦@NonNull⁩</code> לפרמטרים. מותר
+להשאיר את זה (צריך <code>⁦import androidx.annotation.NonNull⁩</code>).
+בקוד של הערכה הסרנו אותו כדי לקצר.</p>
+<p>החלק הראשון: הממשק, השדות והבנאי.</p>
+<pre><code>// Connects the visits list (data) to the RecyclerView (view). One row = row_visit.xml.
+public class VisitAdapter extends RecyclerView.Adapter&lt;VisitAdapter.VisitViewHolder&gt; {
+
+    // The screen that uses the adapter decides what a click does.
+    public interface OnVisitClickListener {
+        void onVisitClick(int position);
+        void onVisitLongClick(int position);
+    }
+
+    private ArrayList&lt;Visit&gt; visits;
+    private OnVisitClickListener listener;
+
+    public VisitAdapter(ArrayList&lt;Visit&gt; visits, OnVisitClickListener listener) {
+        this.visits = visits;
+        this.listener = listener;
+    }</code></pre>
+<p>בשיעור הזה אפשר לדלג על הממשק ולהעביר <code>⁦null⁩</code>, ולהוסיף אותו
+בשיעור 7. החלק השני: שלוש הפעולות.</p>
+<pre><code>    // Called only a few times: builds a new row from XML
+    @Override
+    public VisitViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        View row = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.row_visit, parent, false);
+        return new VisitViewHolder(row);
+    }
+
+    // Called many times: puts the data of one visit into an existing row
+    @Override
+    public void onBindViewHolder(VisitViewHolder holder, int position) {
+        Visit v = visits.get(position);
+        Context ctx = holder.itemView.getContext();
+        holder.tvPlace.setText(v.getPlaceName());
+        holder.tvDateTime.setText(v.getDisplayDate() + &quot;  &quot; + v.getTime());
+        holder.tvDuration.setText(ctx.getString(R.string.minutes_format, v.getDuration()));
+        // design by data: a long visit (an hour or more) is shown in red
+        if (v.getDuration() &gt;= 60) {
+            holder.tvDuration.setTextColor(ContextCompat.getColor(ctx, R.color.long_visit));
+        } else {
+            holder.tvDuration.setTextColor(ContextCompat.getColor(ctx, R.color.normal_visit));
+        }
+    }
+
+    @Override
+    public int getItemCount() {
+        return visits.size();
+    }</code></pre>
+<p>שלוש נקודות להסביר. (1) <code>⁦inflate⁩</code> "מנפח" קובץ XML לעצמי
+View אמיתיים. הפרמטר <code>⁦false⁩</code> אומר "אל תוסיף את השורה למסך
+בעצמך, RecyclerView יעשה את זה". עם <code>⁦true⁩</code> האפליקציה קורסת.
+(2) ב-Adapter אין <code>⁦Context⁩</code> משלו, לכן לוקחים אותו מהשורה:
+<code>⁦holder.itemView.getContext()⁩</code>. (3) ה-<code>⁦else⁩</code> של
+הצבע חובה בגלל המיחזור.</p>
+<p>החלק השלישי: ה-ViewHolder (בשלב הזה בלי המאזינים):</p>
+<pre><code>    // Holds the views of one row, so findViewById runs once per row and not on every scroll
+    public class VisitViewHolder extends RecyclerView.ViewHolder {
+        TextView tvPlace, tvDateTime, tvDuration;
+
+        public VisitViewHolder(View itemView) {
+            super(itemView);
+            tvPlace = itemView.findViewById(R.id.tvPlace);
+            tvDateTime = itemView.findViewById(R.id.tvDateTime);
+            tvDuration = itemView.findViewById(R.id.tvDuration);
+        }
+    }
+}</code></pre>
+<p>זה "שלושת צעדי הברזל" במקום חדש: id ב-XML, שדה ב-Java,
+ו-<code>⁦findViewById⁩</code>. ההבדל: מחפשים בתוך <code>⁦itemView⁩</code>
+(השורה), לא בכל המסך.</p>
+<p>עכשיו המסך. לפני שכותבים אותו, העבירו את קריאת הקובץ למחלקה נפרדת
+<code>⁦VisitsFile⁩</code> עם פעולה סטטית. ספרו לתלמידים למה: כבר יש שני
+מסכים שקוראים את אותו קובץ, ובבחינה "הפרדת לוגיקה ותצוגה" שווה נקודות
+בסעיף 12. המחלקה לא יודעת מה זה Toast. כשיש שגיאה היא כותבת ל-Logcat
+ומחזירה רשימה ריקה, והמסך מחליט מה להראות.</p>
+<pre><code>// Reads test visits from a raw file. No screen code here: logic is separated from the view.
+public class VisitsFile {
+
+    private static final String TAG = &quot;VisitsFile&quot;;
+
+    // Returns the visits in the file, or an empty list if the file could not be read.
+    public static ArrayList&lt;Visit&gt; readFromRaw(Context context, int rawId) {
+        ArrayList&lt;Visit&gt; list = new ArrayList&lt;&gt;();
+        BufferedReader br = null;
+        try {
+            InputStream is = context.getResources().openRawResource(rawId);
+            br = new BufferedReader(new InputStreamReader(is));
+            String vName = br.readLine();
+            while (vName != null) {
+                String vAddress = br.readLine();
+                String vDate = br.readLine();
+                String vTime = br.readLine();
+                String vDuration = br.readLine();
+                if (vDuration == null) {
+                    break;
+                }
+                int duration = Integer.parseInt(vDuration.trim());
+                list.add(new Visit(new Place(0, vName, vAddress), vDate, vTime, duration, &quot;&quot;));
+                vName = br.readLine();
+            }
+        } catch (IOException | NumberFormatException e) {
+            Log.e(TAG, &quot;cannot read visits file&quot;, e);
+        } finally {
+            try {
+                if (br != null) {
+                    br.close();
+                }
+            } catch (IOException e) {
+                Log.e(TAG, &quot;cannot close visits file&quot;, e);
+            }
+        }
+        return list;
+    }
+}</code></pre>
+<p><code>⁦catch (IOException | NumberFormatException e)⁩</code> הוא catch
+אחד לשני סוגים (multi-catch). הגוף זהה, אז אין טעם לכתוב פעמיים. הפעולה
+צריכה <code>⁦Context⁩</code> כפרמטר, כי <code>⁦getResources()⁩</code> שייכת
+ל-Activity.</p>
+<p>המסך <code>⁦RecyclerVisitsActivity⁩</code>, החלק הראשון:</p>
+<pre><code>public class RecyclerVisitsActivity extends AppCompatActivity {
+
+    Context context = RecyclerVisitsActivity.this;
+    RecyclerView rvVisits;
+    TextView tvCount;
+    Button bAddSample;
+
+    ArrayList&lt;Visit&gt; allVisits;
+    VisitAdapter adapter;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_recycler_visits);
+        initComponents();
+    }
+
+    private void initComponents() {
+        rvVisits = findViewById(R.id.rvVisits);
+        tvCount = findViewById(R.id.tvCount);
+        bAddSample = findViewById(R.id.bAddSample);
+
+        allVisits = VisitsFile.readFromRaw(context, R.raw.all_visits);
+        if (allVisits.isEmpty()) {
+            Toast.makeText(context, R.string.empty_file, Toast.LENGTH_LONG).show();
+        }</code></pre>
+<p>ובהמשך <code>⁦initComponents⁩</code> (בשיעור הזה עם <code>⁦null⁩</code>
+במקום המאזין):</p>
+<pre><code>        adapter = new VisitAdapter(allVisits, null);
+        rvVisits.setLayoutManager(new LinearLayoutManager(context)); // without it: empty screen
+        rvVisits.setAdapter(adapter);
+        updateCount();</code></pre>
+<p>קובץ ה-layout של המסך פשוט: TextView למונה, RecyclerView עם
+<code>⁦0dp⁩</code> ומשקל 1, וכפתור. הוא נמצא
+ב-<code>⁦activity_recycler_visits.xml⁩</code>. הזכירו לרשום את שני המסכים
+החדשים ב-Manifest (Android Studio עושה זאת לבד כשיוצרים Activity דרך
+New, Activity).</p>
+<p><strong>עבודה (30).</strong> דף עבודה, תרגיל 7 (השלם את הקוד של
+ה-Adapter) ותחילת תרגיל 8.</p>
+<p><strong>סיכום (10).</strong> "איזו פעולה נקראת יותר פעמים,
+<code>⁦onCreateViewHolder⁩</code> או <code>⁦onBindViewHolder⁩</code>? איך
+אפשר לבדוק?" (תשובה: <code>⁦Log.d⁩</code> בשתיהן, וגוללים. ב-Logcat רואים
+כ-10 יצירות ועשרות מילויים.) זה ניסוי מצוין לכיתה.</p>
+<h3 id="שיעור-7-לחיצה-על-פריט-ב-recyclerview">שיעור 7: לחיצה על פריט
+ב-RecyclerView</h3>
+<p><strong>מטרה:</strong> העברת לחיצה מהשורה למסך דרך ממשק, והצגת פרטים
+ב-AlertDialog.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 10, הדגמה 35, עבודה 35, סיכום
+10.</p>
+<p><strong>פתיחה (10).</strong> "ב-ListView היה
+<code>⁦setOnItemClickListener⁩</code>. ב-RecyclerView אין. מי צריך לדעת
+שלחצו: השורה או המסך? ומי צריך להחליט מה לעשות?" תנו לתלמידים להגיע
+למסקנה שהשורה יודעת, והמסך מחליט.</p>
+<p><strong>הדגמה (35).</strong> הוסיפו בבנאי של ה-ViewHolder את שני
+המאזינים:</p>
+<pre><code>            itemView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    int pos = getBindingAdapterPosition();
+                    if (pos != RecyclerView.NO_POSITION &amp;&amp; listener != null) {
+                        listener.onVisitClick(pos);
+                    }
+                }
+            });
+
+            itemView.setOnLongClickListener(new View.OnLongClickListener() {
+                @Override
+                public boolean onLongClick(View v) {
+                    int pos = getBindingAdapterPosition();
+                    if (pos != RecyclerView.NO_POSITION &amp;&amp; listener != null) {
+                        listener.onVisitLongClick(pos);
+                    }
+                    return true; // true = the long click was handled, no normal click after it
+                }
+            });</code></pre>
+<p><code>⁦VisitViewHolder⁩</code> מוגדרת בלי <code>⁦static⁩</code>, ולכן היא
+"מחלקה פנימית" שרואה את השדה <code>⁦listener⁩</code> של ה-Adapter. במסך,
+מחליפים את ה-<code>⁦null⁩</code> במימוש של הממשק, בדיוק כמו מאזין
+לכפתור:</p>
+<pre><code>        adapter = new VisitAdapter(allVisits, new VisitAdapter.OnVisitClickListener() {
+            @Override
+            public void onVisitClick(int position) {
+                showVisitDialog(position);
+            }
+
+            @Override
+            public void onVisitLongClick(int position) {
+                confirmDelete(position);
+            }
+        });</code></pre>
+<p>וחלון הפרטים, AlertDialog מיחידה 4:</p>
+<pre><code>    private void showVisitDialog(int position) {
+        Visit v = allVisits.get(position);
+        AlertDialog.Builder adb = new AlertDialog.Builder(context);
+        adb.setTitle(R.string.visit_details);
+        adb.setMessage(getString(R.string.details_format, v.getPlaceName(), v.getAddress(),
+                v.getDisplayDate(), v.getTime(), v.getDuration()));
+        adb.setPositiveButton(R.string.ok, null); // null = just close the dialog
+        adb.create().show();
+    }</code></pre>
+<p>למה AlertDialog ולא Toast? במפגש 6 המרצה סיפר שבבגרות הוא מסתכל הצידה
+בכוונה בזמן שהתלמיד לוחץ. Toast נעלם, AlertDialog מחכה.</p>
+<p><strong>עבודה (35).</strong> דף עבודה, תרגיל 8 (לחיצה מסמנת
+"נקנה").</p>
+<p><strong>סיכום (10).</strong> "מה יחזיר <code>⁦onLongClick⁩</code> אם
+נכתוב <code>⁦false⁩</code>?" (גם הלחיצה הרגילה תופעל אחרי הארוכה, ויפתחו
+שני חלונות.)</p>
+<h3 id="שיעור-8-הוספה-ומחיקה">שיעור 8: הוספה ומחיקה</h3>
+<p><strong>מטרה:</strong> שינוי הרשימה בזמן ריצה ועדכון ה-Adapter.</p>
+<p><strong>מהלך (90 דקות):</strong> פתיחה 10, הדגמה 35, עבודה 35, סיכום
+10.</p>
+<p><strong>פתיחה (10).</strong> הראו את השקף "מה יקרה?" (u05-s12):
+מוחקים מהרשימה בלי <code>⁦notifyItemRemoved⁩</code>. השורה נשארת על המסך.
+לחיצה עליה מציגה ביקור אחר, ולחיצה על האחרונה מקריסה עם
+<code>⁦IndexOutOfBoundsException⁩</code>. זה הרגע שבו התלמידים מבינים
+שהרשימה ב-Java והמסך הם שני דברים נפרדים.</p>
+<p><strong>הדגמה (35).</strong> מחיקה עם אישור:</p>
+<pre><code>    private void confirmDelete(int position) {
+        Visit v = allVisits.get(position);
+        AlertDialog.Builder adb = new AlertDialog.Builder(context);
+        adb.setTitle(R.string.delete_title);
+        adb.setMessage(getString(R.string.delete_question, v.getPlaceName()));
+        adb.setCancelable(false);
+        adb.setPositiveButton(R.string.yes_delete, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                allVisits.remove(position);         // 1. change the data
+                adapter.notifyItemRemoved(position); // 2. tell the adapter what changed
+                updateCount();
+                Toast.makeText(context, R.string.deleted, Toast.LENGTH_SHORT).show();
+            }
+        });
+        adb.setNegativeButton(R.string.cancel, null);
+        adb.create().show();
+    }</code></pre>
+<p><code>⁦position⁩</code> משמש בתוך מחלקה אנונימית. ב-Java זה מותר רק אם
+המשתנה לא משתנה אחרי שקיבל ערך ("effectively final"). אם תלמיד ינסה
+לשנות אותו, יקבל שגיאת קומפילציה.</p>
+<p>הוספה בראש הרשימה, עם התאריך של היום (Calendar מיחידה 4):</p>
+<pre><code>    // Adds a visit with today&#39;s date at the top of the list
+    private void addSampleVisit() {
+        Calendar calendar = Calendar.getInstance();
+        String date = String.format(Locale.US, &quot;%04d-%02d-%02d&quot;,
+                calendar.get(Calendar.YEAR),
+                calendar.get(Calendar.MONTH) + 1, // MONTH starts at 0
+                calendar.get(Calendar.DAY_OF_MONTH));
+        String time = String.format(Locale.US, &quot;%02d:%02d&quot;,
+                calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE));
+        Place place = new Place(0, getString(R.string.sample_place),
+                getString(R.string.sample_address));
+        Visit v = new Visit(place, date, time, 30, &quot;&quot;);
+
+        allVisits.add(0, v);
+        adapter.notifyItemInserted(0);
+        rvVisits.scrollToPosition(0);
+        updateCount();
+    }</code></pre>
+<p><code>⁦%02d⁩</code> מוסיף אפס מוביל (9 הופך ל-09), וכך התאריך תמיד
+באורך קבוע. <code>⁦Locale.US⁩</code> מבטיח ספרות רגילות גם בטלפון עם שפה
+אחרת. <code>⁦scrollToPosition(0)⁩</code> מראה למשתמש את מה שהוסיף, אחרת
+הפריט עלול להיכנס מעל המסך בלי שיראו.</p>
+<p>והמונה:</p>
+<pre><code>    private void updateCount() {
+        tvCount.setText(getString(R.string.visits_count, allVisits.size()));
+    }</code></pre>
+<p><strong>עבודה (35).</strong> דף עבודה, תרגילים 9–10 (הוספה עם בדיקות
+תקינות, מחיקה עם אישור).</p>
+<p><strong>סיכום (10).</strong> טבלת <code>⁦notifyItem...⁩</code> (ברקע)
+על הלוח. התלמידים משלימים את העמודה הימנית.</p>
+<h3 id="שיעור-9-תרגול-recyclerview">שיעור 9: תרגול RecyclerView</h3>
+<p>עבודה עצמית. המורה בודק אצל כל תלמיד שלושה דברים: שורש השורה
+ב-<code>⁦wrap_content⁩</code>, <code>⁦else⁩</code> בכל <code>⁦if⁩</code> של
+עיצוב ב-<code>⁦onBindViewHolder⁩</code>, ו-<code>⁦notifyItem...⁩</code> אחרי
+כל שינוי. לתלמידים שסיימו: מיון הרשימה לפי שם או תאריך בלחיצה על כפתור
+(<code>⁦Collections.sort⁩</code> עם Comparator, ואז
+<code>⁦notifyDataSetChanged⁩</code>).</p>
+<h3 id="שיעור-10-משימת-סיכום">שיעור 10: משימת סיכום</h3>
+<p>התלמידים בונים את רשימת הקניות המלאה (משימת הסיכום בדף העבודה). בסוף
+השיעור, כל תלמיד מציג לשכן שלו ושלוש "הרחבות חיות" שהשכן בוחר מהרשימה
+בשקף u05-s13 (באגים נפוצים) או מהרשימה בפרק "קשר למחוון".</p>
+<h3 id="שיעור-11-חזרה-לבחינה">שיעור 11: חזרה לבחינה</h3>
+<p><strong>מהלך (90 דקות):</strong> "בוחן ותלמיד" בזוגות 50, שאלות
+תיאוריה בכיתה 25, כרטיס יציאה 15.</p>
+<p>בזוגות: אחד הבוחן, אחד התלמיד, ומתחלפים. הבוחן מבקש שינוי חי בקוד של
+השני: "תשנה את צבע הרקע של שורה שנקנתה", "תוסיף בשורה את הקטגוריה",
+"תגרום לביקור של יותר משעתיים להופיע בכתום". התלמיד צריך למצוא את המקום
+בקוד בלי עזרה. במפגש 8 המרצה הזכיר שהבוחן עשוי לבקש בדיוק שינויים כאלה
+("שנה את הרקע לצהוב").</p>
+<h2 id="מה-ישתבש">מה ישתבש</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תקלה</th>
+<th>מה רואים</th>
+<th>הסיבה</th>
+<th>התיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>קריסה ב-<code>⁦add⁩</code></td>
+<td><code>⁦NullPointerException⁩</code> בשורת
+<code>⁦allVisits.add⁩</code></td>
+<td>שכחו <code>⁦new ArrayList&lt;&gt;()⁩</code> לפני הלולאה</td>
+<td>לאתחל את הרשימה בתחילת הפעולה</td>
+</tr>
+<tr class="even">
+<td>הכפתור נעלם</td>
+<td>הרשימה תופסת את כל המסך</td>
+<td>גובה ListView הוא <code>⁦match_parent⁩</code> או
+<code>⁦wrap_content⁩</code></td>
+<td><code>⁦layout_height="0dp"⁩</code>
+ו-<code>⁦layout_weight="1"⁩</code></td>
+</tr>
+<tr class="odd">
+<td>רשימה ריקה בהרצה</td>
+<td>ב-Design ראו Item 1, Item 2</td>
+<td>הרמזים בעיצוב הם לא נתונים</td>
+<td>לחבר Adapter עם <code>⁦setAdapter⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦Stream closed⁩</code> בלחיצה שנייה</td>
+<td>לחיצה ראשונה עובדת, השנייה קורסת</td>
+<td>הזרם נפתח פעם אחת ב-<code>⁦initComponents⁩</code> ונסגר בלחיצה
+הראשונה</td>
+<td>לפתוח את הזרמים בתוך המאזין בכל לחיצה, לסגור ב-finally</td>
+</tr>
+<tr class="odd">
+<td>טקסט לא קריא</td>
+<td><code>⁦com.myschool.visitdiary.Visit@1f2c3⁩</code></td>
+<td>אין <code>⁦toString⁩</code> ב-Visit</td>
+<td>לעקוף את <code>⁦toString⁩</code></td>
+</tr>
+<tr class="even">
+<td><code>⁦NumberFormatException⁩</code></td>
+<td>קריסה או Toast בזמן קריאה</td>
+<td>שורה ריקה או מילה במקום מספר בקובץ, או שורה עודפת שהזיזה את כל
+הביקורים</td>
+<td>לבדוק את הקובץ, <code>⁦trim()⁩</code>, ו-catch</td>
+</tr>
+<tr class="odd">
+<td>ביקורים "זזים"</td>
+<td>השם מופיע בשדה הכתובת</td>
+<td>בקובץ יש שורה ריקה או ביקור עם ארבע שורות</td>
+<td>לתקן את הקובץ. פרומפט מדויק ל-Gemini</td>
+</tr>
+<tr class="even">
+<td><code>⁦R.raw.all_visits⁩</code> אדום</td>
+<td>שגיאת קומפילציה</td>
+<td>הקובץ לא בתיקיית raw, או בשם עם אות גדולה או רווח</td>
+<td>לשנות שם לאותיות קטנות וקו תחתון</td>
+</tr>
+<tr class="odd">
+<td>RecyclerView ריק לגמרי</td>
+<td>אין שגיאה, אין שורות</td>
+<td>שכחו <code>⁦setLayoutManager⁩</code>, או <code>⁦getItemCount⁩</code>
+מחזיר 0</td>
+<td>להוסיף <code>⁦LinearLayoutManager⁩</code>, להחזיר
+<code>⁦visits.size()⁩</code></td>
+</tr>
+<tr class="even">
+<td>רואים רק פריט אחד</td>
+<td>פריט אחד בכל המסך, גלילה מגלה עוד</td>
+<td>שורש <code>⁦row_visit.xml⁩</code> עם
+<code>⁦layout_height="match_parent"⁩</code></td>
+<td><code>⁦wrap_content⁩</code> בשורש השורה</td>
+</tr>
+<tr class="odd">
+<td>קריסה ב-<code>⁦onCreateViewHolder⁩</code></td>
+<td><code>⁦IllegalStateException: The specified child already has a parent⁩</code></td>
+<td><code>⁦inflate(..., parent, true)⁩</code></td>
+<td>הפרמטר השלישי <code>⁦false⁩</code></td>
+</tr>
+<tr class="even">
+<td>צבע "קופץ" בין שורות</td>
+<td>ביקור קצר מופיע באדום אחרי גלילה</td>
+<td><code>⁦if⁩</code> בלי <code>⁦else⁩</code>
+ב-<code>⁦onBindViewHolder⁩</code>, והשורה ממוחזרת</td>
+<td>לקבוע את שני המצבים</td>
+</tr>
+<tr class="odd">
+<td>שורה נמחקה אבל נשארת</td>
+<td>אחרי מחיקה המסך לא משתנה, לחיצות מציגות פריט אחר</td>
+<td>שכחו <code>⁦notifyItemRemoved⁩</code></td>
+<td>להודיע ל-Adapter אחרי כל שינוי</td>
+</tr>
+<tr class="even">
+<td>מחיקה מוחקת פריט לא נכון</td>
+<td>אחרי כמה מחיקות נמחק השכן</td>
+<td>שמרו <code>⁦position⁩</code> מ-<code>⁦onBindViewHolder⁩</code> בשדה של
+ה-ViewHolder</td>
+<td><code>⁦getBindingAdapterPosition()⁩</code> בזמן הלחיצה</td>
+</tr>
+<tr class="odd">
+<td>קריסה בפתיחת מסך הרשימה</td>
+<td><code>⁦RuntimeException: Don't call setOnClickListener for an AdapterView⁩</code></td>
+<td><code>⁦setOnClickListener⁩</code> על ListView</td>
+<td><code>⁦setOnItemClickListener⁩</code></td>
+</tr>
+<tr class="even">
+<td>לחיצה ארוכה פותחת שני חלונות</td>
+<td>גם פרטים וגם מחיקה</td>
+<td><code>⁦onLongClick⁩</code> מחזיר <code>⁦false⁩</code></td>
+<td>להחזיר <code>⁦true⁩</code></td>
+</tr>
+<tr class="odd">
+<td><code>⁦NullPointerException⁩</code> ב-<code>⁦findViewById⁩</code>
+בשורה</td>
+<td>קריסה בבניית ViewHolder</td>
+<td>ה-id לא קיים ב-<code>⁦row_visit.xml⁩</code> (קיים במסך אחר)</td>
+<td>לבדוק שה-id נמצא בקובץ השורה</td>
+</tr>
+<tr class="even">
+<td><code>⁦Cannot resolve symbol RecyclerView⁩</code></td>
+<td>הכול אדום</td>
+<td>חסרה התלות ב-Gradle</td>
+<td>להוסיף את שורת ה-<code>⁦implementation⁩</code> ו-Sync Now</td>
+</tr>
+<tr class="odd">
+<td>עברית נראית כסימני שאלה</td>
+<td><code>⁦???⁩</code> במקום טקסט</td>
+<td>הקובץ נשמר בקידוד אחר (למשל ב-Notepad ישן)</td>
+<td>לשמור את הקובץ ב-UTF-8</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שאלות-שהתלמידים-ישאלו">שאלות שהתלמידים ישאלו</h2>
+<p><strong>"למה ללמוד ListView אם יש RecyclerView?"</strong> ListView
+קצר: שלוש שורות והרשימה על המסך. הוא מצוין להבין את הרעיון של Adapter.
+RecyclerView נספר במחוון, ונותן שליטה מלאה בעיצוב. בפרויקט מותר להשתמש
+בשניהם, למשל ListView לרשימת הגדרות פשוטה.</p>
+<p><strong>"למה לא לשים את כל הנתונים ישר בקוד, במערך?"</strong> אפשר,
+אבל אז כל שינוי בנתונים הוא שינוי בקוד. בקובץ, Gemini יוצר 15 או 50
+פריטים בשנייה, ומחליפים קובץ בלי לגעת ב-Java.</p>
+<p><strong>"האם אפשר לכתוב לקובץ ב-raw?"</strong> לא. הוא בתוך ה-APK
+ולקריאה בלבד. לכתיבה יש קובץ פנימי (יחידה 6).</p>
+<p><strong>"למה צריך גם</strong> <code>⁦try⁩</code> <strong>בתוך</strong>
+<code>⁦finally⁩</code><strong>?"</strong> כי גם <code>⁦close()⁩</code> עלולה
+לזרוק <code>⁦IOException⁩</code>, ו-Java מחייבת לטפל בזה.</p>
+<p><strong>"מה זה</strong>
+<code>⁦&lt;VisitAdapter.VisitViewHolder&gt;⁩</code> <strong>בשורת
+ה-extends?"</strong> Generics, כמו <code>⁦ArrayList&lt;Visit&gt;⁩</code>.
+אומרים ל-RecyclerView.Adapter איזה סוג ViewHolder נשתמש בו, וכך
+<code>⁦onBindViewHolder⁩</code> מקבל את הסוג שלנו ולא סוג כללי.</p>
+<p><strong>"למה ה-ViewHolder בתוך ה-Adapter ולא בקובץ נפרד?"</strong>
+הוא שייך רק ל-Adapter הזה. מחלקה פנימית רואה את השדות של המחלקה החיצונית
+(כמו <code>⁦listener⁩</code>). מותר גם קובץ נפרד.</p>
+<p><strong>"למה</strong> <code>⁦getBindingAdapterPosition⁩</code>
+<strong>ולא</strong> <code>⁦position⁩</code>
+<strong>מ-</strong><code>⁦onBindViewHolder⁩</code><strong>?"</strong> כי
+אחרי מחיקה או הוספה המיקומים זזים, והשורה לא בהכרח מצוירת מחדש. המספר
+ששמרנו קודם כבר לא נכון.</p>
+<p><strong>"אפשר רשת במקום רשימה?"</strong> כן.
+<code>⁦new GridLayoutManager(context, 2)⁩</code> במקום
+<code>⁦LinearLayoutManager⁩</code>, ושום דבר אחר לא משתנה. זו הרחבה חיה
+מצוינת.</p>
+<p><strong>"איך עושים חיפוש ברשימה?"</strong> בונים רשימה חדשה רק עם
+הפריטים שמתאימים, מעבירים אותה ל-Adapter (או מנקים ומוסיפים לרשימה
+הקיימת) וקוראים ל-<code>⁦notifyDataSetChanged⁩</code>. ביחידה 6 החיפוש
+יעבור למסד, עם WHERE.</p>
+<h2 id="ai-בשיעור">AI בשיעור</h2>
+<ul>
+<li><strong>מותר ומומלץ:</strong> ליצור נתוני בדיקה עם Gemini ב-Android
+Studio. זו עבודה טכנית שאינה תכנות. דרשו מהתלמידים לשמור את הפרומפט שלהם
+בקובץ, כי במפגש 7 המרצה הדגיש שפרומפט טוב לוקח 10–15 דקות לכתוב, ושומרים
+אותו לשימוש חוזר.</li>
+<li><strong>בדיקת קוד:</strong> אחרי שהמסך עובד, התלמיד מדביק את המחלקה
+ושואל: "אני תלמיד בי"א, לא מתכנת מקצועי. האם במחלקה יש מקומות בעייתיים
+מבחינת ביצוע ואפשרויות קריסה? אם יש, תן הצעות לקוד נכון ובטוח יותר,
+והסבר בעברית ובמילים פשוטות." במפגש 7 זה מצא את באג הזרם הסגור.</li>
+<li><strong>Fix with AI ב-Logcat:</strong> מותר, בתנאי שהתלמיד יודע
+להסביר מה תוקן. כלל המרצה: השגיאה הראשונה ב-Logcat היא הסיבה, השאר נגררו
+ממנה. ובלשונו: "אם זה יקרה בבגרות, אכלת אותה".</li>
+<li><strong>להיזהר:</strong> כשמבקשים מ-AI "תכתוב לי RecyclerView", הוא
+כותב ב-Kotlin, עם ListAdapter ו-DiffUtil, או עם ViewBinding. צריך לכתוב
+בפרומפט "Java, RecyclerView.Adapter רגיל, בלי ViewBinding, אני תלמיד".
+קוד שהתלמיד לא מבין לא יעזור לו מול שאלה של "שליטה בקוד" (25 נקודות
+בבחינה).</li>
+<li>כל קטע שנוצר עם AI מסומן בהערה בקוד ובתיק הפרויקט.</li>
+</ul>
+<h2 id="קשר-למחוון-ולבחינה">קשר למחוון ולבחינה</h2>
+<ul>
+<li><strong>סעיף 6:</strong> RecyclerView הוא אחד מנושאי הבחירה (צריך
+שניים). הבוחן מצפה ל-Adapter מעוצב, לא לשורה עם TextView אחד.</li>
+<li><strong>סעיפים 3–4:</strong> רשימה עם לחיצה, לחיצה ארוכה, הוספה
+ומחיקה היא ממשק אינטראקטיבי ואירועים.</li>
+<li><strong>סעיף 12 (OOP):</strong> <code>⁦VisitsFile⁩</code> (הפרדת
+לוגיקה ותצוגה), ממשק משלך, מחלקה פנימית, ירושה
+מ-<code>⁦RecyclerView.Adapter⁩</code>.</li>
+<li><strong>סעיף 13:</strong> AlertDialog לאישור מחיקה ולהצגת
+פרטים.</li>
+<li><strong>סעיף 15 (מבני נתונים):</strong> <code>⁦ArrayList⁩</code> של
+עצמים, גישה לפי אינדקס.</li>
+</ul>
+<p>שאלות שבוחן יכול לשאול:</p>
+<ol type="1">
+<li><strong>"מה ההבדל בין</strong> <code>⁦onCreateViewHolder⁩</code>
+<strong>ל-</strong><code>⁦onBindViewHolder⁩</code><strong>?"</strong>
+הראשונה יוצרת שורה חדשה מה-XML, ונקראת רק כמה פעמים (כמספר השורות
+שנכנסות במסך ועוד קצת). השנייה ממלאת שורה קיימת בנתונים של פריט מסוים,
+ונקראת בכל פעם ששורה מופיעה בגלילה.</li>
+<li><strong>"למה צריך ViewHolder?"</strong> כדי לשמור את הרכיבים של
+השורה אחרי <code>⁦findViewById⁩</code> אחד. בלעדיו היינו מחפשים את הרכיבים
+מחדש בכל גלילה, וזה איטי.</li>
+<li><strong>"מחקתי פריט מהרשימה ולא ראיתי שינוי. למה?"</strong>
+ה-Adapter לא יודע שהרשימה השתנתה. צריך
+<code>⁦notifyItemRemoved(position)⁩</code> אחרי <code>⁦remove⁩</code>.</li>
+<li><strong>"איך הלחיצה על שורה מגיעה ל-Activity?"</strong> בבנאי של
+ה-ViewHolder יש <code>⁦setOnClickListener⁩</code> על
+<code>⁦itemView⁩</code>. הוא קורא לפעולה של ממשק שהגדרתי ב-Adapter.
+ה-Activity מימשה את הממשק ומחליטה מה לעשות.</li>
+<li><strong>"למה בחרת לקרוא מקובץ raw ולא ממסד?"</strong> (ביחידה הזאת:)
+כדי לבדוק את מסך הרשימה עם נתונים קבועים לפני שהמסד מוכן. בפרויקט הסופי
+הנתונים יבואו מהמסד, והקובץ יימחק או יישאר רק כמדריך למשתמש.</li>
+</ol>
+<h2 id="קבצי-הקוד">קבצי הקוד</h2>
+<p><code>⁦code/u05-visitlist/⁩</code> – יומן הביקורים, אפליקציית ההדגמה של
+היחידה (חבילה <code>⁦com.myschool.visitdiary⁩</code>):</p>
+<ul>
+<li><code>⁦app/src/main/AndroidManifest.xml⁩</code></li>
+<li><code>⁦java/.../MainActivity.java⁩</code> – מסך פתיחה עם שני
+כפתורים</li>
+<li><code>⁦java/.../ListVisitsActivity.java⁩</code> – שיעורים 1–3: קריאה
+מ-raw, ListView, לחיצה על פריט</li>
+<li><code>⁦java/.../VisitsFile.java⁩</code> – קריאת הקובץ כמחלקה
+נפרדת</li>
+<li><code>⁦java/.../VisitAdapter.java⁩</code> – Adapter, ViewHolder, ממשק
+לחיצה</li>
+<li><code>⁦java/.../RecyclerVisitsActivity.java⁩</code> – שיעורים 6–8:
+RecyclerView, פרטים, הוספה ומחיקה</li>
+<li><code>⁦java/.../Visit.java⁩</code> – הגרסה של יחידה 4 (מכילה Place),
+בלי שינוי</li>
+<li><code>⁦java/.../Place.java⁩</code>,
+<code>⁦java/.../AllConstants.java⁩</code> – העתק של המחלקות הקנוניות
+מ-<code>⁦code/_shared⁩</code></li>
+<li><code>⁦res/raw/all_visits.txt⁩</code> – 15 ביקורים לדוגמה</li>
+<li><code>⁦res/layout/activity_main.xml⁩</code>,
+<code>⁦activity_list_visits.xml⁩</code>,
+<code>⁦activity_recycler_visits.xml⁩</code>, <code>⁦row_visit.xml⁩</code>,
+<code>⁦row_simple.xml⁩</code></li>
+<li><code>⁦res/drawable/ic_visit.xml⁩</code>,
+<code>⁦res/values/strings.xml⁩</code>, <code>⁦colors.xml⁩</code>,
+<code>⁦themes.xml⁩</code></li>
+</ul>
+<p><code>⁦code/u05-shoppinglist/⁩</code> – פתרון אפליקציית התרגול, רשימת
+קניות (חבילה <code>⁦com.myschool.shoppinglist⁩</code>):
+<code>⁦Item.java⁩</code>, <code>⁦ItemsFile.java⁩</code>,
+<code>⁦ProductsActivity.java⁩</code> (ListView),
+<code>⁦ItemAdapter.java⁩</code>, <code>⁦ShoppingActivity.java⁩</code>
+(RecyclerView), <code>⁦MainActivity.java⁩</code>,
+<code>⁦res/raw/products.txt⁩</code>, וקובצי layout.</p>
+<p>בפרויקט המתגלגל: את שני מסכי הרשימה מוסיפים לאפליקציה של יחידה 4,
+ומחברים אותם בכפתורים מהמסך הראשי. בתיקייה של הערכה יש מסך פתיחה פשוט
+במקום כל מסכי יחידה 4, כדי שהאפליקציה תרוץ לבד.</p>
+
+</main></body></html>

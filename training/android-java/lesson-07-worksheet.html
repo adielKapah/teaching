@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 7: תפריטים, Fragments ועיצוב – דף עבודה</title><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-07-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-7-תפריטים-fragments-ועיצוב-דף-עבודה">יחידה 7: תפריטים,
+Fragments ועיצוב – דף עבודה</h1>
+<p>שם: ______ כיתה: ______</p>
+<p>בדף הזה תבנו את <strong>יומן אימונים</strong>: אפליקציה שבה רושמים
+אימונים (סוג, תאריך, דקות). זו לא אפליקציית יומן הביקורים מהשיעור, אלא
+אפליקציה משלכם. בסוף הדף יהיו בה תפריט בכל המסכים, מדריך למשתמש, מסך
+אודות, מסך ראשי אחד עם Fragments, ותמיכה במצב לילה.</p>
+<p>חבילה: <code>⁦com.myschool.workoutlog⁩</code>. תבנית Empty Views
+Activity, Java, minSdk 28. מוחקים את קוד ה-EdgeToEdge מ-onCreate.
+מאזינים מלאים (<code>⁦new View.OnClickListener() {...}⁩</code>), לא
+lambda.</p>
+<p>את רשימת האימונים שומרים בינתיים במחלקה <code>⁦WorkoutStore⁩</code> עם
+<code>⁦ArrayList⁩</code> סטטי (המורה ייתן לכם אותה). בפרויקט שלכם תשתמשו
+ב-HelpDB מיחידה 6.</p>
+<h2 id="תרגיל-1">תרגיל 1 ▂</h2>
+<p>לפניכם שלושה פריטים מקובץ תפריט. לכל פריט כתבו איפה הוא יופיע במסך:
+אייקון בפס העליון, בתוך שלוש הנקודות, או "תלוי".</p>
+<pre><code>&lt;item android:id=&quot;@+id/action_home&quot; android:icon=&quot;@drawable/ic_home&quot;
+    android:title=&quot;@string/menu_home&quot; app:showAsAction=&quot;always&quot; /&gt;
+&lt;item android:id=&quot;@+id/action_guide&quot; android:icon=&quot;@drawable/ic_help&quot;
+    android:title=&quot;@string/menu_guide&quot; app:showAsAction=&quot;never&quot; /&gt;
+&lt;item android:id=&quot;@+id/action_share&quot; android:icon=&quot;@drawable/ic_share&quot;
+    android:title=&quot;@string/menu_share&quot; app:showAsAction=&quot;ifRoom&quot; /&gt;</code></pre>
+<p>א. action_home: ____________</p>
+<p>ב. action_guide: ____________</p>
+<p>ג. action_share: ____________ ומתי הוא יעבור למקום השני?
+____________</p>
+<h2 id="תרגיל-2">תרגיל 2 ▂</h2>
+<p>מה יקרה כשמריצים את האפליקציה עם הקוד הבא? הסבירו במשפט אחד.</p>
+<pre><code>@Override
+public boolean onCreateOptionsMenu(Menu menu) {
+    getMenuInflater().inflate(R.menu.main_menu, menu);
+    return false;
+}</code></pre>
+<h2 id="תרגיל-3">תרגיל 3 ▂▄</h2>
+<p>מצאו את <strong>שלוש</strong> השגיאות. תלמיד רצה שהתפריט יפתח את מסך
+המדריך ואת מסך האודות.</p>
+<pre><code>@Override
+public boolean onOptionsItemSelected(MenuItem item) {
+    switch (item.getItemId()) {
+        case R.id.action_guide:
+            Intent intent = new Intent(this, GuideActivity.class);
+            break;
+        case R.id.action_about:
+            Intent intent2 = new Intent(this, AboutActivity.class);
+            startActivity(intent2);
+            break;
+    }
+    return true;
+}</code></pre>
+<p>רמז: אחת השגיאות היא שגיאת קומפילציה ב-Android Studio חדש, אחת היא
+שהמסך לא נפתח, ואחת היא שהתפריט "בולע" פריטים שלא שלו.</p>
+<h2 id="תרגיל-4">תרגיל 4 ▂▄</h2>
+<p>השלימו את <code>⁦BaseActivity⁩</code> של יומן האימונים. בתפריט שלושה
+פריטים: <code>⁦action_home⁩</code> (פותח MainActivity),
+<code>⁦action_guide⁩</code> (פותח GuideActivity),
+<code>⁦action_about⁩</code> (פותח AboutActivity). השתמשו בפעולה אחת
+<code>⁦openScreen⁩</code> שמקבלת את סוג המסך.</p>
+<pre><code>public class BaseActivity extends ____________ {
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        ____________________________________;
+        return ______;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.action_home) {
+            ____________________;
+            return true;
+        } else if (____________________) {
+            openScreen(GuideActivity.class);
+            return true;
+        } else if (id == R.id.action_about) {
+            ____________________;
+            return true;
+        }
+        return ____________________________;
+    }
+
+    protected void openScreen(Class&lt;?&gt; target) {
+        if (____________________) {
+            return; // already on this screen
+        }
+        Intent intent = new Intent(this, target);
+        ____________________;
+    }
+}</code></pre>
+<p>אחר כך: איזו שורה צריך לשנות ב-MainActivity כדי שיקבל את התפריט?
+____________________</p>
+<h2 id="תרגיל-5">תרגיל 5 ▂▄</h2>
+<p><strong>תכנון מסך (סקיצה).</strong> ציירו על דף את מסך "מדריך למשתמש"
+של יומן האימונים. לפחות 3 סעיפים (כותרת ותוכן). סמנו על הציור:</p>
+<ul>
+<li>איזה רכיב עוטף את הכל, ולמה (רמז: מה קורה כשהטקסט ארוך מהמסך?).</li>
+<li>איזה צבע מ-colors.xml לכותרות ואיזה לטקסט.</li>
+<li>גודל טקסט ב-sp לכותרת ולתוכן.</li>
+</ul>
+<p>כתבו את שלושת הסעיפים כמחרוזות ב-strings.xml (שמות:
+<code>⁦guide_head_1⁩</code>, <code>⁦guide_text_1⁩</code>...). אחר כך בנו את
+המסך באפליקציה.</p>
+<h2 id="תרגיל-6">תרגיל 6 ▂▄</h2>
+<p>השלימו את הפעולה <code>⁦showFragment⁩</code> ב-MainActivity. היא מחליפה
+את מה שמוצג ב-FrameLayout עם id <code>⁦fragmentContainer⁩</code>, ואם
+<code>⁦addToBackStack⁩</code> הוא true, מוסיפה את המעבר למחסנית.</p>
+<pre><code>public void showFragment(Fragment fragment, boolean addToBackStack) {
+    FragmentTransaction ft = ________________________________;
+    ft.____________(R.id.fragmentContainer, ________);
+    if (addToBackStack) {
+        ft.____________________;
+    }
+    ft.__________;
+}</code></pre>
+<p>כתבו מה קורה אם שוכחים את השורה האחרונה:
+____________________________</p>
+<h2 id="תרגיל-7">תרגיל 7 ▂▄</h2>
+<p>מה יקרה? במסך הראשי שני כפתורים: "האימונים שלי" ו"אימון חדש".
+הקוד:</p>
+<pre><code>bList.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        showFragment(new WorkoutListFragment(), false);
+    }
+});
+bAdd.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        showFragment(new AddWorkoutFragment(), false);
+    }
+});</code></pre>
+<p>המשתמש פתח את האפליקציה (הרשימה מוצגת), לחץ "אימון חדש", ואז לחץ על
+כפתור Back של הטלפון.</p>
+<p>א. מה הוא יראה? ____________________________</p>
+<p>ב. מה הוא ציפה לראות? ____________________________</p>
+<p>ג. איזה שינוי אחד בקוד מתקן את זה? ____________________________</p>
+<h2 id="תרגיל-8">תרגיל 8 ▂▄</h2>
+<p>כתבו <code>⁦WorkoutDetailsFragment⁩</code> שמציג אימון אחד: סוג, תאריך,
+דקות והערות, וכפתור "חזרה" שמחזיר לרשימה.</p>
+<ul>
+<li>כתבו פעולה סטטית <code>⁦newInstance(Workout w)⁩</code> ששמה את האימון
+ב-Bundle עם המפתח <code>⁦AllConstants.KEY_WORKOUT⁩</code>.</li>
+<li>ב-onCreateView פתחו את ה-Bundle עם <code>⁦getArguments()⁩</code>.</li>
+<li>כפתור "חזרה":
+<code>⁦getParentFragmentManager().popBackStack()⁩</code>.</li>
+<li>מה צריך להיות נכון במחלקה <code>⁦Workout⁩</code> כדי שתוכלו לשים אותה
+ב-Bundle? ____________</li>
+</ul>
+<p>ב-WorkoutListFragment, לחיצה על אימון ברשימה פותחת את הפרטים עם
+<code>⁦showFragment(WorkoutDetailsFragment.newInstance(...), true)⁩</code>.</p>
+<h2 id="תרגיל-9">תרגיל 9 ▂▄▆</h2>
+<p>הוסיפו לרשימת האימונים <strong>לחיצה ארוכה</strong> שפותחת PopupMenu
+עם שני פריטים: "פרטים" ו"מחיקה".</p>
+<ul>
+<li>קובץ <code>⁦res/menu/workout_popup.xml⁩</code>.</li>
+<li><code>⁦setOnItemLongClickListener⁩</code> שמחזיר
+<code>⁦true⁩</code>.</li>
+<li>"מחיקה" פותחת AlertDialog עם כפתור "כן, למחוק" וכפתור "ביטול". רק
+אחרי אישור: <code>⁦WorkoutStore.remove(...)⁩</code>, Toast, ורענון
+הרשימה.</li>
+</ul>
+<p>שאלה: מה יקרה אם <code>⁦onItemLongClick⁩</code> יחזיר
+<code>⁦false⁩</code>? ____________________________</p>
+<h2 id="תרגיל-10">תרגיל 10 ▂▄</h2>
+<p>מצאו את הבעיה. תלמידה בדקה את האפליקציה שלה במצב לילה, והכותרת
+"נעלמה".</p>
+<pre><code>&lt;TextView
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:text=&quot;@string/list_title&quot;
+    android:textColor=&quot;#000000&quot;
+    android:background=&quot;@color/screen_bg&quot; /&gt;</code></pre>
+<p>ובקובץ <code>⁦res/values-night/colors.xml⁩</code> יש:
+<code>⁦&lt;color name="screen_bg"&gt;#101410&lt;/color&gt;⁩</code>.</p>
+<p>א. למה הכותרת נעלמה? ____________________________</p>
+<p>ב. תקנו: מה כותבים ב-<code>⁦textColor⁩</code>, ומה מוסיפים
+ל-<code>⁦values/colors.xml⁩</code>
+ול-<code>⁦values-night/colors.xml⁩</code>?</p>
+<p>ג. למה עדיף לקרוא לצבע <code>⁦text_main⁩</code> ולא <code>⁦black⁩</code>?
+____________________________</p>
+<h2 id="תרגיל-11">תרגיל 11 ▂▄</h2>
+<p><strong>הסבר לבוחן.</strong> כתבו תשובה של 3–5 משפטים, כאילו בוחן שאל
+אתכם בבחינה בעל פה:</p>
+<p>א. "למה יש לך מחלקה BaseActivity שלא מופיעה ב-Manifest?"</p>
+<p>ב. "למה בחרת ב-Fragments ולא בעוד Activities?"</p>
+<h2 id="משימת-סיכום">משימת סיכום ▂▄▆</h2>
+<p>בנו את <strong>יומן אימונים</strong> המלא:</p>
+<ol type="1">
+<li><strong>תפריט</strong> בכל המסכים דרך <code>⁦BaseActivity⁩</code>: מסך
+ראשי, מדריך למשתמש, אודות. לפחות פריט אחד עם אייקון (Vector Asset)
+ו-<code>⁦ifRoom⁩</code>.</li>
+<li><strong>MainActivity</strong> עם שני כפתורים ו-FrameLayout:
+<ul>
+<li>"האימונים שלי": WorkoutListFragment (בלי מחסנית).</li>
+<li>"אימון חדש": AddWorkoutFragment (עם מחסנית). שלושה שדות: סוג (חובה),
+דקות (מספר בין 1 ל-600), הערות. בדיקות תקינות עם <code>⁦setError⁩</code>.
+התאריך: היום, בפורמט <code>⁦yyyy-MM-dd⁩</code>. אחרי שמירה: Toast וחזרה
+לרשימה עם <code>⁦popBackStack⁩</code>.</li>
+</ul></li>
+<li><strong>WorkoutDetailsFragment</strong> עם Bundle (תרגיל 8),
+ו-<strong>PopupMenu</strong> עם מחיקה (תרגיל 9).</li>
+<li><strong>GuideActivity</strong> (תרגיל 5)
+ו-<strong>AboutActivity</strong> (שם, גרסה, מי כתב).</li>
+<li><strong>עיצוב:</strong> אין אף <code>⁦#⁩</code> בקובצי layout. כל צבע
+ב-colors.xml וגם ב-values-night. צלמו מסך במצב יום ובמצב לילה.</li>
+<li><strong>קבוצת מיקוד:</strong> תנו לחבר לנסות את האפליקציה רק לפי
+המדריך. כתבו שני דברים שהוא נתקע בהם ומה תיקנתם.</li>
+</ol>
+<p>הגישו: תיקיית הפרויקט, שני צילומי מסך (יום ולילה), ותשובה לסעיף
+6.</p>
+
+</main></body></html>

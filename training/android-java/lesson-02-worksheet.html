@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 2: Java מאחורי המסך – דף עבודה</title><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-02-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-2-java-מאחורי-המסך-דף-עבודה">יחידה 2: Java מאחורי המסך –
+דף עבודה</h1>
+<p>שם: ______________ כיתה: ______</p>
+<p>ביחידה 1 בניתם את המסך של <strong>"קוביית משחק"</strong> (חבילה
+<code>⁦com.myschool.dicegame⁩</code>). עכשיו מוסיפים לו לוגיקה: הטלת
+קובייה, תמונה לפי הערך, הודעות, נעילה בזמן ההטלה, ובחירה של מספר
+הקוביות. פתחו את הפרויקט שלכם מיחידה 1.</p>
+<p>תזכורת לשמות: <code>⁦tv⁩</code> ל-TextView, <code>⁦b⁩</code> ל-Button,
+<code>⁦iv⁩</code> ל-ImageView, <code>⁦sb⁩</code> ל-SeekBar. כל
+<code>⁦findViewById⁩</code> בתוך <code>⁦initComponents()⁩</code>. טקסטים
+ב-strings.xml.</p>
+<p>רמת הקושי מסומנת בפסים ליד מספר התרגיל.</p>
+<h2 id="תרגיל-1">תרגיל 1 ▂</h2>
+<p>מה יקרה כשלוחצים על הכפתור?</p>
+<pre><code>Random rnd = new Random();
+...
+bRoll.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        int d = rnd.nextInt(6) + 1;
+        tvResult.setText(&quot;&quot; + d);
+    }
+});</code></pre>
+<p>א. אילו ערכים יכולים להופיע ב-<code>⁦tvResult⁩</code>? כתבו את
+כולם.</p>
+<p>ב. מה ישתנה אם נמחק את <code>⁦+ 1⁩</code>?</p>
+<p>ג. כתבו שורה שמגרילה מספר מ-10 עד 20 (כולל שניהם).</p>
+<p>ד. תלמיד אומר: "הקוד בתוך <code>⁦onClick⁩</code> רץ כשהאפליקציה עולה."
+האם הוא צודק? הסבירו.</p>
+<h2 id="תרגיל-2">תרגיל 2 ▂</h2>
+<p>השלימו את "שלושת צעדי הברזל" עבור שלושה רכיבים במסך של "קוביית
+משחק".</p>
+<p>ב-XML (צעד 1):</p>
+<pre><code>&lt;ImageView
+    android:id=&quot;@+id/________&quot;
+    ... /&gt;
+
+&lt;TextView
+    android:id=&quot;@+id/tvResult&quot;
+    ... /&gt;
+
+&lt;Button
+    android:id=&quot;@+id/________&quot;
+    ... /&gt;</code></pre>
+<p>ב-Java (צעדים 2 ו-3):</p>
+<pre><code>public class MainActivity extends AppCompatActivity {
+
+    ________ ivDice1;
+    TextView ________;
+    Button bRoll;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        ________();
+    }
+
+    private void initComponents() {
+        ivDice1 = findViewById(________);
+        tvResult = ________(R.id.tvResult);
+        bRoll = findViewById(R.id.bRoll);
+    }
+}</code></pre>
+<h2 id="תרגיל-3">תרגיל 3 ▂▄</h2>
+<p><strong>מצאו את השגיאה.</strong> הקוד הזה מתקמפל בלי שגיאה אדומה, אבל
+בלחיצה הראשונה האפליקציה קורסת. ב-Logcat מופיע:</p>
+<pre><code>FATAL EXCEPTION: main
+Process: com.myschool.dicegame, PID: 12345
+android.content.res.Resources$NotFoundException: String resource ID #0x4
+    at android.content.res.Resources.getText(Resources.java:...)
+    at android.widget.TextView.setText(TextView.java:...)
+    at com.myschool.dicegame.MainActivity$1.onClick(MainActivity.java:41)</code></pre>
+<pre><code>public void onClick(View v) {
+    int d = rnd.nextInt(6) + 1;
+    tvResult.setText(d);
+}</code></pre>
+<p>א. מה השורה בקוד שקרסה? איך יודעים את זה מה-Logcat?</p>
+<p>ב. מה זה <code>⁦#0x4⁩</code> בהודעה? (רמז: מה היה ערך
+<code>⁦d⁩</code>?)</p>
+<p>ג. הסבירו למה זו קריסה ולא שגיאת קומפילציה, ותקנו בשתי דרכים.</p>
+<p>ד. בשורה הזו יש int, והיא <strong>לא</strong> קורסת. למה?</p>
+<pre><code>tvResult.setText(R.string.no_result);</code></pre>
+<h2 id="תרגיל-4">תרגיל 4 ▂</h2>
+<p>א. כתבו Toast שמציג "שש!" כשהקובייה יצאה 6. הטקסט צריך להיות
+ב-strings.xml. כתבו גם את השורה ב-strings.xml.</p>
+<p>ב. בקוד הזה, שנמצא בתוך <code>⁦onClick⁩</code>, יש שתי בעיות. מצאו
+ותקנו.</p>
+<pre><code>if (d == 6) {
+    Toast.makeText(this, R.string.msg_six, Toast.LENGTH_SHORT);
+}</code></pre>
+<p>ג. אפשר לקבוע שה-Toast יוצג 5 שניות? אם לא, מה האפשרויות?</p>
+<h2 id="תרגיל-5">תרגיל 5 ▂▄</h2>
+<p><strong>CountDownTimer.</strong></p>
+<pre><code>bRoll.setEnabled(false);
+new CountDownTimer(3000, 1000) {
+    @Override
+    public void onTick(long millisUntilFinished) {
+        tvResult.setText(&quot;&quot; + millisUntilFinished / 1000);
+    }
+
+    @Override
+    public void onFinish() {
+        bRoll.setEnabled(true);
+        tvResult.setText(&quot;&quot; + (rnd.nextInt(6) + 1));
+    }
+}.start();</code></pre>
+<p>א. מה המשתמש רואה מהרגע שהוא לוחץ ועד שהכפתור חוזר לעבוד? תארו לפי
+הזמן.</p>
+<p>ב. מה יקרה אם נמחק את <code>⁦.start()⁩</code>?</p>
+<p>ג. מה יקרה אם נכתוב <code>⁦new CountDownTimer(3, 1)⁩</code>?</p>
+<p>ד. תלמיד כתב <code>⁦new CountDownTimer(3000, 1000) {}⁩</code> וקיבל קו
+אדום. מה חסר, ואיך הסטודיו יכול להשלים את זה בשבילו?</p>
+<h2 id="תרגיל-6">תרגיל 6 ▂▄</h2>
+<p><strong>visibility.</strong> ב-LinearLayout אנכי יש, לפי הסדר: כותרת,
+<code>⁦ivDice1⁩</code>, <code>⁦tvResult⁩</code>, כפתור.</p>
+<p>א. השלימו את הטבלה:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מצב של <code>⁦ivDice1⁩</code></th>
+<th>רואים את התמונה?</th>
+<th><code>⁦tvResult⁩</code> זז למעלה?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⁦View.VISIBLE⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>⁦View.INVISIBLE⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>⁦View.GONE⁩</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>ב. לכל מצב, האם הייתם בוחרים <code>⁦invisible⁩</code> או
+<code>⁦gone⁩</code>? נמקו.</p>
+<ol type="1">
+<li>תמונה של קובייה שנייה, שמופיעה רק כשבוחרים שתי קוביות. הקוביות בשורה
+אחת זו ליד זו.</li>
+<li>תמונה של גביע מתחת לתוצאה, שמופיעה רק כשיוצא 6. לא רוצים שהכפתורים
+יזוזו.</li>
+</ol>
+<p>ג. כתבו את השורה ב-Java שמחליפה את התמונה ב-<code>⁦ivDice1⁩</code>
+לתמונה <code>⁦dice_3⁩</code>.</p>
+<h2 id="תרגיל-7">תרגיל 7 ▂▄</h2>
+<p><strong>SeekBar למספר הקוביות.</strong> במסך יש עכשיו שלוש קוביות
+בשורה (<code>⁦ivDice1⁩</code>, <code>⁦ivDice2⁩</code>,
+<code>⁦ivDice3⁩</code>), TextView בשם <code>⁦tvCount⁩</code>, ו-SeekBar בשם
+<code>⁦sbDice⁩</code> עם <code>⁦min="1"⁩</code>, <code>⁦max="3"⁩</code>.</p>
+<p>א. השלימו את המאזין, כך ש-<code>⁦count⁩</code> יקבל את הערך של
+ה-SeekBar ותיקרא הפעולה <code>⁦showCount()⁩</code>.</p>
+<pre><code>sbDice.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+    @Override
+    public void onProgressChanged(SeekBar seekBar, int ________, boolean fromUser) {
+        ________ = progress;
+        ________;
+    }
+
+    @Override
+    public void onStartTrackingTouch(SeekBar seekBar) {
+    }
+
+    @Override
+    public void onStopTrackingTouch(SeekBar seekBar) {
+    }
+});</code></pre>
+<p>ב. כתבו את הפעולה <code>⁦showCount()⁩</code>: היא מציגה
+ב-<code>⁦tvCount⁩</code> את מספר הקוביות (עם תבנית <code>⁦%1$d⁩</code>
+ב-strings.xml), ומסתירה את הקוביות שלא בשימוש עם <code>⁦GONE⁩</code>.</p>
+<p>ג. למה יש שלוש פעולות במאזין, אם משתמשים רק באחת?</p>
+<h2 id="תרגיל-8">תרגיל 8 ▂▄▆</h2>
+<p><strong>הסבר לבוחן.</strong> ענו בעל פה לחבר, ואחר כך בכתב, 2–4
+משפטים לכל שאלה.</p>
+<p>א. "למה הגדרת את <code>⁦context⁩</code> כשדה, ולא כתבת
+<code>⁦this⁩</code> בתוך ה-Toast?"</p>
+<p>ב. "מה ההבדל בין השורה <code>⁦bRoll.setOnClickListener(...)⁩</code>
+לבין הקוד שבתוך <code>⁦onClick⁩</code>? מתי כל אחד רץ?"</p>
+<p>ג. "למה כל ה-<code>⁦findViewById⁩</code> נמצאים
+ב-<code>⁦initComponents⁩</code>, ולמה הקריאה אליה אחרי
+<code>⁦setContentView⁩</code>?"</p>
+<h2 id="תרגיל-9">תרגיל 9 ▂▄</h2>
+<p><strong>בנייה, שלב 1.</strong> הוסיפו ל"קוביית משחק" (קובייה אחת
+בלבד):</p>
+<ol type="1">
+<li>שדות ו-<code>⁦initComponents()⁩</code> לכל הרכיבים שיש להם id.</li>
+<li>שדה <code>⁦Context context = MainActivity.this;⁩</code> ושדה
+<code>⁦Random rnd⁩</code>.</li>
+<li>מערך של מספרי התמונות:
+<code>⁦int[] faces = {R.drawable.dice_1, ..., R.drawable.dice_6};⁩</code>
+(צריך שש תמונות ב-drawable).</li>
+<li>לחיצה על "הטל": מגרילה 1 עד 6, מציגה את המספר
+ב-<code>⁦tvResult⁩</code>, ומחליפה את התמונה ב-<code>⁦ivDice1⁩</code> לפי
+המערך.</li>
+<li>לחיצה על "איפוס": מחזירה סימן שאלה ותמונה של 6.</li>
+</ol>
+<p>שאלה: מה יקרה אם תכתבו <code>⁦faces[d]⁩</code> במקום
+<code>⁦faces[d - 1]⁩</code>? מתי בדיוק זה יקרוס?</p>
+<h2 id="תרגיל-10">תרגיל 10 ▂▄▆</h2>
+<p><strong>מה יקרה?</strong> לכל קטע, כתבו מה יקרה כשמריצים או לוחצים,
+ולמה.</p>
+<p>א.</p>
+<pre><code>Context context;   // a field, declared without a value
+...
+private void initComponents() {
+    Context context = MainActivity.this;
+    bRoll = findViewById(R.id.bRoll);
+}</code></pre>
+<p>(ה-Toast שבתוך <code>⁦onClick⁩</code> משתמש
+ב-<code>⁦context⁩</code>.)</p>
+<p>ב.</p>
+<pre><code>protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    initComponents();
+    setContentView(R.layout.activity_main);
+    tvResult.setText(R.string.no_result);
+}</code></pre>
+<p>ג.</p>
+<pre><code>int count = 1;
+...
+public void onStopTrackingTouch(SeekBar seekBar) {
+    showCount();
+}</code></pre>
+<p>(ב-<code>⁦onProgressChanged⁩</code> לא כתוב כלום.)</p>
+<h2 id="תרגיל-11">תרגיל 11 ▂▄▆</h2>
+<p><strong>lambda.</strong></p>
+<p>א. כתבו מחדש את המאזין מתרגיל 1 כ-lambda.</p>
+<p>ב. למה אפשר לכתוב lambda למאזין של הכפתור, ואי אפשר למאזין של
+ה-SeekBar?</p>
+<p>ג. בכיתה כותבים מאזין מלא. תנו סיבה אחת לכך, ומצב אחד שבו כדאי להכיר
+lambda.</p>
+<h2 id="משימת-סיכום">משימת סיכום ▂▄▆</h2>
+<p>השלימו את "קוביית משחק":</p>
+<ol type="1">
+<li>SeekBar לבחירת 1 עד 3 קוביות. קוביות שלא בשימוש מוסתרות עם
+<code>⁦GONE⁩</code>. מספר הקוביות מוצג ב-<code>⁦tvCount⁩</code>.</li>
+<li>לחיצה על "הטל" נועלת את שני הכפתורים, ומפעילה CountDownTimer של
+שנייה. בכל 100 מילישניות כל קובייה מציגה פרצוף אקראי ("אנימציה").</li>
+<li>בסוף הטיימר: מגרילים את הערכים האמיתיים, מציגים את התמונות, ומציגים
+ב-<code>⁦tvResult⁩</code> את <strong>סכום</strong> הקוביות שבשימוש. אחר כך
+משחררים את הכפתורים.</li>
+<li>Toast: "שש!" כשיש קובייה אחת והיא 6. "כל הקוביות שוות!" כשיש 2 או 3
+קוביות וכולן שוות.</li>
+<li>"איפוס": סימן שאלה, כל התמונות 6, וה-SeekBar חוזר ל-1.</li>
+<li>כל הטקסטים ב-strings.xml, כל <code>⁦findViewById⁩</code>
+ב-<code>⁦initComponents⁩</code>, מאזינים מלאים (לא lambda).</li>
+<li>הקוד מחולק לפעולות: לפחות <code>⁦initComponents⁩</code>,
+<code>⁦showCount⁩</code>, <code>⁦roll⁩</code> ו-<code>⁦reset⁩</code>.</li>
+</ol>
+<p>הגישו: את <code>⁦MainActivity.java⁩</code>, את
+<code>⁦activity_main.xml⁩</code>, ואת <code>⁦strings.xml⁩</code>. בנוסף,
+כתבו שתי "הרחבות חיות" שבוחן היה יכול לבקש מכם באפליקציה הזו, ואיך הייתם
+מבצעים כל אחת.</p>
+
+</main></body></html>

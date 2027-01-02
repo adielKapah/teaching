@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 5: רשימות – פתרונות ומחוון</title><link rel="stylesheet" href="../../../assets/style.css"><link rel="manifest" href="../../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../../index.html">דף הבית</a> › <a href="../../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-05-solutions.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-5-רשימות-פתרונות-ומחוון">יחידה 5: רשימות – פתרונות
+ומחוון</h1>
+<p>הפתרון המלא של אפליקציית התרגול נמצא בתיקייה
+<code>⁦code/u05-shoppinglist/⁩</code> (חבילה
+<code>⁦com.myschool.shoppinglist⁩</code>) ועובר קומפילציה. הקוד כאן לקוח
+משם. סך הניקוד לתרגילים 1–11: 100 נקודות. משימת הסיכום נבדקת בנפרד, גם
+היא מתוך 100.</p>
+<h2 id="תרגיל-1-6-נקודות">תרגיל 1 (6 נקודות)</h2>
+<p>א–ב. התיקייה והקובץ. הקובץ המלא נמצא
+ב-<code>⁦res/raw/products.txt⁩</code> (15 שורות). פרומפט טוב לדוגמה:</p>
+<pre><code>צור 15 מוצרים לרשימת קניות של משפחה. כל מוצר בשורה אחת, בלי מספור ובלי שורות ריקות,
+בפורמט: שם;כמות;קטגוריה. הכמות מספר שלם בין 1 ל-12.
+קטגוריות אפשריות: מקרר, ירקות, פירות, מאפים, יבש, ניקיון.</code></pre>
+<p>ג.</p>
+<ol type="1">
+<li>לא. הקובץ נארז בתוך ה-APK והוא לקריאה בלבד בזמן ריצה. המתכנת יוצר
+אותו, האפליקציה רק קוראת. (2 נק')</li>
+<li>בשם של קובץ משאב מותרות רק אותיות קטנות באנגלית, ספרות וקו תחתון, כי
+ממנו נוצר הקבוע <code>⁦R.raw.products_list⁩</code>. רווח ואות גדולה
+אסורים. (2 נק')</li>
+<li>למשל: מדריך למשתמש, רשימת ערים, טבלת כוכבי לכת, שאלות של חידון,
+מילון. (2 נק', נקודה לכל דוגמה)</li>
+</ol>
+<p><strong>טעויות צפויות:</strong> הקובץ נוצר בתיקייה <code>⁦res⁩</code>
+ולא בתוך <code>⁦raw⁩</code>; שורה ריקה בסוף הקובץ (הקוד שלנו מדלג עליה כי
+אין בה 3 חלקים); Gemini הוסיף מספור או כותרת.</p>
+<h2 id="תרגיל-2-9-נקודות-3-לכל-שגיאה">תרגיל 2 (9 נקודות, 3 לכל
+שגיאה)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מספר</th>
+<th>השגיאה</th>
+<th>מה קורה בגללה</th>
+<th>התיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>אין <code>⁦products = new ArrayList&lt;&gt;()⁩</code></td>
+<td><code>⁦NullPointerException⁩</code> ב-<code>⁦add⁩</code> בלחיצה
+הראשונה</td>
+<td>לאתחל את הרשימה בתחילת <code>⁦onClick⁩</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>הזרם נפתח פעם אחת ב-<code>⁦initComponents⁩</code> ונסגר ב-finally</td>
+<td>בלחיצה השנייה <code>⁦IOException: Stream closed⁩</code></td>
+<td>לפתוח את הזרמים בתוך <code>⁦onClick⁩</code>, בכל לחיצה</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>⁦readLine()⁩</code> נקראת פעמיים בכל סיבוב</td>
+<td>כל שורה שנייה "נבלעת" בתנאי של הלולאה, וחצי מהמוצרים חסרים. בקובץ עם
+מספר אי זוגי של שורות <code>⁦split⁩</code> נקרא על <code>⁦null⁩</code>
+וקורס</td>
+<td>לקרוא לשורה משתנה לפני הלולאה, ובסוף כל סיבוב</td>
+</tr>
+</tbody>
+</table>
+<p>נקודת בונוס (לא חובה): אין טיפול
+ב-<code>⁦NumberFormatException⁩</code>. שורה עם כמות שאינה מספר תקריס את
+האפליקציה.</p>
+<p>הקוד המתוקן (כך בדיוק בנויה הפעולה
+<code>⁦ItemsFile.readFromRaw⁩</code>, ראו תרגיל 4).</p>
+<p><strong>טעויות צפויות:</strong> תלמידים מזהים רק את השגיאה הראשונה,
+כי היא היחידה שמקריסה מיד. כוונו אותם להריץ, לתקן, ולהריץ שוב.</p>
+<h2 id="תרגיל-3-6-נקודות">תרגיל 3 (6 נקודות)</h2>
+<p>סקיצה נכונה (4 נק'):</p>
+<ul>
+<li>LinearLayout אנכי, <code>⁦match_parent⁩</code> בשני הכיוונים,
+padding.</li>
+<li>ListView <code>⁦lvProducts⁩</code>:
+<code>⁦layout_width="match_parent"⁩</code>,
+<code>⁦layout_height="0dp"⁩</code>, <code>⁦layout_weight="1"⁩</code>.</li>
+<li>Button <code>⁦bLoad⁩</code>: <code>⁦match_parent⁩</code>
+ו-<code>⁦wrap_content⁩</code>, בלי משקל.</li>
+</ul>
+<p>התשובה לשאלה (2 נק'): עם <code>⁦wrap_content⁩</code> ה-ListView מבקש
+גובה לכל הפריטים שלו, ותופס את כל המסך. הכפתור נדחף מתחת לקצה ולא נראה.
+צריך <code>⁦layout_height="0dp"⁩</code> ו-<code>⁦layout_weight="1"⁩</code>:
+הכפתור מקבל את מה שהוא צריך, והרשימה את מה שנשאר.</p>
+<p>ה-XML המלא נמצא ב-<code>⁦res/layout/activity_products.xml⁩</code>:</p>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    android:orientation=&quot;vertical&quot;
+    android:padding=&quot;16dp&quot;&gt;
+
+    &lt;ListView
+        android:id=&quot;@+id/lvProducts&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;0dp&quot;
+        android:layout_weight=&quot;1&quot;
+        android:divider=&quot;@color/divider_gray&quot;
+        android:dividerHeight=&quot;1dp&quot; /&gt;
+
+    &lt;Button
+        android:id=&quot;@+id/bLoad&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:text=&quot;@string/load_products&quot; /&gt;
+&lt;/LinearLayout&gt;</code></pre>
+<h2 id="תרגיל-4-12-נקודות">תרגיל 4 (12 נקודות)</h2>
+<p><strong>המחלקה</strong> <code>⁦Item⁩</code> (3 נק'):</p>
+<pre><code>package com.myschool.shoppinglist;
+
+// One product in the shopping list.
+public class Item {
+    private String name;
+    private int quantity;
+    private String category;
+    private boolean bought;
+
+    public Item(String name, int quantity, String category) {
+        this.name = name;
+        this.quantity = quantity;
+        this.category = category;
+        this.bought = false;
+    }
+
+    public String getName() { return name; }
+    public int getQuantity() { return quantity; }
+    public String getCategory() { return category; }
+    public boolean isBought() { return bought; }
+    public void setBought(boolean bought) { this.bought = bought; }
+
+    @Override
+    public String toString() {
+        return name + &quot; x&quot; + quantity;
+    }
+}</code></pre>
+<p><strong>המחלקה</strong> <code>⁦ItemsFile⁩</code> (5 נק'):
+<code>⁦split⁩</code>, בדיקה של 3 חלקים, try-catch פנימי לכמות כדי לדלג רק
+על השורה השבורה, סגירה ב-finally.</p>
+<pre><code>// Reads products.txt: one product in each line, fields separated by &#39;;&#39; (name;quantity;category)
+public class ItemsFile {
+
+    private static final String TAG = &quot;ItemsFile&quot;;
+
+    public static ArrayList&lt;Item&gt; readFromRaw(Context context, int rawId) {
+        ArrayList&lt;Item&gt; list = new ArrayList&lt;&gt;();
+        BufferedReader br = null;
+        try {
+            br = new BufferedReader(new InputStreamReader(
+                    context.getResources().openRawResource(rawId)));
+            String line = br.readLine();
+            while (line != null) {
+                String[] parts = line.split(&quot;;&quot;);
+                if (parts.length == 3) {
+                    try {
+                        int qty = Integer.parseInt(parts[1].trim());
+                        list.add(new Item(parts[0].trim(), qty, parts[2].trim()));
+                    } catch (NumberFormatException e) {
+                        Log.w(TAG, &quot;bad quantity in line: &quot; + line); // skip only this line
+                    }
+                } else {
+                    Log.w(TAG, &quot;bad line: &quot; + line);
+                }
+                line = br.readLine();
+            }
+        } catch (IOException e) {
+            Log.e(TAG, &quot;cannot read file&quot;, e);
+        } finally {
+            try {
+                if (br != null) {
+                    br.close();
+                }
+            } catch (IOException e) {
+                Log.e(TAG, &quot;cannot close file&quot;, e);
+            }
+        }
+        return list;
+    }
+}</code></pre>
+<p><strong>המסך</strong> <code>⁦ProductsActivity⁩</code> (4 נק'), החלק של
+הטעינה:</p>
+<pre><code>public class ProductsActivity extends AppCompatActivity {
+
+    Context context = ProductsActivity.this;
+    ListView lvProducts;
+    Button bLoad;
+    ArrayList&lt;Item&gt; products;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_products);
+        initComponents();
+    }
+
+    private void initComponents() {
+        lvProducts = findViewById(R.id.lvProducts);
+        bLoad = findViewById(R.id.bLoad);
+        products = new ArrayList&lt;&gt;();
+
+        bLoad.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                products = ItemsFile.readFromRaw(context, R.raw.products);
+                if (products.isEmpty()) {
+                    Toast.makeText(context, R.string.read_error, Toast.LENGTH_LONG).show();
+                }
+                // ArrayAdapter&lt;Item&gt; shows item.toString() in each row
+                ArrayAdapter&lt;Item&gt; adapter = new ArrayAdapter&lt;&gt;(context, R.layout.row_simple, products);
+                lvProducts.setAdapter(adapter);
+            }
+        });</code></pre>
+<p>הקובץ <code>⁦row_simple.xml⁩</code> הוא TextView אחד (העתק של הקובץ
+המוכן של גוגל, <code>⁦android.R.layout.simple_list_item_1⁩</code>). מותר
+גם להשתמש בקובץ של גוגל ישירות.</p>
+<p><strong>טעויות צפויות:</strong> <code>⁦split(";")⁩</code> על שורה עם
+רווחים מסביב לנקודה-פסיק (לכן <code>⁦trim()⁩</code>);
+<code>⁦parts[1]⁩</code> בלי <code>⁦Integer.parseInt⁩</code>; try-catch אחד
+על כל הלולאה, כך שמוצר שבור עוצר את כל הקריאה; <code>⁦toString⁩</code> לא
+נכתב, ובשורות מופיע <code>⁦com.myschool.shoppinglist.Item@...⁩</code>.</p>
+<h2 id="תרגיל-5-7-נקודות">תרגיל 5 (7 נקודות)</h2>
+<p>הקוד (4 נק'):</p>
+<pre><code>        lvProducts.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView&lt;?&gt; parent, View view, int position, long id) {
+                Item item = products.get(position);
+                AlertDialog.Builder adb = new AlertDialog.Builder(context);
+                adb.setTitle(R.string.product_details);
+                adb.setMessage(getString(R.string.details_format,
+                        item.getName(), item.getQuantity(), item.getCategory()));
+                adb.setPositiveButton(R.string.ok, null);
+                adb.create().show();
+            }
+        });</code></pre>
+<p>התשובות (3 נק'):</p>
+<ol type="1">
+<li><code>⁦setOnItemClickListener⁩</code>. הוא מגיב ללחיצה על שורה ומחזיר
+את מיקומה. <code>⁦setOnClickListener⁩</code> על ListView מקריס את
+האפליקציה: "Don't call setOnClickListener for an AdapterView".</li>
+<li>לפי הפרמטר <code>⁦position⁩</code>, שהוא כמו אינדקס במערך:
+<code>⁦products.get(position)⁩</code>.</li>
+<li>Toast נעלם אחרי שתי שניות. אם הבוחן הסתכל הצידה, הוא פספס.
+AlertDialog נשאר עד שלוחצים "אישור".</li>
+</ol>
+<p><strong>טעויות צפויות:</strong> <code>⁦products.get(position)⁩</code>
+כש-<code>⁦products⁩</code> עדיין <code>⁦null⁩</code> (לחיצה לפני טעינה).
+בפתרון שלנו הרשימה מאותחלת לרשימה ריקה ב-<code>⁦initComponents⁩</code>,
+וכשהרשימה ריקה אין שורות ללחוץ עליהן.</p>
+<h2 id="תרגיל-6-6-נקודות">תרגיל 6 (6 נקודות)</h2>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;wrap_content&quot;
+    android:layout_marginBottom=&quot;6dp&quot;
+    android:background=&quot;@color/row_background&quot;
+    android:gravity=&quot;center_vertical&quot;
+    android:orientation=&quot;horizontal&quot;
+    android:padding=&quot;12dp&quot;&gt;
+
+    &lt;LinearLayout
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_weight=&quot;1&quot;
+        android:orientation=&quot;vertical&quot;&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/tvName&quot;
+            android:layout_width=&quot;match_parent&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:textSize=&quot;18sp&quot;
+            android:textStyle=&quot;bold&quot; /&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/tvCategory&quot;
+            android:layout_width=&quot;match_parent&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:textSize=&quot;14sp&quot; /&gt;
+    &lt;/LinearLayout&gt;</code></pre>
+<p>המשך הקובץ:</p>
+<pre><code>
+    &lt;TextView
+        android:id=&quot;@+id/tvQuantity&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginEnd=&quot;12dp&quot;
+        android:textSize=&quot;16sp&quot; /&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/tvStatus&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:textSize=&quot;14sp&quot;
+        android:textStyle=&quot;bold&quot; /&gt;
+&lt;/LinearLayout&gt;</code></pre>
+<p>ניקוד: שורש <code>⁦wrap_content⁩</code> (2), עמודה עם <code>⁦0dp⁩</code>
+ומשקל (2), ids נכונים ו-Start/End (2).</p>
+<p><strong>טעויות צפויות:</strong> השורש נשאר <code>⁦match_parent⁩</code>
+(ברירת המחדל של קובץ layout חדש); <code>⁦layout_marginLeft⁩</code>; ids עם
+אותיות גדולות בהתחלה (<code>⁦TvName⁩</code>).</p>
+<h2 id="תרגיל-7-8-נקודות-נקודה-לכל-מקום-ריק">תרגיל 7 (8 נקודות, נקודה
+לכל מקום ריק)</h2>
+<pre><code>R.layout.row_item          false          ItemViewHolder
+position                   items.size()
+ViewHolder                 super          itemView</code></pre>
+<p>הקוד המושלם (גרסה ראשונה, עוד בלי ממשק הלחיצה):</p>
+<pre><code>public class ItemAdapter extends RecyclerView.Adapter&lt;ItemAdapter.ItemViewHolder&gt; {
+
+    private ArrayList&lt;Item&gt; items;
+
+    public ItemAdapter(ArrayList&lt;Item&gt; items) {
+        this.items = items;
+    }
+
+    @Override
+    public ItemViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        View row = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.row_item, parent, false);
+        return new ItemViewHolder(row);
+    }
+
+    @Override
+    public void onBindViewHolder(ItemViewHolder holder, int position) {
+        Item item = items.get(position);
+        holder.tvName.setText(item.getName());
+        holder.tvCategory.setText(item.getCategory());
+    }
+
+    @Override
+    public int getItemCount() {
+        return items.size();
+    }
+
+    public class ItemViewHolder extends RecyclerView.ViewHolder {
+        TextView tvName, tvCategory;
+
+        public ItemViewHolder(View itemView) {
+            super(itemView);
+            tvName = itemView.findViewById(R.id.tvName);
+            tvCategory = itemView.findViewById(R.id.tvCategory);
+        }
+    }
+}</code></pre>
+<p>השורה שבלעדיה המסך ריק:
+<code>⁦rvItems.setLayoutManager(new LinearLayoutManager(context));⁩</code></p>
+<p>הגרסה הסופית של ה-Adapter (עם הממשק) מופיעה בתרגיל 9.</p>
+<p><strong>טעויות צפויות:</strong>
+<code>⁦inflate(R.layout.activity_shopping, ...)⁩</code> במקום קובץ השורה;
+<code>⁦return 0⁩</code> שנשאר מהקוד שנוצר אוטומטית
+ב-<code>⁦getItemCount⁩</code>; <code>⁦findViewById⁩</code> בלי
+<code>⁦itemView.⁩</code> (שגיאת קומפילציה, כי ל-ViewHolder אין פעולה
+כזאת).</p>
+<h2 id="תרגיל-8-12-נקודות-2-לכל-שורה">תרגיל 8 (12 נקודות, 2 לכל
+שורה)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מקרה</th>
+<th>מה יקרה</th>
+<th>למה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>בלי <code>⁦setLayoutManager⁩</code></td>
+<td>מסך ריק, בלי שגיאה. ב-Logcat: "No layout manager attached; skipping
+layout"</td>
+<td>RecyclerView לא יודע איך לסדר את השורות, אז לא מסדר אף אחת</td>
+</tr>
+<tr class="even">
+<td>שורש השורה <code>⁦match_parent⁩</code></td>
+<td>כל מוצר תופס מסך שלם. נראה כאילו יש רק מוצר אחד</td>
+<td>גובה השורה הוא גובה ההורה, כלומר כל ה-RecyclerView</td>
+</tr>
+<tr class="odd">
+<td><code>⁦getItemCount⁩</code> מחזיר 0</td>
+<td>רשימה ריקה</td>
+<td>RecyclerView שואל כמה פריטים יש, ומקבל 0</td>
+</tr>
+<tr class="even">
+<td><code>⁦inflate(..., true)⁩</code></td>
+<td>קריסה: <code>⁦IllegalStateException⁩</code>, "The specified child
+already has a parent"</td>
+<td>השורה נוספה להורה פעמיים: פעם על ידי <code>⁦inflate⁩</code>, ופעם על
+ידי RecyclerView</td>
+</tr>
+<tr class="odd">
+<td>אפור בלי <code>⁦else⁩</code></td>
+<td>אחרי גלילה מוצרים שלא נקנו מופיעים באפור</td>
+<td>השורה ממוחזרת ושומרת את הצבע מהמוצר הקודם</td>
+</tr>
+<tr class="even">
+<td>בלי <code>⁦notifyItemRemoved⁩</code></td>
+<td>השורה נשארת על המסך. לחיצה עליה מציגה מוצר אחר, ולחיצה על האחרונה
+מקריסה (<code>⁦IndexOutOfBoundsException⁩</code>)</td>
+<td>הרשימה ב-Java קטנה באחד, אבל ה-Adapter לא יודע וממשיך להציג את מה
+שהיה</td>
+</tr>
+</tbody>
+</table>
+<h2 id="תרגיל-9-10-נקודות">תרגיל 9 (10 נקודות)</h2>
+<p>ה-Adapter המלא. החלק הראשון: ממשק, שדות, בנאי
+ו-<code>⁦onCreateViewHolder⁩</code> (3 נק'):</p>
+<pre><code>public class ItemAdapter extends RecyclerView.Adapter&lt;ItemAdapter.ItemViewHolder&gt; {
+
+    public interface OnItemClickListener {
+        void onItemClick(int position);
+        void onItemLongClick(int position);
+    }
+
+    private ArrayList&lt;Item&gt; items;
+    private OnItemClickListener listener;
+
+    public ItemAdapter(ArrayList&lt;Item&gt; items, OnItemClickListener listener) {
+        this.items = items;
+        this.listener = listener;
+    }
+
+    @Override
+    public ItemViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        View row = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.row_item, parent, false);
+        return new ItemViewHolder(row);
+    }</code></pre>
+<p><code>⁦onBindViewHolder⁩</code> עם שני המצבים (3 נק'):</p>
+<pre><code>    @Override
+    public void onBindViewHolder(ItemViewHolder holder, int position) {
+        Item item = items.get(position);
+        Context ctx = holder.itemView.getContext();
+        holder.tvName.setText(item.getName());
+        holder.tvCategory.setText(item.getCategory());
+        holder.tvQuantity.setText(ctx.getString(R.string.quantity_format, item.getQuantity()));
+        // every row is recycled, so we set BOTH cases (bought and not bought)
+        if (item.isBought()) {
+            holder.tvStatus.setText(R.string.bought);
+            holder.tvName.setTextColor(ContextCompat.getColor(ctx, R.color.bought_text));
+            holder.tvName.setPaintFlags(holder.tvName.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+        } else {
+            holder.tvStatus.setText(R.string.not_bought);
+            holder.tvName.setTextColor(ContextCompat.getColor(ctx, R.color.item_text));
+            holder.tvName.setPaintFlags(holder.tvName.getPaintFlags() &amp; ~Paint.STRIKE_THRU_TEXT_FLAG);
+        }
+    }
+
+    @Override
+    public int getItemCount() {
+        return items.size();
+    }</code></pre>
+<p>ה-ViewHolder עם המאזינים (3 נק'):</p>
+<pre><code>    public class ItemViewHolder extends RecyclerView.ViewHolder {
+        TextView tvName, tvCategory, tvQuantity, tvStatus;
+
+        public ItemViewHolder(View itemView) {
+            super(itemView);
+            tvName = itemView.findViewById(R.id.tvName);
+            tvCategory = itemView.findViewById(R.id.tvCategory);
+            tvQuantity = itemView.findViewById(R.id.tvQuantity);
+            tvStatus = itemView.findViewById(R.id.tvStatus);
+
+            itemView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    int pos = getBindingAdapterPosition();
+                    if (pos != RecyclerView.NO_POSITION &amp;&amp; listener != null) {
+                        listener.onItemClick(pos);
+                    }
+                }
+            });
+
+            itemView.setOnLongClickListener(new View.OnLongClickListener() {
+                @Override
+                public boolean onLongClick(View v) {
+                    int pos = getBindingAdapterPosition();
+                    if (pos != RecyclerView.NO_POSITION &amp;&amp; listener != null) {
+                        listener.onItemLongClick(pos);
+                    }
+                    return true;
+                }
+            });
+        }
+    }
+}</code></pre>
+<p>ובמסך, הלחיצה הופכת את הסימון ומודיעה על שורה אחת:</p>
+<pre><code>        items = ItemsFile.readFromRaw(context, R.raw.products);
+        adapter = new ItemAdapter(items, new ItemAdapter.OnItemClickListener() {
+            @Override
+            public void onItemClick(int position) {
+                Item item = items.get(position);
+                item.setBought(!item.isBought());   // change the data
+                adapter.notifyItemChanged(position); // redraw only this row
+                updateLeft();
+            }
+
+            @Override
+            public void onItemLongClick(int position) {
+                confirmDelete(position);
+            }
+        });
+        rvItems.setLayoutManager(new LinearLayoutManager(context));
+        rvItems.setAdapter(adapter);
+        updateLeft();</code></pre>
+<p>התשובה לשאלה (1 נק'): אחרי מחיקה או הוספה המיקומים של שאר הפריטים
+זזים, אבל שורה שכבר מוצגת לא תמיד מצוירת מחדש. המספר שנשמר בזמן
+<code>⁦onBindViewHolder⁩</code> כבר לא נכון, ונסמן או נמחק את הפריט הלא
+נכון. <code>⁦getBindingAdapterPosition()⁩</code> מחזירה את המיקום הנוכחי
+ברגע הלחיצה.</p>
+<p><strong>טעויות צפויות:</strong> <code>⁦notifyDataSetChanged()⁩</code>
+במקום <code>⁦notifyItemChanged(position)⁩</code> (עובד, אבל מצייר הכול
+מחדש ובלי אנימציה, חצי נקודה); קו חוצה שלא מוסר במצב <code>⁦else⁩</code>;
+<code>⁦listener⁩</code> לא נבדק מול <code>⁦null⁩</code>.</p>
+<h2 id="תרגיל-10-12-נקודות">תרגיל 10 (12 נקודות)</h2>
+<p>א. הוספה (6 נק'):</p>
+<pre><code>    private void addItem() {
+        // read the input only inside the event
+        String name = etName.getText().toString().trim();
+        String qtyText = etQuantity.getText().toString().trim();
+        if (name.isEmpty()) {
+            etName.setError(getString(R.string.error_empty));
+            return;
+        }
+        int qty = 1; // empty quantity = 1
+        if (!qtyText.isEmpty()) {
+            try {
+                qty = Integer.parseInt(qtyText);
+            } catch (NumberFormatException e) {
+                qty = 0;
+            }
+            if (qty &lt; 1 || qty &gt; 99) {
+                etQuantity.setError(getString(R.string.error_quantity));
+                return;
+            }
+        }
+        items.add(new Item(name, qty, getString(R.string.general_category)));
+        adapter.notifyItemInserted(items.size() - 1);
+        rvItems.scrollToPosition(items.size() - 1);
+        etName.setText(&quot;&quot;);
+        etQuantity.setText(&quot;&quot;);
+        updateLeft();
+    }</code></pre>
+<p>ב. מחיקה עם אישור (4 נק'):</p>
+<pre><code>    private void confirmDelete(int position) {
+        Item item = items.get(position);
+        AlertDialog.Builder adb = new AlertDialog.Builder(context);
+        adb.setTitle(R.string.delete_title);
+        adb.setMessage(getString(R.string.delete_question, item.getName()));
+        adb.setCancelable(false);
+        adb.setPositiveButton(R.string.yes_delete, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                items.remove(position);
+                adapter.notifyItemRemoved(position);
+                updateLeft();
+            }
+        });
+        adb.setNegativeButton(R.string.cancel, null);
+        adb.create().show();
+    }</code></pre>
+<p>ג. (2 נק') <code>⁦true⁩</code>, כלומר "טיפלתי בלחיצה הארוכה". אם
+מחזירים <code>⁦false⁩</code>, המערכת ממשיכה ומפעילה גם את הלחיצה הרגילה.
+המוצר יסומן כ"נקנה" וגם ייפתח חלון המחיקה.</p>
+<p><strong>טעויות צפויות:</strong> קריאת הקלט
+ב-<code>⁦initComponents⁩</code> ולא בתוך המאזין (הקלט תמיד ריק);
+<code>⁦notifyItemInserted(items.size())⁩</code> במקום
+<code>⁦items.size() - 1⁩</code> (אחרי <code>⁦add⁩</code>, הפריט החדש נמצא
+במקום האחרון, שהוא <code>⁦size() - 1⁩</code>); שכחו לנקות את השדות;
+<code>⁦setCancelable(false)⁩</code> חסר.</p>
+<h2 id="תרגיל-11-12-נקודות-3-לכל-שאלה">תרגיל 11 (12 נקודות, 3 לכל
+שאלה)</h2>
+<ol type="1">
+<li>ה-Adapter מחבר בין הנתונים (רשימת <code>⁦Item⁩</code>) לבין רכיב
+התצוגה (RecyclerView). הוא יוצר שורות ומכניס לכל שורה את הנתונים של פריט
+אחד. משל: מטען או מתאם לשקע. הנתונים לא יודעים לצייר את עצמם, והרכיב לא
+יודע מה יש ברשימה.</li>
+<li><code>⁦onCreateViewHolder⁩</code> יוצרת שורה חדשה מקובץ ה-XML.
+<code>⁦onBindViewHolder⁩</code> ממלאת שורה קיימת בנתונים של פריט במיקום
+מסוים. <code>⁦onBindViewHolder⁩</code> נקראת הרבה יותר, בכל פעם ששורה
+נכנסת למסך בגלילה.</li>
+<li>RecyclerView יוצר רק כמה שורות שמספיקות למסך. שורה שיוצאת מהמסך לא
+נמחקת אלא "עוברת" לפריט חדש שנכנס, ומקבלת את הנתונים שלו. כך חוסכים
+זיכרון וזמן, גם ברשימה של אלף פריטים.</li>
+<li>בבנאי של ה-ViewHolder שמים <code>⁦setOnClickListener⁩</code> על
+<code>⁦itemView⁩</code>. בלחיצה לוקחים את המיקום עם
+<code>⁦getBindingAdapterPosition()⁩</code> וקוראים
+ל-<code>⁦listener.onItemClick(pos)⁩</code>. ה-Activity העבירה ל-Adapter
+עצם שמממש את הממשק, ובו כתוב מה לעשות.</li>
+</ol>
+<p>ניקוד: תשובה מלאה עם מושג נכון (3), תשובה נכונה בלי הסבר "למה" (2),
+רק שם המושג (1).</p>
+<h2 id="משימת-סיכום-100-נקודות">משימת סיכום (100 נקודות)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>נקודות</th>
+<th>מה בודקים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מסך ראשי ומעברים</td>
+<td>10</td>
+<td>שני כפתורים, Intent מפורש, המסכים רשומים ב-Manifest</td>
+</tr>
+<tr class="even">
+<td>ListView וקריאת קובץ</td>
+<td>15</td>
+<td><code>⁦ItemsFile⁩</code> עם try-catch-finally, שורה שבורה לא מקריסה,
+לחיצה פותחת פרטים</td>
+</tr>
+<tr class="odd">
+<td>שורה מעוצבת ו-Adapter</td>
+<td>20</td>
+<td><code>⁦row_item.xml⁩</code> תקין, ViewHolder, שני מצבים
+ב-<code>⁦onBindViewHolder⁩</code></td>
+</tr>
+<tr class="even">
+<td>לחיצה ולחיצה ארוכה</td>
+<td>15</td>
+<td>ממשק, <code>⁦getBindingAdapterPosition⁩</code>,
+<code>⁦notifyItemChanged⁩</code></td>
+</tr>
+<tr class="odd">
+<td>הוספה עם בדיקות תקינות</td>
+<td>15</td>
+<td>שם ריק, כמות לא חוקית, <code>⁦notifyItemInserted⁩</code>, ניקוי
+שדות</td>
+</tr>
+<tr class="even">
+<td>מחיקה עם אישור</td>
+<td>10</td>
+<td>AlertDialog, <code>⁦notifyItemRemoved⁩</code></td>
+</tr>
+<tr class="odd">
+<td>מונה "נשארו לקנות"</td>
+<td>5</td>
+<td>פעולה אחת <code>⁦updateLeft()⁩</code> שנקראת מכל המקומות</td>
+</tr>
+<tr class="even">
+<td>הרחבה</td>
+<td>5</td>
+<td>אחת מהשלוש עובדת</td>
+</tr>
+<tr class="odd">
+<td>מוסכמות</td>
+<td>5</td>
+<td><code>⁦strings.xml⁩</code>, קידומות, <code>⁦initComponents⁩</code>,
+מאזינים מלאים</td>
+</tr>
+</tbody>
+</table>
+<p>המונה:</p>
+<pre><code>    // How many items are not bought yet
+    private void updateLeft() {
+        int left = 0;
+        for (Item item : items) {
+            if (!item.isBought()) {
+                left++;
+            }
+        }
+        tvLeft.setText(getString(R.string.left_count, left, items.size()));
+    }
+}</code></pre>
+<p>ההרחבה "מיין לפי שם", כפי שמומשה בפתרון (הכפתור <code>⁦bSort⁩</code>
+נמצא באותה שורה עם המונה):</p>
+<pre><code>    // Summary task extension: sort the list, then redraw everything
+    private void sortByName() {
+        Collections.sort(items, new Comparator&lt;Item&gt;() {
+            @Override
+            public int compare(Item a, Item b) {
+                return a.getName().compareTo(b.getName());
+            }
+        });
+        adapter.notifyDataSetChanged(); // every position may have changed
+    }</code></pre>
+<p>אחרי מיון כל המיקומים יכולים להשתנות, ולכן כאן
+<code>⁦notifyDataSetChanged()⁩</code> הוא הבחירה הנכונה.</p>
+<p>שתי ההרחבות האחרות (לא מומשו בתיקיית הפתרון, אלה כיווני פתרון
+לבדיקה):</p>
+<ul>
+<li><strong>צבע לפי קטגוריה:</strong> ב-<code>⁦onBindViewHolder⁩</code>,
+<code>⁦if⁩</code> על <code>⁦item.getCategory()⁩</code> עם
+<code>⁦holder.itemView.setBackgroundColor(ContextCompat.getColor(ctx, R.color...))⁩</code>,
+וענף <code>⁦else⁩</code> שמחזיר את הצבע הרגיל. צבעים מוגדרים
+ב-<code>⁦colors.xml⁩</code>.</li>
+<li><strong>רשת:</strong> להחליף את
+<code>⁦new LinearLayoutManager(context)⁩</code>
+ב-<code>⁦new GridLayoutManager(context, 2)⁩</code>. שום דבר אחר לא משתנה.
+כדאי לבדוק שהשורה עדיין נראית טוב ברוחב חצי מסך.</li>
+</ul>
+<p><strong>טעויות צפויות במשימה:</strong> המונה מתעדכן בהוספה אבל לא
+במחיקה (קוד כפול במקום פעולה אחת); מיון בלי
+<code>⁦notifyDataSetChanged⁩</code> (הרשימה ממוינת בזיכרון אבל לא על
+המסך); מוצר חדש מקבל קטגוריה בטקסט קבוע בקוד Java ולא
+מ-<code>⁦strings.xml⁩</code>.</p>
+
+</main></body></html>

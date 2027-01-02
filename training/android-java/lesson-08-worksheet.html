@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יחידה 8: תהליכי רקע ורשת – דף עבודה</title><link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#2f5bd3"><link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js").catch(()=>{});</script></head>
+<body><main>
+<nav class="crumbs"><a href="../../index.html">דף הבית</a> › <a href="../../training/index.html">השתלמויות וערכות הוראה</a> › <a href="../../training/android-java/index.html">פיתוח אנדרואיד ב־Java</a></nav>
+<p class="dl">⬇ <a href="lesson-08-worksheet.docx" download>הורדה כקובץ Word</a></p><h1 id="יחידה-8-תהליכי-רקע-ורשת-דף-עבודה">יחידה 8: תהליכי רקע ורשת – דף
+עבודה</h1>
+<p>שם: ______ כיתה: ______</p>
+<p>ממשיכים את <strong>יומן האימונים</strong> מיחידה 7. ביחידה הזאת היומן
+מקבל מסד SQLite (טבלת workouts), טוען אותו ברקע, ומקבל מסך חדש:
+<strong>מזג אוויר לאימון</strong>. המסך מוריד תחזית לשבוע מ-Open-Meteo,
+שירות חינמי בלי מפתח, שומר אותה במסד, ומסמן אילו ימים מתאימים לריצה
+בחוץ.</p>
+<p>כתובת התחזית (פתחו אותה בדפדפן לפני שמתחילים):</p>
+<pre><code>https://api.open-meteo.com/v1/forecast?latitude=32.08&amp;longitude=34.78&amp;daily=temperature_2m_max,precipitation_probability_max&amp;timezone=Asia%2FJerusalem</code></pre>
+<p>כללים לכל הדף: עבודה איטית (מסד, רשת) רק בתוך
+<code>⁦executor.execute⁩</code>. נגיעה במסך רק בתוך
+<code>⁦handler.post⁩</code>. מאזינים מלאים, לא lambda.</p>
+<h2 id="תרגיל-1">תרגיל 1 ▂</h2>
+<p>מה יקרה כשהמשתמש לוחץ על הכפתור, ואז מנסה לגלול את הרשימה? הסבירו מה
+הוא יראה, ומה הודעת המערכת שעלולה להופיע.</p>
+<pre><code>bSave.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        tvInfo.setText(&quot;שומר...&quot;);
+        for (int i = 0; i &lt; 3000; i++) {
+            db.insertWorkout(new Workout(0, &quot;ריצה&quot;, &quot;2027-01-01&quot;, 30));
+        }
+        tvInfo.setText(&quot;נשמר&quot;);
+    }
+});</code></pre>
+<p>והאם המשתמש יראה את המילה "שומר..."? למה?
+____________________________</p>
+<h2 id="תרגיל-2">תרגיל 2 ▂</h2>
+<p>מצאו את השגיאה. הקוד מתקמפל, אבל האפליקציה קורסת אחרי שנייה.</p>
+<pre><code>new Thread(new Runnable() {
+    @Override
+    public void run() {
+        ArrayList&lt;Workout&gt; list = db.getAllWorkouts();
+        tvInfo.setText(&quot;נמצאו &quot; + list.size() + &quot; אימונים&quot;);
+    }
+}).start();</code></pre>
+<p>א. מה ההודעה שתופיע ב-Logcat (בערך)? ____________________________</p>
+<p>ב. מה הכלל שהקוד הפר? ____________________________</p>
+<h2 id="תרגיל-3">תרגיל 3 ▂▄</h2>
+<p>השלימו: ספירה מ-1 עד 10, מספר אחד כל שנייה, ב-<code>⁦tvCounter⁩</code>,
+בלי לתקוע את המסך. הכפתור נעול עד שהספירה נגמרת.</p>
+<pre><code>Handler handler = new Handler(______________________);
+
+private void countToTen() {
+    bCount.setEnabled(false);
+    Thread worker = new Thread(new Runnable() {
+        @Override
+        public void run() {
+            for (int i = 1; i &lt;= 10; i++) {
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    return;
+                }
+                ______ int count = i;
+                handler.______(new Runnable() {
+                    @Override
+                    public void run() {
+                        tvCounter.setText(String.valueOf(______));
+                    }
+                });
+            }
+            // unlock the button (on the UI thread!)
+            ________________________________
+        }
+    });
+    worker.__________();
+}</code></pre>
+<p>שאלה: מה יקרה אם בשורה האחרונה נכתוב <code>⁦worker.run()⁩</code>?
+____________________________</p>
+<h2 id="תרגיל-4">תרגיל 4 ▂▄</h2>
+<p>שכתבו את תרגיל 2 כך שיעבוד, עם <code>⁦ExecutorService⁩</code>
+ו-<code>⁦Handler⁩</code>. כתבו גם את שני השדות שצריך להוסיף ל-Activity,
+ואת מה שכותבים ב-onDestroy.</p>
+<h2 id="תרגיל-5">תרגיל 5 ▂▄</h2>
+<p>הוסיפו ליומן האימונים מחלקת <code>⁦HelpDB⁩</code> עם טבלת
+<code>⁦workouts⁩</code> (מזהה, סוג, תאריך, דקות), ושמות העמודות כקבועים
+ב-<code>⁦AllConstants⁩</code>. ב-<code>⁦MainActivity⁩</code>:</p>
+<ul>
+<li>בפתיחה ובלחיצה על "טעינה מחדש": טעינת כל האימונים
+<strong>ברקע</strong> והצגתם ב-ListView.</li>
+<li>אם הטבלה ריקה, הכניסו שלושה אימוני דוגמה, גם זה ברקע.</li>
+<li>מעל הרשימה: "N אימונים".</li>
+</ul>
+<h2 id="תרגיל-6">תרגיל 6 ▂</h2>
+<p>מה ההבדל בין שתי השורות? מה יקרה אם שוכחים כל אחת?</p>
+<pre><code>&lt;uses-permission android:name=&quot;android.permission.INTERNET&quot; /&gt;
+&lt;uses-permission android:name=&quot;android.permission.ACCESS_NETWORK_STATE&quot; /&gt;</code></pre>
+<p>א. INTERNET: ____________________________</p>
+<p>ב. ACCESS_NETWORK_STATE: ____________________________</p>
+<p>ג. למה לא צריך חלון "האפליקציה מבקשת גישה" בשביל אף אחת מהן?
+____________________________</p>
+<h2 id="תרגיל-7">תרגיל 7 ▂▄</h2>
+<p>השלימו את <code>⁦NetworkUtil.isOnline⁩</code>:</p>
+<pre><code>public static boolean isOnline(Context context) {
+    ConnectivityManager cm = (ConnectivityManager)
+            context.getSystemService(______________________);
+    if (cm == null) {
+        return false;
+    }
+    Network network = cm.______________________;
+    if (network == null) {
+        return ______; // airplane mode
+    }
+    NetworkCapabilities caps = cm.getNetworkCapabilities(network);
+    return caps != null &amp;&amp; caps.hasCapability(______________________);
+}</code></pre>
+<p>שאלה: isOnline החזירה true, ובכל זאת ההורדה נכשלה. תנו שתי סיבות
+אפשריות. ____________________________</p>
+<h2 id="תרגיל-8">תרגיל 8 ▂▄</h2>
+<p>הוסיפו ל-<code>⁦BaseActivity⁩</code> של יומן האימונים BroadcastReceiver
+שמקשיב לשינוי בחיבור:</p>
+<ul>
+<li>שדה <code>⁦networkReceiver⁩</code> (מחלקה פנימית)
+שב-<code>⁦onReceive⁩</code> קורא
+ל-<code>⁦onNetworkChanged(NetworkUtil.isOnline(context))⁩</code>.</li>
+<li>רישום ב-<code>⁦onResume⁩</code> עם
+<code>⁦IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)⁩</code>,
+וביטול ב-<code>⁦onPause⁩</code>.</li>
+<li>פעולה <code>⁦protected void onNetworkChanged(boolean online)⁩</code>
+שמציגה Toast כשאין חיבור.</li>
+</ul>
+<p>שאלות:</p>
+<p>א. למה רושמים ב-onResume ולא ב-onCreate?
+____________________________</p>
+<p>ב. מה יופיע ב-Logcat אם שוכחים את unregisterReceiver?
+____________________________</p>
+<p>ג. צריך להצהיר על ה-Receiver הזה ב-Manifest? למה?
+____________________________</p>
+<h2 id="תרגיל-9">תרגיל 9 ▂▄</h2>
+<p>קראו את ה-JSON (קטע מתשובה של Open-Meteo) וכתבו מה מחזיר כל
+ביטוי.</p>
+<pre><code>{
+  &quot;latitude&quot;: 32.08,
+  &quot;timezone&quot;: &quot;Asia/Jerusalem&quot;,
+  &quot;daily&quot;: {
+    &quot;time&quot;: [&quot;2026-12-30&quot;, &quot;2026-12-31&quot;, &quot;2027-01-01&quot;],
+    &quot;temperature_2m_max&quot;: [19.4, 18.1, 21.0],
+    &quot;precipitation_probability_max&quot;: [10, 65, 0]
+  }
+}</code></pre>
+<p>נניח ש-<code>⁦root = new JSONObject(json)⁩</code>.</p>
+<p>א. <code>⁦root.getString("timezone")⁩</code> ____________</p>
+<p>ב.
+<code>⁦root.getJSONObject("daily").getJSONArray("time").length()⁩</code>
+____________</p>
+<p>ג.
+<code>⁦root.getJSONObject("daily").getJSONArray("time").getString(1)⁩</code>
+____________</p>
+<p>ד.
+<code>⁦root.getJSONObject("daily").getJSONArray("temperature_2m_max").getDouble(2)⁩</code>
+____________</p>
+<p>ה. <code>⁦root.getString("city")⁩</code> ____________</p>
+<p>ו. <code>⁦root.optString("city", "לא ידוע")⁩</code> ____________</p>
+<p>ז. כמה ימים יש בתחזית, ואיך יודעים שהיום השני הוא בדיוק 18.1 מעלות
+ו-65% גשם? ____________________________</p>
+<h2 id="תרגיל-10">תרגיל 10 ▂▄▆</h2>
+<p>כתבו את המחלקה <code>⁦DayForecast⁩</code> (תאריך, טמפרטורה מקסימלית
+double, סיכוי לגשם int) עם פעולה <code>⁦isGoodForRun()⁩</code>: נכון אם
+הטמפרטורה עד 30 והגשם עד 40%. הספים כקבועים ב-AllConstants.</p>
+<p>כתבו את <code>⁦ForecastParser.parse(String json)⁩</code> שמחזירה
+<code>⁦ArrayList&lt;DayForecast&gt;⁩</code>.</p>
+<ul>
+<li>שלושת המערכים "מקבילים": היום ה-i הוא <code>⁦time[i]⁩</code>,
+<code>⁦temperature_2m_max[i]⁩</code>,
+<code>⁦precipitation_probability_max[i]⁩</code>.</li>
+<li>לפעמים ערך בגשם מגיע <code>⁦null⁩</code>. במקרה כזה שימו 0 (רמז:
+<code>⁦isNull(i)⁩</code>).</li>
+<li>הפעולה זורקת <code>⁦JSONException⁩</code> למעלה ולא תופסת אותה.</li>
+</ul>
+<p>בונוס: בדקו את הפענוח על המחשב עם קובץ JSON שמור ותוכנית main קצרה
+(המורה יראה איך).</p>
+<h2 id="תרגיל-11">תרגיל 11 ▂▄▆</h2>
+<p>שמרו את התחזית במסד:</p>
+<ul>
+<li>טבלה <code>⁦forecast⁩</code> עם <code>⁦day_date⁩</code> (TEXT, מפתח
+ראשי), <code>⁦day_max_temp⁩</code> (REAL), <code>⁦day_rain⁩</code>
+(INTEGER).</li>
+<li><code>⁦replaceForecast(ArrayList&lt;DayForecast&gt; days)⁩</code>:
+מוחקת את הישן ומכניסה את החדש בתוך transaction.</li>
+<li><code>⁦getForecast()⁩</code>: מחזירה את כל הימים לפי תאריך.</li>
+</ul>
+<p>שאלה: באפליקציה שלכם כבר הותקנה גרסה עם טבלת workouts בלבד. הוספתם את
+טבלת forecast ל-onCreate. מה יקרה כשתריצו? איך מתקנים בלי למחוק את
+האימונים? ____________________________</p>
+<h2 id="תרגיל-12">תרגיל 12 ▂</h2>
+<p><strong>הסבר לבוחן.</strong> כתבו 3–5 משפטים:</p>
+<p>א. "למה הורדת את הנתונים בתהליך רקע ולא ישר בלחיצה?"</p>
+<p>ב. "מה יקרה בבחינה אם אין אינטרנט בכיתה?"</p>
+<h2 id="משימת-סיכום">משימת סיכום ▂▄▆</h2>
+<p>בנו את המסך <strong>WeatherActivity</strong> ביומן האימונים, שנפתח
+מהתפריט (פריט "מזג אוויר" ב-BaseActivity):</p>
+<ol type="1">
+<li>שורת סטטוס של החיבור, שמתעדכנת מיד דרך ה-BroadcastReceiver (דרסו את
+<code>⁦onNetworkChanged⁩</code>). כשאין חיבור, כפתור ההורדה כבוי.</li>
+<li>כפתור "הורדת תחזית לשבוע": ProgressBar בזמן ההורדה. ברקע:
+<code>⁦ForecastDownloader.download()⁩</code> עם HttpURLConnection (timeout
+של 10 שניות, בדיקת קוד 200, UTF-8), <code>⁦ForecastParser.parse⁩</code>,
+<code>⁦db.replaceForecast⁩</code>.</li>
+<li>טיפול בשגיאות: <code>⁦IOException⁩</code> והודעה "ההורדה נכשלה, מוצגת
+התחזית השמורה". <code>⁦JSONException⁩</code> והודעה "התשובה לא בפורמט
+הצפוי". האפליקציה לא קורסת אף פעם.</li>
+<li>הרשימה מוצגת <strong>תמיד מהמסד</strong> (גם בפתיחת המסך, גם אחרי
+הורדה), ליד כל יום: "מתאים לריצה" או "עדיף באולם".</li>
+<li>שימוש בנתונים: שורה מודגשת "היום הכי טוב לריצה: ..." (היום המתאים עם
+הטמפרטורה הנמוכה ביותר), או "אין השבוע יום טוב לריצה".</li>
+<li>קרדיט בתחתית: "נתוני מזג האוויר: Open-Meteo.com".</li>
+<li>בדיקה: הריצו במצב טיסה לפני הורדה ראשונה, הורידו, עברו שוב למצב
+טיסה, וצאו וחזרו למסך. כתבו מה ראיתם בכל שלב.</li>
+</ol>
+
+</main></body></html>
