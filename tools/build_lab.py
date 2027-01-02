@@ -3,11 +3,14 @@
 
 הרצה משורש המאגר:   python3 -I tools/build_lab.py
 מקור הקוד: כפתורי "הורדת הפרויקט" (data-z) בדפי live-code. אחרי שמוסיפים או משנים דף קוד חי, מריצים שוב.
+הסקריפט גם בונה את המעבדה לתלמידים (lab/index.html): אותו דף, בלי השיעורים ובלי כלי המורה.
+השיעורים שפתוחים לתלמידים נמצאים ב-lab/lessons.json. המורה מעדכן אותו מתוך המעבדה, והסקריפט רק מרענן בו קוד שהשתנה.
 הלשונית נקבעת לפי MAP. דף חדש שלא מופיע ב-MAP נכנס ללשונית בשם כותרת הדף.
 """
 import base64, glob, gzip, html, io, json, os, re, sys, zipfile
 
 LAB = 'cs-12/01-planning/data-structures-lab/index.html'
+STUDENTS, OPEN = 'lab/index.html', 'lab/lessons.json'
 OOP = 'מחלקות ועצמים (OOP)'
 MAP = [  # תחילת הנתיב של הדף, לשונית, או לשונית/תת־לשונית. הסדר כאן הוא הסדר בתפריט
     ('cs-foundations/04-', 'מבוא: משתנים, קלט ופלט'),
@@ -68,6 +71,24 @@ def lessons(root):
     return out
 
 
+def one(pattern, new, s, n=1):
+    out, k = re.subn(pattern, lambda m: new, s, flags=re.S)
+    if k < 1 or n and k != n: sys.exit(f'המעבדה לתלמידים: לא נמצא {pattern[:50]}')
+    return out
+
+
+def students(s):
+    """הדף של המורה, בלי השיעורים, הדוגמאות וכלי המורה."""
+    s = one(r'<html lang="he" dir="rtl">', '<html lang="he" dir="rtl" data-students>', s)
+    s = one(r'<title>מעבדת[^<]*</title>', '<title>מעבדת מבני נתונים לתלמידים</title>', s)
+    s = one(r'<!--teacher-->.*?<!--/teacher-->', '', s, 0)
+    s = one(r'(?<=<script type="text/plain" id="pack">)[^<]*(?=</script>)', '', s)
+    s = one(r'\nconst EX = \[\n.*?\n\];\nEX\.unshift\(.*?`\]\);\n', '\nconst EX = [];\n', s)
+    s = one(r'\nEX\.push\([^\n]*', '', s)
+    for k in ('LIB', 'OOP', 'MAT'): s = one(rf'\nconst {k} = \[[^\n]*', f'\nconst {k} = [];', s)
+    return s.replace('../../../', '../')
+
+
 def main():
     L = lessons('.')
     pack = base64.b64encode(gzip.compress(json.dumps(L, ensure_ascii=False).encode(), 9, mtime=0)).decode()
@@ -75,6 +96,14 @@ def main():
     new, k = re.subn(r'(<script type="text/plain" id="pack">)[^<]*(</script>)', lambda m: m[1] + pack + m[2], s)
     if k != 1: sys.exit('לא נמצא המקום לשיעורים בקובץ המעבדה')
     if new != s: open(LAB, 'w', encoding='utf-8').write(new)
+    os.makedirs('lab', exist_ok=True)
+    page = students(new)
+    open(STUDENTS, 'w', encoding='utf-8').write(page)
+    d = json.load(open(OPEN, encoding='utf-8')) if os.path.exists(OPEN) else {'lessons': [], 'menu': {}}
+    code = {'P' + x[2]: x[1] for x in L}
+    for x in d['lessons']: x[2] = code.get(x[0], x[2])
+    open(OPEN, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
+    print(f'{len(d["lessons"])} שיעורים פתוחים לתלמידים')
     print(f'{len(L)} שיעורים, {len(pack) // 1024}KB', '' if new != s else '(בלי שינוי)')
 
 

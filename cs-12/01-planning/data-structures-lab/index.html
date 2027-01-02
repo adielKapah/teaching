@@ -198,7 +198,7 @@ button.ib .ic,.pop summary .ic,#bSide .ic,#bKeep .ic,.ctrl .ic,#bProj .ic{width:
 .tab{display:flex;flex:none;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card)}.tab button{border:0;background:transparent;min-height:42px;color:inherit}.tab [role=tab]{padding:0 12px;max-width:290px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tab .tx{padding:0 9px;border-radius:0 0 0 0;color:inherit;opacity:.7}.tab .tx:hover{opacity:1}.tab .tx.ask{opacity:1;background:var(--err);color:var(--bg);border-radius:8px}
 .tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}#bNew{font-size:24px;line-height:1;min-width:44px;padding:0}
 #savebox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 max(2vw,14px) 6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}#savebox .inp{flex:0 1 320px;direction:inherit;text-align:start;font-family:inherit;background:var(--bg)}#savemsg{font-weight:600}
-.stabs{display:flex;flex:1;gap:4px}.stabs button{flex:1 0 auto;padding:0 8px;white-space:nowrap;font-size:15px}.stabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#side .sh{gap:8px;position:sticky;top:-12px;margin:-12px -14px 0;padding:12px 14px 8px;background:var(--bg);z-index:1}
+#side .sh{gap:8px;position:sticky;top:-12px;margin:-12px -14px 0;padding:12px 14px 8px;background:var(--bg);z-index:1}
 #side section{display:grid;gap:10px}#side .row .filebtn{flex:1;padding:0 8px}.filebtn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}#mine{display:grid}.mf{display:flex;gap:4px}.mf button{border-color:transparent;background:transparent}.mf button:hover{background:var(--card)}.mf [data-v]{flex:1;text-align:start;overflow-wrap:anywhere;font-weight:500}.mf [data-v][aria-pressed=true]{background:var(--ink);color:var(--bg)}.mf .ask{background:var(--err);color:var(--bg)}
 .setr{display:flex;align-items:center;justify-content:space-between;gap:10px}.setr select{max-width:200px}@media(max-width:700px){#dirbtn{display:none}}
 #scrim{position:fixed;inset:0;background:#0006;z-index:19}
@@ -290,13 +290,38 @@ body.fit.one .ctrl{flex-wrap:nowrap;gap:5px;padding:5px 6px}body.fit.one #scrub{
 body.fit.one #fnrow{display:none}body.fit.one #outbox:has(.out:empty){display:none}
 #lay button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#lay>div{z-index:12}
 body.popwin{height:100vh;overflow:hidden;display:block}body.popwin #viz{height:100vh;border:0;border-radius:0;display:flex;flex-direction:column}body.popwin #viz>:is(#msg,.ctrl,#outbox){flex:none}body.popwin .board{flex:1;max-height:none;min-height:0}body.popwin #vbar.big{flex:1;max-height:none}body.popwin #msgt{font-size:20px}body.popwin.two #board{max-height:none;flex:1 1 42%}body.popwin.two #rec{max-height:none;flex:1 1 58%}
+/* the menu: a head, a scrolling body and a row of tools. Three styles: m-list, m-rail, m-full */
+#side{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;align-content:normal}#side .sh{position:static;flex:none;margin:0;padding:12px 12px 8px;gap:8px;justify-content:flex-start}#sbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 12px 20px;display:grid;gap:10px;align-content:start}
+#side .sh #lesstools{flex:1}#sideT{flex:1;font-size:19px}#side .sh>button{flex:none;width:44px;min-width:44px;height:44px;padding:0;display:inline-grid;place-items:center}#side .sh .ic{width:22px;height:22px}
+#snav{flex:none;display:flex;gap:4px;padding:6px 8px;border-top:1px solid var(--line);background:var(--card)}#snav button{flex:1 1 0;display:grid;justify-items:center;align-content:center;gap:1px;min-height:54px;padding:3px 2px;border-color:transparent;background:transparent;font-size:13.500px;line-height:1.3}#snav button:hover{border-color:var(--soft)}#snav .ic{width:23px;height:23px}#snav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+body.m-list #snav [data-p=pLess]{display:none}body:not(.m-list) #bBack{display:none!important}
+#side nav em{float:inline-end;font-style:normal;font-size:13px;font-weight:700;background:var(--hl);color:var(--hlink);border-radius:6px;padding:0 7px}
+@media(min-width:1000px){body:is(.m-rail,.m-full) #side{display:grid}
+ body.m-rail #side{grid-template:"nav head" auto "nav body" minmax(0,1fr)/82px minmax(0,1fr);width:min(440px,92vw)}body.m-rail #snav{grid-area:nav;flex-direction:column;border:0;border-inline-end:1px solid var(--line);padding:10px 6px}body.m-rail #snav button{flex:none;min-height:62px}
+ body.m-full #side{grid-template:"head nav" auto "body body" minmax(0,1fr)/minmax(0,1fr) auto;width:100%}body.m-full #snav{grid-area:nav;background:none;border:0;padding:12px 0 8px 12px;gap:8px}body.m-full #snav button{width:84px;flex:none;min-height:44px;height:44px;border-color:var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:5px;width:auto;padding:0 12px;font-size:15px}body.m-full #snav button[aria-pressed=true]{background:var(--ink)}
+ body:is(.m-rail,.m-full) #side>.sh{grid-area:head}body:is(.m-rail,.m-full) #sbody{grid-area:body}body.m-full #sbody:not(.pick){justify-content:center;grid-template-columns:minmax(0,760px)}
+ body.m-full #bSideX{order:-1}body.m-full #sbody:has(>:is(#pFiles,#pSet):not([hidden])){justify-content:center;grid-template-columns:minmax(0,640px)}
+ body.m-full #sbody.pick{grid-template-columns:minmax(0,.7fr) minmax(0,2.3fr);align-content:stretch;gap:0;padding-inline:20px}body.m-full #sbody.pick>#filemsg{grid-column:1/3}body.m-full #sbody.pick #units{flex-direction:column;flex-wrap:nowrap;padding-inline-end:16px}body.m-full #sbody.pick #units button{flex:none;text-align:start;font-size:18px;min-height:52px}
+ body.m-full #sbody.pick #lessons{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.100fr);align-items:start}body.m-full #sbody.pick :is(.tcol,.lcol){border-inline-start:1px solid var(--line);padding-inline:14px;min-height:70vh}body.m-full #sbody.pick :is(.tcol,.lcol) button{font-size:18px}
+ body.pin{padding-inline-start:440px}body.pin #side{width:440px}body.pin #bSide{background:var(--ink);color:var(--bg)}}
+.tcol .tb{display:flex!important;justify-content:space-between;align-items:center;gap:8px}#side nav .tcol .tb{font-weight:700}.tb small{opacity:.7;font-weight:400}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}#side nav .cards button{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:82px;padding:10px 12px;border-color:var(--line);background:var(--card);font-weight:700;font-size:17px;line-height:1.2}#side nav .cards button[aria-pressed=true]{background:var(--ink)}.cards small{font-weight:400;opacity:.75;font-size:14px}.cards+button,#side nav .ups{margin-top:6px}#side nav .ups{display:flex;align-items:center;gap:6px;border-color:var(--line);background:var(--card);font-weight:700;font-size:17px}
+/* settings */
+#pSet h3{margin:14px 0 0;font-size:18px}#pSet h3:first-child{margin-top:0}#side .setr select{max-width:230px}#pSet .tbtn{display:flex;gap:8px;flex-wrap:wrap}#pSet .tbtn>*{flex:1 1 auto;justify-content:center;text-align:center}#pSet a{color:inherit}#pSet .adr{direction:ltr;text-align:left;font:600 14px/1.4 'JetBrains Mono',monospace;overflow-wrap:anywhere;padding:8px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+#shlist{display:grid}#shlist details{border-bottom:1px solid var(--line)}#shlist details details{margin-inline-start:14px;border:0}#shlist summary{display:flex;align-items:center;gap:8px;font-size:16px!important}#shlist summary bdi{flex:1}#shlist summary::before{content:"\25C2";font-size:13px}#shlist [open]>summary::before{content:"\25BE"}#shlist small{font-weight:400;color:var(--soft)}
+.swr{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:4px 4px 4px 0;padding-inline-start:14px;font-weight:500;font-size:16px;cursor:pointer}
+input.sw{appearance:none;flex:none;width:46px;height:26px;margin:0;border-radius:13px;background:light-dark(#aeb7c0,#4a5663);position:relative;cursor:pointer}input.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff}input.sw:checked{background:light-dark(#177a3e,#2f9e58)}input.sw:checked::after{inset-inline-start:23px}input.sw:indeterminate{background:var(--hl)}input.sw:indeterminate::after{inset-inline-start:13px}
+#shst{font-weight:600}.steps{margin:0;padding-inline-start:22px;font-size:15px}.steps li{margin-bottom:4px}
+.gd{list-style:none;margin:4px 0 10px;padding:0;display:grid;gap:12px}.gd li{display:flex;gap:12px;align-items:start;font-size:15px;line-height:1.45}.gd b{display:block;font-size:16px}.gd .gi{flex:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card)}.gd .gi .ic{width:21px;height:21px}
+.mini{position:relative;flex:none;width:84px;height:54px;border:2px solid var(--ink);border-radius:7px;overflow:hidden}.mini i{position:absolute}.mini .mc{background:repeating-linear-gradient(var(--soft) 0 3px,transparent 3px 8px);opacity:.75}.mini .mv{background:var(--hl);border-radius:3px}
+.mini.g1 .mv{inset:5px 5px 5px 43px}.mini.g1 .mc{inset:6px 45px 5px 5px}.mini.g2 .mc{inset:6px 5px 5px}.mini.g2 .mv{inset:14px 8px 7px 36px;box-shadow:0 0 0 2px var(--ink);z-index:1}.mini.g3{overflow:visible;width:54px;margin-inline-start:30px}.mini.g3 .mc{inset:6px 5px 5px}.mini.g3 .mv{inset:7px -32px 9px 57px;box-shadow:0 0 0 2px var(--ink)}.mini.g4 .mv{inset:5px 5px 20px}.mini.g4 .mc{inset:38px 5px 0}.mini.g5{width:36px;height:62px;margin-inline:24px}.mini.g5 .mv{inset:4px 4px 31px}.mini.g5 .mc{inset:33px 4px 4px}
 /* units */
 #units{display:flex;flex-wrap:wrap;gap:6px}#units button{flex:1 1 auto;min-height:46px;padding:4px 10px;line-height:1.2;font-size:15px}#units button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #filemsg{margin:0;font-weight:600}#filemsg:empty{display:none}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-save" viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 4v5h7V4"/><path d="M7.5 20v-7h9v7"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-proj" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.500"/><path d="M12 16v4M8 20h8"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M3 18L7.500 6 12 18M4.600 14h5.800M15 12h6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M3 18L7.500 6 12 18M4.600 14h5.800M15 12h6M18 9v6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.500a2 2 0 0 0 2 2h2.500"/></symbol><symbol id="i-tidy" viewBox="0 0 24 24"><path d="M4 5h10M8 10h12M8 15h9M4 20h10"/></symbol><symbol id="i-size" viewBox="0 0 24 24"><path d="M3.500 19L8.500 6l5 13M5.300 14.500h6.400"/><path d="M18.500 10v9M15.800 12.500l2.700-2.700 2.700 2.700M15.800 16.500l2.700 2.700 2.700-2.700"/></symbol><symbol id="i-build" viewBox="0 0 24 24"><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/><rect x="8.500" y="4" width="7" height="7" rx="1"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol><symbol id="i-first" viewBox="0 0 24 24"><path d="M19 5v14M4 12h11M10.500 7l5 5-5 5"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="i-vars" viewBox="0 0 24 24"><path d="M3.500 7.500l7 9M10.500 7.500l-7 9M14 10h7M14 14.500h7"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-calls" viewBox="0 0 24 24"><rect x="9" y="3.500" width="6" height="5" rx="1"/><rect x="3" y="15.500" width="6" height="5" rx="1"/><rect x="15" y="15.500" width="6" height="5" rx="1"/><path d="M12 8.500v3.500M6 15.500V12h12v3.500"/></symbol><symbol id="i-lay" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="15" rx="1.500"/><path d="M11 4.500v15"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500h.01M15.500 15.500h.01M15.500 8.500h.01M8.500 15.500h.01M12 12h.01" stroke-width="2.800"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.6 3.5 5v13.5c3.500-.4 6.500 0 8.500 1.500 2-1.500 5-1.900 8.500-1.500V5C17 4.600 14 5 12 6.500zM12 6.500V20"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2.500h10V19H3z"/></symbol><symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h8.500M17.500 7H20M4 17h2.500M11.500 17H20"/><circle cx="15" cy="7" r="2.500"/><circle cx="9" cy="17" r="2.500"/></symbol><symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 19V5M4.500 8.500L8 5l3.500 3.500M16 5v14M12.500 15.500L16 19l3.500-3.500"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 4v5h7V4"/><path d="M7.5 20v-7h9v7"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-proj" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.500"/><path d="M12 16v4M8 20h8"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M3 18L7.500 6 12 18M4.600 14h5.800M15 12h6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M3 18L7.500 6 12 18M4.600 14h5.800M15 12h6M18 9v6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.500a2 2 0 0 0 2 2h2.500"/></symbol><symbol id="i-tidy" viewBox="0 0 24 24"><path d="M4 5h10M8 10h12M8 15h9M4 20h10"/></symbol><symbol id="i-size" viewBox="0 0 24 24"><path d="M3.500 19L8.500 6l5 13M5.300 14.500h6.400"/><path d="M18.500 10v9M15.800 12.500l2.700-2.700 2.700 2.700M15.800 16.500l2.700 2.700 2.700-2.700"/></symbol><symbol id="i-build" viewBox="0 0 24 24"><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/><rect x="8.500" y="4" width="7" height="7" rx="1"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol><symbol id="i-first" viewBox="0 0 24 24"><path d="M19 5v14M4 12h11M10.500 7l5 5-5 5"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="i-vars" viewBox="0 0 24 24"><path d="M3.500 7.500l7 9M10.500 7.500l-7 9M14 10h7M14 14.500h7"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-calls" viewBox="0 0 24 24"><rect x="9" y="3.500" width="6" height="5" rx="1"/><rect x="3" y="15.500" width="6" height="5" rx="1"/><rect x="15" y="15.500" width="6" height="5" rx="1"/><path d="M12 8.500v3.500M6 15.500V12h12v3.500"/></symbol><symbol id="i-lay" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="15" rx="1.500"/><path d="M11 4.500v15"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500h.01M15.500 15.500h.01M15.500 8.500h.01M8.500 15.500h.01M12 12h.01" stroke-width="2.800"/></symbol></svg>
 <header>
 <h1>מעבדת מבני נתונים ב־<span dir="ltr">C#</span></h1>
 <p>כותבים או בוחרים קוד, מריצים, ורואים כל שורה מצוירת צעד אחרי צעד.</p>
@@ -312,9 +337,9 @@ body.popwin{height:100vh;overflow:hidden;display:block}body.popwin #viz{height:1
 <form id="savebox" hidden><label for="savename">שם:</label><input class="inp" id="savename" dir="auto" maxlength="60" autocomplete="off"><label for="savein">לשונית:</label><select id="savein"></select><input class="inp" id="savenew" dir="auto" maxlength="40" placeholder="שם הלשונית החדשה" aria-label="שם הלשונית החדשה" hidden><button class="main" id="bMine">שמירה כשיעור</button><button type="button" id="bSave" hidden>⬇ הורדה כקובץ <bdi dir="ltr">.cs</bdi></button><button type="button" id="bKeepX" aria-label="ביטול">✕</button><span id="savemsg" role="status"></span></form>
 <div id="scrim" hidden></div>
 <aside id="side" aria-label="תפריט" hidden>
- <div class="sh"><div class="stabs" role="tablist"><button role="tab" data-p="pLess" aria-selected="true">שיעורים</button><button role="tab" data-p="pFiles" aria-selected="false">הקבצים שלי</button><button role="tab" data-p="pSet" aria-selected="false">הגדרות</button></div><button id="bSideX" aria-label="סגירת התפריט">✕</button></div>
+ <div class="sh"><button id="bBack" aria-label="חזרה לשיעורים" title="חזרה לשיעורים" hidden><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><div id="lesstools"><input class="inp" id="lessq" type="search" placeholder="חיפוש שיעור" aria-label="חיפוש שיעור" dir="auto"></div><b id="sideT" hidden></b><button id="bSideX" aria-label="סגירת התפריט" title="סגירת התפריט"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <div id="sbody">
  <p id="filemsg" role="status"></p>
- <div id="lesstools"><input class="inp" id="lessq" type="search" placeholder="חיפוש שיעור" aria-label="חיפוש שיעור" dir="auto"><button id="bArr" aria-pressed="false">סידור</button></div>
  <div id="arrbar" hidden><button id="bTop">+ לשונית חדשה</button><button id="bReset">חזרה לסדר המקורי</button><p class="note">לוחצים על העיפרון ליד לשונית או שיעור. במחשב אפשר גם לגרור.</p></div>
  <div id="units" role="group" aria-label="יחידות"></div>
  <nav id="lessons"></nav>
@@ -326,21 +351,34 @@ body.popwin{height:100vh;overflow:hidden;display:block}body.popwin #viz{height:1
   <button id="bBackup" hidden>⬇ גיבוי כל הקבצים לקובץ אחד</button>
  </section>
  <section id="pSet" hidden>
+  <h3>תצוגה</h3>
+  <label class="setr">סגנון התפריט <select id="mstyle"><option value="list">רשימה אחת</option><option value="rail">פס סמלים</option><option value="full">מסך בחירה מלא</option></select></label>
   <label class="chk"><input type="checkbox" id="bAutoClose" checked> השלמת סוגריים אוטומטית</label>
   <label class="setr">כמה קוד להראות <select id="view" aria-label="כמה קוד להראות"><option value="rel">רק הפעולה שמעניינת</option><option value="now">רק מה שרץ עכשיו</option><option value="all">כל הקוד</option></select></label>
   <label class="setr">מהירות הנגינה <select id="speed" aria-label="מהירות"><option value="1400">איטי</option><option value="800" selected>רגיל</option><option value="350">מהיר</option></select></label>
+ <!--teacher--><h3>מעבדה לתלמידים</h3>
+  <label class="setr">איך השיעורים מגיעים <select id="shby"><option value="1">ריקה, עם קבצים</option><option value="2">נפתחת לאט לאט</option><option value="3">קישור לכל שיעור</option></select></label>
+  <div id="share"></div>
+  <div class="tbtn"><button id="shadr">העתקת כתובת המעבדה לתלמידים</button></div><div class="adr" id="shurl"></div>
  <details class="extra"><summary>הקלטה מ־.NET</summary>
   <p class="note">לקוד שהמעבדה לא מכירה: מריצים אותו במחשב עם המקליט, ופותחים כאן את קובץ ה־<span dir="ltr">.trace.json</span>. אפשר גם לגרור את הקובץ לדף.</p>
   <label class="filebtn">פתיחת הקלטה<input type="file" id="trace" accept=".json,application/json"></label>
  </details>
+ <!--/teacher--><h3>הדרכה</h3>
+ <details class="extra" id="gLay"><summary>סידור המסך</summary><p class="note">בוחרים בכפתור סידור המסך שבשורה העליונה. בציורים כאן: צהוב הוא הציור, פסים הם הקוד.</p><ul class="gd"><li><span class="mini g1" aria-hidden="true"><i class="mc"></i><i class="mv"></i></span><span><b>זה ליד זה</b>הציור מימין והקוד משמאל, ורק הקוד נגלל. גוררים את הקו שביניהם כדי לשנות את הרוחב. לחיצה כפולה על הקו מאפסת.</span></li><li><span class="mini g2" aria-hidden="true"><i class="mc"></i><i class="mv"></i></span><span><b>הציור בחלון מרחף</b>הקוד על כל הרוחב והציור מעליו. מזיזים בגרירת השורה העליונה של הציור, ומגדילים מהפינה.</span></li><li><span class="mini g3" aria-hidden="true"><i class="mc"></i><i class="mv"></i></span><span><b>הציור בחלון נפרד</b>הציור עובר לחלון משלו, שאפשר לגרור למקרן או למסך שני. סוגרים אותו והציור חוזר. אם הדפדפן חוסם חלון חדש, הציור ירחף מעל הקוד.</span></li><li><span class="mini g4" aria-hidden="true"><i class="mc"></i><i class="mv"></i></span><span><b>דף רגיל, עם גלילה</b>הכול בגודל מלא, וגוללים את הדף.</span></li><li><span class="mini g5" aria-hidden="true"><i class="mc"></i><i class="mv"></i></span><span><b>הכול במסך אחד</b>בטלפון: הציור למעלה והקוד למטה, בלי לגלול את הדף.</span></li></ul></details>
+ <details class="extra"><summary>הכפתורים</summary><ul class="gd"><li><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></span><span><b>תפריט</b>שיעורים, קבצים, סידור והגדרות.</span></li><li><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></span><span><b>שמירה</b>שומרת את הקוד הפתוח בתפריט, או מורידה אותו כקובץ.</span></li><li><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-lay"/></svg></span><span><b>סידור המסך</b>איפה הציור ואיפה הקוד.</span></li><li><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-proj"/></svg></span><span><b>מצב הקרנה</b>מסך מלא עם קוד גדול.</span></li><li><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span><span><b>הרצה</b>מריצה את הקוד מההתחלה.</span></li><li><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></span><span><b>עריכה</b>פותחת את הקוד לכתיבה.</span></li><li><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-build"/></svg></span><span><b>בונה קוד</b>בונה קוד בלחיצות ובגרירה.</span></li><li><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-vars"/></svg></span><span><b>משתנים</b>מעבירה את המשתנים בין הלוח לטבלה.</span></li><li><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-dice"/></svg></span><span><b>קלט חדש</b>מגרילה קלט ומריצה שוב.</span></li></ul></details>
+ <details class="extra"><summary>סגנון התפריט</summary><ul class="gd"><li><span><b>רשימה אחת</b>כל השיעורים ברשימה, והקבצים שלכם בתוך הנושאים עם סימן "שלי". שאר הכלים למטה.</span></li><li><span><b>פס סמלים</b>ארבעה סמלים קבועים. במחשב התפריט נשאר פתוח ליד הקוד גם כשמחליפים שיעור.</span></li><li><span><b>מסך בחירה מלא</b>יחידה, נושא ושיעור זה ליד זה על כל המסך. נוח על המקרן.</span></li></ul></details>
+ <!--teacher--><details class="extra"><summary>מעבדה לתלמידים</summary><ul class="gd"><li><span><b>1. ריקה, עם קבצים</b>מסמנים שיעורים, מורידים קובץ אחד ושולחים אותו. התלמיד פותח אותו במעבדה שלו, ב"קבצים".</span></li><li><span><b>2. נפתחת לאט לאט</b>מסמנים שיעורים ומעלים לאתר את הקובץ <bdi dir="ltr">lessons.json</bdi>. השיעורים מופיעים אצל כל התלמידים בכניסה הבאה. כיבוי המתג והעלאה חוזרת מסירים שיעור.</span></li><li><span><b>3. קישור לכל שיעור</b>מעתיקים קישור לקוד שפתוח עכשיו ושולחים ב־Classroom או בוואטסאפ. התלמיד לוחץ והקוד כבר פתוח.</span></li></ul><p class="note">המעבדה לתלמידים היא דף נפרד בלי השיעורים שלכם, אבל שאר האתר ציבורי ותלמיד שמחפש בו יכול למצוא שם קודים.</p></details><!--/teacher-->
  <details class="extra"><summary>מה המעבדה מכירה</summary>
   <p class="note"><b>מחלקות:</b> תכונות, בנאים, this, private/public/protected, get/set, static, ירושה, base, virtual/override, abstract, interface, enum, is/as, מחלקה גנרית.</p>
   <p class="note"><b>מבנים:</b> <bdi dir="ltr">List&lt;T&gt;, Node&lt;T&gt;, BinNode&lt;T&gt;, Stack&lt;T&gt;</bdi> (Push, Pop, Top, IsEmpty), <bdi dir="ltr">Queue&lt;T&gt;</bdi> (Insert, Remove, Head, IsEmpty), מערכים, מערך דו־ממדי <bdi dir="ltr">int[,]</bdi>, מחרוזות ותווים.</p>
-  <p class="note"><b>שפה:</b> if/else, switch, לולאות, רקורסיה, ref/out, Random, Console. מחלקות Node, BinNode, Stack ו־Queue גנריות שמודבקות עם הקוד מדולגות.</p>
-  <p class="note"><b>עדיין לא:</b> Dictionary, struct, try/catch, למבדה ו־LINQ.</p>
+  <p class="note"><b>שפה:</b> if/else, switch, לולאות, רקורסיה, ref/out, params, try/catch, Random, Console. מחלקות Node, BinNode, Stack ו־Queue גנריות שמודבקות עם הקוד מדולגות.</p>
+  <p class="note"><b>עדיין לא:</b> Dictionary, struct, למבדה ו־LINQ.</p>
  </details>
  <details class="extra"><summary>קיצורי מקלדת</summary><p class="note"><b>←</b> הצעד הבא, <b>→</b> הקודם, <b>רווח</b> נגינה או עצירה<br><bdi dir="ltr"><b>Ctrl+Enter</b></bdi> הרצה מתוך העורך<br><bdi dir="ltr"><b>Shift+Alt+F</b></bdi> סידור הקוד<br><b>Esc</b> סגירת התפריט או יציאה מהקרנה</p></details>
  </section>
+ </div>
+ <div id="snav" role="group" aria-label="חלקי התפריט"><button data-p="pLess"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>שיעורים</span></button><button data-p="pFiles"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span>קבצים</span></button><button id="bArr" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-sort"/></svg><span>סידור</span></button><button data-p="pSet"><svg class="ic" aria-hidden="true"><use href="#i-set"/></svg><span>הגדרות</span></button></div>
 </aside>
 
 <main class="wrap">
@@ -367,7 +405,7 @@ body.popwin{height:100vh;overflow:hidden;display:block}body.popwin #viz{height:1
    <button id="mRun" class="ib" aria-pressed="true" aria-label="הרצה" title="הרצה: מריץ את הקוד מההתחלה (Ctrl+Enter)"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button><button id="mEdit" class="ib" aria-pressed="false" aria-label="עריכה" title="עריכת הקוד"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></button>
    <small id="fnname" hidden></small>
    <span class="tools"><span class="tools" id="edtools" hidden><button type="button" id="bFormat" class="ib" title="סידור הקוד: מיישר את הרווחים והשורות בקוד (Shift+Alt+F)" aria-label="סידור הקוד"><svg class="ic" aria-hidden="true"><use href="#i-tidy"/></svg></button><button type="button" id="bAddMain" dir="ltr" title="יוצר Main שבונה את הקלט שהזנתם וקורא לפונקציה. אם יש כבר Main, עובר אליו">+ Main</button></span><button id="bBuild" aria-expanded="false" aria-controls="builder" class="ib" aria-label="בונה קוד" title="בונה קוד: בוחרים מבנה ופעולות, והקוד נכתב לבד"><svg class="ic" aria-hidden="true"><use href="#i-build"/></svg></button>
-   <details class="pop"><summary aria-label="העתקה" title="העתקה"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></summary><div><button id="bCopy">העתקת הקוד</button><button id="bFull" title="מוסיף using, class Program ו־Main, מוכן להדבקה ב־Visual Studio">העתקת תוכנית מלאה</button><button id="bCopyIn">העתקת הקלט כקוד</button></div></details>
+   <details class="pop"><summary aria-label="העתקה" title="העתקה"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></summary><div><button id="bCopy">העתקת הקוד</button><!--teacher--><button id="bLink">קישור לתלמידים עם הקוד הזה</button><!--/teacher--><button id="bFull" title="מוסיף using, class Program ו־Main, מוכן להדבקה ב־Visual Studio">העתקת תוכנית מלאה</button><button id="bCopyIn">העתקת הקלט כקוד</button></div></details>
    <span class="szb" role="group" aria-label="גודל הקוד"><button id="fDn" class="ib" aria-label="הקטנת הקוד" title="הקטנת הקוד"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button><button id="fUp" class="ib" aria-label="הגדלת הקוד" title="הגדלת הקוד (אפשר גם Ctrl + גלגלת)"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></span></span>
   </div>
   <div id="builder" hidden aria-label="בונה קוד בלחיצות"><div class="ed">
@@ -2078,7 +2116,9 @@ EX.push(['רקורסיה: מה עושה What', "public static int What(int n)\n{
 let WIN = null;   // the second window, when the drawing is there
 const $ = id => document.getElementById(id) || WIN && !WIN.closed && WIN.document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const STU = document.documentElement.hasAttribute('data-students');   // the students' lab: the same page without the lessons, built by tools/build_lab.py
+const SKEY = STU ? 'st-' : '';   // both labs are on one site, and each keeps its own things
+const store = { get(k) { try { return localStorage.getItem(SKEY + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(SKEY + k, v); } catch (e) {} } };
 
 let mode = 'boot', errs = [];
 let ranCalls = [], inputNew = false, OWN = [], prog = null, steps = [], idx = 0, timer = null, ranSrc = '', paramState = {};
@@ -2869,7 +2909,7 @@ $('bProj').onclick = () => proj(!isProj());
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && isProj()) proj(false); });
 const isFit = () => document.body.classList.contains('fit');
 function fitBoard() { // the whole drawing is seen when it can be, and never too small to read
-  if (WIN && !WIN.closed) WIN.document.body.className = document.body.className.replace(/\b(proj|fit|one|float|away)\b/g, '') + ' popwin';
+  if (WIN && !WIN.closed) WIN.document.body.className = document.body.className.replace(/\b(proj|fit|one|float|away|pin)\b/g, '') + ' popwin';
   const s = $('board').querySelector('svg'); if (!s || $('board').hidden) return;
   const [, , w, h] = s.getAttribute('viewBox').split(' ').map(Number), b = $('board'), rc = !!b.querySelector('.rc'), fw = (b.clientWidth - 8) / w, fh = (b.clientHeight - 8) / h, low = rc ? .72 : .78;
   const z = isProj() || WIN ? Math.max(rc ? .72 : ranProg && ranProg.oop ? .85 : 1, Math.min(2.6, fw, fh)) : isFit() ? Math.max(low, Math.min(1.5, fw, fh)) : Math.max(low, Math.min(1.1, fw));
@@ -3008,6 +3048,15 @@ function topicList(N = tree()) { const r = [], go = (n, pre) => n.kids.forEach(k
 const topicOpts = (L, cur) => L.map(([p, n]) => `<option value="${esc(p)}"${p === cur ? ' selected' : ''}>${esc(n)}</option>`).join('');
 let UNIT = store.get('ll-unit') || UNITS[0];   // the unit on screen
 const unitOf = (N, id) => { let n = null; N.forEach(x => { if (x.path && x.kids.some(k => k.id === id)) n = x; }); while (n && n.up) n = N.get(n.up); return n && n.path; };
+let MSTY = store.get('ll-mstyle'); if (!['list', 'rail', 'full'].includes(MSTY)) MSTY = 'list';   // the style of the menu
+let TOP = null;   // the topic that is open in the full-screen menu
+function pickView(u, les, top, has) { // full-screen menu: topics, and the lessons of one of them
+  const own = u.kids.filter(k => k.path === undefined).map(les).join(''), T = u.kids.filter(k => k.path !== undefined && k.count && !U.hid.includes(k.id)), w = wide(); let t = T.find(k => k.path === TOP); if (!t && w) t = T.find(has) || T[0];
+  if (!T.length) return own; const nm = k => `<bdi dir="${/[\u0590-\u05ff]/.test(k.name) ? 'rtl' : 'ltr'}">${esc(k.name)}</bdi>`, n = k => k.count === 1 ? 'שיעור אחד' : k.count + ' שיעורים';
+  const body = t && `<div class="lcol" data-g="${esc(t.path)}">${w ? '' : `<button type="button" class="ups" data-top=""><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>${nm(t)}</button>`}${t.kids.map(x => x.path === undefined ? les(x) : top(x, 1)).join('')}</div>`;
+  if (w) return `<div class="tcol">${T.map(k => `<button type="button" class="tb" data-top="${esc(k.path)}" aria-pressed="${k === t}">${nm(k)}<small>${k.count}</small></button>`).join('')}${own}</div>${body}`;
+  return t ? body : `<div class="cards">${T.map(k => `<button type="button" data-top="${esc(k.path)}" aria-pressed="${has(k)}">${nm(k)}<small>${n(k)}</small></button>`).join('')}</div>${own}`;
+}
 let ARR = false, EDIT = null;   // arranging, and the row whose details are open
 function drawMenu() {
   const now = $('ex').value, N = tree(), q = $('lessq').value.trim().toLowerCase(), T = topicList(N);
@@ -3017,15 +3066,16 @@ function drawMenu() {
   const form = k => { if (!ARR || EDIT !== k.id) return ''; const tp = k.path !== undefined, hid = U.hid.includes(k.id), L = tp ? T.filter(([p]) => !inside(N.get(p), k.path)) : T;
     return `<div class="ef" data-id="${esc(k.id)}"><label>שם: <input class="inp" data-f="ren" value="${esc(k.name)}" maxlength="60" dir="auto"></label><label>נמצא ב: <select data-f="in">${tp ? `<option value="">רמה ראשונה</option>` : ''}${topicOpts(L, k.up)}</select></label><div class="row"><button type="button" class="sq" data-f="up" aria-label="למעלה"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button><button type="button" class="sq" data-f="dn" aria-label="למטה"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>` +
       (tp ? '<button type="button" data-f="sub">+ לשונית בפנים</button><button type="button" data-f="here">הוספת הקוד הפתוח לכאן</button>' : '') + (tp && U.add.includes(k.path) ? '<button type="button" data-f="del">מחיקה</button>' : `<button type="button" data-f="hid">${hid ? 'הצגה בתפריט' : 'הסתרה'}</button>`) + '</div></div>'; };
-  const les = k => { const off = U.hid.includes(k.id); if (off && !ARR) return ''; const b = `<button type="button" draggable="true" data-v="${esc(k.id)}" class="${k.my ? 'my' : ''}${off ? ' off' : ''}"${k.my ? ' title="שיעור שלי"' : ''} aria-pressed="${now === k.id}"><bdi dir="${/[\u0590-\u05ff]/.test(k.name) ? 'rtl' : 'ltr'}">${esc(k.name)}</bdi></button>`; return ARR ? `<div class="er">${b}${pen(k)}</div>${form(k)}` : b; };
+  const les = k => { const off = U.hid.includes(k.id); if (off && !ARR) return ''; const b = `<button type="button" draggable="true" data-v="${esc(k.id)}" class="${k.my ? 'my' : ''}${off ? ' off' : ''}"${k.my ? ' title="שיעור שלי"' : ''} aria-pressed="${now === k.id}"><bdi dir="${/[\u0590-\u05ff]/.test(k.name) ? 'rtl' : 'ltr'}">${esc(k.name)}</bdi>${k.my ? '<em>שלי</em>' : ''}</button>`; return ARR ? `<div class="er">${b}${pen(k)}</div>${form(k)}` : b; };
   const has = k => k.kids.some(x => x.path === undefined ? x.id === now : has(x));
-  const top = k => { const off = U.hid.includes(k.id); if (!ARR && (off || !k.count && !U.add.includes(k.path))) return ''; return `<details data-g="${esc(k.path)}"${was.has(k.path) || has(k) || ARR && EDIT && (EDIT === k.id || N.get(EDIT.slice(2)) && inside(N.get(EDIT.slice(2)), k.path)) ? ' open' : ''}><summary draggable="true" class="${off ? 'off' : ''}"><bdi dir="${/[\u0590-\u05ff]/.test(k.name) ? 'rtl' : 'ltr'}">${esc(k.name)}</bdi><small>${k.count}</small>${ARR ? pen(k) : ''}</summary>${form(k)}${k.kids.map(x => x.path === undefined ? les(x) : top(x)).join('')}</details>`; };
+  const top = (k, op) => { const off = U.hid.includes(k.id); if (!ARR && (off || !k.count && (STU || !U.add.includes(k.path)))) return ''; return `<details data-g="${esc(k.path)}"${op || was.has(k.path) || has(k) || ARR && EDIT && (EDIT === k.id || N.get(EDIT.slice(2)) && inside(N.get(EDIT.slice(2)), k.path)) ? ' open' : ''}><summary draggable="true" class="${off ? 'off' : ''}"><bdi dir="${/[\u0590-\u05ff]/.test(k.name) ? 'rtl' : 'ltr'}">${esc(k.name)}</bdi><small>${k.count}</small>${ARR ? pen(k) : ''}</summary>${form(k)}${k.kids.map(x => x.path === undefined ? les(x) : top(x, op)).join('')}</details>`; };
   let h = '', stage = '';
   if (q) { const go = (n, pre) => n.kids.forEach(k => { if (k.path !== undefined) return go(k, pre + k.name + ' › '); if ((pre + k.name).toLowerCase().includes(q) && !U.hid.includes(k.id)) h += `<button type="button" data-v="${esc(k.id)}" class="${k.my ? 'my' : ''}" aria-pressed="${now === k.id}"><bdi dir="${/[\u0590-\u05ff]/.test(k.name) ? 'rtl' : 'ltr'}">${esc(k.name)}</bdi> <small class="note">${esc(pre.slice(0, -3))}</small></button>`; }); go(N.get(''), ''); h = h || '<p class="note">לא נמצא שיעור כזה.</p>'; }
-  const tabs = N.get('').kids.filter(k => k.path !== undefined && (ARR || !U.hid.includes(k.id) && (k.count || UNITS.includes(k.path) || U.add.includes(k.path)))); if (!tabs.some(k => k.path === UNIT)) UNIT = tabs.length ? tabs[0].path : UNITS[0];
+  const tabs = N.get('').kids.filter(k => k.path !== undefined && (ARR || !U.hid.includes(k.id) && (k.count || !STU && (UNITS.includes(k.path) || U.add.includes(k.path))))); if (!tabs.some(k => k.path === UNIT)) UNIT = tabs.length ? tabs[0].path : UNITS[0];
   $('units').innerHTML = tabs.map(k => `<button type="button" data-unit="${esc(k.path)}" draggable="${ARR}" class="${U.hid.includes(k.id) ? 'off' : ''}" aria-pressed="${!q && k.path === UNIT}">${esc(k.name)}</button>`).join('');
-  if (!q) { const u = N.get(UNIT); if (ARR) h += `<div class="er"><b style="flex:1">${esc(u.name)}</b>${pen(u)}</div>${form(u)}`; u.kids.forEach(k => { if (k.path === undefined) { h += les(k); return; } const t = top(k), g = U.ord[UNIT] ? '' : k.stage; if (t && g && g !== stage) h += `<h3>${stage = g}</h3>`; h += t; }); h = h || '<p class="note">עוד אין כאן שיעורים.</p>'; }
-  $('lessons').innerHTML = h; $('bArr').setAttribute('aria-pressed', ARR); $('bArr').textContent = ARR ? 'סיום' : 'סידור'; $('arrbar').hidden = !ARR || $('lesstools').hidden; if (!$('arrbar').querySelector('input')) $('bTop').hidden = false; else setTimeout(() => { $('bTop').hidden = !!$('arrbar').querySelector('input'); }, 30);
+  const u0 = tabs.length;
+  if (!q) { const u = N.get(UNIT); if (ARR) h += `<div class="er"><b style="flex:1">${esc(u.name)}</b>${pen(u)}</div>${form(u)}`; u.kids.forEach(k => { if (k.path === undefined) { h += les(k); return; } const t = top(k, STU && u.count <= 12), g = U.ord[UNIT] ? '' : k.stage; if (t && g && g !== stage) h += `<h3>${stage = g}</h3>`; h += t; }); if (MSTY === 'full' && !ARR) h = pickView(u, les, top, has); h = h || (STU ? '<p class="note"><b>עוד אין כאן שיעורים.</b> שיעורים שהמורה יפתח יופיעו כאן לבד. אפשר גם לפתוח קובץ שקיבלתם, או לכתוב קוד.</p>' : '<p class="note">עוד אין כאן שיעורים.</p>'); }
+  $('lessons').innerHTML = h; $('bArr').setAttribute('aria-pressed', ARR); $('bArr').lastElementChild.textContent = ARR ? 'סיום' : 'סידור'; $('sbody').classList.toggle('pick', MSTY === 'full' && !ARR && !q && !$('lesstools').hidden && !!u0); $('arrbar').hidden = !ARR || $('lesstools').hidden; if (!$('arrbar').querySelector('input')) $('bTop').hidden = false; else setTimeout(() => { $('bTop').hidden = !!$('arrbar').querySelector('input'); }, 30);
   const pos = new Map(T.map(([p], i) => [p, i]));
   $('mine').innerHTML = MINE.length ? [...MINE].sort((a, b) => pos.get(topicOf(a)) - pos.get(topicOf(b)) || nice(a[0]).localeCompare(nice(b[0]), 'he', { numeric: true })).map(x => `<div class="mf"><button type="button" data-v="F${esc(x[0])}" title="${esc(x[0])}" aria-pressed="${now === 'F' + x[0]}"><bdi>${esc(nice(x[0]))}</bdi></button><select class="tp" data-tp="${esc(x[0])}" aria-label="הלשונית של ${esc(nice(x[0]))}">${topicOpts(T, topicOf(x))}<option value="+">לשונית חדשה…</option></select><button type="button" data-del="${esc(x[0])}" aria-label="מחיקת ${esc(nice(x[0]))}">✕</button></div>`).join('') : '<p class="note"><b>עוד אין כאן קבצים.</b> כל קוד שתשמרו או תפתחו מהמחשב יופיע ברשימה הזאת.</p>';
   $('bBackup').hidden = !saveFile || !MINE.length && !store.get('ll-menu');
@@ -3050,9 +3100,10 @@ const ask = (at, label, done) => { // a small text field in place of prompt(), w
 };
 $('mine').addEventListener('change', e => { const c = e.target.closest('[data-tp]'); if (!c) return; const put = p => { if (p) { U.loc['F' + c.dataset.tp] = p; keepU(); } drawMenu(); }; if (c.value === '+') ask(c, 'שם הלשונית', v => put(newTopic(v))); else put(c.value); });
 $('lessq').oninput = () => drawMenu();
-const setUnit = p => { UNIT = p; store.set('ll-unit', p); drawMenu(); };
+$('lessons').addEventListener('click', e => { const b = e.target.closest('[data-top]'); if (b) { TOP = b.dataset.top || null; drawMenu(); $('sbody').scrollTop = 0; } });
+const setUnit = p => { UNIT = p; TOP = null; store.set('ll-unit', p); drawMenu(); };
 $('units').addEventListener('click', e => { const b = e.target.closest('[data-unit]'); if (b) { $('lessq').value = ''; if (ARR) EDIT = null; setUnit(b.dataset.unit); } });
-$('bArr').onclick = () => { ARR = !ARR; EDIT = null; $('lessq').value = ''; drawMenu(); };
+$('bArr').onclick = () => { if (PART !== 'pLess') { ARR = false; sidePart('pLess'); } ARR = !ARR; EDIT = null; $('lessq').value = ''; drawMenu(); };
 $('bTop').onclick = () => { const b = document.createElement('span'), old = $('bTop'); old.hidden = true; old.before(b); ask(b, 'שם הלשונית', v => { const p = newTopic(v); EDIT = 't:' + p; setUnit(p); const d = $('lessons').querySelector(`[data-g="${CSS.escape(p)}"]`); if (d) d.scrollIntoView({ block: 'center' }); }); };
 $('bReset').onclick = e => { const b = e.currentTarget; if (!b.classList.contains('ask')) { b.classList.add('ask'); b.textContent = 'לבטל את כל הסידור?'; setTimeout(() => { b.classList.remove('ask'); b.textContent = 'חזרה לסדר המקורי'; }, 4000); return; } U = noU(); keepU(); tCache.clear(); b.classList.remove('ask'); b.textContent = 'חזרה לסדר המקורי'; EDIT = null; drawMenu(); };
 $('lessons').addEventListener('click', e => {
@@ -3072,16 +3123,17 @@ document.addEventListener('dragstart', e => { const el = e.target.closest && e.t
 document.addEventListener('dragend', () => { DRAG = null; clearDz(); });
 function dropSpot(e) { // where a drop would land
   const ub = e.target.closest('#units [data-unit]'); if (ub) return { el: ub, up: ub.dataset.unit, c: 'dzin' };
+  const tb = e.target.closest('#lessons [data-top]'); if (tb) return tb.dataset.top ? { el: tb, up: tb.dataset.top, c: 'dzin' } : null;
   const el = e.target.closest('#lessons [data-v],#lessons summary'); if (!el) return null; const r = el.getBoundingClientRect(), y = (e.clientY - r.top) / r.height, moving = DRAG && !DRAG.startsWith('tab:');
-  if (el.dataset.v) { const d = el.closest('details'), home = d ? d.dataset.g : UNIT; if ($('lessq').value.trim()) return null; const L = tree().get(home).kids.map(k => k.id), aft = y > .5; return { el, up: home, next: aft ? L[L.indexOf(el.dataset.v) + 1] : el.dataset.v, c: aft ? 'dza' : 'dzb' }; }
+  if (el.dataset.v) { const d = el.closest('[data-g]'), home = d ? d.dataset.g : UNIT; if ($('lessq').value.trim()) return null; const L = tree().get(home).kids.map(k => k.id), aft = y > .5; return { el, up: home, next: aft ? L[L.indexOf(el.dataset.v) + 1] : el.dataset.v, c: aft ? 'dza' : 'dzb' }; }
   const g = el.parentNode.dataset.g; if (moving && DRAG.startsWith('t:') && (y < .28 || y > .72)) { const up = tree().get(g).up, L = tree().get(up).kids.map(k => k.id).filter(k => k !== DRAG), aft = y > .5; return { el, up, next: aft ? L[L.indexOf('t:' + g) + 1] : 't:' + g, c: aft ? 'dza' : 'dzb' }; }
   return { el, up: g, c: 'dzin' };
 }
 $('side').addEventListener('dragover', e => {
   const t = [...(e.dataTransfer.types || [])]; if (!DRAG && !t.includes('Files') && !t.includes('text/plain')) return; if (e.target.closest('input')) return; e.preventDefault(); e.stopPropagation(); document.body.classList.remove('drag'); clearDz(); const s = dropSpot(e);
   if (s && s.el.dataset.unit && s.up !== UNIT) { if (hoverT.u !== s.up) { clearTimeout(hoverT.t); const u = s.up; hoverT = { u, t: setTimeout(() => setUnit(u), 700) }; } s.el.classList.add(s.c); }
-  else if (s) { s.el.classList.add(s.c); const d = s.c === 'dzin' && s.el.parentNode; if (d && !d.open) { if (hoverT.d !== d) { clearTimeout(hoverT.t); hoverT = { d, t: setTimeout(() => { if (hoverT.d === d) d.open = true; }, 700) }; } } else { clearTimeout(hoverT.t); hoverT = 0; } }
-  const b = $('side').getBoundingClientRect(); if (e.clientY < b.top + 50) $('side').scrollTop -= 14; else if (e.clientY > b.bottom - 50) $('side').scrollTop += 14;
+  else if (s) { s.el.classList.add(s.c); const d = s.c === 'dzin' && s.el.closest('details'); if (d && !d.open) { if (hoverT.d !== d) { clearTimeout(hoverT.t); hoverT = { d, t: setTimeout(() => { if (hoverT.d === d) d.open = true; }, 700) }; } } else { clearTimeout(hoverT.t); hoverT = 0; } }
+  const b = $('side').getBoundingClientRect(); if (e.clientY < b.top + 50) $('sbody').scrollTop -= 14; else if (e.clientY > b.bottom - 50) $('sbody').scrollTop += 14;
 });
 $('side').addEventListener('drop', async e => {
   if (e.target.closest('input')) return; e.preventDefault(); e.stopPropagation(); const s = dropSpot(e), id = DRAG, up = s ? s.up : null, txt = e.dataTransfer.getData('text/plain'); clearDz(); document.body.classList.remove('drag'); DRAG = null;
@@ -3113,7 +3165,7 @@ function keepTabs() {
 }
 function markLesson() {
   const T = TABS[CT]; if (!T || T.rec) return;
-  const v = $('ex').value, x = pickEx(v); T.key = v; if (v[0] === 'P') T.soft = 1;   // the Queue class in these projects returns null when it is empty
+  const v = $('ex').value, x = pickEx(v); T.key = v; if (v[0] === 'P' && (!STU || v[1] === 'P') || v[0] === 'F' && x && x[2] && x[2].s) T.soft = 1;   // the Queue class in these projects returns null when it is empty
   if (x) { T.name = v[0] === 'F' ? nice(x[0]) : x[0]; T.edited = false; T.file = v[0] === 'F' ? x[0] : null; } else T.edited = !!$('src').value.trim();
   drawTabs();
 }
@@ -3128,6 +3180,7 @@ function openTab(i) {
     $('ex').value = pickEx(T.key) ? T.key : '-1';
     if (!T.src.trim()) blank(); else { loadCode(T.src, fn); if (at && steps.length) go(at); if (md === 'edit') setMode('edit', false); }
   }
+  if (pinned() && !$('side').hidden) drawMenu();
   drawTabs(); const el = $('tabs').children[i]; if (el) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   keepTabs();
 }
@@ -3167,15 +3220,104 @@ $('savebox').onsubmit = e => {
 const fileName = n => n.replace(/\.cs$/, '').replace(/[^\p{L}\d ._-]+/gu, ' ').trim() || 'MyCode';
 $('bSave').onclick = async () => { const ok = await saveFile(fileName($('savename').value) + '.cs', $('src').value); $('savemsg').textContent = ok ? '✓ הקובץ ירד.' : 'ההורדה בוטלה.'; };
 $('bBackup').onclick = async () => { const ok = await saveFile('lab-files.json', JSON.stringify({ labFiles: MINE, menu: U }, null, 1)); $('bBackup').textContent = ok ? '✓ הגיבוי ירד' : 'ההורדה בוטלה'; setTimeout(() => $('bBackup').textContent = '⬇ גיבוי כל הקבצים לקובץ אחד', 2000); };
+// ---------- the students' lab ----------
+const SITE = 'https://adielkapah.github.io/teaching/lab/', UPLOAD = 'https://github.com/adielKapah/teaching/upload/main/lab';
+const z64 = async t => { const b = new Uint8Array(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()); let s = ''; b.forEach(x => s += String.fromCharCode(x)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unz64 = async t => new Response(new Blob([Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+const plain = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+function readClass(t) { // the list of open lessons: { lessons: [[id, name, code, topic]], menu }
+  let d; try { d = typeof t === 'string' ? JSON.parse(t) : t; } catch (e) { return null; } if (!d || !Array.isArray(d.lessons)) return null;
+  const m = plain(d.menu), str = o => Object.fromEntries(Object.entries(plain(o)).filter(x => typeof x[1] === 'string'));
+  return { lessons: d.lessons.filter(x => Array.isArray(x) && x.length >= 4 && x.every(y => typeof y === 'string')), menu: { ren: str(m.ren), par: str(m.par), add: Array.isArray(m.add) ? m.add.filter(x => typeof x === 'string') : [], ord: Object.fromEntries(Object.entries(plain(m.ord)).filter(x => Array.isArray(x[1]))) } };
+}
+const getClass = async () => { const here = STU && /^http/.test(location.protocol), r = await fetch(here ? 'lessons.json' : SITE + 'lessons.json', { cache: 'no-cache' }); if (!r.ok) throw 0; return r.text(); };
+function useClass(t) { // students: what the teacher opened becomes the lessons of this page
+  const d = readClass(t); if (!d) return false;
+  PACK = d.lessons.map(([id, n, c, tp]) => [n, c, id, tp]); const m = d.menu; U = { ...U, ren: { ...U.ren, ...m.ren }, par: { ...U.par, ...m.par }, ord: { ...m.ord }, add: [...new Set([...U.add, ...m.add])], hid: [] }; return true;
+}
+async function loadClass() {
+  let t; try { t = await getClass(); } catch (e) { t = null; }
+  if (t !== null && t !== store.get('ll-class') && useClass(t)) { const old = readClass(store.get('ll-class')), had = new Set(old ? old.lessons.map(x => x[0]) : []), n = PACK.filter(x => !had.has(x[2])).length; store.set('ll-class', t); fillEx(); if (pickEx(TABS[CT].key)) $('ex').value = TABS[CT].key; drawMenu(); if (n) $('filemsg').textContent = n === 1 ? 'נוסף שיעור חדש.' : `נוספו ${n} שיעורים חדשים.`; }
+  if (PACK.length && TABS.length === 1 && !TABS[0].rec && !$('src').value.trim() && $('side').hidden) side(true);
+}
+async function fromLink() { // students: a link that holds a code
+  const m = /^#k=([\w-]{8,200000})$/.exec(location.hash); if (!m) return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  let d; try { d = JSON.parse(await unz64(m[1])); } catch (e) {} if (!Array.isArray(d) || typeof d[0] !== 'string' || typeof d[1] !== 'string') { $('perr').textContent = 'הקישור לא שלם. כדאי להעתיק אותו שוב.'; return; }
+  keepTabs(); let i = TABS.findIndex(t => !t.rec && t.name === d[0] && t.src === d[1]); const T = { name: d[0].slice(0, 60), src: d[1], key: '-1', edited: false }; if (d[2]) T.soft = 1;
+  if (i < 0) { if (!TABS[CT].rec && !TABS[CT].src.trim()) TABS[i = CT] = T; else i = TABS.push(T) - 1; } if (!$('side').hidden) unside(); openTab(i);
+}
+addEventListener('hashchange', () => { if (STU) fromLink(); });
+let SHOW = null, WEB = null, WEBST = '';   // marked lessons, and what is open on the site now
+let drawShare = () => {};
+if (!STU) {
+  const by = () => $('shby').value, sharedOf = v => { const x = pickEx(v); return x && x[1]; }, key = () => by() === '2' ? 'll-open' : 'll-give';
+  const keepSel = () => store.set(key(), JSON.stringify([...SHOW])), readSel = () => { try { const a = JSON.parse(store.get(key())); return Array.isArray(a) ? new Set(a) : null; } catch (e) { return null; } };
+  const lost = () => by() === '2' && WEB ? WEB.lessons.filter(x => !pickEx(x[0])) : [];   // open on the site, from files that are not in this browser
+  function bundle() { // the marked lessons, and only the topics they are in
+    const N = tree(), L = [], need = new Set(), menu = { ren: {}, par: {}, add: [], ord: {} }, nm = {};
+    const go = n => n.kids.forEach(k => { if (k.path !== undefined) return go(k); if (!SHOW.has(k.id) || !pickEx(k.id)) return; L.push([k.id, k.name, sharedOf(k.id), n.path]); for (let x = n; x && x.path; x = N.get(x.up)) need.add(x.path); }); go(N.get(''));
+    lost().forEach(x => { if (SHOW.has(x[0])) { L.push(x); need.add(x[3]); } });
+    need.forEach(p => { const n = N.get(p); if (U.ren['t:' + p]) menu.ren['t:' + p] = U.ren['t:' + p]; else if (!n && WEB && WEB.menu.ren['t:' + p]) menu.ren['t:' + p] = WEB.menu.ren['t:' + p]; if (n) { if (n.up !== homeOf(p)) menu.par[p] = n.up; } if (U.add.includes(p)) menu.add.push(p); });
+    ['', ...need].forEach(p => { const n = N.get(p); if (n && U.ord[p]) menu.ord[p] = n.kids.filter(k => k.path === undefined ? SHOW.has(k.id) : need.has(k.path)).map(k => k.path === undefined ? 'P' + k.id : k.id); });
+    return { lessons: L, menu };
+  }
+  const same = () => { if (!WEB) return false; const a = bundle(), f = d => JSON.stringify(d.lessons.map(x => x.join('\n')).sort()); return f(a) === f(WEB); };
+  function status() {
+    const n = SHOW.size, el = $('shst'); if (!el) return; const c = n === 1 ? 'שיעור אחד מסומן' : n + ' שיעורים מסומנים';
+    if (by() === '1') { el.textContent = c + '.'; $('shget').disabled = !n || !saveFile; return; }
+    $('shget').disabled = !WEB || !saveFile; if (!WEB) { el.textContent = WEBST; return; }
+    const w = new Set(WEB.lessons.map(x => x[0])), plus = [...SHOW].filter(x => !w.has(x)).length, minus = [...w].filter(x => !SHOW.has(x)).length;
+    el.textContent = `פתוחים עכשיו לתלמידים: ${w.size}. ` + (same() ? 'הכול מעודכן.' : [plus && `להוספה: ${plus}`, minus && `להסרה: ${minus}`, !plus && !minus && 'יש שינויים בקוד'].filter(Boolean).join(', ') + '. עוד לא הועלה.');
+  }
+  function list() {
+    const N = tree(), was = new Set([...$('shlist').querySelectorAll('details[open]')].map(d => d.dataset.g)), bd = n => `<bdi dir="${/[\u0590-\u05ff]/.test(n) ? 'rtl' : 'ltr'}">${esc(n)}</bdi>`;
+    const les = n => { const r = []; n.kids.forEach(k => k.path === undefined ? U.hid.includes(k.id) && !SHOW.has(k.id) || r.push(k.id) : r.push(...les(k))); return r; };
+    const row = (id, n) => `<label class="swr">${bd(n)}<input type="checkbox" role="switch" class="sw" data-sh="${esc(id)}"${SHOW.has(id) ? ' checked' : ''}></label>`;
+    const box = k => { const a = les(k), on = a.filter(x => SHOW.has(x)).length; return a.length ? `<details data-g="${esc(k.path)}"${was.has(k.path) ? ' open' : ''}><summary>${bd(k.name)}<small>${on}/${a.length}</small><input type="checkbox" role="switch" class="sw" data-all="${esc(k.path)}" aria-label="כל ${esc(k.name)}"${on === a.length ? ' checked' : ''}${on && on < a.length ? ' data-some' : ''}></summary>${k.kids.map(x => x.path !== undefined ? box(x) : a.includes(x.id) ? row(x.id, x.name) : '').join('')}</details>` : ''; };
+    const gone = lost(); $('shlist').innerHTML = N.get('').kids.map(k => k.path === undefined ? '' : box(k)).join('') + (gone.length ? `<details data-g="?"${was.has('?') ? ' open' : ''}><summary>${bd('פתוחים, וחסרים בדפדפן הזה')}<small>${gone.length}</small></summary>${gone.map(x => row(x[0], x[1])).join('')}</details>` : '');
+    $('shlist').querySelectorAll('[data-some]').forEach(x => x.indeterminate = true); list.les = p => les(N.get(p)); status();
+  }
+  drawShare = fresh => {
+    const b = by();
+    if (b === '3') { $('share').innerHTML = '<p class="note">הקישור פותח אצל התלמיד את הקוד שפתוח אצלך עכשיו. אותו כפתור נמצא גם בתפריט ההעתקה שמעל הקוד.</p><div class="tbtn"><button class="main" id="shlink">העתקת קישור לקוד הפתוח</button></div>'; $('shlink').onclick = () => link($('shlink')); return; }
+    SHOW = readSel() || new Set(b === '2' && WEB ? WEB.lessons.map(x => x[0]) : []);
+    $('share').innerHTML = `<p class="note">${b === '1' ? 'מסמנים שיעורים, מורידים קובץ אחד ושולחים אותו לתלמידים. הם פותחים אותו במעבדה שלהם, ב"קבצים".' : 'מסמנים מה פתוח לתלמידים, ואז מעלים את הרשימה לאתר. היא מופיעה אצל כולם תוך כמה דקות.'}</p><div id="shlist"></div><p id="shst" role="status"></p><div class="tbtn"><button class="main" id="shget">${b === '1' ? '⬇ הורדת קובץ לתלמידים' : '⬇ 1. הורדת הרשימה'}</button>${b === '2' ? `<a class="filebtn alt" href="${UPLOAD}" target="_blank" rel="noopener">2. העלאה לאתר</a>` : ''}</div>${b === '2' ? '<ol class="steps note"><li>מורידים את הקובץ <bdi dir="ltr">lessons.json</bdi>.</li><li>בדף ההעלאה בוחרים אותו ולוחצים <bdi dir="ltr">Commit changes</bdi>.</li></ol><p class="note">השם חייב להישאר <bdi dir="ltr">lessons.json</bdi>. אם ירד <bdi dir="ltr">lessons (1).json</bdi>, משנים את השם לפני ההעלאה.</p>' : ''}`;
+    $('shget').onclick = async () => {
+      const d = bundle(); let ok;
+      if (b === '1') ok = await saveFile('lab-lessons.json', JSON.stringify({ labFiles: d.lessons.map(([id, n, c, t]) => [n, c, id[0] === 'P' ? { t, s: 1 } : { t }]), menu: { ren: d.menu.ren, par: d.menu.par, add: d.menu.add } }, null, 1));
+      else ok = await saveFile('lessons.json', JSON.stringify(d, null, 1)); $('shst').textContent = ok ? (b === '1' ? '✓ הקובץ ירד. עכשיו שולחים אותו לתלמידים.' : '✓ הקובץ ירד. עכשיו לוחצים על "העלאה לאתר".') : 'ההורדה בוטלה.';
+    };
+    list(); if (b === '2' && fresh) { WEBST = 'בודק מה פתוח באתר…'; status(); getClass().then(readClass, () => null).then(d => { WEB = d; WEBST = 'מכאן אי אפשר לקרוא מה כבר פתוח, ולכן אי אפשר להעלות. פותחים את המעבדה שלך באתר ב־GitHub כשיש אינטרנט.'; if (by() === '2' && $('shlist')) { if (!readSel()) SHOW = new Set(d ? d.lessons.map(x => x[0]) : []); else if (d && same()) store.set('ll-open', ''); list(); } }); }
+  };
+  async function link(b) {
+    const T = TABS[CT], c = T.rec ? '' : $('src').value, was = b.textContent, say = t => { b.textContent = t; setTimeout(() => b.textContent = was, 2600); }; if (!c.trim()) return say('אין קוד פתוח');
+    const u = SITE + '#k=' + await z64(JSON.stringify(T.soft ? [T.name, c, 1] : [T.name, c])); try { await navigator.clipboard.writeText(u); say(u.length > 6000 ? '✓ הועתק. הקישור ארוך, עדיף קובץ' : '✓ הקישור הועתק'); } catch (e) { const x = document.createElement('textarea'); x.value = u; document.body.append(x); x.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} x.remove(); say(ok ? '✓ הקישור הועתק' : 'הדפדפן לא מאפשר להעתיק כאן'); }
+  }
+  $('bLink').onclick = () => link($('bLink'));
+  $('share').addEventListener('change', e => { const a = e.target.dataset.sh, g = e.target.dataset.all; if (a === undefined && g === undefined) return; (a !== undefined ? [a] : list.les(g)).forEach(x => e.target.checked ? SHOW.add(x) : SHOW.delete(x)); keepSel(); const f = a !== undefined ? `[data-sh="${CSS.escape(a)}"]` : `[data-all="${CSS.escape(g)}"]`; list(); const el = $('shlist').querySelector(f); if (el) el.focus({ preventScroll: true }); });
+  $('shby').value = /^[123]$/.test(store.get('ll-shby')) ? store.get('ll-shby') : '2'; $('shby').onchange = () => { store.set('ll-shby', by()); drawShare(true); };
+  $('shurl').textContent = SITE; $('shadr').onclick = async () => { const b = $('shadr'), w = b.textContent; try { await navigator.clipboard.writeText(SITE); b.textContent = '✓ הכתובת הועתקה'; } catch (e) { b.textContent = 'אפשר לסמן ולהעתיק מכאן למטה'; } setTimeout(() => b.textContent = w, 2200); };
+}
 // ---------- side menu ----------
-function side(on) { if (on) { const u = $('side').hidden && $('ex').value !== '-1' && unitOf(tree(), $('ex').value); if (u) UNIT = u; drawMenu(); } $('side').hidden = $('scrim').hidden = !on; $('bSide').setAttribute('aria-expanded', on); if (on) $('bSideX').focus({ preventScroll: true }); else { $('filemsg').textContent = ''; ARR = false; EDIT = null; $('bSide').focus(); } }
-$('bSide').onclick = () => side($('side').hidden); $('bSideX').onclick = $('scrim').onclick = () => side(false);
-function sidePart(p) { document.querySelectorAll('.stabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === p)); $('lessons').hidden = $('units').hidden = $('lesstools').hidden = p !== 'pLess'; $('arrbar').hidden = !ARR || p !== 'pLess'; $('pFiles').hidden = p !== 'pFiles'; $('pSet').hidden = p !== 'pSet'; }
-document.querySelector('.stabs').onclick = e => { const b = e.target.closest('[data-p]'); if (b) sidePart(b.dataset.p); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && (!$('side').hidden || !$('savebox').hidden)) { e.stopImmediatePropagation(); if (!$('side').hidden) side(false); else saveBox(false); } }, true);
+const pinned = () => MSTY === 'rail' && innerWidth >= 1200;   // the menu stays beside the code
+function side(on, quiet) { const pin = pinned(); if (pin && !quiet) store.set('ll-pin', on ? '1' : ''); document.body.classList.toggle('pin', on && pin); if (on) { if ($('side').hidden) TOP = null; const u = $('side').hidden && $('ex').value !== '-1' && unitOf(tree(), $('ex').value); if (u) UNIT = u; drawMenu(); } $('side').hidden = !on; $('scrim').hidden = !on || pin; $('bSide').setAttribute('aria-expanded', on); layout(); fitBoard(); if (quiet) return; if (on) $('bSideX').focus({ preventScroll: true }); else { $('filemsg').textContent = ''; ARR = false; EDIT = null; $('bSide').focus(); } }
+const unside = () => { if (!pinned()) side(false); };   // after choosing something
+$('bSide').onclick = () => { const on = $('side').hidden; if (on) sidePart('pLess'); side(on); }; $('bBack').onclick = () => sidePart('pLess'); $('bSideX').onclick = $('scrim').onclick = () => side(false);
+let PART = 'pLess';
+function sidePart(p) {
+  const was = PART; PART = p; document.querySelectorAll('#snav [data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p));
+  $('lessons').hidden = $('units').hidden = $('lesstools').hidden = p !== 'pLess'; $('sideT').hidden = p === 'pLess'; $('bBack').hidden = p === 'pLess'; $('sideT').textContent = p === 'pFiles' ? 'קבצים' : 'הגדרות';
+  $('pFiles').hidden = p !== 'pFiles'; $('pSet').hidden = p !== 'pSet'; if (p !== 'pLess') { ARR = false; EDIT = null; } if (was !== p) $('sbody').scrollTop = 0; drawMenu(); if (p === 'pSet' && !STU) drawShare(true);
+}
+$('snav').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) sidePart(b.dataset.p); });
+function setMenu(k) { MSTY = k; store.set('ll-mstyle', k); ['list', 'rail', 'full'].forEach(x => document.body.classList.toggle('m-' + x, x === k)); }
+setMenu(MSTY); $('mstyle').value = MSTY; $('mstyle').onchange = () => { const p = PART; setMenu($('mstyle').value); side(true); sidePart(p); $('mstyle').focus(); };
+addEventListener('resize', () => { if ($('side').hidden) return; const p = pinned(); if (document.body.classList.contains('pin') !== p) side(true, true); else if (MSTY === 'full') drawMenu(); });
+if (STU) $('bArr').hidden = true;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && (!$('side').hidden && (!pinned() || $('side').contains(document.activeElement)) || !$('savebox').hidden)) { e.stopImmediatePropagation(); if (!$('savebox').hidden) saveBox(false); else side(false); } }, true);
 $('side').addEventListener('click', e => {
   const b = e.target.closest('[data-v]'), d = e.target.closest('[data-del]');
-  if (b) { side(false); openCode(b.dataset.v); }
+  if (b) { unside(); openCode(b.dataset.v); if (pinned()) drawMenu(); }
   if (d) { if (!d.classList.contains('ask')) { d.classList.add('ask'); d.textContent = 'למחוק?'; return; } const n = d.dataset.del; MINE = MINE.filter(x => x[0] !== n); keepMine(); delete U.loc['F' + n]; delete U.ren['F' + n]; U.hid = U.hid.filter(x => x !== 'F' + n); keepU(); TABS.forEach(t => { if (t.key === 'F' + n) { t.key = '-1'; t.edited = true; } if (t.file === n) t.file = null; }); fillEx(); if (TABS[CT].key === '-1') $('ex').value = '-1'; markLesson(); keepTabs(); drawMenu(); }
 });
 function builder(on) { $('builder').hidden = !on; $('bBuild').setAttribute('aria-expanded', on); render(); }
@@ -3240,7 +3382,7 @@ async function addFiles(list, into) { // into: the topic they were dropped on ('
   if (into !== undefined) { sidePart('pLess'); drawMenu(); if (bad) $('filemsg').textContent = 'הדפדפן לא הצליח לשמור את הקבצים לפעם הבאה.'; else if (into) $('filemsg').textContent = msg.replace(/\.$/, '') + ' בלשונית ' + (topicList().find(([p]) => p === into) || [, ''])[1] + '.'; return; }
   const go1 = one ? got[0].key : got.some(g => 'F' + g.key === open) ? open.slice(1) : first;
   if (go1) openCode('F' + go1);
-  if (one) { if (!$('side').hidden) side(false); } else { sidePart('pFiles'); side(true); }
+  if (one) { if (!$('side').hidden) unside(); } else { sidePart('pFiles'); side(true); }
   if (bad) $('perr').textContent = $('filemsg').textContent = 'הקבצים פתוחים, אבל הדפדפן לא הצליח לשמור אותם לפעם הבאה.';
 }
 $('csd').onchange = e => { addFiles([...e.target.files]).finally(() => { e.target.value = ''; }); };
@@ -4513,7 +4655,7 @@ function renderBuilder() {
     }
   }, true);
 
-  if (location.protocol === 'file:') saveFile = async (n, t) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain' })); a.download = n; a.click(); return true; };
+  if (location.protocol === 'file:' || /\.github\.io$|^localhost$/.test(location.hostname)) saveFile = async (n, t) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain' })); a.download = n; a.click(); return true; };
   $('bCopy').onclick = async () => {
     const t = flat($('src').value);
     try { await navigator.clipboard.writeText(t); $('bCopy').textContent = '✓ הועתק'; }
@@ -4536,7 +4678,7 @@ function showTrace(d, name) {
   $('perr').textContent = ''; $('errs').innerHTML = '';
   setMode('run'); 
 }
-$('trace').onchange = e => { const l = [...e.target.files]; e.target.value = ''; addFiles(l); };
+if ($('trace')) $('trace').onchange = e => { const l = [...e.target.files]; e.target.value = ''; addFiles(l); };
 document.addEventListener('dragover', e => { if ([...(e.dataTransfer.types || [])].includes('Files')) { e.preventDefault(); document.body.classList.add('drag'); } });
 document.addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drag'); });
 document.addEventListener('drop', e => { if (e.dataTransfer.files.length) { e.preventDefault(); document.body.classList.remove('drag'); dropped(e.dataTransfer).then(openDropped); } });
@@ -4579,13 +4721,16 @@ document.addEventListener('keydown', e => {
 const mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', render);
 new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 unpack().catch(() => {}).then(() => {
+if (STU) useClass(store.get('ll-class'));
 fillEx(); setSize(0); mode = 'run';
 try { const d = JSON.parse(store.get('ll-tabs')); if (d && d.t.length) { TABS = d.t; CT = Math.min(d.c, TABS.length - 1); } } catch (e) {}
 if (!TABS.length) { // first visit, or a visitor of the version before the tabs
-  const src = store.get('ll-src') || EX[0][1], k = [...Object.entries(SETS).flatMap(([p, a]) => a.map((x, i) => [p + i, x])), ...MINE.map(x => ['F' + x[0], x])].find(x => x[1][1] === src);
-  TABS = [k ? { name: k[0][0] === 'F' ? nice(k[1][0]) : k[1][0], src, key: k[0] } : { ...blankTab(), src, edited: true }];
+  const src = store.get('ll-src') || (EX[0] || [])[1] || '', k = [...Object.entries(SETS).flatMap(([p, a]) => a.map((x, i) => [p + i, x])), ...MINE.map(x => ['F' + x[0], x])].find(x => x[1][1] === src);
+  TABS = [k ? { name: k[0][0] === 'F' ? nice(k[1][0]) : k[1][0], src, key: k[0] } : { ...blankTab(), src, edited: !!src }];
 }
 openTab(CT);
+if (store.get('ll-pin') && pinned()) side(true, true);
+if (STU) { fromLink(); loadClass(); }
 });
 }
 </script>
