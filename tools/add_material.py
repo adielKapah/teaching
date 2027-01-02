@@ -55,12 +55,18 @@ def do_doc(src, dest, title):
         tmp = os.path.join(td, "nb.docx")
         subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "nbsp.py"), src, tmp], check=True)
         r = subprocess.run(["pandoc", "-f", "docx+styles", "-t", "html", "--no-highlight",
-                            "--lua-filter", os.path.join(TOOLS, "code.lua"), tmp],
+                            "--lua-filter", os.path.join(TOOLS, "code.lua"),
+                            "--extract-media", td, tmp],
                            capture_output=True, text=True, check=True)
-    frag = r.stdout
-    name = os.path.basename(dest)
-    out = os.path.join(ROOT, dest + ".html")
-    os.makedirs(os.path.dirname(out), exist_ok=True)
+        name = os.path.basename(dest)
+        out = os.path.join(ROOT, dest + ".html")
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        # pictures go to <name>-img next to the page, so pages in one folder never share file names
+        media, img_dir = os.path.join(td, "media"), os.path.join(ROOT, dest + "-img")
+        shutil.rmtree(img_dir, ignore_errors=True)
+        if os.path.isdir(media):
+            shutil.copytree(media, img_dir)
+        frag = r.stdout.replace(f'src="{media}/', f'src="{name}-img/')
     shutil.copy(src, os.path.join(ROOT, dest + ".docx"))
     body = f'<p class="dl">⬇ <a href="{name}.docx" download>הורדה כקובץ Word</a></p>' + frag
     if not frag.lstrip().startswith("<h1"):
